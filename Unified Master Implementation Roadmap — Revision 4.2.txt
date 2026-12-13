@@ -1,0 +1,1938 @@
+
+# Multi-Source AI Esports Intelligence Platform
+## Unified Master Implementation Roadmap — Revision 4.2
+
+**Revision focus:** Continuous development management, persistent project knowledge and reliable Codex handoffs  
+**Previous baseline:** Unified Master Implementation Roadmap Revision 4.1  
+**Implementation structure:** 10 phases, 58 sub-phases  
+**Target infrastructure:** Vercel Hobby + Supabase Free  
+**Language:** English exclusively  
+**Submission deadline:** January 12, 2027, 11 AM Pacific Time  
+**Current implementation progress:** 0/58 sub-phases completed  
+**Current mode:** Planning only
+
+---
+
+# 1. Revision 4.2 — Continuous Development Management
+
+Revision 4.2 introduces a mandatory persistent project-management system covering every implementation phase.
+
+The purpose is to ensure that Codex can resume development accurately across conversations, context resets, development sessions, interruptions and future requirement changes.
+
+The following six files will become permanent project deliverables.
+
+| File | Primary responsibility |
+|---|---|
+| `MASTER_PLAN.md` | Complete requirements, architecture and implementation roadmap |
+| `AGENTS.md` | Persistent Codex development instructions |
+| `PROGRESS.md` | Current implementation status and development history |
+| `DECISIONS.md` | Architectural and technical decision history |
+| `KNOWN_ISSUES.md` | Known problems, limitations, blockers and unresolved specifications |
+| `BENCHMARKS.md` | Real performance measurements, resource consumption and regression history |
+
+**Every completed sub-phase must update all six files before it can be considered complete.**
+
+All six files will be created during Phase 0A, maintained throughout development and included in the final repository after sanitization.
+
+This requirement applies to all existing 58 sub-phases, subsequent bug fixes, significant optimizations, architectural changes and post-hackathon migration work.
+
+The original Phase 0A–0E structure and all Phase 1–9 functionality remain preserved.
+
+---
+
+# 2. Persistent Project Knowledge Architecture
+
+## 2.1 Repository structure
+
+The planned repository structure includes the following permanent management files.
+
+```text
+Valorant/
+│
+├── MASTER_PLAN.md
+├── AGENTS.md
+├── PROGRESS.md
+├── DECISIONS.md
+├── KNOWN_ISSUES.md
+├── BENCHMARKS.md
+│
+├── README.md
+├── LICENSE
+├── .env.example
+├── .gitignore
+├── .vercelignore
+│
+├── frontend/
+├── backend/
+├── analytics/
+├── database/
+├── scripts/
+├── tests/
+├── benchmarks/
+├── docs/
+└── api/
+```
+
+Private environment files, downloaded datasets, restricted metadata, compressed match files, local checkpoints and sensitive analytical artifacts remain outside the public repository.
+
+The existing Revision 4.0 Markdown and text documents will be preserved as historical planning references. `MASTER_PLAN.md` becomes the authoritative ongoing implementation specification.
+
+## 2.2 Source-of-truth responsibilities
+
+Each management file has a distinct responsibility.
+
+```text
+                         MASTER_PLAN.md
+                      What must be delivered
+                               |
+                          AGENTS.md
+                      How Codex must work
+                               |
+                         PROGRESS.md
+                     What has been completed
+                               |
+              +----------------+----------------+
+              |                                 |
+        DECISIONS.md                     KNOWN_ISSUES.md
+       Why choices were made             What remains unresolved
+              |                                 |
+              +----------------+----------------+
+                               |
+                         BENCHMARKS.md
+                     What measurements establish
+```
+
+When information differs across files, Codex must investigate and reconcile the discrepancy before relying on the conflicting information.
+
+Current explicit owner instructions take precedence over historical planning documents, subject to applicable system and security requirements.
+
+---
+
+# 3. MASTER_PLAN.md
+
+## 3.1 Purpose
+
+Maintain the complete, current and authoritative project specification.
+
+This file must preserve the full project requirements even when individual implementation sessions focus on a small component.
+
+## 3.2 Required contents
+
+| Section | Required information |
+|---|---|
+| Document control | Revision, last review date and latest completed sub-phase |
+| Project objectives | Target audience, product goals and hackathon category |
+| Locked requirements | Active owner decisions and constraints |
+| Requirement history | Added, superseded and changed requirements |
+| Feature priorities | P0, P1 and P2 |
+| Architecture | Frontend, backend, analytics, caching and infrastructure |
+| Data sources | All planned provider integrations |
+| Authentication | Access codes and administrator security |
+| Credential policy | Owner-managed server-side credentials |
+| Data acquisition | Indexing, selective downloading and synchronization |
+| Analytical methodology | Algorithms, formulas and uncertainty |
+| Database | Logical schema and migration responsibilities |
+| APIs | Public and internal endpoints |
+| Frontend | Navigation and interaction requirements |
+| Resource limits | CPU, memory, bandwidth, storage and spending |
+| Implementation roadmap | All 58 sub-phases |
+| Acceptance criteria | Per-sub-phase and per-phase completion gates |
+| Testing | Automated tests, real-data testing and deployment validation |
+| Submission | Hackathon requirements and delivery procedures |
+| Migration | Post-hackathon transition |
+| Requirement traceability | Requirement-to-sub-phase mapping |
+| Coverage checklist | Implementation and verification status |
+
+## 3.3 Requirement identifiers
+
+Each independent requirement receives a stable identifier.
+
+| Prefix | Domain |
+|---|---|
+| `REQ-CORE` | Project-wide requirements |
+| `REQ-DATA` | Sources, acquisition and indexing |
+| `REQ-CACHE` | Caching and synchronization |
+| `REQ-SEC` | Authentication and security |
+| `REQ-CRED` | Owner-managed credentials |
+| `REQ-JOB` | Background processing |
+| `REQ-RESOURCE` | CPU and infrastructure management |
+| `REQ-UI` | Frontend and navigation |
+| `REQ-FILTER` | Match selection and filters |
+| `REQ-MAP` | Tactical visualization |
+| `REQ-UTILITY` | Utility Analysis |
+| `REQ-OPERATOR` | Operator Profiler |
+| `REQ-REPLAY` | Interactive replay |
+| `REQ-KILL` | Kill Moment Analysis |
+| `REQ-DEATH` | Death Analysis |
+| `REQ-ECON` | Economy Analysis |
+| `REQ-PLAYER` | Player Intelligence |
+| `REQ-TEAM` | Team Intelligence |
+| `REQ-OPPONENT` | Opponent Intelligence |
+| `REQ-COMP` | Agent Composition |
+| `REQ-VOD` | Video discovery and playback |
+| `REQ-AI` | OpenAI and AI reports |
+| `REQ-ML` | Statistical models |
+| `REQ-TEST` | Verification and quality assurance |
+| `REQ-DEPLOY` | Deployment |
+| `REQ-HACK` | Hackathon submission |
+| `REQ-MGMT` | Continuous development management |
+
+Example traceability records:
+
+| Requirement ID | Requirement | Assigned to | Initial status |
+|---|---|---|---|
+| REQ-DATA-001 | Automatic GRID repository discovery | 0B | Planned |
+| REQ-CACHE-001 | Cache lookup before every download | 0B, 1D | Planned |
+| REQ-REPLAY-001 | Complete interactive 2D replay | 4E | Planned |
+| REQ-KILL-001 | Ten-player kill inspection | 4F | Planned |
+| REQ-CRED-001 | Server-only provider credentials | 0A, 2B, 8B | Planned |
+| REQ-MGMT-001 | Update all six management files after every completed sub-phase | 0A–9F | Planned |
+
+Identifiers must remain stable even when their implementation moves between sub-phases.
+
+## 3.4 Mandatory update after each sub-phase
+
+Codex must:
+
+- Record the latest completed sub-phase.
+- Update the corresponding implementation status.
+- Update requirement verification status.
+- Record any changed dependencies.
+- Record approved requirement changes.
+- Link relevant decisions, issues and benchmark evidence.
+- Preserve outstanding requirements.
+- Update the document review timestamp.
+
+Routine progress updates do not require incrementing the master-plan revision number. Requirement or architectural changes require an explicit revision-history entry.
+
+No feature may disappear from the roadmap simply because it is difficult to implement, temporarily blocked or awaiting credentials.
+
+---
+
+# 4. AGENTS.md
+
+## 4.1 Purpose
+
+Provide durable instructions that future Codex development sessions can discover immediately.
+
+`AGENTS.md` will contain concise operational rules and links to detailed specifications.
+
+## 4.2 Mandatory session-start procedure
+
+At the beginning of every development session, Codex must:
+
+1. Read `AGENTS.md`.
+2. Read the current summary and next action in `PROGRESS.md`.
+3. Review the active requirements and relevant sub-phase in `MASTER_PLAN.md`.
+4. Review applicable decisions in `DECISIONS.md`.
+5. Review open blockers and affected components in `KNOWN_ISSUES.md`.
+6. Review applicable performance baselines in `BENCHMARKS.md`.
+7. Inspect the current workspace and Git state when available.
+8. Reconcile recorded progress with actual implementation.
+9. Identify the next independently executable task.
+10. Continue from the latest verified development checkpoint.
+
+A new conversation must never cause Codex to restart completed phases unnecessarily.
+
+## 4.3 Permanent development instructions
+
+`AGENTS.md` will explicitly preserve the following rules.
+
+### Project scope
+
+- Maintain all active requirements.
+- Preserve local and hosted feature parity.
+- Keep application interfaces, code, comments and documentation in English.
+- Avoid unrequested feature removal.
+- Preserve earlier completed functionality during refactoring.
+- Follow the established architecture and implementation dependencies.
+
+### Credentials and security
+
+- Load third-party credentials exclusively from backend environment variables.
+- Never create API key entry fields.
+- Never implement BYOK.
+- Never expose provider credentials through browser code, database records, logs or public files.
+- Keep administrator controls independent of provider credential editing.
+- Disable only the affected integration when optional credentials are missing.
+- Preserve access-code-only authentication for visitors and judges.
+
+### Data acquisition
+
+- Automatically discover and acquire requested historical data.
+- Never require manual historical match preparation.
+- Check caches before downloading.
+- Never acquire the complete historical event collection during initialization.
+- Preserve streaming decompression.
+- Keep restricted cached data outside the repository.
+- Maintain automatic incremental synchronization.
+
+### Analytical integrity
+
+- Calculate numerical results through deterministic backend algorithms.
+- Never fabricate missing statistics, observations, probabilities or player ratings.
+- Preserve actual historical identities and dates.
+- Preserve independent team samples.
+- Preserve source evidence and uncertainty.
+- Never silently replace Latest Actual matches with older complete matches.
+- Never claim unsupported movement paths or definitive death causes.
+
+### Infrastructure
+
+- Preserve Vercel Hobby and Supabase Free compatibility.
+- Account for monthly Active CPU.
+- Preserve durable PostgreSQL jobs.
+- Preserve checkpoint recovery.
+- Preserve authenticated dispatch and notifications.
+- Never introduce additional hosting providers or purchases without owner authorization.
+- Never deploy production without explicit owner authorization.
+
+### Development completion
+
+- Run applicable tests.
+- Verify acceptance criteria.
+- Update all six management files.
+- Record unfinished work accurately.
+- Preserve reproducible evidence.
+- Record the next development action.
+
+## 4.4 Mandatory update after each sub-phase
+
+Update:
+
+- Latest reviewed sub-phase.
+- Current project revision reference.
+- Active architectural conventions.
+- Newly established reusable development rules.
+- Newly established testing or verification procedures.
+- Links to current decisions and documented exceptions.
+
+When no operational rule changes, update the review marker and record that the existing instructions remain applicable.
+
+This keeps `AGENTS.md` concise and avoids accumulating repetitive historical descriptions.
+
+---
+
+# 5. PROGRESS.md
+
+## 5.1 Purpose
+
+Serve as the primary development dashboard and the first recovery point after any interruption.
+
+## 5.2 Required top-level summary
+
+The file begins with a continuously maintained summary.
+
+| Field | Initial value |
+|---|---|
+| Master plan revision | 4.2 |
+| Overall implementation | 0/58 |
+| Completed phases | 0/10 |
+| Current phase | Phase 0 |
+| Current sub-phase | 0A |
+| Current status | Planned |
+| Last completed sub-phase | None |
+| Last verified build | Pending |
+| Latest real-data test | Pending |
+| Latest hosted benchmark | Pending |
+| Active blockers | Pending development verification |
+| Production deployment | Not authorized |
+| Next action | Begin Phase 0A |
+
+## 5.3 Status definitions
+
+| Status | Meaning |
+|---|---|
+| `PLANNED` | Scheduled and awaiting implementation |
+| `IN_PROGRESS` | Active implementation |
+| `IMPLEMENTED` | Implementation exists and awaits verification |
+| `VERIFYING` | Tests or acceptance checks are running |
+| `BLOCKED` | A specific unresolved dependency prevents completion |
+| `PARTIALLY_COMPLETED` | Independent deliverables exist with outstanding requirements |
+| `COMPLETED` | All applicable acceptance criteria and documentation requirements pass |
+| `REOPENED` | Previously completed work requires correction |
+| `SUPERSEDED` | Explicitly replaced by a documented requirement change |
+
+An implemented provider adapter with unavailable credentials may be recorded as implemented with live verification pending. It must not be represented as successfully live-tested.
+
+## 5.4 Complete progress tracker
+
+| Phase | Sub-phases | Completed | Progress |
+|---|---|---:|---:|
+| Phase 0 | 0A–0E | 0/5 | 0% |
+| Phase 1 | 1A–1F | 0/6 | 0% |
+| Phase 2 | 2A–2F | 0/6 | 0% |
+| Phase 3 | 3A–3E | 0/5 | 0% |
+| Phase 4 | 4A–4G | 0/7 | 0% |
+| Phase 5 | 5A–5G | 0/7 | 0% |
+| Phase 6 | 6A–6D | 0/4 | 0% |
+| Phase 7 | 7A–7F | 0/6 | 0% |
+| Phase 8 | 8A–8F | 0/6 | 0% |
+| Phase 9 | 9A–9F | 0/6 | 0% |
+| **Total** | **58 sub-phases** | **0/58** | **0%** |
+
+Progress is calculated using completed sub-phases.
+
+\[
+\text{Completion Percentage}
+=
+\frac{\text{Completed Sub-phases}}{58}\times100
+\]
+
+The percentage represents completion of scheduled work packages. It does not estimate remaining development hours.
+
+## 5.5 Required sub-phase completion record
+
+Every sub-phase receives a permanent development entry containing:
+
+- Sub-phase identifier and title.
+- Start and completion timestamps.
+- Status.
+- Objectives.
+- Requirement identifiers.
+- Completed implementation tasks.
+- Created and modified components.
+- Database migrations.
+- New or changed API endpoints.
+- New or changed environment-variable names.
+- Automated tests executed.
+- Test outcomes.
+- Real-data verification results.
+- Resource measurements.
+- Remaining limitations.
+- Related decision identifiers.
+- Related issue identifiers.
+- Related benchmark identifiers.
+- Manual owner actions still required.
+- Next recommended development action.
+- Six-file review confirmation.
+
+## 5.6 Session handoff
+
+`PROGRESS.md` must contain a prominent **Resume Development Here** section.
+
+It records:
+
+- Current development position.
+- Last successfully verified operation.
+- Current incomplete operation.
+- Relevant implementation components.
+- Commands or checks needed to reproduce verification.
+- Active blockers.
+- Next concrete task.
+- Conditions required for completion.
+
+Handoffs are required when:
+
+- A sub-phase completes.
+- A development session ends.
+- Work becomes blocked.
+- A major interruption occurs.
+- A long-running implementation reaches a safe checkpoint.
+- An architectural change affects the next development action.
+
+Credentials, private connection strings and restricted source payloads must never appear in handoff records.
+
+---
+
+# 6. DECISIONS.md
+
+## 6.1 Purpose
+
+Prevent future sessions from repeatedly reconsidering established architectural choices without new evidence.
+
+Every significant technical decision receives a permanent Architecture Decision Record.
+
+## 6.2 Decision record format
+
+| Field | Required content |
+|---|---|
+| Decision ID | Stable `ADR-XXX` identifier |
+| Title | Concise decision title |
+| Date | Decision date |
+| Status | Proposed, Accepted, Superseded or Rejected |
+| Related sub-phase | Implementation location |
+| Related requirements | Requirement identifiers |
+| Context | Problem being addressed |
+| Alternatives considered | Relevant options |
+| Decision | Selected approach |
+| Rationale | Supporting reasoning and evidence |
+| Consequences | Benefits, costs and limitations |
+| Verification | Tests or benchmark references |
+| Supersedes | Previous applicable decision |
+
+Previous decisions remain preserved when superseded.
+
+## 6.3 Initial decision register
+
+The following established decisions will be documented during 0A.
+
+| ID | Decision |
+|---|---|
+| ADR-001 | React, TypeScript and Vite frontend |
+| ADR-002 | Python FastAPI backend |
+| ADR-003 | Shared local and hosted Python analytics engine |
+| ADR-004 | PostgreSQL as the primary application database |
+| ADR-005 | Vercel Hobby and Supabase Free infrastructure |
+| ADR-006 | Automatic selective GRID acquisition |
+| ADR-007 | Separate compressed and processed local caches |
+| ADR-008 | Shared streaming decompression |
+| ADR-009 | Compact eligible cloud analytical-result caching |
+| ADR-010 | Automatic incremental result synchronization |
+| ADR-011 | PostgreSQL durable background queue |
+| ADR-012 | Supabase Cron and `pg_net` recovery |
+| ADR-013 | Monthly CPU-aware resource scheduling |
+| ADR-014 | Initial authenticated polling |
+| ADR-015 | Optional secure Realtime enhancement |
+| ADR-016 | Independent team and module match samples |
+| ADR-017 | Immutable advanced-analysis scopes |
+| ADR-018 | Paginated time-window replay |
+| ADR-019 | Verified spatial observations and dashed trajectories |
+| ADR-020 | Deterministic backend numerical analytics |
+| ADR-021 | Owner-managed OpenAI integration |
+| ADR-022 | All third-party credentials managed through server environments |
+| ADR-023 | Access-code authentication and separate administrator sessions |
+| ADR-024 | Independent VOD discovery and playback |
+| ADR-025 | Structured-data-based analysis without video recognition |
+| ADR-026 | Full local and hosted analytical feature support |
+| ADR-027 | Six-file continuous development management |
+| ADR-028 | Independent monthly capacity acceptance for all four workload sizes |
+
+## 6.4 Mandatory update after each sub-phase
+
+Codex must:
+
+- Add any significant new decisions.
+- Link decisions to relevant requirements.
+- Record changed decisions without deleting prior reasoning.
+- Document evidence-based architectural changes.
+- Record the sub-phase review.
+
+If no new architectural decision occurred, record **No new architectural decisions** in the review section.
+
+Routine implementation details do not require artificial decision records.
+
+---
+
+# 7. KNOWN_ISSUES.md
+
+## 7.1 Purpose
+
+Maintain a transparent register of technical problems, unresolved questions, provider limitations, incomplete testing and development blockers.
+
+## 7.2 Issue classification
+
+| Severity | Meaning |
+|---|---|
+| Critical | Security exposure, data corruption or application-wide failure |
+| High | Major functionality, analytical correctness or release blocker |
+| Medium | Partial feature failure, performance degradation or significant limitation |
+| Low | Minor defect, usability issue or documentation inconsistency |
+
+Issue severity is separate from feature development priority.
+
+## 7.3 Issue status
+
+- Open.
+- Investigating.
+- Confirmed.
+- Workaround Available.
+- Blocked by External Dependency.
+- Fix Implemented.
+- Verification Pending.
+- Resolved.
+- Reopened.
+- Superseded.
+
+## 7.4 Required issue fields
+
+Every issue includes:
+
+- Stable issue identifier.
+- Discovery date.
+- Severity.
+- Status.
+- Affected phase.
+- Affected requirements.
+- Affected environment.
+- Reproduction steps.
+- Expected behavior.
+- Observed behavior.
+- Root cause when verified.
+- Temporary workaround.
+- Proposed correction.
+- Related tests.
+- Resolution evidence.
+- Next review point.
+
+## 7.5 Initial verification register
+
+Previously identified missing specifications remain explicitly tracked.
+
+| ID | Unverified item | Resolution phase |
+|---|---|---|
+| VERIFY-001 | Independent complete Revision 3.0 document availability | 0A |
+| VERIFY-002 | Actual ordinary GRID Open Access coverage | 1B |
+| VERIFY-003 | Historical player-state completeness | 0C, 4F |
+| VERIFY-004 | Ability supplement observation quality | 0C, 4C |
+| VERIFY-005 | Historical patch-specific equipment prices | 1B, 5A |
+| VERIFY-006 | Actual provider account quotas | 1B |
+| VERIFY-007 | Supplementary provider interfaces | 1B |
+| VERIFY-008 | Existing VOD timestamp availability | 3E |
+| VERIFY-009 | Hosted replay performance | 0D, 8C |
+| VERIFY-010 | Monthly Active CPU capacity | 0E, 8C |
+| VERIFY-011 | Deployment package size | 0D, 8C |
+| VERIFY-012 | Metric-specific minimum player samples | 5D, 7A |
+| VERIFY-013 | Economic classification accuracy | 5B |
+| VERIFY-014 | Available OpenAI models | 6A |
+| VERIFY-015 | Owner-specified AI spending limits | 6B |
+| VERIFY-016 | Selected-model input-token limits | 6B |
+| VERIFY-017 | Predictive model accuracy and calibration | 7B–7E |
+| VERIFY-018 | Confirmed production source-handling conditions | 8E |
+| VERIFY-019 | Production project identifiers and URL | 9C |
+| VERIFY-020 | Genuine JetBrains development evidence | 0A–9B |
+
+Unverified conditions are tracked separately from confirmed defects.
+
+Unavailable credentials do not remove an integration from the implementation roadmap.
+
+## 7.6 Mandatory update after each sub-phase
+
+Codex must:
+
+- Record newly discovered defects.
+- Update existing affected issues.
+- Record resolved defects with verification evidence.
+- Identify remaining blockers.
+- Review outstanding external dependencies.
+- Record the sub-phase review.
+
+A resolved issue must retain its historical record.
+
+When no issue changes, record **No new issues identified during this sub-phase**.
+
+---
+
+# 8. BENCHMARKS.md
+
+## 8.1 Purpose
+
+Maintain reproducible evidence of actual performance and resource consumption throughout development.
+
+Benchmark history will establish whether improvements or regressions occur as additional functionality is introduced.
+
+## 8.2 Benchmark categories
+
+| Category | Measurements |
+|---|---|
+| Repository indexing | Duration, metadata size, API requests |
+| Downloading | Bytes transferred, throughput, retries, cache hits |
+| Decompression | CPU time, duration, memory and repeated passes |
+| Event processing | Events processed, throughput and checkpoint cost |
+| Database | Query latency, storage growth and egress |
+| API | Median latency, p95 latency and response size |
+| Dashboard | Load time and rendering performance |
+| Replay | Window payload, retrieval latency and browser memory |
+| Background jobs | Queue latency, step duration and recovery |
+| Synchronization | Payload size, changed results and retries |
+| AI | Input tokens, output tokens, latency and monetary cost |
+| Deployment | Uncompressed bundle and dependency sizes |
+| Monthly capacity | CPU, bandwidth, invocations and database projections |
+| Statistical models | Accuracy, calibration and inference time |
+
+## 8.3 Required benchmark record
+
+Each benchmark receives a stable identifier such as `BM-0E-001`.
+
+Required fields include:
+
+- Benchmark identifier.
+- Related sub-phase.
+- Date.
+- Application version or Git revision when available.
+- Operating environment.
+- Hardware or hosted runtime configuration.
+- Source version.
+- Workload definition.
+- Team samples.
+- Requested and actual match counts.
+- Distinct match count.
+- Enabled analytical modules.
+- Cold or warm cache state.
+- Repetition count.
+- Wall-clock duration.
+- Active CPU.
+- Peak memory.
+- Download bandwidth.
+- Database growth.
+- Database egress.
+- Cache hit rate.
+- Deployment package size where applicable.
+- Median and p95 where statistically meaningful.
+- Acceptance threshold.
+- Result.
+- Regression comparison.
+- Related issues and decisions.
+
+## 8.4 Measurement classifications
+
+| Classification | Meaning |
+|---|---|
+| `MEASURED_LOCAL` | Observed through actual local execution |
+| `MEASURED_PREVIEW` | Observed through actual hosted preview execution |
+| `MEASURED_PRODUCTION` | Observed through authorized production execution |
+| `ESTIMATED` | Derived from known file sizes or resource information |
+| `PROJECTED` | Calculated monthly or scaling projection |
+| `NOT_RUN` | Required measurement has not yet been executed |
+| `NOT_APPLICABLE` | No relevant benchmark applies to this change |
+
+A local simulation cannot be reported as an actual Vercel benchmark.
+
+A file-size calculation cannot be reported as measured download performance.
+
+## 8.5 Mandatory benchmark checkpoints
+
+| Sub-phase | Required measurements |
+|---|---|
+| 0A | Startup, baseline memory and package inventory |
+| 0B | Indexing, selective downloads and cache behavior |
+| 0C | Streaming versus independent passes |
+| 0D | Actual serverless runtime and package size |
+| 0E | Full initial paired workload capacity |
+| 1A | Incremental index refresh |
+| 1D | Cache reuse and invalidation |
+| 1E | Synchronization bandwidth |
+| 1F | Bounded search cost |
+| 2C | Job processing and recovery |
+| 2D | Dispatch and Cron overhead |
+| 2E | CPU reservation accuracy |
+| 2F | Polling invocations and CPU |
+| 3C | Dashboard latency |
+| 3E | VOD search quota usage |
+| 4B | Spatial aggregation and rendering |
+| 4C | Utility extraction |
+| 4D | Equipment history processing |
+| 4E | Replay pagination and browser memory |
+| 4F | Kill snapshot retrieval and interaction |
+| 4G | Cross-match death aggregation |
+| 5A–5G | Economy and player intelligence computation |
+| 6A–6D | OpenAI latency, generation and spending |
+| 7A–7E | Training, validation and inference |
+| 7F | Realtime versus polling |
+| 8C | Complete final workload and capacity |
+| 8F | Deployment and recovery |
+| 9E | Authorized judging-period resource observations |
+| 9F | Migration and post-migration resource use |
+
+## 8.6 Mandatory update after each sub-phase
+
+Record:
+
+- Applicable new measurements.
+- Baseline changes.
+- Performance regressions.
+- Remaining unmeasured requirements.
+- New optimization opportunities.
+- Sub-phase review status.
+
+When a sub-phase has no meaningful performance impact, record **No performance-sensitive implementation changes**.
+
+Never generate fabricated benchmark results to satisfy the documentation requirement.
+
+---
+
+# 9. Mandatory Sub-Phase Completion Workflow
+
+This workflow applies to every sub-phase from 0A through 9F.
+
+```text
+Read Current Project State
+           |
+Review Requirements and Dependencies
+           |
+Mark Sub-Phase IN_PROGRESS
+           |
+Implement Assigned Functionality
+           |
+Run Applicable Automated Tests
+           |
+Run Required Real-Data Verification
+           |
+Run Applicable Benchmarks
+           |
+Check Acceptance Criteria
+           |
+Update MASTER_PLAN.md
+           |
+Update AGENTS.md
+           |
+Update DECISIONS.md
+           |
+Update KNOWN_ISSUES.md
+           |
+Update BENCHMARKS.md
+           |
+Update PROGRESS.md
+           |
+Validate Six-File Consistency
+           |
+Mark Sub-Phase COMPLETED
+           |
+Record Next Development Action
+```
+
+## 9.1 Mandatory Definition of Done
+
+A sub-phase may be marked `COMPLETED` only after the applicable conditions are satisfied.
+
+### Implementation
+
+- [ ] Assigned functionality implemented.
+- [ ] Required interfaces available.
+- [ ] Required database changes implemented.
+- [ ] Required configuration documented.
+- [ ] Existing functionality preserved.
+- [ ] English-only requirements satisfied.
+
+### Verification
+
+- [ ] Relevant unit tests pass.
+- [ ] Relevant integration tests pass.
+- [ ] Required end-to-end scenarios pass.
+- [ ] Required real-data tests completed.
+- [ ] Applicable security checks pass.
+- [ ] Required benchmarks recorded.
+- [ ] Sub-phase acceptance criteria satisfied.
+
+### Persistent project management
+
+- [ ] `MASTER_PLAN.md` updated.
+- [ ] `AGENTS.md` updated.
+- [ ] `PROGRESS.md` updated.
+- [ ] `DECISIONS.md` updated.
+- [ ] `KNOWN_ISSUES.md` updated.
+- [ ] `BENCHMARKS.md` updated.
+- [ ] Requirement identifiers reconciled.
+- [ ] Related decisions and issues linked.
+- [ ] Next development action recorded.
+- [ ] Cross-file consistency verified.
+
+### Security
+
+- [ ] No provider credentials exposed.
+- [ ] No private environment values committed.
+- [ ] No restricted datasets committed.
+- [ ] No unauthorized infrastructure changes.
+- [ ] No unauthorized production deployment.
+
+A failed applicable acceptance test prevents the affected sub-phase from being represented as complete.
+
+Independent work may continue while an unrelated issue remains unresolved.
+
+---
+
+# 10. Automatic Documentation Consistency Checks
+
+## 10.1 Implementation responsibility
+
+Phase 0A will establish a lightweight automated project-management validator.
+
+The validator will operate locally and be reusable in automated repository checks.
+
+It will verify:
+
+- Existence of all six management files.
+- Required document sections.
+- Unique requirement identifiers.
+- Unique decision, issue and benchmark identifiers.
+- Valid phase and sub-phase identifiers.
+- All 58 sub-phases represented.
+- Correct completion totals.
+- Valid status transitions.
+- Valid cross-document references.
+- Matching latest handoff identifiers.
+- Required completion evidence.
+- Required benchmark references.
+- Missing or unresolved blockers.
+- Accidental credential exposure.
+
+## 10.2 Handoff identifiers
+
+Each completed work package receives a shared handoff identifier.
+
+Example identifiers:
+
+```text
+HANDOFF-0A-001
+HANDOFF-0B-001
+HANDOFF-0C-001
+HANDOFF-4F-001
+HANDOFF-4F-002
+```
+
+A reopened sub-phase receives a subsequent handoff identifier when corrected and verified.
+
+Every management file records the latest reviewed handoff.
+
+Detailed evidence remains in its responsible document. The other files link to that evidence.
+
+## 10.3 Failure recovery
+
+If development is interrupted during documentation updates:
+
+1. Preserve the last successfully implemented changes.
+2. Identify inconsistent management records.
+3. Verify the actual implementation state.
+4. Complete outstanding tests or checks.
+5. Reconcile all six files.
+6. Restore the correct completion state.
+7. Continue from the recorded next task.
+
+The validator must never overwrite actual implementation or silently mark incomplete functionality as finished.
+
+## 10.4 Requirement changes
+
+When the owner introduces a new requirement:
+
+1. Assign a stable requirement identifier.
+2. Record the change in `MASTER_PLAN.md`.
+3. Identify affected sub-phases.
+4. Review applicable architectural decisions.
+5. Update affected acceptance criteria.
+6. Reopen previously completed work when the change invalidates its verification.
+7. Update the other management files.
+8. Preserve previously completed unaffected work.
+
+This workflow requires no additional approval process for ordinary implementation decisions.
+
+---
+
+# 11. Locked Product Architecture
+
+The following architecture remains required throughout development.
+
+## 11.1 Technology stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Charts | Apache ECharts |
+| Tactical map | HTML Canvas |
+| Backend | Python 3.12, FastAPI |
+| Validation | Pydantic |
+| Database | PostgreSQL |
+| Database integration | SQLAlchemy, Psycopg |
+| Analytics | Python, Polars, DuckDB |
+| Compression | Streaming Zstandard |
+| Machine learning | Scikit-learn, LightGBM |
+| AI | Owner-managed OpenAI API |
+| Hosting | Vercel Hobby |
+| Hosted database | Supabase Free |
+| Background processing | PostgreSQL Job Queue |
+| Recovery | Supabase Cron and `pg_net` |
+| Internal dispatch protection | Vercel server configuration and Supabase Vault |
+| Notifications | Authenticated polling |
+| Optional notifications | Secure Supabase Realtime |
+| Testing | Pytest, Vitest, Playwright |
+| Development | JetBrains development tools |
+
+## 11.2 Data integrations
+
+Preserve:
+
+- Official GRID Starter GitHub repository.
+- GRID ability supplements.
+- GRID Open Access.
+- Valorant-API.
+- VCT Reference.
+- Chiro.
+- Cito API.
+- Authorized supplementary RIB.GG and THESPIKE.GG interfaces.
+- Available vods.space information.
+- YouTube Data API.
+- YouTube IFrame Player API.
+- OpenAI API.
+
+Adapters must remain scheduled even when ordinary credentials are temporarily unavailable.
+
+Existing restrictions concerning unauthorized acquisition and video recognition remain active.
+
+## 11.3 Credential architecture
+
+All hosted third-party credentials reside exclusively in Vercel server-side environment variables.
+
+Private local environment variables support development.
+
+The planned `.env.example` includes:
+
+```text
+DATABASE_URL
+DIRECT_DATABASE_URL
+GRID_API_KEY
+YOUTUBE_API_KEY
+OPENAI_API_KEY
+CITO_API_KEY
+GITHUB_TOKEN
+CHIRO_API_KEY
+SESSION_SECRET
+ACCESS_CODE_PEPPER
+ADMIN_ACCESS_HASH
+DISPATCH_SIGNING_SECRET
+SYNC_SIGNING_SECRET
+APP_BASE_URL
+APP_ENV
+LOCAL_DATA_DIR
+OPENAI_DEFAULT_MODEL
+OPENAI_GLOBAL_DAILY_BUDGET_USD
+OPENAI_PER_CODE_DAILY_BUDGET_USD
+```
+
+Provider-specific optional variables are included when required by their documented interfaces.
+
+Supabase Vault stores the internal database-dispatch signing material only.
+
+No third-party credentials are stored in the application database.
+
+Administrator Settings retain model selection, manual Model ID, connection tests, usage monitoring, spending limits, access-code management, cache configuration and resource management.
+
+## 11.4 Automatic acquisition and caching
+
+The indexer automatically discovers every available match and supplement through lightweight repository metadata.
+
+Detailed processing occurs when relevant matches or analytical modules are selected.
+
+| Configuration | Initial setting |
+|---|---:|
+| Compressed local cache | 1 GiB |
+| Processed local cache | 2 GiB |
+| Temporary cache | 256 MiB |
+| Concurrent downloads | 3 |
+| Processing concurrency | 2 |
+| Eviction trigger | 90% |
+| Eviction target | 75% |
+| Partial download retention | 24 hours |
+
+Downloads support Range resumption, ETags, size checks, content hashes, corruption recovery and source-version invalidation.
+
+Compatible analytical components share a streaming extraction pass.
+
+Supabase persists eligible compact results. Local execution automatically synchronizes changed eligible results through authenticated, schema-validated, incremental transfers.
+
+## 11.5 Source reliability
+
+| Request | Timeout | Additional retries |
+|---|---:|---:|
+| Metadata | 10 s | 2 |
+| Match details | 20 s | 2 |
+| Downloads | 60 s inactivity | 3 |
+| Game reference data | 10 s | 2 |
+| VOD metadata | 10 s | 1 |
+| OpenAI generation | 60 s | Controlled |
+
+Preserve exponential backoff, jitter, `Retry-After`, rate limiting, circuit breakers, request coalescing and sanitized failures.
+
+Initial refresh policy remains:
+
+- Current match information every 15 minutes.
+- Completed matches and rosters every 24 hours.
+- Game catalogs daily and on version changes.
+- VOD metadata every 24 hours within provider restrictions.
+- Historical analytical artifacts through source and algorithm versions.
+
+Official stable identities, verified structured events and patch-matched reference information take precedence for their respective fields.
+
+Unresolved conflicts preserve provenance and remain excluded from affected calculations.
+
+---
+
+# 12. Resource and Background Processing Requirements
+
+## 12.1 Monthly resource allocation
+
+| Resource | Planning allowance |
+|---|---:|
+| Monthly Active CPU | 14,400 seconds |
+| Operational CPU reserve | 4,320 seconds |
+| Advanced analysis CPU | 10,080 seconds |
+| Provisioned memory | 360 GB-hours |
+| Function invocations | 1,000,000 |
+| Vercel function memory | 2 GB |
+| Maximum Python bundle | 500 MB |
+| Fast data transfer | 100 GB |
+| Fast origin transfer | 10 GB |
+| Supabase database | 500 MB |
+| Supabase egress | 5 GB |
+| Supabase cached egress | 5 GB |
+
+Verify actual remaining account allocations during hosted testing against the published [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Function limits](https://vercel.com/docs/functions/limitations) and [Supabase Free](https://supabase.com/pricing) information.
+
+## 12.2 Capacity acceptance
+
+| Target | Uncached analyses/month | Average CPU allowance |
+|---|---:|---:|
+| Mandatory | 100 | 100.80 s |
+| Optimization | 500 | 20.16 s |
+| Stretch | 1,000 | 10.08 s |
+
+The mandatory target applies independently to 1, 3, 5 and 10 matches per team.
+
+Every workload must have its own benchmark record and capacity projection.
+
+The Resource Budget Manager tracks CPU, memory, execution duration, bandwidth, database growth, cache effectiveness, invocations and OpenAI expenditure.
+
+Resource protection levels remain 70%, 85% and 95%.
+
+Database warnings begin at 300 MB, eligible eviction begins at 350 MB and optional growth pauses at 400 MB.
+
+## 12.3 Durable execution requirements
+
+| Setting | Initial target |
+|---|---:|
+| Processing step | Under 60 seconds |
+| Checkpoint deadline | 45 seconds |
+| Dispatch function duration | 90 seconds |
+| Dispatch HTTP timeout | 75 seconds |
+| Peak memory | Below 1 GB |
+| Memory pressure | 850 MiB |
+| Lease duration | 150 seconds |
+| Heartbeat | 15 seconds |
+| Global concurrency | 2 |
+| Per-code concurrency | 1 |
+| Maximum attempts | 3 |
+| Cron recovery | Every minute |
+
+Preserve transactional claiming, expiring leases, fencing tokens, idempotent writes, retry backoff, cancellation, partial completion and automatic recovery.
+
+The database dispatcher invokes Vercel immediately for submitted work and uses independent Cron recovery only when eligible work exists.
+
+## 12.4 Notifications
+
+| Application state | Polling interval |
+|---|---:|
+| Visible active job | 5 seconds |
+| Long-running job | 15 seconds |
+| Background browser tab | 60 seconds |
+| No active job | Navigation, focus or notification access |
+| Browser closed | No polling |
+
+Persistent notifications and per-match updates remain available after reopening the application.
+
+---
+
+# 13. Functional and Analytical Requirements
+
+## 13.1 Global match selection
+
+Preserve:
+
+- Own-team and opponent-team selection.
+- Independent historical match samples.
+- Exact match and map selection.
+- Latest 1, 3, 5, 10 and custom N.
+- Latest Actual.
+- Latest Complete.
+- Independent module coverage.
+- Optional Shared Feature Presets.
+- Date, tournament, region, season and patch filters.
+- Map, player, agent, role and side filters.
+- Ability, equipment and composition filters.
+
+Default completeness requires eligible results, player statistics, round outcomes, kills and economic coverage.
+
+Specialized presets cover tactical maps, utility, Operator, economy, replay, kill moments, death analysis and VOD indexing.
+
+Initial search examines up to `2 × N` uncached candidates per team and module.
+
+Expand Search resumes the previous cursor with an additional `2 × N` candidates, 64 MiB download allowance, 180 seconds processing, ten minutes elapsed and 128 MiB additional local storage.
+
+## 13.2 Analytical methodology
+
+Retain deterministic definitions for:
+
+| Metric | Calculation |
+|---|---|
+| Series, map and round win rate | Wins divided by applicable completed units |
+| Attack and defense win rate | Side-specific wins divided by eligible side rounds |
+| K/D | Kills divided by deaths |
+| KPR and DPR | Kills or deaths divided by participating rounds |
+| ADR | Verified damage divided by eligible covered rounds |
+| Survival | Survived rounds divided by participating rounds |
+| KAST | Unique qualifying rounds divided by eligible rounds |
+| Opening duel success | Opening duels won divided by opening duels participated |
+| Opening participation | Opening participations divided by eligible rounds |
+| Clutch conversion | Won clutch situations divided by eligible clutch situations |
+| Advantage conversion | Converted rounds divided by verified advantage situations |
+| Utility usage | Verified casts divided by eligible agent rounds |
+| Utility conversion | Attributed outcomes divided by eligible casts |
+| Equipment possession | Unique possession rounds divided by covered rounds |
+| Economic efficiency | Round wins per 10,000 verified credits spent |
+| Buy strategy performance | Won classified rounds divided by eligible classified rounds |
+| Trade rate | Qualifying traded deaths divided by eligible deaths |
+| Agent pick rate | Eligible selections divided by relevant team-map selections |
+| Coverage | Eligible observed units divided by requested applicable units |
+
+Multi-match calculations aggregate underlying numerators and denominators.
+
+Unknown denominators produce `Insufficient Data`.
+
+Professional player percentiles use role-adjusted comparable cohorts and midrank scoring with at least 30 comparable players.
+
+Tactical diversity uses normalized Shannon entropy where applicable.
+
+## 13.3 Tactical analysis and replay
+
+Preserve:
+
+- Calibrated patch-specific maps.
+- Time-normalized heatmaps.
+- Verified positional samples.
+- Dashed trajectories.
+- Utility usage and recurrence.
+- In-game equipment possession history.
+- Complete 2D replay.
+- Major event timeline.
+- Every available kill and death.
+- Ten-player representation.
+- Hover tooltips and detailed inspection.
+- Health, armor, equipment, abilities and available movement.
+- Before-and-after event inspection.
+- Synchronized map, timeline and player states.
+- Individual and recurring death analysis.
+
+| Replay requirement | Value |
+|---|---|
+| Major-event page | 100 events |
+| Default kill window | 10 seconds before and after |
+| Incremental extension | 5 seconds |
+| Response target | 512 KiB |
+| Nearby verified observation | Up to 1 second |
+| Faded uncertain observation | Above 1 through 3 seconds |
+| Unknown event-time position | Above 3 seconds |
+| Qualifying trade window | 5 seconds |
+| Initial isolation threshold | 15 in-game meters |
+| Initial recurring-pattern threshold | 3 occurrences across at least 2 series |
+
+Preserve signed observation differences, incomplete-state reporting, stable event order, bounded browser memory and cancellation of obsolete replay requests.
+
+## 13.4 Economy and performance intelligence
+
+Preserve team and individual:
+
+- Credit balances.
+- Spending patterns.
+- Purchasing histories.
+- Equipment, armor and ability preferences.
+- Buy strategies.
+- Economic recovery.
+- Purchasing coordination.
+- Equipment efficiency.
+- Opponent purchase tendencies.
+- Budget-constrained in-game recommendations.
+- Strengths and weaknesses.
+- Tactical diversity and predictability.
+- Clutch, teamwork, consistency and survival.
+- Radar charts and professional benchmarks.
+- Player and team comparisons.
+- Agent composition analysis.
+
+The initial economy classifier preserves Full Buy conditions for at least four eligible players, Eco investment up to 20% of reference cost and Force Buy investment of at least 70% of available credits below full-buy conditions.
+
+Half Buy represents other sufficiently observed partial investment rounds. Pistol, overtime and unknown rounds remain separately classified.
+
+## 13.5 AI interpretation and prediction
+
+Preserve:
+
+- Owner-managed OpenAI service.
+- Dynamic model discovery.
+- Manual Model ID.
+- Connection testing.
+- Explicit generation.
+- Optional administrator-authorized automation.
+- Global and per-code spending limits.
+- Atomic cost reservations.
+- Deduplication and evidence-versioned caching.
+- Emergency shutdown.
+- Team and player reports.
+- Death explanations.
+- Map-specific counter-strategies.
+- Attack and defense recommendations.
+- In-game economic recommendations.
+- Individual opponent vulnerabilities.
+- Risks, limitations and navigable evidence.
+
+Paid generation remains disabled until positive owner-configured spending limits exist.
+
+Initial limits remain two concurrent global generations, one per code, ten generated requests per code per day and 2,000 maximum output tokens.
+
+Ordinary navigation, hover, clicks and replay operations cannot generate paid requests.
+
+## 13.6 Statistical models
+
+Preserve:
+
+- Professional benchmarks.
+- Round Win Probability.
+- Round Swing.
+- Economy forecasting.
+- Opponent purchase prediction.
+- Map and match forecasts.
+- Style clustering and evolution.
+- Composition modeling.
+- Advanced mistake detection.
+- Highlight ranking.
+
+Initial probability-model validation requires chronological, series-grouped 70/15/15 separation, at least 200 independent series, at least 1,000 eligible observations, improvement over applicable baselines in log loss and Brier score, expected calibration error at most 0.05 and subgroup evaluation.
+
+Failed validation results remain documented in `BENCHMARKS.md` and `KNOWN_ISSUES.md`.
+
+Unvalidated predictions cannot appear as production analytical conclusions.
+
+---
+
+# 14. Database, API and Frontend Contracts
+
+## 14.1 Database domains
+
+Preserve all previously planned PostgreSQL domains.
+
+| Domain | Principal entities |
+|---|---|
+| Identity | Teams, players, aliases, rosters |
+| Competition | Tournaments, series, maps, rounds, participants |
+| Provenance | Sources, versions, conflicts, evidence |
+| Indexing | Manifests, files, coverage and search cursors |
+| Cache | Local cache records, analytical cache and dependencies |
+| Synchronization | Outbox, records and errors |
+| Authentication | Codes, sessions, administrator sessions and audit records |
+| Background jobs | Jobs, steps, attempts, checkpoints and leases |
+| Processing | Batches, component dependencies and dispatch requests |
+| Resources | Usage, reservations and monthly budgets |
+| Notifications | Notification history and cursors |
+| Selection | Frozen scopes, selected matches and exclusions |
+| Statistics | Player, team, map and round statistics |
+| Tactical | Spatial aggregates, utility observations and equipment history |
+| Replay | Event indexes, observation windows and kill moments |
+| Death analysis | Death observations, trades and recurring patterns |
+| Economy | Credit states, purchases, transfers and buy strategies |
+| Performance | Profiles, radar metrics, findings and trends |
+| Composition | Agent statistics and recommendations |
+| VOD | Videos, verified time indexes and highlights |
+| AI | Settings, requests, cost reservations, usage and reports |
+| Models | Training runs, validation results and prediction versions |
+
+Management documents remain repository-based. They do not require additional hosted database infrastructure.
+
+## 14.2 API contracts
+
+All application endpoints use `/api/v1`.
+
+Preserve the following endpoint groups:
+
+- Authentication, sessions and access-code administration.
+- Administrator resource, cache and AI settings.
+- Provider connection status and backend connection tests.
+- Team, roster, player and match discovery.
+- Scope resolution and bounded expansion.
+- Overview, team, player and radar analytics.
+- Heatmaps, utility and Operator history.
+- Economy and equipment recommendations.
+- Strengths, weaknesses and opponent intelligence.
+- Agent compositions.
+- VOD discovery, playback references and highlights.
+- Evidence retrieval.
+- AI reports and death explanations.
+- Statistical forecasts.
+- Background processing and notifications.
+
+Required operational endpoints include:
+
+| Method | Endpoint |
+|---|---|
+| GET | `/matches/{id}/events` |
+| GET | `/matches/{id}/replay` |
+| GET | `/kills/{id}/snapshot` |
+| GET | `/deaths/{id}/analysis` |
+| GET | `/players/{id}/death-patterns` |
+| POST | `/scopes/resolve` |
+| POST | `/scopes/{id}/expand` |
+| POST | `/jobs` |
+| GET | `/jobs/updates` |
+| POST | `/jobs/{id}/cancel` |
+| POST | `/jobs/{id}/retry` |
+| GET | `/notifications` |
+| POST | `/internal/jobs/dispatch` |
+| POST | `/internal/sync/results` |
+| GET | `/admin/resources` |
+| GET / PATCH | `/admin/cache` |
+| GET / PATCH | `/admin/ai/settings` |
+| GET | `/admin/ai/models` |
+| GET | `/admin/ai/usage` |
+| POST | `/reports/generate` |
+| POST | `/deaths/{id}/explain` |
+
+No provider credential management endpoints will be created.
+
+## 14.3 Frontend navigation
+
+```text
+Access Code Login
+    |
+    +-- Overview
+    +-- Team Intelligence
+    +-- Player Intelligence
+    +-- Tactical Map
+    |      +-- Heatmaps
+    |      +-- Utility Analysis
+    |      +-- Operator Profiler
+    +-- Match Center
+    |      +-- Match Replay
+    |      +-- Major Events
+    |      +-- Kill Moments
+    |      +-- Death Analysis
+    +-- VOD & Highlights
+    +-- Economy
+    +-- Agent Composition
+    +-- Opponent Intelligence
+    +-- AI Reports
+    +-- Data Center
+    +-- Analysis Manager
+    +-- Notifications
+    +-- Administrator Settings
+```
+
+Basic and advanced analytical outputs share the same interface and global selection context.
+
+---
+
+# 15. Complete 58-Sub-Phase Implementation Roadmap
+
+Every sub-phase below inherits the mandatory six-file update workflow and Definition of Done.
+
+The implementation remains organized into ten phases.
+
+| Phase | Target | Sub-phases |
+|---|---|---:|
+| 0 — Feasibility and vertical slice | Dec 12–17 | 5 |
+| 1 — Data infrastructure | Dec 17–19 | 6 |
+| 2 — Security and durable jobs | Dec 19–22 | 6 |
+| 3 — Dashboard and filters | Dec 22–25 | 5 |
+| 4 — Tactical replay | Dec 25–29 | 7 |
+| 5 — Economy and performance | Dec 29–31 | 7 |
+| 6 — OpenAI integration | Jan 1–4 | 4 |
+| 7 — Advanced analytics | Jan 4–6 | 6 |
+| 8 — Integration and optimization | Jan 6–9 | 6 |
+| 9 — Submission and transition | Jan 9 onward | 6 |
+| **Total** | | **58** |
+
+Dates remain development targets. Actual progress must be recorded through verified completion.
+
+---
+
+## Phase 0 — Feasibility and Vertical Slice
+
+**Priority:** P0
+
+### 0A — Local project foundation
+
+**Objectives**
+
+Establish a reproducible development environment and persistent project memory before substantial application development.
+
+**Implementation tasks**
+
+- Create all six project-management files.
+- Consolidate the complete approved roadmap into `MASTER_PLAN.md`.
+- Establish persistent Codex instructions.
+- Register all 58 sub-phases.
+- Establish requirement identifiers.
+- Initialize architectural decision records.
+- Register outstanding verification items.
+- Initialize the benchmark history.
+- Implement management-document consistency validation.
+- Initialize React, FastAPI and shared Python packages.
+- Configure native PostgreSQL and migrations.
+- Configure isolated dependencies.
+- Create `.env.example`.
+- Configure Git and deployment exclusions.
+- Establish sanitized logging and resource instrumentation.
+- Establish local startup and shutdown procedures.
+- Begin genuine JetBrains usage records.
+
+**Dependencies:** Existing development workspace.
+
+**Required APIs and configuration:** Python 3.12, Node.js, npm, `uv`, native PostgreSQL. No paid provider required.
+
+**Deliverables:** Six management files, validator, application skeleton, initial migration, environment template and development instructions.
+
+**Testing requirements**
+
+- Validate all 58 sub-phase identifiers.
+- Validate document references and progress totals.
+- Simulate an interrupted documentation update.
+- Verify clean application startup.
+- Inspect Git exclusions.
+- Verify optional credentials can be absent.
+- Test secret redaction and database migrations.
+
+**Acceptance criteria**
+
+- All six files exist and contain their required sections.
+- The canonical master plan retains all active requirements.
+- The progress tracker accurately records the initial state.
+- A new Codex session can identify the next action from the repository.
+- Local frontend and backend operate.
+- Resource instrumentation records actual measurements.
+- No private credentials or restricted datasets enter the repository.
+
+**Manual actions required:** Supply private local configuration when authenticated testing becomes necessary.
+
+**Risks:** Inconsistent historical specifications, dependency incompatibility and documentation drift.
+
+### 0B–0E
+
+| ID and objective | Dependencies and external configuration | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **0B — Automatic acquisition** | 0A, GitHub, GRID Starter | Build manifest discovery, lightweight indexing, stable identities, bounded search, selective downloads, resumption, integrity and eviction | Test Cloud9, Sentinels, Cloud9 GC and SEN Otters. Verify automatic retrieval, cache reuse and corruption recovery without full acquisition | Optional GitHub token. Risks include rate limits and changing manifests |
+| **0C — Shared analytical processing** | 0A–0B, local PostgreSQL | Build streaming decompression, event normalization, state reconstruction, shared extractors, checkpoints and initial match-to-event UI | Compare independent and shared passes. Verify real results, economy, utility, positions and pre/post-kill states | None. Risks include partial states and sequence resets |
+| **0D — Early serverless compatibility test** | 0A–0C, Vercel preview, Supabase Free, Cron, Vault and `pg_net` | Implement minimal secure hosted job submission, immediate dispatch, recovery, claims, compact results, polling and replay-window retrieval | Close browser, interrupt work, recover expired leases, test concurrent requests and measure actual hosted execution | Provide development resources and private configuration. Risks include preview protection and package limits |
+| **0E — Capacity validation** | 0C–0D, real workloads and hosted usage measurements | Build repeatable paired benchmarks, cache comparisons, incremental processing, recovery, polling, replay, optional AI measurements and capacity projections | Independently evaluate 1/3/5/10 workloads. Record measured and projected results separately and optimize failing workloads | Provider keys when required. Risks include quota consumption and incomplete historical coverage |
+
+### Phase 0 real-data benchmark matrix
+
+| Team comparison | Requested N | Distinct historical series | Preliminary compressed transfer |
+|---|---:|---:|---:|
+| Cloud9 vs. Sentinels | 1 | 2 | 3.66 MiB |
+| Cloud9 vs. Sentinels | 3 | 5 | 7.59 MiB |
+| Cloud9 vs. Sentinels | 5 | 9 | 12.58 MiB |
+| Cloud9 vs. Sentinels | 10 | 18 | 22.26 MiB |
+| Cloud9 GC vs. SEN Otters | 1 | 2 | 2.93 MiB |
+| Cloud9 GC vs. SEN Otters | 3 | 5 | 6.48 MiB |
+| Cloud9 GC vs. SEN Otters | 5 | 9 | 9.91 MiB |
+| Cloud9 GC vs. SEN Otters | 10 | 18 | 19.61 MiB |
+
+These estimates originate from the previously inspected repository snapshot.
+
+The Cloud9 GC ten-match request contains nine available historical series and must remain visibly recorded as 9/10.
+
+The Phase 0 benchmark record must include cold, warm, incremental, concurrent, interrupted, replay and deployment scenarios.
+
+**Phase completion gate:** A working real-data vertical slice, verified acquisition, initial hosted processing, capacity evidence and five reconciled development handoffs.
+
+---
+
+## Phase 1 — Data Infrastructure
+
+**Priority:** P0, with P1/P2 provider foundations
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **1A — Complete automatic indexing** | 0B–0C, GitHub | Harden metadata indexes, source revisions, aliases, roster history and supplement associations | Test changed, removed and added records. Every discoverable series receives stable indexing | None. Handle repository schema changes |
+| **1B — Current and supplementary integrations** | 0D, 1A, all planned providers | Implement GRID Open Access, Valorant-API, Chiro, VCT Reference, Cito and available supplementary adapters, refresh policies and provider health | Test live requests when configured, missing keys, rate limits, timeouts and schema changes | Supply ordinary keys. Record unavailable provider capabilities |
+| **1C — Identity, fusion and provenance** | 1A–1B | Implement canonical IDs, aliases, match associations, conflict resolution, deduplication and evidence records | Verify ambiguous identities remain separate and conflicts cannot silently alter metrics | None. Avoid false identity matches |
+| **1D — Dependency and cache management** | 0C, 1C | Implement reusable components, cache dependencies, processing coalescing, invalidation and capacity controls | Three-to-five expansion reuses prior work. Algorithm changes invalidate only dependent outputs | None. Prevent stale cache reuse |
+| **1E — Automatic synchronization** | 0D, 1C–1D, Supabase | Implement authenticated outbox, compact payload schemas, hashing, transactional upserts, retries and expiration | Verify offline recovery, duplicate suppression, interrupted transfers and rejected invalid payloads | Configure internal synchronization value once. Control database growth |
+| **1F — Coverage and sample resolution** | 1A–1E | Implement Latest Actual, Latest Complete, feature presets, independent samples, frozen scopes and bounded expansion | Verify missing features, unavailable supplements, historical dates and incomplete ten-match coverage | None. Prevent excessive candidate processing |
+
+**Phase completion gate:** Automatic historical and current discovery, dependency-aware caching, source attribution, independent analytical coverage and synchronization operate without manual historical preparation.
+
+---
+
+## Phase 2 — Security and Durable Background Jobs
+
+**Priority:** P0
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **2A — Authentication** | 0A, 0D, PostgreSQL | Implement random access codes, keyed hashes, separate administrators, secure sessions, expiration, revocation, rate limits and CSRF protection | Verify revoked codes, session expiry and cross-code isolation. Visitors require only their access codes | Configure administrator authentication. Protect session confidentiality |
+| **2B — Credential isolation** | 0A, 2A, server environments | Centralize provider clients, environment loading, log redaction, private schemas and RLS | Inspect browser, bundle, source maps, database, responses and logs. Zero provider credential exposure | Supply keys exclusively through approved environments |
+| **2C — Durable job execution** | 1D, 1F, 2A | Implement frozen scopes, transactional claims, logical checkpoints, retries, cancellation, leases, fencing and partial results | Terminate workers and submit duplicates. Committed results remain consistent | None. Guard stale workers and duplicate processing |
+| **2D — Cron and dispatch** | 0D, 2B–2C | Implement signed dispatch, immediate execution, one-minute recovery, distinct dispatch identifiers and bounded continuation | Reject replayed requests. Idle queues create no unnecessary Vercel invocation | Maintain internal signing configuration. Handle secret mismatch |
+| **2E — Resource Budget Manager** | 0E, 2C–2D | Implement usage estimates, reservations, reconciliation, monthly budgets, rollover and protection levels | Concurrent reservations cannot allocate the same remaining capacity | None. Reconcile application and provider measurements |
+| **2F — Polling and notifications** | 2A, 2C–2E | Implement change cursors, adaptive polling, completion popups, history and targeted refresh | Verify browser closure, reconnection, multiple tabs and per-match completion | None. Monitor invocation overhead |
+
+Initial visitor sessions use 30-minute idle and eight-hour absolute expiration. Administrator sessions use 15-minute idle and one-hour absolute expiration.
+
+Access codes use at least 128 bits of cryptographic randomness.
+
+**Phase completion gate:** Secure access-code-only operation, server-side provider credentials, durable processing, independent recovery and authenticated notifications.
+
+---
+
+## Phase 3 — Dashboard and Filters
+
+**Priority:** P0
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **3A — Application shell** | 2A, 2F | Build navigation, responsive layouts, component library, loading states and accessible controls | Verify routes, keyboard navigation, smaller screens and session expiry | None. Avoid overcrowding |
+| **3B — Global selection** | 1F, 3A | Build Team Explorer, independent samples, every global filter, coverage presets and search expansion | Verify frozen jobs survive filter changes and samples remain visible | None. Prevent hidden scope changes |
+| **3C — Basic dashboard** | 0C, 1C–1F, 3B | Implement weighted statistics, map and side outcomes, player summaries, radar foundations, head-to-head results and comparison cards | Verify single and multi-match calculations. Coaches can understand useful differences within the first minute | None. Preserve efficient initial loading |
+| **3D — Data Center and Analysis Manager** | 1F, 2C–2F, 3A | Display coverage, progress, cache reuse, synchronization, search exclusions, retries and advanced-analysis controls | Verify cancellation, partial completion and progressive updates without page reload | None. Keep availability and processing statuses separate |
+| **3E — Independent VOD playback** | 1B–1C, 3B, YouTube APIs | Implement automatic official video discovery, verification, embedded playback, existing time indexes, optional link correction and initial highlights | Verify missing videos, incorrect associations, unavailable timestamps and missing keys | Supply YouTube key. Handle embedding and quota limits |
+
+**Phase completion gate:** Coaches can select two teams, inspect their historical samples, view basic analytics, launch advanced analysis and independently play available VODs.
+
+---
+
+## Phase 4 — Tactical Replay and Death Intelligence
+
+**Priority:** P0
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **4A — Coordinate calibration** | 1B–1C, 3A, Valorant-API | Build patch-specific map assets, coordinate transforms, origin verification, zoom and pan | Validate reference points and source-specific calibration. Reject invalid overlays | None. Historical map versions may differ |
+| **4B — Heatmaps and trajectories** | 4A, 1D | Build time-normalized team/player density layers, observations, openings, kills, deaths, utility, objectives and dashed movement | Test sampling density, gaps, discontinuities and round changes. No invented path | None. Prevent sampling bias |
+| **4C — Utility Analysis** | 0C, 4A–4B, GRID supplements | Implement ability identity matching, category grouping, timing, frequency, verified locations, coordination and recurrence | Verify duplicate casts, missing positions and cast-versus-placement evidence | None. Preserve unavailable landing-location information |
+| **4D — Operator Profiler** | 0C, 4A–4B | Track structured in-game possession, acquisition, transfers, carriers, retention, map, side, round phase and economic context | Verify multiple carriers, pickups, transfers and incomplete inventories. Count unique possession rounds | None. Separate possession and purchasing evidence |
+| **4E — Interactive 2D replay** | 0D, 4A–4B | Implement progressive loading, playback, seeking, speed, round navigation, state synchronization and bounded prefetch | Test dense windows, fast seeks, different maps and hosted memory. Preserve complete local and hosted controls | None. Optimize large payloads |
+| **4F — Kill Moment Analysis** | 4E | Implement timeline navigation, ten-player states, killer/victim distinctions, signed observation differences, tooltips and click panels | Verify every available kill, unknown positions and synchronized ±10-second windows. No paid navigation requests | None. Prevent future-state leakage |
+| **4G — Death Analysis** | 4C–4F | Determine evidence-supported isolation, trade outcomes, numerical differences, health, equipment, utility, movement and recurring patterns | Verify actual and potential trades, insufficient evidence and repeated cross-match findings | None. Avoid unsupported causal explanations |
+
+**Phase completion gate:** Complete structured tactical visualization, interactive replay, kill inspection, individual death findings and recurring cross-match analysis.
+
+---
+
+## Phase 5 — Economy and Performance Intelligence
+
+**Priority:** P0 and P1
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **5A — Economy reconstruction** | 0C, 1C, 4D | Build credit, spending, inventory, ability, armor, transfer and retained-equipment timelines | Verify historical prices, missing transactions and unexplained credit differences | None. Avoid inferring unsupported purchases |
+| **5B — Buy strategy analytics** | 5A | Classify purchases, calculate strategy outcomes, coordination, efficiency, loss recovery and historical tendencies | Test pistol, overtime, mixed buys and incomplete recovery windows | None. Version classification thresholds |
+| **5C — Equipment recommendations** | 5A–5B, 4C–4D | Implement deterministic constrained in-game alternatives using budget, map, agent, role, inventory, opponent and historical results | Every proposed alternative respects applicable game rules and budgets | None. Control search complexity |
+| **5D — Player Intelligence** | 3C, 4C–4G, 5A–5B | Build radar charts, role benchmarks, trends, agent preferences, survival, clutch and equipment efficiency | Test zero deaths, sparse cohorts, incomplete damage and unequal samples | None. Avoid fabricated percentiles |
+| **5E — Strengths and weaknesses** | 4G, 5B–5D | Evaluate every eligible player and both teams across all required tactical and performance dimensions | Verify positive, negative, mixed and insufficient findings with linked evidence | None. Avoid overinterpretation |
+| **5F — Opponent Intelligence** | 3C, 5D–5E | Implement own-team scouting, independent opponent samples, head-to-head comparisons, style and behavioral differences | Test different roster eras, unequal samples and no direct encounters | None. Preserve historical context |
+| **5G — Agent Composition** | 1B, 5D–5F | Implement pick rates, non-mirror results, player preferences, compositions and historical alternatives | Verify patch differences, unavailable agents and sparse composition samples | None. Suppress unsupported win rates |
+
+**Phase completion gate:** Independent player and team intelligence, economy timelines, feasible in-game recommendations, comparison dashboards and composition analysis.
+
+---
+
+## Phase 6 — Owner-Managed OpenAI Integration
+
+**Priority:** P0
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **6A — OpenAI service and Settings** | 2A–2B, 3A, OpenAI API | Implement backend client, model discovery, manual Model ID, connection testing and emergency shutdown | Test missing key, unavailable model and unsupported capabilities. No API credential fields | Supply OpenAI key through server environments |
+| **6B — Spending control** | 2E, 6A | Implement atomic spending reservations, token limits, request limits, daily budgets, reconciliation and deduplication | Verify concurrent requests, exhausted budgets and ambiguous provider timeouts | Configure monetary spending limits. Avoid duplicate billing |
+| **6C — Evidence-based reports** | 5E–5G, 6A–6B | Build structured evidence packages, validated citations, team reports, player reports, style summaries and cached findings | Reject unsupported values and invalid evidence identifiers | None. Limit unnecessary token usage |
+| **6D — Counter-strategy and death explanations** | 4G, 5C–5G, 6C | Generate matchup recommendations, opponent vulnerabilities, own-team strengths, map and side strategies, economic conclusions and risks | Verify every conclusion links to evidence and ordinary navigation produces zero paid requests | None. Preserve uncertainty |
+
+**Phase completion gate:** Users can explicitly generate and revisit evidence-based reports through the owner-managed account without entering credentials.
+
+---
+
+## Phase 7 — Advanced Analytics and Statistical Models
+
+**Priority:** P1 and P2
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **7A — Historical benchmark infrastructure** | 1B–1D, 5D, eligible statistical sources | Build source-quality flags, reproducible cohorts, historical snapshots, feature extraction, training manifests and model registry | Verify deduplication, missing observations and chronological separation | Supply ordinary supplementary credentials where required |
+| **7B — Round Win Probability** | 7A, 4E, 5A | Train baselines, evaluate eligible stronger models and calculate Round Swing | Verify calibration, chronological holdout and outcome leakage prevention | None. Withhold unvalidated estimates |
+| **7C — Economy forecasting** | 5A–5C, 7A | Build conditional frequencies, purchase classification prediction, recovery forecasting and statistical ranking | Verify imbalanced categories, patch changes and sparse purchases | None. Preserve confidence information |
+| **7D — Style and outcome modeling** | 5F–5G, 7A | Implement style evolution, previous-season comparison, clustering, match/map forecasts and composition ranking | Test roster changes, cluster stability and unseen teams | None. Prevent historical overfitting |
+| **7E — Advanced pattern detection** | 4G, 5E, 7B–7D | Build event significance, clutch and multi-kill collections, trend changes, recurring mistake detection and highlight ranking | Verify unavailable models and missing video timestamps preserve structured navigation | None. Separate significance from causal claims |
+| **7F — Optional secure Realtime** | 2F | Evaluate backend-controlled secure notifications and compare with polling | Verify isolation, revocation, reconnect and resource usage. Retain polling fallback | None. Prevent credential exposure |
+
+**Phase completion gate:** Eligible statistical models have reproducible training and evaluation evidence, with unsupported outcomes clearly documented.
+
+---
+
+## Phase 8 — Integration and Optimization
+
+**Priority:** P0
+
+| ID and objective | Dependencies and APIs | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **8A — Functional integration** | Phases 1–7 | Verify complete user journeys, independent samples, evidence navigation and synchronized components | Every planned module is reachable and respects its scope | Supply outstanding ordinary keys for live testing |
+| **8B — Security audit** | 2A–2B, 6A–6B, 8A | Inspect credentials, sessions, RLS, frontend, logs, repository history and internal endpoints | Zero provider credential exposure. Removing one key affects only its integration | None. Inspect accidental build-time secret inclusion |
+| **8C — Full capacity verification** | 8A–8B | Repeat all real workloads with completed features, replay, economy, AI overhead and concurrency | Independently verify 100 monthly uncached workloads at each size within free-tier limits | None. Optimize and retest measured bottlenecks |
+| **8D — Analytical correctness** | 4A–7E | Audit formulas, timestamps, uncertainty, economics, benchmarks, evidence and model outputs | Every reported numerical metric is reproducible from eligible evidence | None. Resolve contradictory definitions |
+| **8E — Production source review** | 1B–1E, 6C, 7A | Confirm source handling, audience display, retention, cloud storage, AI processing and repository exclusions | Confirmed restrictions apply to relevant operations. Preserve all implemented features | None. No special GRID requests |
+| **8F — Deployment rehearsal** | 8A–8E | Rehearse installation, migration, preview deployment, recovery, rollback and management-document consistency | Reproducible clean deployment and rollback. All six management files match actual release status | None. Preserve compatible migrations |
+
+Final performance targets remain:
+
+| Measurement | Acceptance target |
+|---|---:|
+| Cached dashboard p95 | Under 2 seconds |
+| Cached search p95 | Under 500 ms |
+| Cached kill snapshot p95 | Under 500 ms |
+| Hover response | Under 100 ms |
+| Job acknowledgment | Under 1 second |
+| Processing step | Under 60 seconds |
+| Processing memory | Below 1 GB |
+| Replay page | At most 512 KiB target |
+| Preferred Python bundle | Below 200 MB |
+| Required CPU capacity | 100 at each workload size |
+
+**Phase completion gate:** Functional, security, analytical, deployment, documentation and resource verification complete with reproducible evidence.
+
+---
+
+## Phase 9 — Submission and Post-Hackathon Transition
+
+**Priority:** P0
+
+| ID and objective | Dependencies and external configuration | Tasks and deliverables | Testing and acceptance | Owner action and risks |
+|---|---|---|---|---|
+| **9A — Complete English documentation** | Completed technical phases | Prepare setup, environment, migrations, Cron, Vault, API, methodology, testing, synchronization, troubleshooting and the six management documents | Verify clean installation and comprehensive documentation consistency | None. Prevent documentation drift |
+| **9B — JetBrains and methodology records** | 0A onward | Consolidate genuine IDE use, profiling, debugging, sanitized screenshots and methodology | Verify actual work supports the recorded claims and no restricted information appears | Supply owner-held genuine records where applicable |
+| **9C — Approved production release** | 8F, 9A–9B | Prepare public original-source repository, appropriate license, production deployment, judge codes and release documentation | Clean clone, hosted smoke tests, artifact review and judge access verification | Explicit production and publication authorization required |
+| **9D — Demonstration and submission** | 9A–9C | Produce English video under three minutes, Devpost description, methodology and working links | Demonstrate genuine tactical evidence and validate all links | Complete or expressly authorize publication and submission |
+| **9E — Judging operations** | 9C–9D | Maintain judge access, monitor resources, resolve outages and preserve operational records | Verify judge access and background processing throughout judging | Maintain provider configuration and spending limits |
+| **9F — Post-hackathon migration** | 9E, applicable data-use expiration | Invalidate expired source dependencies, migrate eligible records, rebuild applicable indexes and models and finalize documentation | Verify continuing operation without expired data and reconcile all 58 completion records | No special GRID application required |
+
+Submission materials must satisfy the [official hackathon rules](https://cloud9.devpost.com/rules) and [Category 1 requirements](https://cloud9.devpost.com/details/submission-specifics).
+
+The final demonstration should present genuine Cloud9 scouting evidence, utility analysis, equipment tendencies, interactive replay, economy intelligence and counter-strategy recommendations.
+
+Judging is scheduled for January 27 through February 3, 2027.
+
+The post-hackathon transition must account for the applicable [GRID Starter data license](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md).
+
+**Phase completion gate:** Approved release, required submission materials, maintained judge access and documented continuing-operation migration.
+
+---
+
+# 16. Continuous Verification and Regression Management
+
+## 16.1 Automated test layers
+
+Preserve:
+
+- Unit tests.
+- Parser tests.
+- Provider contract tests.
+- PostgreSQL migration and transaction tests.
+- Row Level Security tests.
+- Integration tests.
+- API tests.
+- Frontend component tests.
+- End-to-end browser tests.
+- Security tests.
+- Performance tests.
+- Recovery tests.
+- Statistical validation tests.
+- AI evidence and spending tests.
+- Deployment tests.
+
+Revision 4.2 adds:
+
+- Management-document structure tests.
+- Requirement traceability tests.
+- Progress calculation tests.
+- Cross-document reference tests.
+- Completion evidence tests.
+- Interrupted handoff recovery tests.
+- Documentation credential-exposure tests.
+
+## 16.2 Mandatory end-to-end scenarios
+
+| ID | Scenario |
+|---|---|
+| E2E-01 | Judge access through access code only |
+| E2E-02 | Independent Cloud9 and Sentinels samples |
+| E2E-03 | Honest Cloud9 GC nine-of-ten coverage |
+| E2E-04 | Latest Actual and Latest Complete differences |
+| E2E-05 | Incremental three-to-five expansion |
+| E2E-06 | Utility evidence navigation |
+| E2E-07 | Operator history inspection |
+| E2E-08 | Kill navigation to match, map, round and timestamp |
+| E2E-09 | Ten-player inspection |
+| E2E-10 | Synchronized before-and-after replay |
+| E2E-11 | Zero paid hover and click requests |
+| E2E-12 | Individual death analysis |
+| E2E-13 | Recurring death patterns |
+| E2E-14 | Weighted economy statistics |
+| E2E-15 | Budget-constrained equipment alternatives |
+| E2E-16 | Browser-independent advanced processing |
+| E2E-17 | Worker interruption recovery |
+| E2E-18 | Shared eligible cache across codes |
+| E2E-19 | Immutable active-job selection |
+| E2E-20 | Cached AI report reuse |
+| E2E-21 | AI budget exhaustion |
+| E2E-22 | Missing individual provider key |
+| E2E-23 | Immediate access-code revocation |
+| E2E-24 | Provider credential isolation |
+| E2E-25 | Interrupted synchronization recovery |
+| E2E-26 | VOD playback without telemetry |
+| E2E-27 | Structured analytics without a VOD |
+| E2E-28 | Expired source invalidation |
+| E2E-29 | Independent four-size capacity validation |
+| E2E-30 | Hosted and local feature parity |
+| E2E-31 | New Codex session resumes from documented progress |
+| E2E-32 | Interrupted six-file handoff is detected |
+| E2E-33 | Incorrect completion totals are rejected |
+| E2E-34 | Missing requirement references are identified |
+| E2E-35 | Previously completed functionality is correctly reopened after regression |
+
+## 16.3 Regression handling
+
+When a previously completed feature fails:
+
+1. Create a corresponding issue record.
+2. Identify affected requirements and sub-phases.
+3. Mark affected completed work `REOPENED` when its acceptance criteria are invalidated.
+4. Preserve original verification history.
+5. Implement the correction.
+6. Add a regression test.
+7. Repeat applicable benchmarks.
+8. Reconcile all six files.
+9. Restore completion status after verification.
+
+Historical test results remain preserved alongside corrected results.
+
+---
+
+# 17. Mandatory Development Session Summary
+
+After every implementation session, Codex will provide an English summary containing:
+
+- Current phase and sub-phase.
+- Completed work.
+- Updated progress totals.
+- Modified application components.
+- Tests executed and their results.
+- Actual measurements collected.
+- New architectural decisions.
+- Newly discovered issues.
+- Remaining blockers.
+- Required owner actions.
+- Six-file management update status.
+- Next implementation task.
+
+The summary must distinguish verified completion, partial implementation and work awaiting external configuration.
+
+A session summary must never claim that a benchmark, deployment, API integration or test succeeded without actual evidence.
+
+---
+
+# 18. Required Owner Actions
+
+| Action | Phase |
+|---|---|
+| Provide private local configuration | 0A |
+| Make Vercel Hobby development resources available | 0D |
+| Make Supabase Free development resources available | 0D |
+| Configure internal dispatch signing material | 0D |
+| Supply ordinary GRID Open Access key | 1B |
+| Supply ordinary supplementary provider keys | 1B |
+| Supply YouTube Data API key | 3E |
+| Supply OpenAI API key through server environment | 6A |
+| Configure AI spending limits | 6B |
+| Preserve genuine JetBrains evidence | 0A–9B |
+| Authorize production deployment | 9C |
+| Authorize external publication and submission | 9C–9D |
+
+All routine project-management updates are Codex responsibilities.
+
+The owner will never be required to manually maintain the six development management files, calculate completion percentages or reconstruct previous development history.
+
+---
+
+# 19. Final Requirements Coverage Checklist
+
+The following checklist represents assigned roadmap coverage. Implementation verification remains pending.
+
+| Requirement group | Assigned sub-phases | Coverage |
+|---|---|---|
+| Automatic GRID indexing and discovery | 0B, 1A | ✅ |
+| Selective and resumable downloading | 0B | ✅ |
+| Integrity verification and cache eviction | 0B, 1D | ✅ |
+| Shared streaming processing | 0C, 1D | ✅ |
+| Incremental caching and synchronization | 1D–1E | ✅ |
+| All retained ordinary provider integrations | 1B, 3E, 6A, 7A | ✅ |
+| Current versus historical match distinction | 1B, 1F | ✅ |
+| Multi-source identity and conflict handling | 1C | ✅ |
+| Latest Actual and Latest Complete | 1F, 3B | ✅ |
+| Independent historical samples | 1F, 3B | ✅ |
+| All global filters | 3B | ✅ |
+| Basic-first and advanced-on-demand processing | 3C–3D | ✅ |
+| Durable PostgreSQL jobs | 0D, 2C | ✅ |
+| Cron, `pg_net` and automatic recovery | 2D | ✅ |
+| Monthly Active CPU management | 0E, 2E, 8C | ✅ |
+| Authenticated polling and history | 2F | ✅ |
+| Optional secure Realtime | 7F | ✅ |
+| Access codes and independent administration | 2A | ✅ |
+| Exclusively owner-managed API credentials | 0A, 2B, 6A, 8B | ✅ |
+| No API key fields or BYOK | 2B, 6A, 8B | ✅ |
+| Missing-key graceful degradation | 1B, 2B, 8B | ✅ |
+| Complete dashboard and navigation | 3A–3D | ✅ |
+| Independent VOD retrieval and playback | 3E | ✅ |
+| Tactical maps and calibrated coordinates | 4A | ✅ |
+| Heatmaps and dashed trajectories | 4B | ✅ |
+| Utility-specific algorithms | 4C | ✅ |
+| Operator Profiler | 4D | ✅ |
+| Complete interactive 2D replay | 4E | ✅ |
+| Paginated and time-window loading | 4E | ✅ |
+| Ten-player Kill Moment Analysis | 4F | ✅ |
+| Hover and detailed player inspection | 4F | ✅ |
+| Before-and-after replay | 4F | ✅ |
+| Death contributing factors and trade outcomes | 4G | ✅ |
+| Recurring death patterns | 4G | ✅ |
+| Team and individual economy | 5A | ✅ |
+| Purchase strategies and recovery | 5B | ✅ |
+| Budget-constrained recommendations | 5C | ✅ |
+| Player radar, benchmarks and trends | 5D, 7A | ✅ |
+| Independent strengths and weaknesses | 5E | ✅ |
+| Opponent analysis and self-scouting | 5F | ✅ |
+| Agent compositions | 5G, 7D | ✅ |
+| OpenAI model controls and connection testing | 6A | ✅ |
+| AI cost controls and report caching | 6B–6C | ✅ |
+| Evidence-based AI interpretations | 6C | ✅ |
+| AI counter-strategy and death explanations | 6D | ✅ |
+| Statistical modeling and professional cohorts | 7A–7D | ✅ |
+| Round Swing and purchase predictions | 7B–7C | ✅ |
+| Advanced highlights and behavioral patterns | 7E | ✅ |
+| Real-data and serverless testing | 0C–0E, 8C | ✅ |
+| Independent workload capacity requirements | 0E, 8C | ✅ |
+| Analytical integrity and uncertainty | 4A–8D | ✅ |
+| Source restrictions and retention | 1E, 8E, 9F | ✅ |
+| Deployment and rollback | 8F, 9C | ✅ |
+| English documentation | 0A–9F | ✅ |
+| JetBrains development evidence | 0A–9B | ✅ |
+| Hackathon submission | 9B–9D | ✅ |
+| Judging-period operation | 9E | ✅ |
+| Post-hackathon migration | 9F | ✅ |
+| **Persistent MASTER_PLAN.md** | **0A–9F** | ✅ |
+| **Persistent AGENTS.md** | **0A–9F** | ✅ |
+| **Persistent PROGRESS.md** | **0A–9F** | ✅ |
+| **Persistent DECISIONS.md** | **0A–9F** | ✅ |
+| **Persistent KNOWN_ISSUES.md** | **0A–9F** | ✅ |
+| **Persistent BENCHMARKS.md** | **0A–9F** | ✅ |
+| **Mandatory six-file completion workflow** | **All 58 sub-phases** | ✅ |
+| **Automated documentation consistency validation** | **0A, 8F** | ✅ |
+| **Cross-session development recovery** | **0A–9F** | ✅ |
+| **Requirement traceability and regression reopening** | **0A–9F** | ✅ |
+
+---
+
+# 20. Current Project Status
+
+| Item | Status |
+|---|---|
+| Revision 4.2 master roadmap | Planned |
+| Total phases | 10 |
+| Total sub-phases | 58 |
+| Completed sub-phases | 0 |
+| Continuous management requirements | Incorporated into roadmap |
+| Six management files | Pending creation in 0A |
+| Documentation consistency validator | Pending implementation in 0A |
+| Application implementation | Pending |
+| Actual execution benchmarks | Pending |
+| Database migrations | Pending |
+| Production deployment | Not authorized |
+| Current development mode | Plan Mode |
+
+**The first implementation task in Phase 0A is now establishing the six-file persistent development management system.**
+
+Every subsequent sub-phase will preserve both working functionality and the project knowledge needed to continue development reliably.
+
+No files have been created or modified during this planning revision.
+

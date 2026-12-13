@@ -1,0 +1,7 @@
+-r requirements.in
+zstandard>=0.23,<1
+filelock==3.25.2
+pytest>=8,<10
+ruff>=0.12,<1
+msgspec==0.23.0
+duckdb==1.5.6

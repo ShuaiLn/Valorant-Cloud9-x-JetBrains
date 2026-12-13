@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 105
+cache-dir = "D:/ValorantIntelligenceData/cache/ruff"
+target-version = "py312"

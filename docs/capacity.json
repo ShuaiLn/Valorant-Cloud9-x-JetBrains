@@ -1,0 +1,494 @@
+{
+  "version": "slice-2",
+  "revision": "af2355877299e99b27e247951415e6fb5a40fc82",
+  "local": [
+    {
+      "id": "BM-0E-002",
+      "pair": "Cloud9 / Sentinels",
+      "n": 1,
+      "observed": [
+        1,
+        1
+      ],
+      "distinct": 2,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 2.3359375,
+      "median_cpu": 2.3359375,
+      "median_wall": 2.3815915,
+      "cold_cpu": [
+        2.40625,
+        2.375,
+        2.234375,
+        2.515625,
+        2.296875,
+        2.1875
+      ],
+      "cold_wall": [
+        2.399952,
+        2.385646,
+        2.377537,
+        2.535997,
+        2.37414,
+        2.193036
+      ],
+      "rss_bytes": 142139392,
+      "max_step_s": 1.5406218000007357,
+      "warm_wall": 0.017102,
+      "warm_cpu": 0.015625,
+      "incremental_wall": 2.272975,
+      "incremental_cpu": 2.25,
+      "incremental_hits": 0,
+      "incremental_misses": 2,
+      "filter_ms": 0.0031400000000000004,
+      "input_bytes": 3833492,
+      "result_bytes": 1695022,
+      "events": 12699,
+      "passes": 2,
+      "coverage": {
+        "maps": 7,
+        "kills": 1040,
+        "ten": 1040,
+        "casts": 5259,
+        "linked": 5259,
+        "position_batches": 12665,
+        "economy": 438
+      },
+      "mean_wall": 2.3777179999999998,
+      "projected_capacity": 4315,
+      "cpu_projection": [
+        233.594,
+        1167.969,
+        2335.938
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-003",
+      "pair": "Cloud9 / Sentinels",
+      "n": 3,
+      "observed": [
+        3,
+        3
+      ],
+      "distinct": 5,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 5.9375,
+      "median_cpu": 4.203125,
+      "median_wall": 4.241505,
+      "cold_cpu": [
+        14.46875,
+        4.21875,
+        4.078125,
+        4.5,
+        4.171875,
+        4.1875
+      ],
+      "cold_wall": [
+        16.097243,
+        4.272936,
+        4.192736,
+        4.539141,
+        4.205448,
+        4.210074
+      ],
+      "rss_bytes": 139911168,
+      "max_step_s": 5.330258800000593,
+      "warm_wall": 0.027112999999999998,
+      "warm_cpu": 0.0234375,
+      "incremental_wall": 2.112439,
+      "incremental_cpu": 2.046875,
+      "incremental_hits": 2,
+      "incremental_misses": 3,
+      "filter_ms": 0.00588,
+      "input_bytes": 7961507,
+      "result_bytes": 3505433,
+      "events": 26956,
+      "passes": 5,
+      "coverage": {
+        "maps": 14,
+        "kills": 2144,
+        "ten": 2144,
+        "casts": 10667,
+        "linked": 10641,
+        "position_batches": 26792,
+        "economy": 915
+      },
+      "mean_wall": 6.252929666666667,
+      "projected_capacity": 1697,
+      "cpu_projection": [
+        593.75,
+        2968.75,
+        5937.5
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-004",
+      "pair": "Cloud9 / Sentinels",
+      "n": 5,
+      "observed": [
+        5,
+        5
+      ],
+      "distinct": 9,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 7.0,
+      "median_cpu": 6.875,
+      "median_wall": 7.049163,
+      "cold_cpu": [
+        7.1875,
+        6.96875,
+        6.75,
+        7.5625,
+        6.75,
+        6.78125
+      ],
+      "cold_wall": [
+        7.303903,
+        7.093325,
+        7.005001,
+        7.614638,
+        6.786675,
+        6.815246
+      ],
+      "rss_bytes": 140259328,
+      "max_step_s": 1.5597163000002183,
+      "warm_wall": 0.0465705,
+      "warm_cpu": 0.0390625,
+      "incremental_wall": 2.517859,
+      "incremental_cpu": 2.484375,
+      "incremental_hits": 5,
+      "incremental_misses": 4,
+      "filter_ms": 0.010105000000000001,
+      "input_bytes": 13191098,
+      "result_bytes": 5858945,
+      "events": 44189,
+      "passes": 9,
+      "coverage": {
+        "maps": 24,
+        "kills": 3600,
+        "ten": 3600,
+        "casts": 18033,
+        "linked": 18007,
+        "position_batches": 43965,
+        "economy": 1536
+      },
+      "mean_wall": 7.103131333333334,
+      "projected_capacity": 1440,
+      "cpu_projection": [
+        700.0,
+        3500.0,
+        7000.0
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-005",
+      "pair": "Cloud9 / Sentinels",
+      "n": 10,
+      "observed": [
+        10,
+        10
+      ],
+      "distinct": 18,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 15.940104166666666,
+      "median_cpu": 11.78125,
+      "median_wall": 11.933910000000001,
+      "cold_cpu": [
+        36.765625,
+        12.078125,
+        11.8125,
+        11.75,
+        11.5625,
+        11.671875
+      ],
+      "cold_wall": [
+        39.654995,
+        12.149323,
+        12.022053,
+        11.845767,
+        11.801783,
+        11.771161
+      ],
+      "rss_bytes": 140054528,
+      "max_step_s": 4.0314458000011655,
+      "warm_wall": 0.065331,
+      "warm_cpu": 0.0625,
+      "incremental_wall": 5.011408,
+      "incremental_cpu": 4.859375,
+      "incremental_hits": 9,
+      "incremental_misses": 9,
+      "filter_ms": 0.021320000000000002,
+      "input_bytes": 23345542,
+      "result_bytes": 10396831,
+      "events": 78610,
+      "passes": 18,
+      "coverage": {
+        "maps": 44,
+        "kills": 6374,
+        "ten": 6374,
+        "casts": 31603,
+        "linked": 31525,
+        "position_batches": 78245,
+        "economy": 2744
+      },
+      "mean_wall": 16.540847,
+      "projected_capacity": 632,
+      "cpu_projection": [
+        1594.01,
+        7970.052,
+        15940.104
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-006",
+      "pair": "Cloud9 GC / SEN Otters",
+      "n": 1,
+      "observed": [
+        1,
+        1
+      ],
+      "distinct": 2,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 1.7265625,
+      "median_cpu": 1.6875,
+      "median_wall": 1.6955875,
+      "cold_cpu": [
+        1.796875,
+        1.6875,
+        1.6875,
+        1.859375,
+        1.671875,
+        1.65625
+      ],
+      "cold_wall": [
+        1.822853,
+        1.689207,
+        1.696066,
+        1.852777,
+        1.695109,
+        1.677998
+      ],
+      "rss_bytes": 140623872,
+      "max_step_s": 0.9462561000000278,
+      "warm_wall": 0.015235499999999999,
+      "warm_cpu": 0.015625,
+      "incremental_wall": 1.732141,
+      "incremental_cpu": 1.65625,
+      "incremental_hits": 0,
+      "incremental_misses": 2,
+      "filter_ms": 0.002925,
+      "input_bytes": 3076614,
+      "result_bytes": 1376576,
+      "events": 10603,
+      "passes": 2,
+      "coverage": {
+        "maps": 6,
+        "kills": 924,
+        "ten": 924,
+        "casts": 3976,
+        "linked": 3976,
+        "position_batches": 10585,
+        "economy": 384
+      },
+      "mean_wall": 1.7390016666666668,
+      "projected_capacity": 5838,
+      "cpu_projection": [
+        172.656,
+        863.281,
+        1726.562
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-007",
+      "pair": "Cloud9 GC / SEN Otters",
+      "n": 3,
+      "observed": [
+        3,
+        3
+      ],
+      "distinct": 5,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 3.5911458333333335,
+      "median_cpu": 3.5625,
+      "median_wall": 3.618901,
+      "cold_cpu": [
+        3.75,
+        3.5625,
+        3.5625,
+        3.8125,
+        3.4375,
+        3.421875
+      ],
+      "cold_wall": [
+        3.748975,
+        3.59689,
+        3.640912,
+        3.86248,
+        3.438409,
+        3.483191
+      ],
+      "rss_bytes": 138498048,
+      "max_step_s": 0.9840179000002536,
+      "warm_wall": 0.025347,
+      "warm_cpu": 0.015625,
+      "incremental_wall": 1.874838,
+      "incremental_cpu": 1.84375,
+      "incremental_hits": 2,
+      "incremental_misses": 3,
+      "filter_ms": 0.00393,
+      "input_bytes": 6794854,
+      "result_bytes": 3009614,
+      "events": 24033,
+      "passes": 5,
+      "coverage": {
+        "maps": 12,
+        "kills": 2002,
+        "ten": 2002,
+        "casts": 8961,
+        "linked": 8961,
+        "position_batches": 23994,
+        "economy": 828
+      },
+      "mean_wall": 3.6284761666666667,
+      "projected_capacity": 2806,
+      "cpu_projection": [
+        359.115,
+        1795.573,
+        3591.146
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-008",
+      "pair": "Cloud9 GC / SEN Otters",
+      "n": 5,
+      "observed": [
+        5,
+        5
+      ],
+      "distinct": 9,
+      "complete": true,
+      "repetitions": 6,
+      "mean_cpu": 7.208333333333333,
+      "median_cpu": 5.3515625,
+      "median_wall": 5.396542,
+      "cold_cpu": [
+        16.828125,
+        5.28125,
+        5.421875,
+        5.546875,
+        5.109375,
+        5.0625
+      ],
+      "cold_wall": [
+        18.667051,
+        5.295088,
+        5.497996,
+        5.563266,
+        5.256639,
+        5.072858
+      ],
+      "rss_bytes": 138981376,
+      "max_step_s": 2.9785155999998096,
+      "warm_wall": 0.04127,
+      "warm_cpu": 0.0390625,
+      "incremental_wall": 1.653981,
+      "incremental_cpu": 1.640625,
+      "incremental_hits": 5,
+      "incremental_misses": 4,
+      "filter_ms": 0.005085000000000001,
+      "input_bytes": 10387497,
+      "result_bytes": 4601217,
+      "events": 36847,
+      "passes": 9,
+      "coverage": {
+        "maps": 20,
+        "kills": 3109,
+        "ten": 3109,
+        "casts": 13458,
+        "linked": 13443,
+        "position_batches": 36780,
+        "economy": 1287
+      },
+      "mean_wall": 7.558816333333334,
+      "projected_capacity": 1398,
+      "cpu_projection": [
+        720.833,
+        3604.167,
+        7208.333
+      ],
+      "local_within_limits": true
+    },
+    {
+      "id": "BM-0E-009",
+      "pair": "Cloud9 GC / SEN Otters",
+      "n": 10,
+      "observed": [
+        9,
+        10
+      ],
+      "distinct": 18,
+      "complete": false,
+      "repetitions": 6,
+      "mean_cpu": 10.380208333333334,
+      "median_cpu": 10.3203125,
+      "median_wall": 10.449286,
+      "cold_cpu": [
+        10.75,
+        10.203125,
+        10.359375,
+        10.453125,
+        10.28125,
+        10.234375
+      ],
+      "cold_wall": [
+        10.844466,
+        10.407472,
+        10.446368,
+        10.59727,
+        10.452204,
+        10.349598
+      ],
+      "rss_bytes": 139423744,
+      "max_step_s": 0.9898148000011133,
+      "warm_wall": 0.06350650000000001,
+      "warm_cpu": 0.0625,
+      "incremental_wall": 5.152474,
+      "incremental_cpu": 5.125,
+      "incremental_hits": 9,
+      "incremental_misses": 9,
+      "filter_ms": 0.00718,
+      "input_bytes": 20560482,
+      "result_bytes": 9194798,
+      "events": 72033,
+      "passes": 18,
+      "coverage": {
+        "maps": 40,
+        "kills": 6224,
+        "ten": 6224,
+        "casts": 27380,
+        "linked": 27336,
+        "position_batches": 71888,
+        "economy": 2583
+      },
+      "mean_wall": 10.516229666666668,
+      "projected_capacity": 971,
+      "cpu_projection": [
+        1038.021,
+        5190.104,
+        10380.208
+      ],
+      "local_within_limits": true
+    }
+  ]
+}
