@@ -1,0 +1,11 @@
+{
+  "inputs": "ca283d4dd2f550e12aa60c1e55e87b7c77eaf69365da7a900430475ed35972ba",
+  "build": "dpl_GrN9PH6nyScqMNj67CiRkWCb9tkR",
+  "prior": "dpl_3hVhKMij1Yo4Yn7yL73tEEsnKgis",
+  "evidence": {
+    "deaths-local-1797229902606811000.json": "cb10eb1ed3cf9e8c2453c07e8c9cbab56173af127827cb66a6b7f45b6696c3e0",
+    "deaths-preview-1797230508143888400.json": "4717d6125b952421ea8d9c9c7748157abd27dedb7012ae15db4b0c6276754556",
+    "device-api-1797229855095423000.json": "747deb196aa85b5650cab0c0b2da80a14fc251ddc7fa12de2c44fc40bdbd918b",
+    "device-protected-1797229997122516000.json": "f5eb9e7f2e3df8aca30af64a6fd94bf002df4f0e541206868cb4659b8a20b64d"
+  }
+}

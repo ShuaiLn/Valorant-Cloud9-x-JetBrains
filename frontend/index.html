@@ -3,9 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        let mode = "dark";
+        try {
+          const saved = localStorage.getItem("appearance");
+          if (["light", "dark", "system"].includes(saved)) mode = saved;
+        } catch {}
+        const root = document.documentElement;
+        root.dataset.mode = mode;
+        root.dataset.theme =
+          mode === "system"
+            ? window.matchMedia?.("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark"
+            : mode;
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/theme.css" />
     <title>Match Room · Historical scouting</title>
   </head>
-  <body style="margin: 0; background: #0c1119; color: #f7fafb">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

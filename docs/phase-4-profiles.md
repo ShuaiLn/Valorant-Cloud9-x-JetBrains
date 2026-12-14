@@ -1,0 +1,19 @@
+# Profile acceptance · December 13, 2026
+
+Open Tactical Map, choose Utility Analysis or Operator Profiler, then select team, match, map, player and round. An empty round filter includes all eligible rounds on the map. Inspect numbered evidence, source-event times and selected cells. Run scripts.verify_profiles in the matching archive with the authorized private cache. See [capture hashes](phase-4-profiles.json) and [PyCharm findings](jetbrains-evidence/4CD.json).
+
+4C joins each observed cast to its actor, active historical roster and game-specific supplement key. The selected series had 2,192 distinct casts, 2,192 roster links and 2,192 previous frames. The independent ten-series assessment includes the unmatched cases. Synthetic duplicate and absent links retained casts without point substitution. Frequency uses observed full kit rounds only. Timing quartiles use valid freeze anchors. Separate event and prior-frame grids use 500-unit source cells. Share denominator is the count with that coordinate, with rounds and an example per cell. Nearby teammate casts within two seconds show co-occurrence only. No patch-verified classification, charge denominator, confirmed cast origin, landing density, visibility or causal effect. Preserve unavailable classifications and empty placement output until supported.
+
+4D independently matched inventory observations against the private event frames. On the same series there were 122 team-rounds with full five-player inventory snapshots, 29 possession points across 12 team-rounds, two rounds with multiple observed carriers and seven independently attributed use events. Five player-map carrier memberships. None establishes continuous selection. 53 item changes lacked verified class attribution. Without linked transfer, purchase, switch, same-instance retention, economic price or movement evidence, omit the affected measures. History rows preserve separate types, team deduplication, point evidence, map, observed side, phase and results. Synthetic changes exercise typed action paths. No profile predicts behavior.
+
+One selective pass added gear evidence in 2.647 s elapsed, 2.391 CPU s and 150,536,192 bytes sampled RSS. Shared versioned partitions remain on D:. No migration. GET /api/v1/analysis/{scopeId}/utility and /operator and GET /api/v1/matches/{matchId}/equipment check owner and immutable membership. Signed pages expire in ten minutes. The app encodes spaces in team names as %20 to retain the strict URL allowlist. The second-team browser regression now passes on all affected views.
+
+Protected build dpl_6RSioto1ZTpWu94BKDwnHGqogZKr · 55 inputs, 453,973 bytes, 143,023-byte ZIP, estimated function 38,688,474 bytes. Common 4I VCT sample. Three API runs per route per target. Real scope and fallback checks only. No permitted hosted cast or inventory stream. Wrong scope and administrative reads denied. Two widths, three themes, keyboard and changed-team tests passed. Per-route medians below cover the permitted missing-layer responses.
+
+| Route | Local ms | Preview ms | Preview process CPU ms | Response bytes |
+|---|---:|---:|---:|---:|
+| Utility | 10.449 | 398.604 | 11.854 | 524 |
+| Operator | 10.200 | 372.513 | 11.284 | 525 |
+| Equipment | 28.604 | 393.569 | 11.221 | 526 |
+
+Maximum sampled RSS 87,396,352 / 84,234,240 bytes. Browser heaps 31,512,615 / 8,695,724 bytes. Post-response checks 4–7 ms. Five / four polls. SQL 13,072,051 / 14,161,587 bytes unchanged per capture. Account usage remains separate. The same run measured 156 Python tests in 114.21 s. The four slowest cases covered partial jobs, interruption, concurrency and retry. No timeout reduction. The 4K compressed source archive occupied 1,288,169 bytes. Incremental archive chains would add dependencies for recovery with little immediate saving. Retain exclusive self-contained ZIPs and sidecars. The delivery helper batches document edits and checks without replacing archive verification.

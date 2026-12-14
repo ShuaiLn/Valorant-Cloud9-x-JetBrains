@@ -11,7 +11,7 @@ def create(path):
         raise SystemExit("Local mode only")
     if path.exists():
         raise SystemExit("A code file already exists. Use a distinct label.")
-    owner, code = issue()
+    owner, code = issue(audience="participant")
     try:
         with path.open("x", encoding="ascii") as f:
             f.write(code)

@@ -1,0 +1,2236 @@
+{
+  "environments": {
+    "local": {
+      "build": "adb9770e076bf57eb2bfddb680ab3a3bf775ebb62426126fdac98dd607756657",
+      "grant": "GRID Starter · project participants and judge evaluation on device",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "5A · docs/phase-5-economy.json"
+    },
+    "preview": {
+      "build": "dpl_A26iuU31XDYFJoMB1QtzcPxxC4ym",
+      "grant": "GRID Starter · project participants and judge evaluation on device",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "5A · docs/phase-5-economy.json"
+    },
+    "judge": {
+      "build": "Unreleased",
+      "grant": "GRID Starter judge device evaluation only",
+      "schema": "015",
+      "configuration": "Private access code, no hosting login",
+      "dependencies": "9C release and O2 journey"
+    }
+  },
+  "checks": [
+    {
+      "package": "0A",
+      "capability": "Local project foundation",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0A-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Local project foundation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0A",
+      "capability": "Local project foundation",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0A-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Local project foundation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0B",
+      "capability": "Automatic acquisition",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0B-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Automatic acquisition",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0B",
+      "capability": "Automatic acquisition",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0B-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Automatic acquisition",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0C",
+      "capability": "Shared analytical processing",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0C-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Shared analytical processing",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0C",
+      "capability": "Shared analytical processing",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0C-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Shared analytical processing",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0D",
+      "capability": "Early serverless compatibility test",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0D-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Early serverless compatibility test",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0D-002",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0D",
+      "capability": "Early serverless compatibility test",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0D-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Early serverless compatibility test",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0D-002",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0E",
+      "capability": "Capacity validation",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0E-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Capacity validation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0E-016",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "0E",
+      "capability": "Capacity validation",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "0E-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Capacity validation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-0E-016",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1A",
+      "capability": "Production-ready automatic indexing",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1A-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Production-ready automatic indexing",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1A",
+      "capability": "Production-ready automatic indexing",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1A-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Production-ready automatic indexing",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1B",
+      "capability": "Current and supplementary source integrations",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1B-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Current and supplementary source integrations",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1B",
+      "capability": "Current and supplementary source integrations",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1B-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Current and supplementary source integrations",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1C",
+      "capability": "Identity resolution, fusion and provenance",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1C-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Identity resolution, fusion and provenance",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1C",
+      "capability": "Identity resolution, fusion and provenance",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1C-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Identity resolution, fusion and provenance",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1D",
+      "capability": "Processing dependencies and cache hardening",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1D-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Processing dependencies and cache hardening",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1D",
+      "capability": "Processing dependencies and cache hardening",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1D-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Processing dependencies and cache hardening",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1E",
+      "capability": "Automatic local-to-cloud synchronization",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1E-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Automatic local-to-cloud synchronization",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1E",
+      "capability": "Automatic local-to-cloud synchronization",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1E-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Automatic local-to-cloud synchronization",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1F",
+      "capability": "Coverage engine and sample resolution",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1F-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Coverage engine and sample resolution",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1F-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "1F",
+      "capability": "Coverage engine and sample resolution",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "1F-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Coverage engine and sample resolution",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-1F-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2A",
+      "capability": "Access-code and administrator authentication",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2A-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Access-code and administrator authentication",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2A",
+      "capability": "Access-code and administrator authentication",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2A-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Access-code and administrator authentication",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2B",
+      "capability": "Credential isolation and database security",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2B-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Credential isolation and database security",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2B",
+      "capability": "Credential isolation and database security",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2B-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Credential isolation and database security",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2C",
+      "capability": "Durable job queue and dependency execution",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2C-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Durable job queue and dependency execution",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2C",
+      "capability": "Durable job queue and dependency execution",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2C-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Durable job queue and dependency execution",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2D",
+      "capability": "Supabase Cron and authenticated dispatch",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2D-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Supabase Cron and authenticated dispatch",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2D",
+      "capability": "Supabase Cron and authenticated dispatch",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2D-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Supabase Cron and authenticated dispatch",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2E",
+      "capability": "Resource Budget Manager",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2E-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Resource Budget Manager",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2E",
+      "capability": "Resource Budget Manager",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2E-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Resource Budget Manager",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2F",
+      "capability": "Authenticated polling and notifications",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2F-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Authenticated polling and notifications",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2F-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "2F",
+      "capability": "Authenticated polling and notifications",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "2F-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Authenticated polling and notifications",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-2F-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3A",
+      "capability": "Application shell and navigation",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3A-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Application shell and navigation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3A",
+      "capability": "Application shell and navigation",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3A-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Application shell and navigation",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3A-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3B",
+      "capability": "Team Explorer and global selection",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3B-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Team Explorer and global selection",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3B",
+      "capability": "Team Explorer and global selection",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3B-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Team Explorer and global selection",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3B-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3C",
+      "capability": "Basic dashboard and dual-team comparison",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3C-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Basic dashboard and dual-team comparison",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3C",
+      "capability": "Basic dashboard and dual-team comparison",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3C-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Basic dashboard and dual-team comparison",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3C-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3D",
+      "capability": "Data Center and Analysis Manager",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3D-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Data Center and Analysis Manager",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3D",
+      "capability": "Data Center and Analysis Manager",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3D-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Data Center and Analysis Manager",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3D-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3E",
+      "capability": "Independent VOD retrieval and playback",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "3E application at 4H",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3E-local-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Independent VOD retrieval and playback",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "3E",
+      "capability": "Independent VOD retrieval and playback",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "HANDOFF-3E-001",
+          "id": "3E-preview-review",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "UNKNOWN",
+          "method": "Source comparison only",
+          "expected": "Independent VOD retrieval and playback",
+          "observed": "No current runtime observation",
+          "trigger": "Before use in affected delivery, build or grant change",
+          "evidence": "BM-3E-001",
+          "issue": "VERIFY-034",
+          "impact": "Release withheld for dependent consumers",
+          "workaround": "Keep affected claim disabled",
+          "owner": "Phase 4 developer"
+        }
+      ]
+    },
+    {
+      "package": "4H",
+      "capability": "Management consistency",
+      "environment": "local",
+      "required": true,
+      "build": "e16ad5901dfad2a80f2fd7cc2e765ef530613d39d77be578bedbc6067291a5ee",
+      "grant": "Owner Phase 4",
+      "schema": "5.0",
+      "configuration": "Local management",
+      "dependencies": "3E, approval and baseline manifest",
+      "history": [
+        {
+          "build": "e16ad5901dfad2a80f2fd7cc2e765ef530613d39d77be578bedbc6067291a5ee",
+          "grant": "Owner Phase 4",
+          "schema": "5.0",
+          "configuration": "Local management",
+          "dependencies": "3E, approval and baseline manifest",
+          "id": "4H-1",
+          "at": "2026-12-13T15:52:29-08:00",
+          "status": "HEALTHY",
+          "method": "Restoration and mutation tests",
+          "expected": "Both inventories verified",
+          "observed": "26 checks passed",
+          "trigger": "Any contract or validator change",
+          "evidence": "BM-4H-001",
+          "issue": "VERIFY-021",
+          "impact": "Management only",
+          "workaround": "Restore previous archive",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4I",
+      "capability": "VCT field eligibility",
+      "environment": "local",
+      "required": true,
+      "build": "b7953d0db75b52ff356e7dc86340ea00fe3444591c47905981daba9d35fa9654",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4I field-masks-3 and VCT fa192307",
+      "history": [
+        {
+          "build": "b7953d0db75b52ff356e7dc86340ea00fe3444591c47905981daba9d35fa9654",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4I field-masks-3 and VCT fa192307",
+          "id": "4I-46",
+          "at": "2026-12-13T16:41:26-08:00",
+          "status": "HEALTHY",
+          "method": "API and Edge",
+          "expected": "Only permitted round masks and source links",
+          "observed": "Six equal scoped reads, partial positions withheld, denied access and three modes passed",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4I-001",
+          "issue": "VERIFY-033",
+          "impact": "VCT comparison only",
+          "workaround": "Withhold invalid cell",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4I",
+      "capability": "VCT field eligibility",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_6GnpCMGf5BFJe8L5aPsjM7Y3pN4G",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4I field-masks-3 and VCT fa192307",
+      "history": [
+        {
+          "build": "dpl_6GnpCMGf5BFJe8L5aPsjM7Y3pN4G",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4I field-masks-3 and VCT fa192307",
+          "id": "4I-47",
+          "at": "2026-12-13T16:41:26-08:00",
+          "status": "HEALTHY",
+          "method": "API and Edge",
+          "expected": "Only permitted round masks and source links",
+          "observed": "Six equal scoped reads, partial positions withheld, denied access and three modes passed",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4I-001",
+          "issue": "VERIFY-033",
+          "impact": "VCT comparison only",
+          "workaround": "Withhold invalid cell",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4I",
+      "capability": "Historical field feasibility",
+      "environment": "local",
+      "required": true,
+      "build": "b7953d0db75b52ff356e7dc86340ea00fe3444591c47905981daba9d35fa9654",
+      "grant": "Private Starter and supplement, subject to expiry",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4I field-masks-3 and VCT fa192307",
+      "history": [
+        {
+          "build": "b7953d0db75b52ff356e7dc86340ea00fe3444591c47905981daba9d35fa9654",
+          "grant": "Private Starter and supplement, subject to expiry",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4I field-masks-3 and VCT fa192307",
+          "id": "4I-48",
+          "at": "2026-12-13T16:41:26-08:00",
+          "status": "HEALTHY",
+          "method": "T5 cache-only",
+          "expected": "Selective private coverage with independent audit",
+          "observed": "Ten series, resume after two, masks and totals verified",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4I-001",
+          "issue": "VERIFY-031",
+          "impact": "Source coverage only",
+          "workaround": "Refresh on invalidation",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true,
+          "expires": "2027-02-03T15:00:00-08:00"
+        }
+      ]
+    },
+    {
+      "package": "4I",
+      "capability": "Judging workload capacity",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_6GnpCMGf5BFJe8L5aPsjM7Y3pN4G",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4I field-masks-3 and VCT fa192307",
+      "history": [
+        {
+          "build": "dpl_6GnpCMGf5BFJe8L5aPsjM7Y3pN4G",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4I field-masks-3 and VCT fa192307",
+          "id": "4I-49",
+          "at": "2026-12-13T16:41:26-08:00",
+          "status": "BLOCKED",
+          "method": "Runtime instrumentation and usage request",
+          "expected": "Account usage and reconciled demand",
+          "observed": "Runtime samples available, platform Active CPU query HTTP 402",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4I-001",
+          "issue": "VERIFY-010",
+          "impact": "Capacity and release withheld",
+          "workaround": "Retain reserve and bounded verification",
+          "owner": "Developer"
+        }
+      ]
+    },
+    {
+      "package": "4A",
+      "capability": "Catalog reference and calibration fallback",
+      "environment": "local",
+      "required": true,
+      "build": "312b3c2aaf8a5cdaeef92fe05662e16e30d59ed875bea1fb7eff33710975a08b",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "spatial1 and native-1",
+      "history": [
+        {
+          "build": "312b3c2aaf8a5cdaeef92fe05662e16e30d59ed875bea1fb7eff33710975a08b",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "spatial1 and native-1",
+          "id": "4A-50",
+          "at": "2026-12-13T17:01:31-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Independent reference extents, source and patch checks",
+          "observed": "Lotus 15 controls, 13 held out, three visual extents agree",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4A-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Keep only callouts and text when historical calibration is unavailable.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4A",
+      "capability": "Catalog reference and calibration fallback",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_9puniWhw4tMj7HavaXqE8TTSuz2Z",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "spatial1 and native-1",
+      "history": [
+        {
+          "build": "dpl_9puniWhw4tMj7HavaXqE8TTSuz2Z",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "spatial1 and native-1",
+          "id": "4A-51",
+          "at": "2026-12-13T17:01:31-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Independent reference extents, source and patch checks",
+          "observed": "Common metadata matched. Wrong patch denied. Unavailable atlas withheld.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4A-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Keep only callouts and text when historical calibration is unavailable.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4J",
+      "capability": "Field clocks and observation pages",
+      "environment": "local",
+      "required": true,
+      "build": "312b3c2aaf8a5cdaeef92fe05662e16e30d59ed875bea1fb7eff33710975a08b",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "spatial1 and native-1",
+      "history": [
+        {
+          "build": "312b3c2aaf8a5cdaeef92fe05662e16e30d59ed875bea1fb7eff33710975a08b",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "spatial1 and native-1",
+          "id": "4J-52",
+          "at": "2026-12-13T17:01:42-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Feed order, ten lanes locally and partial hosted rounds",
+          "observed": "2,137 in-round events with ten lanes. Resume and stale checks passed.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4J-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Show permitted ordered rounds and withhold players on summary-only inputs.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4J",
+      "capability": "Field clocks and observation pages",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_9puniWhw4tMj7HavaXqE8TTSuz2Z",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "spatial1 and native-1",
+      "history": [
+        {
+          "build": "dpl_9puniWhw4tMj7HavaXqE8TTSuz2Z",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "spatial1 and native-1",
+          "id": "4J-53",
+          "at": "2026-12-13T17:01:42-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Feed order, ten lanes locally and partial hosted rounds",
+          "observed": "Paged round order matched. Denied clocks and cursor rebind verified.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4J-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Show permitted ordered rounds and withhold players on summary-only inputs.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4B",
+      "capability": "Sampling density and position evidence",
+      "environment": "local",
+      "required": true,
+      "build": "78ca19bc2f05273f1ca93c12e88e459808f8f76290920a9beb9b258342216dc3",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "tracks-1 and facts-1",
+      "history": [
+        {
+          "build": "78ca19bc2f05273f1ca93c12e88e459808f8f76290920a9beb9b258342216dc3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "tracks-1 and facts-1",
+          "id": "4B-54",
+          "at": "2026-12-13T17:19:57-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Subsampling consistency and unverified layer suppression",
+          "observed": "Haven peak round independently matched 183 and 273 bins. Measured zoom, gaps and layer controls.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4B-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Preserve numeric source cells and elapsed observations. Suppress historical overlays.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4B",
+      "capability": "Sampling density and position evidence",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_3UH4AZ2oy14Ej3Q77vbwzD12QvgW",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "tracks-1 and facts-1",
+      "history": [
+        {
+          "build": "dpl_3UH4AZ2oy14Ej3Q77vbwzD12QvgW",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "tracks-1 and facts-1",
+          "id": "4B-55",
+          "at": "2026-12-13T17:19:57-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Subsampling consistency and unverified layer suppression",
+          "observed": "Matching VCT exclusion and safe fallback. No position stream.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4B-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Preserve numeric source cells and elapsed observations. Suppress historical overlays.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4K",
+      "capability": "Historical game action ledgers",
+      "environment": "local",
+      "required": true,
+      "build": "78ca19bc2f05273f1ca93c12e88e459808f8f76290920a9beb9b258342216dc3",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "tracks-1 and facts-1",
+      "history": [
+        {
+          "build": "78ca19bc2f05273f1ca93c12e88e459808f8f76290920a9beb9b258342216dc3",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "tracks-1 and facts-1",
+          "id": "4K-56",
+          "at": "2026-12-13T17:20:07-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Match source actions and preserve unknown objective facts",
+          "observed": "440 eliminations matched legacy identities. Damage and distinct objective actions counted.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4K-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Do not infer progress, possession, contact or a complete terminal sequence.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4K",
+      "capability": "Historical game action ledgers",
+      "environment": "preview",
+      "required": true,
+      "build": "dpl_3UH4AZ2oy14Ej3Q77vbwzD12QvgW",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "tracks-1 and facts-1",
+      "history": [
+        {
+          "build": "dpl_3UH4AZ2oy14Ej3Q77vbwzD12QvgW",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "tracks-1 and facts-1",
+          "id": "4K-57",
+          "at": "2026-12-13T17:20:07-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and independent evidence",
+          "expected": "Match source actions and preserve unknown objective facts",
+          "observed": "VCT unavailable action layers withheld independently.",
+          "trigger": "Build, source, grant or configuration change",
+          "evidence": "BM-4K-001",
+          "issue": "VERIFY-033",
+          "impact": "Measured projection only",
+          "workaround": "Do not infer progress, possession, contact or a complete terminal sequence.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "6ab7defb32746a13cec1f97fb0059615f6f81fcc9d7e872d65c827992588aecc",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4C · docs/phase-4-profiles.json",
+      "package": "4C",
+      "capability": "Cast and placement evidence",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "6ab7defb32746a13cec1f97fb0059615f6f81fcc9d7e872d65c827992588aecc",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4C · docs/phase-4-profiles.json",
+          "id": "4C-58",
+          "at": "2026-12-13T21:05:34-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Roster and cast parity, placement withheld",
+          "observed": "All selected cast keys matched. Missing and duplicate links preserved the casts.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4C-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain event and previous-frame samples under distinct labels.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_6RSioto1ZTpWu94BKDwnHGqogZKr",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4C · docs/phase-4-profiles.json",
+      "package": "4C",
+      "capability": "Cast and placement evidence",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_6RSioto1ZTpWu94BKDwnHGqogZKr",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4C · docs/phase-4-profiles.json",
+          "id": "4C-59",
+          "at": "2026-12-13T21:05:34-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Roster and cast parity, placement withheld",
+          "observed": "Eligible VCT fallback, scope binding and changed team passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4C-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain event and previous-frame samples under distinct labels.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "6ab7defb32746a13cec1f97fb0059615f6f81fcc9d7e872d65c827992588aecc",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4D · docs/phase-4-profiles.json",
+      "package": "4D",
+      "capability": "In-game equipment history",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "6ab7defb32746a13cec1f97fb0059615f6f81fcc9d7e872d65c827992588aecc",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4D · docs/phase-4-profiles.json",
+          "id": "4D-60",
+          "at": "2026-12-13T21:05:38-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Point history, unique team counts and denial",
+          "observed": "Two multi-carrier rounds, independent count agreement.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4D-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Show only sourced points and preserve uncertain fields.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_6RSioto1ZTpWu94BKDwnHGqogZKr",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4D · docs/phase-4-profiles.json",
+      "package": "4D",
+      "capability": "In-game equipment history",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_6RSioto1ZTpWu94BKDwnHGqogZKr",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4D · docs/phase-4-profiles.json",
+          "id": "4D-61",
+          "at": "2026-12-13T21:05:38-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Point history, unique team counts and denial",
+          "observed": "Eligible VCT denial and authentication passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4D-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Show only sourced points and preserve uncertain fields.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "437a89b7e866404edf76b39ab6a981179ad670d4481c3a61c9a18ddf63bc81d4",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4L · docs/phase-4-lifecycle.json",
+      "package": "4L",
+      "capability": "Ability stages and interaction evidence",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "437a89b7e866404edf76b39ab6a981179ad670d4481c3a61c9a18ddf63bc81d4",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4L · docs/phase-4-lifecycle.json",
+          "id": "4L-62",
+          "at": "2026-12-13T21:14:53-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Cast and source equality, no fabricated effect",
+          "observed": "610 participant rows confirmed. Missing boundaries and contact withheld.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4L-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain cast time, observed readiness and event evidence. Hide unsupported geometry.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_5ePZhAQB7qQ68ReqbW5DZzz4zs7Z",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4L · docs/phase-4-lifecycle.json",
+      "package": "4L",
+      "capability": "Ability stages and interaction evidence",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_5ePZhAQB7qQ68ReqbW5DZzz4zs7Z",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4L · docs/phase-4-lifecycle.json",
+          "id": "4L-63",
+          "at": "2026-12-13T21:14:53-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Cast and source equality, no fabricated effect",
+          "observed": "Both permitted VCT fallback digests matched locally. Scope and role checks passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4L-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain cast time, observed readiness and event evidence. Hide unsupported geometry.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "65d6112e44dafc1a29e06176b98d703e4524013bc6aed4255712c6317216d49f",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4E · docs/phase-4-device.json",
+      "package": "4E",
+      "capability": "Bounded ten-player replay",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "7a844a2b35d19de3deb456b82eb4f4f9ffd472cee459144bbe080b24be497249",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4E · docs/phase-4-replay.json",
+          "id": "4E-64",
+          "at": "2026-12-13T21:33:42-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "All maps, rounds and ten historical lanes, protected role and budget parity",
+          "observed": "Full three-map traversal and repeated access passed. Calibrated overlays withheld.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4E-001",
+          "issue": "ISSUE-003",
+          "impact": "Authorized scope only",
+          "workaround": "Use authorized round evidence. Keep private replay local.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        },
+        {
+          "build": "65d6112e44dafc1a29e06176b98d703e4524013bc6aed4255712c6317216d49f",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4E · docs/phase-4-device.json",
+          "id": "HANDOFF-4E-002-local",
+          "at": "2026-12-13T22:10:44-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Three maps and all ten participants, source parity, incremental processing and protected isolation",
+          "observed": "Private reference and full browser replay digests agree. Interrupted indexing recovered.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4E-002",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain the authorized round summary and original private directory.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true,
+          "retestOf": "4E-64"
+        }
+      ]
+    },
+    {
+      "build": "dpl_AxSJm2MG7qBdCmD5ZSQR7gsvsaqN",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4E · docs/phase-4-device.json",
+      "package": "4E",
+      "capability": "Bounded ten-player replay",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_DvBbmAtTVQmgpGZiTDaZtticzVsH",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4E · docs/phase-4-replay.json",
+          "id": "4E-65",
+          "at": "2026-12-13T21:33:42-08:00",
+          "status": "BLOCKED",
+          "method": "API, browser and historical controls",
+          "expected": "All maps, rounds and ten historical lanes, protected role and budget parity",
+          "observed": "VCT fallback and role isolation passed. No grant for a ten-player series. Full replay blocked.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4E-001",
+          "issue": "ISSUE-003",
+          "impact": "Authorized scope only",
+          "workaround": "Use authorized round evidence. Keep private replay local.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": false,
+          "consumersPassed": false
+        },
+        {
+          "build": "dpl_AxSJm2MG7qBdCmD5ZSQR7gsvsaqN",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4E · docs/phase-4-device.json",
+          "id": "HANDOFF-4E-002-preview",
+          "at": "2026-12-13T22:10:44-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Three maps and all ten participants, source parity, incremental processing and protected isolation",
+          "observed": "Full direct-source replay verified on protected website. No restricted server transport. Deletion and import passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4E-002",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Retain the authorized round summary and original private directory.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true,
+          "retestOf": "4E-65"
+        }
+      ]
+    },
+    {
+      "build": "16aa277361396edecec15ded7d64b232a566aa8c3d8d487f82d667ea9c446a2a",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4F · docs/phase-4-moments.json",
+      "package": "4F",
+      "capability": "Kill moment inspection",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "16aa277361396edecec15ded7d64b232a566aa8c3d8d487f82d667ea9c446a2a",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4F · docs/phase-4-moments.json",
+          "id": "HANDOFF-4F-001-local",
+          "at": "2026-12-13T22:19:06-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Indexed event equality, ten participant lanes and cached p95 under 500 ms",
+          "observed": "440 events with ten lanes, p95 89 ms.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4F-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Keep unknown positions explicit and disable invalid adjacent reads.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_3hVhKMij1Yo4Yn7yL73tEEsnKgis",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4F · docs/phase-4-moments.json",
+      "package": "4F",
+      "capability": "Kill moment inspection",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_3hVhKMij1Yo4Yn7yL73tEEsnKgis",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4F · docs/phase-4-moments.json",
+          "id": "HANDOFF-4F-001-preview",
+          "at": "2026-12-13T22:19:06-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Indexed event equality, ten participant lanes and cached p95 under 500 ms",
+          "observed": "Protected on-device full match, timed selection, focus restoration and signed windows passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4F-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Keep unknown positions explicit and disable invalid adjacent reads.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_GrN9PH6nyScqMNj67CiRkWCb9tkR",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "4G · docs/phase-4-deaths.json",
+      "package": "4G",
+      "capability": "Death evidence and cross-series comparison",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_GrN9PH6nyScqMNj67CiRkWCb9tkR",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4G · docs/phase-4-deaths.json",
+          "id": "4G-preview-concurrent",
+          "at": "2026-12-13T22:35:10-08:00",
+          "status": "DEGRADED",
+          "method": "Protected Edge traversal while local regression was running",
+          "expected": "Median round action below 100 ms and reopen below 2000 ms",
+          "observed": "111 ms median and 2715 ms reopen, digest matched",
+          "trigger": "Client load and storage contention",
+          "evidence": "deaths-preview-1797230110644746200.json",
+          "issue": "VERIFY-033",
+          "impact": "Slower replay under concurrent work",
+          "workaround": "Isolate interactive measurement and preserve the loaded trial.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": false,
+          "consumersPassed": false
+        },
+        {
+          "build": "dpl_GrN9PH6nyScqMNj67CiRkWCb9tkR",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "4G · docs/phase-4-deaths.json",
+          "id": "HANDOFF-4G-001-preview",
+          "at": "2026-12-13T22:42:23-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Same verified replay digest, player summary, recurrence and trade classifications across local and protected runs. Median round action below 100 ms, reopen below two seconds and p95 selection below 500 ms.",
+          "observed": "Same scoped local processing on the protected site. Verified network boundaries, direct GitHub source, cache recovery and removal. Isolated retest after the concurrent latency miss. Keep the loaded result.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4G-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Withhold missing states and show supporting rounds and counterexamples separately.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true,
+          "retestOf": "4G-preview-concurrent"
+        }
+      ]
+    },
+    {
+      "build": "ca283d4dd2f550e12aa60c1e55e87b7c77eaf69365da7a900430475ed35972ba",
+      "grant": "Source-specific, unchanged S1 restrictions",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "4G · docs/phase-4-deaths.json",
+      "package": "4G",
+      "capability": "Death evidence and cross-series comparison",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "ca283d4dd2f550e12aa60c1e55e87b7c77eaf69365da7a900430475ed35972ba",
+          "grant": "Source-specific, unchanged S1 restrictions",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "4G · docs/phase-4-deaths.json",
+          "id": "HANDOFF-4G-001-local",
+          "at": "2026-12-13T22:42:23-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Same verified replay digest, player summary, recurrence and trade classifications across local and protected runs. Median round action below 100 ms, reopen below two seconds and p95 selection below 500 ms.",
+          "observed": "Full match and two-series historical recurrence, evidence jumps, three themes and two viewport sizes. Device cache and map selection passed.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-4G-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Withhold missing states and show supporting rounds and counterexamples separately.",
+          "owner": "Developer",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "package": "4E",
+      "capability": "Independent judge journey",
+      "environment": "judge",
+      "required": true,
+      "history": []
+    },
+    {
+      "build": "adb9770e076bf57eb2bfddb680ab3a3bf775ebb62426126fdac98dd607756657",
+      "grant": "GRID Starter · project participants and judge evaluation on device",
+      "schema": "015",
+      "configuration": "Windows SDK 3.12.8",
+      "dependencies": "5A · docs/phase-5-economy.json",
+      "package": "5A",
+      "capability": "Team and player economy on authorized devices",
+      "environment": "local",
+      "required": true,
+      "history": [
+        {
+          "build": "adb9770e076bf57eb2bfddb680ab3a3bf775ebb62426126fdac98dd607756657",
+          "grant": "GRID Starter · project participants and judge evaluation on device",
+          "schema": "015",
+          "configuration": "Windows SDK 3.12.8",
+          "dependencies": "5A · docs/phase-5-economy.json",
+          "id": "HANDOFF-5A-001-local",
+          "at": "2026-12-13T23:10:49-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Scope denial, independent browser processing and exact historical totals",
+          "observed": "Visitor denied, judge read, 1,830 observations matched and revocation returned 401.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-5A-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Show unknown spending and keep sourced balance differences.",
+          "owner": "Developer",
+          "expires": "2027-02-03T23:00:00Z",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    },
+    {
+      "build": "dpl_A26iuU31XDYFJoMB1QtzcPxxC4ym",
+      "grant": "GRID Starter · project participants and judge evaluation on device",
+      "schema": "015",
+      "configuration": "protected sfo1",
+      "dependencies": "5A · docs/phase-5-economy.json",
+      "package": "5A",
+      "capability": "Team and player economy on authorized devices",
+      "environment": "preview",
+      "required": true,
+      "history": [
+        {
+          "build": "dpl_A26iuU31XDYFJoMB1QtzcPxxC4ym",
+          "grant": "GRID Starter · project participants and judge evaluation on device",
+          "schema": "015",
+          "configuration": "protected sfo1",
+          "dependencies": "5A · docs/phase-5-economy.json",
+          "id": "HANDOFF-5A-001-preview",
+          "at": "2026-12-13T23:10:49-08:00",
+          "status": "HEALTHY",
+          "method": "API, browser and historical controls",
+          "expected": "Scope denial, independent browser processing and exact historical totals",
+          "observed": "Visitor denied, judge read, 1,830 observations matched and revocation returned 401.",
+          "trigger": "Build, source, configuration or grant change",
+          "evidence": "BM-5A-001",
+          "issue": "VERIFY-033",
+          "impact": "Authorized scope only",
+          "workaround": "Show unknown spending and keep sourced balance differences.",
+          "owner": "Developer",
+          "expires": "2027-02-03T23:00:00Z",
+          "authorized": true,
+          "passed": true,
+          "consumersPassed": true
+        }
+      ]
+    }
+  ]
+}

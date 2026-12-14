@@ -1,0 +1,21 @@
+{
+  "feature": "PyCharm file inspections",
+  "files": {
+    "frontend/src/moments.ts": [],
+    "frontend/src/Replay.tsx": [],
+    "backend/observations.py": [
+      {
+        "line": 204,
+        "column": 32,
+        "description": "Expected type '{__len__, __getitem__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 204,
+        "column": 40,
+        "description": "Expected type '{__sub__, __add__}', got 'int | SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | str | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "job_bytes": 264,
+  "result_bytes": 912,
+  "sample_json_bytes": 40035,
+  "result_json_bytes": 1473,
+  "completion_s": 2.371399,
+  "steps": 2,
+  "usage_bytes": 157,
+  "worker_wall_s": 0.199864,
+  "worker_cpu_s": 0.036223,
+  "longest_step_s": 0.199845,
+  "peak_bytes": 88227840,
+  "downloaded_bytes": 361,
+  "evidence_sha256": "168f4148447240c5efd01f8635ed1c63da1e3f200dd0ad436f0221b3dda6a9bb",
+  "submit_cpu_ms_max": 35.349,
+  "submit_wall_ms_max": 430.183,
+  "polls_to_completion": 2,
+  "classification": "MEASURED_PREVIEW",
+  "recorded": "2026-12-13T05:32:08.186637+00:00",
+  "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app",
+  "record_sha256": "93db3679c6f88b39c166a9820950e06da1af19dd0b820592b34f6f46c8f50a4f",
+  "record_name": "hosted-usage-1797139928186637600.json"
+}

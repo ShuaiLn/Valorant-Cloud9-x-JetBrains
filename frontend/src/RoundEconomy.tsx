@@ -1,0 +1,269 @@
+import { useState } from "react";
+import { timeline, type Ledger, type Participant } from "./economy";
+import { Table } from "./Shell";
+import type { Link } from "./Death";
+
+const value = (n: number | null | undefined) =>
+  n?.toLocaleString("en-US") ?? "Unknown";
+const items = (v?: string[] | null) =>
+  v ? v.join(", ") || "None recorded" : "Unknown";
+
+export function Economy({
+  sid,
+  map,
+  load,
+  visit,
+}: {
+  sid: string;
+  map: {
+    mapId: string;
+    name: string;
+    patch: string;
+    participants: Participant[];
+  };
+  load: () => Promise<Ledger[]>;
+  visit: (link: Link) => void;
+}) {
+  const [rows, set] = useState<Ledger[]>(),
+    [status, tell] = useState("");
+  const [team, select] = useState(map.participants[0]?.teamId ?? ""),
+    [pid, choose] = useState("");
+  const [round, show] = useState(0);
+  const teams = new Map(map.participants.map((p) => [p.teamId, p.team]));
+  const members = map.participants.filter((p) => p.teamId === team);
+  const history = timeline(rows ?? [], map.participants, team, pid);
+  const selected = history[round];
+  const max = Math.max(
+    1,
+    ...history.flatMap((r) => [r.start ?? 0, r.value ?? 0, r.spent ?? 0]),
+  );
+  const jump = (stamp: { index: number; time: string }, label: string) => (
+    <button
+      onClick={() =>
+        visit({
+          sid,
+          mapId: map.mapId,
+          round: selected.round,
+          index: stamp.index,
+        })
+      }
+    >
+      {label} · {stamp.time}
+    </button>
+  );
+  return (
+    <details
+      onToggle={async (e) => {
+        if (!e.currentTarget.open || rows || status === "Reading…") return;
+        tell("Reading…");
+        try {
+          set(await load());
+          tell("");
+        } catch {
+          tell(
+            "Economy unavailable. Reopen the verified series or check access.",
+          );
+        }
+      }}
+    >
+      <summary>Round economy and purchasing history</summary>
+      <p role="status">{status}</p>
+      {selected && (
+        <>
+          <h3>
+            {map.name} · {map.patch || "Unknown patch"} · {history.length}{" "}
+            rounds
+          </h3>
+          <p>
+            GRID Starter · series {sid} · observed credits at round start,
+            freeze end and result. Team totals require five observations. The
+            change from start to freeze end can include unexplained differences.
+            Spending requires a complete transaction record.
+          </p>
+          <div className="fields">
+            <label>
+              Economy team
+              <select
+                value={team}
+                onChange={(e) => {
+                  select(e.target.value);
+                  choose("");
+                }}
+              >
+                {[...teams].map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Economy subject
+              <select value={pid} onChange={(e) => choose(e.target.value)}>
+                <option value="">Team totals</option>
+                {members.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} · {p.agent}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Inspect economy round
+              <select
+                value={round}
+                onChange={(e) => show(Number(e.target.value))}
+              >
+                {history.map((r, i) => (
+                  <option key={r.round} value={i}>
+                    {r.round} · {r.outcome}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p>
+            Round timeline in credits, scaled to {value(max)}. A dash means
+            unknown. Select a round to inspect its inventory and sources.
+          </p>
+          <div
+            className="economy-strip"
+            role="group"
+            aria-label="Credit timeline"
+          >
+            {history.map((r, i) => (
+              <button
+                key={r.round}
+                aria-pressed={i === round}
+                onClick={() => show(i)}
+                aria-label={`Round ${r.round}, start ${value(r.start)}, loadout ${value(r.value)}, spending ${value(r.spent)}`}
+              >
+                <span aria-hidden="true">{r.round}</span>
+                {(
+                  [
+                    ["Start", r.start],
+                    ["Loadout", r.value],
+                    ["Spent", r.spent],
+                  ] as const
+                ).map(([key, n]) => (
+                  <span key={key} aria-hidden="true">
+                    {key} {n === null ? "–" : value(n)}
+                    <i style={{ width: ((n ?? 0) / max) * 100 + "%" }} />
+                  </span>
+                ))}
+              </button>
+            ))}
+          </div>
+          <Table
+            label="Round credit ledger"
+            columns={[
+              "Round",
+              "Start",
+              "Freeze end",
+              "Change",
+              "Result credits",
+              "Loadout at freeze end",
+              "Spent",
+              "Outcome",
+            ]}
+          >
+            {history.map((r, i) => (
+              <tr key={r.round}>
+                <td>
+                  <button aria-pressed={round === i} onClick={() => show(i)}>
+                    {r.round}
+                  </button>
+                </td>
+                {[r.start, r.freeze, r.change, r.end, r.value, r.spent].map(
+                  (n, j) => (
+                    <td key={j}>{value(n)}</td>
+                  ),
+                )}
+                <td>{r.outcome}</td>
+              </tr>
+            ))}
+          </Table>
+          <h4>
+            Round {selected.round} · {teams.get(team)} · observed state
+          </h4>
+          <Table
+            label="Inventory and ability charges"
+            columns={[
+              "Participant",
+              "Boundary",
+              "Credits",
+              "Loadout",
+              "Armor",
+              "Inventory",
+              "Abilities",
+              "Verified carryover",
+            ]}
+          >
+            {selected.points.map((p) =>
+              (["start", "freeze", "end"] as const).map((phase, i) => (
+                <tr key={p.person.id + phase}>
+                  <td>
+                    {p.person.name} · {p.person.agent}
+                  </td>
+                  <td>{["Start", "Freeze end", "Result"][i]}</td>
+                  <td>{value(p[phase]?.credits)}</td>
+                  <td>{value(p[phase]?.value)}</td>
+                  <td>{value(p[phase]?.armor)}</td>
+                  <td>{items(p[phase]?.items)}</td>
+                  <td>{items(p[phase]?.abilities)}</td>
+                  <td>{phase === "start" ? items(p.retained) : "—"}</td>
+                </tr>
+              )),
+            )}
+          </Table>
+          <p>
+            Matching item names cannot establish retention. Purchases, sales and
+            transfers need explicit events. Pickup and drop records carry no
+            assumed price. Historical catalog prices are unverified for this
+            patch.
+          </p>
+          {!selected.moves.length ? (
+            <p>
+              No linked transactions or item movements observed. Spending
+              remains unknown without complete coverage.
+            </p>
+          ) : (
+            <Table
+              label="Recorded item activity"
+              columns={[
+                "Participant",
+                "Event",
+                "Item",
+                "Recorded price",
+                "Replay",
+              ]}
+            >
+              {selected.moves.map((m) => (
+                <tr key={m.id}>
+                  <td>{members.find((p) => p.id === m.player)?.name}</td>
+                  <td>{m.action}</td>
+                  <td>{m.item ?? "Unknown"}</td>
+                  <td>{value(m.price)}</td>
+                  <td>{jump(m, "Inspect")}</td>
+                </tr>
+              ))}
+            </Table>
+          )}
+          <div className="record">
+            {(["start", "freeze", "end"] as const).map((k, i) => {
+              const stamp = selected.evidence[k],
+                label = ["Start", "Freeze end", "Result"][i];
+              return (
+                <span key={k}>
+                  {stamp
+                    ? jump(stamp, label)
+                    : label + " unavailable or conflicting"}
+                </span>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </details>
+  );
+}

@@ -18,7 +18,7 @@ def test_handoff():
     [
         ("AGENTS", "HANDOFF-", "STALE-"),
         ("PROGRESS", "/58", "/59"),
-        ("PROGRESS", "Phase 1 0/6", "Phase 1 2/6"),
+        ("PROGRESS", "- Phase 1 ", "- Phase 11 "),
         ("PROGRESS", "| 1B |", "| 1Z |"),
         ("AGENTS", "Local verification", "GRID_API_KEY=sample-secret"),
         ("PROGRESS", "PLANNED > IN_PROGRESS", "PLANNED > COMPLETED"),
@@ -26,7 +26,7 @@ def test_handoff():
         ("DECISIONS", "### ADR-002", "### ADR-001"),
         ("DECISIONS", "HANDOFF-0A-001", "HANDOFF-0A-002"),
         ("PROGRESS", "### HANDOFF-0B-001", "### HANDOFF-0A-001"),
-        ("KNOWN_ISSUES", "| Blocking | 0E |", "| Blocking | 0B |"),
+        ("KNOWN_ISSUES", "| ISSUE-001 |", "| ISSUE-002 |"),
     ],
 )
 def test_reject_drift(name, original, changed):
@@ -56,3 +56,10 @@ def test_health_without_keys(monkeypatch, caplog):
     monkeypatch.delenv("SESSION_SECRET")
     with pytest.raises(RuntimeError):
         Settings()
+
+
+def test_blocker_stops_acceptance():
+    docs = read()
+    docs["KNOWN_ISSUES"] += "\n| ISSUE-999 | Blocking | 0B | High | Check |\n"
+    with pytest.raises(ValueError, match="Unresolved blocker"):
+        validate(docs)

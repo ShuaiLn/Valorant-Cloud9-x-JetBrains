@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import sys
 import time
 from hashlib import sha256
 
@@ -10,6 +11,11 @@ import httpx
 import orjson
 import psycopg
 from psycopg.types.json import Jsonb
+
+if __name__ == "__main__" and "--preview" in sys.argv:
+    from scripts.preview import load_preview
+
+    load_preview(admin=True)
 
 from backend.config import POLICY, ROOT, settings
 
@@ -65,6 +71,37 @@ def sample():
     return {"version": sha256(FILE.read_bytes()).hexdigest(), "matches": data}
 
 
+def paired_sample():
+    with duckdb.connect(
+        str(FILE), read_only=True, config={"enable_external_access": False, "threads": 2}
+    ) as db:
+        groups = []
+        series = {}
+        for name in ("Cloud9", "Sentinels"):
+            rows = db.execute(
+                """SELECT match_id,epoch_ms(utc_timestamp),l.team_name,r.team_name
+                FROM matches JOIN teams l ON team0_id=l.team_id JOIN teams r ON team1_id=r.team_id
+                WHERE status='final' AND utc_timestamp IS NOT NULL AND ? IN (l.team_name,r.team_name)
+                AND EXISTS (SELECT 1 FROM rounds WHERE rounds.match_id=matches.match_id AND winner_team IN (0,1))
+                ORDER BY utc_timestamp DESC,match_id DESC LIMIT 10""",
+                [name],
+            ).fetchall()
+            if len(rows) != 10:
+                raise ValueError("Insufficient paired sample")
+            groups.append([str(x[0]) for x in rows])
+            for mid, ms, left, right in rows:
+                if str(mid) in series:
+                    continue
+                rounds = db.execute(
+                    """SELECT game_id,map_name,round_num,winner_team,side,outcome,loadout_t0,loadout_t1
+                    FROM rounds JOIN maps USING(match_id,game_id) WHERE match_id=? AND winner_team IN (0,1)
+                    ORDER BY game_id,round_num""",
+                    [mid],
+                ).fetchall()
+                series[str(mid)] = {"teams": [left, right], "ms": ms, "rounds": rounds}
+    return {"groups": groups, "series": series}
+
+
 def seed():
     if not FILE.exists():
         fetch()
@@ -77,7 +114,15 @@ def seed():
             raise ValueError("Wrong database")
     elif os.environ.get("VERCEL_ENV") != "preview" or "sslmode=require" not in direct:
         raise ValueError("Expected isolated preview configuration")
+    paired = None if settings.local else paired_sample()
     with psycopg.connect(direct) as db:
+        if paired:
+            db.execute(
+                """INSERT INTO private.reference_workloads(revision,payload) VALUES (%s,%s)
+                ON CONFLICT(revision) DO UPDATE SET payload=excluded.payload""",
+                (data["version"], Jsonb(paired)),
+            )
+            print("Paired VCT series", len(paired["series"]), "bytes", len(orjson.dumps(paired)))
         db.execute(
             """INSERT INTO private.sample(revision,payload) VALUES(%s,%s)
           ON CONFLICT(singleton) DO UPDATE SET revision=excluded.revision,payload=excluded.payload""",
@@ -93,6 +138,7 @@ def seed():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--preview", action="store_true")
     parser.add_argument("--refresh", action="store_true")
     if parser.parse_args().refresh:
         fetch()

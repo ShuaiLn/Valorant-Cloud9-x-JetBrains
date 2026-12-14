@@ -1,0 +1,581 @@
+{
+  "approval": {
+    "phase": 4,
+    "revision": "5.0",
+    "date": "2026-12-13",
+    "checkpoint": "HANDOFF-3E-001",
+    "amendments": 9,
+    "scope": "Owner approved Phase 4, local and protected Preview only"
+  },
+  "packages": {
+    "4H": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-4H-001",
+      "started": "2026-12-13T15:47:14-08:00",
+      "checked": "2026-12-13T15:53:42-08:00",
+      "trace": "WP-4H",
+      "checks": {
+        "E2E-31": "PASS",
+        "E2E-32": "PASS",
+        "E2E-33": "PASS",
+        "E2E-34": "PASS",
+        "E2E-35": "PASS",
+        "E2E-41": "PASS",
+        "E2E-64": "PASS"
+      },
+      "files": {
+        "scripts/validate.py": "ad7e349c9392009c888d9a0b633fe0f916e305c80631120b9fbb134ceeb6eeff",
+        "scripts/revision.py": "f8c4522d9350c642bb8e4fdcf450ab8b448e46a12c2ecb86f40e9ba802ac5e9a",
+        "scripts/health.py": "e16ad5901dfad2a80f2fd7cc2e765ef530613d39d77be578bedbc6067291a5ee",
+        "scripts/recovery.py": "f5f13426fa1b87560ca0d6119eba50f02c3aa7ca74c324d445699af1d2e588d6",
+        "tests/test_revision.py": "3030516208640efebcd5ac0cca2000ab225d99bc67c6ec05207324902b127197",
+        "docs/revision-5-baseline.json": "51e3b288b737e6ada6d8fb3ce2be480c8280313307e537da7c3f846b50064cb6",
+        "docs/jetbrains-evidence/4H.json": "0fae149a431137890b21334f3eb568d63a364a8a0b642f81e4429035b3787d49",
+        "docs/phase-4-management.md": "a5ea2f96b516ee8fe5029d391021ad93ec059766596fa640a3747b4d06b264ce"
+      }
+    },
+    "4I": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T15:54:29-08:00",
+      "trace": "WP-4I",
+      "handoff": "HANDOFF-4I-001",
+      "checked": "2026-12-13T16:41:26-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS",
+        "T5": "PASS",
+        "O2-inventory": "PASS",
+        "runtime-CPU": "PASS"
+      },
+      "files": {
+        "docs/phase-4-eligibility.md": "5262964f3cbda9f574accdc4f104f4d313f422a09dfa9fe1b1fc8d0fcf2a3b07",
+        "docs/phase-4-feasibility.md": "c933143371b6223d5311b6fe28f2c89bd75fed1b857f860be0b81d6cd50d20ef",
+        "docs/phase-4-metrics.json": "2b8c0ad0a8c4b2b276345420cb3709c315c5dc3a593b107ba0d1015a0b4a6bef",
+        "docs/jetbrains-evidence/4I.json": "2801f7055902be30fe47efb6f259bcae752a4550c561dcd491cab0c50a13f8d5",
+        "docs/jetbrains-evidence/4I-runner.json": "ceaee9ccdf1592acd1e61ec5b8d927b223fe10c6264155ebc4aedc0504db98bc",
+        "scripts/verify_4i.py": "1c0d5ed84058408d09c7bc1ecf1171e34e5706752a40eeeadf1ab7f44a944d69",
+        "tests/test_telemetry.py": "fc33e5c797093ba94bea5f8691f36050e401c9927ccfe5f7edfdbd960f5a56b1",
+        "benchmarks/feasibility.py": "d3f5cc898c7053b8ad10bb9271d139a174d7ff055b6de7ce04fbfeccbae5dbcb",
+        "benchmarks/phase4.py": "04ff9b618eca9ca174897f0ef81ed34649dfa0c588e44cc044252b6d2a349945",
+        "frontend/phase4.mjs": "65457cec47f11e402da703bb97c6c3685b7b3714789b7a45f2bebc7964177a5b"
+      },
+      "withheld": [
+        "Account Active CPU reconciliation",
+        "Full hosted replay",
+        "Judge release"
+      ]
+    },
+    "4A": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T16:42:50-08:00",
+      "trace": "WP-4A",
+      "handoff": "HANDOFF-4A-001",
+      "checked": "2026-12-13T17:01:31-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-native.json": "3d91b128543360bd5727b5588057f6da0af9cd5669a9a4400ccea1d8e86318e3",
+        "docs/phase-4-spatial.md": "f5c2bafd61507003651d6d77a64eb525946efaa79fb6b071dd1ca017868d1752",
+        "docs/jetbrains-evidence/4AJ.json": "e5dc4817da335de675f7c799f07a1bf18c3b29f4af895c1c60b965f64cf01d9d",
+        "benchmarks/landmarks.py": "08cb6ddf3650790df9d2426476ad9b77309f3a53def650508624c46f031147fb",
+        "scripts/verify_native.py": "a756ccb847f02f3a52bc9125988fdb5002db796e60d62e0b05517c44a025a2d2",
+        "benchmarks/native.py": "f3edf2ece40316600c89ea4ff0a510116fe5743b17d8f6fb7edf29fe6aa3403c",
+        "frontend/phase4-native.mjs": "bea6b4832962f01b9e4c11a72b10afc8d4b6cbc2330935dd2bb8b41ef93ead35"
+      },
+      "withheld": [
+        "Historical overlays",
+        "Hosted private telemetry",
+        "Account capacity",
+        "Judge release"
+      ]
+    },
+    "4J": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T16:42:50-08:00",
+      "trace": "WP-4J",
+      "handoff": "HANDOFF-4J-001",
+      "checked": "2026-12-13T17:01:42-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-native.json": "3d91b128543360bd5727b5588057f6da0af9cd5669a9a4400ccea1d8e86318e3",
+        "docs/phase-4-spatial.md": "f5c2bafd61507003651d6d77a64eb525946efaa79fb6b071dd1ca017868d1752",
+        "docs/jetbrains-evidence/4AJ.json": "e5dc4817da335de675f7c799f07a1bf18c3b29f4af895c1c60b965f64cf01d9d",
+        "benchmarks/landmarks.py": "08cb6ddf3650790df9d2426476ad9b77309f3a53def650508624c46f031147fb",
+        "scripts/verify_native.py": "a756ccb847f02f3a52bc9125988fdb5002db796e60d62e0b05517c44a025a2d2",
+        "benchmarks/native.py": "f3edf2ece40316600c89ea4ff0a510116fe5743b17d8f6fb7edf29fe6aa3403c",
+        "frontend/phase4-native.mjs": "bea6b4832962f01b9e4c11a72b10afc8d4b6cbc2330935dd2bb8b41ef93ead35"
+      },
+      "withheld": [
+        "Historical overlays",
+        "Hosted private telemetry",
+        "Account capacity",
+        "Judge release"
+      ]
+    },
+    "4B": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T17:02:13-08:00",
+      "trace": "WP-4B",
+      "handoff": "HANDOFF-4B-001",
+      "checked": "2026-12-13T17:19:57-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-tracks.json": "fc08ed6a15fefde6a1eaec53185f32293b20b2f35bd929246090df5356d6de0d",
+        "docs/phase-4-tracks.md": "51db9d18063ea3324d48f9ec0caf3b0d10857d82866d9126e02566f865532d52",
+        "docs/jetbrains-evidence/4BK.json": "23890861ffe6b41e1610e53416a7d7b476dae50af1dc13b98dd89543ccfe70d4",
+        "scripts/verify_tracks.py": "5052cfef7af75de6edb649822ff4f9fcf1513d0c4bfcdd06d1bb7759fe27fcfe",
+        "benchmarks/tracks.py": "a8c7e9b78c7329a3f670f717f4014f85fbc1f0907f76da4da9e7e6f1ed3eb7ab",
+        "frontend/phase4-tracks.mjs": "383f32135c8f60bc70712921e0c4aa24e510f22b8743e568609bb1c7092971cf"
+      },
+      "withheld": [
+        "Calibration-dependent historical overlays",
+        "Private GRID action layers on Preview",
+        "Account capacity",
+        "Judge release"
+      ]
+    },
+    "4K": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T17:02:13-08:00",
+      "trace": "WP-4K",
+      "handoff": "HANDOFF-4K-001",
+      "checked": "2026-12-13T17:20:07-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-tracks.json": "fc08ed6a15fefde6a1eaec53185f32293b20b2f35bd929246090df5356d6de0d",
+        "docs/phase-4-tracks.md": "51db9d18063ea3324d48f9ec0caf3b0d10857d82866d9126e02566f865532d52",
+        "docs/jetbrains-evidence/4BK.json": "23890861ffe6b41e1610e53416a7d7b476dae50af1dc13b98dd89543ccfe70d4",
+        "scripts/verify_tracks.py": "5052cfef7af75de6edb649822ff4f9fcf1513d0c4bfcdd06d1bb7759fe27fcfe",
+        "benchmarks/tracks.py": "a8c7e9b78c7329a3f670f717f4014f85fbc1f0907f76da4da9e7e6f1ed3eb7ab",
+        "frontend/phase4-tracks.mjs": "383f32135c8f60bc70712921e0c4aa24e510f22b8743e568609bb1c7092971cf"
+      },
+      "withheld": [
+        "Calibration-dependent historical overlays",
+        "Private GRID action layers on Preview",
+        "Account capacity",
+        "Judge release"
+      ]
+    },
+    "4C": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T17:20:22-08:00",
+      "trace": "WP-4C",
+      "handoff": "HANDOFF-4C-001",
+      "checked": "2026-12-13T21:05:34-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-profiles.json": "dc0bcdae86b2b076411da8dd73f392fcdd89da33e584c24cd87e5bd908772cfe",
+        "docs/phase-4-profiles.md": "f6c6e4a46b7c805216638216ccf71d92b9b7a5234029d811bed1baba2b969598",
+        "docs/jetbrains-evidence/4CD.json": "d6b091647096c35f459d9cc3c22a953d783b6a5d43998a3b873abb036d6d283d",
+        "scripts/verify_profiles.py": "208cfe6b1ccf2128c17a1823218fa3bceed5a6e5f272ddc3f1f3449255d18135",
+        "benchmarks/profiles.py": "9ffa2bc4423e2d927967979a5270f0cfc5ad7518d07035b870c49222fc8faf68",
+        "frontend/phase4-profiles.mjs": "b432e9c989f294c79f074bfe313cffa1962d8348de69242a7b36f0be7d61f485"
+      },
+      "withheld": [
+        "Historical calibrated overlays",
+        "Hosted private profiles",
+        "Account capacity",
+        "Independent judge access"
+      ]
+    },
+    "4D": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T17:20:22-08:00",
+      "trace": "WP-4D",
+      "handoff": "HANDOFF-4D-001",
+      "checked": "2026-12-13T21:05:38-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-profiles.json": "dc0bcdae86b2b076411da8dd73f392fcdd89da33e584c24cd87e5bd908772cfe",
+        "docs/phase-4-profiles.md": "f6c6e4a46b7c805216638216ccf71d92b9b7a5234029d811bed1baba2b969598",
+        "docs/jetbrains-evidence/4CD.json": "d6b091647096c35f459d9cc3c22a953d783b6a5d43998a3b873abb036d6d283d",
+        "scripts/verify_profiles.py": "208cfe6b1ccf2128c17a1823218fa3bceed5a6e5f272ddc3f1f3449255d18135",
+        "benchmarks/profiles.py": "9ffa2bc4423e2d927967979a5270f0cfc5ad7518d07035b870c49222fc8faf68",
+        "frontend/phase4-profiles.mjs": "b432e9c989f294c79f074bfe313cffa1962d8348de69242a7b36f0be7d61f485"
+      },
+      "withheld": [
+        "Historical calibrated overlays",
+        "Hosted private profiles",
+        "Account capacity",
+        "Independent judge access"
+      ]
+    },
+    "4L": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T21:05:51-08:00",
+      "trace": "WP-4L",
+      "handoff": "HANDOFF-4L-001",
+      "checked": "2026-12-13T21:14:53-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-lifecycle.json": "f4ebd0d8792f4f65697bdada3a12e40732869e47489803a57236e6bd4de7a77c",
+        "docs/phase-4-lifecycle.md": "f2f35b20508823f134f6306febb3cc816fa84ec39bd8a48d4b25dfe5c02514ba",
+        "docs/jetbrains-evidence/4L.json": "b68e1db7fa973996b0377f53b338910c88d245f4dc33e1b85f7ecd4d358da571",
+        "scripts/verify_lifecycle.py": "f6274639f5444051c20c5843e3687f368930bcfc1f58a67098ab9c36355d95fd",
+        "benchmarks/lifecycle.py": "90846e515b18502629e71c116f05fbf92c27aee5e441b30baf2e57d32bb2a935",
+        "frontend/phase4-lifecycle.mjs": "954ac5c3147651d6e9df27ac645c7e9d4708901a714b5aaed9477965466a3deb",
+        "tests/test_lifecycle.py": "fe8e582996965ba1f228a400d6f55f3c3606200e109cdbcf8da8fc4714af2874",
+        "frontend/e2e/lifecycle.spec.ts": "c5d6170e500b2e569bca9d2b87e6708d87c2dc7acd53c88a089fb269d3431c00"
+      },
+      "withheld": [
+        "Historical calibrated effect geometry and impact",
+        "Hosted private stages",
+        "Account capacity",
+        "Independent judge access"
+      ]
+    },
+    "4E": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "prior": [
+        {
+          "history": [
+            "PLANNED",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "VERIFYING",
+            "BLOCKED"
+          ],
+          "started": "2026-12-13T21:15:08-08:00",
+          "trace": "WP-4E",
+          "handoff": "HANDOFF-4E-001",
+          "checked": "2026-12-13T21:33:42-08:00",
+          "checks": {
+            "O1-local": "PASS",
+            "O1-preview": "BLOCKED",
+            "real": "PASS",
+            "regression": "PASS",
+            "security": "PASS",
+            "recovery": "PASS",
+            "UI": "PASS",
+            "W": "BLOCKED",
+            "E2E-63": "BLOCKED",
+            "protected-fallback": "PASS"
+          },
+          "files": {
+            "docs/phase-4-replay.json": "b39d4315fd88bb415d078dc18e5c5f0a81ef4962157565771edaa4f1b09a6a99",
+            "docs/phase-4-replay.md": "7d59b011204be58aff15d666566d947e1068f52b475a30680c2a9794a3f838eb",
+            "docs/phase-4-status.md": "eee0b88c1a5ae91f6075423d9350137e7af7b4057e11cd045ef86d43378cdf61",
+            "docs/jetbrains-evidence/4E.json": "25088ff250fd333c4ec5cecffb9d3063769b62ea5a9fca61003bac0da0fb2768",
+            "scripts/verify_replay.py": "694889ed77e96ff80f5ef7c3536977b2795a1be34df385f051a0f91a933ea03c",
+            "benchmarks/replay.py": "e61625600813aa3243418263f872c56aef9c404e0ee81d6771e1ccf95fb530c3",
+            "benchmarks/full_replay.py": "ec7746efcae8a84060bcd88bb8ae0fc189bd2c2462988436bcf35dbe7089af74",
+            "frontend/phase4-replay.mjs": "8a530762cd73e1f4801d479c69e1e124ddf644ea00831019602dbb02f74d9568",
+            "frontend/e2e/replay.spec.ts": "80f8bd4ddcfd284a29ad3662f0963492cc8476b9147a959b4f945c6eb0e62588",
+            "tests/test_replay.py": "75513aee8087528de148231795150b921810909238097d659872294a6338ea08"
+          },
+          "withheld": [
+            "Full hosted replay",
+            "Calibrated historical overlays",
+            "Independent judge access",
+            "Account capacity",
+            "4F and 4G acceptance"
+          ]
+        }
+      ],
+      "started": "2026-12-13T21:59:54-08:00",
+      "trace": "WP-4E",
+      "handoff": "HANDOFF-4E-002",
+      "checked": "2026-12-13T22:10:44-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-device.json": "babc0e21e55cdfddfcd7530c82f06f6237cf24e60aefe8c68fc345327c0402e6",
+        "docs/phase-4-device.md": "2973c845a93ed536ad489d583e5edb70e96ba19efd66dfc75ba304c01e1ddce3",
+        "docs/jetbrains-evidence/4E-device.json": "ddd7b45b113df8b72aade066fcfd5feb23be9437a525735ce2a69d10e048cee8",
+        "scripts/verify_device.py": "a38a6ad4d9eb777685c2f5be0901d36e85d17df8f28cdef4b28a91f2a870a1a5",
+        "scripts/revision.py": "a3ebdcd0e843bc4fb719810542da6c9e08b200c8877f68b5fc070d7a8ada590c",
+        "tests/test_device.py": "a76400ed99062acaf0ed392fa4c33d4a8f5fcfa38951cf0d78ae6dce2c2dc1cf",
+        "benchmarks/device_scope.py": "a97fb4b721961116f95e4e7e5a126f5e588a6ff49198d8bad417549c789c7bdb",
+        "benchmarks/device.py": "49e60b6a5e7a650ac29dd2fcd6b2aacf8678566beafbbdd38b8ff873576a707a",
+        "frontend/phase4-device.mjs": "481c26088e4e84534a6571a11f847cf18c6287cbec8780248b538950b3923f9d"
+      },
+      "withheld": [
+        "Server-side GRID hosting",
+        "General judge download rights",
+        "Platform Active CPU reconciliation",
+        "Unverified browsers"
+      ]
+    },
+    "4F": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T22:10:57-08:00",
+      "trace": "WP-4F",
+      "handoff": "HANDOFF-4F-001",
+      "checked": "2026-12-13T22:19:06-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-moments.json": "28d49f107d1853a8aef57268ad5ee12e2da746eb57c89531a982d2bbd5ed55c7",
+        "docs/phase-4-moments.md": "0df7da9db697d7c97b9a34896b2b89cdbc8babd57206082a477dfec8a3996227",
+        "docs/jetbrains-evidence/4F.json": "79a0c1ac8edaf6f24194ca25c57cbe09eabc46190318b67e0a91b59528652514",
+        "scripts/verify_moments.py": "f31fef770cd8a0994e8528eae624f346b251e4c239b8cea8b17243b509f61f2d",
+        "tests/test_moments.py": "d9a5ad5fb128dbbc2fff4cde3a2f27d698f3d4cfea5aa5501fe4483ac5758abc",
+        "benchmarks/moments.py": "6986aaa6b6cda6de200e090a22a4afd8ad94c1e3143e4a4efb1a696112202a81",
+        "frontend/phase4-moments.mjs": "accb128c8877bc2db668ac75ca2382f8b6a2dc3987265f704900b71be4fd3d24"
+      },
+      "withheld": [
+        "Historical calibrated distances",
+        "Unrestricted GRID access",
+        "Independent judge access"
+      ]
+    },
+    "4G": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T22:19:19-08:00",
+      "trace": "WP-4G",
+      "handoff": "HANDOFF-4G-001",
+      "checked": "2026-12-13T22:42:23-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-4-deaths.json": "7c346d78322df773ca8acab0a803ca12ac9607ba073534fdb5a3c34410ae719b",
+        "docs/phase-4-deaths.md": "5a3f865440acf8b5e5e59d6d582e4948a3ddb31f3533bf01d7230527a12b9c40",
+        "docs/jetbrains-evidence/4G.json": "913725eaad5184361aecea06f40dbcba6b2cd8c0523861765aba0af9a99e983b",
+        "scripts/verify_deaths.py": "dd4c444311a4e50e02fab2089d4273904d706a470df07b237cbccf8b6c083713",
+        "tests/test_deaths.py": "3451d4af01346bf724e935aa19a75d7fa0789c596149550ed671e02e7c2f6963",
+        "benchmarks/deaths.py": "77e0bfb58d8817786dbaced8449ef33dbe9269608edabc592fc36aebec5dba8f",
+        "frontend/phase4-deaths.mjs": "cf8621a53db3aeaf1f464647bac60886bf11222e0deb9e694ae9db6939e6a7ed",
+        "frontend/src/evidence.test.ts": "6753c9c017875525a7da1f3761ff372b1c1801250d560dbfafe30c1610dd9c4b",
+        "docs/phase-4-report.md": "01e95c0a7e21c9a1ebfbc3e4cb224a7f96d0a19b6ded6ab63e4831cac6b017cc"
+      },
+      "withheld": [
+        "Historical floor, isolation and spatial opportunity",
+        "Nonparticipant dataset access",
+        "Account-wide Active CPU and judge release"
+      ]
+    },
+    "5A": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T22:50:29-08:00",
+      "trace": "WP-5A",
+      "handoff": "HANDOFF-5A-001",
+      "checked": "2026-12-13T23:10:49-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-economy.json": "45fe2878601fd403c36f72685f8299cfa65857a6360bfba9e597c6532244f6e4",
+        "docs/phase-5-economy.md": "f5abb8e112607ab2528ab0abc4e02e7cb3779e5b2eea6cf0c7f080982b186863",
+        "docs/phase-5-authorization.json": "407c6123fabae59c29529c8566b2c749f1352b2f3fe52c64238180f41443e116",
+        "docs/phase-4-feasibility.md": "d77708a84386ab49cdceb76524e20ea8da5f748fe6caea7befe6f65156cf19b0",
+        "docs/phase-4-report.md": "4623899a944c2e11141de23e2d8d5ed66d6299d9c9125d07e196580ce383ffbf",
+        "benchmarks/phase5.py": "d9bc3a5d77942c629ffa28260ea0107088f3e262dcbb09d469b5949d62d25122",
+        "benchmarks/grid_grants.py": "724f02724a177bdc72c25a08f2edd41a1c5ee1a004c5ee0e6c7090669ba00c7c",
+        "scripts/verify_economy.py": "4a9851c71cad187f1dcaf1feca1e5a5adec183a699a014c104e0c6095579dd47",
+        "frontend/phase5.mjs": "8bff5999c9d02c4cdb4163d553a4c125588199e8a99f325f2a0e16300a6bef58",
+        "tests/test_grid_access.py": "b6799ebab0b57610bfb8a2a265f1e649843655598b251d05a552bf7070b19206",
+        "frontend/src/economy.test.ts": "03efebca2888d030d2bd13ea692b5d2b05b9858c73b518827c962ac300533300"
+      },
+      "withheld": [
+        "Unverified transactions, prices and item continuity",
+        "Account capacity and independent judge release",
+        "Model fitting and inference until designated stages"
+      ]
+    },
+    "5B": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS"
+      ],
+      "started": "2026-12-13T23:11:03-08:00",
+      "trace": "WP-5B"
+    }
+  },
+  "next": "5B",
+  "phase5": {
+    "phase": 5,
+    "revision": "5.0",
+    "approved": "2026-12-13T22:50:29-08:00",
+    "checkpoint": "HANDOFF-4G-001",
+    "sha256": "affb5363b7591f4fe5c94b34af8bcc2c25518ea5330f99fb91f26482e3b6dba4",
+    "scope": "Phase 5 only, local and protected Preview",
+    "authorization": "docs/phase-5-authorization.json",
+    "grantSha256": "407c6123fabae59c29529c8566b2c749f1352b2f3fe52c64238180f41443e116",
+    "supersedes": {
+      "4I": "Training rights for GRID historical project use only. Feasibility and V gates remain.",
+      "4E,4F,4G": "Nonparticipant hold removed solely for authorized judge device processing. No public access or redistribution.",
+      "9C": "O2 and release permission still required."
+    }
+  }
+}

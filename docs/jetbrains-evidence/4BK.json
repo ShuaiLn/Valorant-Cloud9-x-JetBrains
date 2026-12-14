@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-13",
+  "feature": "PyCharm get_file_problems",
+  "errorsOnly": false,
+  "before": {
+    "analytics/movement.py": [
+      {
+        "line": 27,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 27,
+        "column": 21,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 96,
+        "column": 38,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 96,
+        "column": 81,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 114,
+        "column": 68,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 137,
+        "column": 32,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 146,
+        "column": 22,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 151,
+        "column": 28,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 131,
+        "column": 22,
+        "description": "'<=' is not supported between 'None' and 'int'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 131,
+        "column": 30,
+        "description": "'<' is not supported between 'int' and 'None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 132,
+        "column": 27,
+        "description": "'-' is not supported between 'int' and 'None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 137,
+        "column": 32,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 138,
+        "column": 18,
+        "description": "Expected type 'int', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 143,
+        "column": 38,
+        "description": "Expected type 'int', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 143,
+        "column": 30,
+        "description": "Expected type 'int', got 'SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | Unknown' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 146,
+        "column": 22,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 151,
+        "column": 28,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      }
+    ],
+    "analytics/timeline.py": [
+      {
+        "line": 265,
+        "column": 15,
+        "description": "Shadows name 'role' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 53,
+        "column": 71,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 55,
+        "column": 23,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 70,
+        "column": 30,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 260,
+        "column": 36,
+        "description": "Member 'str' of 'str | bool | Unknown' does not have attribute 'append'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 286,
+        "column": 15,
+        "description": "Member 'str' of 'str | Unknown' does not have attribute 'update'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 285,
+        "column": 18,
+        "description": "Expected type 'Iterable', got 'list[Unknown] | bool | None | str | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/tracks.py": [
+      {
+        "line": 79,
+        "column": 27,
+        "description": "Member 'int' of 'int | str | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown' does not have attribute '__setitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 100,
+        "column": 76,
+        "description": "Member 'int' of 'int | str | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 140,
+        "column": 23,
+        "description": "Member 'int' of 'int | str | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown' does not have attribute '__setitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 145,
+        "column": 27,
+        "description": "Member 'int' of 'int | str | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown' does not have attribute 'pop'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 100,
+        "column": 77,
+        "description": "Expected type 'SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]', got 'Literal[\"cells\"]' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 148,
+        "column": 24,
+        "description": "Expected type 'Sized', got 'int | str | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "frontend/src/Tracks.tsx": []
+  },
+  "after": {
+    "analytics/movement.py": [
+      {
+        "line": 27,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 27,
+        "column": 21,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 114,
+        "column": 68,
+        "description": "Member 'None' of 'dict[Unknown, Unknown] | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 139,
+        "column": 32,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 149,
+        "column": 14,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 157,
+        "column": 28,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__sub__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 131,
+        "column": 22,
+        "description": "'<=' is not supported between 'None' and 'int'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 131,
+        "column": 30,
+        "description": "'<' is not supported between 'int' and 'None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 132,
+        "column": 27,
+        "description": "'-' is not supported between 'int' and 'None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 139,
+        "column": 32,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 140,
+        "column": 18,
+        "description": "Expected type 'int', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 145,
+        "column": 38,
+        "description": "Expected type 'int', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 145,
+        "column": 30,
+        "description": "Expected type 'int', got 'SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | Unknown' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 149,
+        "column": 14,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 157,
+        "column": 28,
+        "description": "'-' is not supported between 'Unknown | None' and 'Unknown | None'",
+        "severity": "WARNING"
+      }
+    ],
+    "analytics/timeline.py": [
+      {
+        "line": 53,
+        "column": 71,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 55,
+        "column": 23,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 70,
+        "column": 30,
+        "description": "Expected type '{__gt__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 260,
+        "column": 36,
+        "description": "Member 'str' of 'str | bool | Unknown' does not have attribute 'append'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 286,
+        "column": 15,
+        "description": "Member 'str' of 'str | Unknown' does not have attribute 'update'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 285,
+        "column": 18,
+        "description": "Expected type 'Iterable', got 'list[Unknown] | bool | None | str | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/tracks.py": []
+  }
+}

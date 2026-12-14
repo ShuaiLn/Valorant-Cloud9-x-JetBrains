@@ -2,9 +2,11 @@
 
 import csv
 import re
+import threading
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from hashlib import sha256
 
 from backend.config import settings
@@ -64,40 +66,70 @@ def delta(old, new):
     }
 
 
+def unique(rows, field):
+    records = {}
+    for row in rows:
+        key = row.get(field)
+        if not key or (key in records and records[key] != row):
+            raise SourceError("Missing or conflicting " + field)
+        records[key] = row
+    return records
+
+
 class Index:
     def __init__(self, store=None, rev=None, force=False):
         require_starter()
         self.store = store or Store()
-        self.rev = rev or discover(self.store, force)
-        if not re.fullmatch("[a-f0-9]{40}", self.rev):
-            raise SourceError("Invalid pin")
         root = self.store.root / "manifests"
-        path = root / (self.rev + ".json")
-        with lock(path):
-            self.files = read(path)
-            if not self.files:
-                self.files = {x["path"]: x for x in tree(self.store, self.rev) if x["type"] == "blob"}
-                last = read(root / "current.json", {})
-                old = read(root / (last.get("sha", "none") + ".json"), {})
-                save(path, self.files)
-                save(root / "current.json", {"sha": self.rev, "delta": delta(old, self.files)})
+        with lock(root / "refresh"):
+            current = root / "current.json"
+            last = read(current, {}).get("sha")
+            try:
+                self._load(rev or discover(self.store, force), root)
+            except (KeyError, ValueError, OSError, SourceError) as error:
+                if rev or force or not last:
+                    raise SourceError("Index refresh rejected") from error
+                self._load(last, root)
+                self.store.count(stale_index=1)
+            if not rev and last != self.rev:
+                old = read(root / (str(last) + ".json"), {})
+                save(current, {"sha": self.rev, "delta": delta(old, self.files)})
+
+    def _load(self, rev, root):
+        self.rev = rev
+        if not re.fullmatch("[a-f0-9]{40}", rev):
+            raise SourceError("Invalid pin")
+        path = root / (rev + ".json")
+        self.files = read(path)
+        if not self.files:
+            self.files = unique((x for x in tree(self.store, rev) if x["type"] == "blob"), "path")
+        for name, x in self.files.items():
+            if name != x["path"] or not re.fullmatch("[a-f0-9]{40}", x["sha"]) or x["size"] < 0:
+                raise SourceError("Invalid manifest entry")
         self.events, self.supplements = ({}, {})
         for name, f in self.files.items():
             if m := re.fullmatch(r"val/events_(\d+)_grid\.jsonl\.zst", name):
                 self.events[m[1]] = f
             if m := re.fullmatch(r"val-ability-supplements/(\d+)\.jsonl\.zst", name):
                 self.supplements[m[1]] = f
-        self.series = {x["series_id"]: x for x in self.csv("val/series")}
+        self.series = unique(self.csv("val/series"), "series_id")
+        self.teams = unique(self.csv("meta/teams"), "team_id")
+        if not self.series or not self.teams:
+            raise SourceError("Empty directory")
         self.games = defaultdict(list)
-        self.teams = {x["team_id"]: x for x in self.csv("meta/teams")}
-        self.tournaments = {(x["event"], x["stage"]): x for x in self.csv("meta/tournaments")}
+        self.all_games = defaultdict(list)
+        self.by_team = defaultdict(set)
+        self.tournaments = defaultdict(list)
+        for t in unique(self.csv("meta/tournaments"), "tournament_id").values():
+            self.tournaments[t["event"], t["stage"]].append(t)
         self.aliases = defaultdict(set)
         for id, t in self.teams.items():
             for name in [t["name"], *re.split(r"\s*[|;]\s*", t["other_names"])]:
                 if name:
                     self.aliases[name.casefold()].add(id)
-        for g in self.csv("meta/games"):
+        for g in unique(self.csv("meta/games"), "game_id").values():
             sid = g["series_id"]
+            self.all_games[sid].append(g)
             if (
                 sid not in self.series
                 or g["finished"] != "True"
@@ -107,17 +139,66 @@ class Index:
                 continue
             self.games[sid].append(g)
             for side in ("team1", "team2"):
+                self.by_team[g[side + "_id"]].add(sid)
                 self.aliases[g[side + "_name"].casefold()].add(g[side + "_id"])
-        for sid, row in self.series.items():
-            if (
-                self.events.get(sid, {}).get("path") != row["file"]
-                or self.supplements.get(sid, {}).get("path", "") != row["ability_supplement"]
-            ):
-                raise SourceError("Manifest association mismatch")
-            row["tournament"] = self.tournaments.get((row["event"], row["stage"]), {}).get(
-                "tournament_id"
-            )
+        self.availability = {}
+        for sid in (
+            self.series.keys() | self.events.keys() | self.supplements.keys() | self.all_games.keys()
+        ):
+            if not sid.isdecimal():
+                raise SourceError("Invalid series")
+            row = self.series.get(sid)
+            self.availability[sid] = {
+                "id": sid,
+                "source": "GRID Starter",
+                "historical": True,
+                "metadata": bool(row),
+                "events": sid in self.events,
+                "supplement": sid in self.supplements,
+                "maps": len(self.all_games.get(sid, [])),
+                "eligibleMaps": len(self.games.get(sid, [])),
+            }
+            if not row:
+                continue
+            if not datetime.fromisoformat(row["scheduled_start"]).tzinfo:
+                raise SourceError("Missing time zone")
+            for field, files in (("file", self.events), ("ability_supplement", self.supplements)):
+                if sid in files and row[field] and row[field] != files[sid]["path"]:
+                    raise SourceError("Manifest association mismatch")
+            matches = self.tournaments[row["event"], row["stage"]]
+            row["tournament"] = matches[0]["tournament_id"] if len(matches) == 1 else None
+            row["tournament_candidates"] = [x["tournament_id"] for x in matches]
+            self.games.get(sid, []).sort(key=lambda g: int(g["game_number"]))
         self._rosters = None
+        self._roster_lock = threading.Lock()
+        if not path.exists():
+            save(path, self.files)
+
+    def record(self, sid, rosters=False):
+        row = self.series.get(sid, {})
+        teams = {}
+        for g in self.all_games.get(sid, []):
+            for prefix in ("team1", "team2"):
+                tid = g[prefix + "_id"]
+                teams[tid] = {
+                    "id": tid,
+                    "name": g[prefix + "_name"],
+                    "directoryName": self.teams.get(tid, {}).get("name"),
+                }
+        result = {
+            **self.availability[sid],
+            "date": row.get("scheduled_start", "")[:10],
+            "start": row.get("scheduled_start"),
+            "teams": list(teams.values()),
+            "label": row.get("teams"),
+            "event": row.get("event"),
+            "stage": row.get("stage"),
+            "tournament": row.get("tournament"),
+            "version": self.rev,
+        }
+        if rosters:
+            result["roster"] = self.roster(sid)
+        return result
 
     def csv(self, key):
         path = self.store.meta(self.rev, self.files[key + ".csv"])
@@ -127,12 +208,17 @@ class Index:
                     yield row
 
     def roster(self, sid):
-        if self._rosters is None:
-            self._rosters = defaultdict(list)
-            self.players = {x["player_id"]: x for x in self.csv("meta/players")}
-            for row in self.csv("meta/rosters"):
-                self._rosters[row["series_id"]].append(row)
-        return self._rosters[sid]
+        with self._roster_lock:
+            if self._rosters is None:
+                players = unique(self.csv("meta/players"), "player_id")
+                rosters = defaultdict(list)
+                by_player = defaultdict(set)
+                for row in self.csv("meta/rosters"):
+                    rosters[row["series_id"]].append(row)
+                    if row["participation_status"] == "active":
+                        by_player[row["player_id"]].add(row["series_id"])
+                self.players, self.by_player, self._rosters = players, by_player, rosters
+            return self._rosters.get(sid, [])
 
     def resolve(self, team):
         if team in self.teams:
@@ -144,15 +230,11 @@ class Index:
 
     def candidates(self, team):
         tid = self.resolve(team)
-        ids = [
-            s
-            for s, games in self.games.items()
-            if any(tid in (g["team1_id"], g["team2_id"]) for g in games)
-        ]
+        ids = self.by_team.get(tid, ())
         return sorted(ids, key=lambda s: (self.series[s]["scheduled_start"], s), reverse=True)
 
     def blobs(self, sid):
-        return [x for x in (self.events[sid], self.supplements.get(sid)) if x]
+        return [x for x in (self.events.get(sid), self.supplements.get(sid)) if x]
 
     def version(self, sid):
         return sha256(

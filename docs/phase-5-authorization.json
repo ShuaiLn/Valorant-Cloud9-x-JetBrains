@@ -1,0 +1,30 @@
+{
+  "recorded": "2026-12-13T22:50:29-08:00",
+  "evidence": "Organizer confirmation relayed by the owner before Phase 5. HANDOFF-4G-001 approved.",
+  "revision": "af2355877299e99b27e247951415e6fb5a40fc82",
+  "sources": ["starter", "starter_abilities"],
+  "expires": "2027-02-03T23:00:00Z",
+  "earlierStop": ["withdrawal", "disqualification", "revocation", "termination"],
+  "judge": {
+    "purpose": "hackathon project evaluation",
+    "access": "private judge code",
+    "download": "direct from original GRID Starter source",
+    "processing": "on-device historical replay and tactical analysis",
+    "cache": "code-isolated AES-GCM IndexedDB, up to 24 hours"
+  },
+  "training": {
+    "purpose": "hackathon-predictive-training",
+    "authorized": true,
+    "environment": "local project only",
+    "stage": "7A",
+    "executionInPhase5": false,
+    "inference": "designated Phase 7 packages subject to independent V and O gates",
+    "validated": false
+  },
+  "denied": ["public access", "redistribution", "commercial use", "post-hackathon use", "external AI", "hosted raw records", "hosted models", "export"],
+  "trace": {
+    "judge": ["REQ-SEC-016", "REQ-REPLAY-001", "REQ-REVIEW-006", "REQ-REVIEW-010", "REQ-VISION-32-023", "REQ-VISION-32-024", "REQ-VISION-32-027", "WP-4E", "WP-4F", "WP-4G", "WP-9C", "E2E-67", "VERIFY-037"],
+    "training": ["REQ-REVIEW-003", "REQ-AI-007", "REQ-AI-016", "REQ-VISION-32-025", "WP-4I", "WP-7A", "E2E-61", "VERIFY-031"],
+    "restrictions": ["REQ-VISION-32-026", "REQ-VISION-32-028", "REQ-REVIEW-002", "VERIFY-010", "VERIFY-034"]
+  }
+}

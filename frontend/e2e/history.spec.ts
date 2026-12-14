@@ -8,7 +8,7 @@ test("historical selection to verified evidence", async ({ page }) => {
     if (!request.url().startsWith("http://127.0.0.1:5173/"))
       failures.push("external request");
   });
-  await page.goto("/");
+  await page.goto("/#match");
   await page
     .getByLabel("Access code")
     .fill(
@@ -42,8 +42,21 @@ test("historical selection to verified evidence", async ({ page }) => {
   );
   await expect(page.getByLabel("Replay observation")).toBeVisible();
   await page.getByRole("button", { name: "+5 s" }).click();
+  const position = page.getByLabel("Replay observation");
+  await position.press("ArrowRight");
+  const playback = await position.inputValue();
+  const evidence = await rows.allTextContents();
+  const appearance = page.getByLabel("Appearance");
+  await appearance.selectOption("system");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(position).toHaveValue(playback);
+  expect(await rows.allTextContents()).toEqual(evidence);
+  await appearance.selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
   await expect(page.getByText("±15 s", { exact: true })).toBeVisible();
-  await page.locator("nav button").nth(1).click();
+  await page.locator('nav[aria-label="Map selection"] button').nth(1).click();
   await expect(rows).toHaveCount(10);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
@@ -60,7 +73,7 @@ test("closing the page leaves the reference worker running", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("/#analysis");
   await page
     .getByLabel("Access code")
     .fill(
@@ -78,7 +91,7 @@ test("closing the page leaves the reference worker running", async ({
   await page.close();
   await new Promise((done) => setTimeout(done, 5000));
   const next = await context.newPage();
-  await next.goto("/");
+  await next.goto("/#analysis");
   await expect(next.locator(".probe").getByText(/COMPLETED/)).toBeVisible();
   const res = await next.request.get("/api/v1/jobs/updates");
   expect(

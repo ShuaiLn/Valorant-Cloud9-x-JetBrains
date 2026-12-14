@@ -57,7 +57,7 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def validate(docs):
+def validate_legacy(docs):
     headers = set()
     for name, sections in SECTIONS.items():
         data = docs[name]
@@ -73,6 +73,12 @@ def validate(docs):
     )
     require(match and match[3] in PHASES, "Invalid handoff")
     plan = docs["MASTER_PLAN"]
+    for n in range(15, 21):
+        require(f"| REQ-UI-{n:03} |" in plan, "Missing approved UI requirement")
+    for n in range(36, 41):
+        require(
+            f"| REQ-TEST-{n + 9:03} | E2E-{n} " in plan and f"| E2E-{n} |" in plan, "Missing UI scenario"
+        )
     progress = docs["PROGRESS"]
     keys = []
     for name, pattern, minimum in (
@@ -199,5 +205,27 @@ def validate(docs):
     return header
 
 
+def validate(docs, revision=None):
+    active = any("## Phase 4 operations" in d for d in docs.values())
+    if revision == "5.0" or active:
+        require(revision != "4.2", "Cannot validate current files as an archive")
+        from scripts.revision import current
+
+        return current(docs)
+    return validate_legacy(docs)
+
+
 if __name__ == "__main__":
-    print("Validated six files and 58 stages.", validate(read()))
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--revision", choices=("4.2", "5.0"), default="5.0")
+    parser.add_argument("--restore", type=Path, help="Compare an exact 3E restoration")
+    args = parser.parse_args()
+    if args.revision == "4.2":
+        from scripts.recovery import baseline
+
+        print("Verified 58 stages.", baseline(args.restore))
+    else:
+        require(not args.restore, "Use --restore with 4.2")
+        print("Verified 78 packages and legacy projection.", validate(read(), "5.0"))

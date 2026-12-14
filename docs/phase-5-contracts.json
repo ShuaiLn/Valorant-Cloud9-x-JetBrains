@@ -1,0 +1,36 @@
+{
+  "edits": {
+    "AGENTS": {
+      "**Phase 4 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-4-operations).": "**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations).",
+      "Review 4H before 4I, then 4A and 4J as authorized.": "Preserve 4H through 4G and use the Phase 5 dependency order.",
+      "Only permitted Phase 4 work": "Only permitted Phase 5 work",
+      "Phase 4 only. At 4H separate": "Phase 5 only. Continue to separate",
+      "Verify local and permitted hosted behavior at each Phase 4 delivery.": "Verify local and permitted hosted behavior at each Phase 5 delivery.",
+      "Authorization ends at Phase 4.": "Authorization ends at Phase 5.",
+      "The legacy scripts.validate checks only the frozen 58-stage projection.": "The default scripts.validate checks 78 stages and the frozen legacy projection."
+    },
+    "BENCHMARKS": {
+      "**Phase 4 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-4-operations).": "**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations)."
+    },
+    "DECISIONS": {
+      "**Phase 4 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-4-operations).": "**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations)."
+    },
+    "KNOWN_ISSUES": {
+      "**Phase 4 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-4-operations).": "**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations)."
+    },
+    "MASTER_PLAN": {
+      "Revision 5.0 and all nine amendments govern Phase 4. [Current operations](#phase-4-operations)": "Revision 5.0 and all nine amendments govern Phase 5. [Current operations](#phase-5-operations)",
+      "Stop before Phase 5.": "Stop before Phase 6.",
+      "Project-only local training subject to positive purpose and term check.": "Organizer confirmation covers project-only local predictive training and validation at their designated stages. Authorized judges may download directly from the pinned source and process full replay and tactical evidence in their own browsers with encrypted local caching for evaluation.",
+      "Minimum permitted organizer/judge sporting-performance summaries, bounded illustrations and team use only.": "Retain existing limits on organizer-facing exports and team use.",
+      "Owner must permit training, redistribution and any new service separately": "Training permission is scoped to the [confirmed project grant](docs/phase-5-authorization.json). Redistribution and new services require separate approval"
+    }
+  },
+  "locked": {
+    "AGENTS": "02076308f0faea5e6d765eb924fca8894a9473b428077b3326cda199cfd61423",
+    "BENCHMARKS": "3a4097d33ede91a7640e0d7ebbb0c1499c729020d21315bf91777e24a26abdcc",
+    "DECISIONS": "c140c57086032fc27f51656ff54ea0087492779024e0ea550467746f3c62c3c8",
+    "KNOWN_ISSUES": "5f7206e4961aef253e3a3cf832db5dc51ab1f5b810077652720cfee6b2d35d64",
+    "MASTER_PLAN": "d2d97cde316b95706c8051c502dbe44cfbdb8ad2431df470ac5cc095b95513ed"
+  }
+}

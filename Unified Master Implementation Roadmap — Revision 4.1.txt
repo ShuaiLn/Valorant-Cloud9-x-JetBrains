@@ -2,6 +2,11 @@
 # Multi-Source AI Esports Intelligence Platform
 ## Unified Master Implementation Roadmap — Revision 4.1
 
+> **Planning scope at HANDOFF-0E-003**
+> Phase 0 (0A–0E) remains complete, with 5 of 58 sub-phases verified. The original status statements and next steps in this revision describe its planning baseline. [PROGRESS.md](PROGRESS.md) records the verified checkpoint. The UI requirements below apply to future work only. They preserve the Phase 0 acceptance results and do not authorize Phase 1, implementation or deployment.
+
+**Original planning baseline**
+
 **Project:** Cloud9 × JetBrains Sky's The Limit Hackathon 2026  
 **Category:** VALORANT Tactical Scouting, Utility Placement & Operator Profiler  
 **Target infrastructure:** Vercel Hobby + Supabase Free  
@@ -77,6 +82,8 @@ The following decisions are locked.
 - No additional licensing administration dashboard or manual data-transfer approval process is introduced.
 
 ## 2.2 Existing project status
+
+> This inventory describes the original planning baseline. See the verified checkpoint at the start of this document.
 
 The workspace currently contains the master-plan documents and a preliminary Python project.
 
@@ -287,6 +294,7 @@ Heavy training dependencies remain separated from the deployed inference package
 | Economy and recommendations | Yes | Yes |
 | Utility and Operator analysis | Yes | Yes |
 | AI counter-strategies | Yes | Yes |
+| Shared design system, appearance options and accessible layouts | Yes | Yes |
 | Persistent compressed source cache | Yes | No |
 | Eligible analytical-result cache | Yes | Yes |
 | Durable background jobs | Local PostgreSQL scheduler | Supabase Cron and Vercel |
@@ -295,6 +303,54 @@ Heavy training dependencies remain separated from the deployed inference package
 The hosted application must implement the complete analytical and replay interfaces. Availability of an individual match's observations depends on its actual fields and permitted processing route.
 
 A missing field affects only the dependent calculation or visualization. It does not remove the implementation of the broader feature.
+
+## 4.4 Shared UI design system
+
+**REQ-UI-015 · Visual direction**
+
+Combine Flat Design, VALORANT-inspired esports aesthetics and modern professional SaaS design. Keep the interface minimal, tactical and data-focused. Use a structured dashboard grid, a clear typographic hierarchy, aligned numeric columns and consistent spacing. Reserve red for emphasis and primary actions.
+
+- Use solid colors, clean geometric shapes, subtle borders, approximately 4–8px corner radii, minimal or no shadows and consistent lightweight line icons.
+- Use flat charts, tables, heatmaps and tactical visualizations. Use discrete, labeled color bands for density. Keep animation minimal and purposeful, respect reduced motion and preserve user-controlled replay.
+- Exclude gradients, glassmorphism, neumorphism, skeuomorphism, excessive neon effects and unnecessary decoration.
+
+**REQ-UI-016 · Centralized design system**
+
+Use one shared React and TypeScript component library and semantic design tokens exposed as CSS variables. Define both complete themes centrally. Keep palette literals in the theme definitions and reference their semantic roles from components. Apache ECharts and HTML Canvas read the same resolved tokens for axes, legends, labels, tooltips, markers and overlays.
+
+| Semantic role | CSS variable | Dark Mode — Black and Red | Light Mode — White and Red |
+|---|---|---|---|
+| Page background | `--color-page` | `#101216` | `#F4F5F7` |
+| Surface background | `--color-surface` | `#1C2028` | `#FFFFFF` |
+| Primary accent | `--color-accent` | `#FF4655` | `#C92F42` |
+| Primary text | `--color-text-primary` | `#F4F5F7` | `#20232B` |
+| Secondary text | `--color-text-secondary` | `#A0A6B2` | `#626875` |
+| Borders | `--color-border` | `#2D333D` | `#E0E3E8` |
+
+Share tokens for typography, spacing, radii, motion, focus, interaction states, status and data series. Reuse form controls, navigation, panels, tables, chart containers, map legends, tooltips, dialogs, progress indicators and notifications. Cover loading, empty, partial, unavailable, error and success states in each theme.
+
+**REQ-UI-017 · Appearance**
+
+- Default to **Dark** on first visit, even on a light system. Offer **Light**, **Dark** and **System** in a keyboard-accessible Appearance control on login and in the signed-in interface for every role.
+- Persist only the selected appearance value (`light`, `dark` or `system`) in `localStorage` for that browser origin. Restore it before first paint. Keep authentication, credentials and analytical data out of this preference. If the value is missing or invalid, start in Dark. If storage is blocked, start in Dark and allow changes in memory for the current visit.
+- System follows `prefers-color-scheme` and responds to live changes. Keep System selected when the resolved palette changes. Explicit Light and Dark choices ignore system changes. Use Dark if system detection is unavailable.
+- Update the entire interface, including open overlays, charts and maps, without a reload. Preserve focus, selections, active jobs and replay position. Changing appearance must generate no analytical work, extra polling or paid requests.
+
+**REQ-UI-018 · Responsive and accessible interaction**
+
+Use responsive, desktop-first layouts and English-only interface text, including accessible names, validation, tooltips and status messages. Reflow panels at narrower widths. Keep controls reachable, labels readable and wide tables scrollable within their own region.
+
+- Provide logical keyboard order, visible focus, labeled controls, keyboard equivalents for pointer and hover actions, and focus return when panels close. Provide text or tabular equivalents for chart and map evidence. Announce meaningful progress changes without moving focus.
+- Require contrast of at least 4.5:1 for normal text and 3:1 for large text, essential controls, focus indicators and informative graphics against adjacent colors. On solid red buttons, use the page color for text in Dark and the surface color in Light. Keep subtle border tokens decorative and use stronger cues where boundaries convey meaning.
+- Pair color with labels, icons, shapes or line styles for teams, states, uncertainty and selection. Keep unknown values visibly distinct from zero.
+
+**REQ-UI-019 · Progressive delivery**
+
+Apply the system to every existing and future page in both local and hosted environments, including authentication, dashboards, team comparisons, player profiles, tactical maps, match replays, analytical reports, background job progress, settings and notifications. Define display data with the corresponding services in Phase 1. Introduce shared controls with authentication in 2A, expand them into the shell in 3A and migrate existing screens as their features are integrated. Deliver and test each view with its analytical feature. Phase 8 verifies the integrated experience and Phase 9 documents and maintains it.
+
+**REQ-UI-020 · Acceptance evidence**
+
+For each affected sub-phase, verify the assigned display data or exercise the delivered UI in both themes at desktop and narrow widths. Record the tested states and results with that feature. Verify keyboard operation, contrast, English text and unchanged evidence, permissions and resource limits. These checks supplement every existing acceptance criterion.
 
 ---
 
@@ -1263,6 +1319,8 @@ These are aggressive planning targets. Dependencies and independent acceptance c
 
 Documentation, automated tests, security checks and JetBrains development records begin in Phase 0 and continue throughout development.
 
+Deliver each UI task and verify its acceptance conditions in the assigned sub-phase. The Phase 1 checks cover display data contracts. Phase 2D retains its existing dispatch scope. Job recovery is presented through 2C and 2F. Optional 7F retains its original conditions. Apply §4.4 alongside the feature requirements below.
+
 ---
 
 # 12. Phase 0 — Feasibility and Vertical Slice
@@ -1746,6 +1804,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Complete automatic indexer, incremental refresh service and searchable match directory.
 - **Testing:** Added, replaced and removed files, renamed teams, duplicate identifiers, missing maps and interrupted index updates.
 - **Acceptance:** Every discoverable series receives a stable identity and file-availability record without initial event-stream analysis.
+- **UI deliverable** — Define historical labels for the searchable directory using team identity, roster and match date.
+- **UI test and acceptance** — Check a renamed team against its record at match time. The original identity and date remain available.
 - **Your action:** None.
 - **Risks:** Repository structural changes and inconsistent historical identities. Retain source-specific parsing and migration tests.
 
@@ -1758,6 +1818,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Source adapter registry, tested provider clients, capability matrix and refresh scheduler.
 - **Testing:** Successful requests, missing credentials, invalid credentials, HTTP 429, provider timeout, changed schemas and partial coverage.
 - **Acceptance:** Supported integrations operate through backend services. Missing credentials disable only dependent operations. Current and historical records remain distinguishable.
+- **UI deliverable** — Map provider health and source availability to separate English labels for the Data Center.
+- **UI test and acceptance** — Simulate an unconfigured provider and a partial source. Each has a distinct status without exposing configuration values.
 - **Your action:** Obtain and configure ordinary GRID and supplementary API credentials when required.
 - **Risks:** Provider availability, ordinary-access coverage and undocumented interfaces. Preserve adapters and expose verified capability status.
 
@@ -1770,6 +1832,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Canonical identity service, source-conflict registry and evidence API.
 - **Testing:** Renamed teams, duplicate series, roster changes, divergent scores, repeated upstream records and ambiguous aliases.
 - **Acceptance:** Verified matches merge correctly. Ambiguous identities remain separate. Conflicting fields retain provenance and cannot silently affect metrics.
+- **UI deliverable** — Specify source, date and conflict fields for evidence panels.
+- **UI test and acceptance** — Compare conflicting records. Each value retains its attribution and ambiguous identities stay separate.
 - **Your action:** None.
 - **Risks:** False identity matches. Require sufficient source evidence before merging.
 
@@ -1782,6 +1846,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Shared dependency planner and production cache manager.
 - **Testing:** Three-to-five expansion, algorithm upgrades, changed supplements, concurrent readers and partial eviction.
 - **Acceptance:** Previously completed eligible components are reused. A radar-model update does not require unrelated event processing.
+- **UI deliverable** — Define the cache state and reuse counts needed by the Analysis Manager.
+- **UI test and acceptance** — Expand a sample from three to five. Reused and newly processed work remain distinguishable.
 - **Your action:** None.
 - **Risks:** Stale results and invalid cross-session sharing. Enforce source, algorithm and audience compatibility.
 
@@ -1794,6 +1860,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Automatic synchronization service and synchronization status API.
 - **Testing:** Offline local execution, reconnect, duplicate payloads, interrupted transfers, unknown fields, oversized payloads and invalidated results.
 - **Acceptance:** Changed eligible results synchronize once. Existing synchronized results remain usable while the local executor is offline.
+- **UI deliverable** — Define synchronization labels separately from processing status.
+- **UI test and acceptance** — Interrupt synchronization after local completion. The two independent states remain visible in the status data.
 - **Your action:** Configure the internal synchronization environment value once.
 - **Risks:** Excessive database growth and overly granular transfers. Enforce schema and reconstruction checks automatically.
 
@@ -1806,6 +1874,8 @@ Phase 0 is complete when the following are demonstrated:
 - **Deliverables:** Coverage evaluator, immutable analysis scopes and exclusion records.
 - **Testing:** Missing economy, partial positions, unavailable utility events, incomplete VOD indexing, nine-of-ten samples and conflicting source records.
 - **Acceptance:** Every module identifies its actual sample and limitations. Historical matches cannot appear as verified current matches.
+- **UI deliverable** — Specify the per-team coverage summary for filters, including selected dates, requested and eligible counts, exclusions and search limits.
+- **UI test and acceptance** — Check Latest Actual against Latest Complete. A nine-of-ten sample reads 9/10 with the reason and retains its actual dates.
 - **Your action:** None.
 - **Risks:** Excessive candidate processing. Enforce persisted cursors and bounded acquisition.
 
@@ -1829,6 +1899,8 @@ A user can select any supported team and automatically obtain the newest availab
 - **Deliverables:** Access-code login, administrator login, session service and access-code management.
 - **Testing:** Invalid codes, expired codes, revoked active sessions, session fixation, cross-code access and repeated failed login attempts.
 - **Acceptance:** Visitors and judges require only their access code. Revocation takes effect immediately. Administrators authenticate separately.
+- **UI deliverable** — Build the shared tokens, appearance resolver, selector and reusable form controls with access-code login and separate administrator login.
+- **UI test and acceptance** — Test first paint, saved and System choices, keyboard submission, errors and expiry on both forms. Visitors and judges still need only an access code.
 - **Your action:** Configure initial administrator authentication through private server configuration.
 - **Risks:** Leaked access codes and unauthorized cross-session access. Apply short administrative sessions and server-side validation.
 
@@ -1848,6 +1920,8 @@ Initial session policies:
 - **Deliverables:** Credential isolation layer, database policies, provider health endpoints and security tests.
 - **Testing:** Frontend bundle scans, network inspection, source maps, database contents, logs, query strings, exception messages and environment-variable absence.
 - **Acceptance:** No third-party credential is accessible through frontend code, browser requests, database records, application logs or repository files. No API credential input interface exists.
+- **UI deliverable** — Use shared feedback components to show safe availability messages for each integration.
+- **UI test and acceptance** — Inspect both themes, errors and browser storage. No provider secret or credential editor appears. The preference contains only the selected mode.
 - **Your action:** Configure provider credentials exclusively in the approved environment locations.
 - **Risks:** Secret leakage through provider errors or debugging output. Redact sensitive headers, request URLs and exception contexts.
 
@@ -1860,6 +1934,8 @@ Initial session policies:
 - **Deliverables:** Durable queue service and shared worker execution engine.
 - **Testing:** Simultaneous jobs, duplicate submission, worker termination, expired leases, cancellation during execution and partial source failure.
 - **Acceptance:** Completed work survives interruption. Stale workers cannot overwrite newer results. One missing module cannot discard unrelated completed results.
+- **UI deliverable** — Define progress labels and permitted actions for waiting, active, retrying, budget-paused, partially completed and terminal job states.
+- **UI test and acceptance** — Interrupt and resume a job. The display data preserves its scope and completed work without inventing a completion percentage.
 - **Your action:** None.
 - **Risks:** Duplicate execution and excessive checkpoint size. Use unique constraints and bounded checkpoints.
 
@@ -1884,6 +1960,8 @@ Initial session policies:
 - **Deliverables:** Resource management service and usage API.
 - **Testing:** Concurrent reservations, underestimated workload, budget exhaustion, monthly rollover, paused jobs and restored capacity.
 - **Acceptance:** Expensive jobs cannot independently consume the same reserved capacity. Basic functionality remains prioritized.
+- **UI deliverable** — Supply labeled usage, reserve and budget-pause states for administrator monitoring and safe status text for affected users.
+- **UI test and acceptance** — Exercise each protection threshold. The reason for a pause is readable without color and private usage details remain restricted.
 - **Your action:** None unless adjusting administrator-configurable resource limits.
 - **Risks:** Differences between application CPU measurements and provider billing. Compare estimates against actual Vercel reporting.
 
@@ -1896,6 +1974,8 @@ Initial session policies:
 - **Deliverables:** Notification center, polling service and per-match progress component.
 - **Testing:** Browser closure, multiple tabs, background visibility, reconnection, duplicate notifications and cross-code isolation.
 - **Acceptance:** Completed jobs remain visible after reopening the application. Individual match updates appear without a full-page reload.
+- **UI deliverable** — Deliver per-match progress, completion popups and a keyboard-accessible notification center with history.
+- **UI test and acceptance** — Reconnect and change themes during a job. Updates are announced once, preserve focus and retain history under the existing polling policy.
 - **Your action:** None.
 - **Risks:** Excessive polling invocations. Apply adaptive intervals and stop polling when unnecessary.
 
@@ -1954,6 +2034,8 @@ A persistent global selection bar remains available across analytical pages.
 - **Deliverables:** Complete application shell and component library.
 - **Testing:** Desktop and smaller-screen layouts, keyboard navigation, route changes and session expiration.
 - **Acceptance:** Every planned analytical area has an accessible navigation destination with consistent English terminology.
+- **UI deliverable** — Extend the shared library to the responsive shell, Appearance settings, navigation, dialogs, tables, chart containers and feedback states. Integrate existing screens.
+- **UI test and acceptance** — Navigate from login through the shell by keyboard. Changing appearance keeps the current route, focus and selection. No panel retains the previous theme.
 - **Your action:** None.
 - **Risks:** Dense analytical layouts. Use progressive disclosure and reusable detail panels.
 
@@ -1966,6 +2048,8 @@ A persistent global selection bar remains available across analytical pages.
 - **Deliverables:** Global filter bar, match selector, coverage presets and search expansion controls.
 - **Testing:** Independent team samples, changing filters during active jobs, incompatible selections and incomplete historical samples.
 - **Acceptance:** All analytical requests reference the intended immutable scope. Selected matches and exclusions remain visible.
+- **UI deliverable** — Build reflowing Team Explorer filters and separate sample summaries using the Phase 1 display fields.
+- **UI test and acceptance** — Use the keyboard to expand a partial sample at narrow width. Counts, dates, exclusions and active filters remain identifiable for both teams.
 - **Your action:** None.
 - **Risks:** Hidden scope changes and inconsistent module behavior. Persist and display resolved scope identifiers.
 
@@ -1978,6 +2062,8 @@ A persistent global selection bar remains available across analytical pages.
 - **Deliverables:** Functional two-team Overview and Team Intelligence dashboard.
 - **Testing:** Single-match, multi-match, weighted statistics, missing fields, unequal team sample sizes and source conflicts.
 - **Acceptance:** A first-time user can select two teams and understand available performance differences within the first minute of normal interaction.
+- **UI deliverable** — Use aligned comparison cards, flat ECharts plots, labeled series and equivalent tables on Overview and Team Intelligence.
+- **UI test and acceptance** — Compare unequal samples and switch themes. Values, units, team labels and dates agree across charts and tables, including when panels stack.
 - **Your action:** None.
 - **Risks:** Expensive first-load processing. Prioritize existing results and lightweight analysis.
 
@@ -1990,6 +2076,8 @@ A persistent global selection bar remains available across analytical pages.
 - **Deliverables:** Data Center, Analysis Manager and notification integration.
 - **Testing:** Partial completion, cancellation, failed modules, resumed processing and changed dashboard scope.
 - **Acceptance:** Users can start, monitor, cancel and retry independent analysis without losing completed results.
+- **UI deliverable** — Compose the Data Center and Analysis Manager from status panels, progress indicators and accessible start, retry and cancel controls.
+- **UI test and acceptance** — Test partial results and a budget pause. Coverage, cache reuse, synchronization and job progress remain distinct during updates.
 - **Your action:** None.
 - **Risks:** Confusing data availability with processing completion. Maintain separate status dimensions.
 
@@ -2002,6 +2090,8 @@ A persistent global selection bar remains available across analytical pages.
 - **Deliverables:** VOD search service, match video player, playback links and initial highlights collection.
 - **Testing:** Correct and incorrect candidate matches, unavailable video, disabled embedding, missing timestamps, API quota exhaustion and missing API key.
 - **Acceptance:** VOD discovery and playback operate independently of structured match analysis. Video navigation uses verified timestamps. A missing VOD does not interrupt analytics.
+- **UI deliverable** — Provide a responsive VOD frame with labeled playback links, highlights and separate video and timestamp states.
+- **UI test and acceptance** — Check keyboard access to available links and return to analytics. Missing video or timing data leaves structured evidence accessible.
 - **Your action:** Configure the owner-managed YouTube API key.
 - **Risks:** Incorrect video matching and unavailable embedded playback. Show verification status and allow an optional corrective video link without requiring historical data preparation.
 
@@ -2027,6 +2117,8 @@ The application provides a working dual-team scouting dashboard with search, glo
 - **Deliverables:** Reusable Canvas tactical map and coordinate calibration registry.
 - **Testing:** Known reference points, map versions, coordinate boundaries, invalid positions and source-specific transforms.
 - **Acceptance:** Verified coordinates appear consistently on the correct map version. Uncalibrated sources cannot create misleading overlays.
+- **UI deliverable** — Use shared Canvas tokens for markers and a labeled legend. Provide keyboard zoom, pan and layer controls plus a text view of observations.
+- **UI test and acceptance** — Resize and switch themes at a known reference point. The calibrated location and active viewport stay aligned and controls retain focus.
 - **Your action:** None.
 - **Risks:** Historical map changes and coordinate-system differences.
 
@@ -2039,6 +2131,8 @@ The application provides a working dual-team scouting dashboard with search, glo
 - **Deliverables:** Team and player heatmaps, observation layers and movement visualization.
 - **Testing:** Different sampling frequencies, missing positions, round boundaries, deaths, discontinuities and multi-match normalization.
 - **Acceptance:** Heatmap intensity is comparable across eligible sampling densities. No fabricated path or interpolated movement appears.
+- **UI deliverable** — Render flat heatmaps with discrete labeled bands, distinct observation markers and dashed trajectories.
+- **UI test and acceptance** — Compare layers in both palettes. Density ranges retain their meaning, sampled positions remain identifiable and gaps never imply continuous movement.
 - **Your action:** None.
 - **Risks:** Sampling bias. Normalize exposure and disclose coverage.
 
@@ -2063,6 +2157,8 @@ Required map layers include:
 - **Deliverables:** Utility Analysis page, ability-specific heatmaps, recurring usage findings and evidence links.
 - **Testing:** Duplicate events, ability supplements, missing coordinates, multiple casts, patch differences and source-derived observations.
 - **Acceptance:** Every displayed utility location identifies its evidence type and sample size. Repeated usage is traceable to underlying rounds.
+- **UI deliverable** — Pair utility markers with a keyboard-navigable list of casts, verified placements and sample counts.
+- **UI test and acceptance** — Open an event without placement evidence. Its cast remains inspectable and no landing marker appears.
 - **Your action:** None.
 - **Risks:** Cast coordinates may differ from final placement. Preserve that distinction throughout calculation and presentation.
 
@@ -2088,6 +2184,8 @@ Unavailable final landing positions remain unknown.
 - **Deliverables:** Operator Profiler dashboard, possession timeline, location aggregates and historical comparison views.
 - **Testing:** Multiple carriers in one round, saved equipment, transfer events, incomplete inventories and missing acquisition records.
 - **Acceptance:** Team possession counts use unique eligible rounds. Player-level histories preserve acquisition and transfer evidence.
+- **UI deliverable** — Present the Operator Profiler as a flat possession timeline and labeled history table.
+- **UI test and acceptance** — Inspect a change of carrier. Possession, transfer and purchase evidence stay distinct in both views.
 - **Your action:** None.
 - **Risks:** Inventory observations can be mistaken for purchase events. Maintain separate evidence categories.
 
@@ -2102,6 +2200,8 @@ The module remains confined to structured VALORANT gameplay analysis.
 - **Deliverables:** Full interactive 2D replay and paginated replay APIs.
 - **Testing:** Large matches, dense event windows, fast seeking, map changes, missing observations, concurrent playback and browser memory consumption.
 - **Acceptance:** Replay never requires loading an entire historical event stream into the browser. Local and hosted environments expose the complete replay controls.
+- **UI deliverable** — Deliver keyboard playback, speed, round and seek controls with a synchronized, labeled event timeline and window-loading feedback.
+- **UI test and acceptance** — Switch themes mid-replay and seek rapidly. Map, timestamp and player states stay synchronized within existing pagination and memory limits.
 - **Your action:** None.
 - **Risks:** Large payloads, repeated decompression and browser memory growth. Use indexed queries, bounded responses and reusable results.
 
@@ -2131,6 +2231,8 @@ Stable event ordering uses feed session, timestamp, envelope sequence and event 
 - **Deliverables:** Kill Moment viewer, player inspection panel and before-and-after controls.
 - **Testing:** All ten participants, partial states, unknown positions, simultaneous events, signed observation differences, rapid hover and repeated clicks.
 - **Acceptance:** Selecting a kill navigates to its exact match, map, round and event time. All participating players appear in the participant interface, with missing map locations explicitly identified.
+- **UI deliverable** — Pair the map with a focusable ten-player list. Use role and state labels, focus-accessible tooltips and dismissible detail panels.
+- **UI test and acceptance** — Inspect the same event by pointer and keyboard. Signed time differences, uncertainty and unknown positions agree. Closing details restores focus.
 - **Your action:** None.
 - **Risks:** Future-state leakage and stale observations. Enforce event ordering and spatial uncertainty rules.
 
@@ -2167,6 +2269,8 @@ Hovering and clicking never trigger paid AI requests.
 - **Deliverables:** Individual death analysis, recurring death-pattern dashboard and reusable evidence records.
 - **Testing:** Successful trades, failed trades, insufficient position coverage, missing equipment states, multiple recorded damage sources and repeated cross-match patterns.
 - **Acceptance:** Every finding separates verified observations from inferred contributing factors. No definitive cause is asserted without sufficient supporting evidence.
+- **UI deliverable** — Group verified observations, possible contributing factors and recurring patterns in separate evidence panels.
+- **UI test and acceptance** — Follow a pattern to its rounds by keyboard. Sample counts and insufficient evidence remain explicit without implying a definitive cause.
 - **Your action:** None.
 - **Risks:** Hidden game information and ambiguous causal relationships. Preserve uncertainty and avoid unsupported conclusions.
 
@@ -2199,6 +2303,8 @@ A user can inspect tactical heatmaps, utility usage, equipment tendencies, indiv
 - **Deliverables:** Team and player economy timelines and purchasing-history panels.
 - **Testing:** Partial transaction history, saved equipment, pickups, transfers, historical prices and missing credit observations.
 - **Acceptance:** Economic values identify their supporting observations. Unexplained credit differences remain unclassified.
+- **UI deliverable** — Pair flat economy timelines with round tables for team and player credits, spending and inventory.
+- **UI test and acceptance** — Compare missing transactions with zero spending. The chart and table preserve the distinction and identify supporting observations.
 - **Your action:** None.
 - **Risks:** Incorrect inference of purchases from inventory snapshots.
 
@@ -2211,6 +2317,8 @@ A user can inspect tactical heatmaps, utility usage, equipment tendencies, indiv
 - **Deliverables:** Buy-strategy comparison, economic recovery analysis and purchasing coordination dashboard.
 - **Testing:** Pistol rounds, overtime, mixed buys, incomplete team observations, consecutive losses and unresolved classification boundaries.
 - **Acceptance:** Every strategy result includes its eligible round count. Recovery measurements exclude incomplete follow-up windows or identify them as censored.
+- **UI deliverable** — Use labeled comparison charts and tables for buy categories, outcomes and recovery.
+- **UI test and acceptance** — Check mixed purchases and incomplete follow-up. Eligible counts and censored windows remain readable without color.
 - **Your action:** None.
 - **Risks:** Patch-specific economics and small strategy samples. Version classifications and expose sample limitations.
 
@@ -2223,6 +2331,8 @@ A user can inspect tactical heatmaps, utility usage, equipment tendencies, indiv
 - **Deliverables:** Individual Loadout, Team Buy and historical comparison interfaces.
 - **Testing:** Insufficient budgets, retained inventory, unavailable items, patch changes, team-wide affordability and tied alternatives.
 - **Acceptance:** Every proposed purchase is affordable under the selected in-game budget and supported game rules. Historical evidence and estimated outcomes remain distinguishable.
+- **UI deliverable** — Align in-game alternatives, costs, remaining credits and supporting history in responsive comparison panels.
+- **UI test and acceptance** — Change the selected budget at narrow width. Each alternative keeps its own totals and labels separating estimates from historical results.
 - **Your action:** None.
 - **Risks:** Combinatorial growth and unsupported ranking confidence. Apply deterministic pruning and evidence-based ordering.
 
@@ -2246,6 +2356,8 @@ Recommendations include:
 - **Deliverables:** Player Intelligence dashboard and multi-player comparison.
 - **Testing:** Missing damage, zero deaths, insufficient role cohorts, different agents, unequal sample sizes and single-match analysis.
 - **Acceptance:** Every rating is reproducible from backend metrics and eligible benchmark cohorts. Missing dimensions remain visibly unavailable.
+- **UI deliverable** — Build player profiles with flat radar and trend charts, labeled axes, cohort context and equivalent values in a table.
+- **UI test and acceptance** — Compare players with missing dimensions or sparse cohorts. Unavailable values stay visibly distinct from zero in every view.
 - **Your action:** None.
 - **Risks:** Biased benchmark cohorts and insufficient player samples.
 
@@ -2258,6 +2370,8 @@ Recommendations include:
 - **Deliverables:** Team and individual findings engine, strengths and weaknesses panels and evidence-linked findings.
 - **Testing:** Mixed positive and negative evidence, repeated behavior, insufficient samples, mismatched roles and contradictory observations.
 - **Acceptance:** Both teams receive independent findings. Every eligible participating player has an independent profile. Insufficient evidence never creates invented strengths or weaknesses.
+- **UI deliverable** — Show independent team and player findings with text labels and focusable evidence links.
+- **UI test and acceptance** — Check positive, negative, mixed and insufficient findings. Each has the correct subject and readable evidence status without relying on red or green.
 - **Your action:** None.
 - **Risks:** Overinterpretation of small samples. Include effect size, denominator, confidence and recurrence information.
 
@@ -2270,6 +2384,8 @@ Recommendations include:
 - **Deliverables:** Complete opponent scouting dashboard.
 - **Testing:** Unequal historical samples, no direct encounters, different roster versions and changes in recent versus historical performance.
 - **Acceptance:** Comparison metrics retain independent team sample sizes and dates. Direct head-to-head results remain separate from independently selected form.
+- **UI deliverable** — Separate independent team form from head-to-head results in the scouting comparison layout.
+- **UI test and acceptance** — Stack unequal team samples on a narrow screen. Dates and counts stay with each team and an empty head-to-head record is explicit.
 - **Your action:** None.
 - **Risks:** Comparing incompatible historical contexts. Display patch, roster and date differences.
 
@@ -2297,6 +2413,8 @@ Tactical diversity uses normalized Shannon entropy when sufficient behavioral ob
 - **Deliverables:** Agent Composition dashboard and initial deterministic recommendations.
 - **Testing:** Mirror compositions, roster changes, unavailable agents, insufficient historical matches and different patches.
 - **Acceptance:** Recommendations identify their underlying historical evidence and applicable lineup constraints.
+- **UI deliverable** — Present composition and agent comparisons in a labeled matrix with patch, lineup and sample context.
+- **UI test and acceptance** — Inspect a sparse lineup by keyboard. The matrix preserves constraints and shows unsupported rates as unavailable.
 - **Your action:** None.
 - **Risks:** Sparse composition combinations. Avoid unsupported composition win rates.
 
@@ -2320,6 +2438,8 @@ Both selected teams and every eligible player have independent evidence-based pe
 - **Deliverables:** OpenAI service and administrator Settings interface.
 - **Testing:** Missing key, invalid key, unknown model, unsupported model, provider outage and disabled generation.
 - **Acceptance:** An administrator can manage model selection and test connectivity without viewing or editing the API key.
+- **UI deliverable** — Reuse settings forms for administrator-only model controls, connection status and emergency shutdown. Keep Appearance available to every role.
+- **UI test and acceptance** — Check keyboard access, a missing integration and role boundaries. Provider credentials never appear as fields or values.
 - **Your action:** Set the OpenAI key through Vercel and private local environment variables.
 - **Risks:** Model availability and changing capabilities. Validate selected models using the [OpenAI model API](https://developers.openai.com/api/reference/resources/models/methods/list) and verified generation behavior.
 
@@ -2332,6 +2452,8 @@ Both selected teams and every eligible player have independent evidence-based pe
 - **Deliverables:** AI Budget Manager and usage dashboard.
 - **Testing:** Simultaneous identical requests, exhausted budgets, timeout with unknown billing outcome, model price changes and cached report reuse.
 - **Acceptance:** Every paid request has an authorized generation action and sufficient reserved capacity. Ambiguous provider failures cannot cause uncontrolled repeated charges.
+- **UI deliverable** — Label reserved and spent amounts, limits and disabled generation states on the usage dashboard.
+- **UI test and acceptance** — Exhaust a budget. The blocked action has a readable reason and switching themes creates no paid request or reservation.
 - **Your action:** Set the initial global and per-code spending limits.
 - **Risks:** Unknown final token usage. Reserve against the maximum permitted request cost and reconcile actual usage.
 
@@ -2362,6 +2484,8 @@ Pricing and data handling must follow current [OpenAI pricing](https://developer
 - **Deliverables:** Team reports, player reports, style summaries, mistake explanations and evidence navigation.
 - **Testing:** Missing evidence, contradictory statistics, unsupported numerical claims, invalid citations, outdated cached reports and malicious provider text.
 - **Acceptance:** Every AI conclusion points to supporting evidence. AI-generated reports cannot introduce unsupported numerical values or silently change sample scopes.
+- **UI deliverable** — Structure team and player reports by evidence, interpretation and limitations. Provide keyboard-accessible citations and cached report status.
+- **UI test and acceptance** — Follow a citation and return in each theme. The cited sample, report context and focus are preserved without regeneration.
 - **Your action:** None after initial OpenAI configuration.
 - **Risks:** Hallucinated evidence and unnecessary token usage. Use structured inputs, output validation and evidence-versioned caching.
 
@@ -2374,6 +2498,8 @@ Pricing and data handling must follow current [OpenAI pricing](https://developer
 - **Deliverables:** Counter-Strategy report and explicit Generate Death Explanation action.
 - **Testing:** Missing opponent records, insufficient player data, conflicting evidence, repeated generation, cached explanations, hover/click interactions and navigation.
 - **Acceptance:** Recommendations identify supporting statistics, relevant matches, practical in-game implications and limitations. Hovering, clicking, replay seeking and ordinary dashboard navigation cannot create paid requests.
+- **UI deliverable** — Separate recommendations, risks, evidence links and explicit generation actions in counter-strategy and death reports.
+- **UI test and acceptance** — Check that uncertainty stays visible and only authorized generation can incur cost. Theme changes and evidence navigation trigger no paid calls.
 - **Your action:** None.
 - **Risks:** Overconfident causal language. Require qualified explanations and separate evidence from recommendations.
 
@@ -2409,6 +2535,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Historical analysis pipeline, professional comparison cohorts and model registry.
 - **Testing:** Duplicate matches, correlated upstream sources, missing regional economics, chronology violations and source-version changes.
 - **Acceptance:** Training data can be reproduced from documented eligible sources without future information leakage.
+- **UI deliverable** — Define cohort, sample, date and source-quality labels for professional comparisons.
+- **UI test and acceptance** — Check eligibility and missing fields against the benchmark snapshot. The display data identifies limitations and withholds unsupported ratings.
 - **Your action:** Supply ordinary supplementary API credentials when necessary.
 - **Risks:** Insufficient samples and incomplete field coverage. Exclude ineligible observations per model.
 
@@ -2421,6 +2549,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Round probability model, calibration report and Round Swing visualization.
 - **Testing:** Chronological holdout, unseen series, missing economy, incomplete states and information leakage.
 - **Acceptance:** Published probabilities satisfy the model-validation policy. Unsupported states display insufficient data.
+- **UI deliverable** — Add a labeled probability series and signed Round Swing values to the replay timeline and event list.
+- **UI test and acceptance** — Compare validated and unsupported states. Labels and time positions agree and insufficient data produces no plotted estimate.
 - **Your action:** None.
 - **Risks:** Leaking final outcomes through intermediate state fields.
 
@@ -2433,6 +2563,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Opponent Buy Prediction, Economy Forecast and validated recommendation ranking.
 - **Testing:** Different loss streaks, patch transitions, incomplete economies, low-frequency buys and unseen teams.
 - **Acceptance:** Statistical estimates identify their model version, eligible sample and uncertainty. Unsupported probabilities are suppressed.
+- **UI deliverable** — Show economy forecasts alongside clearly labeled historical values, uncertainty, model version and sample size.
+- **UI test and acceptance** — Check sparse purchases in both palettes. Forecasts remain distinct from observations and unsupported predictions stay hidden.
 - **Your action:** None.
 - **Risks:** Class imbalance and historical patch drift.
 
@@ -2445,6 +2577,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Style Evolution, behavioral clusters, eligible match forecasts and advanced composition comparison.
 - **Testing:** Roster changes, different seasons, unseen teams, clustered feature scaling and chronological evaluation.
 - **Acceptance:** Clusters identify their defining metrics. Outcome estimates appear only after applicable validation.
+- **UI deliverable** — Use aligned scales and explicit season, roster and validation labels for style, outcome and composition comparisons.
+- **UI test and acceptance** — Switch eras and themes. Context follows each series and unvalidated forecasts remain unavailable.
 - **Your action:** None.
 - **Risks:** Stale historical patterns and overfitting.
 
@@ -2457,6 +2591,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Ranked highlights, advanced recurring-pattern reports and navigable tactical events.
 - **Testing:** Missing video indexes, unavailable probability models, repeated event evidence and overlapping highlights.
 - **Acceptance:** Highlight rankings identify their scoring method. Events without video indexes remain accessible through structured replay.
+- **UI deliverable** — Use a keyboard-navigable ranked list with scoring reasons, event links and video availability.
+- **UI test and acceptance** — Open a highlight without a video timestamp. Its structured event remains reachable and rank is explained without a causal claim.
 - **Your action:** None.
 - **Risks:** Invalid causal attribution. Keep deterministic event significance separate from AI interpretation.
 
@@ -2469,6 +2605,8 @@ Administrator spending limits, model selection and emergency shutdown are operat
 - **Deliverables:** Optional Realtime notification path and comparison report.
 - **Testing:** Unauthorized subscriptions, revoked access, reconnect behavior, duplicated updates and provider quotas.
 - **Acceptance:** Realtime is enabled only when it preserves server-managed credentials, access isolation and resource efficiency. Polling remains fully operational.
+- **UI deliverable** — If secure Realtime qualifies, reuse the existing progress and notification components for both transports.
+- **UI test and acceptance** — Force a reconnect and polling fallback. History, focus and announcements remain consistent without duplicate notifications.
 - **Your action:** None.
 - **Risks:** Browser credential exposure and unnecessary realtime resource usage. Retain backend-controlled access and the existing polling implementation.
 
@@ -2515,6 +2653,8 @@ Professional benchmarks and advanced statistical features have reproducible data
 - **Deliverables:** End-to-end test suite and cross-module verification report.
 - **Testing:** Two-team selection, advanced job submission, browser closure, replay, death inspection, economy comparison, AI report generation and evidence navigation.
 - **Acceptance:** Every retained feature is reachable through normal navigation and respects the selected scope.
+- **UI deliverable** — Check navigation, appearance, accessibility and visual consistency across all delivered routes. Document local and hosted results for both themes.
+- **UI test and acceptance** — Verify keyboard-only journeys, contrast, reflow, system changes and visual consistency. Resolve clipped controls, obscured focus indicators and mixed themes.
 - **Your action:** Configure any outstanding ordinary provider keys needed for live verification.
 - **Risks:** Inconsistent filter state and stale cross-module results.
 
@@ -2527,6 +2667,8 @@ Professional benchmarks and advanced statistical features have reproducible data
 - **Deliverables:** Credential isolation audit, access-control tests and sanitized security report.
 - **Testing:** Remove one provider key at a time, revoke active codes, test cross-code access, replay internal requests and inspect administrative controls.
 - **Acceptance:** Zero provider credential exposure. No BYOK fields or credential-management routes. Missing provider configuration affects only dependent features.
+- **UI deliverable** — Include appearance storage, rendered errors, tooltips and administrative controls in the credential and access audit.
+- **UI test and acceptance** — Inspect saved values and revoked sessions in each theme. The preference contains only an allowed mode and cannot restore protected content.
 - **Your action:** None.
 - **Risks:** Accidental build-time environment substitution or error logging.
 
@@ -2539,6 +2681,8 @@ Professional benchmarks and advanced statistical features have reproducible data
 - **Deliverables:** Final benchmark suite, resource projections, real-data reports and optimization records.
 - **Testing:** All four independent workload sizes, complete ten-match samples, interrupted processing, polling, cache sharing and duplicate jobs.
 - **Acceptance:** Every required complete workload independently supports the mandatory 100-analysis monthly CPU baseline and fits other free-tier constraints.
+- **UI deliverable** — Measure dashboard, search, inspection, replay, progress and notification performance in both themes against existing targets.
+- **UI test and acceptance** — Check request counts and resource use during theme changes. All existing latency, payload, memory, capacity and free-tier limits still apply.
 - **Your action:** None apart from required provider configuration.
 - **Risks:** Completed modules may increase CPU substantially. Optimize shared extraction, serialization, incremental aggregation and deployment dependencies before retesting.
 
@@ -2570,6 +2714,8 @@ Professional benchmarks and advanced statistical features have reproducible data
 - **Deliverables:** Analytical correctness report and regression dataset definition.
 - **Testing:** Independent reference passes, zero denominators, missing fields, invalid coordinates, conflicting results and incomplete samples.
 - **Acceptance:** Every published metric can be traced to eligible source evidence and reproduced through deterministic algorithms.
+- **UI deliverable** — Compare chart labels, tables, overlays and reports with the same underlying evidence in each palette.
+- **UI test and acceptance** — Check partial records and uncertain positions. Displayed values, units, dates, sample sizes and confidence agree across representations.
 - **Your action:** None.
 - **Risks:** Inconsistent definitions across modules. Use the shared metric registry.
 
@@ -2582,6 +2728,8 @@ Professional benchmarks and advanced statistical features have reproducible data
 - **Deliverables:** Source usage matrix, production data configuration and retention documentation.
 - **Testing:** Restricted source export attempts, invalid synchronization payloads, expired records, accidental raw telemetry persistence and deployment artifact scans.
 - **Acceptance:** Confirmed restrictions are enforced at the applicable data operation. All planned application modules remain implemented.
+- **UI deliverable** — Review visible evidence, fallback messages and captured UI examples against source and audience permissions.
+- **UI test and acceptance** — Test unavailable and restricted records. Labels, tooltips and screenshots disclose no restricted content and eligible views remain usable.
 - **Your action:** None. No additional GRID permissions or special third-party access requests.
 - **Risks:** A provider may restrict a particular processing or storage route. Use eligible ordinary sources and permitted execution paths while reporting unresolved live-data coverage honestly.
 
@@ -2596,6 +2744,8 @@ The [GRID Starter license](https://github.com/cloud9esports/stl-hackathon-2026-g
 - **Deliverables:** Deployment runbook, rollback runbook and release candidate.
 - **Testing:** Failed migration, missing provider, interrupted deployment, invalid environment, database unavailability and previous-version recovery.
 - **Acceptance:** The release candidate can be deployed and rolled back using documented procedures without exposing secrets or losing committed eligible results.
+- **UI deliverable** — Include first paint, saved preferences and keyboard navigation in the existing preview and recovery rehearsal.
+- **UI test and acceptance** — Check clean and returning browsers after restoration. Login and the dashboard resolve the expected theme with usable controls.
 - **Your action:** None for rehearsal.
 - **Risks:** Database incompatibility during rollback. Use incremental backward-compatible migrations.
 
@@ -2621,6 +2771,8 @@ Outstanding live provider coverage and any failed measurement remain explicitly 
 - **Deliverables:** Complete English documentation package.
 - **Testing:** Follow setup instructions in a clean environment and cross-reference every required variable and migration.
 - **Acceptance:** A developer can reproduce the environment without receiving private credentials or manually preparing historical matches.
+- **UI deliverable** — Document the semantic tokens, shared components, appearance behavior, keyboard controls and chart legends in English.
+- **UI test and acceptance** — Follow the judge instructions from a clean browser. A reader can choose a theme, inspect a comparison and return from replay.
 - **Your action:** None.
 - **Risks:** Documentation drift. Validate instructions against the final release candidate.
 
@@ -2633,6 +2785,8 @@ Outstanding live provider coverage and any failed measurement remain explicitly 
 - **Deliverables:** JetBrains usage record, methodology write-up and optional AI workflow showcase.
 - **Testing:** Verify supporting materials correspond to actual completed work and contain no credentials or restricted data.
 - **Acceptance:** The project demonstrates credible JetBrains usage and clearly explains the coaching problem and technical solution.
+- **UI deliverable** — Include sanitized examples of the actual themed interface in the methodology and development evidence.
+- **UI test and acceptance** — Check that captures match verified product behavior and exclude private credentials, access codes and restricted data.
 - **Your action:** Provide any owner-held screenshots or records of JetBrains activity that occurred outside the recorded workspace.
 - **Risks:** Incomplete historical evidence. Record activity continuously and never manufacture development records.
 
@@ -2645,6 +2799,8 @@ Outstanding live provider coverage and any failed measurement remain explicitly 
 - **Deliverables:** Public repository, approved production URL and judge testing instructions.
 - **Testing:** Clean public clone, anonymous repository inspection, credential scans, judge-code login, full application journey and hosted smoke tests.
 - **Acceptance:** Public source contains the required original code and instructions while excluding restricted datasets and credentials. The hosted application works through access-code authentication.
+- **UI deliverable** — Include appearance and keyboard checks in the judge smoke test for an explicitly authorized release.
+- **UI test and acceptance** — Verify Dark on first visit, restored choices and code-only access for judges. The existing publication and deployment approvals still apply.
 - **Your action:** Explicitly authorize production deployment and external publication before those actions occur. Supply production environment variables.
 - **Risks:** Accidental disclosure and production configuration mismatch.
 
@@ -2659,6 +2815,8 @@ The proposed license for original application code is MIT. Third-party materials
 - **Deliverables:** Public demonstration video, submission text, methodology, repository URL, working application URL and judge instructions.
 - **Testing:** Video duration, accessible links, audio clarity, English presentation, genuine analytical evidence and clean test-session authentication.
 - **Acceptance:** Submission satisfies the official requirements and demonstrates at least one useful evidence-backed Cloud9 tactical insight.
+- **UI deliverable** — Use readable captures of the working comparison, replay and report interfaces in the English demonstration.
+- **UI test and acceptance** — Review the final video at playback size. Labels, evidence and uncertainty remain legible within the existing time limit.
 - **Your action:** Complete owner-controlled publication and submission actions or expressly authorize them.
 - **Risks:** Last-minute upload delays, inaccessible links and missing required materials.
 
@@ -2689,6 +2847,8 @@ The [Category 1 requirements](https://cloud9.devpost.com/details/submission-spec
 - **Deliverables:** Operational monitoring records and judging-period incident procedures.
 - **Testing:** Judge login, expiring sessions, ordinary provider outages, exhausted optional budgets and completed background jobs.
 - **Acceptance:** Judges can access the working application using the supplied access code throughout the required period.
+- **UI deliverable** — Include appearance, navigation and job feedback in judging-period access checks.
+- **UI test and acceptance** — Verify that a judge can reach results and read completion or failure notices in either theme.
 - **Your action:** Maintain necessary owner-managed API credentials and spending configuration.
 - **Risks:** Free-tier exhaustion and unavailable third-party providers. Preserve basic and cached functionality with transparent provider status.
 
@@ -2703,6 +2863,8 @@ Official judging is scheduled from January 27, 2027, at 3 PM PT through February
 - **Deliverables:** Post-hackathon migration utility, migration report, updated source configuration and clean continuing-operation verification.
 - **Testing:** Simulated expiration, stale evidence retrieval, expired model loading, unaffected source operation and rollback safety.
 - **Acceptance:** Continuing application operations cannot use expired source material or dependent restricted artifacts. Independently eligible features and data remain operational.
+- **UI deliverable** — Retest affected screens and evidence links after source expiration and migration.
+- **UI test and acceptance** — Check both themes. Expired evidence disappears, unavailable states explain gaps and eligible analyses remain navigable.
 - **Your action:** No special GRID application is required.
 - **Risks:** Hidden dependencies on historical data. Maintain complete source-to-result lineage and automated invalidation from Phase 1.
 
@@ -2727,6 +2889,7 @@ The operational gate additionally requires continued judge access and the docume
 | Integration tests | Acquisition, processing, caching and synchronization |
 | API tests | Authentication, filtering, pagination and error isolation |
 | Frontend tests | Components, navigation, tooltips and chart behavior |
+| UI regression tests | Theme tokens, appearance persistence, keyboard access, contrast, responsive layouts and chart and map rendering |
 | End-to-end tests | Complete browser workflows |
 | Security tests | Credential isolation, session protection and authorization |
 | Performance tests | CPU, memory, bandwidth, latency and package size |
@@ -2738,6 +2901,8 @@ The operational gate additionally requires continued judge access and the docume
 Controlled synthetic fixtures may be used for automated edge-case tests. Production analytics and reported real-data benchmark results require genuine source evidence.
 
 ## 22.2 Mandatory end-to-end scenarios
+
+Use Vitest to check exact token values, appearance resolution, storage failures and shared component states. Use Playwright for the browser scenarios below, including visual regression comparisons of the DOM, ECharts and Canvas. Check contrast and keyboard behavior on rendered views. Record the route, theme, viewport, expected result and observed outcome with sanitized evidence. Run applicable checks as features arrive and repeat the full set in 8A–8F. Use the shared scenario numbers across revisions. E2E-31 through E2E-35 cover development management in Revision 4.2.
 
 | ID | Scenario | Expected outcome |
 |---|---|---|
@@ -2771,6 +2936,11 @@ Controlled synthetic fixtures may be used for automated edge-case tests. Product
 | E2E-28 | Expire restricted source records | Dependent restricted results become unavailable |
 | E2E-29 | Execute all four workload sizes | Separate monthly capacity results |
 | E2E-30 | Compare hosted and local application | Equivalent implemented analytical features |
+| E2E-36 | Open login on a clean browser with a light operating system, then choose each appearance and reload. | Dark appears first by default. Each saved choice is restored before paint. Invalid or blocked storage falls back to Dark with usable in-memory controls. |
+| E2E-37 | Change the system scheme while inspecting a chart, map or replay. Repeat under explicit Light and Dark. | Only System tracks the change. Every visible layer updates together. Focus, filters, job scope and playback survive without extra polling, processing or paid calls. |
+| E2E-38 | Use only the keyboard from login through team comparison, job progress, notifications, replay inspection, reports and permitted settings. | Every action is reachable. Focus stays visible and returns after dismissal. Status updates do not steal focus and hover evidence has a keyboard equivalent. |
+| E2E-39 | Review desktop and narrow layouts in both themes, including empty, loading, partial, error and completed states. | Text, focus and meaningful graphics meet the contrast targets. Labels and non-color cues remain clear. No controls overlap or disappear and wide tables scroll locally. |
+| E2E-40 | Compare the same permitted sample across local and hosted charts, tables, heatmaps, timelines and evidence panels in both themes. | Values, dates, team identities, legends, uncertainty, gaps and links agree. The same controls are available within each role and existing performance limits hold. |
 
 ---
 
@@ -2849,6 +3019,7 @@ The owner will never be required to:
 ## 25.1 Application
 
 - Complete English React frontend.
+- Shared semantic tokens, CSS variables, both complete themes, Appearance control and reusable component library.
 - Complete FastAPI backend.
 - Shared Python analytics engine.
 - Automatic historical indexer.
@@ -2883,6 +3054,7 @@ The owner will never be required to:
 - Integration tests.
 - Frontend tests.
 - End-to-end tests.
+- UI regression results for E2E-36 through E2E-40, including visual and accessibility checks in both themes.
 - Real-data benchmark suite.
 - Security audit.
 - Credential exposure audit.
@@ -2907,6 +3079,7 @@ The owner will never be required to:
 - Cache and retention documentation.
 - Troubleshooting guide.
 - Judge testing guide.
+- English design system reference and appearance, keyboard and visualization guidance.
 - JetBrains development record.
 - Post-hackathon migration guide.
 
@@ -2973,6 +3146,9 @@ The checked items below indicate **roadmap coverage**. Implementation and accept
 | ✅ | Data Center | 3D |
 | ✅ | Analysis Manager | 3D |
 | ✅ | English-only application | 0A–9D |
+| ✅ | Shared design system, exact palettes and appearance persistence | 2A–2B, 3A, 8A–8B |
+| ✅ | Display data, responsive controls and accessible feature views | 1A–1F, 2A–2C, 2E–2F, 3A–7E, optional 7F |
+| ✅ | Dual-theme regression evidence, documentation and continuity | 8A–8F, 9A–9F |
 
 ## 26.3 Tactical and replay features
 
@@ -3178,6 +3354,8 @@ Phase 9 → Approved release, submission and migration
 ```
 
 Independent frontend components, source adapters, test infrastructure and documentation may proceed concurrently once their dependencies are satisfied.
+
+> **Historical planning snapshot.** The status and next step below predate HANDOFF-0E-003. Phase 0 remains complete and no Phase 1 work is authorized.
 
 The next implementation stage remains **Phase 0A — Local project foundation**.
 

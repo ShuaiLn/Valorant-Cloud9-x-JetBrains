@@ -2,6 +2,11 @@
 # Multi-Source AI Esports Intelligence Platform
 ## Unified Master Implementation Roadmap — Revision 4.2
 
+> **Planning scope at HANDOFF-0E-003**
+> Phase 0 (0A–0E) remains complete, with 5 of 58 sub-phases verified. The original status statements and next steps in this revision describe its planning baseline. [PROGRESS.md](PROGRESS.md) records the verified checkpoint. The UI requirements below apply to future work only. They preserve the Phase 0 acceptance results and do not authorize Phase 1, implementation or deployment.
+
+**Original planning baseline**
+
 **Revision focus:** Continuous development management, persistent project knowledge and reliable Codex handoffs  
 **Previous baseline:** Unified Master Implementation Roadmap Revision 4.1  
 **Implementation structure:** 10 phases, 58 sub-phases  
@@ -190,6 +195,17 @@ Example traceability records:
 
 Identifiers must remain stable even when their implementation moves between sub-phases.
 
+The following UI requirements are planned additions. Section 14.4 defines them and the tables in §15 assign specific deliverables. The existing handoff remains unchanged.
+
+| Requirement ID | Scope | Primary assignments | Verification |
+|---|---|---|---|
+| REQ-UI-015 | Flat visual direction | 2A, 3A–7E | Component reviews and E2E-39 |
+| REQ-UI-016 | Shared components and semantic theme tokens | 2A, 2F, 3A–7E | Token checks and E2E-37, E2E-39 |
+| REQ-UI-017 | Appearance, persistence and live updates | 2A–2B, 3A, 8B | E2E-36, E2E-37 |
+| REQ-UI-018 | Responsive and accessible interaction | 2A, 2F, 3A–7E | E2E-38, E2E-39 |
+| REQ-UI-019 | Feature-by-feature delivery and parity | 1A–1F, 2A–2C, 2E–2F, 3A–7E, optional 7F | Sub-phase acceptance and E2E-40 |
+| REQ-UI-020 | UI verification and continuity | Each affected sub-phase, 8A–8F, 9A–9F | E2E-36 through E2E-40 and release evidence |
+
 ## 3.4 Mandatory update after each sub-phase
 
 Codex must:
@@ -320,6 +336,8 @@ This keeps `AGENTS.md` concise and avoids accumulating repetitive historical des
 Serve as the primary development dashboard and the first recovery point after any interruption.
 
 ## 5.2 Required top-level summary
+
+> The initial values in §§5.2 and 5.4 are templates from the original roadmap. HANDOFF-0E-003 records 5/58 completed sub-phases.
 
 The file begins with a continuously maintained summary.
 
@@ -793,6 +811,7 @@ A sub-phase may be marked `COMPLETED` only after the applicable conditions are s
 - [ ] Required configuration documented.
 - [ ] Existing functionality preserved.
 - [ ] English-only requirements satisfied.
+- [ ] Applicable display data or shared UI components delivered with the feature under §14.4.
 
 ### Verification
 
@@ -803,6 +822,7 @@ A sub-phase may be marked `COMPLETED` only after the applicable conditions are s
 - [ ] Applicable security checks pass.
 - [ ] Required benchmarks recorded.
 - [ ] Sub-phase acceptance criteria satisfied.
+- [ ] For new or changed views, verify both themes, keyboard access, contrast, responsive layouts and the applicable UI scenarios in §16.2. Record the results with the feature.
 
 ### Persistent project management
 
@@ -1403,6 +1423,54 @@ Access Code Login
 
 Basic and advanced analytical outputs share the same interface and global selection context.
 
+## 14.4 Shared UI design system
+
+**REQ-UI-015 · Visual direction**
+
+Combine Flat Design, VALORANT-inspired esports aesthetics and modern professional SaaS design. Keep the interface minimal, tactical and data-focused. Use a structured dashboard grid, a clear typographic hierarchy, aligned numeric columns and consistent spacing. Reserve red for emphasis and primary actions.
+
+- Use solid colors, clean geometric shapes, subtle borders, approximately 4–8px corner radii, minimal or no shadows and consistent lightweight line icons.
+- Use flat charts, tables, heatmaps and tactical visualizations. Use discrete, labeled color bands for density. Keep animation minimal and purposeful, respect reduced motion and preserve user-controlled replay.
+- Exclude gradients, glassmorphism, neumorphism, skeuomorphism, excessive neon effects and unnecessary decoration.
+
+**REQ-UI-016 · Centralized design system**
+
+Use one shared React and TypeScript component library and semantic design tokens exposed as CSS variables. Define both complete themes centrally. Keep palette literals in the theme definitions and reference their semantic roles from components. Apache ECharts and HTML Canvas read the same resolved tokens for axes, legends, labels, tooltips, markers and overlays.
+
+| Semantic role | CSS variable | Dark Mode — Black and Red | Light Mode — White and Red |
+|---|---|---|---|
+| Page background | `--color-page` | `#101216` | `#F4F5F7` |
+| Surface background | `--color-surface` | `#1C2028` | `#FFFFFF` |
+| Primary accent | `--color-accent` | `#FF4655` | `#C92F42` |
+| Primary text | `--color-text-primary` | `#F4F5F7` | `#20232B` |
+| Secondary text | `--color-text-secondary` | `#A0A6B2` | `#626875` |
+| Borders | `--color-border` | `#2D333D` | `#E0E3E8` |
+
+Share tokens for typography, spacing, radii, motion, focus, interaction states, status and data series. Reuse form controls, navigation, panels, tables, chart containers, map legends, tooltips, dialogs, progress indicators and notifications. Cover loading, empty, partial, unavailable, error and success states in each theme.
+
+**REQ-UI-017 · Appearance**
+
+- Default to **Dark** on first visit, even on a light system. Offer **Light**, **Dark** and **System** in a keyboard-accessible Appearance control on login and in the signed-in interface for every role.
+- Persist only the selected appearance value (`light`, `dark` or `system`) in `localStorage` for that browser origin. Restore it before first paint. Keep authentication, credentials and analytical data out of this preference. If the value is missing or invalid, start in Dark. If storage is blocked, start in Dark and allow changes in memory for the current visit.
+- System follows `prefers-color-scheme` and responds to live changes. Keep System selected when the resolved palette changes. Explicit Light and Dark choices ignore system changes. Use Dark if system detection is unavailable.
+- Update the entire interface, including open overlays, charts and maps, without a reload. Preserve focus, selections, active jobs and replay position. Changing appearance must generate no analytical work, extra polling or paid requests.
+
+**REQ-UI-018 · Responsive and accessible interaction**
+
+Use responsive, desktop-first layouts and English-only interface text, including accessible names, validation, tooltips and status messages. Reflow panels at narrower widths. Keep controls reachable, labels readable and wide tables scrollable within their own region.
+
+- Provide logical keyboard order, visible focus, labeled controls, keyboard equivalents for pointer and hover actions, and focus return when panels close. Provide text or tabular equivalents for chart and map evidence. Announce meaningful progress changes without moving focus.
+- Require contrast of at least 4.5:1 for normal text and 3:1 for large text, essential controls, focus indicators and informative graphics against adjacent colors. On solid red buttons, use the page color for text in Dark and the surface color in Light. Keep subtle border tokens decorative and use stronger cues where boundaries convey meaning.
+- Pair color with labels, icons, shapes or line styles for teams, states, uncertainty and selection. Keep unknown values visibly distinct from zero.
+
+**REQ-UI-019 · Progressive delivery**
+
+Apply the system to every existing and future page in both local and hosted environments, including authentication, dashboards, team comparisons, player profiles, tactical maps, match replays, analytical reports, background job progress, settings and notifications. Define display data with the corresponding services in Phase 1. Introduce shared controls with authentication in 2A, expand them into the shell in 3A and migrate existing screens as their features are integrated. Deliver and test each view with its analytical feature. Phase 8 verifies the integrated experience and Phase 9 documents and maintains it.
+
+**REQ-UI-020 · Acceptance evidence**
+
+For each affected sub-phase, verify the assigned display data or exercise the delivered UI in both themes at desktop and narrow widths. Record the tested states and results with that feature. Verify keyboard operation, contrast, English text and unchanged evidence, permissions and resource limits. These checks supplement every existing acceptance criterion.
+
 ---
 
 # 15. Complete 58-Sub-Phase Implementation Roadmap
@@ -1410,6 +1478,8 @@ Basic and advanced analytical outputs share the same interface and global select
 Every sub-phase below inherits the mandatory six-file update workflow and Definition of Done.
 
 The implementation remains organized into ten phases.
+
+Deliver each UI task and verify its acceptance conditions in the assigned sub-phase. The Phase 1 checks cover display data contracts. Phase 2D retains its existing dispatch scope. Job recovery is presented through 2C and 2F. Optional 7F retains its original conditions. The UI tables supplement the existing phase gates and use the requirement IDs in §14.4.
 
 | Phase | Target | Sub-phases |
 |---|---|---:|
@@ -1534,6 +1604,15 @@ The Phase 0 benchmark record must include cold, warm, incremental, concurrent, i
 | **1E — Automatic synchronization** | 0D, 1C–1D, Supabase | Implement authenticated outbox, compact payload schemas, hashing, transactional upserts, retries and expiration | Verify offline recovery, duplicate suppression, interrupted transfers and rejected invalid payloads | Configure internal synchronization value once. Control database growth |
 | **1F — Coverage and sample resolution** | 1A–1E | Implement Latest Actual, Latest Complete, feature presets, independent samples, frozen scopes and bounded expansion | Verify missing features, unavailable supplements, historical dates and incomplete ten-match coverage | None. Prevent excessive candidate processing |
 
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 1A | Define historical labels for the searchable directory using team identity, roster and match date. | Check a renamed team against its record at match time. The original identity and date remain available. |
+| 1B | Map provider health and source availability to separate English labels for the Data Center. | Simulate an unconfigured provider and a partial source. Each has a distinct status without exposing configuration values. |
+| 1C | Specify source, date and conflict fields for evidence panels. | Compare conflicting records. Each value retains its attribution and ambiguous identities stay separate. |
+| 1D | Define the cache state and reuse counts needed by the Analysis Manager. | Expand a sample from three to five. Reused and newly processed work remain distinguishable. |
+| 1E | Define synchronization labels separately from processing status. | Interrupt synchronization after local completion. The two independent states remain visible in the status data. |
+| 1F | Specify the per-team coverage summary for filters, including selected dates, requested and eligible counts, exclusions and search limits. | Check Latest Actual against Latest Complete. A nine-of-ten sample reads 9/10 with the reason and retains its actual dates. |
+
 **Phase completion gate:** Automatic historical and current discovery, dependency-aware caching, source attribution, independent analytical coverage and synchronization operate without manual historical preparation.
 
 ---
@@ -1550,6 +1629,14 @@ The Phase 0 benchmark record must include cold, warm, incremental, concurrent, i
 | **2D — Cron and dispatch** | 0D, 2B–2C | Implement signed dispatch, immediate execution, one-minute recovery, distinct dispatch identifiers and bounded continuation | Reject replayed requests. Idle queues create no unnecessary Vercel invocation | Maintain internal signing configuration. Handle secret mismatch |
 | **2E — Resource Budget Manager** | 0E, 2C–2D | Implement usage estimates, reservations, reconciliation, monthly budgets, rollover and protection levels | Concurrent reservations cannot allocate the same remaining capacity | None. Reconcile application and provider measurements |
 | **2F — Polling and notifications** | 2A, 2C–2E | Implement change cursors, adaptive polling, completion popups, history and targeted refresh | Verify browser closure, reconnection, multiple tabs and per-match completion | None. Monitor invocation overhead |
+
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 2A | Build the shared tokens, appearance resolver, selector and reusable form controls with access-code login and separate administrator login. | Test first paint, saved and System choices, keyboard submission, errors and expiry on both forms. Visitors and judges still need only an access code. |
+| 2B | Use shared feedback components to show safe availability messages for each integration. | Inspect both themes, errors and browser storage. No provider secret or credential editor appears. The preference contains only the selected mode. |
+| 2C | Define progress labels and permitted actions for waiting, active, retrying, budget-paused, partially completed and terminal job states. | Interrupt and resume a job. The display data preserves its scope and completed work without inventing a completion percentage. |
+| 2E | Supply labeled usage, reserve and budget-pause states for administrator monitoring and safe status text for affected users. | Exercise each protection threshold. The reason for a pause is readable without color and private usage details remain restricted. |
+| 2F | Deliver per-match progress, completion popups and a keyboard-accessible notification center with history. | Reconnect and change themes during a job. Updates are announced once, preserve focus and retain history under the existing polling policy. |
 
 Initial visitor sessions use 30-minute idle and eight-hour absolute expiration. Administrator sessions use 15-minute idle and one-hour absolute expiration.
 
@@ -1571,6 +1658,14 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **3D — Data Center and Analysis Manager** | 1F, 2C–2F, 3A | Display coverage, progress, cache reuse, synchronization, search exclusions, retries and advanced-analysis controls | Verify cancellation, partial completion and progressive updates without page reload | None. Keep availability and processing statuses separate |
 | **3E — Independent VOD playback** | 1B–1C, 3B, YouTube APIs | Implement automatic official video discovery, verification, embedded playback, existing time indexes, optional link correction and initial highlights | Verify missing videos, incorrect associations, unavailable timestamps and missing keys | Supply YouTube key. Handle embedding and quota limits |
 
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 3A | Extend the shared library to the responsive shell, Appearance settings, navigation, dialogs, tables, chart containers and feedback states. Integrate existing screens. | Navigate from login through the shell by keyboard. Changing appearance keeps the current route, focus and selection. No panel retains the previous theme. |
+| 3B | Build reflowing Team Explorer filters and separate sample summaries using the Phase 1 display fields. | Use the keyboard to expand a partial sample at narrow width. Counts, dates, exclusions and active filters remain identifiable for both teams. |
+| 3C | Use aligned comparison cards, flat ECharts plots, labeled series and equivalent tables on Overview and Team Intelligence. | Compare unequal samples and switch themes. Values, units, team labels and dates agree across charts and tables, including when panels stack. |
+| 3D | Compose the Data Center and Analysis Manager from status panels, progress indicators and accessible start, retry and cancel controls. | Test partial results and a budget pause. Coverage, cache reuse, synchronization and job progress remain distinct during updates. |
+| 3E | Provide a responsive VOD frame with labeled playback links, highlights and separate video and timestamp states. | Check keyboard access to available links and return to analytics. Missing video or timing data leaves structured evidence accessible. |
+
 **Phase completion gate:** Coaches can select two teams, inspect their historical samples, view basic analytics, launch advanced analysis and independently play available VODs.
 
 ---
@@ -1588,6 +1683,16 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **4E — Interactive 2D replay** | 0D, 4A–4B | Implement progressive loading, playback, seeking, speed, round navigation, state synchronization and bounded prefetch | Test dense windows, fast seeks, different maps and hosted memory. Preserve complete local and hosted controls | None. Optimize large payloads |
 | **4F — Kill Moment Analysis** | 4E | Implement timeline navigation, ten-player states, killer/victim distinctions, signed observation differences, tooltips and click panels | Verify every available kill, unknown positions and synchronized ±10-second windows. No paid navigation requests | None. Prevent future-state leakage |
 | **4G — Death Analysis** | 4C–4F | Determine evidence-supported isolation, trade outcomes, numerical differences, health, equipment, utility, movement and recurring patterns | Verify actual and potential trades, insufficient evidence and repeated cross-match findings | None. Avoid unsupported causal explanations |
+
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 4A | Use shared Canvas tokens for markers and a labeled legend. Provide keyboard zoom, pan and layer controls plus a text view of observations. | Resize and switch themes at a known reference point. The calibrated location and active viewport stay aligned and controls retain focus. |
+| 4B | Render flat heatmaps with discrete labeled bands, distinct observation markers and dashed trajectories. | Compare layers in both palettes. Density ranges retain their meaning, sampled positions remain identifiable and gaps never imply continuous movement. |
+| 4C | Pair utility markers with a keyboard-navigable list of casts, verified placements and sample counts. | Open an event without placement evidence. Its cast remains inspectable and no landing marker appears. |
+| 4D | Present the Operator Profiler as a flat possession timeline and labeled history table. | Inspect a change of carrier. Possession, transfer and purchase evidence stay distinct in both views. |
+| 4E | Deliver keyboard playback, speed, round and seek controls with a synchronized, labeled event timeline and window-loading feedback. | Switch themes mid-replay and seek rapidly. Map, timestamp and player states stay synchronized within existing pagination and memory limits. |
+| 4F | Pair the map with a focusable ten-player list. Use role and state labels, focus-accessible tooltips and dismissible detail panels. | Inspect the same event by pointer and keyboard. Signed time differences, uncertainty and unknown positions agree. Closing details restores focus. |
+| 4G | Group verified observations, possible contributing factors and recurring patterns in separate evidence panels. | Follow a pattern to its rounds by keyboard. Sample counts and insufficient evidence remain explicit without implying a definitive cause. |
 
 **Phase completion gate:** Complete structured tactical visualization, interactive replay, kill inspection, individual death findings and recurring cross-match analysis.
 
@@ -1607,6 +1712,16 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **5F — Opponent Intelligence** | 3C, 5D–5E | Implement own-team scouting, independent opponent samples, head-to-head comparisons, style and behavioral differences | Test different roster eras, unequal samples and no direct encounters | None. Preserve historical context |
 | **5G — Agent Composition** | 1B, 5D–5F | Implement pick rates, non-mirror results, player preferences, compositions and historical alternatives | Verify patch differences, unavailable agents and sparse composition samples | None. Suppress unsupported win rates |
 
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 5A | Pair flat economy timelines with round tables for team and player credits, spending and inventory. | Compare missing transactions with zero spending. The chart and table preserve the distinction and identify supporting observations. |
+| 5B | Use labeled comparison charts and tables for buy categories, outcomes and recovery. | Check mixed purchases and incomplete follow-up. Eligible counts and censored windows remain readable without color. |
+| 5C | Align in-game alternatives, costs, remaining credits and supporting history in responsive comparison panels. | Change the selected budget at narrow width. Each alternative keeps its own totals and labels separating estimates from historical results. |
+| 5D | Build player profiles with flat radar and trend charts, labeled axes, cohort context and equivalent values in a table. | Compare players with missing dimensions or sparse cohorts. Unavailable values stay visibly distinct from zero in every view. |
+| 5E | Show independent team and player findings with text labels and focusable evidence links. | Check positive, negative, mixed and insufficient findings. Each has the correct subject and readable evidence status without relying on red or green. |
+| 5F | Separate independent team form from head-to-head results in the scouting comparison layout. | Stack unequal team samples on a narrow screen. Dates and counts stay with each team and an empty head-to-head record is explicit. |
+| 5G | Present composition and agent comparisons in a labeled matrix with patch, lineup and sample context. | Inspect a sparse lineup by keyboard. The matrix preserves constraints and shows unsupported rates as unavailable. |
+
 **Phase completion gate:** Independent player and team intelligence, economy timelines, feasible in-game recommendations, comparison dashboards and composition analysis.
 
 ---
@@ -1621,6 +1736,13 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **6B — Spending control** | 2E, 6A | Implement atomic spending reservations, token limits, request limits, daily budgets, reconciliation and deduplication | Verify concurrent requests, exhausted budgets and ambiguous provider timeouts | Configure monetary spending limits. Avoid duplicate billing |
 | **6C — Evidence-based reports** | 5E–5G, 6A–6B | Build structured evidence packages, validated citations, team reports, player reports, style summaries and cached findings | Reject unsupported values and invalid evidence identifiers | None. Limit unnecessary token usage |
 | **6D — Counter-strategy and death explanations** | 4G, 5C–5G, 6C | Generate matchup recommendations, opponent vulnerabilities, own-team strengths, map and side strategies, economic conclusions and risks | Verify every conclusion links to evidence and ordinary navigation produces zero paid requests | None. Preserve uncertainty |
+
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 6A | Reuse settings forms for administrator-only model controls, connection status and emergency shutdown. Keep Appearance available to every role. | Check keyboard access, a missing integration and role boundaries. Provider credentials never appear as fields or values. |
+| 6B | Label reserved and spent amounts, limits and disabled generation states on the usage dashboard. | Exhaust a budget. The blocked action has a readable reason and switching themes creates no paid request or reservation. |
+| 6C | Structure team and player reports by evidence, interpretation and limitations. Provide keyboard-accessible citations and cached report status. | Follow a citation and return in each theme. The cited sample, report context and focus are preserved without regeneration. |
+| 6D | Separate recommendations, risks, evidence links and explicit generation actions in counter-strategy and death reports. | Check that uncertainty stays visible and only authorized generation can incur cost. Theme changes and evidence navigation trigger no paid calls. |
 
 **Phase completion gate:** Users can explicitly generate and revisit evidence-based reports through the owner-managed account without entering credentials.
 
@@ -1639,6 +1761,15 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **7E — Advanced pattern detection** | 4G, 5E, 7B–7D | Build event significance, clutch and multi-kill collections, trend changes, recurring mistake detection and highlight ranking | Verify unavailable models and missing video timestamps preserve structured navigation | None. Separate significance from causal claims |
 | **7F — Optional secure Realtime** | 2F | Evaluate backend-controlled secure notifications and compare with polling | Verify isolation, revocation, reconnect and resource usage. Retain polling fallback | None. Prevent credential exposure |
 
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 7A | Define cohort, sample, date and source-quality labels for professional comparisons. | Check eligibility and missing fields against the benchmark snapshot. The display data identifies limitations and withholds unsupported ratings. |
+| 7B | Add a labeled probability series and signed Round Swing values to the replay timeline and event list. | Compare validated and unsupported states. Labels and time positions agree and insufficient data produces no plotted estimate. |
+| 7C | Show economy forecasts alongside clearly labeled historical values, uncertainty, model version and sample size. | Check sparse purchases in both palettes. Forecasts remain distinct from observations and unsupported predictions stay hidden. |
+| 7D | Use aligned scales and explicit season, roster and validation labels for style, outcome and composition comparisons. | Switch eras and themes. Context follows each series and unvalidated forecasts remain unavailable. |
+| 7E | Use a keyboard-navigable ranked list with scoring reasons, event links and video availability. | Open a highlight without a video timestamp. Its structured event remains reachable and rank is explained without a causal claim. |
+| 7F | If secure Realtime qualifies, reuse the existing progress and notification components for both transports. | Force a reconnect and polling fallback. History, focus and announcements remain consistent without duplicate notifications. |
+
 **Phase completion gate:** Eligible statistical models have reproducible training and evaluation evidence, with unsupported outcomes clearly documented.
 
 ---
@@ -1655,6 +1786,15 @@ Access codes use at least 128 bits of cryptographic randomness.
 | **8D — Analytical correctness** | 4A–7E | Audit formulas, timestamps, uncertainty, economics, benchmarks, evidence and model outputs | Every reported numerical metric is reproducible from eligible evidence | None. Resolve contradictory definitions |
 | **8E — Production source review** | 1B–1E, 6C, 7A | Confirm source handling, audience display, retention, cloud storage, AI processing and repository exclusions | Confirmed restrictions apply to relevant operations. Preserve all implemented features | None. No special GRID requests |
 | **8F — Deployment rehearsal** | 8A–8E | Rehearse installation, migration, preview deployment, recovery, rollback and management-document consistency | Reproducible clean deployment and rollback. All six management files match actual release status | None. Preserve compatible migrations |
+
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 8A | Check navigation, appearance, accessibility and visual consistency across all delivered routes. Document local and hosted results for both themes. | Verify keyboard-only journeys, contrast, reflow, system changes and visual consistency. Resolve clipped controls, obscured focus indicators and mixed themes. |
+| 8B | Include appearance storage, rendered errors, tooltips and administrative controls in the credential and access audit. | Inspect saved values and revoked sessions in each theme. The preference contains only an allowed mode and cannot restore protected content. |
+| 8C | Measure dashboard, search, inspection, replay, progress and notification performance in both themes against existing targets. | Check request counts and resource use during theme changes. All existing latency, payload, memory, capacity and free-tier limits still apply. |
+| 8D | Compare chart labels, tables, overlays and reports with the same underlying evidence in each palette. | Check partial records and uncertain positions. Displayed values, units, dates, sample sizes and confidence agree across representations. |
+| 8E | Review visible evidence, fallback messages and captured UI examples against source and audience permissions. | Test unavailable and restricted records. Labels, tooltips and screenshots disclose no restricted content and eligible views remain usable. |
+| 8F | Include first paint, saved preferences and keyboard navigation in the existing preview and recovery rehearsal. | Check clean and returning browsers after restoration. Login and the dashboard resolve the expected theme with usable controls. |
 
 Final performance targets remain:
 
@@ -1687,6 +1827,15 @@ Final performance targets remain:
 | **9D — Demonstration and submission** | 9A–9C | Produce English video under three minutes, Devpost description, methodology and working links | Demonstrate genuine tactical evidence and validate all links | Complete or expressly authorize publication and submission |
 | **9E — Judging operations** | 9C–9D | Maintain judge access, monitor resources, resolve outages and preserve operational records | Verify judge access and background processing throughout judging | Maintain provider configuration and spending limits |
 | **9F — Post-hackathon migration** | 9E, applicable data-use expiration | Invalidate expired source dependencies, migrate eligible records, rebuild applicable indexes and models and finalize documentation | Verify continuing operation without expired data and reconcile all 58 completion records | No special GRID application required |
+
+| Sub-phase | UI task and deliverable | Test and acceptance condition |
+|---|---|---|
+| 9A | Document the semantic tokens, shared components, appearance behavior, keyboard controls and chart legends in English. | Follow the judge instructions from a clean browser. A reader can choose a theme, inspect a comparison and return from replay. |
+| 9B | Include sanitized examples of the actual themed interface in the methodology and development evidence. | Check that captures match verified product behavior and exclude private credentials, access codes and restricted data. |
+| 9C | Include appearance and keyboard checks in the judge smoke test for an explicitly authorized release. | Verify Dark on first visit, restored choices and code-only access for judges. The existing publication and deployment approvals still apply. |
+| 9D | Use readable captures of the working comparison, replay and report interfaces in the English demonstration. | Review the final video at playback size. Labels, evidence and uncertainty remain legible within the existing time limit. |
+| 9E | Include appearance, navigation and job feedback in judging-period access checks. | Verify that a judge can reach results and read completion or failure notices in either theme. |
+| 9F | Retest affected screens and evidence links after source expiration and migration. | Check both themes. Expired evidence disappears, unavailable states explain gaps and eligible analyses remain navigable. |
 
 Submission materials must satisfy the [official hackathon rules](https://cloud9.devpost.com/rules) and [Category 1 requirements](https://cloud9.devpost.com/details/submission-specifics).
 
@@ -1734,6 +1883,8 @@ Revision 4.2 adds:
 
 ## 16.2 Mandatory end-to-end scenarios
 
+Use Vitest to check exact token values, appearance resolution, storage failures and shared component states. Use Playwright for the browser scenarios below, including visual regression comparisons of the DOM, ECharts and Canvas. Check contrast and keyboard behavior on rendered views. Record the route, theme, viewport, expected result and observed outcome with sanitized evidence. Run applicable checks as features arrive and repeat the full set in 8A–8F.
+
 | ID | Scenario |
 |---|---|
 | E2E-01 | Judge access through access code only |
@@ -1771,6 +1922,11 @@ Revision 4.2 adds:
 | E2E-33 | Incorrect completion totals are rejected |
 | E2E-34 | Missing requirement references are identified |
 | E2E-35 | Previously completed functionality is correctly reopened after regression |
+| E2E-36 | Open login on a clean browser with a light operating system, then choose each appearance and reload. Dark appears first by default. Each saved choice is restored before paint. Invalid or blocked storage falls back to Dark with usable in-memory controls. |
+| E2E-37 | Change the system scheme while inspecting a chart, map or replay. Repeat under explicit Light and Dark. Only System tracks the change. Every visible layer updates together. Focus, filters, job scope and playback survive without extra polling, processing or paid calls. |
+| E2E-38 | Use only the keyboard from login through team comparison, job progress, notifications, replay inspection, reports and permitted settings. Every action is reachable. Focus stays visible and returns after dismissal. Status updates do not steal focus and hover evidence has a keyboard equivalent. |
+| E2E-39 | Review desktop and narrow layouts in both themes, including empty, loading, partial, error and completed states. Text, focus and meaningful graphics meet the contrast targets. Labels and non-color cues remain clear. No controls overlap or disappear and wide tables scroll locally. |
+| E2E-40 | Compare the same permitted sample across local and hosted charts, tables, heatmaps, timelines and evidence panels in both themes. Values, dates, team identities, legends, uncertainty, gaps and links agree. The same controls are available within each role and existing performance limits hold. |
 
 ## 16.3 Regression handling
 
@@ -1864,6 +2020,9 @@ The following checklist represents assigned roadmap coverage. Implementation ver
 | No API key fields or BYOK | 2B, 6A, 8B | ✅ |
 | Missing-key graceful degradation | 1B, 2B, 8B | ✅ |
 | Complete dashboard and navigation | 3A–3D | ✅ |
+| Shared design system, exact palettes and appearance persistence | 2A–2B, 3A, 8A–8B | ✅ |
+| Display data, responsive controls and accessible feature views | 1A–1F, 2A–2C, 2E–2F, 3A–7E, optional 7F | ✅ |
+| Dual-theme regression evidence, documentation and continuity | 8A–8F, 9A–9F | ✅ |
 | Independent VOD retrieval and playback | 3E | ✅ |
 | Tactical maps and calibrated coordinates | 4A | ✅ |
 | Heatmaps and dashed trajectories | 4B | ✅ |
@@ -1914,6 +2073,8 @@ The following checklist represents assigned roadmap coverage. Implementation ver
 ---
 
 # 20. Current Project Status
+
+> **Historical planning snapshot.** The status and next step below predate HANDOFF-0E-003. Phase 0 remains complete and no Phase 1 work is authorized.
 
 | Item | Status |
 |---|---|

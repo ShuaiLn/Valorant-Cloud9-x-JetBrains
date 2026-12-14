@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-13",
+  "feature": "PyCharm get_file_problems",
+  "errorsOnly": false,
+  "before": {
+    "analytics/frames.py": [
+      {
+        "line": 176,
+        "column": 21,
+        "description": "Shadows name 'field' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 188,
+        "column": 16,
+        "description": "This comparison is always False because the type 'Literal[\"name\", \"character\", \"roles\", \"participationStatus\", \"alive\", \"position\", \"orientation\", \"currentHealth\", \"currentArmor\", \"money\"]' does not overlap with the item type of 'tuple[Literal[\"inventory\"], Literal[\"abilities\"], Literal[\"statusEffects\"]]'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 189,
+        "column": 20,
+        "description": "This comparison is always False because the types 'Literal[\"name\", \"character\", \"roles\", \"participationStatus\", \"alive\", \"position\", \"orientation\", \"currentHealth\", \"currentArmor\", \"money\"]' and 'Literal[\"inventory\"]' do not overlap",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 111,
+        "column": 12,
+        "description": "'==' is not supported between '{__eq__}' and 'Literal[\"character\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 190,
+        "column": 21,
+        "description": "This code is unreachable",
+        "severity": "WARNING"
+      },
+      {
+        "line": 193,
+        "column": 60,
+        "description": "Expected type '{__iter__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/calibration.py": [
+      {
+        "line": 76,
+        "column": 72,
+        "description": "Shadows name 'a' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 76,
+        "column": 95,
+        "description": "Shadows name 'e' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 82,
+        "column": 9,
+        "description": "Shadows name 'a' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 83,
+        "column": 9,
+        "description": "Shadows name 'b' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 57,
+        "column": 16,
+        "description": "Remove redundant parentheses",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 20,
+        "column": 54,
+        "description": "Expected type 'SupportsFloat | SupportsIndex', got '_T | list[_T] | Unknown' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 140,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__mul__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 140,
+        "column": 38,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__mul__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 97,
+        "column": 40,
+        "description": "Expected type 'Iterable[SupportsFloat | SupportsIndex]', got 'tuple[Unknown, Unknown] | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 98,
+        "column": 39,
+        "description": "'*' is not supported between 'float | int' and 'SupportsDunderLT[Any] | SupportsDunderGT[Any]'",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/observations.py": [
+      {
+        "line": 205,
+        "column": 44,
+        "description": "Member 'None' of 'str | None | list[Unknown] | Unknown' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 211,
+        "column": 27,
+        "description": "Member 'str' of 'str | None | list[Unknown] | Unknown' does not have attribute 'pop'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 204,
+        "column": 32,
+        "description": "Expected type '{__len__, __getitem__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 204,
+        "column": 40,
+        "description": "Expected type '{__sub__, __add__}', got 'int | SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | str | Unknown' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 205,
+        "column": 45,
+        "description": "No overload of '__getitem__' matches the arguments. Argument types: (Literal[\"at\"]). Expected one of: (key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]), (i: SupportsIndex), (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None])",
+        "severity": "WARNING"
+      },
+      {
+        "line": 205,
+        "column": 51,
+        "description": "No overload of '__getitem__' matches the arguments. Argument types: (Literal[\"lanes\"]). Expected one of: (key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]), (i: SupportsIndex), (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None])",
+        "severity": "WARNING"
+      },
+      {
+        "line": 214,
+        "column": 28,
+        "description": "Expected type 'Sized', got 'str | None | list[Unknown] | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "frontend/src/Observations.tsx": []
+  },
+  "after": {
+    "analytics/frames.py": [
+      {
+        "line": 111,
+        "column": 12,
+        "description": "'==' is not supported between '{__eq__}' and 'Literal[\"character\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 193,
+        "column": 60,
+        "description": "Expected type '{__iter__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/calibration.py": [
+      {
+        "line": 84,
+        "column": 9,
+        "description": "Shadows name 'a' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 85,
+        "column": 9,
+        "description": "Shadows name 'b' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 57,
+        "column": 16,
+        "description": "Remove redundant parentheses",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 20,
+        "column": 54,
+        "description": "Expected type 'SupportsFloat | SupportsIndex', got '_T | list[_T] | Unknown' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 142,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__mul__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 142,
+        "column": 38,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__mul__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 99,
+        "column": 40,
+        "description": "Expected type 'Iterable[SupportsFloat | SupportsIndex]', got 'tuple[Unknown, Unknown] | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 100,
+        "column": 39,
+        "description": "'*' is not supported between 'float | int' and 'SupportsDunderLT[Any] | SupportsDunderGT[Any]'",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/observations.py": [
+      {
+        "line": 204,
+        "column": 32,
+        "description": "Expected type '{__len__, __getitem__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 204,
+        "column": 40,
+        "description": "Expected type '{__sub__, __add__}', got 'int | SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | str | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ]
+  }
+}

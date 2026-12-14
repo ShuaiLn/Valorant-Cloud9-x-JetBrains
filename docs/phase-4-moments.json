@@ -1,0 +1,11 @@
+{
+  "inputs": "16aa277361396edecec15ded7d64b232a566aa8c3d8d487f82d667ea9c446a2a",
+  "build": "dpl_3hVhKMij1Yo4Yn7yL73tEEsnKgis",
+  "prior": "dpl_AxSJm2MG7qBdCmD5ZSQR7gsvsaqN",
+  "evidence": {
+    "moments-local-1797228971571812800.json": "cb11293ba77ec265c2b6e9c1a15439f01e691fad1d0a2d8d88659cfe4a165f71",
+    "moments-preview-1797229104074263100.json": "073d9a8e6895cd8341ed71dfbfb44f27ba23d9d2da99a85d4b5b19b903402b9d",
+    "device-api-1797228873233782200.json": "9fe062e5668f5df6f3ca3161e0bc40d409aff1dff61cbc9d24ca5b8bbbf40ff0",
+    "device-protected-1797229068674826400.json": "b05d11a53059de6cacdce0b0c08182de4794ab81ad95c52ccc65ca2a53daff5d"
+  }
+}

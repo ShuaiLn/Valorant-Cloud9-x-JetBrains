@@ -5,6 +5,7 @@ import os
 import threading
 from collections import Counter
 from contextlib import contextmanager
+from contextvars import ContextVar
 from hashlib import sha1, sha256
 from pathlib import Path
 from random import random
@@ -15,7 +16,9 @@ import zstandard as zstd
 from filelock import FileLock, Timeout
 
 from backend.config import require_starter, settings
+from backend.credentials import credential
 
+active_budget = ContextVar("coverage_budget", default=None)
 REPO = "cloud9esports/stl-hackathon-2026-grid-starter"
 RAW = "https://raw.githubusercontent.com/" + REPO + "/"
 API = "https://api.github.com/repos/" + REPO
@@ -119,8 +122,8 @@ class Store:
         if self.resume_at > time():
             raise SourceError("Source cooling down")
         headers = dict(headers or {})
-        if url.startswith(API + "/") and os.getenv("GITHUB_TOKEN"):
-            headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+        if url.startswith(API + "/") and credential("GITHUB_TOKEN"):
+            headers["Authorization"] = "Bearer " + credential("GITHUB_TOKEN")
         attempts = 4 if stream else 3
         for i in range(attempts):
             delay = 0
@@ -251,6 +254,8 @@ class Store:
                 self.count(resumed_bytes=n)
             with part.open("ab" if n else "wb") as f:
                 for chunk in r.iter_bytes(32768):
+                    if budget := active_budget.get():
+                        budget.charge(download=len(chunk), storage=len(chunk))
                     self.count(bytes=len(chunk), source_bytes=len(chunk))
                     if f.tell() + len(chunk) > blob["size"]:
                         raise IntegrityError("Oversized source")

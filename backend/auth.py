@@ -1,19 +1,24 @@
-"""Phase 0 access codes. The cleartext code is delivered once, outside the API."""
+"""Separate, expiring administrator and access-code sessions."""
 
 import hashlib
 import hmac
 import os
 import secrets
+import time
 from contextlib import contextmanager
+from typing import Literal
+from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
-from .config import engine, settings
+from .config import GRID_END, GRID_REVISION, POLICY, engine, grid_active, settings
 
 router = APIRouter()
 COOKIE = "match_room"
+Audience = Literal["visitor", "participant", "judge"]
+GRID_AUDIENCES = ("participant", "judge")
 
 
 def digest(value, key="SESSION_SECRET"):
@@ -34,11 +39,14 @@ def transaction(owner=None):
 
 
 def origin(request: Request):
-    if request.method == "POST" and request.headers.get("origin") != settings.origin:
+    if (
+        request.method not in {"GET", "HEAD", "OPTIONS"}
+        and request.headers.get("origin") != settings.origin
+    ):
         raise HTTPException(403)
 
 
-def visitor(request: Request):
+def access_session(request: Request):
     origin(request)
     token = request.cookies.get(COOKIE)
     if not token:
@@ -48,12 +56,28 @@ def visitor(request: Request):
             """UPDATE private.sessions s SET touched=now() FROM private.codes c
             WHERE s.digest=%s AND c.id=s.owner AND NOT c.revoked AND c.expires>now()
             AND s.issued>now()-interval '8 hours' AND s.touched>now()-interval '30 minutes'
-            RETURNING s.owner""",
+            RETURNING s.owner, split_part(c.digest, ':', 1) AS tag,
+            floor(extract(epoch FROM c.expires))::bigint AS code_end,
+            floor(extract(epoch FROM s.issued + interval '8 hours'))::bigint AS session_end""",
             (digest(token),),
         ).fetchone()
     if not row:
         raise HTTPException(401)
-    return row["owner"]
+    return row
+
+
+def visitor(request: Request):
+    return access_session(request)["owner"]
+
+
+def code_digest(code: str, audience: Audience):
+    # A versioned, purpose-bound digest keeps migration 015 and legacy visitor codes compatible.
+    if audience == "visitor":
+        return digest(code, "ACCESS_CODE_PEPPER")
+    if audience not in GRID_AUDIENCES:
+        raise ValueError("Unknown access audience")
+    prefix = f"grid1-{audience}:"
+    return prefix + digest(prefix + code, "ACCESS_CODE_PEPPER")
 
 
 class Login(BaseModel):
@@ -61,10 +85,60 @@ class Login(BaseModel):
     code: str = Field(min_length=1, max_length=128)
 
 
-@router.post("/auth/access-code")
-def login(data: Login, request: Request, response: Response):
+ADMIN = "match_admin"
+
+
+def encode_password(password, salt=None):
+    salt = salt or secrets.token_hex(16)
+    derived = hashlib.scrypt(
+        password.encode(), salt=bytes.fromhex(salt), n=32768, r=8, p=1, maxmem=64 * 1024 * 1024, dklen=32
+    )
+    return f"scrypt:{salt}:{derived.hex()}"
+
+
+def administrator(request: Request):
     origin(request)
-    fingerprint = digest(request.client.host if request.client else "anonymous")
+    token = request.cookies.get(ADMIN)
+    generation = os.getenv("ADMIN_ACCESS_HASH")
+    if not token or not generation:
+        raise HTTPException(401)
+    with transaction() as db:
+        if not db.execute(
+            """UPDATE private.admin_sessions SET touched=now()
+            WHERE digest=%s AND generation=%s AND touched>now()-interval '15 minutes'
+            AND issued>now()-interval '1 hour' RETURNING issued""",
+            (digest(token), digest(generation)),
+        ).fetchone():
+            raise HTTPException(401)
+    return True
+
+
+class Password(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    password: str = Field(min_length=1, max_length=256)
+
+
+def describe(admin):
+    return {
+        "authenticated": True,
+        "local": settings.local,
+        "role": "administrator" if admin else "visitor",
+        "idle": 900 if admin else 1800,
+    }
+
+
+def clear(db, request, response):
+    for name, table in ((COOKIE, "sessions"), (ADMIN, "admin_sessions")):
+        if token := request.cookies.get(name):
+            db.execute(f"DELETE FROM private.{table} WHERE digest=%s", (digest(token),))
+            response.delete_cookie(name, secure=True, httponly=True, samesite="strict")
+
+
+def authenticate(data, request, response):
+    origin(request)
+    admin = isinstance(data, Password)
+    ip = request.client.host if request.client else "anonymous"
+    fingerprint = digest(("admin:" if admin else "visitor:") + ip)
     with transaction() as db:
         attempts = db.execute(
             """INSERT INTO private.failures AS f(fingerprint) VALUES (%s)
@@ -75,46 +149,169 @@ def login(data: Login, request: Request, response: Response):
             (fingerprint,),
         ).fetchone()["attempts"]
         if attempts > 10:
-            raise HTTPException(429)
-        code = db.execute(
-            """SELECT id FROM private.codes WHERE digest=%s AND NOT revoked AND expires>now()""",
-            (digest(data.code, "ACCESS_CODE_PEPPER"),),
-        ).fetchone()
-        if code:
+            raise HTTPException(429, headers={"Retry-After": "60"})
+        if admin:
+            generation = os.getenv("ADMIN_ACCESS_HASH", "")
+            try:
+                kind, salt, _ = generation.split(":")
+                valid = (
+                    kind == "scrypt"
+                    and len(salt) == 32
+                    and hmac.compare_digest(encode_password(data.password, salt), generation)
+                )
+            except (ValueError, TypeError):
+                valid = False
+        else:
+            code = db.execute(
+                """UPDATE private.codes SET last_used=now(),sign_ins=sign_ins+1
+                WHERE digest=ANY(%s) AND NOT revoked AND expires>now() RETURNING id""",
+                ([code_digest(data.code, a) for a in ("visitor", *GRID_AUDIENCES)],),
+            ).fetchone()
+            valid = bool(code)
+        if valid:
             db.execute("DELETE FROM private.failures WHERE fingerprint=%s", (fingerprint,))
+            clear(db, request, response)
             token = secrets.token_urlsafe(32)
-            db.execute(
-                "INSERT INTO private.sessions(digest,owner) VALUES (%s,%s)", (digest(token), code["id"])
-            )
+            if admin:
+                db.execute(
+                    "INSERT INTO private.admin_sessions(digest,generation) VALUES (%s,%s)",
+                    (digest(token), digest(generation)),
+                )
+            else:
+                db.execute(
+                    "INSERT INTO private.sessions(digest,owner) VALUES (%s,%s)",
+                    (digest(token), code["id"]),
+                )
             response.set_cookie(
-                COOKIE, token, max_age=28800, httponly=True, secure=True, samesite="strict"
+                ADMIN if admin else COOKIE,
+                token,
+                max_age=3600 if admin else 28800,
+                httponly=True,
+                secure=True,
+                samesite="strict",
             )
-    if not code:
+    if not valid:
         raise HTTPException(401)
-    return {"authenticated": True, "local": settings.local}
+    return describe(admin)
+
+
+@router.post("/auth/access-code")
+def login(data: Login, request: Request, response: Response):
+    return authenticate(data, request, response)
+
+
+@router.post("/auth/admin")
+def admin_login(data: Password, request: Request, response: Response):
+    return authenticate(data, request, response)
 
 
 @router.get("/auth/session")
 def session(request: Request):
+    if request.cookies.get(ADMIN):
+        administrator(request)
+        return describe(True)
     visitor(request)
-    return {"authenticated": True, "local": settings.local}
+    return describe(False)
 
 
 @router.post("/auth/logout")
 def logout(request: Request, response: Response):
-    owner = visitor(request)
-    with transaction(owner) as db:
-        db.execute("DELETE FROM private.sessions WHERE digest=%s", (digest(request.cookies[COOKIE]),))
-    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+    origin(request)
+    with transaction() as db:
+        clear(db, request, response)
     return {"authenticated": False}
 
 
-def issue(days=7):
+def issue(days=7, label="Access code", audience: Audience = "visitor"):
     code = secrets.token_urlsafe(24)
     with transaction() as db:
         row = db.execute(
-            """INSERT INTO private.codes(digest,expires) VALUES (%s, now()+%s*interval '1 day')
-                     RETURNING id""",
-            (digest(code, "ACCESS_CODE_PEPPER"), days),
+            """INSERT INTO private.codes(digest,expires,label)
+            VALUES (%s,now()+%s*interval '1 day',%s) RETURNING id""",
+            (code_digest(code, audience), days, label),
         ).fetchone()
     return row["id"], code
+
+
+class CodeOptions(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    label: str = Field(min_length=1, max_length=60)
+    audience: Audience = "visitor"
+    days: int = Field(ge=1, le=365, default=7)
+
+
+class Change(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    label: str | None = Field(default=None, min_length=1, max_length=60)
+    days: int | None = Field(default=None, ge=0, le=365)
+
+
+@router.get("/admin/access-codes", dependencies=[Depends(administrator)])
+def codes():
+    with transaction() as db:
+        return db.execute("""SELECT id,label,created,expires,revoked,expires<=now() AS expired,
+             last_used,sign_ins,CASE split_part(digest, ':', 1)
+               WHEN 'grid1-judge' THEN 'judge' WHEN 'grid1-participant' THEN 'participant'
+               ELSE 'visitor' END AS audience
+             FROM private.codes ORDER BY created DESC NULLS LAST,id""").fetchall()
+
+
+@router.post("/admin/access-codes", dependencies=[Depends(administrator)], status_code=201)
+def create(data: CodeOptions):
+    key, code = issue(data.days, data.label, data.audience)
+    return {"id": key, "code": code}
+
+
+@router.patch("/admin/access-codes/{key}", dependencies=[Depends(administrator)])
+def edit(key: UUID, data: Change):
+    with transaction() as db:
+        row = db.execute(
+            """UPDATE private.codes SET label=coalesce(%s,label),
+            expires=coalesce(now()+%s::integer*interval '1 day',expires)
+            WHERE id=%s AND NOT revoked AND expires>now() RETURNING id""",
+            (data.label, data.days, key),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404)
+        if data.days == 0:
+            db.execute("DELETE FROM private.sessions WHERE owner=%s", (key,))
+        return row
+
+
+@router.delete("/admin/access-codes/{key}", dependencies=[Depends(administrator)])
+def revoke(key: UUID):
+    with transaction() as db:
+        row = db.execute(
+            "UPDATE private.codes SET revoked=true WHERE id=%s RETURNING id", (key,)
+        ).fetchone()
+        if not row:
+            raise HTTPException(404)
+        db.execute("DELETE FROM private.sessions WHERE owner=%s", (key,))
+        return row
+
+
+@router.get("/device/access")
+def device_access(request: Request, response: Response):
+    """Authorize the private browser workspace without accepting any match identifier."""
+    session = access_session(request)
+    owner = session["owner"]
+    audience = next((a for a in GRID_AUDIENCES if session["tag"] == "grid1-" + a), "visitor")
+    stop = min(GRID_END, session["code_end"])
+    now = int(time.time())
+    enabled = (
+        audience in GRID_AUDIENCES
+        and POLICY["starter"][0]
+        and (audience != "judge" or POLICY["starter"][3])
+        and grid_active(now)
+        and now < stop
+    )
+    response.headers["Cache-Control"] = "private, no-store"
+    return {
+        "enabled": enabled,
+        "audience": audience,
+        "revision": GRID_REVISION,
+        "until": min(stop, session["session_end"], now + 300),
+        "cacheUntil": min(stop, now + 86400),
+        "namespace": digest("device-identity-v1/" + str(owner)),
+        "material": digest("device-at-rest-v1/" + str(owner)) if enabled else None,
+    }

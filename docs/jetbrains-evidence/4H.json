@@ -1,0 +1,110 @@
+{
+  "tool": "PyCharm IDE MCP get_file_problems",
+  "date": "2026-12-13",
+  "errorsOnly": false,
+  "before": {
+    "scripts/revision.py": [
+      {
+        "line": 202,
+        "column": 5,
+        "severity": "WEAK WARNING",
+        "description": "Duplicated code fragment (5 lines long)"
+      }
+    ],
+    "scripts/health.py": [
+      {
+        "line": 116,
+        "column": 5,
+        "severity": "WEAK WARNING",
+        "description": "Shadows name 'report' from outer scope"
+      },
+      {
+        "line": 57,
+        "column": 37,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 68,
+        "column": 58,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 119,
+        "column": 23,
+        "severity": "WARNING",
+        "description": "'&=' is not supported between 'bool | str | list[Unknown]' and 'str | list[Unknown] | bool'"
+      }
+    ],
+    "scripts/recovery.py": [],
+    "tests/test_revision.py": [
+      {
+        "line": 7,
+        "column": 8,
+        "severity": "WEAK WARNING",
+        "description": "Package containing module 'pytest' is not listed in the project requirements"
+      }
+    ],
+    "scripts/validate.py": [
+      {
+        "line": 188,
+        "column": 5,
+        "severity": "WEAK WARNING",
+        "description": "Duplicated code fragment (5 lines long)"
+      },
+      {
+        "line": 117,
+        "column": 17,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Match[str] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 118,
+        "column": 22,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Match[str] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 120,
+        "column": 26,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Match[str] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 179,
+        "column": 18,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Match[str] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 179,
+        "column": 49,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Match[str] | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 211,
+        "column": 26,
+        "severity": "WARNING",
+        "description": "'!=' is not supported between '{__eq__}' and 'Literal[\"4.2\"]'"
+      }
+    ]
+  },
+  "after": {
+    "scripts/health.py": [
+      {
+        "line": 57,
+        "column": 37,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 68,
+        "column": 58,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      }
+    ]
+  }
+}

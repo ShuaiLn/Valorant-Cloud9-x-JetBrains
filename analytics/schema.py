@@ -17,11 +17,16 @@ class Player(TypedDict, total=False):
     currentArmor: Any
     inventory: Any
     abilities: Any
+    statusEffects: Any
+    orientation: Any
+    roles: Any
+    participationStatus: Any
     deleted: bool
 
 
 class Team(TypedDict, total=False):
     id: str
+    side: Any
     players: list[Player] | None
 
 
@@ -32,6 +37,8 @@ class Segment(TypedDict, total=False):
 
 class Game(TypedDict, total=False):
     id: str
+    paused: Any
+    clock: Any
     segments: list[Segment] | None
     teams: list[Team] | None
 
@@ -46,6 +53,7 @@ class Name(TypedDict, total=False):
 
 
 class Entity(TypedDict, total=False):
+    stateDelta: Any
     id: str | None
     state: Name | None
 

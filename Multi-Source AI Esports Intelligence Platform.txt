@@ -1,6 +1,9 @@
 # Multi-Source AI Esports Intelligence Platform
 ## Revision 4.0 — Resource-Aware Serverless Architecture and Phase 0 Execution Plan
 
+> **Planning scope at HANDOFF-0E-003**
+> Phase 0 (0A–0E) remains complete, with 5 of 58 sub-phases verified. The original status statements and next steps in this revision describe its planning baseline. [PROGRESS.md](PROGRESS.md) records the verified checkpoint. The UI requirements below apply to future work only. They preserve the Phase 0 acceptance results and do not authorize Phase 1, implementation or deployment.
+
 **Target:** Cloud9 × JetBrains Sky's The Limit Hackathon 2026  
 **Deadline:** January 12, 2027, at 11 AM Pacific Time  
 **Infrastructure:** Vercel Hobby and Supabase Free  
@@ -69,6 +72,54 @@ Compressed Cache  Authorized APIs          |
 ```
 
 Use one shared Python analytical engine with environment-specific storage, source access and scheduling adapters.
+
+## 1.2 Shared UI design system
+
+**REQ-UI-015 · Visual direction**
+
+Combine Flat Design, VALORANT-inspired esports aesthetics and modern professional SaaS design. Keep the interface minimal, tactical and data-focused. Use a structured dashboard grid, a clear typographic hierarchy, aligned numeric columns and consistent spacing. Reserve red for emphasis and primary actions.
+
+- Use solid colors, clean geometric shapes, subtle borders, approximately 4–8px corner radii, minimal or no shadows and consistent lightweight line icons.
+- Use flat charts, tables, heatmaps and tactical visualizations. Use discrete, labeled color bands for density. Keep animation minimal and purposeful, respect reduced motion and preserve user-controlled replay.
+- Exclude gradients, glassmorphism, neumorphism, skeuomorphism, excessive neon effects and unnecessary decoration.
+
+**REQ-UI-016 · Centralized design system**
+
+Use one shared React and TypeScript component library and semantic design tokens exposed as CSS variables. Define both complete themes centrally. Keep palette literals in the theme definitions and reference their semantic roles from components. Apache ECharts and HTML Canvas read the same resolved tokens for axes, legends, labels, tooltips, markers and overlays.
+
+| Semantic role | CSS variable | Dark Mode — Black and Red | Light Mode — White and Red |
+|---|---|---|---|
+| Page background | `--color-page` | `#101216` | `#F4F5F7` |
+| Surface background | `--color-surface` | `#1C2028` | `#FFFFFF` |
+| Primary accent | `--color-accent` | `#FF4655` | `#C92F42` |
+| Primary text | `--color-text-primary` | `#F4F5F7` | `#20232B` |
+| Secondary text | `--color-text-secondary` | `#A0A6B2` | `#626875` |
+| Borders | `--color-border` | `#2D333D` | `#E0E3E8` |
+
+Share tokens for typography, spacing, radii, motion, focus, interaction states, status and data series. Reuse form controls, navigation, panels, tables, chart containers, map legends, tooltips, dialogs, progress indicators and notifications. Cover loading, empty, partial, unavailable, error and success states in each theme.
+
+**REQ-UI-017 · Appearance**
+
+- Default to **Dark** on first visit, even on a light system. Offer **Light**, **Dark** and **System** in a keyboard-accessible Appearance control on login and in the signed-in interface for every role.
+- Persist only the selected appearance value (`light`, `dark` or `system`) in `localStorage` for that browser origin. Restore it before first paint. Keep authentication, credentials and analytical data out of this preference. If the value is missing or invalid, start in Dark. If storage is blocked, start in Dark and allow changes in memory for the current visit.
+- System follows `prefers-color-scheme` and responds to live changes. Keep System selected when the resolved palette changes. Explicit Light and Dark choices ignore system changes. Use Dark if system detection is unavailable.
+- Update the entire interface, including open overlays, charts and maps, without a reload. Preserve focus, selections, active jobs and replay position. Changing appearance must generate no analytical work, extra polling or paid requests.
+
+**REQ-UI-018 · Responsive and accessible interaction**
+
+Use responsive, desktop-first layouts and English-only interface text, including accessible names, validation, tooltips and status messages. Reflow panels at narrower widths. Keep controls reachable, labels readable and wide tables scrollable within their own region.
+
+- Provide logical keyboard order, visible focus, labeled controls, keyboard equivalents for pointer and hover actions, and focus return when panels close. Provide text or tabular equivalents for chart and map evidence. Announce meaningful progress changes without moving focus.
+- Require contrast of at least 4.5:1 for normal text and 3:1 for large text, essential controls, focus indicators and informative graphics against adjacent colors. On solid red buttons, use the page color for text in Dark and the surface color in Light. Keep subtle border tokens decorative and use stronger cues where boundaries convey meaning.
+- Pair color with labels, icons, shapes or line styles for teams, states, uncertainty and selection. Keep unknown values visibly distinct from zero.
+
+**REQ-UI-019 · Progressive delivery**
+
+Apply the system to every existing and future page in both local and hosted environments, including authentication, dashboards, team comparisons, player profiles, tactical maps, match replays, analytical reports, background job progress, settings and notifications. Define display data with the corresponding services in Phase 1. Introduce shared controls with authentication in 2A, expand them into the shell in 3A and migrate existing screens as their features are integrated. Deliver and test each view with its analytical feature. Phase 8 verifies the integrated experience and Phase 9 documents and maintains it.
+
+**REQ-UI-020 · Acceptance evidence**
+
+For each affected sub-phase, verify the assigned display data or exercise the delivered UI in both themes at desktop and narrow widths. Record the tested states and results with that feature. Verify keyboard operation, contrast, English text and unchanged evidence, permissions and resource limits. These checks supplement every existing acceptance criterion.
 
 ---
 
@@ -618,6 +669,8 @@ Unknown player locations remain unknown.
 
 No paid AI requests may originate from hovering, clicking, scrolling, seeking or replay navigation.
 
+Apply the design system in §1.2 to the map, event list, timeline and participant panels. Focusing a participant must reveal the same evidence as hovering. A theme change redraws the current replay window from its existing data without fetching another page.
+
 ---
 
 # 10. Authenticated Polling and Notifications
@@ -646,6 +699,8 @@ When processing completes:
 6. Preserve notification history across sessions.
 
 Track polling invocations and CPU consumption separately.
+
+Use shared progress and notification components for every delivery path. Pair status icons with English text, preserve keyboard focus during updates and retain the polling intervals above when appearance changes.
 
 Secure Supabase Realtime remains an optional P1 enhancement after authorization and resource benchmarks demonstrate sufficient benefit.
 
@@ -886,6 +941,22 @@ Record repeated measurements with median and p95 values where sufficient samples
 | 9 — Submission preparation | Jan 9–11 | English documentation, approved release and demonstration materials |
 | Contingency | Jan 12 | Final submission verification before 11 AM Pacific |
 
+## 15.1 UI deliverables and acceptance by phase
+
+The sub-phase IDs follow the unified roadmaps. These checks add to the completion gates above. Phase 1 defines the data used by later views. The first shared controls arrive in 2A.
+
+| Phase and sub-phases | UI tasks and deliverables | Tests and acceptance |
+|---|---|---|
+| 1A–1F · Data infrastructure | Define historical identity, provider status, provenance, cache reuse, synchronization and per-team coverage fields for display. | Check conflicting identities, interrupted sync and 9/10 coverage. Actual dates, exclusions and independent states remain available. |
+| 2A–2C, 2E–2F · Security and jobs | Introduce shared tokens, appearance controls and login forms. Provide safe integration messages, job and budget states, per-match progress and notifications. | Test both login paths, expiry, retries, pauses and reconnection. Feedback is keyboard-accessible, preserves focus and exposes no secrets. |
+| 3A–3E · Dashboard and filters | Extend the library to the shell and settings, Team Explorer, comparison dashboards, Data Center, Analysis Manager and VOD controls. | Test reflow, filter changes, partial jobs and absent video. Counts, dates, actions and evidence remain visible for each team. |
+| 4A–4G · Tactical replay | Theme calibrated Canvas layers, discrete heatmaps, utility markers, possession histories, replay controls, participant inspection and death reports. | Seek, resize and change themes. Keyboard and pointer inspection agree on position, timing and uncertainty within existing replay limits. |
+| 5A–5G · Economy and performance | Pair economy, player profile and trend charts with tables. Align recommendations, findings, scouting and composition views. | Test unequal cohorts, missing values and budget changes. Labels retain each sample, unit, cost and evidence link. |
+| 6A–6D · AI reports and settings | Apply shared forms to administrator controls and budgets. Separate evidence, interpretation, uncertainty and generation actions in reports. | Check permissions, disabled actions, citations and cached reports. Appearance changes and ordinary navigation incur no paid requests. |
+| 7A–7E, optional 7F · Advanced analytics | Label cohorts, timeline estimates, forecasts, styles, patterns and ranked highlights. If approved, reuse notification components for Realtime. | Check sparse and unvalidated results, absent timestamps and any polling fallback. No unsupported estimate or duplicate notice appears. |
+| 8A–8F · Verification | Audit the integrated interface, storage, performance, evidence, source restrictions and recovery in both themes. | Repeat the UI scenarios below locally and on authorized preview resources. All security, resource and analytical gates still apply. |
+| 9A–9F · Delivery and transition | Document themes and keyboard use, review sanitized captures and check the judge journey through approved release, judging and migration. | Verify legibility, access-code entry, progress feedback and unavailable states. Eligible evidence remains reachable after source expiration. |
+
 ---
 
 # 16. Required Deliverables
@@ -893,6 +964,8 @@ Record repeated measurements with median and p95 values where sufficient samples
 Provide the complete English implementation, including:
 
 - Frontend and backend source code.
+- Shared design tokens, both complete themes, the Appearance control and reusable UI components.
+- English instructions for appearance, keyboard navigation and reading visual evidence.
 - Shared Python analytical processing engine.
 - Automatic metadata and download manager.
 - Local cache manager.
@@ -917,9 +990,23 @@ Retain the official submission requirements, including the public source reposit
 
 No additional hosting provider, special GRID application, service purchase or production deployment will occur without the required authorization.
 
+## 16.1 UI verification evidence
+
+Use Vitest to check exact token values, appearance resolution, storage failures and shared component states. Use Playwright for the browser scenarios below, including visual regression comparisons of the DOM, ECharts and Canvas. Check contrast and keyboard behavior on rendered views. Record the route, theme, viewport, expected result and observed outcome with sanitized evidence. Run applicable checks as features arrive and repeat the full set in 8A–8F. Use the shared scenario numbers across revisions. E2E-31 through E2E-35 cover development management in Revision 4.2.
+
+| ID | Scenario | Expected outcome |
+|---|---|---|
+| E2E-36 | Open login on a clean browser with a light operating system, then choose each appearance and reload. | Dark appears first by default. Each saved choice is restored before paint. Invalid or blocked storage falls back to Dark with usable in-memory controls. |
+| E2E-37 | Change the system scheme while inspecting a chart, map or replay. Repeat under explicit Light and Dark. | Only System tracks the change. Every visible layer updates together. Focus, filters, job scope and playback survive without extra polling, processing or paid calls. |
+| E2E-38 | Use only the keyboard from login through team comparison, job progress, notifications, replay inspection, reports and permitted settings. | Every action is reachable. Focus stays visible and returns after dismissal. Status updates do not steal focus and hover evidence has a keyboard equivalent. |
+| E2E-39 | Review desktop and narrow layouts in both themes, including empty, loading, partial, error and completed states. | Text, focus and meaningful graphics meet the contrast targets. Labels and non-color cues remain clear. No controls overlap or disappear and wide tables scroll locally. |
+| E2E-40 | Compare the same permitted sample across local and hosted charts, tables, heatmaps, timelines and evidence panels in both themes. | Values, dates, team identities, legends, uncertainty, gaps and links agree. The same controls are available within each role and existing performance limits hold. |
+
 ---
 
 # 17. Current Execution Status
+
+> **Historical planning snapshot.** The status and next step below predate HANDOFF-0E-003. Phase 0 remains complete and no Phase 1 work is authorized.
 
 | Work item | Status |
 |---|---|

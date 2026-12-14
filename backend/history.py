@@ -5,8 +5,8 @@ import time
 
 from fastapi import APIRouter, HTTPException, Query
 
+from analytics.components import Planner
 from analytics.index import Index
-from analytics.stream import analyze
 from backend.config import require_starter
 
 router = APIRouter()
@@ -29,14 +29,21 @@ def match(sid):
     idx = directory()
     if sid not in idx.games:
         raise HTTPException(404)
-    return analyze(idx, sid)
+    if sid not in idx.events:
+        raise HTTPException(409, "Insufficient Data")
+    return Planner(idx).materialize(sid)
 
 
 @router.get("/teams")
-def teams():
+def teams(q: str = ""):
     idx = directory()
     return sorted(
-        [{"id": tid, "name": row["name"]} for tid, row in idx.teams.items() if idx.candidates(tid)],
+        [
+            {"id": tid, "name": row["name"]}
+            for tid, row in idx.teams.items()
+            if idx.candidates(tid)
+            and (not q or any(q.casefold() in key and tid in ids for key, ids in idx.aliases.items()))
+        ],
         key=lambda r: r["name"].casefold(),
     )
 
@@ -46,16 +53,46 @@ def matches(tid: str):
     idx = directory()
     if tid not in idx.teams:
         raise HTTPException(404)
+    return [idx.record(sid) for sid in idx.candidates(tid)]
+
+
+@router.get("/teams/{tid}/roster")
+def roster(tid: str, series: str | None = None):
+    idx = directory()
+    if tid not in idx.teams:
+        raise HTTPException(404)
+    ids = idx.candidates(tid)
+    if not ids or (series and series not in ids):
+        raise HTTPException(404)
+    sid = series or ids[0]
+    return {**idx.record(sid), "players": [r for r in idx.roster(sid) if r["team_id"] == tid]}
+
+
+@router.get("/players/{pid}/matches")
+def player_matches(pid: str):
+    idx = directory()
+    idx.roster("")
     return [
-        {
-            "id": sid,
-            "date": idx.series[sid]["scheduled_start"][:10],
-            "label": idx.series[sid]["teams"],
-            "event": idx.series[sid]["event"],
-            "supplement": sid in idx.supplements,
-        }
-        for sid in idx.candidates(tid)
+        idx.record(sid)
+        for sid in sorted(
+            idx.by_player.get(pid, ()), key=lambda s: idx.series[s]["scheduled_start"], reverse=True
+        )
+        if sid in idx.games
     ]
+
+
+@router.get("/directory")
+def records(q: str = "", offset: int = Query(0, ge=0)):
+    idx = directory()
+    rows = sorted(
+        (idx.record(s) for s in idx.availability), key=lambda r: (r["date"], r["id"]), reverse=True
+    )
+    filtered = [
+        r
+        for r in rows
+        if q.casefold() in " ".join(str(r[k] or "") for k in ("label", "id", "event", "date")).casefold()
+    ]
+    return {"total": len(filtered), "series": filtered[offset : offset + 50], "version": idx.rev}
 
 
 @router.get("/matches/{sid}")
@@ -68,6 +105,7 @@ def overview(sid: str):
         "id": sid,
         "source": metadata.rev[:10],
         "algorithm": result["algorithm"],
+        "cache": result["cache"],
         "date": metadata.series[sid]["scheduled_start"],
         "competition": metadata.series[sid]["event"],
         "anomalies": result["anomalies"],
@@ -148,3 +186,30 @@ def replay(
     )
     page = window(points, ms - radius * 1000, ms + radius * 1000, cursor)
     return {**page, "center": ms, "map": gid, "round": number, "source": "GRID"}
+
+
+@router.get("/sources/recent")
+def recent():
+    from analytics.store import read
+    from backend.config import settings
+
+    data = read(settings.root / "metadata" / "recent.json", {})
+    return {
+        "checked": data.get("checked"),
+        "matches": data.get("rows", []),
+        "fresh": time.time() - data.get("checked", 0) < 900,
+    }
+
+
+@router.get("/sources/reference")
+def reference(team: str | None = None, offset: int = Query(0, ge=0)):
+    from analytics.feeds import Reference
+
+    return Reference().matches(team, 50, offset)
+
+
+@router.get("/sources/reference/{sid}")
+def reference_detail(sid: int):
+    from analytics.feeds import Reference
+
+    return Reference().statistics(sid)

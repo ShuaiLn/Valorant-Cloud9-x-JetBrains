@@ -1,0 +1,484 @@
+{
+  "reserve": 4320,
+  "analysis_s": 10039,
+  "local": [
+    {
+      "id": "BM-0E-002",
+      "n": 1,
+      "pair": "Cloud9 / Sentinels",
+      "observed": [
+        1,
+        1
+      ],
+      "complete": true,
+      "mean_cpu": 2.3359375,
+      "cpu_capacity": 4297,
+      "ceiling_with_work_limits": 4297,
+      "max_step": 1.5406218000007357,
+      "peak_rss": 142139392,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 233.59375,
+          "remaining_s": 9805.40625,
+          "potential_gb_h": 0.13209544444444443,
+          "work_calls": 300,
+          "cold_source_gb": 0.3833492,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 1167.96875,
+          "remaining_s": 8871.03125,
+          "potential_gb_h": 0.6604772222222222,
+          "work_calls": 1500,
+          "cold_source_gb": 1.916746,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 2335.9375,
+          "remaining_s": 7703.0625,
+          "potential_gb_h": 1.3209544444444443,
+          "work_calls": 3000,
+          "cold_source_gb": 3.833492,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-003",
+      "n": 3,
+      "pair": "Cloud9 / Sentinels",
+      "observed": [
+        3,
+        3
+      ],
+      "complete": true,
+      "mean_cpu": 5.9375,
+      "cpu_capacity": 1690,
+      "ceiling_with_work_limits": 1690,
+      "max_step": 5.330258800000593,
+      "peak_rss": 139911168,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 593.75,
+          "remaining_s": 9445.25,
+          "potential_gb_h": 0.3473849814814815,
+          "work_calls": 600,
+          "cold_source_gb": 0.7961507,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 2968.75,
+          "remaining_s": 7070.25,
+          "potential_gb_h": 1.7369249074074073,
+          "work_calls": 3000,
+          "cold_source_gb": 3.9807535,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 5937.5,
+          "remaining_s": 4101.5,
+          "potential_gb_h": 3.4738498148148147,
+          "work_calls": 6000,
+          "cold_source_gb": 7.961507,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-004",
+      "n": 5,
+      "pair": "Cloud9 / Sentinels",
+      "observed": [
+        5,
+        5
+      ],
+      "complete": true,
+      "mean_cpu": 7.0,
+      "cpu_capacity": 1434,
+      "ceiling_with_work_limits": 1434,
+      "max_step": 1.5597163000002183,
+      "peak_rss": 140259328,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 700.0,
+          "remaining_s": 9339.0,
+          "potential_gb_h": 0.39461840740740745,
+          "work_calls": 1000,
+          "cold_source_gb": 1.3191098,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 3500.0,
+          "remaining_s": 6539.0,
+          "potential_gb_h": 1.973092037037037,
+          "work_calls": 5000,
+          "cold_source_gb": 6.595549,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 7000.0,
+          "remaining_s": 3039.0,
+          "potential_gb_h": 3.946184074074074,
+          "work_calls": 10000,
+          "cold_source_gb": 13.191098,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-005",
+      "n": 10,
+      "pair": "Cloud9 / Sentinels",
+      "observed": [
+        10,
+        10
+      ],
+      "complete": true,
+      "mean_cpu": 15.940104166666666,
+      "cpu_capacity": 629,
+      "ceiling_with_work_limits": 629,
+      "max_step": 4.0314458000011655,
+      "peak_rss": 140054528,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 1594.0104166666665,
+          "remaining_s": 8444.989583333334,
+          "potential_gb_h": 0.9189359444444444,
+          "work_calls": 1900,
+          "cold_source_gb": 2.3345542,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 7970.052083333333,
+          "remaining_s": 2068.947916666667,
+          "potential_gb_h": 4.594679722222222,
+          "work_calls": 9500,
+          "cold_source_gb": 11.672771,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 15940.104166666666,
+          "remaining_s": -5901.104166666666,
+          "potential_gb_h": 9.189359444444444,
+          "work_calls": 19000,
+          "cold_source_gb": 23.345542,
+          "cpu_band": "over quota",
+          "within_estimated_limits": false,
+          "eligible_pass": false
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-006",
+      "n": 1,
+      "pair": "Cloud9 GC / SEN Otters",
+      "observed": [
+        1,
+        1
+      ],
+      "complete": true,
+      "mean_cpu": 1.7265625,
+      "cpu_capacity": 5814,
+      "ceiling_with_work_limits": 5814,
+      "max_step": 0.9462561000000278,
+      "peak_rss": 140623872,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 172.65625,
+          "remaining_s": 9866.34375,
+          "potential_gb_h": 0.0966112037037037,
+          "work_calls": 300,
+          "cold_source_gb": 0.3076614,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 863.28125,
+          "remaining_s": 9175.71875,
+          "potential_gb_h": 0.48305601851851854,
+          "work_calls": 1500,
+          "cold_source_gb": 1.538307,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 1726.5625,
+          "remaining_s": 8312.4375,
+          "potential_gb_h": 0.9661120370370371,
+          "work_calls": 3000,
+          "cold_source_gb": 3.076614,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-007",
+      "n": 3,
+      "pair": "Cloud9 GC / SEN Otters",
+      "observed": [
+        3,
+        3
+      ],
+      "complete": true,
+      "mean_cpu": 3.5911458333333335,
+      "cpu_capacity": 2795,
+      "ceiling_with_work_limits": 2795,
+      "max_step": 0.9840179000002536,
+      "peak_rss": 138498048,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 359.11458333333337,
+          "remaining_s": 9679.885416666666,
+          "potential_gb_h": 0.20158200925925926,
+          "work_calls": 600,
+          "cold_source_gb": 0.6794854,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 1795.5729166666667,
+          "remaining_s": 8243.427083333334,
+          "potential_gb_h": 1.0079100462962962,
+          "work_calls": 3000,
+          "cold_source_gb": 3.397427,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 3591.1458333333335,
+          "remaining_s": 6447.854166666666,
+          "potential_gb_h": 2.0158200925925924,
+          "work_calls": 6000,
+          "cold_source_gb": 6.794854,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-008",
+      "n": 5,
+      "pair": "Cloud9 GC / SEN Otters",
+      "observed": [
+        5,
+        5
+      ],
+      "complete": true,
+      "mean_cpu": 7.208333333333333,
+      "cpu_capacity": 1392,
+      "ceiling_with_work_limits": 1392,
+      "max_step": 2.9785155999998096,
+      "peak_rss": 138981376,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 720.8333333333333,
+          "remaining_s": 9318.166666666666,
+          "potential_gb_h": 0.4199342407407407,
+          "work_calls": 1000,
+          "cold_source_gb": 1.0387497,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 3604.1666666666665,
+          "remaining_s": 6434.833333333334,
+          "potential_gb_h": 2.0996712037037035,
+          "work_calls": 5000,
+          "cold_source_gb": 5.1937485,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 7208.333333333333,
+          "remaining_s": 2830.666666666667,
+          "potential_gb_h": 4.199342407407407,
+          "work_calls": 10000,
+          "cold_source_gb": 10.387497,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": true
+        }
+      ]
+    },
+    {
+      "id": "BM-0E-009",
+      "n": 10,
+      "pair": "Cloud9 GC / SEN Otters",
+      "observed": [
+        9,
+        10
+      ],
+      "complete": false,
+      "mean_cpu": 10.380208333333334,
+      "cpu_capacity": 967,
+      "ceiling_with_work_limits": 967,
+      "max_step": 0.9898148000011133,
+      "peak_rss": 139423744,
+      "scenarios": [
+        {
+          "analyses": 100,
+          "cpu_s": 1038.0208333333335,
+          "remaining_s": 9000.979166666666,
+          "potential_gb_h": 0.5842349814814816,
+          "work_calls": 1900,
+          "cold_source_gb": 2.0560482,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": false
+        },
+        {
+          "analyses": 500,
+          "cpu_s": 5190.104166666667,
+          "remaining_s": 4848.895833333333,
+          "potential_gb_h": 2.9211749074074076,
+          "work_calls": 9500,
+          "cold_source_gb": 10.280241,
+          "cpu_band": "normal",
+          "within_estimated_limits": true,
+          "eligible_pass": false
+        },
+        {
+          "analyses": 1000,
+          "cpu_s": 10380.208333333334,
+          "remaining_s": -341.20833333333394,
+          "potential_gb_h": 5.842349814814815,
+          "work_calls": 19000,
+          "cold_source_gb": 20.560482,
+          "cpu_band": "prefer cache",
+          "within_estimated_limits": false,
+          "eligible_pass": false
+        }
+      ]
+    }
+  ],
+  "preview_model": [
+    {
+      "count": 100,
+      "estimates": {
+        "process_s": 31.293099999999995,
+        "gb_h": 0.6392539444444444,
+        "calls": 4600,
+        "relays": 200,
+        "logical_reference_bytes": 7096800,
+        "query_tcp_bytes": 6869450.0,
+        "response_bytes": 1592405.0,
+        "row_bytes": 133300
+      },
+      "checks": {
+        "operational_cpu": true,
+        "memory": true,
+        "invocations": true,
+        "edge": true,
+        "cdn_request_comparison": true,
+        "database_warning": true,
+        "database_ceiling": true,
+        "approx_egress": true,
+        "data": true,
+        "origin": true
+      }
+    },
+    {
+      "count": 500,
+      "estimates": {
+        "process_s": 156.4655,
+        "gb_h": 3.196269722222222,
+        "calls": 23000,
+        "relays": 1000,
+        "logical_reference_bytes": 35484000,
+        "query_tcp_bytes": 34347250.0,
+        "response_bytes": 7962025.0,
+        "row_bytes": 666500
+      },
+      "checks": {
+        "operational_cpu": true,
+        "memory": true,
+        "invocations": true,
+        "edge": true,
+        "cdn_request_comparison": true,
+        "database_warning": true,
+        "database_ceiling": true,
+        "approx_egress": true,
+        "data": true,
+        "origin": true
+      }
+    },
+    {
+      "count": 1000,
+      "estimates": {
+        "process_s": 312.931,
+        "gb_h": 6.392539444444444,
+        "calls": 46000,
+        "relays": 2000,
+        "logical_reference_bytes": 70968000,
+        "query_tcp_bytes": 68694500.0,
+        "response_bytes": 15924050.0,
+        "row_bytes": 1333000
+      },
+      "checks": {
+        "operational_cpu": true,
+        "memory": true,
+        "invocations": true,
+        "edge": true,
+        "cdn_request_comparison": true,
+        "database_warning": true,
+        "database_ceiling": true,
+        "approx_egress": true,
+        "data": true,
+        "origin": true
+      }
+    }
+  ],
+  "mandatory": true
+}

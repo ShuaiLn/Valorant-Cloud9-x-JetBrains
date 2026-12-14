@@ -1,0 +1,116 @@
+{
+  "handoff": "HANDOFF-2F-002",
+  "base": "HANDOFF-2F-001",
+  "observed_utc": "2026-12-13",
+  "scope": "Local live API samples, public exports and isolated contracts. Preview metadata only.",
+  "grid": {
+    "title_id": 6,
+    "central_http": 200,
+    "central_limit_header": 20,
+    "recent_page": 25,
+    "prior_day_sample": "2024-08-25",
+    "prior_day_rows": 1,
+    "live_window_utc": "2026-12-13T18:12Z",
+    "started_unfinished": 1,
+    "series_state_http": 200,
+    "state_limit_header": 6,
+    "loopfeed_http": [
+      200,
+      200
+    ],
+    "loopfeed_sample_changed": false,
+    "file_list_http": [
+      403,
+      403
+    ],
+    "starter_verified_team_ids": 2,
+    "starter_verified_player_ids": 10,
+    "starter_ordered_maps_match": true
+  },
+  "cito": {
+    "results_page": 25,
+    "match_sample_first_map": {
+      "players": 10,
+      "rounds": 18,
+      "economy": true
+    },
+    "historical_summary_date": "2024-08-25",
+    "historical_summary_rows": 1,
+    "monthly_limit": 500,
+    "first_remaining": 499,
+    "last_remaining": 479,
+    "last_read_utc": "2026-12-13T18:12:45Z",
+    "minute_header": 20,
+    "burst_header": 60,
+    "historical_limit": 0,
+    "historical_used": 5,
+    "local_limit": 5
+  },
+  "identity": {
+    "pairings": 5,
+    "scheduled_time_map_roster_matches": 3,
+    "actual_start_equal": 0,
+    "automatic_merges": 0,
+    "official_rows": 4,
+    "isolated_fallback_rows": 4,
+    "second_read_bytes": [
+      0,
+      0
+    ]
+  },
+  "github": {
+    "revision": "af2355877299e99b27e247951415e6fb5a40fc82",
+    "core": 5000,
+    "metadata_http": 200,
+    "etag_http": 304,
+    "remaining_before_after": [
+      4993,
+      4993
+    ],
+    "verified_against_local_blob": true
+  },
+  "chiro": {
+    "public_player_maps": "2020-05",
+    "csv_bytes": 69364,
+    "json_bytes": 263767,
+    "rows_each": 440,
+    "august_2024_rows": 14450,
+    "oversized_exports_rejected": 2,
+    "local_reference_comparison": {
+      "maps": 5,
+      "players": 10,
+      "player_map_pairs": 50,
+      "shared_lineage": "VLR"
+    }
+  },
+  "youtube": {
+    "search_list": 1,
+    "videos_list": 1,
+    "public_embeddable": 10,
+    "full_match_candidates": 1,
+    "oembed_http": 200,
+    "playback_tested": false,
+    "console_usage": null
+  },
+  "openai": {
+    "models_http": 200,
+    "visible_sample": [
+      "gpt-4.1",
+      "gpt-4.1-mini",
+      "gpt-4o-mini",
+      "gpt-5.4",
+      "gpt-5.4-mini",
+      "gpt-5.4-nano"
+    ],
+    "model_tested": "gpt-5.4-nano",
+    "approved_usd": "0.01",
+    "generation_calls": 1,
+    "structured": true,
+    "input_tokens": 34,
+    "output_tokens": 12,
+    "estimated_usd": "0.0000218",
+    "normal_generation": false
+  },
+  "production_changes": 0,
+  "preview_deployments": 0
+}

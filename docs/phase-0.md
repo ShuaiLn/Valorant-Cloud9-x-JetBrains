@@ -1,5 +1,7 @@
 # Phase 0 implementation report
 
+> Archived local checkpoint. The [hosted follow-up](phase-0-hosted.md) contains the later 0D and 0E results.
+
 December 12, 2026, Pacific time · HANDOFF-0E-001 · Revision 4.2
 
 **Phase 0 remains open.** Three of five sub-phases passed their acceptance gates. The local work for 0D and 0E is complete. Both still require evidence from an isolated preview. No Phase 1 work, paid calls, production releases or remote pushes occurred.

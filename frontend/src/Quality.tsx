@@ -1,0 +1,463 @@
+import { useEffect, useState } from "react";
+import { Replay } from "./Replay";
+import { Profiles } from "./Profiles";
+import { Tracks } from "./Tracks";
+import { Observations } from "./Observations";
+import { get } from "./api";
+import { Table } from "./Shell";
+import { Feedback } from "./Access";
+import type { Scope } from "./Explorer";
+
+type Cell = {
+  name: string;
+  unit: string;
+  valid: number | null;
+  observed: number | null;
+  expected: number | null;
+  missing: number | null;
+  invalid: number | null;
+  completeness: number | null;
+  reason: string | null;
+};
+type Detail = {
+  mapId: string;
+  name: string;
+  patch?: string;
+  rounds: number[];
+  players: { id: string; name: string }[];
+  abilities: string[];
+  cells: Cell[];
+  precision: string;
+  order: string;
+  rate: number | null;
+  bins?: {
+    eligible: number;
+    exact: number;
+    bounded: number;
+    excludedRounds: number;
+    unknown: number;
+    dead: number;
+    gaps: number[][];
+    moreGaps: boolean;
+  };
+  intervals: {
+    median: number | null;
+    p95: number | null;
+    max: number | null;
+  } | null;
+  conflicts: number;
+  errors?: { cuts: number };
+  unique?: number;
+  duplicates?: number;
+};
+type Report = {
+  scopeId: string;
+  matchId: string;
+  maps: Detail[];
+  state: string;
+  sourceVersions: string[];
+  requested: number;
+  eligible: number;
+  sampleSize: number;
+  reason?: string;
+  limitations: string;
+  evidenceIds: string[];
+};
+type Links = {
+  parents: { date: string; target: string; version: string }[];
+  limitations: string;
+};
+const show = (v: number | null) =>
+  v == null ? "Unknown" : v.toLocaleString("en-US");
+
+export function Quality({
+  scope,
+  completed,
+  topic,
+}: {
+  topic?: string;
+  scope: Scope;
+  completed?: number;
+}) {
+  const [team, setTeam] = useState(scope.request.teams[0]),
+    [module, setModule] = useState(scope.request.modules[0]),
+    [index, setIndex] = useState(0);
+  const group = scope.teams[team].modules[module];
+  const entry = group.selected[index];
+  return (
+    <section className="panel" aria-labelledby="telemetry-title">
+      <h2 id="telemetry-title">Telemetry quality</h2>
+      <p className="caption">
+        Inspect one frozen sample at a time. Missing fields restrict only the
+        analyses that need them.
+      </p>
+      <div className="fields">
+        <label>
+          Team sample
+          <select
+            value={team}
+            onChange={(e) => {
+              setIndex(0);
+              setTeam(e.target.value);
+            }}
+          >
+            {scope.request.teams.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Analysis sample
+          <select
+            value={module}
+            onChange={(e) => {
+              setIndex(0);
+              setModule(e.target.value);
+            }}
+          >
+            {scope.request.modules.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+        {entry && (
+          <label>
+            Historical series
+            <select
+              value={index}
+              onChange={(e) => setIndex(Number(e.target.value))}
+            >
+              {group.selected.map((m, i) => (
+                <option key={m.id} value={i}>
+                  {m.date} · {m.names.join(" vs ")}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      {entry ? (
+        <Inspect
+          key={[scope.id, team, module, entry.id].join("/")}
+          scopeId={scope.id}
+          filters={{ team, module, matchId: entry.id }}
+          completed={completed}
+          topic={topic}
+        />
+      ) : (
+        <Feedback>No eligible series in this sample.</Feedback>
+      )}
+    </section>
+  );
+}
+
+function Inspect({
+  scopeId,
+  filters,
+  completed,
+  topic,
+}: {
+  topic?: string;
+  scopeId: string;
+  filters: Record<string, string>;
+  completed?: number;
+}) {
+  const [base, setBase] = useState<Report>(),
+    [loaded, setReport] = useState<{ key: string; report: Report }>(),
+    [detail, choose] = useState<Record<string, string>>({}),
+    [links, setLinks] = useState<Links>(),
+    [error, fail] = useState(false),
+    [tick, reload] = useState(0),
+    [inspect, open] = useState(false);
+  const replay =
+    topic === "Match Replay" ||
+    topic === "Major Events" ||
+    topic === "Kill Moments" ||
+    topic === "Death Analysis";
+  const params = Object.entries({ ...filters, ...detail })
+    .filter(([, v]) => v)
+    .map(([k, v]) => k + "=" + encodeURIComponent(v))
+    .join("&");
+  const endpoint = "/analysis/" + scopeId + "/quality?" + params;
+  const generation = JSON.stringify([endpoint, tick, completed]);
+  const report = loaded?.key === generation ? loaded.report : undefined;
+  useEffect(() => {
+    const ac = new AbortController();
+    setReport(undefined);
+    setLinks(undefined);
+    open(false);
+    fail(false);
+    get<Report>(endpoint, ac.signal)
+      .then((r) => {
+        if (
+          ac.signal.aborted ||
+          r.scopeId !== scopeId ||
+          r.matchId !== filters.matchId
+        )
+          return;
+        setReport({ key: generation, report: r });
+        if (!detail.mapId) setBase(r);
+      })
+      .catch(() => {
+        if (!ac.signal.aborted) fail(true);
+      });
+    return () => ac.abort();
+  }, [endpoint, tick, completed]);
+  useEffect(() => {
+    if (!inspect || !report) return;
+    const ac = new AbortController();
+    get<Links>(
+      "/evidence/" +
+        report.evidenceIds[0] +
+        "/links?scopeId=" +
+        scopeId +
+        "&" +
+        params,
+      ac.signal,
+    )
+      .then((r) => {
+        if (!ac.signal.aborted) setLinks(r);
+      })
+      .catch(() => {
+        if (!ac.signal.aborted) fail(true);
+      });
+    return () => ac.abort();
+  }, [report, inspect, params, scopeId]);
+  const choices = base?.maps.find((m) => m.mapId === detail.mapId);
+  const map = report?.maps[0];
+  return (
+    <>
+      <div className="record">
+        <button onClick={() => reload((x) => x + 1)}>Refresh coverage</button>
+        {report && (
+          <span role="status">
+            {report.state} · {report.sourceVersions[0]} · {report.sampleSize}/
+            {report.requested} selected · {report.eligible} eligible
+          </span>
+        )}
+      </div>
+      {base && base.maps.length > 0 && (
+        <div className="fields">
+          <label>
+            Map instance
+            <select
+              value={detail.mapId || base.maps[0].mapId}
+              onChange={(e) => choose({ mapId: e.target.value })}
+            >
+              {base.maps.map((m, i) => (
+                <option value={m.mapId} key={m.mapId}>
+                  {i + 1} · {m.name} {m.patch || ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          {(["roundId", "playerId", "abilityId"] as const).map((k) => {
+            if (replay && k !== "roundId") return null;
+            const m = choices || base.maps[0];
+            const rows =
+              k === "roundId"
+                ? m.rounds.map((n) => [String(n), String(n)])
+                : k === "playerId"
+                  ? m.players.map((p) => [p.id, p.name])
+                  : m.abilities.map((a) => [a, a]);
+            return rows.length > 0 ? (
+              <label key={k}>
+                {k === "roundId"
+                  ? "Round"
+                  : k === "playerId"
+                    ? "Player rows"
+                    : "Cast ability"}
+                <select
+                  value={detail[k] || ""}
+                  onChange={(e) =>
+                    choose({ ...detail, mapId: m.mapId, [k]: e.target.value })
+                  }
+                >
+                  <option value="">{replay ? "First recorded" : "All"}</option>
+                  {rows.map(([v, n]) => (
+                    <option key={v} value={v}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null;
+          })}
+        </div>
+      )}
+      {error ? (
+        <Feedback error>
+          Coverage could not be verified. Reset filters or refresh the sample.{" "}
+          <button
+            onClick={() => {
+              choose({});
+              reload((x) => x + 1);
+            }}
+          >
+            Reset filters
+          </button>
+        </Feedback>
+      ) : !report ? (
+        <Feedback>Checking field evidence…</Feedback>
+      ) : (
+        <>
+          {report.reason && <Feedback>{report.reason}</Feedback>}
+          {map && (
+            <>
+              <h3>
+                {map.name} · {map.precision}
+              </h3>
+              <small>Derived historical statistic · {map.order}</small>
+              <p>
+                {report.limitations} Conflicts recorded · {map.conflicts}.
+                Player and ability filters narrow player rows and casts. Combat
+                and objective totals cover the selected rounds.
+              </p>
+              {replay && map.rounds.length > 0 && (
+                <Replay
+                  key={
+                    "replay" + [endpoint, map.mapId, tick, completed].join("/")
+                  }
+                  filters={filters}
+                  scopeId={scopeId}
+                  mapId={map.mapId}
+                  round={Number(detail.roundId || map.rounds[0])}
+                  rounds={(choices || base?.maps[0] || map).rounds}
+                  choose={(n) =>
+                    choose({ mapId: map.mapId, roundId: String(n) })
+                  }
+                />
+              )}
+              {(topic === "Utility Analysis" ||
+                topic === "Operator Profiler") && (
+                <Profiles
+                  key={[endpoint, map.mapId, tick, completed].join("/")}
+                  scope={scopeId}
+                  match={filters.matchId}
+                  map={map.mapId}
+                  kind={topic === "Utility Analysis" ? "utility" : "operator"}
+                  filters={Object.fromEntries(
+                    Object.entries({ ...filters, ...detail }).filter(
+                      ([k, v]) =>
+                        v &&
+                        (k !== "abilityId" || topic === "Utility Analysis"),
+                    ),
+                  )}
+                />
+              )}
+              <Tracks
+                key={
+                  "tracks" + [endpoint, map.mapId, tick, completed].join("/")
+                }
+                players={map.players}
+                scopeId={scopeId}
+                filters={filters}
+                mapId={map.mapId}
+                roundId={detail.roundId}
+              />
+              <Observations
+                key={[endpoint, map.mapId, tick, completed].join("/")}
+                scopeId={scopeId}
+                filters={filters}
+                mapId={map.mapId}
+                roundId={detail.roundId}
+              />
+              {map.intervals && (
+                <p>
+                  Position intervals in ms · median {show(map.intervals.median)}{" "}
+                  · p95 {show(map.intervals.p95)} · longest{" "}
+                  {show(map.intervals.max)}. Discontinuities ·{" "}
+                  {map.errors?.cuts}. Duplicate ticks · {map.duplicates}.{" "}
+                  Distinct player ticks · {map.unique}. Event-bound rate ·{" "}
+                  {map.rate?.toFixed(3) ?? "Unknown"} per second.
+                </p>
+              )}
+              {map.bins && (
+                <details>
+                  <summary>
+                    Living player coverage ·{" "}
+                    {map.bins.eligible.toLocaleString("en-US")} eligible
+                    one-second samples
+                  </summary>
+                  <p>
+                    Exact · {map.bins.exact}. Within the preceding 250 ms ·{" "}
+                    {map.bins.bounded}. Excluded rounds ·{" "}
+                    {map.bins.excludedRounds}. Eliminated · {map.bins.dead}.
+                    Unknown life · {map.bins.unknown}.
+                  </p>
+                  <p>
+                    Positions use source coordinates. Floor and calibration
+                    error remain unknown. Select a round and player to inspect
+                    gaps over three seconds.
+                  </p>
+                  {detail.roundId &&
+                    detail.playerId &&
+                    map.bins.gaps.length > 0 && (
+                      <ul>
+                        {map.bins.gaps.map(([start, end], i) => (
+                          <li key={i}>
+                            {new Date(start).toISOString()} to{" "}
+                            {new Date(end).toISOString()} · {end - start} ms
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  {map.bins.moreGaps && (
+                    <p>Only the first 100 gaps are shown.</p>
+                  )}
+                </details>
+              )}
+              <Table
+                label="Observation quality"
+                columns={[
+                  "Field",
+                  "Unit",
+                  "Observed",
+                  "Valid",
+                  "Inspected",
+                  "Missing",
+                  "Invalid",
+                  "Completeness",
+                  "Limit",
+                ]}
+              >
+                {map.cells.map((c) => (
+                  <tr key={c.name}>
+                    <th scope="row">{c.name}</th>
+                    <td>{c.unit}</td>
+                    <td>{show(c.observed)}</td>
+                    <td>{show(c.valid)}</td>
+                    <td>{show(c.expected)}</td>
+                    <td>{show(c.missing)}</td>
+                    <td>{show(c.invalid)}</td>
+                    <td>
+                      {c.completeness == null
+                        ? "Unknown"
+                        : (100 * c.completeness).toFixed(1) + "%"}
+                    </td>
+                    <td>{c.reason || "—"}</td>
+                  </tr>
+                ))}
+              </Table>
+              <button aria-expanded={inspect} onClick={() => open((s) => !s)}>
+                Inspect field evidence
+              </button>
+              {inspect &&
+                links &&
+                links.parents.map((p) => (
+                  <p key={p.target}>
+                    <a href={p.target} target="_blank" rel="noreferrer">
+                      Source record · {p.date}
+                    </a>{" "}
+                    · revision {p.version.slice(0, 12)}
+                  </p>
+                ))}
+            </>
+          )}
+        </>
+      )}
+    </>
+  );
+}

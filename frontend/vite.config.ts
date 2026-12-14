@@ -11,6 +11,7 @@ export default defineConfig(() => {
   }
   return {
     envDir: false as const,
+    optimizeDeps: { include: ["fzstd"] },
     cacheDir:
       process.platform === "win32"
         ? "D:/ValorantIntelligenceData/cache/vite"

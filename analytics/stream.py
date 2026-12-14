@@ -14,11 +14,15 @@ import orjson
 import zstandard as zstd
 
 from .schema import decode
-from .store import lock, require_starter
+from .store import active_budget, lock, require_starter
 
 ALGORITHM = "slice-2"
 MODULES = ("results", "players", "economy", "utility", "positions", "kills")
 DEPENDENCIES = {
+    "frames": {"time"},
+    "facts": {"time"},
+    "gear": {"time"},
+    "quality": {"time", "supplement"},
     "kills": {"state", "time"},
     "positions": {"time"},
     "utility": {"time", "supplement"},
@@ -31,7 +35,7 @@ PROCESSORS = threading.BoundedSemaphore(2)
 
 
 def plan(modules):
-    if not modules or not set(modules) <= set(MODULES):
+    if not modules or not set(modules) <= set(DEPENDENCIES):
         raise ValueError("Unknown component")
     return set(modules).union(*(DEPENDENCIES[k] for k in modules))
 
@@ -39,6 +43,8 @@ def plan(modules):
 def pack(path, obj):
     buf = zstd.ZstdCompressor(level=1).compress(orjson.dumps(obj))
     tmp = path.with_name(path.name + ".tmp-" + os.urandom(5).hex())
+    if budget := active_budget.get():
+        budget.charge(storage=len(buf) + 32)
     tmp.write_bytes(sha256(buf).digest() + buf)
     tmp.replace(path)
 
@@ -201,6 +207,8 @@ def initial():
 
 
 def note(a, key):
+    if "frames" in a and key in {"gap", "out_of_order", "malformed", "malformed_clock", "conflict"}:
+        a["interruptions"] = a.get("interruptions", 0) + 1
     a["anomalies"][key] = a["anomalies"].get(key, 0) + 1
 
 
@@ -225,6 +233,12 @@ def normalize(a, row):
         if not eid or not e.get("type"):
             note(a, "malformed")
             continue
+        if "frameHashes" in a:
+            fingerprint = sha256(
+                orjson.dumps([row["occurredAt"], seq, e], option=orjson.OPT_SORT_KEYS)
+            ).hexdigest()
+            if a["frameHashes"].setdefault(eid, fingerprint) != fingerprint:
+                note(a, "conflict")
         if eid in a["seen"]:
             note(a, "duplicate")
             continue
@@ -279,6 +293,22 @@ def consume(a, modules, valid, casts, row):
         if not number:
             continue
         base = [a["session"], ms, a["sequence"], ordinal, gid, number, e["id"]]
+        if "gear" in modules:
+            from .profiles import collect
+
+            collect(a, base, e)
+        if "facts" in modules:
+            from .timeline import capture as facts
+
+            facts(a, base, e)
+        if "frames" in modules:
+            from .frames import capture
+
+            capture(a, base, teams, e, row["occurredAt"], g)
+        if "quality" in modules:
+            from .quality import observe
+
+            observe(a, base, teams, e, row["occurredAt"], casts)
         if kind in KILLS and "kills" in modules:
             a["kills"].append(
                 {
@@ -327,7 +357,9 @@ class Interrupted(Exception):
     pass
 
 
-def extract(index, sid, modules=MODULES, checkpoint=None, interrupt=0, stats=None, map_id=None):
+def extract(
+    index, sid, modules=MODULES, checkpoint=None, interrupt=0, stats=None, map_id=None, deadline=None
+):
     require_starter()
     active = plan(modules)
     valid = {
@@ -338,6 +370,26 @@ def extract(index, sid, modules=MODULES, checkpoint=None, interrupt=0, stats=Non
     casts, extra = supplemental(index, sid) if "supplement" in active else ({}, None)
     a = initial()
     signature = [index.version(sid), ALGORITHM, sorted(modules), map_id]
+    if "quality" in active:
+        from .quality import VERSION
+
+        a["quality"] = {}
+        signature.append(VERSION)
+    if "gear" in active:
+        from .profiles import VERSION as GEAR_VERSION
+
+        a.update(gear={}, frameHashes={})
+        signature.append(GEAR_VERSION)
+    if "facts" in active:
+        from .timeline import VERSION as FACT_VERSION
+
+        a.update(facts={}, frameHashes={})
+        signature.append(FACT_VERSION)
+    if "frames" in active:
+        from .frames import VERSION as FRAME_VERSION
+
+        a.update(frames={}, frameHashes={})
+        signature.append(FRAME_VERSION)
     if checkpoint and checkpoint.exists():
         saved = unpack(checkpoint)
         if saved["signature"] == signature:
@@ -361,6 +413,8 @@ def extract(index, sid, modules=MODULES, checkpoint=None, interrupt=0, stats=Non
                 repeat_wall=time.monotonic() - last,
             )
         for line in stream:
+            if a["lines"] % 256 == 0 and (budget := active_budget.get()):
+                budget.check()
             a["lines"] += 1
             try:
                 row = decode(line)
@@ -370,10 +424,11 @@ def extract(index, sid, modules=MODULES, checkpoint=None, interrupt=0, stats=Non
             if row.get("seriesId") != sid:
                 raise ValueError("Wrong series")
             consume(a, active, valid, casts, row)
-            if checkpoint and (a["lines"] == interrupt or time.monotonic() - last >= 40):
+            expired = deadline is not None and time.monotonic() >= deadline
+            if checkpoint and (a["lines"] == interrupt or time.monotonic() - last >= 40 or expired):
                 pack(checkpoint, {"signature": signature, "accumulators": a})
                 last = time.monotonic()
-                if a["lines"] == interrupt:
+                if a["lines"] == interrupt or expired:
                     raise Interrupted()
     out = {k: a[k] for k in modules}
     if "results" in modules:

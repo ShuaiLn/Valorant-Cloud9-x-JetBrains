@@ -1,0 +1,268 @@
+{
+  "feature": "PyCharm get_file_problems",
+  "date": "2026-12-13",
+  "errorsOnly": false,
+  "before": {
+    "analytics/quality.py": [
+      {
+        "line": 47,
+        "column": 26,
+        "severity": "WARNING",
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead"
+      },
+      {
+        "line": 51,
+        "column": 23,
+        "severity": "WARNING",
+        "description": "'>' is not supported between 'SupportsDunderLT[Any]' and 'Literal[3000]'"
+      },
+      {
+        "line": 51,
+        "column": 21,
+        "severity": "WARNING",
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[SupportsBool, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)"
+      }
+    ],
+    "backend/telemetry.py": [
+      {
+        "line": 101,
+        "column": 46,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 223,
+        "column": 13,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 225,
+        "column": 15,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 231,
+        "column": 21,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 231,
+        "column": 38,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 231,
+        "column": 56,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 231,
+        "column": 69,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 150,
+        "column": 46,
+        "severity": "WEAK WARNING",
+        "description": "Constant variable imported as non-constant"
+      },
+      {
+        "line": 232,
+        "column": 71,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 240,
+        "column": 25,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 246,
+        "column": 22,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 250,
+        "column": 28,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 255,
+        "column": 50,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 272,
+        "column": 36,
+        "severity": "WEAK WARNING",
+        "description": "Member 'int' of 'str | int | list[Unknown] | Unknown' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 281,
+        "column": 52,
+        "severity": "WEAK WARNING",
+        "description": "Member 'int' of 'str | int | list[Unknown] | Unknown' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 224,
+        "column": 34,
+        "severity": "WARNING",
+        "description": "Expected type '{__getitem__, get}', got 'Unknown | None' instead"
+      },
+      {
+        "line": 226,
+        "column": 32,
+        "severity": "WARNING",
+        "description": "Expected type '{__getitem__, get}', got 'Unknown | None' instead"
+      },
+      {
+        "line": 283,
+        "column": 47,
+        "severity": "WARNING",
+        "description": "'+' is not supported between 'Literal[\"/api/v1/evidence/\"]' and 'int | list[Unknown]'"
+      }
+    ],
+    "benchmarks/feasibility.py": [
+      {
+        "line": 194,
+        "column": 48,
+        "severity": "WARNING",
+        "description": "Unresolved attribute reference 'peak_wset' for class 'pmem'"
+      },
+      {
+        "line": 295,
+        "column": 33,
+        "severity": "WEAK WARNING",
+        "description": "Member 'dict[str, list[Unknown]]' of 'dict[str, list[Unknown]] | list[Unknown] | dict[str, list[Unknown] | list[str]] | str | Unknown' does not have attribute 'append'"
+      }
+    ],
+    "frontend/src/Quality.tsx": []
+  },
+  "after": {
+    "backend/telemetry.py": [
+      {
+        "line": 126,
+        "column": 46,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 281,
+        "column": 13,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 283,
+        "column": 15,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 289,
+        "column": 21,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 289,
+        "column": 38,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 289,
+        "column": 56,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 289,
+        "column": 69,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 290,
+        "column": 71,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 300,
+        "column": 25,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 306,
+        "column": 22,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 311,
+        "column": 28,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 314,
+        "column": 28,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 319,
+        "column": 50,
+        "severity": "WEAK WARNING",
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'"
+      },
+      {
+        "line": 282,
+        "column": 34,
+        "severity": "WARNING",
+        "description": "Expected type '{__getitem__, get}', got 'Unknown | None' instead"
+      },
+      {
+        "line": 284,
+        "column": 32,
+        "severity": "WARNING",
+        "description": "Expected type '{__getitem__, get}', got 'Unknown | None' instead"
+      }
+    ],
+    "analytics/quality.py": [
+      {
+        "line": 188,
+        "column": 12,
+        "severity": "WEAK WARNING",
+        "description": "Expression can be simplified"
+      },
+      {
+        "line": 230,
+        "column": 17,
+        "severity": "WARNING",
+        "description": "This code is unreachable"
+      },
+      {
+        "line": 248,
+        "column": 75,
+        "severity": "WARNING",
+        "description": "'-' is not supported between 'int' and 'None'"
+      }
+    ],
+    "frontend/src/Quality.tsx": [],
+    "benchmarks/feasibility.py": []
+  }
+}

@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import re
 import statistics
 import sys
 import time
@@ -25,6 +26,14 @@ def describe(values):
 
 
 def probe(client, code, origin):
+    def server(r):
+        return {
+            k: float(v)
+            for k, v in re.findall(
+                r"(app|process|rss);(?:dur|desc)=([0-9.]+)", r.headers.get("server-timing", "")
+            )
+        }
+
     def auth():
         res = client.post("/api/v1/auth/access-code", json={"code": code}, headers={"origin": origin})
         assert res.status_code == 200
@@ -36,7 +45,7 @@ def probe(client, code, origin):
         start = time.perf_counter()
         res = client.post("/api/v1/jobs", json=body, headers={"origin": origin})
         assert res.status_code == 202, res.status_code
-        return res.json()["id"], time.perf_counter() - start
+        return res.json()["id"], time.perf_counter() - start, server(res)
 
     start = time.perf_counter()
     with ThreadPoolExecutor(4) as pool:
@@ -60,6 +69,7 @@ def probe(client, code, origin):
     info = {
         "ack_s": describe([x[1] for x in posted]),
         "distinct_jobs": 1,
+        "ack_measurements": [x[2] for x in posted],
         "to_observed_s": time.perf_counter() - start,
         "rounds": job["result"]["rounds"],
         "polls_to_observed": polls,
@@ -71,6 +81,7 @@ def probe(client, code, origin):
         ("reference", f"/api/v1/jobs/{jid}/replay", {"start": anchor - 604800000, "end": anchor}),
     ]:
         timings = []
+        measurements = []
         sizes = []
         cpu = time.process_time()
         for _ in range(20):
@@ -80,10 +91,12 @@ def probe(client, code, origin):
             assert r.status_code == 200 and len(r.content) <= 524288
             assert not r.json()["jobs"] if name == "poll" else r.json()["observations"]
             sizes.append(len(r.content))
+            measurements.append(server(r))
         info[name] = {
             "wall_s": describe(timings),
             "body_bytes": describe(sizes),
             "process_cpu_s": time.process_time() - cpu,
+            "server": measurements,
         }
     return info, jid
 
@@ -133,6 +146,10 @@ if __name__ == "__main__":
     if "--preview" in sys.argv:
         from urllib.parse import urlsplit
 
+        from scripts.preview import load_preview, protection
+
+        load_preview()
+
         origin = os.environ["MATCH_PREVIEW_ORIGIN"]
         parsed = urlsplit(origin)
         if (
@@ -142,12 +159,26 @@ if __name__ == "__main__":
             or parsed.username
         ):
             raise ValueError("Use an isolated preview origin")
-        with httpx.Client(base_url=origin, timeout=30) as c:
-            report, _ = probe(c, os.environ["MATCH_PREVIEW_CODE"], origin)
+        with httpx.Client(
+            base_url=origin, timeout=30, headers={"x-vercel-protection-bypass": protection()}
+        ) as c:
+            report, job_id = probe(c, os.environ["MATCH_PREVIEW_CODE"], origin)
+            report.update(job_id=job_id, measured_at=time.time())
+            for key in ("poll", "reference"):
+                obs = report[key]
+                obs["client_cpu_s"] = obs.pop("process_cpu_s")
+                obs["server_cpu_ms"] = describe([x["process"] for x in obs["server"]])
+                obs["server_wall_ms"] = describe([x["app"] for x in obs["server"]])
         report["classification"] = "MEASURED_PREVIEW"
-        path = output / "preview.json"
+        path = output / f"preview-{time.time_ns()}.json"
     else:
         report = local()
         path = output / "runtime.json"
     path.write_text(json.dumps(report))
-    print(json.dumps(report))
+    print(
+        path.name,
+        report["ack_s"],
+        report["to_observed_s"],
+        report["poll"]["wall_s"],
+        report["reference"]["wall_s"],
+    )

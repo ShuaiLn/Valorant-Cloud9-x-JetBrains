@@ -1,75 +1,89 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { type useUpdates } from "./Activity";
 import { get } from "./api";
-type Entry = { ms: number; teams: string[]; wins: number[]; rounds: number };
-type Job = {
+type Entry = {
   id: string;
-  state: string;
-  result?: { matches: Entry[]; rounds: number };
+  ms: number;
+  teams: string[];
+  wins: number[];
+  rounds: number;
 };
 type Window = { observations: Entry[]; next: number | null };
-export function Probe() {
-  const [jobs, store] = useState<Job[]>([]);
+function RoundSequence({ job, entry }: { job: string; entry: Entry }) {
+  type Round = [number, string, number, number, string | null, string | null];
+  const [offset, setOffset] = useState(0);
+  const [step, seek] = useState(0);
+  const [rows, setRows] = useState<{ items: Round[]; next: number | null }>();
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const ac = new AbortController();
+    setRows(undefined);
+    seek(0);
+    fail(false);
+    get<{ items: Round[]; next: number | null }>(
+      "/jobs/" + job + "/rounds?series=" + entry.id + "&cursor=" + offset,
+      ac.signal,
+    )
+      .then(setRows)
+      .catch(() => {
+        if (!ac.signal.aborted) fail(true);
+      });
+    return () => ac.abort();
+  }, [job, entry.id, offset]);
+  const row = rows?.items[step];
+  if (!rows || !row)
+    return (
+      <p>
+        {failed
+          ? "Round observations unavailable."
+          : "Loading recorded rounds…"}
+      </p>
+    );
+  return (
+    <section aria-label="Recorded rounds">
+      <h3>
+        {entry.teams.join(" vs ")} · {row[1]} · Round {row[2]}
+      </h3>
+      <input
+        aria-label="Round observation"
+        type="range"
+        min="0"
+        max={rows.items.length - 1}
+        value={step}
+        onChange={(e) => seek(+e.target.value)}
+      />
+      <p>
+        {offset + step + 1} of {entry.rounds} · Winner {entry.teams[row[3]]} ·{" "}
+        {row[5] ?? "Outcome unavailable"}
+      </p>
+      <button disabled={!offset} onClick={() => setOffset(offset - 25)}>
+        Earlier rounds
+      </button>{" "}
+      <button
+        disabled={rows.next === null}
+        onClick={() => setOffset(rows.next ?? 0)}
+      >
+        Later rounds
+      </button>
+      <p>
+        Rounds are ordered within each map. Only series start times are
+        available. Player positions and intra-round timing are unavailable.
+      </p>
+    </section>
+  );
+}
+export function Probe({ feed }: { feed: ReturnType<typeof useUpdates> }) {
+  const { jobs, changed: refresh } = feed;
   const [error, show] = useState(false);
   const [pending, load] = useState(false);
   const [cursor, seek] = useState(0);
   const [page, update] = useState<Window>();
-  const job = jobs[0],
+  const [selected, select] = useState(0);
+  const job = jobs.find((j) => !j.scope_id),
     anchor = job?.result?.matches[0]?.ms;
-  const since = useRef<string | null>(null);
-  const latestRequest = useRef(0);
-  async function refresh() {
-    const request = ++latestRequest.current;
-    const query = since.current
-      ? "?since=" + encodeURIComponent(since.current)
-      : "";
-    const data = await get<{ jobs: Job[]; since: string | null }>(
-      "/jobs/updates" + query,
-    );
-    if (request !== latestRequest.current) return;
-    since.current = data.since;
-    const changed = new Set(data.jobs.map((entry) => entry.id));
-    const newest = data.jobs.reverse();
-    store((prev) =>
-      [...newest, ...prev.filter((entry) => !changed.has(entry.id))].slice(
-        0,
-        50,
-      ),
-    );
-    show(false);
-  }
-  useEffect(() => {
-    const sync = () => refresh().catch(() => show(true));
-    sync();
-    window.addEventListener("focus", sync);
-    return () => window.removeEventListener("focus", sync);
-  }, []);
-  useEffect(() => {
-    if (!jobs.some((entry) => !["COMPLETED", "FAILED"].includes(entry.state)))
-      return;
-    let timer: number;
-    let stopped = false;
-    function schedule() {
-      if (stopped) return;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(
-        () =>
-          refresh().catch(() => {
-            show(true);
-            schedule();
-          }),
-        document.hidden ? 60000 : 5000,
-      );
-    }
-    schedule();
-    document.addEventListener("visibilitychange", schedule);
-    return () => {
-      stopped = true;
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", schedule);
-    };
-  }, [jobs]);
   useEffect(() => {
     update(undefined);
+    select(0);
     if (!anchor) return;
     const ac = new AbortController();
     get<Window>(
@@ -102,76 +116,89 @@ export function Probe() {
     }
   }
   return (
-    <section className="probe">
-      <header>
-        <div>
-          <h2>Reference workload</h2>
-          <small>VCT Reference · Historical series and recorded rounds</small>
-        </div>
-        <button disabled={pending} onClick={run}>
-          Run reference job
-        </button>
-      </header>
-      {error && (
-        <p role="alert">
-          Workload unavailable.{" "}
-          <button onClick={() => refresh().catch(() => show(true))}>
-            Retry
-          </button>
-        </p>
-      )}
-      {job && (
-        <p role="status">
-          {job.state} ·{" "}
-          {job.result ? job.result.rounds + " rounds" : "Awaiting result"}
-        </p>
-      )}
-      {page && (
-        <>
-          <p>Seven days ending at the most recent series start · UTC</p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Series</th>
-                  <th>Start</th>
-                  <th>Round wins</th>
-                </tr>
-              </thead>
-              <tbody>
-                {page.observations.map((row, i) => (
-                  <tr key={i}>
-                    <td>{row.teams.join(" vs ")}</td>
-                    <td>
-                      {new Date(row.ms)
-                        .toISOString()
-                        .slice(0, 16)
-                        .replace("T", " ")}
-                    </td>
-                    <td>{row.wins.join(" / ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+    <>
+      <section className="probe">
+        <header>
+          <div>
+            <h2>Reference workload</h2>
+            <small>VCT Reference · Historical series and recorded rounds</small>
           </div>
-          <p>
-            <button disabled={!cursor} onClick={() => seek(cursor - 5)}>
-              Previous
-            </button>{" "}
-            <button
-              disabled={page.next === null}
-              onClick={() => seek(page.next ?? 0)}
-            >
-              Next
+          <button disabled={pending} onClick={run}>
+            Run reference job
+          </button>
+        </header>
+        {error && (
+          <p role="alert">
+            Workload unavailable.{" "}
+            <button onClick={() => refresh().catch(() => show(true))}>
+              Retry
             </button>
           </p>
-          <p>
-            Only series start times are available. Player positions and
-            intra-round timing are unavailable.
+        )}
+        {job && (
+          <p role="status">
+            {job.state} ·{" "}
+            {job.result ? job.result.rounds + " rounds" : "Awaiting result"}
           </p>
-        </>
-      )}
-    </section>
+        )}
+        {job && page && (
+          <>
+            <p>Seven days ending at the most recent series start · UTC</p>
+            <div className="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Series</th>
+                    <th>Start</th>
+                    <th>Round wins</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.observations.map((row, i) => (
+                    <tr key={i}>
+                      <td>
+                        <button
+                          aria-pressed={i === selected}
+                          onClick={() => select(i)}
+                        >
+                          {row.teams.join(" vs ")}
+                        </button>
+                      </td>
+                      <td>
+                        {new Date(row.ms)
+                          .toISOString()
+                          .slice(0, 16)
+                          .replace("T", " ")}
+                      </td>
+                      <td>{row.wins.join(" / ")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <button disabled={!cursor} onClick={() => seek(cursor - 5)}>
+                Previous
+              </button>{" "}
+              <button
+                disabled={page.next === null}
+                onClick={() => seek(page.next ?? 0)}
+              >
+                Next
+              </button>
+            </p>
+            {page.observations[selected] && (
+              <RoundSequence
+                key={page.observations[selected].id}
+                entry={page.observations[selected]}
+                job={job.id}
+              />
+            )}
+            <small>Source · VCT Reference at vct-reference.com</small>
+          </>
+        )}
+      </section>
+    </>
   );
 }
 export function Replay({ sid, index }: { sid: string; index: number }) {

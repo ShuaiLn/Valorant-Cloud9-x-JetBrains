@@ -1,6 +1,36 @@
 # Performance and resource evidence
+> Frozen implementation header for the archived 58-stage validator<br>
+Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-Revision 4.2 | Reviewed 2026-12-12T18:40:09-08:00 | HANDOFF-0E-001 | 3/58 | Last completed 0C
+**Revision 5.0 | APPROVED Phase 5 | 35/78 (44.87%) | Last completed 5A | HANDOFF-5A-001 | 5B IN_PROGRESS**
+
+**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
+
+## Revision 5.0 measurement plan
+
+**No performance-sensitive implementation changes.** No new benchmark, training, live API call, paid generation, build or application regression was executed for this planning review. All existing BM records below remain historical. BM-3E-001 is the latest integrated baseline. Preserve earlier cost, transfer and account windows separately. BM-0E-016 projected 629 complete 10 + 10 workloads with then-available shared CPU. No expanded application capacity follows. Consult [O](MASTER_PLAN.md#operations), [V](MASTER_PLAN.md#validation), VERIFY-009–011 and VERIFY-021–028.
+
+| Planned review | Status | Additional measurements and gate |
+|---|---|---|
+| 4H | NOT_APPLICABLE for application speed | Document and archive consistency evidence only |
+| 4I–4L, 4A–4G | NOT_RUN | Source/category frequency, completeness, gaps and calibration, CPU by accumulator, peak RSS, checkpoint and decode overhead, response sizes, Canvas time and memory. Compare legacy decoder counts |
+| 5A–5I | NOT_RUN | Eligibility, matching overlap, censoring, interval stability, repeated patterns, independent calculation parity and cache reuse |
+| 6A–6F | NOT_RUN | Authorized model latency, tokens, holds and costs separately from cached assembly. Measure PDF latency, size, redaction, print fidelity and zero paid navigation or export |
+| 7A–7P | NOT_RUN | Per-task grouped holdouts, reference metrics, calibration, shift, graph validity, illegal-action tests, CPU time per draw, inference bytes, seed recovery, queue cost, optional transport comparison and feasibility decisions |
+| 8A–8G | NOT_RUN | Cold, warm, incremental, concurrent, interrupted and restored 1/3/5/10 by environment, p95 when supported, 100 mandatory separately, 500 optimization, 1,000 stretch. Verify quotas, package and full UI targets, model failures and export restrictions |
+| 9A–9F | NOT_RUN | Reproduction, approved smoke tests, actual judging operations, expiration, rebuild, storage recovery and continuing-resource comparison |
+
+For every applicable row record R42 §8 fields and O controls with independent real workloads, dates, versions, permitted scope and resource reconciliation. Retain failed or insufficient model results and regressions in both registers. Only create measured BM entries with actual evidence. No new benchmark identifiers have been assigned.
+
+### Review measurement additions · all NOT_RUN
+
+- 4H and 4I record A3 build-specific health separately from completion and publish T5 counts, intervals, five-player synchrony, cast and landing coverage, rights and per-task bounds. The historical 19 and 9 candidates are separate inventory facts.
+- 4I through 4G in W order record O1 paired local and real permitted hosted checks independently at each feature. Do not promote the historical window measurement to complete replay. Recheck inference and actual simulation budgets when available.
+- 5H record strict overlap, cluster counts, unmatched strata, wider-tier validation and failures. 7A–7P and 8G record parent, subgroup, adaptation, encounter and terminal verdicts separately.
+- 6E, 6F and 8C compare HTML and lightweight PDF packaging, cold and warm latency, CPU, memory, transfer, temporary storage, permission denials and absence of generation.
+- 8D.C1 record six evidence classes, task accuracy, time to a first supported finding, unsuccessful attempts and limitations. 8F and 9C–9E record clean-device tests and workstation independence separately from protected development checks.
+
+All measures require scoped evidence under [C18–C26](MASTER_PLAN.md#review). No user recruitment or production checks occurred.
 
 ## Method
 
@@ -8,7 +38,7 @@ Use local process CPU seconds separately from elapsed time. Preview billing requ
 
 ## Measurements
 
-BM-0A-001 through BM-0E-009 record Phase 0 local evidence. The [capacity matrix](docs/capacity.md), [resource report](docs/resources.md) and [checkpoint report](docs/phase-0.md) describe scope and limitations. Actual preview measurements remain NOT_RUN.
+BM-0A-001 through BM-0E-009 record Phase 0 local evidence. The [capacity matrix](docs/capacity.md), [resource report](docs/resources.md) and [checkpoint report](docs/phase-0.md) describe scope and limitations. Protected Vercel results start at BM-0D-002. See the [hosted measurements](docs/hosted.md) and [evidence checksums](docs/hosted.json) for BM-0E-010 through BM-0E-014. BM-0E-015 and BM-0E-016 contain the owner dashboard baseline and [final account reconciliation](docs/account-capacity.md).
 
 ## Review log
 
@@ -89,3 +119,315 @@ The first transfer block shared the cache with a separate process. Its byte and 
 2026-12-12 PT. BM-0E-001 environment, source, six modules, thresholds, issues and decisions apply. Cloud9 GC / SEN Otters, requested 10 each, actual 9 + 10 over 18 distinct series. Six cold and six warm runs, one incremental sample. Cold mean CPU 10.3802 s, median CPU 10.3203 s and median wall 10.4493 s. Peak RSS 139,423,744 bytes, longest step 0.990 s. Warm median CPU 62.50 ms and wall 63.51 ms, 100% hits. Reused 9 and processed 9 in 5.152 s, 5.125 s CPU. Filter 0.0072 ms. PROJECTED CPU seconds for 100, 500 and 1,000 jobs are 1038.021, 5190.104, 10380.208 respectively, giving 971 CPU-only analyses. Partial coverage. Excluded from complete workload acceptance.
 
 HANDOFF-0E-001 · Six measurements per cache state and size per pair. Processing starts with verified compressed inputs. Database and network activity are measured separately. No real hosted usage or billable CPU data. Initial complete ten-per-team three-run mean 20.219 CPU s, six-run mean 15.940 CPU s. The observed change reflects sampling variability. No claim of a code speedup. Retain the slower runs for scheduling risk.
+
+### BM-0D-002 — 0D MEASURED_PREVIEW
+
+HANDOFF-0D-002 · 2026-12-12T21:15:37-08:00 · Preview dpl_3CZQKQdBBXhskNbN7yDeQN2wgcug, Vercel Python 3.12 sfo1, Supabase Free PostgreSQL 17.12 us-west-2. ADR-029, ISSUE-001, VERIFY-009 and VERIFY-011. Reproduce with [the runbook](docs/preview.md).
+
+VCT Reference fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442. Twelve historical series, 736 rounds, series windows, round summaries, one live 361-byte catalog version response per successful first step. Four identical submissions, one committed job. Database duration 2.18903 s. Two compute steps totaled 0.054380 process CPU seconds, 0.237065 elapsed seconds, peak sampled RSS 87,449,600 bytes. Job completion observed at 3.445536 s. Twenty unchanged authenticated polls median/p95 276.860/351.518 ms, 54 bytes. Twenty authenticated warm reference windows 272.987/311.857 ms. Median app process CPU 6.522 and 6.7645 ms respectively. Local comparison BM-0D-001. No paid billing counters inferred.
+
+Median acknowledgment 2.481008 s on the first deployment, 1.406770 s with bounded pooling and reduced duplicate dispatch, 0.569926 s on the final west-coast function. Max 0.576292 s meets the 1 s target. Initial poll median/p95 1.576294/1.669689 s. Final package measured 2,200 regular files and 59,045,751 uncompressed bytes under the deployed task root with dependencies. No symlinks or restricted artifacts detected. Under 500 MB. Browser closed after 534 ms, zero requests during 12.144 s away, first return completed. Series pages and 43 ordered round records verified. Expired signature 401, duplicate nonce 409, other-owner window 404.
+
+Cron recovered missed dispatch in 7.310123 s and an expired second claim in 56.785276 s including scheduler wait. Initial run 10.834086 and 55.813221 s. The expired-lease test saved a real initial checkpoint from the local harness using the Preview database. Preview resumed on attempt three without a new download. All ten test jobs completed and reused one result. 21/21 relay responses HTTP 200. Idle Cron execution made no new dispatch. Database size 11,155,123 bytes before initialization and 12,310,195 after the tests. Database growth includes extension and operational data. No GRID telemetry uploaded. PASS for 0D. Account usage tracked separately.
+
+### BM-0E-010 — 0E MEASURED_PREVIEW
+
+HANDOFF-0E-002 · 2026-12-12T21:27:16-08:00. Vercel Hobby, Python 3.12, sfo1, dpl_J8zwBiseGun1s21NZHoiN37TDvrL. Supabase Free PostgreSQL 17.12 in us-west-2. Workstation and interpreter as BM-0E-001. VCT Reference SHA-256 fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442. See [runbook](docs/preview.md), [aggregates](docs/hosted.md), [source hashes and statistics](docs/hosted.json). Raw records retained on D:. REQ-DEPLOY-005, REQ-RESOURCE-002, REQ-RESOURCE-003 and REQ-RESOURCE-011. ADR-013, ADR-028, ADR-029, ADR-030. ISSUE-002.
+
+Twenty signed requests covering 12 scopes each from 2026-12-13T05:17:50.192576+00:00 through 2026-12-13T05:17:59.327832+00:00. All 240 matched local output digests and counts. Client median/p95 302.920/445.537 ms. Handler 224.303/231.979 ms. Process CPU median/p95 10.713/13.031 ms and sum 218.700 ms. Peak sampled RSS 82,161,664 bytes. Response bodies 56,881 bytes. Owned database connection TCP receive counter 1,373,890 bytes across measured reads. Logical JSON 1,365,100 bytes. Database 12,310,195 to 12,342,963 bytes. Private tables including indexes 581,632 bytes at matrix end. Deployed function 2,200 files and 59,048,157 unpacked bytes under its task root. No restricted artifacts. Scenarios for 100, 500 and 1,000 matrix requests use 1.0935, 5.4675 and 10.935 process CPU seconds and about 6.87, 34.35 and 68.69 MB query traffic at measured rates. Process and connection counters cannot establish billed usage or remaining capacity.
+
+Retest of BM-0D-002 on this build. Four concurrent submissions returned one job, median 646.897 ms and max 711.606 ms. Completion observed at 3.430657 s. Twenty unchanged polls median/p95 266.629/360.946 ms. Twenty reference windows 257.151/354.960 ms. Browser closed after 984 ms, zero requests for 12.089 s, database completion in 1.771776 s and first return completed. Missed dispatch recovered in 19.027353 s. Expired lease recovered in 52.578492 s after staging the first step locally against the Preview database. Stale write denied. Cumulative snapshot across Preview builds after retest showed 14/14 jobs completed, one shared result, 29/29 relay responses HTTP 200, 19/19 successful Cron runs and zero unconsumed tickets. Database 12,392,115 bytes at snapshot. Vercel runtime logs for this deployment showed six informational records and no error records in the measured window. No AI requests.
+
+BM-0E-011 through BM-0E-014 use this same deployment, source, benchmark interval and set of runs. Each N uses 20 local and 20 hosted observations per mode. They cover in-memory round outcomes, reported loadouts, team aggregation and serialization. Cold and incremental execution read new series. Warm reuses all extracted series. Processing-only CPU projections exclude the shared invocation, database and provider overhead. Each comparison passed. Retain BM-0E-002 through BM-0E-009 for complete local GRID processing costs. The permitted VCT data had no eligible Cloud9 GC or SEN Otters samples.
+
+### BM-0E-011 — 0E MEASURED_PREVIEW
+
+HANDOFF-0E-002 · BM-0E-010 conditions and limitations. Cloud9 and Sentinels, 1 per team, 2 distinct series, 85 team-rounds. Local and hosted cold median 0.1657/0.1247 ms, hosted p95 0.1697 ms and mean CPU 0.1291 ms. Hosted warm median 0.0077 ms. Incremental median 0.0640 ms with 2 new series. Cold processing in 100, 500 and 1,000 requests projects to 0.01291, 0.06456 and 0.12912 CPU seconds respectively. PASS for paired output and reuse. ISSUE-002 still applies.
+
+### BM-0E-012 — 0E MEASURED_PREVIEW
+
+HANDOFF-0E-002 · BM-0E-010 conditions and limitations. Cloud9 and Sentinels, 3 per team, 6 distinct series, 284 team-rounds. Local and hosted cold median 0.3565/0.2132 ms, hosted p95 0.4093 ms and mean CPU 0.2415 ms. Hosted warm median 0.0104 ms. Incremental median 0.1471 ms with 4 new series. Cold processing in 100, 500 and 1,000 requests projects to 0.02415, 0.12077 and 0.24153 CPU seconds respectively. PASS for paired output and reuse. ISSUE-002 still applies.
+
+### BM-0E-013 — 0E MEASURED_PREVIEW
+
+HANDOFF-0E-002 · BM-0E-010 conditions and limitations. Cloud9 and Sentinels, 5 per team, 10 distinct series, 500 team-rounds. Local and hosted cold median 0.7533/0.5676 ms, hosted p95 0.7236 ms and mean CPU 0.5385 ms. Hosted warm median 0.0249 ms. Incremental median 0.1736 ms with 4 new series. Cold processing in 100, 500 and 1,000 requests projects to 0.05385, 0.26926 and 0.53853 CPU seconds respectively. PASS for paired output and reuse. ISSUE-002 still applies.
+
+### BM-0E-014 — 0E MEASURED_PREVIEW
+
+HANDOFF-0E-002 · BM-0E-010 conditions and limitations. Cloud9 and Sentinels, 10 per team, 19 distinct series, 1072 team-rounds. Local and hosted cold median 1.4370/0.7208 ms, hosted p95 1.1882 ms and mean CPU 0.8164 ms. Hosted warm median 0.0262 ms. Incremental median 0.3627 ms with 9 new series. Cold processing in 100, 500 and 1,000 requests projects to 0.08164, 0.40821 and 0.81642 CPU seconds respectively. PASS for paired output and reuse. ISSUE-002 still applies.
+
+### BM-0E-015 — 0E Owner dashboard snapshot
+
+HANDOFF-0E-003 · 2026-12-12T21:37:18-08:00. Actual account readings supplied by the owner on December 12, 2026 Pacific time. [Snapshot](docs/dashboard.json). ADR-030, ADR-031. REQ-RESOURCE-002 and REQ-RESOURCE-011. Supersedes the missing account evidence in ISSUE-002. No free-plan quota exceeded on either dashboard. Decimal KB, MB and GB. A dash means no ceiling was supplied.
+
+**Vercel Hobby, Last 30 Days, all projects.** Rolling period reported on December 12. Exact cutoff time unspecified.
+
+| Resource | Used | Allowance |
+|---|---:|---:|
+| Fluid Active CPU | 41 s | 4 h |
+| Fluid provisioned memory | 0.11 GB-hours | 360 GB-hours |
+| Function invocations | 374 | 1,000,000 |
+| Fast data transfer | 1.49 MB | 100 GB |
+| Fast origin transfer | 334.53 KB | 10 GB |
+| CDN requests | 406 | 1,000,000 |
+| Throttled requests | 0 | — |
+| Non-Fluid function duration | 0 GB-hours | 100 GB-hours |
+| Build time | 2 min | 100 h |
+| Build CPU minutes | 12 min | — |
+| Deployment storage | 1.44 MB | 10 GB |
+| Functions storage | 0 GB | 10 GB |
+
+**Supabase Free, Ning organization, all projects.** December 10, 2026 to January 10, 2027. Database ceilings apply per project.
+
+| Resource | Used | Allowance |
+|---|---:|---:|
+| Valorant project database | 26.54 MB | 500 MB |
+| Other project database, separate allowance | 37.37 MB | 500 MB |
+| Organization egress | Approximately 0 GB | 5 GB |
+| Cached egress | Approximately 0 GB | 5 GB |
+| Storage | 0.001 GB | 1 GB |
+| Edge Function invocations | 308 | 500,000 |
+| Log ingestion | 0.002 GB | 1 GB |
+| Log query | 0.021 GB | 100 GB |
+| Monthly active users | 0 | 50,000 |
+| Realtime concurrent peak connections | 0 | 200 |
+| Realtime messages | 0 | 2,000,000 |
+
+Use the dashboard database size for the 473.46 MB remaining quota. SQL database size describes the connected database at a different measurement scope. Egress is rounded. Connection traffic in BM-0E-010 remains measured. The 41 CPU seconds cover all projects. The rolling Vercel period cannot isolate the Preview deployment cost.
+
+### BM-0E-016 — 0E MEASURED_PREVIEW and capacity reconciliation
+
+HANDOFF-0E-003 · 2026-12-12T21:37:18-08:00. REQ-RESOURCE-002, REQ-RESOURCE-003, REQ-RESOURCE-011, REQ-DATA-069 and REQ-DATA-070. ADR-013, ADR-028, ADR-030 and ADR-031. Same source, runtime, protected build and request mix as BM-0E-010 for the worker observation. The explicitly loaded read-only benchmarks.preview_usage run verified the original runtime trace checksum and queried the exact completed job. [Worker record](docs/worker.json) collected 2026-12-13T05:32:08.186637+00:00. Two worker steps measured 0.036223 process CPU s, 0.199864 elapsed s, 0.199845 s max step and peak sampled RSS 88,227,840 bytes. Job lifetime 2.371399 s. One 361-byte provider response. Stored job, usage and result rows measured 264, 157 and 912 bytes. JSON input and output were 40,035 and 1,473 bytes. No per-job provider Active CPU is inferred.
+
+14,400 s minus 41 s shared use minus the full 4,320 s reserve gives 10,039 s. For 100, 500 and 1,000 uncached analyses, the average ceilings are 100.390, 20.078 and 10.039 s. Remaining 359.89 GB-hours, 999,626 function calls, 99.99851 GB data and 9.99966547 GB origin transfer. Remaining 499,692 relay invocations. Normal protection band. Keep the 70%, 85% and 95% thresholds. Database warning, eviction and pause thresholds remain 300, 350 and 400 MB.
+
+**Local GRID projections** use the eight original unrounded CPU means. Costs are seconds at each target. Each row is independent. New ceilings reflect the shared dashboard usage. Original full-budget projections remain in BM-0E-002 through BM-0E-009.
+
+| Local evidence | Actual matches | 100 | 500 | 1,000 | CPU ceiling | Coverage |
+|---|---:|---:|---:|---:|---:|---|
+| BM-0E-002 | 1 + 1 | 233.594 | 1,167.969 | 2,335.938 | 4,297 | Complete |
+| BM-0E-003 | 3 + 3 | 593.750 | 2,968.750 | 5,937.500 | 1,690 | Complete |
+| BM-0E-004 | 5 + 5 | 700.000 | 3,500.000 | 7,000.000 | 1,434 | Complete |
+| BM-0E-005 | 10 + 10 | 1,594.010 | 7,970.052 | 15,940.104 | 629 | Complete |
+| BM-0E-006 | 1 + 1 | 172.656 | 863.281 | 1,726.562 | 5,814 | Complete |
+| BM-0E-007 | 3 + 3 | 359.115 | 1,795.573 | 3,591.146 | 2,795 | Complete |
+| BM-0E-008 | 5 + 5 | 720.833 | 3,604.167 | 7,208.333 | 1,392 | Complete |
+| BM-0E-009 | 9 + 10 | 1,038.021 | 5,190.104 | 10,380.208 | 967 | Partial |
+
+**Hosted VCT support projections** combine the two-step job, measured read requests and one paired comparison. At 100, 500 and 1,000 units the model projects 31.293, 156.465 and 312.931 process CPU seconds within the operational reserve. At 1,000 it uses 6.393 GB-hours, 46,000 estimated function calls, 2,000 relays, 70.968 MB logical reference reads, 68.695 MB comparison query TCP payload, 15.924 MB measured-body projections and 1.333 MB retained rows. These counts exclude unmeasured platform overhead. See [assumptions](docs/account-capacity.md) and [all scenarios](docs/account-capacity.json). Reproduce offline with benchmarks.account_capacity.
+
+PASS for mandatory 100 and optimization 500 on all seven complete local workloads. Six also fit 1,000. The complete 10 + 10 exceeds the stretch budget by 5,901.104 s. Do not certify the partial sample. All modeled hosted checks passed. ISSUE-002 resolved. Verify the full application again at the planned review.
+
+Updated 4.0–4.2 approved at Phase 1 entry. REQ-UI-015 through REQ-UI-020 and E2E-36 through E2E-40 apply progressively. Preserve Phase 0 measurements and verify Phase 1 display contracts with each service.
+
+### BM-1A-001 — 1A MEASURED_LOCAL
+
+HANDOFF-1A-001 · 1A COMPLETED · REQ-DATA-026, REQ-DATA-033, REQ-AI-009, REQ-UI-008, REQ-UI-019, REQ-UI-020. ADR-032, BM-1A-001. Blockers none. 2026-12-12T23:14:48-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1A. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- Live af23558772 revalidation, 1 HTTP request, 6 metadata hits, 0 event bytes. 857 series, 817 with eligible maps, 856 supplements, 165 series with different historical names and 30 roster rows in the requested sample.
+- 1.73438 process CPU s, 2.13979 elapsed s, 101,785,600 peak bytes. Aggregate capture 2026-12-13T07:12:55.089307+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 48 pytest, Ruff, Vitest, build and 2 Edge scenarios. Added, removed, replaced, duplicate, missing-map, rename, partial refresh and UI data checks passed. Seven ambiguous event-stage pairs retain all candidate IDs. Directory coverage is independent of stream verification.
+
+### BM-1B-001 — 1B MEASURED_LOCAL
+
+HANDOFF-1B-001 · 1B COMPLETED · REQ-DATA-027, REQ-DATA-039, REQ-DATA-040, REQ-DATA-041, REQ-DATA-042, REQ-RESOURCE-007, REQ-SEC-015, REQ-DATA-071, REQ-UI-019, REQ-UI-020. ADR-033, BM-1B-001. Blockers none. 2026-12-12T23:22:41-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1B. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- Live Valorant-API 13.11.00.6022148, 3,878,134 bytes, 27 maps, 31 agents, 21 weapons and 3 gear entries. Pinned VCT fa192307, 50 final series queried, 40 player-map rows and 86 rounds on the first.
+- 22.0 process CPU s, 25.79654 elapsed s, 171,220,992 peak bytes. Aggregate capture 2026-12-13T07:19:12.239265+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 58 pytest, Ruff, Vitest, build, 2 Edge scenarios. Contract tests cover GRID and Cito success, pagination, credentials, 429, timeout, schema drift, quota, typed exports, patch mismatch and partial labels. VERIFY-002, VERIFY-005, VERIFY-006 and VERIFY-007 remain pending for live ordinary accounts, Loopfeed, exact quotas, historical patch prices and external export availability. Contract checks satisfy the unconfigured-provider path in 4.1 §6.1. No live GRID OA, Cito or export access claimed.
+
+### BM-1C-001 — 1C MEASURED_LOCAL
+
+HANDOFF-1C-001 · 1C COMPLETED · REQ-DATA-028, REQ-DATA-043, REQ-DATA-044, REQ-UI-019, REQ-UI-020. ADR-034, BM-1C-001. Blockers none. 2026-12-12T23:25:58-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1C. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- GRID af23558772 and VCT fa192307 returned 48 exact-time and team candidates. Evaluated 5, linked 5, unresolved conflicts 0 after normalization. First run excluded 5 equivalent patch labels.
+- 3.0625 process CPU s, 3.39797 elapsed s, 185,880,576 peak bytes. Aggregate capture 2026-12-13T07:25:17.112025+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 62 pytest then 6 focused tests including two additions. Ruff passed. Tested reversed teams, duplicates, ambiguous matches, roster loss, score conflicts, UTC, patch formats, repeated persistence and restricted service projection. Roster overlap and identical map order are conservative gates. Untested pairs are not counted as verified. No new view.
+
+### BM-1D-001 — 1D MEASURED_LOCAL
+
+HANDOFF-1D-001 · 1D COMPLETED · REQ-CACHE-003, REQ-CACHE-001, REQ-CACHE-005, REQ-DATA-036, REQ-DATA-037, REQ-CACHE-006, REQ-CACHE-007, REQ-UI-019, REQ-UI-020. ADR-035, BM-1D-001. Blockers none. 2026-12-12T23:29:24-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1D. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- GRID af23558772. Cold 3 streams, expansion to 5 reused 3 and opened 2, repeat opened 0. Compressed 44,298,797 bytes, processed 5,391,114 and temporary 0 at measurement. Shared VCT cache reused all 12.
+- 7.23438 process CPU s, 8.29244 elapsed s, 182,714,368 peak bytes. Aggregate capture 2026-12-13T07:27:44.469722+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 66 pytest, Ruff, Vitest, build and 2 Edge scenarios. Concurrent readers, model-only changes, per-component upgrades, removed supplements, partial eviction, audience keys and real expansion. The real five-match pass used warm verified inputs. No hosted capacity estimate or radar model accuracy claim.
+
+### BM-1E-001 — 1E MEASURED_LOCAL
+
+HANDOFF-1E-001 · 1E COMPLETED · REQ-CACHE-004, REQ-CACHE-008, REQ-DATA-044, REQ-UI-019, REQ-UI-020. ADR-036, BM-1E-001. Blockers none. 2026-12-12T23:35:58-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1E. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- VCT fa192307. 12/12 summaries synchronized. Local first 7,170 body bytes, repeat comparison 2,951 and zero reuploads. MEASURED_PREVIEW on protected sfo1 via benchmarks.sync_preview deliver and verify. First 7,170 plus 2,951 verification bytes in 18.125 s. Separate reader verified all 12 after sender exit in 14.516 s and 4,503 response bytes. 1,876 stored payload bytes via SQL. Status 401 without session and unsigned transfer 403.
+- 0.70312 process CPU s, 1.71529 elapsed s, 84,865,024 peak bytes. Aggregate capture 2026-12-13T07:31:27.175647+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 68 pytest, Ruff, Vitest, build, 2 Edge scenarios, package and artifact checks. Offline, lost response, reconnect, data mismatch, replay rejection, oversized and unknown fields, invalidation and independent processing labels. Body counts exclude TLS and headers. Only approved VCT series summaries transfer. No Starter transfer, production change or billing inference.
+
+The protected 1F build verified the stored source, signed dispatch, access restrictions and replay on sfo1. In the final Edge run the page made zero requests during 12.074 s of closure. All 736 rounds were restored. The final separate sync verification used the pinned local VCT snapshot for expected values after a workstation pool timeout. It verified 12 results, 4,503 response bytes in 40.25 s including setup. Reproduce with benchmarks.hosted check, benchmarks.hosted browser and benchmarks.sync_preview verify. See [frozen captures](docs/phase-1.json).
+
+### BM-1F-001 — 1F MEASURED_LOCAL
+
+HANDOFF-1F-001 · 1F COMPLETED · REQ-FILTER-004, REQ-FILTER-006, REQ-DATA-045, REQ-FILTER-007, REQ-FILTER-008, REQ-FILTER-009, REQ-DATA-046, REQ-FILTER-010, REQ-FILTER-012, REQ-UTILITY-005, REQ-FILTER-014, REQ-UI-019, REQ-UI-020. ADR-037, BM-1F-001. Blockers none. 2026-12-12T23:51:54-08:00. Windows, PyCharm 3.12.8, same workstation as BM-0E-001. Run python -m benchmarks.phase1 1F. Single process sample including service initialization. Peak working set is process-wide. No percentile or provider billing inferred. Local measures below supplement the preserved Phase 0 baselines.
+
+- GRID af23558772. Cloud9 GC 9/10 source exhausted, SEN Otters 10/10. First measured run 18 uncached candidates, 40.85938 CPU s, 47.49485 elapsed s, 260,608,000 peak bytes and zero download. Cached run below. Partial utility in 3 of the first 18 team entries. MEASURED_PREVIEW via benchmarks.scope_preview. Matched 2 teams and 2 modules on VCT fa192307. 11,840 response bytes, 1.422 s elapsed, 24.626 ms process CPU. Deployed task root 59,201,691 bytes. See [report](docs/phase-1-report.md) and [captures](docs/phase-1.json).
+- 2.35938 process CPU s, 2.49103 elapsed s, 107,532,288 peak bytes. Aggregate capture 2026-12-13T07:46:59.831655+00:00 on D:/ValorantIntelligenceData/benchmarks/phase1.jsonl.
+- PASS. 80 pytest, Ruff, one Vitest, build, local startup, 2 Edge scenarios, 27 package inputs, protected browser closure and replay, signed and cross-owner checks. Independent and shared selection, exact map, conflict, missing coverage, continuation, cancellation and service parity verified. VERIFY-002, VERIFY-005, VERIFY-006 and VERIFY-007 still require ordinary account or provider evidence. No verified current coverage claim. View-level E2E-36 through E2E-40 remain scheduled. No monthly billing extrapolation.
+
+### BM-2A-001 — 2A MEASURED_LOCAL
+
+HANDOFF-2A-001 · 2A COMPLETED · REQ-SEC-006, REQ-SEC-016, REQ-SEC-017, REQ-UI-015, REQ-UI-016, REQ-UI-017, REQ-UI-018, REQ-UI-019, REQ-UI-020. ADR-038, BM-2A-001. Blockers none. 2026-12-13T00:12:49-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+29 allowlisted files, 193,491 input bytes. Edge replay used 7,445,192 JS heap bytes on one real local run. Both palettes passed the 4.5 text threshold and matching login pixels after live switches at 360 and 1366 px.
+
+PASS. 10 focused pytest, 2 Vitest, build, Ruff, artifacts, 7 Edge access checks and 2 existing history and worker checks. Revocation, expiry, retries, origins and login rotation passed. Corrected a browser-only event dependency in Vitest and stabilized an early screenshot comparison after fonts loaded. Local administrator initialized privately. Preview administration needs separate configuration.
+
+### BM-2B-001 — 2B MEASURED_LOCAL
+
+HANDOFF-2B-001 · 2B COMPLETED · REQ-CRED-001, REQ-SEC-007, REQ-CRED-005, REQ-CRED-008, REQ-CRED-009, REQ-CRED-010, REQ-SEC-015, REQ-CRED-011, REQ-DATA-071, REQ-SEC-018, REQ-UI-017, REQ-UI-019, REQ-UI-020. ADR-039, BM-2B-001. Blockers none. 2026-12-13T00:16:22-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+Live public Valorant-API 13.11.00.6022148 returned 361 bytes. 31 package inputs totaling 199,526 bytes. Three built files, zero source maps. Availability inspected in Dark and Light.
+
+PASS. 22 pytest, Ruff, 2 Vitest, build, 7 Edge checks and artifact scan. Covered transport, redaction, browser storage, errors, URL, cache and database canaries and role boundaries. No ordinary GRID or Cito keys present. Only contract tests for those providers. VERIFY-002, VERIFY-006 and VERIFY-007 remain conditional.
+
+### BM-2C-001 — 2C MEASURED_LOCAL
+
+HANDOFF-2C-001 · 2C COMPLETED · REQ-JOB-009, REQ-DEPLOY-007, REQ-JOB-012, REQ-DATA-062, REQ-JOB-013, REQ-JOB-014, REQ-DATA-063, REQ-DATA-064, REQ-RESOURCE-010, REQ-DATA-065, REQ-DATA-066, REQ-FILTER-014, REQ-UI-019, REQ-UI-020. ADR-040, BM-2C-001. Blockers none. 2026-12-13T02:03:31-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+Real VCT 4 steps and 297 rounds, 0.092206 wall s, 0.015625 CPU s and 82,694,144 peak bytes. Local GRID 3 maps and 61 rounds, 6.780511 wall s, 5.734375 CPU s and 232,083,456 peak bytes. One sample each.
+
+PASS. 9 focused pytest, Ruff, packaging and artifact checks. Concurrent duplicate keys, global and per-code limits, stale worker, cancellation, interruption, retry, partial module and display fields passed. Only eligible VCT data can run in Preview. Unavailable modules remain partial. The observation reducer provides evidence counts for later features.
+
+### BM-2D-001 — 2D MEASURED_LOCAL
+
+HANDOFF-2D-001 · 2D COMPLETED · REQ-SEC-008, REQ-DATA-064, REQ-JOB-015, REQ-JOB-016, REQ-SEC-013, REQ-DEPLOY-008, REQ-JOB-018, REQ-JOB-019, REQ-UI-019, REQ-UI-020. ADR-041, BM-2D-001. Blockers none. 2026-12-13T02:08:46-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+MEASURED_PREVIEW dpl_AwSvHTqrbmAnYXSe1Vug1L5UF9Tw, sfo1, 59,252,267 unpacked bytes. Cron recovered a missed signal in 44.610244 s and an expired lease in 53.497503 s. 736 rounds both times. Committed attempts 1 and 3 included a local first checkpoint and zero resumed download. Separate VCT scope acknowledged in 0.4658 s, observed after 7.2163 s, 297 rounds, 4 steps, 3,278 response bytes. Idle check showed zero tickets.
+
+PASS. 8 focused local checks, 6 policy and queue retests, Ruff, 32 inputs and artifact checks. SQL stand-ins verified delay, duplicate signals, timeout and idle queue. Live checks rejected stale and repeated signatures and cross-owner reads. Restarted the stopped local cluster before repeat checks. Fixed an overlapping read policy in 013. No remaining security or performance warnings. Existing protected relay and separate production deployment preserved.
+
+### BM-2E-001 — 2E MEASURED_LOCAL
+
+HANDOFF-2E-001 · 2E COMPLETED · REQ-RESOURCE-004, REQ-RESOURCE-011, REQ-DATA-068, REQ-UI-019, REQ-UI-020. ADR-042, BM-2E-001. Blockers none. 2026-12-13T02:13:32-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+Local VCT 4 cached steps, 1,193 result bytes, 0.03125 process s for the probe. MEASURED_PREVIEW dpl_3M3DT31x498GTEVCR4gWEen9yPqZ, 297 rounds, 0.6676 s acknowledgment, 4 cached steps, 0.027337 worker CPU s, 0.874539 worker elapsed s, 83,021,824 peak bytes, 1,193 payload bytes and zero remaining holds.
+
+PASS. 12 focused queue and reservation checks then 10 budget and account checks, 7 Edge checks, 2 Vitest, Ruff, build and 34 package inputs. Concurrent allocation, expiry, overrun, suspension, restoration, historical 41 s reconciliation, roles and thresholds passed. Current shared provider usage is unreported. The saved account reading is historical. Worker CPU may round to zero for short local steps. See VERIFY-010 for full workload and account review.
+
+### BM-2F-001 — 2F MEASURED_LOCAL and MEASURED_PREVIEW
+
+HANDOFF-2F-001 · 2F COMPLETED · REQ-SEC-009, REQ-DATA-065, REQ-SEC-014, REQ-DATA-067, REQ-UI-016, REQ-UI-018, REQ-UI-019, REQ-UI-020. ADR-043, BM-2F-001. Blockers none. 2026-12-13T02:27:56-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17.12. [Reproduction](docs/phase-2.md).
+
+Local startup 2.456 s. MEASURED_PREVIEW dpl_HX9FmG2Gkm2x7QV99NeDX6Wt6Mvz, sfo1. 59,284,189 unpacked bytes. Acknowledgment 0.6585 s, 4 steps and 297 rounds, unchanged feed 67 bytes. Two browser closures with zero requests, all 736 reference rounds restored. Cron recovery 53.252552 and 52.532477 s. All 12 synchronized summaries and both permitted team scopes reverified. See [captures](docs/phase-2.json) and [report](docs/phase-2-report.md).
+
+PASS. 100 pytest in 65.49 s, Ruff, uv dependency check, 3 Vitest, build, startup, 13 Edge scenarios, 36 inputs, artifact checks and hosted regression. Verified cursor pagination, rollback, once-only popup claims across tabs, offline recovery, read history, keyboard focus and unchanged evidence in Dark and Light. A short-sample regression is covered by a one-of-three real source test. Two dependency deprecations remain. Current dashboard usage and optional authenticated data providers remain unverified. ADR-038 Preview configuration now uses a separate sensitive verifier. No warnings from final hosted security or performance checks.
+
+### BM-2F-002 - 2F MEASURED_LOCAL
+
+HANDOFF-2F-002 - 2F provider supplement - ADR-044, BM-2F-002. [Verification and permissions](docs/providers.md). 2026-12-13T10:18:52-08:00. PyCharm Python 3.12.8 on the existing workstation. [Aggregate observations](docs/providers.json). Real backend requests and public downloads, no hosting or billing benchmark. GRID and Cito 25 rows each. Three scheduled alignments and zero actual-time matches. Repeat response bytes 0 and 0. Official and fallback samples 4 each. GitHub 200 then 304. Chiro 440 rows each format. YouTube 10 candidates. One synthetic OpenAI result, 34 input and 12 output tokens, estimated USD 0.0000218. No replacement of preceding measurements.
+
+### BM-3A-001 — 3A MEASURED_LOCAL
+
+HANDOFF-3A-001 · 3A COMPLETED · ADR-045, BM-3A-001. Responsive application shell. Blockers none. 2026-12-13T10:44:53-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17 and Edge. PASS. 14 Edge scenarios, 3 Vitest tests and TypeScript build passed. Replay heap 14,264,980 bytes. Dark and Light at 360 and 1366 px. Keyboard navigation, expiry and state retention passed. Vite ignored client directives in the icon library. Future analytical routes identify unavailable content. VERIFY-007 protected test outstanding.  Reproduce using [Phase 3 verification](docs/phase-3.md).
+
+### BM-3B-001 — 3B MEASURED_LOCAL
+
+HANDOFF-3B-001 · 3B COMPLETED · ADR-046, BM-3B-001. Independent samples and reproducible map filters. Blockers none. 2026-12-13T10:54:09-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17 and Edge. PASS. 17 focused Python tests, Ruff, build, shell and Explorer Edge checks. Four completed GRID series from December 11–13. Real VCT 3/5 and 5/5. Keyboard continuation, 360 and 1366 px, both themes and invalid dates passed. Continuation availability was controlled for the keyboard test. Real bounds and continuation are tested separately. Source absence limits roster, event region, current agent roles and inventory evidence. Side filters select starting sides.  Reproduce using [Phase 3 verification](docs/phase-3.md).
+
+### BM-3C-001 — 3C MEASURED_LOCAL
+
+HANDOFF-3C-001 · 3C COMPLETED · ADR-047, BM-3C-001. Weighted coaching dashboard. Blockers none. 2026-12-13T10:58:24-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17 and Edge. PASS. Two dashboard tests, Ruff, three Vitest tests, build and Edge comparison passed. 7.062 seconds including login. Unequal 3/5 and 5/5 samples. Verified two direct meetings, keyboard operation, 1366 and 360 px, both palettes and exact radar restoration. Reference snapshot lacks economy and players. GRID overtime side remains unknown. Filtered maps cannot substitute for a complete series.  Reproduce using [Phase 3 verification](docs/phase-3.md).
+
+### BM-3D-001 — 3D MEASURED_LOCAL
+
+HANDOFF-3D-001 · 3D COMPLETED · ADR-048, BM-3D-001. Independent coverage and job controls. Blockers none. 2026-12-13T11:04:38-08:00. Windows, PyCharm Python 3.12.8, PostgreSQL 17 and Edge. PASS. 23 Python checks, three Vitest tests, build, two activity and two manager Edge tests passed. Six real steps saved across unequal samples. Keyboard operations, 1366 and 360 px and both themes passed. Controlled pause states use real saved rows. Database tests exercise transitions. Cito counters exclude external traffic. Protected verification follows in the integrated build.  Reproduce using [Phase 3 verification](docs/phase-3.md).
+
+### BM-3E-001 — 3E MEASURED_LOCAL and MEASURED_PREVIEW
+
+HANDOFF-3E-001 · 3E COMPLETED · ADR-049, BM-3E-001. Independent VOD discovery, playback and integrated regression. Blockers none. 2026-12-13T11:33:14-08:00. PASS. 117 Python tests, Ruff, three Vitest tests, build, 20 local Edge scenarios and 20 protected appearance checks passed. Both themes, System, keyboard, restored jobs, absent data and video fallback passed.
+
+- Local Windows, PyCharm Python 3.12.8, PostgreSQL 17 and Edge. Startup 1.895 s. API 1.453 CPU s and 113,102,848 peak bytes. Vite 0.672 CPU s and 135,458,816 peak bytes. Dist 792,874 bytes. Comparison 0.915 s. Replay heap 24,909,604 bytes. These individual runs do not replace earlier baselines.
+- Protected Preview sfo1. The 7,399-byte dashboard response took 0.420 s with identical local and hosted team evidence. Unpacked function 59,359,356 bytes. Reserve 4,320 s. Cito authenticated and repeated from cache. 736 recorded rounds and four advanced steps survived page closure. 54 requests, no requests while closed and zero page errors.
+- Local playback passed on an official upload. The 1 s seek advanced from 1.12 to 2.04 s. VERIFY-008 remains partial. No eligible live round or kill index. The short live seek passed. YouTube returned error 5 on a 60-second seek. Keep the external link and structured evidence available. The 104 s chapter is a controlled test only. See [capture hashes](docs/phase-3.json), [report](docs/phase-3-report.md) and [reproduction guide](docs/phase-3.md).
+
+## Phase 4 operations
+
+2026-12-13T15:47:14-08:00 · 4H IN_PROGRESS · Owner approved Revision 5.0, all nine amendments and Phase 4 only. 3E archive and approved review verified. Direct prerequisites 0E, 1F, 2F and 3A–3E accepted. Scope includes document compatibility, recovery and the release veto.
+
+### BM-4H-001 · NOT_APPLICABLE for application speed
+
+HANDOFF-4H-001 · 2026-12-13T15:53:42-08:00 · Local PyCharm SDK 3.12.8, CLI pytest. 26 passed, one unrelated deselected, 7.90 s, two dependency warnings. 210 restored members, 46 Preview inputs, five prior archives, three captures, 53 route declarations, 78 packages. No application, database or hosted workload. [Inspection record](docs/jetbrains-evidence/README.md).
+
+### BM-4I-001 · MEASURED_LOCAL and MEASURED_PREVIEW · December 13, 2026
+
+HANDOFF-4I-001 · [Scope, thresholds and resource scenarios](docs/phase-4-eligibility.md), [T5](docs/phase-4-feasibility.md), [digests](docs/phase-4-metrics.json). Six reads each. API median 10.545 / 394.76 ms, process CPU mean 7.8125 / 13.738 ms, 33,547 bytes, matching masks. Account usage unverified. Ten series inspected locally. Ruff clean. 139 Python tests and three Vitest tests passed. Two deprecation warnings. 23 local Edge tests passed. Ten targeted tests passed after adding the CPU guard. No historical comparison on this new endpoint.
+
+2026-12-13T16:42:50-08:00 · 4A and 4J IN_PROGRESS. Dependencies verified. 4I ZIP b39ab08a81847bc8207cee44c1780b2c33ec892a04e5851eae9ba89e0f080b31. Preserve 4I budgets. Limit observation pages to 512 KiB, 100 events. Require independent holdouts and confirmed floors before overlays. Group compatible Preview checks.
+
+### BM-4A-001 · MEASURED_LOCAL and MEASURED_PREVIEW · December 13, 2026
+
+HANDOFF-4A-001 · 15 controls and 13 holdouts. Maximum normalized residual 1.67e-16. API median 10.17 / 426.38 ms. [Methods and limits](docs/phase-4-spatial.md). 147 Python, 3 Vitest and 25 Edge passed together. Ruff and build passed.
+
+### BM-4J-001 · MEASURED_LOCAL and MEASURED_PREVIEW · December 13, 2026
+
+HANDOFF-4J-001 · 115 full, 2,022 partial. Three reversals. Median 9.66 / 392.39 ms on matched round pages. [Methods and limits](docs/phase-4-spatial.md). 147 Python, 3 Vitest and 25 Edge passed together. Ruff and build passed.
+
+2026-12-13T17:02:13-08:00 · 4B and 4K IN_PROGRESS. Prerequisites and recovery verified. Movement exposure and event ledgers. No unsupported calibration. Retain O1, 512 KiB windows and 4I budgets.
+
+### BM-4B-001 · MEASURED_LOCAL and MEASURED_PREVIEW · December 13, 2026
+
+HANDOFF-4B-001 · Haven 11,947 observations. 19,474-byte dense page. Keyboard pan and zoom 42–61 ms. Protected fallback median 452.69 / 422.01 ms. [Methods and limits](docs/phase-4-tracks.md). 153 Python and three Vitest passed. Edge 28/29 then all six affected and adjacent cases passed after selector repair. Build and Ruff passed.
+
+### BM-4K-001 · MEASURED_LOCAL and MEASURED_PREVIEW · December 13, 2026
+
+HANDOFF-4K-001 · 1,879 damage records, 1,848 positive target amounts, 43 plant completions. Protected fallback median 393.38 / 403.92 ms. [Methods and limits](docs/phase-4-tracks.md). 153 Python and three Vitest passed. Edge 28/29 then all six affected and adjacent cases passed after selector repair. Build and Ruff passed.
+
+2026-12-13T17:20:22-08:00 · 4C and 4D IN_PROGRESS. Prerequisites and recovery verified. Ability and equipment projections. Retain field-specific uncertainty. Retain O1, 512 KiB windows and 4I budgets.
+
+### BM-4C-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4C-001 · 2,192 casts matched. Protected denial median 398.604 ms. [Evidence](docs/phase-4-profiles.md). 156 Python, three Vitest and 31 Edge passed. Three targeted profile tests passed after grid changes. Build and Ruff passed.
+
+### BM-4D-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4D-001 · 29 points in 12 team-rounds, seven independently attributed uses. Protected median 372.513 ms. [Evidence](docs/phase-4-profiles.md). 156 Python, three Vitest and 31 Edge passed. Three targeted profile tests passed after grid changes. Build and Ruff passed.
+
+2026-12-13T21:05:51-08:00 · 4L IN_PROGRESS. Prior checkpoint and dependencies verified. Use direct lifecycle links and withhold unsupported impact. Preserve O1 and 4I budgets.
+
+### BM-4L-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4L-001 · 2,192 casts matched. 61/61 sampled casts had readiness data. Preview medians 369.344 and 367.486 ms for unavailable layers. [Evidence](docs/phase-4-lifecycle.md). 18 targeted Python and four Edge passes. Rechecked lifecycle unit/API and expanded Edge fixture. Build and Ruff passed.
+
+2026-12-13T21:15:08-08:00 · 4E IN_PROGRESS. Prior checkpoint and dependencies verified. Bounded historical replay and hosted availability. Preserve O1 and 4I budgets.
+
+### BM-4E-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4E-001 · Local 5,389 events, 61 rounds, 78 pages, 308,648-byte maximum. Protected VCT fallback 639 bytes and 421.093 ms median. No hosted full replay. [Evidence](docs/phase-4-replay.md). 161 Python and three Vitest passed. 35 of 36 Edge initially. After the status fix all three replay Edge and four targeted Python cases passed. Build and Ruff passed.
+
+2026-12-13T21:59:54-08:00 · 4E resumed from verified archive 001. Owner authorized an on-device implementation subject to source permission. Original release veto retained pending measurement.
+
+### BM-4E-002 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4E-002 · 61 rounds, 5,389 ten-lane events and 78 pages matched both targets. Protected indexing 4,998 ms. Peak body 283,031 bytes. No upload. [Evidence](docs/phase-4-device.md). 163 Python, three Vitest and 36 Edge passes across two batches. Both device traversals passed. TypeScript, Vite and Ruff passed.
+
+2026-12-13T22:10:57-08:00 · 4F IN_PROGRESS. Prior checkpoint and dependencies verified. Kill inspection, bounded signed evidence and historical participant lanes. Preserve O1 and 4I budgets.
+
+### BM-4F-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4F-001 · 440 historical kill anchors. Cached inspection p95 89 ms local and 77 ms in protected Preview. Six Edge regressions passed. [Evidence](docs/phase-4-moments.md). Eight Python checks passed, including 440 historical snapshots. Both full browser passes, focus, scope isolation, build and Ruff passed.
+
+2026-12-13T22:19:19-08:00 · 4G IN_PROGRESS. Prior checkpoint and dependencies verified. Death evidence, five-second trade checks and comparable independent series. Preserve O1 and 4I budgets.
+
+### BM-4G-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-4G-001 · The final local and isolated Preview median round changes were 70 and 59 ms. Maximums were 104 and 91 ms including automation, round reads and rendering. The player-map calculation and display took 237 and 143 ms. Directory reads took 977 and 2228 ms. Cached selection p95 was 255 and 102 ms. The full-series digest matched in both environments. [Evidence](docs/phase-4-deaths.md). 170 Python and seven Vitest tests, 36 Edge tests, Ruff, build and independent historical digest passed.
+
+## Phase 5 operations
+
+2026-12-13T22:50:29-08:00 · Owner approved HANDOFF-4G-001 and Phase 5 only. This section supersedes earlier stops and permission holds for the two [confirmed GRID purposes](docs/phase-5-authorization.json). Authorized judges may download and process historical data directly on device for evaluation. Local predictive training is permitted within this project at its Phase 7 stages. No model execution in Phase 5. No public access, redistribution, commercial or post-hackathon use, new hosting, production, purchases, paid generation or push.
+
+5A IN_PROGRESS · 0C, 1C, 4D and 4G accepted. Verified all 332 recovery members and sidecar before changes. Scope covers targeted access checks and evidence-backed round economy. Preserve separate validation, quality, feasibility and resource gates.
+
+Reused the verified 4G archive and T5 sample. The authorization change adds no validated model, training observation or account headroom. The scoped comparison below covers the permission change and new economy projection only.
+
+### BM-5A-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5A-001 · 1,830 participant observations across 61 rounds, 180 item movements. Local and protected maximum map reads 30 and 27 ms. Median access 6.528 and 152.908 ms. [Evidence](docs/phase-5-economy.md). Six access checks, two economy unit tests, local and protected Edge, independent reference, build, private artifact scan and Ruff passed.
+
+2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.

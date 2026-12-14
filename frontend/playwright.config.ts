@@ -15,7 +15,11 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "D:\\envs\\env\\Scripts\\python.exe -B main.py",
+      command:
+        "D:\\envs\\env\\Scripts\\python.exe -B " +
+        (process.env.MATCH_LIVE_VIDEO === "1"
+          ? "-m scripts.phase3_local"
+          : "main.py"),
       cwd: "..",
       url: "http://127.0.0.1:8042/api/v1/health",
       timeout: 60_000,

@@ -5,7 +5,6 @@ from urllib.parse import parse_qs, urlsplit
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.pool import NullPool
 
 ROOT = Path("D:/ValorantIntelligenceData")
 if not os.getenv("VERCEL") and os.getenv("APP_ENV", "local") == "local":
@@ -41,6 +40,11 @@ class Settings:
             and parse_qs(urlsplit(self.url).query).get("sslmode") in (["require"], ["verify-full"])
         ):
             raise RuntimeError("Preview requires TLS")
+        elif os.getenv("VERCEL") and (
+            not (urlsplit(self.url).username or "").startswith("match_app.")
+            or any(os.getenv(k) for k in ("DIRECT_DATABASE_URL", "DATABASE_DIRECT_URL"))
+        ):
+            raise RuntimeError("Use a restricted login in Preview")
         self.downloads = int(os.getenv("DOWNLOAD_CONCURRENCY", "3"))
         if not 1 <= self.downloads <= 3:
             raise RuntimeError("Use one to three downloads")
@@ -58,7 +62,13 @@ engine = create_engine(
     **(
         {"pool_size": 5, "max_overflow": 2, "pool_timeout": 5, "pool_pre_ping": True}
         if settings.local
-        else {"poolclass": NullPool}
+        else {
+            "pool_size": 1,
+            "max_overflow": 2,
+            "pool_timeout": 5,
+            "pool_pre_ping": True,
+            "pool_recycle": 60,
+        }
     ),
     connect_args={"connect_timeout": 5, "prepare_threshold": None},
     hide_parameters=True,
@@ -66,18 +76,36 @@ engine = create_engine(
 
 # local storage, cloud compute, cloud persistence, judge display, visitor display, AI, training
 POLICY = {
-    "starter": (True, False, False, False, False, False, False),
+    # Judge display is limited to the authorized browser. Training is local and project-only.
+    "starter": (True, False, False, True, False, False, True),
+    "starter_abilities": (True, False, False, True, False, False, True),
     "starter_demo": (True, False, False, True, False, False, False),
     "vct_summary": (True, True, True, True, True, False, False),
     "reference_version": (True, True, True, True, True, False, False),
 }
 
 
-def require_starter():
-    if not (
+GRID_END = int(datetime(2027, 2, 3, 23, tzinfo=UTC).timestamp())
+GRID_REVISION = "af2355877299e99b27e247951415e6fb5a40fc82"
+
+
+def grid_active(now):
+    return os.getenv("GRID_DISABLED", "0") == "0" and now < GRID_END
+
+
+def training_permitted(source, revision, purpose):
+    """Source permission only. Stage, manifest, evaluation and release checks are independent."""
+    return (
         settings.local
-        and POLICY["starter"][0]
-        and os.getenv("GRID_DISABLED") != "1"
-        and datetime.now(UTC) < datetime(2027, 2, 3, 23, tzinfo=UTC)
-    ):
+        and source in ("starter", "starter_abilities")
+        and revision == GRID_REVISION
+        and purpose == "hackathon-predictive-training"
+        and POLICY[source][0]
+        and POLICY[source][6]
+        and grid_active(datetime.now(UTC).timestamp())
+    )
+
+
+def require_starter():
+    if not (settings.local and POLICY["starter"][0] and grid_active(datetime.now(UTC).timestamp())):
         raise PermissionError("Historical source disabled")

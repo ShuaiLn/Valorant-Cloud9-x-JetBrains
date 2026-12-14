@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-13",
+  "feature": "PyCharm execute_run_configuration",
+  "file": "tests/test_telemetry.py",
+  "test": "test_gap_and_alive_denominators",
+  "line": 34,
+  "exitCode": 0,
+  "summary": [
+    "collecting ... collected 1 item",
+    "======================== 1 passed, 2 warnings in 2.59s ========================"
+  ],
+  "redactions": "Only collection and result lines retained. No paths, parameters or session metadata."
+}

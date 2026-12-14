@@ -1,0 +1,72 @@
+{
+  "classification": "MEASURED_PREVIEW",
+  "cito_preview": "dpl_CezmR17Y8nxeZWu6XVSA7eAgdh9R",
+  "preview": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+  "inputs_sha256": "650654a33c827974697e9cd677823d1d203c32a5bd137082a22c4e58b3cf23d7",
+  "evidence_sha256": {
+    "hosted-phase3-1797189199432025400.json": "78ec9ffbe16f42cb356ce9c03f330913d230e426d8ef6eea3ea667f5f49f48fd",
+    "hosted-phase3-1797189983210127300.json": "a9dc2d577f77afe622f83a05032cd0cc03f317d467fb7b36303460b55ad800dc",
+    "hosted-browser-1797190026499586200.json": "2cb57f60547bf618978b6f3f344fede554233730e559411c8b069d4d5f077086"
+  },
+  "previous_sha256": {
+    "HANDOFF-2F-002.zip": "7d9aff278b7dc5b5e6e225349368b2917b94992fba400026e3b08de6d9e9147a",
+    "HANDOFF-3A-001.zip": "da497d7ee46687bcc9fde70a22e4879096e497bd34ba6ec854cc0d7999d7ad5e",
+    "HANDOFF-3B-001.zip": "10d87cdd44f01e3b9e9491e17a35208cf72e520f9f4209b82100133b782dbfeb",
+    "HANDOFF-3C-001.zip": "11d98a0a1bae15f3009104ca5604fa1b5a249af61c7b24ddf59912344421201f",
+    "HANDOFF-3D-001.zip": "1358fdffbf865c8bd64bcdef547798ca6740288ff341112c88bc371f1deafd86"
+  },
+  "cito": {
+    "protected": 302,
+    "reserve": 4320,
+    "cito_authenticated": true,
+    "cito_cached": false,
+    "deduplicated": true,
+    "seconds": 0.414,
+    "size": 7399,
+    "same_evidence": true,
+    "official_links": 6,
+    "package": 59358591,
+    "region": "sfo1",
+    "classification": "MEASURED_PREVIEW",
+    "recorded": "2026-12-13T19:13:19.432025+00:00",
+    "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app"
+  },
+  "integrated": {
+    "protected": 302,
+    "reserve": 4320,
+    "seconds": 0.42,
+    "size": 7399,
+    "same_evidence": true,
+    "official_links": 6,
+    "package": 59359356,
+    "region": "sfo1",
+    "classification": "MEASURED_PREVIEW",
+    "recorded": "2026-12-13T19:26:23.211128+00:00",
+    "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app"
+  },
+  "browser": {
+    "submitted": "QUEUED",
+    "closed_ms": 924.4231999999997,
+    "no_page_ms": 12196.6167,
+    "closed_requests": 0,
+    "first_return": "COMPLETED",
+    "rounds": 736,
+    "replay": true,
+    "advanced_steps": 4,
+    "closed_advanced_requests": 0,
+    "appearance_checks": 20,
+    "phase3_views": true,
+    "requests": 54,
+    "errors": 0,
+    "db": {
+      "state": "COMPLETED",
+      "created": "2026-12-13 19:26:27.608850+00:00",
+      "changed": "2026-12-13 19:26:31.361086+00:00",
+      "elapsed_s": "3.752236",
+      "committed_steps": 2
+    },
+    "classification": "MEASURED_PREVIEW",
+    "recorded": "2026-12-13T19:27:06.499586+00:00",
+    "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app"
+  }
+}

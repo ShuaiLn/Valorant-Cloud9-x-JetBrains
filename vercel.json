@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "regions": ["sfo1"],
   "installCommand": "npm ci --prefix frontend",
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
-  "functions": { "api/index.py": { "maxDuration": 90, "excludeFiles": "frontend/**" } },
+  "functions": { "api/index.py": { "regions": ["sfo1"], "maxDuration": 90, "excludeFiles": "frontend/**" } },
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
 }

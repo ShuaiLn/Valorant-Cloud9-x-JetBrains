@@ -1,0 +1,102 @@
+{
+  "source": "Owner-supplied dashboard snapshot, December 12, 2026 Pacific time",
+  "vercel_window": "Vercel Hobby, Last 30 Days, all projects",
+  "supabase_window": "Supabase Free, Ning organization, December 10, 2026 to January 10, 2027, all projects",
+  "units": "Decimal KB, MB and GB. Egress at displayed precision. Other project size is informational only.",
+  "vercel": {
+    "active_cpu_s": [
+      41,
+      14400
+    ],
+    "memory_gb_h": [
+      0.11,
+      360
+    ],
+    "invocations": [
+      374,
+      1000000
+    ],
+    "data_bytes": [
+      1490000,
+      100000000000
+    ],
+    "origin_bytes": [
+      334530,
+      10000000000
+    ],
+    "cdn_requests": [
+      406,
+      1000000
+    ],
+    "throttled_requests": [
+      0,
+      null
+    ],
+    "non_fluid_gb_h": [
+      0,
+      100
+    ],
+    "build_minutes": [
+      2,
+      6000
+    ],
+    "build_cpu_minutes": [
+      12,
+      null
+    ],
+    "deployment_storage_mb": [
+      1.44,
+      10000
+    ],
+    "functions_storage_mb": [
+      0,
+      10000
+    ]
+  },
+  "supabase": {
+    "project_database_mb": [
+      26.54,
+      500
+    ],
+    "other_project_database_mb": [
+      37.37,
+      500
+    ],
+    "approx_egress_gb": [
+      0,
+      5
+    ],
+    "approx_cached_egress_gb": [
+      0,
+      5
+    ],
+    "storage_gb": [
+      0.001,
+      1
+    ],
+    "edge_invocations": [
+      308,
+      500000
+    ],
+    "log_ingestion_gb": [
+      0.002,
+      1
+    ],
+    "log_query_gb": [
+      0.021,
+      100
+    ],
+    "monthly_active_users": [
+      0,
+      50000
+    ],
+    "realtime_peak": [
+      0,
+      200
+    ],
+    "realtime_messages": [
+      0,
+      2000000
+    ]
+  }
+}

@@ -94,7 +94,7 @@ def build():
     missing = {canonicalize_name(p.name) for p in pins} - wheels.keys()
     if missing:
         raise SystemExit("Missing Linux wheels " + str(sorted(missing)))
-    target = ROOT / "preview-inputs.zip"
+    target = ROOT / "phase2-preview-inputs.zip"
     files = sources()
     with ZipFile(target, "w", ZIP_DEFLATED) as bundle:
         for f in files:
@@ -118,7 +118,7 @@ def build():
         "wheels": len(libs),
     }
     print(info)
-    (ROOT.parent / "benchmarks/package.json").write_text(json.dumps({**info, "dependencies": libs}))
+    (ROOT.parent / "benchmarks/phase2-package.json").write_text(json.dumps({**info, "dependencies": libs}))
 
 
 if __name__ == "__main__":

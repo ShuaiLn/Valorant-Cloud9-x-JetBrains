@@ -1,0 +1,147 @@
+"""Private, event-bound historical replay over the existing native and facts partitions."""
+
+import hashlib
+import threading
+from time import monotonic
+
+import orjson
+
+from backend.config import require_starter, settings
+from backend.fusion import digest
+
+from . import frames, timeline
+from .components import Planner, read_chunk
+
+VERSION = "replay-1"
+FIELDS = ("alive", "position", "currentHealth", "currentArmor", "side", "money", "orientation")
+LIMIT = 32 * 1024 * 1024
+_lock = threading.Lock()
+_cache = {}
+INVALID = {"malformed", "malformed_clock", "out_of_order", "conflict", "score_conflict", "missing_map"}
+
+
+def stamp(paths):
+    def content(path):
+        try:
+            with path.open("rb") as f:
+                return hashlib.file_digest(f, "sha256").hexdigest()
+        except FileNotFoundError:
+            return None
+
+    return tuple(content(p) for p in paths)
+
+
+def load(idx, owner, match, source):
+    """One bounded local working set. Reauthorize first. Never cache a permission decision."""
+    require_starter()
+    if not settings.local or idx.rev != source or match not in idx.events:
+        return None
+    planner = Planner(idx)
+    version = idx.version(match)
+    paths = [
+        planner.path(match, name, digest([version, v]))
+        for name, v in (("frames", frames.VERSION), ("facts", timeline.VERSION))
+    ]
+    with _lock:
+        fingerprint = stamp(paths)
+        key = (str(owner), source, match, version, fingerprint)
+        if _cache.get("key") == key and monotonic() < _cache["expires"]:
+            return _cache["value"]
+        _cache.clear()
+        if not fingerprint[0]:
+            return None
+        native, actions = (read_chunk(p) for p in paths)
+        if (
+            not native
+            or INVALID.intersection(native["meta"]["anomalies"])
+            or fingerprint != stamp(paths)
+        ):
+            return None
+        valid = bool(actions) and not INVALID.intersection(actions["meta"]["anomalies"])
+        value = native["data"], actions["data"] if valid else {}, fingerprint
+        if sum(len(orjson.dumps(rows)) for groups in value[:2] for rows in groups.values()) <= LIMIT:
+            _cache.update(key=key, value=value, expires=monotonic() + 60)
+        return value
+
+
+def measured(pair, at, rows):
+    if pair is None:
+        return None
+    value, index = pair
+    r = frames.field(value, index, at, rows)
+    if r["status"] == "Unknown":
+        return None
+    return [r["value"], r["offsetMs"], r["status"], index, r["precisionNs"]]
+
+
+def marker(lane: dict, at, rows) -> list | None:
+    inventory = lane.get("inventory")
+    items = inventory[0] if inventory else None
+    if not isinstance(items, dict):
+        return None
+    for item in items.values():
+        name = measured(item.get("name"), at, rows)
+        qty = measured(item.get("quantity"), at, rows)
+        if name and str(name[0]).casefold() == "operator" and qty and qty[0] == 1 and qty[3] == name[3]:
+            return name
+    return None
+
+
+def build(rows, actions):
+    events = frames.events(rows)
+    chronology = {row["causalIndex"]: row for row in events}
+    ledger = timeline.reduce_round(rows, actions or {})
+    annotations = {r["eventId"]: r for r in ledger["combat"] + ledger["spike"]["rows"]}
+    state = {}
+    lives = {}
+    last = None
+    low: list[float | None] = [None, None]
+    high: list[float | None] = [None, None]
+    for i, f in enumerate(rows):
+        if f[9] or f[10] or i and rows[i - 1][10]:
+            state.clear()
+            lives.clear()
+            last = None
+        frames.change(state, lives, orjson.loads(f[-1]), i, f[8])
+        entry = chronology[i]
+        event = annotations.get(f[4], {})
+        fact = (actions or {}).get(f[4], {})
+        entry["action"] = {k: v for k, v in fact.items() if v is not None and k != "action"}
+        entry["role"] = "Cast" if f[7] == "player-used-ability" else event.get("role")
+        if event.get("role") == "Spike":
+            last = {"eventId": f[4], "time": f[5], "action": event["objective"], "actor": event["actor"]}
+        entry["lastSpikeEvent"] = last
+        entry["objectiveConflict"] = ledger["spike"]["conflict"]
+        at = [*f[:-1], i]
+        lanes = {}
+        for pid, lane in state.items():
+            fields = {name: measured(lane.get(name), at, rows) for name in FIELDS}
+            fields["possession"] = marker(lane, at, rows)
+            position = fields["position"]
+            if position and position[2] == "Exact":
+                for axis, x in enumerate(position[0]):
+                    a, b = low[axis], high[axis]
+                    low[axis] = x if a is None else min(a, x)
+                    high[axis] = x if b is None else max(b, x)
+            lanes[pid] = fields
+        entry["lanes"] = lanes
+    return {
+        "events": events,
+        "bounds": [low, high] if low[0] is not None else None,
+        "hasFacts": actions is not None,
+    }
+
+
+def roster(idx, match, gid):
+    from .profiles import context
+
+    return [
+        {
+            "id": pid,
+            "name": r.get("player_name"),
+            "team": r.get("team_name"),
+            "teamId": r.get("team_id"),
+            "agent": r.get("character_name"),
+        }
+        for pid, r in context(idx, match, gid).items()
+    ]

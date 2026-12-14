@@ -1,11 +1,10 @@
-"""Two bounded, fenced steps for the non-production VCT workload."""
+"""Durable leased reference and scoped analysis jobs."""
 
 import hashlib
 import hmac
 import threading
 import time
 import uuid
-from datetime import datetime
 from typing import Annotated
 
 import httpx
@@ -16,9 +15,11 @@ from pydantic import BaseModel, ConfigDict
 
 from analytics.windows import window
 
+from . import advanced, resources
 from .auth import digest, transaction, visitor
 from .config import settings
 from .metrics import audit, measurement
+from .updates import updates
 
 router = APIRouter()
 wake = threading.Event()
@@ -28,6 +29,7 @@ Owner = Annotated[uuid.UUID, Depends(visitor)]
 class Submission(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_key: uuid.UUID
+    scope_id: uuid.UUID | None = None
 
 
 def dispatch():
@@ -43,17 +45,44 @@ def dispatch():
 
 @router.post("/jobs", status_code=202)
 def submit(body: Submission, owner: Owner):
+    steps = advanced.plan(body.scope_id, owner) if body.scope_id else []
     with transaction(owner) as db:
         row = db.execute(
-            """INSERT INTO private.jobs AS j(owner,request_key,source_version)
-            SELECT %s,%s,revision FROM private.sample
-            ON CONFLICT(owner,request_key) DO UPDATE SET request_key=excluded.request_key
+            """INSERT INTO private.jobs AS j(owner,request_key,source_version,scope_id,restricted)
+            SELECT %s,%s,coalesce(%s, (SELECT revision FROM private.sample)),%s,%s
+            ON CONFLICT(owner,request_key) DO NOTHING
             RETURNING id,state,created""",
-            (owner, body.request_key),
+            (
+                owner,
+                body.request_key,
+                "observations-1" if steps else None,
+                body.scope_id,
+                any(s["source"] == "GRID Starter" for s in steps),
+            ),
         ).fetchone()
+        inserted = row is not None
+        if inserted and steps:
+            db.executemany(
+                "INSERT INTO private.job_steps(job,seq,spec) VALUES (%s,%s,%s)",
+                [(row["id"], n, Jsonb(spec)) for n, spec in enumerate(steps)],
+            )
+        if inserted:
+            db.execute("SELECT set_config('match.internal','on',true)")
+            if not resources.check(
+                db, row["id"], len(steps) or 2, any(s["source"] == "GRID Starter" for s in steps)
+            ):
+                row["state"] = "PAUSED_BUDGET"
+        if not inserted:
+            row = db.execute(
+                """SELECT id,state,created,scope_id FROM private.jobs
+                               WHERE owner=%s AND request_key=%s""",
+                (owner, body.request_key),
+            ).fetchone()
+        if not inserted and row and row.pop("scope_id") != body.scope_id:
+            raise HTTPException(409, "Request key already used")
         if not row:
             raise HTTPException(503, "Reference sample unavailable")
-    if row["state"] == "QUEUED":
+    if inserted:
         dispatch()
     return row
 
@@ -61,22 +90,51 @@ def submit(body: Submission, owner: Owner):
 def claim():
     with transaction() as db:
         db.execute("SELECT pg_advisory_xact_lock(420002)")
-        db.execute("""UPDATE private.jobs SET state='FAILED',token=NULL,lease=NULL,changed=clock_timestamp(),
-                    failure='lease expired' WHERE state='PROCESSING' AND lease<now() AND attempts>=3""")
+        for stale in db.execute("""SELECT * FROM private.jobs WHERE state='PROCESSING'
+            AND lease<now() AND tries>=3 FOR UPDATE SKIP LOCKED""").fetchall():
+            advanced.record_retry(db, stale, "Lease expired")
+            resources.release(db, stale["id"])
+            if stale["scope_id"]:
+                advanced.complete_step(db, stale, None)
+            else:
+                db.execute(
+                    """UPDATE private.jobs SET state='FAILED',token=NULL,lease=NULL,
+                    changed=clock_timestamp(),failure='Lease expired' WHERE id=%s""",
+                    (stale["id"],),
+                )
         count = db.execute(
             """SELECT count(*) n FROM private.jobs WHERE state='PROCESSING' AND lease>=now()"""
         ).fetchone()
         if count["n"] >= 2:
             return None
-        return db.execute("""WITH candidate AS (
-          SELECT id FROM private.jobs j WHERE attempts<3 AND
-          ((state IN ('QUEUED','WAITING_RETRY') AND due<=now()) OR (state='PROCESSING' AND lease<now()))
+        job = db.execute("""WITH candidate AS (
+          SELECT id FROM private.jobs j WHERE tries<3 AND
+          ((state IN ('QUEUED','WAITING_RETRY','PAUSED_BUDGET') AND due<=now()) OR (state='PROCESSING' AND lease<now()))
           AND NOT EXISTS (SELECT 1 FROM private.jobs other WHERE other.owner=j.owner
                        AND other.state='PROCESSING' AND other.lease>=now())
           ORDER BY created FOR UPDATE SKIP LOCKED LIMIT 1)
-          UPDATE private.jobs j SET state='PROCESSING',attempts=attempts+1,token=gen_random_uuid(),
+          UPDATE private.jobs j SET state='PROCESSING',attempts=attempts+1,tries=tries+1,token=gen_random_uuid(),
             lease=now()+interval '150 seconds',changed=clock_timestamp()
           FROM candidate WHERE j.id=candidate.id RETURNING j.*""").fetchone()
+
+        if job:
+            steps = resources.outstanding(db, job["id"], job["step"], job["scope_id"])
+            if not resources.check(db, job["id"], steps, job["restricted"], job["attempts"] > 1):
+                db.execute(
+                    "UPDATE private.jobs SET attempts=attempts-1,tries=tries-1 WHERE id=%s", (job["id"],)
+                )
+                return None
+            if job["failure"] == "Paused to protect capacity":
+                db.execute("UPDATE private.jobs SET failure=NULL WHERE id=%s", (job["id"],))
+        if job and job["tries"] > 1 and not job["failure"]:
+            advanced.record_retry(db, job, "Lease expired")
+        if job and job["scope_id"]:
+            job["spec"] = db.execute(
+                """UPDATE private.job_steps SET state='PROCESSING'
+                WHERE job=%s AND seq=%s RETURNING spec""",
+                (job["id"], job["step"]),
+            ).fetchone()["spec"]
+        return job
 
 
 def heartbeat(job, stop):
@@ -112,21 +170,16 @@ def provider_version(m):
 
 
 def compute(job, m):
+    if job.get("scope_id"):
+        return advanced.compute(job)
     if job["step"] == 0:
         sample = load_sample(job)
+        from .cache import reference_batch
+
         return {
             "catalog_version": provider_version(m),
             "version": job["source_version"],
-            "matches": [
-                {
-                    "id": x["id"],
-                    "ms": x["ms"],
-                    "teams": x["teams"],
-                    "rounds": len(x["rounds"]),
-                    "wins": [sum(r[3] == i for r in x["rounds"]) for i in (0, 1)],
-                }
-                for x in sample
-            ],
+            **reference_batch(job["source_version"], sample),
         }
     checkpoint = job["checkpoint"]
     if not checkpoint or checkpoint["version"] != job["source_version"]:
@@ -152,19 +205,32 @@ def finish(job, value, m):
             (job["id"], job["attempts"], m["cpu_s"], m["elapsed_s"], m["rss_bytes"], m["bytes"]),
         )
         if value is None:
+            advanced.record_retry(db, job, "Step unavailable")
+        if job.get("scope_id") and (value is not None or job["tries"] >= 3):
+            advanced.complete_step(db, job, value)
+        elif value is None:
+            if job.get("scope_id"):
+                db.execute(
+                    "UPDATE private.job_steps SET state='QUEUED' WHERE job=%s AND seq=%s",
+                    (job["id"], job["step"]),
+                )
             db.execute(
-                """UPDATE private.jobs SET state=CASE WHEN attempts>=3 THEN 'FAILED' ELSE 'WAITING_RETRY' END,
-                due=now()+attempts*interval '5 seconds',token=NULL,lease=NULL,changed=clock_timestamp(),
+                """UPDATE private.jobs SET state=CASE WHEN tries>=3 THEN 'FAILED' ELSE 'WAITING_RETRY' END,
+                due=now()+tries*interval '5 seconds',token=NULL,lease=NULL,changed=clock_timestamp(),
                 failure='step unavailable' WHERE id=%s""",
                 (job["id"],),
             )
         elif job["step"] == 0:
             db.execute(
-                """UPDATE private.jobs SET checkpoint=%s,token=NULL,lease=NULL,step=1,
+                """UPDATE private.jobs SET checkpoint=%s,token=NULL,lease=NULL,step=1,tries=0,
                 state='QUEUED',changed=clock_timestamp(),failure=NULL WHERE id=%s""",
                 (Jsonb(value), job["id"]),
             )
         else:
+            if settings.local and value.get("algorithm") == "vct-1":
+                from .sync import enqueue
+
+                enqueue(db, job["source_version"], value["matches"])
             key = hashlib.sha256(orjson.dumps(value, option=orjson.OPT_SORT_KEYS)).hexdigest()
             db.execute(
                 "INSERT INTO private.results(digest,payload) VALUES(%s,%s) ON CONFLICT DO NOTHING",
@@ -175,6 +241,7 @@ def finish(job, value, m):
                 result=%s,checkpoint=NULL,changed=clock_timestamp(),failure=NULL WHERE id=%s""",
                 (key, job["id"]),
             )
+        resources.reconcile(db, job, value, m)
     return True
 
 
@@ -195,7 +262,7 @@ def execute():
         if m["elapsed_s"] >= 45 or m["rss_bytes"] >= 850 * 2**20:
             value = None
         committed = finish(job, value, m)
-        if committed and value is not None:
+        if committed:
             dispatch()
         return committed
     finally:
@@ -220,17 +287,20 @@ def scheduler(stop):
         wake.wait(delay)
 
 
-@router.post("/internal/jobs/dispatch")
-def internal(request: Request):
+def authorize_dispatch(request: Request, prefix=""):
     ts = request.headers.get("x-dispatch-time", "")
     ident = request.headers.get("x-dispatch-id", "")
     signature = request.headers.get("x-dispatch-signature", "")
     try:
         valid = (
-            len(ts) <= 12
+            len(ts) == 10
+            and ts.isascii()
+            and ts.isdecimal()
             and abs(int(ts) - time.time()) <= 60
             and str(uuid.UUID(ident)) == ident
-            and hmac.compare_digest(signature, digest(ts + "." + ident, "DISPATCH_SIGNING_SECRET"))
+            and hmac.compare_digest(
+                signature, digest(prefix + ts + "." + ident, "DISPATCH_SIGNING_SECRET")
+            )
         )
     except (ValueError, TypeError):
         valid = False
@@ -242,19 +312,12 @@ def internal(request: Request):
             "INSERT INTO private.dispatches(id) VALUES(%s) ON CONFLICT DO NOTHING", (ident,)
         ).rowcount:
             raise HTTPException(409)
+
+
+@router.post("/internal/jobs/dispatch")
+def internal(request: Request):
+    authorize_dispatch(request)
     return {"processed": execute()}
-
-
-@router.get("/jobs/updates")
-def updates(owner: Owner, since: datetime | None = None):
-    with transaction(owner) as db:
-        rows = db.execute(
-            """SELECT j.id,j.state,j.changed,j.step,j.attempts,j.failure,
-             r.payload AS result FROM private.jobs j LEFT JOIN private.results r ON r.digest=j.result
-             WHERE j.owner=%s AND (%s::timestamptz IS NULL OR j.changed>%s) ORDER BY changed DESC LIMIT 50""",
-            (owner, since, since),
-        ).fetchall()
-    return {"jobs": rows[::-1], "since": rows[0]["changed"] if rows else since}
 
 
 @router.get("/jobs/{jid}/replay")
@@ -264,7 +327,7 @@ def reference(jid: uuid.UUID, start: int, end: int, owner: Owner, cursor: int = 
     with transaction(owner) as db:
         row = db.execute(
             """SELECT r.payload FROM private.jobs j JOIN private.results r ON j.result=r.digest
-                       WHERE j.owner=%s AND j.id=%s""",
+                       WHERE j.owner=%s AND j.id=%s AND j.scope_id IS NULL""",
             (owner, jid),
         ).fetchone()
     if row is None:
@@ -274,3 +337,95 @@ def reference(jid: uuid.UUID, start: int, end: int, owner: Owner, cursor: int = 
         "resolution": "series start",
         "source": "VCT Reference",
     }
+
+
+@router.get("/jobs/{jid}/rounds")
+def rounds(jid: uuid.UUID, series: str, owner: Owner, cursor: int = Query(default=0, ge=0)):
+    with transaction(owner) as db:
+        row = db.execute(
+            """SELECT x AS data FROM private.jobs j JOIN private.sample s ON j.source_version=s.revision
+                CROSS JOIN LATERAL jsonb_array_elements(s.payload) AS x
+                WHERE j.id=%s AND j.owner=%s AND j.scope_id IS NULL AND j.state='COMPLETED' AND x->>'id'=%s""",
+            (jid, owner, series),
+        ).fetchone()
+    if row is None:
+        raise HTTPException(404)
+    records = row["data"]["rounds"]
+    return {
+        "items": records[cursor : cursor + 25],
+        "next": cursor + 25 if len(records) > cursor + 25 else None,
+        "resolution": "round order",
+        "source": "VCT Reference",
+    }
+
+
+@router.get("/jobs")
+def listing(owner: Owner):
+    return updates(owner)["jobs"]
+
+
+@router.get("/jobs/{jid}")
+def detail(jid: uuid.UUID, owner: Owner):
+    with transaction(owner) as db:
+        row = db.execute(
+            """SELECT j.id,j.created,j.changed,j.state,j.scope_id,j.restricted,j.retries,
+            j.failure,j.attempts,j.step,r.payload AS result FROM private.jobs j
+            LEFT JOIN private.results r ON r.digest=j.result WHERE j.id=%s AND j.owner=%s""",
+            (jid, owner),
+        ).fetchone()
+        if not row:
+            raise HTTPException(404)
+        return advanced.display(db, row)
+
+
+def transition(jid, owner, action):
+    with transaction(owner) as db:
+        row = db.execute(
+            "SELECT * FROM private.jobs WHERE id=%s AND owner=%s FOR UPDATE", (jid, owner)
+        ).fetchone()
+        if not row:
+            raise HTTPException(404)
+        if action not in advanced.actions(row["state"]):
+            raise HTTPException(409)
+        step = row["step"]
+        if action == "cancel":
+            state = "CANCELLED"
+            db.execute(
+                "UPDATE private.job_steps SET state='QUEUED' WHERE job=%s AND state='PROCESSING'", (jid,)
+            )
+        else:
+            state = "QUEUED"
+            if row["scope_id"]:
+                pending = db.execute(
+                    """UPDATE private.job_steps SET state='QUEUED' WHERE job=%s
+                     AND state<>'COMPLETED' RETURNING seq""",
+                    (jid,),
+                ).fetchall()
+                if not pending:
+                    raise HTTPException(409, "No unfinished steps")
+                step = min(r["seq"] for r in pending)
+        db.execute(
+            """UPDATE private.jobs SET step=%s,state=%s,token=NULL,lease=NULL,
+            tries=0,due=now(),failure=NULL,changed=clock_timestamp() WHERE id=%s""",
+            (step, state, jid),
+        )
+        db.execute("SELECT set_config('match.internal','on',true)")
+        if action == "cancel":
+            resources.release(db, jid)
+        else:
+            steps = resources.outstanding(db, jid, step, row["scope_id"])
+            if not resources.check(db, jid, steps, row["restricted"]):
+                state = "PAUSED_BUDGET"
+    if action == "retry":
+        dispatch()
+    return {"state": state}
+
+
+@router.post("/jobs/{jid}/cancel")
+def cancel(jid: uuid.UUID, owner: Owner):
+    return transition(jid, owner, "cancel")
+
+
+@router.post("/jobs/{jid}/retry")
+def retry(jid: uuid.UUID, owner: Owner):
+    return transition(jid, owner, "retry")

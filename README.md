@@ -1,6 +1,6 @@
 # Match Room
 
-Phase 0 feasibility project for historical VALORANT scouting. [Resume development](PROGRESS.md) or review the [plan](MASTER_PLAN.md), [verification gaps](KNOWN_ISSUES.md) and [measurements](BENCHMARKS.md). The original planning documents are preserved. Read the [Phase 0 checkpoint report](docs/phase-0.md), [workload results](docs/capacity.md) and [network and storage results](docs/resources.md).
+Match Room provides authenticated VALORANT scouting, durable analysis and notification history. Start with the [Phase 3 completion report](docs/phase-3-report.md) and [scouting, playback and recovery guide](docs/phase-3.md). Read the [Phase 2 completion report](docs/phase-2-report.md) and [verification and recovery guide](docs/phase-2.md). Read the [Phase 1 service guide](docs/phase-1.md) and [completion report](docs/phase-1-report.md). [Resume development](PROGRESS.md) or review the [plan](MASTER_PLAN.md), [verification gaps](KNOWN_ISSUES.md) and [measurements](BENCHMARKS.md). The original planning documents are preserved. Read the [current Phase 0 report](docs/phase-0-hosted.md), [original local checkpoint](docs/phase-0.md), [workload results](docs/capacity.md) and [network and storage results](docs/resources.md).
 
 ## Local Windows setup
 
@@ -28,6 +28,7 @@ npm.cmd --prefix frontend ci
 & $py -B -m scripts.reference
 if (!(Test-Path 'D:\ValorantIntelligenceData\developer.private')) { & $py -B -m scripts.code }
 if (!(Test-Path 'D:\ValorantIntelligenceData\browser.private')) { & $py -B -m scripts.code browser }
+if (!(Test-Path 'D:\ValorantIntelligenceData\administrator.private')) { & $py -B -m scripts.admin }
 & $py -B -m scripts.validate
 & $py -B -m pytest -q
 npm.cmd --prefix frontend test
@@ -40,7 +41,7 @@ The installer uses the [EDB Windows archive](https://www.enterprisedb.com/downlo
 
 Run `& $py -B main.py` and `npm.cmd --prefix frontend run dev` in separate terminals with the settings above. Open http://127.0.0.1:5173 in Edge. Sign in privately using the seven-day code in `D:\ValorantIntelligenceData\developer.private`. Keep the contents out of chat, console logs and the repository. If expired, issue a fresh code with `& $py -B -m scripts.code newlabel`. The Vite proxy forwards /api/v1/health to FastAPI on 8042. Stop each terminal with Ctrl+C and run `& $py -B -m scripts.local stop`. The setup command restarts the database. Use `scripts.local up` to apply pending migrations. `scripts.local down` removes the latest migration and its data, so use an empty test database or back up the dedicated cluster first.
 
-Only eligible participants may use the [GRID Starter source](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md) for this project during the hackathon. Keep it on D: and disable use immediately on loss of eligibility with GRID_DISABLED=1. The default stop time is the scheduled judging end. Keep all derived data private. This repository does not ship source records. No external AI calls or production deployments are enabled.
+See the [GRID authorization and trace](docs/phase-5-authorization.json) and [predictive feasibility report](docs/phase-4-feasibility.md). Eligible project participants and authorized judges may use the [pinned GRID Starter source](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/af2355877299e99b27e247951415e6fb5a40fc82/LICENSE.md) within their respective scopes. Keep workstation files on D: and disable use immediately on loss of eligibility with GRID_DISABLED=1. The default stop time is the scheduled judging end. Keep all derived data private. This repository does not ship source records. No external AI calls or production deployments are enabled.
 
 ## What to test
 
@@ -67,4 +68,10 @@ Start with the setup above. Stop the application processes before tests so the i
 
 The resource report reads a completed two-step reference job from the browser test. The artifact check compares the local build and current preview input ZIP with the configured exclusions. The capacity harness saves each verified cold/warm pair and each full incremental sequence. Omit `--resume` for a fresh run with an archived previous result. Run transfers before capacity to isolate network measurements. The local report covers six representative modules, including preprocessing and serialization. The chart-free time windows in this slice expose the actual observation rows. Full calibrated tactical visualization remains later work.
 
-All detailed measurements, including result digests and private source objects, remain in D:/ValorantIntelligenceData. Never put the whole working directory in a deployment. The local package check uses only the positive entries in .vercelignore. Provider-reported CPU, hosted package size and Supabase traffic require [preview validation](docs/preview.md).
+All detailed measurements, including result digests and private source objects, remain in D:/ValorantIntelligenceData. Never put the whole working directory in a deployment. The local package check uses only the positive entries in .vercelignore. See the [protected Preview measurements](docs/hosted.md) for the deployed function size, application CPU and database traffic. The [final Phase 0 capacity assessment](docs/account-capacity.md) applies the owner’s shared dashboard readings and operating reserve. All Phase 0 gates passed. Phase 1 adds data services through migration 008. See [Phase 2 setup and verification](docs/phase-2.md) for subsequent migrations, administrator bootstrap and authentication.
+
+## Private judge evaluation
+
+In Access codes, choose Authorized judge only for a confirmed evaluator. Deliver the code privately through the approved testing instructions at release. Ordinary and legacy codes have no GRID workspace. Issue a new scoped code for an eligible participant or judge. Relabeling a code cannot upgrade it. Revocation ends server access and device grants last at most five minutes.
+
+Open Match Center → Match Replay with the judge code. Open the device workspace, accept the evaluation terms, load the GRID directory, choose a series and select **Load on this device**. Select a map and round for replay, local tactical analysis, kill moments, death evidence and economy. The browser fetches the original files directly from GitHub, verifies them and uses encrypted IndexedDB. No provider key, manual dataset preparation or developer service is needed for this data path. Delete the device cache after use. No redistribution, public, commercial or post-hackathon use. Stop earlier on withdrawal or revocation and by February 3, 2027 at 3 PM Pacific. Protected Preview is a development environment. Independent release access still requires 9C.

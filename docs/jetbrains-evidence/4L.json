@@ -1,0 +1,128 @@
+{
+  "feature": "PyCharm file inspections",
+  "before": {
+    "analytics/lifecycle.py": [
+      {
+        "line": 135,
+        "column": 28,
+        "description": "Shadows name 'r' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 205,
+        "column": 5,
+        "description": "Shadows name 'observations' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 90,
+        "column": 35,
+        "description": "No overload of 'max' matches the arguments. Argument types: (Unknown, None | SupportsDunderLT[Any] | SupportsDunderGT[Any] | Unknown). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)",
+        "severity": "WARNING"
+      },
+      {
+        "line": 87,
+        "column": 9,
+        "description": "Expected an iterable, got 'SupportsDunderLT[Any] | SupportsDunderGT[Any]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 158,
+        "column": 25,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 158,
+        "column": 67,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 159,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 160,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      }
+    ],
+    "frontend/src/Lifecycle.tsx": [],
+    "backend/profiles.py": [
+      {
+        "line": 153,
+        "column": 5,
+        "description": "Duplicated code fragment (9 lines long)",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 111,
+        "column": 41,
+        "description": "'==' is not supported between '{__ne__, __eq__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 122,
+        "column": 21,
+        "description": "'==' is not supported between '{__ne__, __eq__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 149,
+        "column": 13,
+        "description": "'==' is not supported between '{__ne__, __eq__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 222,
+        "column": 12,
+        "description": "'==' is not supported between '{__eq__}' and 'Literal[\"coverage\"]'",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  "after": {
+    "analytics/lifecycle.py": [
+      {
+        "line": 136,
+        "column": 28,
+        "description": "Shadows name 'r' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 90,
+        "column": 35,
+        "description": "No overload of 'max' matches the arguments. Argument types: (int, int | None). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)",
+        "severity": "WARNING"
+      },
+      {
+        "line": 159,
+        "column": 25,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 159,
+        "column": 67,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 160,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 161,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "PyCharm file inspections",
+  "results": {
+    "frontend/src/device-index.ts": [],
+    "frontend/src/device-worker.ts": [],
+    "frontend/src/Device.tsx": [
+      {
+        "line": 249,
+        "column": 9,
+        "description": "'throw' of exception caught locally",
+        "severity": "WARNING"
+      },
+      {
+        "line": 261,
+        "column": 27,
+        "description": "'throw' of exception caught locally",
+        "severity": "WARNING"
+      },
+      {
+        "line": 428,
+        "column": 34,
+        "description": "Promise returned from command is ignored",
+        "severity": "WEAK WARNING"
+      }
+    ],
+    "scripts/phase4_delivery.py": [
+      {
+        "line": 144,
+        "column": 22,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute 'update'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 145,
+        "column": 39,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 146,
+        "column": 21,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      }
+    ]
+  }
+}

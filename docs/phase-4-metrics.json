@@ -1,0 +1,18 @@
+{
+  "phase": "4I",
+  "version": "coverage-3",
+  "inputs_sha256": "b7953d0db75b52ff356e7dc86340ea00fe3444591c47905981daba9d35fa9654",
+  "preview": "dpl_6GnpCMGf5BFJe8L5aPsjM7Y3pN4G",
+  "prior": "dpl_DzkJEKBafct2r4k4xq5yFeMdj4wC",
+  "archive": "dpl_GPzS5yEfdC866baaQR3esPRJkBQ3",
+  "evidence": {
+    "phase4-browser-1797207565045622900.json": "61e184b6e7dfe45d0830110ad84ee546c323b37ae66d5b569143dfe066f72df4",
+    "phase4-preview-1797207554045423800.json": "4e7bac2db5b0f6c938eb9d8788ff1b175826dadba33efc162fc68342f7f11aa2",
+    "phase4-edge-1797207607582.json": "c7eafaf875db9c4387b47ea3aecc21ffa06b584e725f51d57d9a8a24b55f54c2",
+    "phase4-local-1797207577544515600.json": "73201747808ffe7016bf67d3f601a5d7be8e37101dedb0b76096a6b16566a0a8"
+  },
+  "masks": "c6a846876f25676009d33d8b76bc6e2fe177eb39ca07357374a9dd48bd613ff8",
+  "platformActiveCpuSeconds": null,
+  "report": "aee377788554f6f4554dcb7b8466482f9e1999efb537834809c5c4aeecb10897",
+  "campaign": "505a0d373c5a8ee3679c2595ad57f0268223c66baef812125a7e36905d41f0c9"
+}

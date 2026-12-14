@@ -1,0 +1,62 @@
+{
+  "feature": "PyCharm file inspections",
+  "before": {
+    "analytics/replay.py": [
+      {
+        "line": 118,
+        "column": 13,
+        "description": "Function 'marker' doesn't return anything",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 81,
+        "column": 5,
+        "description": "This code is unreachable",
+        "severity": "WARNING"
+      },
+      {
+        "line": 86,
+        "column": 5,
+        "description": "This code is unreachable",
+        "severity": "WARNING"
+      },
+      {
+        "line": 122,
+        "column": 64,
+        "description": "No overload of 'min' matches the arguments. Argument types: (None, Unknown). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)",
+        "severity": "WARNING"
+      },
+      {
+        "line": 123,
+        "column": 66,
+        "description": "No overload of 'max' matches the arguments. Argument types: (None, Unknown). Expected one of: (arg1: SupportsRichComparisonT, arg2: SupportsRichComparisonT, *_args: tuple[SupportsRichComparisonT, ...], key: None), (arg1: _T, arg2: _T, *_args: tuple[_T, ...], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None), (iterable: Iterable[_T], key: (_T) -> SupportsDunderLT[Any] | SupportsDunderGT[Any]), (iterable: Iterable[SupportsRichComparisonT], key: None, default: _T), (iterable: Iterable[_T1], key: (_T1) -> SupportsDunderLT[Any] | SupportsDunderGT[Any], default: _T2)",
+        "severity": "WARNING"
+      }
+    ],
+    "frontend/src/Replay.tsx": [],
+    "backend/observations.py": [
+      {
+        "line": 204,
+        "column": 32,
+        "description": "Expected type '{__len__, __getitem__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 204,
+        "column": 40,
+        "description": "Expected type '{__sub__, __add__}', got 'int | SupportsDunderLT[Any] | SupportsDunderGT[Any] | None | str | Unknown' instead",
+        "severity": "WARNING"
+      }
+    ]
+  },
+  "after": {
+    "analytics/replay.py": [
+      {
+        "line": 79,
+        "column": 22,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute '__getitem__'",
+        "severity": "WEAK WARNING"
+      }
+    ]
+  }
+}

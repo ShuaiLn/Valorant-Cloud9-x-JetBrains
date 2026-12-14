@@ -1,0 +1,491 @@
+{
+  "phase1.jsonl": {
+    "sha256": "ac9adcfb2d6159fe832546ca4a28cdcf11e656bf79baa99ea59988acfdaa7f0d",
+    "bytes": 5601,
+    "records": [
+      {
+        "stage": "1A",
+        "utc": "2026-12-13T07:12:55.089307+00:00",
+        "wall_s": 2.13979,
+        "cpu_s": 1.73438,
+        "peak_bytes": 101785600,
+        "metrics": {
+          "revision": "af2355877299e99b27e247951415e6fb5a40fc82",
+          "series": 857,
+          "with_maps": 817,
+          "events": 857,
+          "supplements": 856,
+          "historical_name_changes": 165,
+          "roster_rows": 30,
+          "event_bytes": 0,
+          "requests": 1,
+          "bytes": 0,
+          "metadata_hits": 6
+        }
+      },
+      {
+        "stage": "1B",
+        "utc": "2026-12-13T07:19:12.239265+00:00",
+        "wall_s": 25.79654,
+        "cpu_s": 22.0,
+        "peak_bytes": 171220992,
+        "metrics": {
+          "assets": {
+            "maps": 27,
+            "agents": 31,
+            "weapons": 21,
+            "gear": 3
+          },
+          "version": "13.11.00.6022148",
+          "bytes": 3878134,
+          "reference": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+          "matches": 50,
+          "roster": 40,
+          "rounds": 86,
+          "health": {
+            "GRID Open Access": "Unconfigured",
+            "Cito": "Unconfigured",
+            "Valorant-API": "Available",
+            "VCT Reference": "Available",
+            "Chiro": "Unconfigured",
+            "RIB.GG": "Unconfigured",
+            "THESPIKE.GG": "Unconfigured"
+          }
+        }
+      },
+      {
+        "stage": "1C",
+        "utc": "2026-12-13T07:24:29.710870+00:00",
+        "wall_s": 3.45212,
+        "cpu_s": 3.21875,
+        "peak_bytes": 185233408,
+        "metrics": {
+          "candidate_pairs": 48,
+          "evaluated": 5,
+          "linked": 5,
+          "fields_excluded": 5,
+          "source": "af2355877299e99b27e247951415e6fb5a40fc82",
+          "ref": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442"
+        }
+      },
+      {
+        "stage": "1C",
+        "utc": "2026-12-13T07:25:17.112025+00:00",
+        "wall_s": 3.39797,
+        "cpu_s": 3.0625,
+        "peak_bytes": 185880576,
+        "metrics": {
+          "candidate_pairs": 48,
+          "evaluated": 5,
+          "linked": 5,
+          "fields_excluded": 0,
+          "source": "af2355877299e99b27e247951415e6fb5a40fc82",
+          "ref": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442"
+        }
+      },
+      {
+        "stage": "1D",
+        "utc": "2026-12-13T07:27:44.469722+00:00",
+        "wall_s": 8.29244,
+        "cpu_s": 7.23438,
+        "peak_bytes": 182714368,
+        "metrics": {
+          "first": 3,
+          "expanded": 2,
+          "reused": 3,
+          "warm": 0,
+          "occupancy": {
+            "compressed": {
+              "bytes": 44298797,
+              "capacity": 1073741824
+            },
+            "processed": {
+              "bytes": 5391114,
+              "capacity": 2147483648
+            },
+            "temporary": {
+              "bytes": 0,
+              "capacity": 268435456
+            }
+          },
+          "shared": {
+            "reused": 12,
+            "processed": 0
+          },
+          "revision": "af2355877299e99b27e247951415e6fb5a40fc82"
+        }
+      },
+      {
+        "stage": "1E",
+        "utc": "2026-12-13T07:31:27.175647+00:00",
+        "wall_s": 1.71529,
+        "cpu_s": 0.70312,
+        "peak_bytes": 84865024,
+        "metrics": {
+          "version": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+          "first": {
+            "bytes": 7170,
+            "uploaded": 12,
+            "accepted": 12,
+            "claimed": 12
+          },
+          "repeat": {
+            "bytes": 2951,
+            "uploaded": 0,
+            "accepted": 12,
+            "claimed": 12
+          }
+        }
+      },
+      {
+        "stage": "1F",
+        "utc": "2026-12-13T07:40:09.195792+00:00",
+        "wall_s": 47.49485,
+        "cpu_s": 40.85938,
+        "peak_bytes": 260608000,
+        "metrics": {
+          "samples": {
+            "Cloud9 GC": {
+              "Results": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 4089645,
+                  "candidates": 9,
+                  "cpuSeconds": 18.17188,
+                  "elapsedSeconds": 20.984
+                }
+              ],
+              "Default": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.04688,
+                  "elapsedSeconds": 0.094
+                }
+              ]
+            },
+            "SEN Otters": {
+              "Results": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 4425363,
+                  "candidates": 9,
+                  "cpuSeconds": 18.82812,
+                  "elapsedSeconds": 21.375
+                }
+              ],
+              "Default": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.07812,
+                  "elapsedSeconds": 0.125
+                }
+              ]
+            }
+          },
+          "initial": {
+            "Cloud9 GC": {
+              "downloadBytes": 0,
+              "storageBytes": 4089645,
+              "candidates": 9,
+              "cpuSeconds": 18.17188,
+              "elapsedSeconds": 20.984
+            },
+            "SEN Otters": {
+              "downloadBytes": 0,
+              "storageBytes": 4425363,
+              "candidates": 9,
+              "cpuSeconds": 18.82812,
+              "elapsedSeconds": 21.375
+            }
+          }
+        }
+      },
+      {
+        "stage": "1F",
+        "utc": "2026-12-13T07:40:50.409861+00:00",
+        "wall_s": 4.46396,
+        "cpu_s": 3.79688,
+        "peak_bytes": 107642880,
+        "metrics": {
+          "samples": {
+            "Cloud9 GC": {
+              "Results": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.20312,
+                  "elapsedSeconds": 0.281
+                }
+              ],
+              "Default": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.07812,
+                  "elapsedSeconds": 0.156
+                }
+              ]
+            },
+            "SEN Otters": {
+              "Results": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.09375,
+                  "elapsedSeconds": 0.109
+                }
+              ],
+              "Default": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.0625,
+                  "elapsedSeconds": 0.094
+                }
+              ]
+            }
+          },
+          "initial": {
+            "Cloud9 GC": {
+              "downloadBytes": 0,
+              "storageBytes": 0,
+              "candidates": 0,
+              "cpuSeconds": 0.20312,
+              "elapsedSeconds": 0.281
+            },
+            "SEN Otters": {
+              "downloadBytes": 0,
+              "storageBytes": 0,
+              "candidates": 0,
+              "cpuSeconds": 0.09375,
+              "elapsedSeconds": 0.109
+            }
+          }
+        }
+      },
+      {
+        "stage": "1F",
+        "utc": "2026-12-13T07:46:59.831655+00:00",
+        "wall_s": 2.49103,
+        "cpu_s": 2.35938,
+        "peak_bytes": 107532288,
+        "metrics": {
+          "samples": {
+            "Cloud9 GC": {
+              "Results": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.07812,
+                  "elapsedSeconds": 0.078
+                }
+              ],
+              "Default": [
+                "9/10",
+                "Source exhausted",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.03125,
+                  "elapsedSeconds": 0.031
+                }
+              ]
+            },
+            "SEN Otters": {
+              "Results": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.01562,
+                  "elapsedSeconds": 0.031
+                }
+              ],
+              "Default": [
+                "10/10",
+                "Requested sample reached",
+                {
+                  "downloadBytes": 0,
+                  "storageBytes": 0,
+                  "candidates": 0,
+                  "cpuSeconds": 0.03125,
+                  "elapsedSeconds": 0.032
+                }
+              ]
+            }
+          },
+          "initial": {
+            "Cloud9 GC": {
+              "downloadBytes": 0,
+              "storageBytes": 0,
+              "candidates": 0,
+              "cpuSeconds": 0.07812,
+              "elapsedSeconds": 0.078
+            },
+            "SEN Otters": {
+              "downloadBytes": 0,
+              "storageBytes": 0,
+              "candidates": 0,
+              "cpuSeconds": 0.01562,
+              "elapsedSeconds": 0.031
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sync-preview.jsonl": {
+    "sha256": "f983ef922cebe5f26d54e9aa6e5ac436fa3492cdd22fd3f25cef7a1c8697cfd9",
+    "bytes": 934,
+    "records": [
+      {
+        "bytes": 7170,
+        "uploaded": 12,
+        "accepted": 12,
+        "claimed": 12,
+        "comparison_bytes": 2951,
+        "version": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+        "matched": 12,
+        "mode": "deliver",
+        "wall_s": 18.125,
+        "utc": "2026-12-13T07:35:02.395117+00:00"
+      },
+      {
+        "version": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+        "verified": 12,
+        "bytes_read": 4503,
+        "region": [
+          "sfo1",
+          "sfo1"
+        ],
+        "mode": "verify",
+        "wall_s": 14.516,
+        "utc": "2026-12-13T07:35:18.050184+00:00"
+      },
+      {
+        "version": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+        "verified": 12,
+        "bytes_read": 4503,
+        "region": [
+          "sfo1",
+          "sfo1"
+        ],
+        "mode": "verify",
+        "wall_s": 9.078,
+        "utc": "2026-12-13T07:45:20.554089+00:00"
+      },
+      {
+        "version": "fa192307683d87af32d690b5a3e31724eb392dcd68393e9dd2f49de53273f442",
+        "verified": 12,
+        "bytes_read": 4503,
+        "region": [
+          "sfo1",
+          "sfo1"
+        ],
+        "mode": "verify",
+        "wall_s": 40.25,
+        "utc": "2026-12-13T07:51:20.132503+00:00"
+      }
+    ]
+  },
+  "scope-preview.jsonl": {
+    "sha256": "a11c8e4377a544e1fd400d88b1741605694d39002a4fe46bd6aeade945cf842c",
+    "bytes": 450,
+    "records": [
+      {
+        "utc": "2026-12-13T07:43:52.754219+00:00",
+        "paired": true,
+        "teams": 2,
+        "modules": 2,
+        "response_bytes": 11840,
+        "wall_s": 1.422,
+        "timing": "app;dur=896.397, process;dur=21.763, rss;desc=82296832",
+        "region": [
+          "sfo1",
+          "sfo1"
+        ]
+      },
+      {
+        "utc": "2026-12-13T07:48:13.893918+00:00",
+        "paired": true,
+        "teams": 2,
+        "modules": 2,
+        "response_bytes": 11840,
+        "wall_s": 1.422,
+        "timing": "app;dur=925.891, process;dur=24.626, rss;desc=82280448",
+        "region": [
+          "sfo1",
+          "sfo1"
+        ]
+      }
+    ]
+  },
+  "hosted-checks-1797148134465675500.json": {
+    "sha256": "416252169d118a5139948ffd775d1bb7d9230cda33864b84553971054071239b",
+    "bytes": 499,
+    "records": {
+      "inventory": {
+        "regular_files": 2210,
+        "unpacked_bytes": 59201691,
+        "symlinks": 0,
+        "restricted": false,
+        "dependency_inside": true,
+        "region": "sfo1",
+        "rss": 82415616
+      },
+      "rounds": 43,
+      "first_window": 5,
+      "cursor": 5,
+      "unauthenticated": 401,
+      "duplicate_nonce": 409,
+      "other_owner": 404,
+      "classification": "MEASURED_PREVIEW",
+      "recorded": "2026-12-13T07:48:54.465675+00:00",
+      "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app"
+    }
+  },
+  "hosted-browser-1797148201167863700.json": {
+    "sha256": "c53f1b640c55f0bf0766b3b50c81813385c7ecbcd77caa1fca25008cc6193ff5",
+    "bytes": 637,
+    "records": {
+      "submitted": "QUEUED",
+      "no_page_ms": 12074.4741,
+      "closed_requests": 0,
+      "first_return": "COMPLETED",
+      "rounds": 736,
+      "replay": true,
+      "requests": 19,
+      "errors": 0
+    }
+  }
+}

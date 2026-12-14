@@ -1,0 +1,58 @@
+{
+  "feature": "PyCharm file inspections",
+  "initial": {
+    "analytics/deaths.py": [
+      {
+        "line": 36,
+        "column": 9,
+        "description": "Shadows name 'r' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 117,
+        "column": 15,
+        "description": "Shadows name 'pid' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 70,
+        "column": 17,
+        "description": "No overload of 'sum' matches the arguments. Argument types: (Generator[Unknown | None, Unknown, None]). Expected one of: (iterable: Iterable[Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, -17, -18, -19, -20, 0] | bool], start: int), (iterable: Iterable[_SupportsSumNoDefaultT]), (iterable: Iterable[_AddableT1], start: _AddableT2)",
+        "severity": "WARNING"
+      },
+      {
+        "line": 138,
+        "column": 32,
+        "description": "Expected type '{__getitem__}', got 'Unknown | None' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "frontend/src/deaths.ts": [],
+    "frontend/src/Death.tsx": [],
+    "frontend/src/device-worker.ts": [],
+    "frontend/src/device-tactics.ts": [],
+    "frontend/src/Device.tsx": [
+      {
+        "line": 451,
+        "column": 9,
+        "description": "'throw' of exception caught locally",
+        "severity": "WARNING"
+      },
+      {
+        "line": 463,
+        "column": 27,
+        "description": "'throw' of exception caught locally",
+        "severity": "WARNING"
+      },
+      {
+        "line": 634,
+        "column": 34,
+        "description": "Promise returned from command is ignored",
+        "severity": "WEAK WARNING"
+      }
+    ]
+  },
+  "after": {
+    "analytics/deaths.py": []
+  }
+}

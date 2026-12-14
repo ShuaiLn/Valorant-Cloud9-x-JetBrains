@@ -1,0 +1,137 @@
+{
+  "feature": "PyCharm inspections",
+  "date": "2026-12-13",
+  "before": {
+    "analytics/profiles.py": [
+      {
+        "line": 21,
+        "column": 16,
+        "description": "Shadows name 'base' from outer scope",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 196,
+        "column": 44,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute 'get'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 213,
+        "column": 36,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute 'get'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 214,
+        "column": 44,
+        "description": "Member 'None' of 'Unknown | None' does not have attribute 'get'",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 263,
+        "column": 32,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 264,
+        "column": 36,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 265,
+        "column": 32,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/profiles.py": [
+      {
+        "line": 35,
+        "column": 45,
+        "description": "Constant variable imported as non-constant",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 37,
+        "column": 47,
+        "description": "Constant variable imported as non-constant",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 144,
+        "column": 5,
+        "description": "Duplicated code fragment (9 lines long)",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 102,
+        "column": 51,
+        "description": "Expected an iterable, got 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 105,
+        "column": 41,
+        "description": "'==' is not supported between '{__ne__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 116,
+        "column": 21,
+        "description": "'==' is not supported between '{__ne__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      }
+    ],
+    "frontend/src/Profiles.tsx": []
+  },
+  "after": {
+    "analytics/profiles.py": [
+      {
+        "line": 263,
+        "column": 32,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 264,
+        "column": 36,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      },
+      {
+        "line": 265,
+        "column": 32,
+        "description": "Expected type 'Iterable[_NumberT ≤: float | int | Decimal | Fraction]', got 'list[SupportsDunderLT[Any] | SupportsDunderGT[Any]]' instead",
+        "severity": "WARNING"
+      }
+    ],
+    "backend/profiles.py": [
+      {
+        "line": 144,
+        "column": 5,
+        "description": "Duplicated code fragment (9 lines long)",
+        "severity": "WEAK WARNING"
+      },
+      {
+        "line": 102,
+        "column": 51,
+        "description": "Expected an iterable, got 'Unknown | None'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 105,
+        "column": 41,
+        "description": "'==' is not supported between '{__ne__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      },
+      {
+        "line": 116,
+        "column": 21,
+        "description": "'==' is not supported between '{__ne__}' and 'Literal[\"utility\"]'",
+        "severity": "WARNING"
+      }
+    ]
+  }
+}
