@@ -2,11 +2,11 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 35/78 (44.87%) | Last completed 5A | HANDOFF-5A-001 | 5B IN_PROGRESS**
+**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
 
 ## Current summary
 
-Completed phases 5/10. Overall completion is 35/78 (44.87%). Historical Completion includes 22 frozen results. See [current handoff](#phase-5-operations) for Current Health and the [GRID grant](docs/phase-5-authorization.json). The following Phase 3 records are historical.
+Completed phases 6/10. Overall completion is 43/78 (55.13%). Historical Completion includes 22 frozen results. See [current handoff](#phase-5-operations) for Current Health and the [GRID grant](docs/phase-5-authorization.json). The following Phase 3 records are historical.
 
 Latest integrated evidence is [BM-3E-001](BENCHMARKS.md) and [Phase 3 acceptance](docs/phase-3-report.md). The protected build dpl_GPzS5yEfdC866baaQR3esPRJkBQ3 matched local dashboard evidence. VCT round jobs recovered independently of the browser. Local YouTube playback and short seek passed, but no live publisher event index and a failed long seek leave VERIFY-008 partial. See [provider evidence](docs/providers.md) and [verification backlog](KNOWN_ISSUES.md). The 117 Python, three Vitest, 20 local Edge and 20 protected appearance checks are archived results.
 
@@ -26,9 +26,9 @@ The table above is historical. Consult [current health](#phase-4-operations) for
 
 ## Resume Development Here
 
-Resume 5B after integrity verification. Verify the 5A archive and implement 5B buy strategy and recovery.
+Stop after Phase 5. Keep release holds and preserve the final archive. Resume 6A only after new authorization and integrity verification.
 
-Latest archive is 5A, record 001. Preserve earlier archives and sidecars. See [recovery](docs/phase-4-management.md).
+Latest archive is 5G, record 001. Preserve earlier archives and sidecars. See [recovery](docs/phase-4-management.md).
 
 ## Revision 5.0 tracker
 
@@ -71,14 +71,14 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 | 4F | Kill Moment Analysis and interactive inspection | P0 | 4E | COMPLETED | BM-4F-001 |
 | 4G | Death Analysis and recurring death patterns | P0 | 4C, 4D, 4E, 4F | COMPLETED | BM-4G-001 |
 | 5A | Round-by-round economy reconstruction | P0 | 0C, 1C, 4D, 4G | COMPLETED | BM-5A-001 |
-| 5B | Buy strategy and economic performance | P0 | 5A | IN_PROGRESS | Pending 5B |
-| 5C | Budget-constrained equipment recommendations | P0 | 5A, 5B, 4C, 4D | PLANNED | Pending 5C |
-| 5H | Matched utility and Operator effectiveness | P0 | 5B, 4G, 4L | PLANNED | Pending 5H |
-| 5I | Cross-match formations and tactical sequences | P0 | 5H, 4G | PLANNED | Pending 5I |
-| 5D | Player profiles, radar charts and trends | P0 | 3C, 4C, 4D, 4E, 4F, 4G, 5A, 5B, 5H | PLANNED | Pending 5D |
-| 5E | Independent team and player strengths and weaknesses | P0 | 4G, 5B, 5C, 5D, 5I | PLANNED | Pending 5E |
-| 5F | Opponent Intelligence and comparative scouting | P0 | 3C, 5D, 5E, 5I | PLANNED | Pending 5F |
-| 5G | Agent Composition intelligence | P1 | 1B, 5D, 5E, 5F | PLANNED | Pending 5G |
+| 5B | Buy strategy and economic performance | P0 | 5A | COMPLETED | BM-5B-001 |
+| 5C | Budget-constrained equipment recommendations | P0 | 5A, 5B, 4C, 4D | COMPLETED | BM-5C-001 |
+| 5H | Matched utility and Operator effectiveness | P0 | 5B, 4G, 4L | COMPLETED | BM-5H-001 |
+| 5I | Cross-match formations and tactical sequences | P0 | 5H, 4G | COMPLETED | BM-5I-001 |
+| 5D | Player profiles, radar charts and trends | P0 | 3C, 4C, 4D, 4E, 4F, 4G, 5A, 5B, 5H | COMPLETED | BM-5D-001 |
+| 5E | Independent team and player strengths and weaknesses | P0 | 4G, 5B, 5C, 5D, 5I | COMPLETED | BM-5E-001 |
+| 5F | Opponent Intelligence and comparative scouting | P0 | 3C, 5D, 5E, 5I | COMPLETED | BM-5F-001 |
+| 5G | Agent Composition intelligence | P1 | 1B, 5D, 5E, 5F | COMPLETED | BM-5G-001 |
 | 6A | OpenAI provider and administrator controls | P0 | 2A, 2B, 3A, 5G | PLANNED | Pending 6A |
 | 6B | Spending limits and request control | P0 | 2E, 6A | PLANNED | Pending 6B |
 | 6C | Evidence-based AI report generation | P0 | 5E, 5F, 5G, 6A, 6B | PLANNED | Pending 6C |
@@ -122,7 +122,7 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 - Phase 2 · 6/6 (100%)
 - Phase 3 · 5/5 (100%)
 - Phase 4 · 12/12 (100%)
-- Phase 5 · 1/9 (11.1111%)
+- Phase 5 · 9/9 (100%)
 - Phase 6 · 0/6 (0%)
 - Phase 7 · 0/16 (0%)
 - Phase 8 · 0/7 (0%)
@@ -858,3 +858,91 @@ ADR-068 · [Current T5 rights and sample limits](docs/phase-4-feasibility.md). P
 - Owner · See linked limitations. Next · Verify the 5A archive and implement 5B buy strategy and recovery.
 
 2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.
+
+2026-12-13T23:23:38-08:00 · Owner authorizes GitHub synchronization on development/phase-5 and grouped protected Vercel Preview verification through Phase 5. This supersedes earlier push restrictions for that branch only. Check staged bytes for credentials and restricted data. Preserve main, production, private recovery, quotas and the approved roadmap. No Phase 6. Starting remote main a4812d2 already contains 5A and the 5B start record.
+
+### HANDOFF-5B-001 · 5B COMPLETED
+
+- Objective · REQ-ECON-006, REQ-DATA-051, REQ-ECON-007, REQ-ECON-008, REQ-ECON-009, REQ-DATA-052, REQ-REVIEW-006. ADR-070. Compare complete five-player investments and follow the first three rounds after paired losses.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Mixed buys, priority, thresholds and gaps. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5B-001.
+- Evidence · 2026-12-13T23:52:39-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · The sample lacks complete priced receipts and verified round types. Keep observed recovery and mark buy classes unknown. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5C in the same measured build.
+
+2026-12-13T23:52:44-08:00 · 5C IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5C work. Compare opening balances, earlier observed budgets and legal alternatives. Preserve O1 and 4I budgets.
+
+### HANDOFF-5C-001 · 5C COMPLETED
+
+- Objective · REQ-RESOURCE-005, REQ-RESOURCE-008, REQ-UI-012, REQ-REVIEW-006. ADR-071. Compare opening balances, earlier observed budgets and legal alternatives.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Team budgets, retained items, ability constraints, invalid prices and ties. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5C-001.
+- Evidence · 2026-12-13T23:52:45-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · No verified rules and price catalog for this sample. Suppress proposed purchases. Show historical credit constraints. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5H in the same measured build.
+
+2026-12-13T23:52:50-08:00 · 5H IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5H work. Separate timed associations, strict decision matching, possession and attributed use. Preserve O1 and 4I budgets.
+
+### HANDOFF-5H-001 · 5H COMPLETED
+
+- Objective · REQ-REVIEW-005, REQ-VISION-14-001, REQ-VISION-14-010, REQ-REVIEW-006. ADR-072. Separate timed associations, strict decision matching, possession and attributed use.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Sparse strata, signed survivor differences, crossover exclusion from matching criteria, balance and cluster resampling. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5H-001.
+- Evidence · 2026-12-13T23:52:52-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · Missing charge, location, economic and at-risk control evidence prevents a real matched estimate. Retain descriptive counts and withhold lift and selection claims. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5I in the same measured build.
+
+2026-12-13T23:52:56-08:00 · 5I IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5I work. Inspect ordered actions, examples, contrasting rounds and subsequent ten-second windows. Preserve O1 and 4I budgets.
+
+### HANDOFF-5I-001 · 5I COMPLETED
+
+- Objective · REQ-UTILITY-009, REQ-VISION-16-007, REQ-VISION-16-010, REQ-REVIEW-006. ADR-073. Inspect ordered actions, examples, contrasting rounds and subsequent ten-second windows.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Duplicate rounds, roster change, disjoint segments, ties, recurrence and ten-second boundary. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5I-001.
+- Evidence · 2026-12-13T23:52:57-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · Verified spatial regions and independent visibility are missing. Keep ordered event examples. Withhold formations, paths and intent. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5D in the same measured build.
+
+2026-12-13T23:53:02-08:00 · 5D IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5D work. Compare paired radar tables, map trends, agents, survival and attributed equipment outcomes. Preserve O1 and 4I budgets.
+
+### HANDOFF-5D-001 · 5D COMPLETED
+
+- Objective · REQ-PLAYER-004, REQ-PLAYER-006, REQ-PLAYER-007, REQ-UI-011, REQ-REVIEW-006. ADR-074. Compare paired radar tables, map trends, agents, survival and attributed equipment outcomes.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Zero deaths, missing damage and the 29 to 30 distinct-player boundary. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5D-001.
+- Evidence · 2026-12-13T23:53:03-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · No verified historical role cohort. Withhold role percentiles and missing dimensions. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5E in the same measured build.
+
+2026-12-13T23:53:07-08:00 · 5E IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5E work. Evaluate each selected team and its players against disjoint earlier series. Preserve O1 and 4I budgets.
+
+### HANDOFF-5E-001 · 5E COMPLETED
+
+- Objective · REQ-PLAYER-005, REQ-PLAYER-008, REQ-TEAM-005, REQ-REVIEW-006. ADR-075. Evaluate each selected team and its players against disjoint earlier series.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Positive, negative, mixed, overlapping and insufficient observation cases. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5E-001.
+- Evidence · 2026-12-13T23:53:08-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · Both samples are sparse. Economy and positional mistake criteria lack evidence. Show independent denominators and supporting or contrary rounds without certifying a weakness. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5F in the same measured build.
+
+2026-12-13T23:53:12-08:00 · 5F IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5F work. Separate form, roster and style summaries from shared direct encounters. Preserve O1 and 4I budgets.
+
+### HANDOFF-5F-001 · 5F COMPLETED
+
+- Objective · REQ-OPPONENT-001, REQ-OPPONENT-002, REQ-OPPONENT-003, REQ-REVIEW-006. ADR-076. Separate form, roster and style summaries from shared direct encounters.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Sparse, unequal, empty and disjoint histories. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5F-001.
+- Evidence · 2026-12-13T23:53:14-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · Season boundaries are unverified and opened series are a bounded subset. Label calendar history separately and show missing meetings. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Verify recovery and review 5G in the same measured build.
+
+2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
+
+### HANDOFF-5G-001 · 5G COMPLETED
+
+- Objective · REQ-MAP-004, REQ-MAP-011, REQ-MAP-012, REQ-REVIEW-006. ADR-077. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives.
+- Components · Scoped device worker, economy and scouting views. Database · Reuse schema 015. API · Private device projections with existing access grant and encrypted round data. Environment · Local and protected Preview.
+- Tests · Blockers none for eligible projections. PASS. Mirror picks, missing patch, ambiguous lineups and evidence navigation. Shared local and protected Edge checks, independent totals and artifact checks passed. BM-5G-001.
+- Evidence · 2026-12-13T23:53:19-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
+- Limits · Sparse combinations and unverified agent availability prevent wider recommendations. Keep observed selections and suppress unsupported alternatives. VERIFY-010 remains withheld.
+- Owner · See linked limitations. Next · Stop after Phase 5. Keep release holds and preserve the final archive.

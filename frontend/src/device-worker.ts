@@ -1,4 +1,6 @@
 import { Profile } from "./device-tactics";
+import { observe, type TeamRound } from "./observed";
+import { report } from "./scouting";
 import type { Ledger } from "./economy";
 import { death, opportunities, patterns, type Opportunity } from "./deaths";
 import { ordered, eliminations, snapshot } from "./moments";
@@ -284,6 +286,12 @@ function changeSize(b: Uint8Array, compress: boolean) {
     .then((x) => new Uint8Array(x));
 }
 const histories = new Map<string, Opportunity[]>();
+const scouting = new Map<string, TeamRound[]>();
+function keepSeries(sid: string, rows: TeamRound[]) {
+  scouting.delete(sid);
+  scouting.set(sid, rows);
+  if (scouting.size > 10) scouting.delete(scouting.keys().next().value!);
+}
 function remember(sid: string, rows: Opportunity[]) {
   histories.set(sid, rows);
   if (histories.size > 10) histories.delete(histories.keys().next().value!);
@@ -312,6 +320,10 @@ async function openSeries(sid: string, file?: File) {
       index.economyVersion === 1
     ) {
       active = index;
+      if (!scouting.has(sid)) {
+        const saved = await read("scouting-1");
+        if (saved) keepSeries(sid, json(await changeSize(saved, false)));
+      }
       if (!histories.has(sid)) {
         let opportunitiesHere: Opportunity[] = [];
         const previous = await read("death-1");
@@ -385,6 +397,7 @@ async function openSeries(sid: string, file?: File) {
   await put("raw/" + ref.sha, data);
   let last = -1;
   const cases: Opportunity[] = [];
+  const observations: TeamRound[] = [];
   const ledgers = new Map<string, Ledger[]>();
   await decode(
     data,
@@ -394,6 +407,7 @@ async function openSeries(sid: string, file?: File) {
       const map = maps.find((g) => g.mapId === r.mapId)!;
       if (!map || map.rounds.includes(r.roundId)) throw Error("invalid");
       map.rounds.push(r.roundId);
+      observations.push(...observe(sid, map, r.roundId, ordered(r)));
       if (r.economy) {
         const rows = ledgers.get(r.mapId) ?? [];
         rows.push(r.economy);
@@ -450,7 +464,15 @@ async function openSeries(sid: string, file?: File) {
   }
   await put("death-1", bytes.encode(JSON.stringify(cases)));
   remember(sid, cases);
-  await put("index", bytes.encode(JSON.stringify(index)));
+  const derived = await changeSize(
+    bytes.encode(JSON.stringify(observations)),
+    true,
+  );
+  const metadata = bytes.encode(JSON.stringify(index));
+  if (usage + derived.length + metadata.length + 32 <= cap)
+    await put("scouting-1", derived);
+  await put("index", metadata);
+  keepSeries(sid, observations);
   active = index;
   return { index, reused: false, received, usage, attempts };
 }
@@ -624,6 +646,7 @@ async function run(cmd: string, value: any) {
     active = undefined;
     current = undefined;
     histories.clear();
+    scouting.clear();
     games = [];
     files.clear();
     usage = 0;
@@ -635,6 +658,39 @@ async function run(cmd: string, value: any) {
     return true;
   }
   if (cmd === "open") return openSeries(value.sid, value.file);
+  if (cmd === "scout") {
+    ensure();
+    const owner = active;
+    if (
+      !owner ||
+      value.sid !== owner.sid ||
+      !Number.isInteger(value.page) ||
+      value.page < 0 ||
+      ![value.q, value.other].every(
+        (f) => Number.isInteger(f.n) && f.n >= 1 && f.n <= 10,
+      )
+    )
+      throw Error("invalid");
+    if (!scouting.has(owner.sid)) {
+      const rows: TeamRound[] = [];
+      for (const map of owner.maps)
+        for (const n of map.rounds) {
+          const r = await loadRound(map.mapId, n);
+          if (active !== owner) throw Error("expired");
+          rows.push(...observe(owner.sid, map, n, ordered(r)));
+        }
+      keepSeries(owner.sid, rows);
+    }
+    const data = report(
+      [...scouting.values()].flat(),
+      value.q,
+      value.other,
+      value.page,
+    );
+    if (bytes.encode(JSON.stringify(data)).length > 524288)
+      throw Error("invalid");
+    return data;
+  }
   if (cmd === "economy") {
     ensure();
     const owner = active;

@@ -77,6 +77,7 @@ def checkpoint(create=False):
     target = FOLDER / (key + ".zip")
     checksum = Path(str(target) + ".sha256")
     names = set(verify_zip(ORIGINAL, pins["baseline"]))
+    names.add(".gitattributes")
     for pattern in (
         "docs/revision-5-*",
         "docs/phase-4*",

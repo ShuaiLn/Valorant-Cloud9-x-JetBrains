@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 35/78 (44.87%) | Last completed 5A | HANDOFF-5A-001 | 5B IN_PROGRESS**
+**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -469,3 +469,51 @@ Preserve the original pinned license and record the owner-relayed organizer conf
 HANDOFF-5A-001 · Use the verified historical boundaries and require complete team coverage. Treat unmatched inventory, changes of balance and incomplete spending as separate observations.
 
 2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.
+
+2026-12-13T23:23:38-08:00 · Owner authorizes GitHub synchronization on development/phase-5 and grouped protected Vercel Preview verification through Phase 5. This supersedes earlier push restrictions for that branch only. Check staged bytes for credentials and restricted data. Preserve main, production, private recovery, quotas and the approved roadmap. No Phase 6. Starting remote main a4812d2 already contains 5A and the 5B start record.
+
+### ADR-070 Buy categories and recovery
+
+HANDOFF-5B-001 · Require a matched evidence version and keep unresolved outcomes censored.
+
+2026-12-13T23:52:44-08:00 · 5C IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5C work. Compare opening balances, earlier observed budgets and legal alternatives. Preserve O1 and 4I budgets.
+
+### ADR-071 Individual and team budgets
+
+HANDOFF-5C-001 · Rank bounded combinations with participant limits and a shared integer cap. Require a matching historical catalog.
+
+2026-12-13T23:52:50-08:00 · 5H IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5H work. Separate timed associations, strict decision matching, possession and attributed use. Preserve O1 and 4I budgets.
+
+### ADR-072 Utility and Operator comparisons
+
+HANDOFF-5H-001 · Use different-series controls without replacement, a five-second clock bin and pre-outcome context. Keep wider matching withheld.
+
+2026-12-13T23:52:56-08:00 · 5I IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5I work. Inspect ordered actions, examples, contrasting rounds and subsequent ten-second windows. Preserve O1 and 4I budgets.
+
+### ADR-073 Sequences and observed follow-up
+
+HANDOFF-5I-001 · Separate lineup, side, patch and phase. Require three nonoverlapping occurrences in at least two series for recurrence.
+
+2026-12-13T23:53:02-08:00 · 5D IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5D work. Compare paired radar tables, map trends, agents, survival and attributed equipment outcomes. Preserve O1 and 4I budgets.
+
+### ADR-074 Player profiles and trends
+
+HANDOFF-5D-001 · Separate unknowns and zero observations. Use rate axes unless an independent eligible role cohort supports ranks.
+
+2026-12-13T23:53:07-08:00 · 5E IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5E work. Evaluate each selected team and its players against disjoint earlier series. Preserve O1 and 4I budgets.
+
+### ADR-075 Team and participant findings
+
+HANDOFF-5E-001 · Keep conditional opportunities separate. Suppress effects below coverage, comparability and series minima.
+
+2026-12-13T23:53:12-08:00 · 5F IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5F work. Separate form, roster and style summaries from shared direct encounters. Preserve O1 and 4I budgets.
+
+### ADR-076 Independent opponent scouting
+
+HANDOFF-5F-001 · Use independent immutable selections and intersect series, map and round only for shared meetings.
+
+2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
+
+### ADR-077 Composition and historical alternatives
+
+HANDOFF-5G-001 · Exclude mirrored agent picks from non-mirror outcomes and respect assignment, map and patch constraints.

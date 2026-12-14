@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { timeline, type Ledger, type Participant } from "./economy";
 import { Table } from "./Shell";
+import { BuyStrategy } from "./BuyStrategy";
+import { PurchaseOptions } from "./PurchaseOptions";
 import type { Link } from "./Death";
 
 const value = (n: number | null | undefined) =>
@@ -80,6 +82,12 @@ export function Economy({
             change from start to freeze end can include unexplained differences.
             Spending requires a complete transaction record.
           </p>
+          <BuyStrategy
+            rows={rows!}
+            people={map.participants}
+            patch={map.patch}
+            select={(n) => show(history.findIndex((r) => r.round === n))}
+          />
           <div className="fields">
             <label>
               Economy team
@@ -216,6 +224,15 @@ export function Economy({
               )),
             )}
           </Table>
+          <PurchaseOptions
+            key={JSON.stringify([pid, team, round])}
+            members={pid ? members.filter((p) => p.id === pid) : members}
+            rows={rows!}
+            select={(n) => show(history.findIndex((r) => r.round === n))}
+            row={selected.evidence}
+            map={map.name}
+            patch={map.patch}
+          />
           <p>
             Matching item names cannot establish retention. Purchases, sales and
             transfers need explicit events. Pickup and drop records carry no

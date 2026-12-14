@@ -6,6 +6,7 @@ import { Replay, type ReplayRead } from "./Replay";
 import { Feedback } from "./Access";
 import { Table } from "./Shell";
 import { Economy } from "./RoundEconomy";
+import { ScoutingRoom } from "./ScoutingRoom";
 
 type Grant = {
   enabled: boolean;
@@ -381,6 +382,14 @@ function Evidence({
           ))}
         </Table>
       </details>
+      <ScoutingRoom
+        key={"scout" + map.mapId}
+        people={map.participants}
+        visit={visit}
+        load={(q, other, page) =>
+          client.call("scout", { sid: index.sid, q, other, page })
+        }
+      />
       <Economy
         key={map.mapId}
         sid={index.sid}

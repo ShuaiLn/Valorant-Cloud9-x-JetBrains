@@ -39,6 +39,11 @@
 !frontend/src/device-worker.ts
 !frontend/src/device-index.ts
 !frontend/src/economy.ts
+!frontend/src/buy.ts
+!frontend/src/purchases.ts
+!frontend/src/matching.ts
+!frontend/src/observed.ts
+!frontend/src/scouting.ts
 !frontend/src/moments.ts
 !frontend/src/deaths.ts
 !frontend/src/device-tactics.ts
