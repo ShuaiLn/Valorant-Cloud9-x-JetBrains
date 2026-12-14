@@ -17,6 +17,7 @@ ARCHIVED = {
     ("4H", "scripts/recovery.py"),
     ("4H", "tests/test_revision.py"),
     ("4I", "docs/phase-4-feasibility.md"),
+    ("4I", "benchmarks/feasibility.py"),
     ("4G", "docs/phase-4-report.md"),
     ("4E", "scripts/revision.py"),
     ("4E", "tests/test_device.py"),

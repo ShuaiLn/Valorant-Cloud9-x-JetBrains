@@ -196,3 +196,5 @@ VERIFY-031 · GRID training permission resolved. The inspected series still fail
 HANDOFF-5A-001 · VERIFY-033 · No complete purchase ledger, verified carryover or historical catalog in the measured sample. Show unknown spending and keep sourced balance differences. Preserve VERIFY-010 and VERIFY-037.
 
 2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.
+
+2026-12-13T23:23:38-08:00 · Owner authorizes GitHub synchronization on development/phase-5 and grouped protected Vercel Preview verification through Phase 5. This supersedes earlier push restrictions for that branch only. Check staged bytes for credentials and restricted data. Preserve main, production, private recovery, quotas and the approved roadmap. No Phase 6. Starting remote main a4812d2 already contains 5A and the 5B start record.

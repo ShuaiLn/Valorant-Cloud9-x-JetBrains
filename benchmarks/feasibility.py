@@ -12,7 +12,7 @@ from analytics.index import Index
 from analytics.quality import LABELS, VERSION, add, anchors, distribution, empty, life_summary, summarize
 from analytics.store import Store, active_budget, lock
 from analytics.stream import KILLS, lines, pack, unpack
-from backend.config import require_starter, settings
+from backend.config import require_starter, settings, training_permitted
 from backend.fusion import digest
 from backend.scopes import Budget, sample
 
@@ -53,6 +53,19 @@ def feasibility(series, observations, permission, landing, needs_landing=False, 
     if not reasons and lower[0] >= 200 and lower[1] >= 1000:
         return ["Sample candidate only"]
     return reasons or ["Undetermined"]
+
+
+def task_rights(series):
+    """Apply the owner-confirmed grant without treating the sample as validated."""
+    permission = (
+        "allow"
+        if all(
+            training_permitted(source, PIN, "hackathon-predictive-training")
+            for source in ("starter", "starter_abilities")
+        )
+        else "deny"
+    )
+    return {t: feasibility(series, None, permission, False, t == "placement") for t in TASKS}
 
 
 def independent(idx, sid):
@@ -295,7 +308,10 @@ def main(stop_after=None):
         cohorts = {t: [s for s in idx.candidates(t) if s in available][:3] for t in TEAMS}
         ids = list(dict.fromkeys(s for group in cohorts.values() for s in group))
         signature = digest([METHOD, VERSION, idx.rev, cohorts, [idx.version(s) for s in ids]])
-        path = settings.root / "processed" / (signature + ".pack")
+        previous = settings.root / "processed" / (signature + ".pack")
+        # Preserve archived sample bytes. Reuse matching partitions without another download or decode.
+        signature = digest([signature, "grid-project-training-1"])
+        path = previous.with_name(signature + ".pack")
         with lock(path):
             record: dict = (
                 unpack(path)
@@ -304,13 +320,17 @@ def main(stop_after=None):
                     "signature": signature,
                     "cohorts": cohorts,
                     "parts": [],
-                    "tasks": {
-                        t: feasibility(len(ids), None, "unknown", False, t == "placement") for t in TASKS
-                    },
+                    "tasks": task_rights(len(ids)),
                     "created": datetime.now(UTC).isoformat(),
                     "expiry": "2027-02-03T23:00:00Z",
                 }
             )
+            if not path.exists() and previous.exists():
+                with lock(previous):
+                    prior = unpack(previous)
+                assert prior["signature"] == previous.stem and prior["cohorts"] == cohorts
+                record.update(parts=prior["parts"], cursor=len(prior["parts"]))
+            record["tasks"] = task_rights(len(ids))
             assert record["signature"] == signature and record.get("cursor", 0) == len(record["parts"])
             for sid in ids[len(record["parts"]) :]:
                 budget.check()
@@ -332,6 +352,7 @@ def main(stop_after=None):
                 orjson.dumps(
                     {
                         "report": result,
+                        "tasks": record["tasks"],
                         "version": signature,
                         "sha256": digest(result),
                         "campaignBytes": path.stat().st_size,
