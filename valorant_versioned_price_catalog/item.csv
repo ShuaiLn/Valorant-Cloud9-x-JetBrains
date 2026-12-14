@@ -1,0 +1,51 @@
+item_id,name,category,agent,unit
+classic,Classic,weapon,,per_item
+shorty,Shorty,weapon,,per_item
+frenzy,Frenzy,weapon,,per_item
+ghost,Ghost,weapon,,per_item
+sheriff,Sheriff,weapon,,per_item
+stinger,Stinger,weapon,,per_item
+spectre,Spectre,weapon,,per_item
+bucky,Bucky,weapon,,per_item
+judge,Judge,weapon,,per_item
+bulldog,Bulldog,weapon,,per_item
+guardian,Guardian,weapon,,per_item
+phantom,Phantom,weapon,,per_item
+vandal,Vandal,weapon,,per_item
+marshal,Marshal,weapon,,per_item
+operator,Operator,weapon,,per_item
+ares,Ares,weapon,,per_item
+odin,Odin,weapon,,per_item
+light_armor,Light Armor,armor,,per_item
+heavy_armor,Heavy Armor,armor,,per_item
+outlaw,Outlaw,weapon,,per_item
+regen_shield,Regen Shield,armor,,per_item
+bandit,Bandit,weapon,,per_item
+warden,Warden,weapon,,per_item
+sage__barrier_orb,Barrier Orb,ability,Sage,per_paid_charge
+raze__blast_pack,Blast Pack,ability,Raze,per_paid_charge
+phoenix__curveball,Curveball,ability,Phoenix,per_paid_charge
+brimstone__incendiary,Incendiary,ability,Brimstone,per_paid_charge
+jett__updraft,Updraft,ability,Jett,per_paid_charge
+omen__paranoia,Paranoia,ability,Omen,per_paid_charge
+reyna__devour_dismiss_shared_charge,Devour/Dismiss shared charge,ability,Reyna,per_paid_charge
+astra__star,Star,ability,Astra,per_paid_charge
+breach__flashpoint,Flashpoint,ability,Breach,per_paid_charge
+breach__aftershock,Aftershock,ability,Breach,per_paid_charge
+jett__cloudburst,Cloudburst,ability,Jett,per_paid_charge
+omen__dark_cover_additional_charge,Dark Cover additional charge,ability,Omen,per_paid_charge
+omen__shrouded_step,Shrouded Step,ability,Omen,per_paid_charge
+raze__boom_bot,Boom Bot,ability,Raze,per_paid_charge
+reyna__leer,Leer,ability,Reyna,per_paid_charge
+sage__slow_orb,Slow Orb,ability,Sage,per_paid_charge
+skye__trailblazer,Trailblazer,ability,Skye,per_paid_charge
+skye__guiding_light,Guiding Light,ability,Skye,per_paid_charge
+sova__shock_dart,Shock Dart,ability,Sova,per_paid_charge
+sova__owl_drone,Owl Drone,ability,Sova,per_paid_charge
+viper__snake_bite,Snake Bite,ability,Viper,per_paid_charge
+yoru__blindside,Blindside,ability,Yoru,per_paid_charge
+yoru__gatecrash,Gatecrash,ability,Yoru,per_paid_charge
+chamber__headhunter,Headhunter,ability,Chamber,per_bullet
+phoenix__blaze,Blaze,ability,Phoenix,per_paid_charge
+skye__regrowth,Regrowth,ability,Skye,per_paid_charge
+yoru__fakeout,Fakeout,ability,Yoru,per_paid_charge

@@ -1,0 +1,44 @@
+item_id,valid_from_patch,valid_from_key,valid_to_patch_exclusive,valid_to_key_exclusive,price,confidence,source_id
+classic,0.50,50,13.12 (numeric boundary only),1312,0,reconstructed_baseline,beta
+shorty,0.50,50,3.0,300,200,reconstructed_baseline,beta
+shorty,3.0,300,6.11,611,150,official_change_forward_filled,3.0
+shorty,6.11,611,13.12 (numeric boundary only),1312,300,official_change_forward_filled,6.11
+frenzy,0.50,50,2.03,203,400,reconstructed_baseline,beta
+frenzy,2.03,203,3.0,300,500,official_change_forward_filled,2.03
+frenzy,3.0,300,13.12 (numeric boundary only),1312,450,official_change_forward_filled,3.0
+ghost,0.50,50,13.12 (numeric boundary only),1312,500,reconstructed_baseline,beta
+sheriff,0.50,50,13.12 (numeric boundary only),1312,800,reconstructed_baseline,beta
+stinger,0.50,50,2.03,203,1000,reconstructed_baseline,beta
+stinger,2.03,203,3.0,300,1100,official_change_forward_filled,2.03
+stinger,3.0,300,6.02,602,950,official_change_forward_filled,3.0
+stinger,6.02,602,13.12 (numeric boundary only),1312,1100,official_change_forward_filled,6.02
+spectre,0.50,50,13.12 (numeric boundary only),1312,1600,reconstructed_baseline,beta
+bucky,0.50,50,3.0,300,900,reconstructed_baseline,beta
+bucky,3.0,300,13.12 (numeric boundary only),1312,850,official_change_forward_filled,3.0
+judge,0.50,50,1.07,107,1500,reconstructed_baseline,beta
+judge,1.07,107,3.0,300,1600,official_change_forward_filled,1.07
+judge,3.0,300,13.12 (numeric boundary only),1312,1850,official_change_forward_filled,3.0
+bulldog,0.50,50,3.0,300,2100,reconstructed_baseline,beta
+bulldog,3.0,300,13.12 (numeric boundary only),1312,2050,official_change_forward_filled,3.0
+guardian,0.50,50,1.03,103,2700,reconstructed_baseline,beta
+guardian,1.03,103,1.08,108,2500,official_change_forward_filled,1.03
+guardian,1.08,108,3.0,300,2400,official_change_forward_filled,1.08
+guardian,3.0,300,13.12 (numeric boundary only),1312,2250,official_change_forward_filled,3.0
+phantom,0.50,50,13.12 (numeric boundary only),1312,2900,reconstructed_baseline,beta
+vandal,0.50,50,13.12 (numeric boundary only),1312,2900,reconstructed_baseline,beta
+marshal,0.50,50,2.03,203,1100,reconstructed_baseline,beta
+marshal,2.03,203,3.0,300,1000,official_change_forward_filled,2.03
+marshal,3.0,300,13.12 (numeric boundary only),1312,950,official_change_forward_filled,3.0
+operator,0.50,50,1.09,109,4500,reconstructed_baseline,beta
+operator,1.09,109,3.0,300,5000,official_change_forward_filled,1.09
+operator,3.0,300,13.12 (numeric boundary only),1312,4700,official_change_forward_filled,3.0
+ares,0.50,50,3.0,300,1600,official_change_forward_filled,0.50
+ares,3.0,300,4.01,401,1550,official_change_forward_filled,3.0
+ares,4.01,401,13.12 (numeric boundary only),1312,1600,official_change_forward_filled,4.01
+odin,0.50,50,13.12 (numeric boundary only),1312,3200,reconstructed_baseline,beta
+light_armor,0.50,50,13.12 (numeric boundary only),1312,400,reconstructed_baseline,beta
+heavy_armor,0.50,50,13.12 (numeric boundary only),1312,1000,reconstructed_baseline,beta
+outlaw,8.0,800,13.12 (numeric boundary only),1312,2400,official_change_forward_filled,8.0
+regen_shield,9.10,910,13.12 (numeric boundary only),1312,650,official_change_forward_filled,9.10
+bandit,12.00,1200,13.12 (numeric boundary only),1312,600,official_change_forward_filled,12.00
+warden,13.06,1306,13.12 (numeric boundary only),1312,2900,official_change_forward_filled,13.06

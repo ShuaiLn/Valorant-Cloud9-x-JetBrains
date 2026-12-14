@@ -479,3 +479,7 @@ HANDOFF-5F-001 · Independent histories included 109 and 48 rounds with 48 in co
 ### BM-5G-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
 
 HANDOFF-5G-001 · Five maps and four assignment sets matched cached rosters. Replay link reopened the selected series. [Evidence](docs/phase-5-report.md). Mirror picks, missing patch, ambiguous lineups and evidence navigation. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
+
+[Measured supplement](docs/phase-5-supplement.md) across 50 series, 124 games and 2,619 usable rounds. Screened 63,547 live casts, 48 map and patch combinations and 59,472 priceable inventory rows. No matched lift or historical map calibration. Local and protected Edge matched on one series, 66 position samples, 31 cells and 1,034 team casts. See the [evidence manifest](docs/phase-5-supplement.json).

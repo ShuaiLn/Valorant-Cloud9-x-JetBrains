@@ -1,0 +1,83 @@
+item_id,patch,patch_key,patch_date,old_price,new_price,event_type,source_id,note
+classic,0.50,50,2020-05-12,,0,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+shorty,0.50,50,2020-05-12,,200,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+frenzy,0.50,50,2020-05-12,,400,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+ghost,0.50,50,2020-05-12,,500,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+sheriff,0.50,50,2020-05-12,,800,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+stinger,0.50,50,2020-05-12,,1000,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+spectre,0.50,50,2020-05-12,,1600,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+bucky,0.50,50,2020-05-12,,900,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+judge,0.50,50,2020-05-12,,1500,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+bulldog,0.50,50,2020-05-12,,2100,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+guardian,0.50,50,2020-05-12,,2700,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+phantom,0.50,50,2020-05-12,,2900,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+vandal,0.50,50,2020-05-12,,2900,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+marshal,0.50,50,2020-05-12,,1100,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+operator,0.50,50,2020-05-12,,4500,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+ares,0.50,50,2020-05-12,1700,1600,change,0.50,Official change; pre-0.50 price recorded but no earlier interval.
+odin,0.50,50,2020-05-12,,3200,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+light_armor,0.50,50,2020-05-12,,400,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+heavy_armor,0.50,50,2020-05-12,,1000,baseline,beta,Reconstructed from April 2020 price table; not directly observed on 0.50.
+guardian,1.03,103,2020-07-07,2700,2500,change,1.03,
+judge,1.07,107,2020-09-01,1500,1600,change,1.07,
+guardian,1.08,108,2020-09-15,2500,2400,change,1.08,
+operator,1.09,109,2020-09-29,4500,5000,change,1.09,
+marshal,2.03,203,2021-02-17,1100,1000,change,2.03,
+stinger,2.03,203,2021-02-17,1000,1100,change,2.03,
+frenzy,2.03,203,2021-02-17,400,500,change,2.03,
+frenzy,3.0,300,2021-06-22,500,450,change,3.0,
+judge,3.0,300,2021-06-22,1600,1850,change,3.0,
+bulldog,3.0,300,2021-06-22,2100,2050,change,3.0,
+shorty,3.0,300,2021-06-22,200,150,change,3.0,
+stinger,3.0,300,2021-06-22,1100,950,change,3.0,
+bucky,3.0,300,2021-06-22,900,850,change,3.0,
+marshal,3.0,300,2021-06-22,1000,950,change,3.0,
+ares,3.0,300,2021-06-22,1600,1550,change,3.0,
+operator,3.0,300,2021-06-22,5000,4700,change,3.0,
+guardian,3.0,300,2021-06-22,2400,2250,change,3.0,
+ares,4.01,401,2022-01-19,1550,1600,change,4.01,
+stinger,6.02,602,2023-02-07,950,1100,change,6.02,
+shorty,6.11,611,2023-06-06,150,300,change,6.11,
+outlaw,8.0,800,2024-01-09,,2400,introduced,8.0,
+regen_shield,9.10,910,2024-11-19,,650,introduced,9.10,
+bandit,12.00,1200,2026-01-06,,600,introduced,12.00,
+warden,13.06,1306,2026-09-22,,2900,introduced,13.06,
+sage__barrier_orb,0.50,50,2020-05-12,300,400,observed_change,0.50,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+raze__blast_pack,0.50,50,2020-05-12,100,200,observed_change,0.50,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+phoenix__curveball,0.50,50,2020-05-12,100,200,observed_change,0.50,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+brimstone__incendiary,0.50,50,2020-05-12,200,300,observed_change,0.50,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+jett__updraft,0.50,50,2020-05-12,200,100,observed_change,0.50,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+sage__barrier_orb,1.07,107,2020-09-01,400,300,observed_change,1.07,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+brimstone__incendiary,2.0,200,2021-01-12,300,200,observed_change,2.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__paranoia,2.0,200,2021-01-12,200,400,observed_change,2.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+reyna__devour_dismiss_shared_charge,2.03,203,2021-02-17,100,200,observed_change,2.03,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+astra__star,3.0,300,2021-06-22,200,150,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+breach__flashpoint,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+breach__aftershock,3.0,300,2021-06-22,100,200,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+brimstone__incendiary,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+jett__updraft,3.0,300,2021-06-22,100,150,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+jett__cloudburst,3.0,300,2021-06-22,100,200,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__paranoia,3.0,300,2021-06-22,400,300,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__dark_cover_additional_charge,3.0,300,2021-06-22,,100,observed_price,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__shrouded_step,3.0,300,2021-06-22,100,150,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+phoenix__curveball,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+raze__boom_bot,3.0,300,2021-06-22,200,400,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+reyna__leer,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+sage__slow_orb,3.0,300,2021-06-22,100,200,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+sage__barrier_orb,3.0,300,2021-06-22,300,400,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+skye__trailblazer,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+skye__guiding_light,3.0,300,2021-06-22,100,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+sova__shock_dart,3.0,300,2021-06-22,100,150,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+sova__owl_drone,3.0,300,2021-06-22,300,400,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+viper__snake_bite,3.0,300,2021-06-22,100,200,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+yoru__blindside,3.0,300,2021-06-22,200,250,observed_change,3.0,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__dark_cover_additional_charge,4.04,404,2022-03-01,100,150,observed_change,4.04,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__shrouded_step,4.04,404,2022-03-01,150,100,observed_change,4.04,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+yoru__gatecrash,4.04,404,2022-03-01,,200,observed_price,4.04,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+chamber__headhunter,5.03,503,2022-08-09,100,150,observed_change,5.03,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+omen__paranoia,5.12,512,2022-12-06,300,250,observed_change,5.12,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+phoenix__blaze,5.12,512,2022-12-06,200,150,observed_change,5.12,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+skye__trailblazer,5.12,512,2022-12-06,250,300,observed_change,5.12,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+skye__regrowth,5.12,512,2022-12-06,200,150,observed_change,5.12,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+yoru__gatecrash,5.12,512,2022-12-06,200,150,observed_change,5.12,Partial history; exact patch observation only. Free charges and replenishment not modeled.
+yoru__fakeout,10.06,1006,2025-04-01,100,200,observed_change,10.06,Partial history; exact patch observation only. Free charges and replenishment not modeled.

@@ -1,0 +1,94 @@
+# Phase 5 supplementary completion report
+
+14 December 2026 · HANDOFF-5G-001-S1 · parent HANDOFF-5G-001 · development/phase-5 at b2be128 plus the workspace changes listed below
+
+The three requested reviews and supported changes are complete. The worker now reports how much pre-cast evidence survives, shows recorded spatial samples and checks patch-specific prices against credit limits. **No historical matched lift, calibrated minimap overlay or verified spending result qualified.** These are evidence limits. No Phase 6 work, training, inference, paid generation, Git push, public distribution or Production deployment occurred.
+
+## Utility comparisons
+
+The pinned GRID Starter directory contains 857 series. Of these, 817 had at least one eligible finished game with a valid session, patch and ten identified active players. Grouping by team, map, patch and exact player-agent assignments yielded 14 groups with at least five independent series, covering 64 distinct series across the entire directory. This is an upper bound before side, ability, clock or other covariates. The sample deliberately favors cached history and repeated lineups. It is unsuitable for estimating population prevalence.
+
+| Cumulative series | Games | Rounds seen | Usable boundaries | Recorded casts | During active window | Descriptive groups | At least five series | Also at least 20 cast rounds |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 59 | 1,268 | 1,267 | 41,484 | 30,652 | 3,338 | 0 | 0 |
+| 36 | 84 | 1,776 | 1,775 | 58,971 | 43,593 | 4,372 | 60 | 46 |
+| 50 | 124 | 2,622 | 2,619 | 86,921 | 63,547 | 6,154 | 141 | 112 |
+
+The first 25 prioritized existing utility partitions. The next 11 exhausted the eligible cached series. The final 14 completed repeated lineups on Haven 11.00, Haven 12.04 and Breeze 12.09. The private selection cursor was frozen before reading their outcomes. Twenty-five of the 64 candidate series are represented. Expanding to 200 cannot supply 200 independent exact-lineup candidates. The remaining 39 candidates cannot resolve absent historical site calibration and complete transaction evidence under the current inputs. No outcome-based sample selection or automatic widening.
+
+The 50 series covered 35 teams and opponents, 28 agents, 107 agent-ability combinations, 13 maps and 14 patches. The counts use the original session and event normalization, one start, freeze end and result with a valid winner, and matching observed and indexed patches. Three rounds lacked unique boundaries. The scan found no normalization anomalies in these inputs. Of 86,921 recorded casts, 86,726 linked to a supplement by game, event and player. The 195 unlinked casts and 6,485 additional supplement rows confer no negative labels. The active window starts at freeze end and excludes the terminal timestamp. It excluded 23,374 casts. Remaining counts were 35,893 attacking and 27,654 defending casts.
+
+A descriptive group adds side, agent and ability to the lineup key. A team-round contributes at most once per ability in each group. The 47,166 distinct team-ability rounds include 25,194 with a recorded win. One team result can appear under multiple abilities. These totals are an audit of observed records, with no pooled effect or independent-trial interpretation. At most six series contributed to any such group. The 112 groups meeting both size screens still lack proof of eligible non-use.
+
+**Strict result.** All 63,547 live casts failed the joint context screen before matching. There were no verified site fields on the inspected cast targets or game state, no verified historical region basis and no exhaustive receipts for buy classes. There were 105,219 charge and readiness entries at freeze end. These cannot establish availability later in the round. The supplied stream does not establish verified pre-decision strength bands for both sides. No control was created from silence, a later charge, a final score or the absence of a later cast. Eligible exposures, controls, pairs, matched rounds and independent series in either arm were all zero. The retained fraction of live casts was 0/63,547. Match success among eligible exposures is undefined (0/0). Balance, arm win rates, win-rate difference, equal-series effect and clustered interval are unavailable. No observed advantage or causal effect is claimed.
+
+In **Analyze opened series → Effectiveness**, pre-cast readiness requires the previous uninterrupted earlier event to record the same ability, positive charges and readiness. This is a diagnostic only. The strict comparator separates patch, agent, ability, lineup, map version and side. It checks team and opponent bands, opposing composition, site, phase, buy context, live counts, availability and five-second bins. Matching uses a different source series, nearest remaining clock, stable keys and no reuse. Outcomes enter after pairing. A crossover remains eligible. A repeated round cannot earn another result in the same contrast. The panel shows exclusions, balance before and after, arm sizes and qualifying estimates. The 20-pair, five-series-per-arm, 80% coverage and 0.10 maximum standardized imbalance gates remain in force. The seeded 1,000 whole-series resamples rematch by original source identity, with leave-one-series-out checks and equal-series sensitivity. Positive estimates were exercised only on controlled fixtures. The historical screen stopped before resampling. The device still holds at most ten compact opened histories and one encrypted series. The private research batch is never bundled into the application.
+
+## Spatial evidence
+
+The existing Valorant-API cache supplied build 13.11.00.6022148. The map UUID joins displayIcon, mapUrl, callouts, both multipliers and both offsets. The existing affine solver uses non-collinear controls and checks inverse mapping. The candidate places positive world Y to the right and negative X down, then applies the signed map scales and offsets. Across the sampled maps, maximum catalog arithmetic residual was 2.49 × 10⁻¹⁶ or less in normalized units and inverse residual was below 4 × 10⁻¹² catalog units. The 0.000001 numerical tolerance tests catalog arithmetic only.
+
+Independent GRID observations supplied 5,238 side-labeled team start medians and 1,820 planter positions at recorded completion. Tests compared both axis orders and four sign combinations at the catalog origin and scale. The catalog convention had a smaller spawn discrepancy than the other seven variants in 41 of 48 map-patch combinations. Corrode 11.00 was ambiguous. On Pearl and Sunset an alternative scored better. Keeping the catalog origin and axes fixed, unscaled coordinates had lower median discrepancies than factors of 0.01, 0.1, 10 and 100 in 48 of 48 combinations. This sensitivity check cannot establish physical units. No hypothesis was fitted to these validation outcomes. No sampled historical patch equalled the catalog patch.
+
+The table gives the range across patches of median distances as a percentage of normalized map width. Spawn values use the median within each series and then the median across series. Plant values measure distance to the nearest catalog site label across observations. A team start median need not coincide with a spawn label. A planter position cannot identify the site center or the planted object's coordinates. **These discrepancies cannot measure true calibration error.**
+
+| Map | Patches | Start samples | Plant events | Spawn discrepancy % | Nearest site label % |
+|---|---:|---:|---:|---:|---:|
+| Abyss | 1 | 42 | 15 | 2.65 | 7.32 |
+| Ascent | 4 | 452 | 140 | 5.43–6.15 | 5.95–8.31 |
+| Bind | 2 | 224 | 80 | 3.57 | 3.99–5.48 |
+| Breeze | 2 | 228 | 73 | 10.76–10.80 | 3.49–6.95 |
+| Corrode | 3 | 324 | 119 | 1.72–1.76 | 6.56–7.82 |
+| Fracture | 3 | 156 | 44 | 2.41–3.08 | 5.21–6.39 |
+| Haven | 9 | 1,202 | 414 | 4.85–5.78 | 1.83–2.96 |
+| Icebox | 3 | 318 | 124 | 3.51–3.60 | 7.17–9.63 |
+| Lotus | 7 | 1,056 | 391 | 5.15–5.75 | 3.83–7.05 |
+| Pearl | 3 | 236 | 82 | 8.45–9.20 | 11.40–11.84 |
+| Split | 6 | 478 | 156 | 2.67–4.01 | 4.10–6.66 |
+| Summit | 2 | 130 | 48 | 24.42–24.63 | 3.31–4.93 |
+| Sunset | 3 | 392 | 134 | 14.18–14.46 | 11.59–14.26 |
+
+No historical map passed the independent paired-landmark, version, unit and floor gates. Independent paired error is unknown. Private map-patch records retain the catalog identifier, counts, discrepancies, missing floor and disabled overlay state. The earlier [Lotus icon check](phase-4-spatial.md) remains a coarse image check. Catalog callouts are points. No authoritative polygons, walkable areas, wall geometry, line of sight, site occupancy, route, rotation or formation labels were established. No art was downloaded or redistributed.
+
+The primary stream contained 2,200,080 player XY entries in 220,008 events and no player Z fields. Sampled supplement frames have a caster Z component, without verified floor mappings. All 86,921 casts had a reported caster XY. No explicit landingPosition field was found on those ability targets. Caster positions may be stale. No landing, coverage radius, duration or obstruction was inferred. In **Local tactical analysis → Analyze cached map**, inspect the raw 500-unit exposure plot, ordered observed samples, caster, held-item and attributed-use markers and their replay links. The plot shows up to 512 cells, with the full paged table retained. One sample nearest each covered second's midpoint contributes to density. Gaps have no interpolated positions. The replay now shows exact-event XY differences and mean pairwise spread for five observed living teammates. These are source-coordinate differences only. Physical spacing, proximity, tactical clusters and floor transitions remain unknown.
+
+## Historical price catalog
+
+The owner's v0.1.0 seed was opened read-only. Integrity and foreign keys passed. The five CSV headers and row multisets matched SQLite including nulls. The two views contained the expected records. The README's embedded SQL query was exercised at both inclusive starts and last included keys for all 43 intervals. There was no separate SQL file. Source hashes are in the [manifest](phase-5-supplement.json). There are seven metadata rows, 26 source records, 50 items, 82 events and 43 equipment intervals. The 26 sources comprise 21 Riot patch references and five secondary or wiki entries. There is no explicit redistribution license in the seed. The [Riot fan-content terms](https://www.riotgames.com/en/legal) and [developer policies](https://developer.riotgames.com/docs/valorant) do not establish a separate license for the supplied compilation. Keep the original files private. Public redistribution and commercial clearance remain unresolved.
+
+The parser checks numeric patches, dates, unique identifiers, categories, units, sources, nonnegative amounts, old-to-new continuity for equipment and gap-free half-open ranges. It keeps missing prior amounts separate from zero. There are 20 weapons, three armor items and 27 ability entries with 39 exact-patch observations. Equipment records cover 0.50 through 13.11, subject to introduction dates. The 13.12 sentinel is exclusive. There are 18 reconstructed baseline intervals and 25 based on recorded changes or introductions. No ability price is carried forward. The 23 comparable prices at 13.11 agreed with the cached catalog snapshot. That comparison cannot validate earlier continuity.
+
+Eighteen specific amounts matched Riot references. The [3.0 notes](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-3-0/) support ten equipment changes and Jett's Cloudburst. Other checks covered [Stinger at 6.02](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-02/), [Shorty at 6.11](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/), [Outlaw at 8.0](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-8-0/), [Regen Shield at 9.10](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-9-10/), [Yoru's Fakeout at 10.06](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-10-06/), [Bandit at 12.00](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-12-00/) and [Warden at 13.06](https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-06/). No exhaustive historical certification is claimed.
+
+The 4,298-byte generated TypeScript projection supplies list prices in **Round economy and purchasing history**. The device checks the game index against observed title versions. Missing, conflicting, suffixed or out-of-range patches suppress dependent prices. Exact IDs and scoped aliases include lightShield and heavyShield. The matched inventory sample contained 59,472 priceable freeze-end rows, with 48,639 reconstructed and 10,833 inferred by continuity. Another 5,566 Melee or Spike entries were excluded. No priceable row in this sample was an independently checked exact-change observation.
+
+Individual and five-player nominal inventory totals require known prices and quantities. Compare one selected unit against each observed starting balance and a shared cap. The display separates hypothetical amounts, reported loadout value, recorded balances and receipts. It never assigns prices from current data, purchases from credit changes or paid charges from inventory. No explicit purchase or sale records appeared in the usable rounds. Complete receipts, slot and role rules, retained identity, charge policies and round-type evidence are insufficient. Buy classes, spend-based efficiency and coordination, and ranked purchasing recommendations remain withheld. Existing observed loss-streak recovery and censored follow-up remain available. No database migration or runtime price request was added.
+
+## Verification and resources
+
+The approved PyCharm SDK ran the current validator and independent inventory check. All 78 packages and the frozen projection passed, with 43 completed and 35 planned. Seven targeted Python and 23 Vitest tests passed. The Python runner reported two dependency deprecation warnings. TypeScript, Vite, Ruff and the private artifact check passed. The build emitted existing Lucide module-directive warnings. The allowlist contained 77 inputs totaling 712,119 bytes. Five frontend artifacts were checked. Estimated function footprint was 38,704,477 bytes. These figures do not measure provider Active CPU.
+
+The first pass reused 23 utility partitions. Missing fields required a single combined analytical scan per series. Thirty-six series were already cached. The 14 new pinned inputs had 17,217,091 compressed event bytes and 3,475,189 supplement bytes. These are source sizes, excluding protocol overhead and retries. The first 25 took 177.35 seconds elapsed and 165.86 CPU seconds across three bounded batches. The next 11 took 68.82 and 63.72 seconds. The final acquisition process finished during a session interruption and its timing was unavailable. The offline replay reused all 50 checksummed partitions totaling 956,318 bytes, with no event or supplement passes. The integrated cached audit took 4.09 seconds elapsed and 3.84 CPU seconds. Restricted records, selection cursor and captures stay on D: under the existing grant and expiry. Catalog updates do not invalidate raw history. Changes to the evidence extraction method, input pins or selected game and roster records invalidate the affected partition.
+
+The [protected Preview](https://match-room-0d-vswghpcn-ning17.vercel.app) ran build dpl_BXZyy3uj98F7ZiamJxBYW5XeSnTD. Its target was Preview and ready before alias assignment. Unauthenticated access returned 302. The prior protected build dpl_AFVCcQGdwNRLiMEgesQjdz9cEENc remains the rollback target. A temporary judge on each target used the original pinned source directly. Both codes were retired. Device deletion and encrypted reuse passed. No Production changes.
+
+| Edge 159.0.4402.55 | Local | Protected Preview |
+|---|---:|---:|
+| First ten replay lanes, ms | 9,151 | 8,639 |
+| Source reads / event files | 6 / 1 | 6 / 1 |
+| Direct bytes / encrypted bytes | 7,673,702 / 9,892,375 | 7,673,702 / 9,892,375 |
+| Largest measured analytical reply, bytes | 114,028 | 114,028 |
+| Observed samples / cells | 66 / 31 | 66 / 31 |
+| Team casts / prior readiness / matched pairs | 1,034 / 14 / 0 | 1,034 / 14 / 0 |
+| Access checks / errors / request violations | 4 / 0 / 0 | 4 / 0 / 0 |
+| Appearance checks / minimum price selector contrast | 6 / 14.96 | 6 / 14.96 |
+
+Checks used Light, Dark and System at 360 and 1366 pixels, keyboard focus, no page overflow, scoped replay, density, ordered samples, budget editing and the withheld comparison. This is one device series per environment. The 50-series campaign ran locally only. No new general release, account capacity or independent judge-delivery claim. Existing release holds and partial VERIFY-008 remain.
+
+## Reproduction and recovery
+
+Use D:/envs/env/Scripts/python.exe after checking the project SDK. Run `-B -m scripts.validate`, `-B -m scripts.price_catalog` and `-B -m scripts.phase5_checkpoint --evidence` from the project root. Omit the evidence flag for a source-only recovery verification. Use the private ZIP and matching sidecar at D:/ValorantIntelligenceData/checkpoints/HANDOFF-5G-001-S1.zip. Restore into a fresh private directory alongside the protected parent archive on D:. Do not restore expired derivatives or credentials. The supplement preserves all parent members, the seven original catalog inputs and the new source and verification files. The sidecar supplies the final digest outside the archive.
+
+To reproduce the cached counts within authorization run `-B -m benchmarks.phase5_evidence 50` and `-B -m benchmarks.phase5_spatial`. The latter requires the matching catalog version for numerical reproduction. Run `-B -m benchmarks.phase5_supplement local` or `preview` only for a changed build on the approved target. The [manifest](phase-5-supplement.json) contains input and evidence hashes and the supplementary trace for the immutable master plan. The management records in AGENTS, PROGRESS, DECISIONS, KNOWN_ISSUES and BENCHMARKS link this addendum. MASTER_PLAN.md and the approved matrix remain byte-identical.
+
+Changed application files include .vercelignore, backend/calibration.py and frontend/src/{Device,PurchaseOptions,Replay,RoundEconomy,ScoutingRoom}.tsx plus frontend/src/{device-index,device-tactics,device-worker,economy,matching,observed,scouting}.ts. New files comprise frontend/src/{price-data,prices,supplement.test}.ts, frontend/phase5-supplement.mjs, benchmarks/{phase5_evidence,phase5_spatial,phase5_supplement}.py, scripts/{price_catalog,phase5_checkpoint}.py, tests/test_phase5_supplement.py and docs/phase-5-supplement.{md,json}. The original catalog remains unchanged. Stop at this supplement pending separate owner authorization.

@@ -1,0 +1,8 @@
+key,value
+catalog_version,0.1.0
+scope,PC standard competitive / VCT; nominal in-match credits only
+coverage,Weapon/armor reconstructed 0.50–13.11 inclusive. Ability observations incomplete; no intervals.
+retrieved,2026-12-14
+patch_key,major*100+integer minor; only numeric patch labels; 3.0=3.00; no suffix support
+warning,Do not apply current prices to historical matches; verify actual tournament patch. Unknown is not zero.
+audit,Targeted patch checks and secondary cross-check; not an independent exhaustive review of every patch.

@@ -298,6 +298,25 @@ class Decoder {
       }
       this.previous = { tick, session: this.session, seq, paused };
       const i = r.frames.length;
+      // Freeze the prefix before applying this event. A cast target's charge
+      // value belongs to the event and cannot prove prior availability.
+      const prior =
+        !cut &&
+        !paused &&
+        !old?.paused &&
+        old &&
+        old.tick < tick &&
+        e.type === "player-used-ability"
+          ? this.state.get(e.actor?.id)?.abilities?.[0]?.[e.target?.id]
+          : undefined;
+      const readyBefore =
+        !!prior &&
+        prior.ready?.[0] === true &&
+        Number.isSafeInteger(prior.charges?.[0]) &&
+        prior.charges[0] > 0 &&
+        ["ready", "charges", "name"].every((k) => prior[k]?.[1] === i - 1) &&
+        !!prior.name[0] &&
+        prior.name[0] === e.target?.state?.name;
       capture(
         (r.economy ??= { round: r.roundId, moves: [] }),
         e,
@@ -430,6 +449,7 @@ class Decoder {
           this.freeze === undefined ? null : Number(tick - this.freeze) / 1e6,
         lanes,
         ...evidence,
+        ...(readyBefore ? { readyBefore: true } : {}),
         lastSpikeEvent: this.spike,
       };
       if (i >= 1500 || encoder.encode(JSON.stringify(event)).length > 480000)
