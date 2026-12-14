@@ -372,8 +372,7 @@ function Players({ r, visit }: { r: Report; visit: Visit }) {
   );
 }
 function Effectiveness({ r, visit }: { r: Report; visit: Visit }) {
-  const u = r.utility,
-    s = u.strict;
+  const u = r.utility;
   return (
     <>
       <h4>Utility · stratified description</h4>
@@ -434,17 +433,63 @@ function Effectiveness({ r, visit }: { r: Report; visit: Visit }) {
       </p>
       <h4>Strict comparison</h4>
       <p>
-        {s.exposed} verified opportunities · {s.matched} matched · {s.eligible}{" "}
-        complete pairs · {s.crossed} crossovers.{" "}
-        {s.estimate
-          ? "Observed difference " +
-            display(s.estimate.effect) +
-            " · series interval " +
-            display(s.estimate.lower) +
-            " to " +
-            display(s.estimate.upper)
-          : "Withheld. Missing charge, site, clock or buy evidence prevents matching. Keep 20 opportunities and five series per arm, 80% coverage and balance within 0.10."}
+        {u.repeatedGroups} of {u.descriptiveGroups} team, lineup, map, patch,
+        side, agent and ability groups have recorded casts in at least five
+        series. This count precedes decision and control checks.
       </p>
+      <p>
+        {u.series} series · {u.casts} casts · {u.priorReady} with readiness and
+        positive charges recorded at the preceding event · {u.missingContext}{" "}
+        lack a complete pre-cast context. Later use cannot define a control.
+        Comparisons require 20 complete pairs, five series per arm, 80% coverage
+        and balance within 0.10.
+      </p>
+      {!u.strata.length && (
+        <p>
+          Withheld. No eligible comparison on this page. Site, strength, buy and
+          at-risk evidence must be verified. Match rate and balance are
+          unavailable without eligible observations.
+        </p>
+      )}
+      {u.strata.map(({ label, result: s }, i) => (
+        <article key={i}>
+          <h4>{label}</h4>
+          <p>
+            {s.exposed} exposures · {s.matched} matched (
+            {s.matchRate === null
+              ? "unavailable"
+              : (s.matchRate * 100).toFixed(1) + "%"}
+            ) · {s.eligible} complete pairs · {s.crossed} crossovers ·{" "}
+            {s.unused} unused controls · {s.rejected} excluded · {s.incomplete}{" "}
+            incomplete.
+          </p>
+          <p>
+            Exposed / control series {s.series.join(" / ")} · rounds{" "}
+            {s.rounds.join(" / ")}. Maximum absolute standardized difference
+            before / after matching ·{" "}
+            {[s.before, s.balance]
+              .map((v) =>
+                v.length ? Math.max(...v).toFixed(3) : "unavailable",
+              )
+              .join(" / ")}
+            .
+          </p>
+          {s.estimate ? (
+            <p>
+              Observed win rates {s.estimate.rates.map(display).join(" / ")} ·
+              difference {display(s.estimate.effect)} · 95% series interval{" "}
+              {display(s.estimate.lower)} to {display(s.estimate.upper)} · equal
+              series weighting {display(s.estimate.equal)} · {s.estimate.draws}{" "}
+              valid draws. Association only. No causal conclusion.
+            </p>
+          ) : (
+            <p>
+              Difference withheld for insufficient coverage, balance or
+              stability.
+            </p>
+          )}
+        </article>
+      ))}
       <h4>Wider comparison</h4>
       <p>
         Unavailable pending independent validation on later series. No automatic

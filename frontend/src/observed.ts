@@ -3,6 +3,7 @@ import type { Link } from "./Death";
 import type { Decision } from "./matching";
 type Event = Record<string, any>;
 export type Cast = {
+  priorReady?: boolean;
   player: string;
   ability: string;
   index: number;
@@ -235,6 +236,7 @@ export function observe(
       if (p) {
         if (e.role === "Cast") {
           casts.push({
+            priorReady: e.readyBefore === true,
             player: p.id,
             ability: ability || "Unknown",
             index,

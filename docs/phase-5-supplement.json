@@ -1,0 +1,189 @@
+{
+  "checkpoint": "HANDOFF-5G-001-S1",
+  "baseline": "9e17066e740793d5d008bee16f9420d17e8956184a306e32ff3e360945d42939",
+  "master": "345c8c6a6c893dd0d115530d69eb6f270f03d6dd1dbdaf558667e6e6f0f82800",
+  "matrix": "bb5080f74323655a42bf2f96ab37b6c04354c2288cdc3506f1119f4358b7f015",
+  "prior": "dpl_AFVCcQGdwNRLiMEgesQjdz9cEENc",
+  "preview": "dpl_BXZyy3uj98F7ZiamJxBYW5XeSnTD",
+  "inputs": "08b7b2fbfe404de06e70a63857f7e65a829035fa076373841240dc6523a8e425",
+  "captures": {
+    "support": [
+      "phase5-support-c3cf4d58b0d5291c2f42fefa1c2f2138ce881fd2e82b6237bea6e6094ecc1706.json",
+      "c3cf4d58b0d5291c2f42fefa1c2f2138ce881fd2e82b6237bea6e6094ecc1706"
+    ],
+    "local": [
+      "phase5-supplement-local-1797243517314864400.json",
+      "8d252a1e797dc293dbfd2afe86abf7a2d49a16ac91399baff626219972f2748f"
+    ],
+    "preview": [
+      "phase5-supplement-preview-1797243660763053500.json",
+      "2f1832c05c66bed0c708c5af682fd07c4acd145dd26f4f4133b72613a5224483"
+    ]
+  },
+  "counts": {
+    "abilities": 107,
+    "agents": 28,
+    "attacker": 35893,
+    "boundaryGaps": 3,
+    "castTeamAbilityRounds": 47166,
+    "casterXY": 86921,
+    "casts": 86921,
+    "chargeSnapshots": 105219,
+    "completeRounds": 2619,
+    "defender": 27654,
+    "events": 220008,
+    "excludedBeforeMatching": 63547,
+    "explicitLandingFields": 0,
+    "explicitSiteFields": 0,
+    "extraSupplementRows": 6485,
+    "fiveSeriesAndTwentyRounds": 112,
+    "fiveSeriesStrata": 141,
+    "games": 124,
+    "linkedSupplement": 86726,
+    "liveCasts": 63547,
+    "mapPatches": 48,
+    "maps": 13,
+    "maxSeries": 6,
+    "opponents": 35,
+    "outsideLiveWindow": 23374,
+    "patches": 14,
+    "plants": 1820,
+    "positions": 2200080,
+    "purchases": 0,
+    "rounds": 2622,
+    "sales": 0,
+    "strata": 6154,
+    "teams": 35,
+    "wonCastTeamAbilityRounds": 25194,
+    "z": 0
+  },
+  "coverage": {
+    "baseline": 48639,
+    "continuity": 10833,
+    "excluded": 5566
+  },
+  "sizing": {
+    "candidates": 64,
+    "eligible": 817,
+    "index": 857,
+    "inspectedCandidates": 25,
+    "pools": 14
+  },
+  "matched": {
+    "exposures": 0,
+    "controls": 0,
+    "pairs": 0,
+    "seriesPerArm": [
+      0,
+      0
+    ],
+    "rate": null,
+    "balance": null,
+    "difference": null,
+    "interval": null
+  },
+  "spatial": {
+    "maps": 13,
+    "mapPatches": 48,
+    "verifiedHistoricalOverlays": 0,
+    "independentPairedError": null,
+    "decimalScaleChecks": 48
+  },
+  "seed": {
+    "catalog_metadata.csv": "8d8a6f945e29e8a033a02a6db73e6222762d5d151e5991b4adc967f040454e52",
+    "item.csv": "f5c3be35b859d0c5231d78d13db8024cf25d65c46b6094b7d1ed27f9baccd52b",
+    "price_catalog.sqlite": "028749013cbbf6ecd08fed7e168b5722e7c7b07c14f886bdba4a8d9ffc29d05c",
+    "price_event.csv": "798253606262c56de264720cd8672784bd1133802fde92c60451cd69c9ce0f16",
+    "price_interval.csv": "aa9292d4aac76af51b4521c78fb031eb92a8a627ce07b025b02e1f58e3a05d0e",
+    "README.md": "94ca9ff0d3c87211f4589d3c1314d7023b73803baed7eff71a696295e273541f",
+    "source.csv": "1d03b3bc3bd23ddfa26e2f2833f4c017d4aa8c026c814fa71930c674ce3c3bad"
+  },
+  "changed": [
+    ".vercelignore",
+    "AGENTS.md",
+    "BENCHMARKS.md",
+    "DECISIONS.md",
+    "KNOWN_ISSUES.md",
+    "PROGRESS.md",
+    "backend/calibration.py",
+    "frontend/src/Device.tsx",
+    "frontend/src/PurchaseOptions.tsx",
+    "frontend/src/Replay.tsx",
+    "frontend/src/RoundEconomy.tsx",
+    "frontend/src/ScoutingRoom.tsx",
+    "frontend/src/device-index.ts",
+    "frontend/src/device-tactics.ts",
+    "frontend/src/device-worker.ts",
+    "frontend/src/economy.ts",
+    "frontend/src/matching.ts",
+    "frontend/src/observed.ts",
+    "frontend/src/scouting.ts"
+  ],
+  "trace": [
+    {
+      "packages": [
+        "WP-5H"
+      ],
+      "requirements": [
+        "REQ-UTILITY-006",
+        "REQ-REVIEW-005"
+      ],
+      "gates": [
+        "U3",
+        "U3a",
+        "E2E-62",
+        "VERIFY-032"
+      ],
+      "result": "Descriptive support only"
+    },
+    {
+      "packages": [
+        "WP-4A",
+        "WP-4B",
+        "WP-4C",
+        "WP-4D",
+        "WP-4J",
+        "WP-4E",
+        "WP-5I"
+      ],
+      "requirements": [
+        "REQ-MAP-002",
+        "REQ-MAP-003",
+        "REQ-REPLAY-001",
+        "REQ-UTILITY-003",
+        "REQ-OPERATOR-001"
+      ],
+      "gates": [
+        "T1",
+        "T2",
+        "T3",
+        "O1"
+      ],
+      "result": "Observed XY only"
+    },
+    {
+      "packages": [
+        "WP-5A",
+        "WP-5B",
+        "WP-5C"
+      ],
+      "requirements": [
+        "REQ-ECON-002",
+        "REQ-ECON-003",
+        "REQ-ECON-005",
+        "REQ-ECON-006",
+        "REQ-ECON-007",
+        "REQ-ECON-008",
+        "REQ-ECON-009",
+        "REQ-DATA-057",
+        "REQ-UI-012"
+      ],
+      "gates": [
+        "U4",
+        "O1",
+        "VERIFY-033"
+      ],
+      "result": "List price references and budget arithmetic only"
+    }
+  ]
+}

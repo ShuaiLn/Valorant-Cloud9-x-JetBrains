@@ -255,3 +255,7 @@ HANDOFF-5F-001 · See [delivery and reproduction](docs/phase-5-report.md). Verif
 2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
 
 HANDOFF-5G-001 · See [delivery and reproduction](docs/phase-5-report.md). Stop after Phase 5. Keep release holds and preserve the final archive.
+
+### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
+
+Use the [supplementary handoff](docs/phase-5-supplement.md) and run scripts.phase5_checkpoint for this tree. Keep the 5G archive and approved plan immutable. Preserve the private evidence scope and all release holds. Stop here.

@@ -1,5 +1,5 @@
 import { wilson } from "./buy";
-import { compare } from "./matching";
+import { compare, contrastKey, supported } from "./matching";
 import { combos, type TeamRound as R } from "./observed";
 type Bool = boolean | null;
 export type Filter = {
@@ -115,6 +115,7 @@ export function utility(rows: R[]) {
       r.side,
       c.phase,
       c.player,
+      r.people.find((p) => p.id === c.player)?.agent,
       c.ability,
       r.lineup,
       r.against,
@@ -122,10 +123,20 @@ export function utility(rows: R[]) {
   );
   const opportunities = rows.flatMap((r) =>
     [
-      ...(r.controls ?? []),
-      ...r.casts.flatMap((c) => (c.decision ? [c.decision] : [])),
+      ...(r.controls ?? []).filter((d) => !d.exposed),
+      ...r.casts.flatMap((c) =>
+        c.decision?.exposed &&
+        c.priorReady &&
+        c.decision.agent === r.people.find((p) => p.id === c.player)?.agent &&
+        c.decision.ability === c.ability
+          ? [c.decision]
+          : [],
+      ),
     ].filter(
       (d) =>
+        supported(d) &&
+        d.round === r.mapId + "/" + r.round &&
+        d.composition === JSON.stringify(r.against) &&
         d.team === r.team &&
         d.series === r.sid &&
         d.map === r.map &&
@@ -134,13 +145,41 @@ export function utility(rows: R[]) {
         d.side === r.side,
     ),
   );
+  const strata = group(opportunities, contrastKey).map((g) => ({
+    label: [g[0].agent, g[0].ability, g[0].map, g[0].patch, g[0].side].join(
+      " · ",
+    ),
+    result: compare(g),
+  }));
+  // Never pool distinct patch/agent contrasts to clear a minimum.
+  const strict = strata.length === 1 ? strata[0].result : compare([]);
+  const descriptive = group(unique, ({ r, c }) =>
+    JSON.stringify([
+      r.team,
+      r.lineup,
+      r.map,
+      r.patch,
+      r.side,
+      c.ability,
+      r.people.find((p) => p.id === c.player)?.agent,
+    ]),
+  );
   return {
+    descriptiveGroups: descriptive.length,
+    repeatedGroups: descriptive.filter((g) => count(g.map((v) => v.r)) >= 5)
+      .length,
+    series: count(rows),
+    priorReady: unique.filter(({ c }) => c.priorReady).length,
+    missingContext: unique.filter(
+      ({ c }) => !c.decision || !supported(c.decision),
+    ).length,
+    strata,
     casts: unique.length,
     rounds: rows.filter((r) => r.casts.length).length,
     combos: [2, 3, 5].map((g) =>
       sum(rows.map((r) => combos(r.casts, g).length)),
     ),
-    strict: compare(opportunities),
+    strict,
     abilities: by
       .map((a) => {
         const { c, r } = a[0],
@@ -730,7 +769,7 @@ export function report(all: R[], q: Filter, other: Filter, page = 0) {
     patternCount: sequences.length,
     recurring: sequences.filter((s) => s.recurring).length,
     abilityCount: u.abilities.length,
-    utility: { ...u, abilities: list(u.abilities) },
+    utility: { ...u, strata: list(u.strata), abilities: list(u.abilities) },
   };
 }
 export type Report = ReturnType<typeof report>;

@@ -517,3 +517,7 @@ HANDOFF-5F-001 · Use independent immutable selections and intersect series, map
 ### ADR-077 Composition and historical alternatives
 
 HANDOFF-5G-001 · Exclude mirrored agent picks from non-mirror outcomes and respect assignment, map and patch constraints.
+
+### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
+
+Retain ADR-072 and the strict series and balance gates. Screen on verified pre-cast context. Compare raw event coordinates without inferring floors or paths. Require index and observed patch agreement for the generated nominal price table. Preserve separate spending, legal bundle and carryover evidence. See the [supplement](docs/phase-5-supplement.md).

@@ -5,6 +5,7 @@ import { Feedback } from "./Access";
 import { Snapshot, type WindowData } from "./Observations";
 import { Table } from "./Shell";
 import "./replay.css";
+import { separation, teamSpread } from "./device-tactics";
 
 type Point = [number, number];
 type Measure = [unknown, number, string, number, number] | null;
@@ -222,8 +223,8 @@ function Moment({
       </div>
       <p>
         Inspect the participant list below at the displayed event. Positions are
-        recorded observations. Nearby teammates and distances cannot be
-        confirmed without a calibrated plane.
+        recorded observations. Physical proximity cannot be confirmed without a
+        calibrated plane.
       </p>
     </section>
   );
@@ -268,7 +269,10 @@ function Stage({
         <h4>Observed XY · source units</h4>
         <p>
           Round extent · X right, Y up. {positions.filter(Boolean).length} exact
-          positions. No floor, walkable geometry or interpolation.
+          positions. No floor, walkable geometry or interpolation. The last
+          column measures straight-line differences in reported XY from the
+          selected participant at this event. Source units only. Positions may
+          be stale or on different levels.
         </p>
         {page.bounds && positions.some(Boolean) ? (
           <>
@@ -369,6 +373,30 @@ function Stage({
           </p>
         ))}
         {!page.hasFacts && <p>Event annotations unavailable</p>}
+        {page.scopeId === "device" && (
+          <>
+            <h4>Five-player XY spread</h4>
+            <p>
+              Mean of ten pairwise coordinate differences, in source units. All
+              five players need exact living and position observations.
+            </p>
+            {[...new Set(page.participants.map((p) => p.team))].map((team) => {
+              const spread =
+                row.order === "Conflicting" || row.paused
+                  ? null
+                  : teamSpread(
+                      page.participants
+                        .filter((p) => p.team === team)
+                        .map((p) => row.lanes[p.id]),
+                    );
+              return (
+                <p key={team}>
+                  {team} · {spread?.toFixed(1) ?? "Incomplete"}
+                </p>
+              );
+            })}
+          </>
+        )}
         <h4>Spike · last observed event</h4>
         {row.lastSpikeEvent ? (
           <p>
@@ -395,6 +423,7 @@ function Stage({
           "Credits",
           "Orientation",
           "Operator possession",
+          "XY separation",
         ]}
       >
         {page.participants.map((p, i) => {
@@ -436,6 +465,12 @@ function Stage({
               ].map((k) => (
                 <td key={k}>{value(lane[k])}</td>
               ))}
+              <td>
+                {row.order === "Conflicting" || row.paused
+                  ? "Unknown"
+                  : (separation(row.lanes[selected], lane)?.toFixed(1) ??
+                    "Unknown")}
+              </td>
             </tr>
           );
         })}

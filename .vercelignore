@@ -39,6 +39,8 @@
 !frontend/src/device-worker.ts
 !frontend/src/device-index.ts
 !frontend/src/economy.ts
+!frontend/src/prices.ts
+!frontend/src/price-data.ts
 !frontend/src/buy.ts
 !frontend/src/purchases.ts
 !frontend/src/matching.ts

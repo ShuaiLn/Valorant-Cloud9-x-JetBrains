@@ -228,3 +228,7 @@ HANDOFF-5F-001 · VERIFY-033 · Season boundaries are unverified and opened seri
 2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
 
 HANDOFF-5G-001 · VERIFY-033 · Sparse combinations and unverified agent availability prevent wider recommendations. Keep observed selections and suppress unsupported alternatives. Preserve VERIFY-010 and VERIFY-037.
+
+### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
+
+VERIFY-032 and VERIFY-033 remain evidence-limited. No verified at-risk arm, exhaustive purchases, historical geometry, paired landmark accuracy or placement proof. Catalog continuity is inferred and ability prices are partial. Keep VERIFY-008 partial and preserve VERIFY-010 and VERIFY-037. [Scope and fallbacks](docs/phase-5-supplement.md).

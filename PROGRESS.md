@@ -28,7 +28,7 @@ The table above is historical. Consult [current health](#phase-4-operations) for
 
 Stop after Phase 5. Keep release holds and preserve the final archive. Resume 6A only after new authorization and integrity verification.
 
-Latest archive is 5G, record 001. Preserve earlier archives and sidecars. See [recovery](docs/phase-4-management.md).
+Latest recovery is [the Phase 5 supplement](docs/phase-5-supplement.md), based on 5G record 001. Preserve earlier archives and sidecars. See [recovery](docs/phase-4-management.md).
 
 ## Revision 5.0 tracker
 
@@ -946,3 +946,7 @@ ADR-068 · [Current T5 rights and sample limits](docs/phase-4-feasibility.md). P
 - Evidence · 2026-12-13T23:53:19-08:00. Six-file agreement. [Measured scope](docs/phase-5-report.md). Use scripts.recovery and the linked verification commands.
 - Limits · Sparse combinations and unverified agent availability prevent wider recommendations. Keep observed selections and suppress unsupported alternatives. VERIFY-010 remains withheld.
 - Owner · See linked limitations. Next · Stop after Phase 5. Keep release holds and preserve the final archive.
+
+### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
+
+[Supplementary implementation and verification](docs/phase-5-supplement.md) complete for the supported scope. Current Health covers the measured local and protected paths. The 50-series screen supplies no eligible control and no historical floor calibration. Prices are nominal references. Historical Completion stays 43/78. No subsequent work authorized.

@@ -8,6 +8,32 @@ const abs = (x: bigint) => (x < 0n ? -x : x);
 const exact = (lane: Row | undefined, field: string) =>
   lane?.[field]?.[2] === "Exact" ? lane[field][0] : null;
 
+// Distances here describe differences in reported coordinates at one source event.
+// No conversion to metres, contact, line of sight or floor membership.
+export function separation(a: Row | undefined, b: Row | undefined) {
+  const p = exact(a, "position"),
+    q = exact(b, "position");
+  if (
+    ![p, q].every(
+      (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite),
+    )
+  )
+    return null;
+  const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+  return Number.isFinite(d) ? d : null;
+}
+
+export function teamSpread(lanes: (Row | undefined)[]) {
+  if (lanes.length !== 5 || lanes.some((l) => exact(l, "alive") !== true))
+    return null;
+  const gaps = lanes.flatMap((lane, i) =>
+    lanes.slice(i + 1).map((other) => separation(lane, other)),
+  );
+  return gaps.every((n) => n !== null)
+    ? gaps.reduce((a, b) => a + b, 0) / gaps.length
+    : null;
+}
+
 export class Profile {
   private grid = new Map<string, Cell>();
   private marks: Mark[] = [];
@@ -17,6 +43,7 @@ export class Profile {
   private casts = 0;
   private held = 0;
   private uses = 0;
+  private samples: (Anchor & { x: number; y: number; time: string })[] = [];
 
   add(rows: Row[], round: number, pid: string) {
     const freeze = rows.filter((e) => e.type === "round-ended-freezetime");
@@ -108,6 +135,13 @@ export class Profile {
         bins.set(origin, { ...p, tick, distance, length });
     }
     for (const [origin, b] of bins) {
+      this.samples.push({
+        round,
+        index: b.index,
+        x: b.xy[0],
+        y: b.xy[1],
+        time: rows[b.index].time,
+      });
       const [x, y] = b.xy.map((v) => Math.floor(v / 500) * 500);
       const key = x + "," + y;
       const cell = this.grid.get(key) ?? {
@@ -139,6 +173,11 @@ export class Profile {
       uses: this.uses,
       cellCount: cells.length,
       markCount: this.marks.length,
+      sampleCount: this.samples.length,
+      samples: this.samples.slice(offset, offset + 20),
+      density: cells
+        .slice(0, 512)
+        .map(({ x, y, seconds }) => ({ x, y, seconds })),
       cells: cells.slice(offset, offset + 20),
       marks: this.marks.slice(offset, offset + 20),
     };

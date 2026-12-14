@@ -35,6 +35,8 @@ export function Economy({
   const members = map.participants.filter((p) => p.teamId === team);
   const history = timeline(rows ?? [], map.participants, team, pid);
   const selected = history[round];
+  const verifiedPatch =
+    selected?.evidence.observedPatch === map.patch ? map.patch : "";
   const max = Math.max(
     1,
     ...history.flatMap((r) => [r.start ?? 0, r.value ?? 0, r.spent ?? 0]),
@@ -85,7 +87,7 @@ export function Economy({
           <BuyStrategy
             rows={rows!}
             people={map.participants}
-            patch={map.patch}
+            patch={verifiedPatch}
             select={(n) => show(history.findIndex((r) => r.round === n))}
           />
           <div className="fields">
@@ -231,13 +233,13 @@ export function Economy({
             select={(n) => show(history.findIndex((r) => r.round === n))}
             row={selected.evidence}
             map={map.name}
-            patch={map.patch}
+            patch={verifiedPatch}
           />
           <p>
             Matching item names cannot establish retention. Purchases, sales and
             transfers need explicit events. Pickup and drop records carry no
-            assumed price. Historical catalog prices are unverified for this
-            patch.
+            assumed price. List prices require agreement between the game index
+            and the recorded version.
           </p>
           {!selected.moves.length ? (
             <p>

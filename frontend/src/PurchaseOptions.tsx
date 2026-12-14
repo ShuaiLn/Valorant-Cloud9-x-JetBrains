@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { buyers, alternatives, precedents, type Bundle } from "./purchases";
 import type { Ledger, Participant } from "./economy";
+import {
+  budgetCheck,
+  catalogOptions,
+  inventoryPrices,
+  priceVersion,
+} from "./prices";
 import { Table } from "./Shell";
 
 export function PurchaseOptions({
@@ -29,7 +35,25 @@ export function PurchaseOptions({
   const cap = budget === "" ? NaN : Number(budget);
   const examples =
     cap <= available ? precedents(rows, members, row.round, cap) : [];
-  const results = alternatives(selected, cap, map, patch);
+  const results =
+    cap <= available ? alternatives(selected, cap, map, patch) : [];
+  const loadouts = members.map((p) =>
+    inventoryPrices(patch, row.freeze?.players[p.id]?.items),
+  );
+  const total =
+    loadouts.every((r) => r.total !== null) && [1, 5].includes(members.length)
+      ? loadouts.reduce((n, r) => n + r.total!, 0)
+      : null;
+  const options = catalogOptions(patch, team ? "" : (members[0]?.agent ?? ""));
+  const [chosen, choose] = useState("");
+  const item = options.find((v) => v.id === chosen) ?? options[0];
+  const check =
+    item &&
+    budgetCheck(
+      selected.map((p) => p.credits),
+      cap,
+      item.credits,
+    );
   return (
     <section aria-label="Budget alternatives">
       <h4>
@@ -70,6 +94,77 @@ export function PurchaseOptions({
           </tr>
         ))}
       </Table>
+      <h4>Historical list prices · {patch || "Patch unavailable"}</h4>
+      <p>
+        Catalog {priceVersion}. Nominal credits for recorded freeze-end
+        equipment only. Melee and Spike are excluded. Charge counts cannot
+        establish paid charges. Inferred continuity and reconstructed prices are
+        estimates. These totals do not measure spending or the recorded loadout
+        value.
+      </p>
+      <Table
+        label="Equipment price evidence"
+        columns={["Participant", "Equipment and unit prices", "Nominal total"]}
+      >
+        {members.map((p, i) => (
+          <tr key={p.id}>
+            <td>{p.name}</td>
+            <td>
+              {loadouts[i].lines.map(({ label, item }, j) => (
+                <p key={j}>
+                  {label} ·{" "}
+                  {item
+                    ? item.credits +
+                      " each · " +
+                      item.basis +
+                      " from " +
+                      item.sourcePatch
+                    : "Unknown price"}
+                </p>
+              ))}
+              {!loadouts[i].lines.length && "Unavailable"}
+            </td>
+            <td>{loadouts[i].total ?? "Incomplete"}</td>
+          </tr>
+        ))}
+      </Table>
+      {team && <p>Five-player equipment total · {total ?? "Incomplete"}</p>}
+      {item ? (
+        <>
+          <div className="fields">
+            <label>
+              Check one list price
+              <select value={item.id} onChange={(e) => choose(e.target.value)}>
+                {options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p>
+            {item.name} · {item.credits} credits{" "}
+            {item.unit.replaceAll("_", " ")} · {item.basis} from{" "}
+            {item.sourcePatch}. Hypothetical budget check only. Slot legality,
+            shared pools and charge availability remain unverified.
+          </p>
+          <p>
+            {check ? (
+              <>
+                {check.individual} of {members.length} starting balances cover
+                one unit independently. Under the shared cap, up to{" "}
+                {check.together} participants could each cover one unit, leaving{" "}
+                {check.left} credits in the selected budget.
+              </>
+            ) : (
+              "Budget comparison unavailable."
+            )}
+          </p>
+        </>
+      ) : (
+        <p>No price evidence for this patch.</p>
+      )}
       {!Number.isSafeInteger(cap) ||
       cap < 0 ||
       cap > available ||
@@ -80,21 +175,23 @@ export function PurchaseOptions({
         </p>
       ) : !results.length ? (
         <p role="status">
-          No verified affordable bundle for this patch, lineup and budget. Price
-          and slot rules are required. Unspent budget if no purchases are made ·{" "}
-          {cap}. Next-round income is unknown.
+          No verified affordable bundle for this patch, lineup and budget.
+          Complete price, charge and slot rules are required. Unspent budget if
+          no purchases are made · {cap}. Next-round income is unknown.
         </p>
       ) : (
         results.map((p, i) => (
           <article key={i}>
             <h4>
-              Alternative {i + 1} · {p.cost} credits · {p.held} budget left
+              Hypothetical alternative {i + 1} · {p.cost} credits · {p.held}{" "}
+              budget left
             </h4>
             {p.choices.map((c, j) => (
               <p key={j}>
-                {members[j].name} · {c.key} · {c.cost} spent · {p.remaining[j]}{" "}
-                left · {c.history.wins}/{c.history.eligible} historical wins ·{" "}
-                {c.history.opponent} opponent rounds · {c.evidence}
+                {members[j].name} · {c.key} · {c.cost} proposed ·{" "}
+                {p.remaining[j]} left · {c.history.wins}/{c.history.eligible}{" "}
+                historical wins · {c.history.opponent} opponent rounds ·{" "}
+                {c.evidence}
               </p>
             ))}
             <p>

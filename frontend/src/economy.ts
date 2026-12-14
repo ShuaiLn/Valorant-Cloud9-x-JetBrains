@@ -25,6 +25,7 @@ export type Movement = Stamp & {
 };
 export type Ledger = {
   round: number;
+  observedPatch?: string | null;
   start?: Boundary | null;
   freeze?: Boundary | null;
   end?: Boundary | null;
@@ -59,6 +60,15 @@ export function capture(
   index: number,
   time: string,
 ) {
+  const version = game.titleVersion?.name;
+  if (version !== undefined) {
+    if (
+      typeof version !== "string" ||
+      (row.observedPatch !== undefined && row.observedPatch !== version)
+    )
+      row.observedPatch = null;
+    else row.observedPatch = version;
+  }
   const phase =
     e.type === "game-started-round"
       ? "start"

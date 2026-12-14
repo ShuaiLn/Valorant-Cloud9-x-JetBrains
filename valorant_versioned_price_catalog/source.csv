@@ -1,0 +1,27 @@
+source_id,url,kind,note
+0.50,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-0-50/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+1.0,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1-0/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+1.03,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1-03/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+1.07,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1-07/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+1.08,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1-08/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+1.09,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-1-09/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+2.0,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-0/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+2.03,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-2-03/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+3.0,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-3-0/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+4.01,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-4-01/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+4.04,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-4-04/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+5.03,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-5-03/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+5.12,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-5-12/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+6.02,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-02/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+6.11,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-6-11/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+8.0,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-8-0/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+9.10,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-9-10/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+10.06,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-10-06/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+12.00,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-12-00/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+13.06,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-06/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+13.11,https://playvalorant.com/en-us/news/game-updates/valorant-patch-notes-13-11/,riot_patch,Patch publication/release date; not a tournament adoption timestamp.
+beta,https://primagames.com/tips/valorant-weapons-abilities-and-shields-prices,secondary,April 6 2020 pre-release price table; baseline reconstruction only.
+wiki,https://wiki.playvalorant.com/en-us/Credits,wiki,Cross-check; snapshot can lag and omit rows.
+wiki_index,https://wiki.playvalorant.com/en-us/Patch_Notes,wiki,Patch chronology.
+current,https://wikidock.com/valorant/en/weapons,secondary_game_data,13.11 game-data snapshot dated December 5 2026.
+review,https://senseos.gg/guides/valorant/valorant-weapons/,secondary,Independent review of historical weapon changes through 13.09.

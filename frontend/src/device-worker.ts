@@ -317,7 +317,7 @@ async function openSeries(sid: string, file?: File) {
     if (
       index.sid === sid &&
       index.version === ref.sha &&
-      index.economyVersion === 1
+      index.economyVersion === 2
     ) {
       active = index;
       if (!scouting.has(sid)) {
@@ -383,7 +383,7 @@ async function openSeries(sid: string, file?: File) {
     };
   });
   const index: Summary = {
-    economyVersion: 1,
+    economyVersion: 2,
     sid,
     version: ref.sha,
     maps,
@@ -459,6 +459,16 @@ async function openSeries(sid: string, file?: File) {
   if (!index.frames || maps.some((g) => !g.rounds.length))
     throw Error("invalid");
   for (const [gid, rows] of ledgers) {
+    const game = maps.find((m) => m.mapId === gid)!;
+    if (
+      !rows.some((r) => r.observedPatch === game.patch) ||
+      rows.some(
+        (r) => r.observedPatch !== undefined && r.observedPatch !== game.patch,
+      )
+    ) {
+      for (const row of rows) row.observedPatch = null;
+      for (const row of observations) if (row.mapId === gid) row.patch = "";
+    }
     const data = bytes.encode(JSON.stringify(rows));
     await put("economy-1/" + gid, await changeSize(data, true));
   }

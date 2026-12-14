@@ -120,6 +120,46 @@ class Client {
   read: ReplayRead = <T,>(path: string, signal: AbortSignal) =>
     this.call<T>("view", path, signal);
 }
+function ExposurePlot({ data }: { data: TacticalPage }) {
+  if (!data.density.length) return null;
+  const cells = data.density,
+    peak = cells[0].seconds;
+  const left = Math.min(...cells.map((c) => c.x)),
+    top = Math.max(...cells.map((c) => c.y));
+  const w = Math.max(...cells.map((c) => c.x)) - left + 500,
+    h = top - Math.min(...cells.map((c) => c.y)) + 500;
+  return (
+    <figure>
+      <svg
+        style={{ width: "100%", maxHeight: 340 }}
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label="Raw XY density. Exposure values and replay links are in the cell table."
+      >
+        {cells.map((c) => (
+          <rect
+            key={c.x + "," + c.y}
+            x={c.x - left}
+            y={top - c.y}
+            width={490}
+            height={490}
+            fill="var(--series-one)"
+            opacity={0.18 + (0.82 * c.seconds) / peak}
+          >
+            <title>
+              {c.x}, {c.y} · {c.seconds.toFixed(2)} s
+            </title>
+          </rect>
+        ))}
+      </svg>
+      <figcaption>
+        X right, Y up · {cells.length} highest exposure cells of{" "}
+        {data.cellCount}. Darker or brighter cells indicate more sampled time,
+        up to {peak.toFixed(2)} s. Blank cells have no displayed sample.
+      </figcaption>
+    </figure>
+  );
+}
 function PlayerEvidence({
   sid,
   map,
@@ -212,6 +252,7 @@ function PlayerEvidence({
             Counts use all recorded rounds. Possession alone cannot establish
             use. Player XY at cast time cannot confirm landing or contact.
           </p>
+          <ExposurePlot data={data} />
           <div className="record">
             <button
               disabled={!offset || busy}
@@ -223,18 +264,46 @@ function PlayerEvidence({
               Page {1 + offset / 20} of{" "}
               {Math.max(
                 1,
-                Math.ceil(Math.max(data.cellCount, data.markCount) / 20),
+                Math.ceil(
+                  Math.max(data.cellCount, data.markCount, data.sampleCount) /
+                    20,
+                ),
               )}
             </span>
             <button
               disabled={
-                busy || offset + 20 >= Math.max(data.cellCount, data.markCount)
+                busy ||
+                offset + 20 >=
+                  Math.max(data.cellCount, data.markCount, data.sampleCount)
               }
               onClick={() => load(offset + 20)}
             >
               Next evidence
             </button>
           </div>
+          {data.samples.length > 0 && (
+            <details>
+              <summary>Ordered position samples · {data.sampleCount}</summary>
+              <p>
+                One observed point per covered second. No movement is inferred
+                between samples.
+              </p>
+              <Table
+                label="Observed position samples"
+                columns={["Source time", "Reported XY", "Event"]}
+              >
+                {data.samples.map((r) => (
+                  <tr key={r.round + "/" + r.index}>
+                    <td>{r.time}</td>
+                    <td>
+                      {r.x}, {r.y}
+                    </td>
+                    <td>{jump(r)}</td>
+                  </tr>
+                ))}
+              </Table>
+            </details>
+          )}
           {data.cells.length > 0 && (
             <Table
               label="Exposure by raw XY cell"

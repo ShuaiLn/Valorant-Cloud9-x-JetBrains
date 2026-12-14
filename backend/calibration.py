@@ -123,6 +123,32 @@ def catalog():
     return version, client.request("/maps", parse, version=version + "-" + VERSION)
 
 
+def references():
+    """Join the two existing daily cache entries without fetching or serving artwork."""
+    version, records = catalog()
+    client = Assets()
+    if version != client.version():
+        raise Unavailable("Catalog changed")
+    base = client.request(
+        "/maps",
+        lambda response: [
+            {k: m.get(k) for k in ("uuid", "displayName", "displayIcon", "mapUrl")}
+            for m in response["data"]
+        ],
+        version=version,
+    )
+    by_id = {m["uuid"]: m for m in base}
+    if len(by_id) != len(base):
+        raise Unavailable("Ambiguous map")
+    return version, {
+        r["displayName"].casefold(): {**by_id[r["uuid"]], **r}
+        for r in records
+        if r["uuid"] in by_id
+        and by_id[r["uuid"]]["displayName"] == r["displayName"]
+        and r.get("callouts")
+    }
+
+
 def atlas(version, record):
     # The catalog uses Y for horizontal and X for vertical. This tests numerical
     # agreement with catalog metadata only. It cannot verify GRID or building floors.
