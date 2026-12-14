@@ -238,7 +238,8 @@ export function Shell({ local }: { local: boolean }) {
         {(route === "overview" || route === "team") && (
           <Dashboard selection={selection} detail={route === "team"} />
         )}
-        {(topic === "Match Replay" ||
+        {(["economy", "player", "agents", "opponent"].includes(route) ||
+          topic === "Match Replay" ||
           topic === "Kill Moments" ||
           topic === "Death Analysis") && <Device />}
         {route === "match" && (
@@ -292,6 +293,10 @@ export function Shell({ local }: { local: boolean }) {
         {route === "analysis" && <Probe feed={feed} />}
         {![
           "overview",
+          "economy",
+          "player",
+          "agents",
+          "opponent",
           "team",
           "vod",
           "explorer",

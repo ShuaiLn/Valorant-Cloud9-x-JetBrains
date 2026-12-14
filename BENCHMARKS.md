@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 35/78 (44.87%) | Last completed 5A | HANDOFF-5A-001 | 5B IN_PROGRESS**
+**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -433,3 +433,49 @@ HANDOFF-5A-001 · 1,830 participant observations across 61 rounds, 180 item move
 2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.
 
 2026-12-13T23:23:38-08:00 · Owner authorizes GitHub synchronization on development/phase-5 and grouped protected Vercel Preview verification through Phase 5. This supersedes earlier push restrictions for that branch only. Check staged bytes for credentials and restricted data. Preserve main, production, private recovery, quotas and the approved roadmap. No Phase 6. Starting remote main a4812d2 already contains 5A and the 5B start record.
+
+### BM-5B-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5B-001 · Both independent recovery tables matched at all three horizons. [Evidence](docs/phase-5-report.md). Mixed buys, priority, thresholds and gaps. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:52:44-08:00 · 5C IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5C work. Compare opening balances, earlier observed budgets and legal alternatives. Preserve O1 and 4I budgets.
+
+### BM-5C-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5C-001 · At 360 px the zero cap preserved zero and a negative amount was rejected. [Evidence](docs/phase-5-report.md). Team budgets, retained items, ability constraints, invalid prices and ties. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:52:50-08:00 · 5H IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5H work. Separate timed associations, strict decision matching, possession and attributed use. Preserve O1 and 4I budgets.
+
+### BM-5H-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5H-001 · 2,192 casts, 29 possession points, 12 team rounds, seven uses and zero matched controls. [Evidence](docs/phase-5-report.md). Sparse strata, signed survivor differences, crossover exclusion from matching criteria, balance and cluster resampling. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:52:56-08:00 · 5I IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5I work. Inspect ordered actions, examples, contrasting rounds and subsequent ten-second windows. Preserve O1 and 4I budgets.
+
+### BM-5I-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5I-001 · 2,726 trigger records matched the independent combined sample. 1,153 had recorded follow-up. [Evidence](docs/phase-5-report.md). Duplicate rounds, roster change, disjoint segments, ties, recurrence and ten-second boundary. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:53:02-08:00 · 5D IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5D work. Compare paired radar tables, map trends, agents, survival and attributed equipment outcomes. Preserve O1 and 4I budgets.
+
+### BM-5D-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5D-001 · Five participating players per team in the first series. Radar tables opened on both targets. [Evidence](docs/phase-5-report.md). Zero deaths, missing damage and the 29 to 30 distinct-player boundary. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:53:07-08:00 · 5E IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5E work. Evaluate each selected team and its players against disjoint earlier series. Preserve O1 and 4I budgets.
+
+### BM-5E-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5E-001 · 43 rows per five-player sample. No comparative conclusion on two series. [Evidence](docs/phase-5-report.md). Positive, negative, mixed, overlapping and insufficient observation cases. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:53:12-08:00 · 5F IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5F work. Separate form, roster and style summaries from shared direct encounters. Preserve O1 and 4I budgets.
+
+### BM-5F-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5F-001 · Independent histories included 109 and 48 rounds with 48 in common. [Evidence](docs/phase-5-report.md). Sparse, unequal, empty and disjoint histories. Shared local and protected Edge checks, independent totals and artifact checks passed.
+
+2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
+
+### BM-5G-001 · MEASURED_LOCAL and MEASURED_PREVIEW · 2026-12-13
+
+HANDOFF-5G-001 · Five maps and four assignment sets matched cached rosters. Replay link reopened the selected series. [Evidence](docs/phase-5-report.md). Mirror picks, missing patch, ambiguous lineups and evidence navigation. Shared local and protected Edge checks, independent totals and artifact checks passed.

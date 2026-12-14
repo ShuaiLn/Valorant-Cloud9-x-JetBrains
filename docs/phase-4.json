@@ -556,13 +556,293 @@
     "5B": {
       "history": [
         "PLANNED",
-        "IN_PROGRESS"
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
       ],
       "started": "2026-12-13T23:11:03-08:00",
-      "trace": "WP-5B"
+      "trace": "WP-5B",
+      "handoff": "HANDOFF-5B-001",
+      "checked": "2026-12-13T23:52:39-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/buy.test.ts": "3f64c476e62451f697d5a2595a563ea4b3fc5edf300d7f29adcc72f522b1e5f0",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "The sample lacks complete priced receipts and verified round types.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5C": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:52:44-08:00",
+      "trace": "WP-5C",
+      "handoff": "HANDOFF-5C-001",
+      "checked": "2026-12-13T23:52:45-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/purchases.test.ts": "881d3b94989e6e0ba0924919252b03e8c537d745bef55f58201d71b578caed83",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "No verified rules and price catalog for this sample.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5H": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:52:50-08:00",
+      "trace": "WP-5H",
+      "handoff": "HANDOFF-5H-001",
+      "checked": "2026-12-13T23:52:52-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/matching.test.ts": "972cf9bfb2fbdf65cf98b92ba533f662cacdf1281bc7d97187c6d9fae406073b",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "Missing charge, location, economic and at-risk control evidence prevents a real matched estimate.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5I": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:52:56-08:00",
+      "trace": "WP-5I",
+      "handoff": "HANDOFF-5I-001",
+      "checked": "2026-12-13T23:52:57-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/scouting.test.ts": "78d5f83a2bc23226226800879a1dc2fb8fb46cf58ed48106cffa63a6874c7421",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "Verified spatial regions and independent visibility are missing.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5D": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:53:02-08:00",
+      "trace": "WP-5D",
+      "handoff": "HANDOFF-5D-001",
+      "checked": "2026-12-13T23:53:03-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/scouting.test.ts": "78d5f83a2bc23226226800879a1dc2fb8fb46cf58ed48106cffa63a6874c7421",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "No verified historical role cohort.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5E": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:53:07-08:00",
+      "trace": "WP-5E",
+      "handoff": "HANDOFF-5E-001",
+      "checked": "2026-12-13T23:53:08-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/scouting.test.ts": "78d5f83a2bc23226226800879a1dc2fb8fb46cf58ed48106cffa63a6874c7421",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "Both samples are sparse. Economy and positional mistake criteria lack evidence.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5F": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:53:12-08:00",
+      "trace": "WP-5F",
+      "handoff": "HANDOFF-5F-001",
+      "checked": "2026-12-13T23:53:14-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/scouting.test.ts": "78d5f83a2bc23226226800879a1dc2fb8fb46cf58ed48106cffa63a6874c7421",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "Season boundaries are unverified and opened series are a bounded subset.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
+    },
+    "5G": {
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "started": "2026-12-13T23:53:18-08:00",
+      "trace": "WP-5G",
+      "handoff": "HANDOFF-5G-001",
+      "checked": "2026-12-13T23:53:19-08:00",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-5-scouting.json": "4449e00abbb39b8ae0436baed9c8cdd42e24f7c9f3efecd2dafa85c2860c8ad3",
+        "docs/phase-5-report.md": "430166a57021231434b1a62a0c537e847045f9d110d2c26ad6fc63c9df126af3",
+        "frontend/src/scouting.test.ts": "78d5f83a2bc23226226800879a1dc2fb8fb46cf58ed48106cffa63a6874c7421",
+        "benchmarks/phase5_scout.py": "6df5a7117cf99d7212c71dbae17a9e39b69e595959a0f4a0131ba95cece47f5e",
+        "benchmarks/scouting_reference.py": "9ad88a08b5ad8324757339b80204a1a7c37e5b66d20423a53e6ba1a338a8edda",
+        "frontend/phase5-scout.mjs": "551fcd79419a90d9107ae16a648221d9aa6dc7af12e21228e825bcafe74f6ac0",
+        "scripts/verify_scouting.py": "8ca8c3a43f034b1f7b46b5c91217c71ffa3587c1c33d43306ca94b1ef419731a"
+      },
+      "withheld": [
+        "Sparse combinations and unverified agent availability prevent wider recommendations.",
+        "Independent judge release, current capacity and predictive deployment"
+      ]
     }
   },
-  "next": "5B",
+  "next": "6A",
   "phase5": {
     "phase": 5,
     "revision": "5.0",
