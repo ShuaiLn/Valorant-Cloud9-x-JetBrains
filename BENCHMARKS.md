@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -507,3 +507,41 @@ Production `7fde58b` returned HTTP 500 for health, anonymous session and an empt
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 [Combined local diagnostics](docs/spatial-density.md) checked all 210 pairs across 13 maps, with 48 archived and 123 new event screens. The new screen reused 63 private partitions on repeat. 145 opt-in pairs, 65 raw only and zero verified. Edge checked ten real image and geometry pins in 13 requests. The isolated fixture passed twelve width and theme checks. Local integration exercised three cached series, a real Haven overlay, six layout and theme checks and a maximum 246,631-byte worker reply. The targeted suite passed 22 Python and 63 frontend tests. No hosted performance or release claim.
+
+### PHASE-6-LOCAL-001 · 2026-12-15
+
+[Local measurements and reproduction](docs/phase-6.md) cover 66 Python, 64 frontend and two Edge cases. Full authorized guide PDF output was 15,969 bytes A4 and 15,971 bytes Letter. Independent text extraction and rendering passed. Zero paid usage. No hosted capacity, historical distribution, model quality or coach impact claim.
+
+### PHASE-6-ACCEPTANCE-001 · 2026-12-15
+
+[Scoped evidence](docs/phase-6.md) covers 62 distinct Python, 64 frontend and two Edge journeys per environment. Three local calls used 876 input and 112 output tokens. USD 0.0003152 reconciled, zero holds. Protected report digest matched local. A4 and Letter each produced a three-page 30,510-byte synthetic PDF in under four seconds including polling. Hosted provider access denied.
+
+### PHASE-6-ACCEPTANCE-002 · 2026-12-15
+
+[Acceptance evidence](docs/phase-6.md) includes the prior local and protected checks. Six paid calls across both environments cost USD 0.0006304 at the recorded rates.
+
+HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001
+
+### BM-6A-001 · Provider and model controls
+
+The old value returned HTTP 401 invalid_api_key. After replacement, discovery returned 200 and listed GPT-5.4 nano. A second check reused the result.
+
+### BM-6B-001 · UTC budget and durable dispatch
+
+Three Preview reservations of USD 0.0011392 each settled at USD 0.0003152 total. No outstanding balance. Repeated requests reused their jobs.
+
+### BM-6C-001 · Scouting and citations
+
+Local and protected reports matched on 33 permitted findings. Hosted synthetic scouting returned four cited actions.
+
+### BM-6D-001 · Counter-strategy and death review
+
+Four synthetic counter actions and one death explanation retained evidence and caveats on Preview. Cached repeats incurred no cost.
+
+### BM-6E-001 · Coach Briefing Mode and HTML
+
+All 13 reference priorities matched. The hosted live brief retained its saved sections. A4 and Letter HTML passed independently.
+
+### BM-6F-001 · One-use PDF
+
+Both protected sizes produced three pages and 30,510 bytes each. Used, expired and revoked receipts were denied.

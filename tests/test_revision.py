@@ -32,7 +32,9 @@ def test_archive_and_current():
     "name,old,new",
     [
         ("PROGRESS", "/78", "/77"),
-        ("AGENTS", "APPROVED Phase 5", "PLANNED"),
+        ("AGENTS", "Phase 6 accepted", "PLANNED"),
+        ("PROGRESS", "COMPLETED | BM-6F-001", "PLANNED | Pending 6F"),
+        ("MASTER_PLAN", "APPROVED Phase 5", "Phase 6 accepted"),
         ("PROGRESS", "| 4A |", "| 4Z |"),
         ("MASTER_PLAN", "REQ-VISION-", "REMOVED-"),
         ("MASTER_PLAN", "/kills/{sid}/{index}/snapshot", "/missing"),

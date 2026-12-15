@@ -880,58 +880,60 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
               </small>
               {!quality && !analysis && (
                 <>
-                  <details open={heat}>
-                    <summary>Heatmap and round evidence</summary>
-                    <Heatmap
-                      key={sid + map.mapId}
-                      sid={sid}
-                      map={map}
-                      d={d}
-                      team={primary ?? ""}
-                      player={query?.player ? player?.id : ""}
-                      round={round}
-                    />
-                    <Table
-                      label="Device round evidence"
-                      columns={[
-                        "Round",
-                        "Events",
-                        "Ability casts",
-                        "Damage events",
-                        "Eliminations",
-                        "Spike actions",
-                      ]}
-                    >
-                      {result.index.stats
-                        .filter((r) => r.mapId === map.mapId)
-                        .map((r) => (
-                          <tr key={r.round}>
-                            <td>
-                              <button
-                                onClick={() =>
-                                  d.pick({
-                                    sid,
-                                    mapId: map.mapId,
-                                    round: Number(r.round),
-                                  })
-                                }
-                              >
-                                Round {r.round}
-                              </button>
-                            </td>
-                            {[
-                              "events",
-                              "Cast",
-                              "Damage",
-                              "Elimination",
-                              "Spike",
-                            ].map((k) => (
-                              <td key={k}>{r[k] ?? 0}</td>
-                            ))}
-                          </tr>
-                        ))}
-                    </Table>
-                  </details>
+                  {route !== "reports" && (
+                    <details open={heat}>
+                      <summary>Heatmap and round evidence</summary>
+                      <Heatmap
+                        key={sid + map.mapId}
+                        sid={sid}
+                        map={map}
+                        d={d}
+                        team={primary ?? ""}
+                        player={query?.player ? player?.id : ""}
+                        round={round}
+                      />
+                      <Table
+                        label="Device round evidence"
+                        columns={[
+                          "Round",
+                          "Events",
+                          "Ability casts",
+                          "Damage events",
+                          "Eliminations",
+                          "Spike actions",
+                        ]}
+                      >
+                        {result.index.stats
+                          .filter((r) => r.mapId === map.mapId)
+                          .map((r) => (
+                            <tr key={r.round}>
+                              <td>
+                                <button
+                                  onClick={() =>
+                                    d.pick({
+                                      sid,
+                                      mapId: map.mapId,
+                                      round: Number(r.round),
+                                    })
+                                  }
+                                >
+                                  Round {r.round}
+                                </button>
+                              </td>
+                              {[
+                                "events",
+                                "Cast",
+                                "Damage",
+                                "Elimination",
+                                "Spike",
+                              ].map((k) => (
+                                <td key={k}>{r[k] ?? 0}</td>
+                              ))}
+                            </tr>
+                          ))}
+                      </Table>
+                    </details>
+                  )}
                   <ScoutingRoom
                     key={"scout" + sid + map.mapId + route}
                     people={people}
@@ -940,11 +942,18 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                     player={query?.player ? player?.id : ""}
                     route={route}
                     visit={visit}
-                    load={(q, other, page) =>
-                      client.call("scout", { sid, q, other, page })
+                    load={(q, other, page, coaching) =>
+                      client.call("scout", { sid, q, other, page, coaching })
                     }
                   />
-                  {result.compact ? (
+                  {route === "reports" ? (
+                    <p>
+                      Inspect the same selection in{" "}
+                      <a href="#match/death-analysis">Death Analysis</a>,{" "}
+                      <a href="#tactical/heatmaps">Heatmaps</a> or{" "}
+                      <a href="#economy">Economy</a>.
+                    </p>
+                  ) : result.compact ? (
                     <p>
                       Compact history ·{" "}
                       <a href="#match/match-replay">Open full replay</a> to

@@ -28,6 +28,7 @@ from . import (
 )
 from .config import engine, settings
 from .metrics import audit, measurement
+from . import ai, reports, printing
 
 
 def ready():
@@ -121,6 +122,9 @@ app.include_router(video.router, prefix="/api/v1", dependencies=[Depends(auth.vi
 app.include_router(scouting.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(scopes.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(sync.router, prefix="/api/v1")
+app.include_router(ai.router, prefix="/api/v1")
+app.include_router(reports.router, prefix="/api/v1")
+app.include_router(printing.router, prefix="/api/v1")
 app.include_router(providers.admin_router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(resources.router, prefix="/api/v1")

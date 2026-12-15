@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -283,3 +283,17 @@ Use [the overlay checks](docs/spatial-compatibility.md) and `scripts.overlay_che
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 Use the [combined overlay and density checks](docs/spatial-density.md) for this tree. Keep S3 tied to its archived bytes. Check new screens against the pinned historical revision, signed catalog geometry, layout changes and image digests. Keep approximate placement opt-in and all smoothing and clipping display-only. Preserve private storage, the six evidence types, release holds and the Phase 5 boundary. No push or deployment.
+
+### PHASE-6-LOCAL-001 · 2026-12-15
+
+Owner accepted the spatial and Gaussian supplement at S4 and authorized local Phase 6 only. Use the [local implementation register](docs/phase-6.md) and scripts.coach_checkpoint. Keep approved master plans and historical completion frozen. No live provider tests, paid generation, GRID transfers, push, deployments or Phase 7. Keep all release holds.
+
+### PHASE-6-ACCEPTANCE-001 · 2026-12-15
+
+Owner approved S4 and LOCAL-001 and authorized bounded Phase 6 live testing and protected Preview. [Acceptance and recovery](docs/phase-6.md) supersede the local testing stop for this run. Use scripts.coach_checkpoint and offline benchmarks.coach_preview. The test is closed. No repeat spend, historical transfer or export, push, Production or Phase 7. Preserve prior archives, shared credentials and release holds.
+
+### PHASE-6-ACCEPTANCE-002 · 2026-12-15
+
+Phase 6 accepted. Stop here. Use [offline acceptance checks](docs/phase-6.md) and scripts.coach_checkpoint. Use only the shared backend credential. Preserve disabled generation, protected access, historical processing and export denials, release holds and approved plans. No push, Production deployment or Phase 7.
+
+HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001

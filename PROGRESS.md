@@ -2,11 +2,11 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
 
 ## Current summary
 
-Completed phases 6/10. Overall completion is 43/78 (55.13%). Historical Completion includes 22 frozen results. See [current handoff](#phase-5-operations) for Current Health and the [GRID grant](docs/phase-5-authorization.json). The following Phase 3 records are historical.
+Completed phases 7/10. Overall completion is 49/78 (62.82%). See [Phase 6 acceptance](docs/phase-6.md) for current evidence and limitations. The following Phase 3 records are historical.
 
 Latest integrated evidence is [BM-3E-001](BENCHMARKS.md) and [Phase 3 acceptance](docs/phase-3-report.md). The protected build dpl_GPzS5yEfdC866baaQR3esPRJkBQ3 matched local dashboard evidence. VCT round jobs recovered independently of the browser. Local YouTube playback and short seek passed, but no live publisher event index and a failed long seek leave VERIFY-008 partial. See [provider evidence](docs/providers.md) and [verification backlog](KNOWN_ISSUES.md). The 117 Python, three Vitest, 20 local Edge and 20 protected appearance checks are archived results.
 
@@ -26,9 +26,9 @@ The table above is historical. Consult [current health](#phase-4-operations) for
 
 ## Resume Development Here
 
-Stop after Phase 5. Keep release holds and preserve the final archive. Resume 6A only after new authorization and integrity verification.
+Resume only with separate owner authorization. Stop after Phase 6. Keep generation disabled and preserve all release holds.
 
-Latest recovery is [the Phase 5 supplement](docs/phase-5-supplement.md), based on 5G record 001. Preserve earlier archives and sidecars. See [recovery](docs/phase-4-management.md).
+Latest recovery is PHASE-6-ACCEPTANCE-002. Verify offline with scripts.coach_checkpoint. Preserve S4, LOCAL-001 and ACCEPTANCE-001.
 
 ## Revision 5.0 tracker
 
@@ -79,12 +79,12 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 | 5E | Independent team and player strengths and weaknesses | P0 | 4G, 5B, 5C, 5D, 5I | COMPLETED | BM-5E-001 |
 | 5F | Opponent Intelligence and comparative scouting | P0 | 3C, 5D, 5E, 5I | COMPLETED | BM-5F-001 |
 | 5G | Agent Composition intelligence | P1 | 1B, 5D, 5E, 5F | COMPLETED | BM-5G-001 |
-| 6A | OpenAI provider and administrator controls | P0 | 2A, 2B, 3A, 5G | PLANNED | Pending 6A |
-| 6B | Spending limits and request control | P0 | 2E, 6A | PLANNED | Pending 6B |
-| 6C | Evidence-based AI report generation | P0 | 5E, 5F, 5G, 6A, 6B | PLANNED | Pending 6C |
-| 6D | AI Counter-Strategy and death explanations | P0 | 4G, 5C, 5D, 5E, 5F, 5G, 6C | PLANNED | Pending 6D |
-| 6E | Coach Briefing Mode | P0 | 6C, 6D | PLANNED | Pending 6E |
-| 6F | Permission-aware PDF export | P1 | 6E | PLANNED | Pending 6F |
+| 6A | OpenAI provider and administrator controls | P0 | 2A, 2B, 3A, 5G | COMPLETED | BM-6A-001 |
+| 6B | Spending limits and request control | P0 | 2E, 6A | COMPLETED | BM-6B-001 |
+| 6C | Evidence-based AI report generation | P0 | 5E, 5F, 5G, 6A, 6B | COMPLETED | BM-6C-001 |
+| 6D | AI Counter-Strategy and death explanations | P0 | 4G, 5C, 5D, 5E, 5F, 5G, 6C | COMPLETED | BM-6D-001 |
+| 6E | Coach Briefing Mode | P0 | 6C, 6D | COMPLETED | BM-6E-001 |
+| 6F | Permission-aware PDF export | P1 | 6E | COMPLETED | BM-6F-001 |
 | 7A | Historical benchmark and training infrastructure | P1 | 1B, 1C, 1D, 5D, 6E | PLANNED | Pending 7A |
 | 7B | Round Win Probability and Round Swing | P1 | 7A, 4E, 5A | PLANNED | Pending 7B |
 | 7C | Economy forecasting and purchase predictions | P1 | 5A, 5B, 5C, 7A | PLANNED | Pending 7C |
@@ -123,7 +123,7 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 - Phase 3 · 5/5 (100%)
 - Phase 4 · 12/12 (100%)
 - Phase 5 · 9/9 (100%)
-- Phase 6 · 0/6 (0%)
+- Phase 6 · 6/6 (100%)
 - Phase 7 · 0/16 (0%)
 - Phase 8 · 0/7 (0%)
 - Phase 9 · 0/6 (0%)
@@ -974,3 +974,51 @@ Local [historical compatibility and replay](docs/spatial-compatibility.md) work 
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 [Local historical map and heatmap maintenance](docs/spatial-density.md) expands opt-in approximate art to 145 of 210 indexed pairs. Default Gaussian rendering, shared comparison scales, optional diagnostics and replay controls use the existing samples. No real verified registration qualifies. Historical Completion stays 43/78. Next action is local owner review. Preserve release holds and earlier archives. No Phase 6, push or deployment.
+
+### PHASE-6-LOCAL-001 · 2026-12-15
+
+The owner accepted S4. [Local Phase 6 work](docs/phase-6.md) covers all six packages with [component hashes](docs/phase-6.json), additive migration 016 and new administrator, report and export routes. The [approved plan](MASTER_PLAN.md) remains byte-for-byte unchanged by owner instruction. Historical Completion remains 43/78. Current Health covers local tests only. Live interpretation, protected verification and real match export remain blocked. Verify the private checkpoint before resuming acceptance. No further phase, production, push or paid authorization.
+
+### PHASE-6-ACCEPTANCE-001 · 2026-12-15
+
+S4 and LOCAL-001 approved. [Phase 6 acceptance](docs/phase-6.md) covers 6/6 implemented, 0/6 formally promoted. Historical Completion 43/78 (55.13%). Local live AI passed, protected deterministic reports and exports passed, hosted OpenAI access denied. Next action is to resolve Preview-only provider access and retest that path with separate authority. Historical permissions deferred. No Phase 7 or release.
+
+### PHASE-6-ACCEPTANCE-002 · 2026-12-15
+
+[Phase 6 acceptance](docs/phase-6.md) supersedes the hosted provider hold. All six packages share migration 016, the [evidence register](docs/phase-6.json) and one recovery image. The owner deferred historical external AI and historical export. Both remain denied. The six-file review pins the approved plan unchanged. Release remains held.
+
+### HANDOFF-6A-001 · 6A COMPLETED
+
+Objective — Confirm model access. Components — Admin settings and OpenAI discovery. REQ-AI-004, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6A-001.
+Limits — Model availability is time-specific. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — 6B.
+
+### HANDOFF-6B-001 · 6B COMPLETED
+
+Objective — Enforce the spending ceiling. Components — Reservation ledger and queue. REQ-AI-005, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6B-001.
+Limits — Testing closed with generation disabled. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — 6C.
+
+### HANDOFF-6C-001 · 6C COMPLETED
+
+Objective — Ground scouting reports. Components — Report assembly and citations. REQ-AI-006, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6C-001.
+Limits — Historical AI denied. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — 6D.
+
+### HANDOFF-6D-001 · 6D COMPLETED
+
+Objective — Explain counterplay and deaths. Components — Counter report and single-event drill. REQ-DEATH-002, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6D-001.
+Limits — Private events stay on device. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — 6E.
+
+### HANDOFF-6E-001 · 6E COMPLETED
+
+Objective — Preserve briefing evidence. Components — Briefing and HTML print. REQ-REVIEW-008, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6E-001.
+Limits — Historical export denied. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — 6F.
+
+### HANDOFF-6F-001 · 6F COMPLETED
+
+Objective — Limit PDF distribution. Components — PDF writer and download receipts. REQ-REVIEW-008, ADR-078.
+Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6F-001.
+Limits — No isolated hosted cold-start or monthly capacity claim. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — Stop at Phase 6.

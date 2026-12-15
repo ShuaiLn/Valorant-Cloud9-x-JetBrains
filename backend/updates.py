@@ -47,7 +47,7 @@ def updates(owner: Owner, since: str | None = None):
             end = latest["revision"] if latest else 0
         rows = db.execute(
             """SELECT j.id,j.state,j.changed,j.step,j.attempts,j.failure,j.scope_id,
-             j.restricted,j.created,j.revision,r.payload AS result FROM private.jobs j
+             j.restricted,j.created,j.revision,j.source_version,r.payload AS result FROM private.jobs j
              LEFT JOIN private.results r ON r.digest=j.result WHERE j.owner=%s
              AND j.revision>%s AND j.revision<=%s AND (%s::timestamptz IS NULL OR j.changed>%s)
              ORDER BY j.revision DESC LIMIT 50""",

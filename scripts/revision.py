@@ -11,6 +11,8 @@ from scripts.validate import ALLOWED, LEAK, REF, SECTIONS, require, validate_leg
 
 BASE = Path("docs/revision-5-baseline.json")
 LIVE = Path("docs/phase-4.json")
+COACH = Path("docs/phase-6.json")
+PLAN_SHA = "469566c0e84616cc4a3d9946e3479332cf6a50e3e1f5a6e07957dd2e5e82cd63"
 GRID_GRANT = Path("docs/phase-5-authorization.json")
 PHASE4_ZIP = "affb5363b7591f4fe5c94b34af8bcc2c25518ea5330f99fb91f26482e3b6dba4"
 ARCHIVED = {
@@ -104,7 +106,7 @@ def contracts(plan):
 
 def check_record(p, detail, state, refs, progress):
     status, evidence = state
-    require(p[0] in "45" and transitions(detail["history"]) == status, "Unauthorized or invalid stage")
+    require(p[0] in "456" and transitions(detail["history"]) == status, "Unauthorized or invalid stage")
     code = detail["handoff"]
     require(re.fullmatch(f"HANDOFF-{p}-[0-9]{{3}}", code), "Wrong handoff")
     bm = code.replace("HANDOFF", "BM")
@@ -159,6 +161,21 @@ def check_record(p, detail, state, refs, progress):
 def current(docs):
     pins = json.loads(BASE.read_bytes())
     live = json.loads(LIVE.read_bytes())
+    # The signed plan retains its Phase 5 header and review log.
+    plan = Path("MASTER_PLAN.md")
+    require(
+        sha(plan) == PLAN_SHA and plan.read_text(encoding="utf8") == docs["MASTER_PLAN"], "Plan drift"
+    )
+    coach = json.loads(COACH.read_bytes())
+    require(
+        list(coach["packages"]) == ["6" + letter for letter in "ABCDEF"]
+        and coach["id"] == "PHASE-6-ACCEPTANCE-002"
+        and coach["phase6Accepted"] == 6
+        and not coach["release"]
+        and all(row["state"] == "COMPLETED" and not row["holds"] for row in coach["packages"].values()),
+        "Phase 6 register mismatch",
+    )
+    live["packages"].update(coach["packages"])
     require(
         live["approval"] == pins["approval"] and live["approval"]["phase"] == 4, "Missing owner approval"
     )
@@ -222,7 +239,7 @@ def current(docs):
         "Missing package record",
     )
     for p, detail in live["packages"].items():
-        if p.startswith("5"):
+        if p.startswith(("5", "6")):
             require(detail["trace"] == "WP-" + p, "Incorrect trace")
         status = states[p][0]
         for number, prior in enumerate(detail.get("prior", []), 1):
@@ -249,19 +266,27 @@ def current(docs):
     for k, log in logs.items():
         require(not set(re.findall(REF, log)) - refs, k + " unresolved reference")
         require("## Phase 5 operations" in log and approval["approved"] in log, "Missing Phase 5 record")
-        require(set(re.findall(r"HANDOFF-[45][A-Z]-\d{3}", log)) == reviews, k + " review mismatch")
+        expected = (
+            {r for r in reviews if not r.startswith("HANDOFF-6")} if k == "MASTER_PLAN" else reviews
+        )
+        require(set(re.findall(r"HANDOFF-[456][A-Z]-\d{3}", log)) == expected, k + " review mismatch")
     for p in re.findall(
         r"^\| ISSUE-\d+ \| Blocking \| (\d[A-Z]) \|", logs["KNOWN_ISSUES"], re.MULTILINE
     ):
         require(p not in done, "Unresolved blocker")
     total = f"{len(done)}/78 ({100 * len(done) / 78:.2f}%)"
-    header = f"**Revision 5.0 | APPROVED Phase 5 | {total} | Last completed {last[8:10]} | {last} | "
+    require(len(done) == coach["accepted"] == 49 and len(graph) == coach["inventory"], "Phase 6 totals")
+    header = f"**Revision 5.0 | Phase 6 accepted | {total} | Last completed {last[8:10]} | {last} | "
     active = list(live["packages"])[-1]
     header += active + " " + states[active][0] + "**"
-    require(all(d.splitlines()[4] == header for d in docs.values()), "Interrupted handoff")
+    require(
+        all(d.splitlines()[4] == header for k, d in docs.items() if k != "MASTER_PLAN"),
+        "Interrupted handoff",
+    )
     progress = docs["PROGRESS"]
     require(
-        "Overall completion is " + total in progress and "Resume " + live["next"] + " " in progress,
+        "Overall completion is " + total in progress
+        and "Resume only with separate owner authorization" in progress,
         "Summary mismatch",
     )
     finished = 0

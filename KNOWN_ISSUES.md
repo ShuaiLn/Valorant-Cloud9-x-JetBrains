@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -256,3 +256,17 @@ VERIFY-033 remains open. [Coverage](docs/spatial-compatibility.md) excludes 162 
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 VERIFY-033 remains open. Of 65 [raw-only pairs](docs/spatial-density.md), 43 cross documented changes and 22 others have conflicting orientation. Matching authorized historical art and independent floor and landmark evidence remain unavailable. A changed catalog, asset failure, incomplete grid or excessive outside support also withholds placement. Smoothing can cross walls and gaps. Preserve VERIFY-008 partial and existing release holds. No hosted retest.
+
+### PHASE-6-LOCAL-001 · 2026-12-15
+
+[Acceptance holds and reproduction](docs/phase-6.md) cover VERIFY-014, VERIFY-015, VERIFY-016, VERIFY-025, VERIFY-035 and VERIFY-036. No real historical AI or export grant, approved spend or current protected build. Use deterministic reports and original practice material. The local report lock, idle queue notification and download permission check were corrected and retested. Earlier licensing, capacity, consent, media and calibration limits continue. No release approval.
+
+### PHASE-6-ACCEPTANCE-001 · 2026-12-15
+
+[VERIFY-014 through VERIFY-016](docs/phase-6.md) passed for the bounded local run. Preview discovery returned Access denied, leaving hosted generation and billing unverified. Correct only Preview provider access before retesting. VERIFY-025 historical external AI and export deferred by owner. Keep current denials, later integration and study gates, VERIFY-008 partial and earlier release holds.
+
+### PHASE-6-ACCEPTANCE-002 · 2026-12-15
+
+[Hosted denial resolved](docs/phase-6.md). The previous credential failed authentication with HTTP 401 invalid_api_key. VERIFY-014 through VERIFY-016 passed for the bounded test. Keep VERIFY-025 deferred for historical AI and export, VERIFY-035 open for later integration, VERIFY-036 open for study evidence and VERIFY-008 partial. Release remains held.
+
+HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001

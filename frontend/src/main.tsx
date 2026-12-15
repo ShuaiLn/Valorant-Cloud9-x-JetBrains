@@ -6,6 +6,7 @@ import { Shell } from "./Shell";
 import "./room.css";
 import { Resources } from "./Resources";
 import { Integrations } from "./Integrations";
+import { AISettings } from "./AISettings";
 
 import { Appearance, Login, Codes, type Session } from "./Access";
 function App() {
@@ -100,6 +101,7 @@ function App() {
           <h1>Administrator Settings</h1><Resources />
           <Codes />
           <Integrations admin />
+          <AISettings />
         </>
       ) : (
         <Shell local={session.local}/>

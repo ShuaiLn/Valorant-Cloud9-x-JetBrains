@@ -680,6 +680,166 @@ function Compositions({ r, visit }: { r: Report; visit: Visit }) {
     </>
   );
 }
+export function priorities(rows: Report["patterns"], focus: string) {
+  const side = (value: string) =>
+    /^att/i.test(value)
+      ? "Defense"
+      : /^def/i.test(value)
+        ? "Attack"
+        : "General";
+  const seen = new Map<string, number>();
+  return rows
+    .filter((row) => row.recurring && row.eligible > 0)
+    .map((row) => ({
+      ...row,
+      plan: side(row.side),
+      id: JSON.stringify([
+        row.map,
+        row.patch,
+        row.side,
+        row.kind,
+        row.phase,
+        row.example,
+      ]),
+    }))
+    .sort(
+      (a, b) =>
+        a.map.localeCompare(b.map) ||
+        Number(b.plan === focus) - Number(a.plan === focus) ||
+        b.series - a.series ||
+        b.rounds / b.eligible - a.rounds / a.eligible ||
+        a.id.localeCompare(b.id),
+    )
+    .filter((row) => {
+      const n = seen.get(row.map) ?? 0;
+      seen.set(row.map, n + 1);
+      return n < 3;
+    });
+}
+
+function DeviceBrief({
+  r,
+  visit,
+  full,
+}: {
+  r: Report;
+  visit: Visit;
+  full: () => void;
+}) {
+  const [focus, rank] = useState("General");
+  const [detail, toggle] = useState(false);
+  if (!r.coaching) return null;
+  const rows = priorities(r.coaching.opponentPatterns, focus);
+  return (
+    <section className="coach" aria-label="Private counter-strategy">
+      <h3>Counter-strategy · device only</h3>
+      <p>
+        Opponent sample · {r.opponent.series} series ·{" "}
+        {r.opponent.dates.join(", ")}. Shared rounds · {r.meetings.n}. No
+        prediction or external processing.
+      </p>
+      <p>
+        Recorded opening wins · own team {rate(r.present.opening)} · opponent{" "}
+        {rate(r.opponent.opening)}. Different samples cannot establish a matchup
+        advantage.
+      </p>
+      <p>
+        Own team rounds with observed casts · {rate(r.present.utility)}.
+        Operator possession round wins · {rate(r.opWins)}. Possession does not
+        demonstrate use or impact.
+      </p>
+      <div className="record">
+        <label>
+          Preparation focus
+          <select value={focus} onChange={(e) => rank(e.target.value)}>
+            {["General", "Attack", "Defense"].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+        </label>
+        <button onClick={() => toggle(!detail)}>
+          {detail ? "Brief view" : "Full pattern evidence"}
+        </button>
+        <button onClick={full}>Team and player findings</button>
+      </div>
+      {rows.length === 0 && (
+        <p>Insufficient recurring opponent evidence for priorities.</p>
+      )}
+      {rows.map((s) => (
+        <article key={s.id}>
+          <small className="eyebrow">
+            {s.map} / {s.patch} / {s.plan}
+          </small>
+          <h4>
+            {s.kind} · {s.phase}
+          </h4>
+          <p>
+            Opponent on {s.side} · {s.rounds}/{s.eligible} covered rounds across{" "}
+            {s.series} series. Excluded · {s.omitted}.
+          </p>
+          <p>
+            Trigger · A repeat of the cited sequence.{" "}
+            {s.plan === "Defense"
+              ? "Confirm the contact before rotating. Keep a fallback defender if the cue is unclear."
+              : s.plan === "Attack"
+                ? "Agree on the next call before committing. Reset if the expected response is absent."
+                : "Check the next team call. Reassess if the sequence changes."}
+          </p>
+          <p>
+            Risk · Similar actions can reflect different intentions. Review
+            resources and timing before changing the plan.
+          </p>
+          <Source loc={s.example} label="Example" visit={visit} />{" "}
+          <Source loc={s.other} label="Contrast" visit={visit} />
+          {detail && (
+            <>
+              <p>
+                Observed outcomes · {rate(s.wins)} · occurrence share{" "}
+                {rate(s.share)}. Multiple occurrences can share a round.
+              </p>
+              <Source loc={s.loss} label="Loss" visit={visit} />
+            </>
+          )}
+        </article>
+      ))}
+      <h4>Changes against earlier series</h4>
+      {[
+        { title: "Own team", items: r.findings },
+        { title: "Opponent", items: r.coaching.opponentFindings },
+      ].map((group) => {
+        const eligible = group.items.filter(
+          (x) => x.effect !== null && x.label !== "Mixed",
+        );
+        return (
+          <div key={group.title}>
+            <strong>{group.title}</strong>
+            {!eligible.length && (
+              <p>
+                Insufficient evidence to identify a supported strength or
+                weakness.
+              </p>
+            )}
+            {eligible.map((x) => (
+              <div className="evidence" key={x.metric}>
+                <p>
+                  {x.metric} · {x.label} · {rate(x.a)} against {rate(x.b)} ·{" "}
+                  {x.left} / {x.right} series. Exploratory only.
+                </p>
+                <Source loc={x.support} label="Support" visit={visit} />{" "}
+                <Source loc={x.against} label="Counterexample" visit={visit} />
+              </div>
+            ))}
+          </div>
+        );
+      })}
+      <p>
+        Economy contingency · Check the purchase comparison for this round. If
+        the team cannot afford the proposed plan together, review a coordinated
+        save. Missing balances prevent a spending recommendation.
+      </p>
+    </section>
+  );
+}
 const tabs = [
   "Team form",
   "Effectiveness",
@@ -687,6 +847,7 @@ const tabs = [
   "Players",
   "Findings",
   "Compositions",
+  "Coach briefing",
 ];
 export function ScoutingRoom({
   teams,
@@ -702,7 +863,12 @@ export function ScoutingRoom({
   player?: string;
   route: string;
   people: Participant[];
-  load: (q: Filter, other: Filter, page: number) => Promise<Report>;
+  load: (
+    q: Filter,
+    other: Filter,
+    page: number,
+    coaching: boolean,
+  ) => Promise<Report>;
   visit: Visit;
 }) {
   const ids = [...new Set([...teams, ...people.map((p) => p.teamId)])];
@@ -726,22 +892,24 @@ export function ScoutingRoom({
   const [r, save] = useState<Report>(),
     [last, keep] = useState<[Filter, Filter]>(),
     [tab, choose] = useState(
-      route === "agents"
-        ? 5
-        : route === "player"
-          ? 3
-          : route === "tactical/utility-analysis"
-            ? 1
-            : 0,
+      route === "reports"
+        ? 6
+        : route === "agents"
+          ? 5
+          : route === "player"
+            ? 3
+            : route === "tactical/utility-analysis"
+              ? 1
+              : 0,
     ),
     [page, move] = useState(0);
   const [message, tell] = useState(""),
     busy = message === "Reading device evidence…";
-  async function run(n: number) {
+  async function run(n: number, next = tab) {
     if (busy) return;
     tell("Reading device evidence…");
     try {
-      save(await load(q, other, n));
+      save(await load(q, other, n, next === 6));
       move(n);
       keep([q, other]);
       tell("");
@@ -804,7 +972,7 @@ export function ScoutingRoom({
                 aria-pressed={tab === i}
                 onClick={() => {
                   choose(i);
-                  if (page) void run(0);
+                  if (page || (i === 6 && !r.coaching)) void run(0, i);
                 }}
               >
                 {label}
@@ -896,6 +1064,14 @@ export function ScoutingRoom({
             </>
           )}
           {tab === 5 && <Compositions r={r} visit={visit} />}
+          {tab === 6 && r.coaching && (
+            <DeviceBrief
+              key={JSON.stringify(last)}
+              r={r}
+              visit={visit}
+              full={() => choose(4)}
+            />
+          )}
           {!!pages && (
             <div className="record">
               <button disabled={!page || busy} onClick={() => run(page - 1)}>

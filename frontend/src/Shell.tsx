@@ -28,6 +28,10 @@ import { DataCenter } from "./DataCenter";
 import { LocalReview } from "./History";
 import { entries } from "./Explorer";
 import { Device, DeviceSummary } from "./Device";
+import { lazy, Suspense } from "react";
+const Reports = lazy(() =>
+  import("./Reports").then((m) => ({ default: m.Reports })),
+);
 
 const groups: [string, [string, string, LucideIcon][]][] = [
   [
@@ -300,6 +304,21 @@ export function Shell({ local }: { local: boolean }) {
         {route === "data" && (
           <DataCenter selection={selection} jobs={feed.jobs} />
         )}
+        {route === "reports" && (
+          <>
+            <Suspense fallback={<p role="status">Opening reports…</p>}>
+              <Reports
+                restore={selection.setScope}
+                changed={feed.changed}
+                key={selection.scope?.id}
+                scope={selection.scope}
+                jobs={feed.jobs}
+                device={!!d.query}
+              />
+            </Suspense>
+            {d.query && <Device d={d} route={route} />}
+          </>
+        )}
         <Activity
           selection={selection}
           feed={feed}
@@ -316,6 +335,7 @@ export function Shell({ local }: { local: boolean }) {
         )}
         {![
           "overview",
+          "reports",
           "economy",
           "player",
           "agents",

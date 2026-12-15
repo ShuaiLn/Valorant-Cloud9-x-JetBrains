@@ -110,6 +110,34 @@ export function Death({
   );
   return (
     <section aria-label="Death evidence">
+      <details key={eventId}>
+        <summary>Generate Death Explanation · on device</summary>
+        <p>
+          Deterministic review · {name(data.target)} · {eventId}. No external
+          processing or export.
+        </p>
+        <p>
+          {data.own != null && data.opposing != null && data.own < data.opposing
+            ? "The recorded numerical disadvantage may have limited support. Compare the preceding engagement before judging the decision."
+            : "The preceding state does not establish that support was unavailable. Check the prior events and the timing of the team call."}
+        </p>
+        <p>
+          {data.followUp
+            ? "Five-second outcome · " +
+              data.trade +
+              ". Check the cited follow-up before changing spacing."
+            : "The follow-up is incomplete. Do not label this a missed trade."}{" "}
+          The record cannot establish visibility, intent or responsibility.
+        </p>
+        {data.prior.length > 0 && (
+          <button onClick={() => jump(data.prior[data.prior.length - 1].index)}>
+            Inspect preceding event
+          </button>
+        )}
+        <button disabled>
+          Generate AI explanation · source permission unavailable
+        </button>
+      </details>
       <h4>Verified observations · {name(data.target)}</h4>
       <p>
         Elimination by {name(data.actor)} · {eventId}

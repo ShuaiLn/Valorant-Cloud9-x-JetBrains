@@ -1,0 +1,279 @@
+{
+  "id": "PHASE-6-ACCEPTANCE-002",
+  "date": "2026-12-15",
+  "base": "8c04185653acaa667dcd87f2936e2ab4de1c8afc7930a44835d6d4173be219ca",
+  "accepted": 49,
+  "inventory": 78,
+  "phase6Accepted": 6,
+  "schema": "016 local and protected Preview",
+  "packages": {
+    "6A": {
+      "trace": "WP-6A",
+      "area": "Provider and model controls",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "backend/ai.py": "5803a828283dee8181e34d9bf5f7a662f8ec5e39a2e4e1bb98c9b6251ff13b48",
+        "backend/app.py": "55b6d7ee1abcd12934e79bd97befc70045419ef7c51386999e79af3b9bafa2bd",
+        "frontend/src/main.tsx": "1814a3beafbc8587368ba383984df510aaaf4808e9a459ccaf467b059fc29a29",
+        "frontend/src/AISettings.tsx": "eab7f82f4cf6c72145c1dee8c9239b96bf15c2a0462491ab68370dee365b93af",
+        "scripts/coach_local.py": "2475492dd6fdf7db6dddc915aaf1e9c4d746aa6857dbf406d51bb77e1ed300c6",
+        "database/016.up.sql": "6a46d0e5c2f25a345a13db05566383d2127ddf40450e4958314a22affcd20a89",
+        "database/016.down.sql": "ff9389bf695277e70e026878a61a44fd6bdc9d550be19f348fa4220d1dedb49b",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e",
+        "scripts/revision.py": "edfc0146e21bf7ff699c4fae59c71c50f57a68cc6dffb3fcb77a31f8dbdb75a3",
+        "tests/test_revision.py": "f19ec3d04473d0f55149dd4d937c3ad29ba74d625816e0a0d1acf0f0ef8ad3b0",
+        "scripts/coach_checkpoint.py": "ebe51f6b629bc0f5df1a42123cd13c0d43b6dc85f451f64df7eb022ca98a65e2"
+      },
+      "local": "Discovery, settings and live structured responses",
+      "preview": "The old value returned HTTP 401 invalid_api_key. After replacement, discovery returned 200 and listed GPT-5.4 nano. A second check reused the result.",
+      "handoff": "HANDOFF-6A-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    },
+    "6B": {
+      "trace": "WP-6B",
+      "area": "UTC budget and durable dispatch",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "backend/ai.py": "5803a828283dee8181e34d9bf5f7a662f8ec5e39a2e4e1bb98c9b6251ff13b48",
+        "backend/coach_work.py": "688b51585beff06bfca6b8cdfc1d5e428ad3b34d603eda9f43fd76cccaf378d2",
+        "backend/jobs.py": "bac6ead8406a523b7a21bdcf1d93a0281c121e2e04d456c128af2c92c77c2342",
+        "backend/updates.py": "c940c752b840e987ed06d5ed6ba6ff86718780051255bd6f388c77e869df2140",
+        "backend/advanced.py": "d990844e2a550fec8c6956bd931c04f94faad444d40dd326950c96b4e148d1f1",
+        "database/016.up.sql": "6a46d0e5c2f25a345a13db05566383d2127ddf40450e4958314a22affcd20a89",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e"
+      },
+      "local": "Live reservations, duplicate reuse, usage and shutdown. Simulated failures and UTC rollover",
+      "preview": "Three Preview reservations of USD 0.0011392 each settled at USD 0.0003152 total. No outstanding balance. Repeated requests reused their jobs.",
+      "handoff": "HANDOFF-6B-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    },
+    "6C": {
+      "trace": "WP-6C",
+      "area": "Scouting and citations",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "backend/reports.py": "3c326f342b73571b2ab71911b2501e4cd728be3e14dadc2fda70863ceb1d5162",
+        "backend/coach_work.py": "688b51585beff06bfca6b8cdfc1d5e428ad3b34d603eda9f43fd76cccaf378d2",
+        "frontend/src/Reports.tsx": "0ea82e14ed5d45bc4c48fb29e217fd5b8b9a071df16eb9039d6affbc5c039f1a",
+        "frontend/src/Shell.tsx": "12e18edc537e227066a9980d379a26b54f579377ba02777013b55433781dd7f4",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e"
+      },
+      "local": "Live synthetic scouting and cached interpretation",
+      "preview": "Local and protected reports matched on 33 permitted findings. Hosted synthetic scouting returned four cited actions.",
+      "handoff": "HANDOFF-6C-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    },
+    "6D": {
+      "trace": "WP-6D",
+      "area": "Counter-strategy and death review",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "frontend/src/Death.tsx": "12d749a35aeebb66ec8b52ca5fd235e90a07831640c6a1f4649994c94aa4247f",
+        "frontend/src/Device.tsx": "7153dcda3bf0e6df5149c7fa7aa99debdfc059e26d76de9b8a8fb53eb7925a42",
+        "frontend/src/ScoutingRoom.tsx": "7df58053bcad6c427db83f24a829616fd33376d94e2dc81988126741474365e6",
+        "frontend/src/scouting.ts": "62038c0784b9022e0bd2a5fbf17d2242ade12d5e4101e8533b086877ea9bc82d",
+        "frontend/src/device-worker.ts": "004d32a0a56881d4bd3f78d96dcb33dfe723fdf376a22af59f754172af5e01aa",
+        "frontend/src/coach.test.ts": "99fa3096d8e8cad93a1cd92d3b735175ef322316e58bbd593b676efb391ecd51",
+        "backend/reports.py": "3c326f342b73571b2ab71911b2501e4cd728be3e14dadc2fda70863ceb1d5162",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e"
+      },
+      "local": "Live synthetic counter and single-event explanation",
+      "preview": "Four synthetic counter actions and one death explanation retained evidence and caveats on Preview. Cached repeats incurred no cost.",
+      "handoff": "HANDOFF-6D-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    },
+    "6E": {
+      "trace": "WP-6E",
+      "area": "Coach Briefing Mode and HTML",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "frontend/src/Reports.tsx": "0ea82e14ed5d45bc4c48fb29e217fd5b8b9a071df16eb9039d6affbc5c039f1a",
+        "frontend/src/room.css": "aadeb4762540721a1af4098ee73ebc08fd26e44682410e9528bded5722665c83",
+        "backend/printing.py": "eb34d4aaaae0fe11beef11eecf0d2b5330ec1763d10e0e65437738fbabddcbbf",
+        "backend/reports.py": "3c326f342b73571b2ab71911b2501e4cd728be3e14dadc2fda70863ceb1d5162",
+        "benchmarks/coach_browser.py": "a4b27a710f177403ae46ee0e3689dd35ae04553e3a4d9e5cf7d30e5e7139855e",
+        "frontend/coach.config.ts": "4710717a944405f216780a1bd08b31b7f133a292fa3e6d401e1b89d1844bacaa",
+        "frontend/e2e/coach.spec.ts": "5ba30e1319113cde0c89b9698979cf8a3f83a4c9d5d0e3691da35b60d0f664cc",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e"
+      },
+      "local": "Full and brief evidence, cached prompts, print and disabled renderer",
+      "preview": "All 13 reference priorities matched. The hosted live brief retained its saved sections. A4 and Letter HTML passed independently.",
+      "handoff": "HANDOFF-6E-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    },
+    "6F": {
+      "trace": "WP-6F",
+      "area": "One-use PDF",
+      "state": "COMPLETED",
+      "holds": [],
+      "files": {
+        "backend/document.py": "47becaa1b00a2b184092b38f1b886bd23fe4a7e5e1198188e574540ed3fa7cde",
+        "backend/print-font.json": "8dc6560c19f1fc6c29fccd554b50db86ac5d6c535765b304f95910627938b73b",
+        "backend/printing.py": "eb34d4aaaae0fe11beef11eecf0d2b5330ec1763d10e0e65437738fbabddcbbf",
+        "backend/coach_work.py": "688b51585beff06bfca6b8cdfc1d5e428ad3b34d603eda9f43fd76cccaf378d2",
+        "benchmarks/coach_pdf.py": "03088ab8611c55189a77ce3a4f57deac3f3c06bc4646926c0e4e5c0979393d44",
+        ".vercelignore": "307b91b762bef2495aa76c997cef9c98d82d0b8e13b1e4fc9befb918fec81aa1",
+        "tests/test_coach.py": "dee1de6cad7c87e0962393bf1fa62711415fa539cc8498f9e263e57b2d786275",
+        "docs/phase-6.md": "7054fbbe2c29131c7d0455f3dd71e32e44f0010e57c3e48818103fa303ce2217",
+        "benchmarks/coach_preview.py": "3945ac9629dfb087c9efa542af2b9a2564f220a3d13139a5d907319dd5b4a05e"
+      },
+      "local": "PDF parity, renderer isolation, expiry and withdrawn grant",
+      "preview": "Both protected sizes produced three pages and 30,510 bytes each. Used, expired and revoked receipts were denied.",
+      "handoff": "HANDOFF-6F-001",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      }
+    }
+  },
+  "local": "e01674becebc25d6696f4b0459a6b95a64fb937ce3d46e80097f3d10968406a7",
+  "release": false,
+  "implemented": 6,
+  "preview": {
+    "deployment": "dpl_2iHWFRPTFEqBzJccEwDfu27TDmdd",
+    "previous": "dpl_8wh57SYpgkP9SXFUknu5gDioX5N5",
+    "inputs": "5c1ca0aa7bea4fd1c8e81a745c6ffb587262b0c76812ba215e2081ac1af73007",
+    "referenceParity": "3263841e73fb94db2a01856de3f5d21d84d92d82460156687bf9d21e155e9bc6",
+    "provider": "HTTP 200, model listed",
+    "generations": 3,
+    "diagnostic": "dpl_CfxpJKZjLENg3fBGa5qtbCicm5ch",
+    "usageUsd": "0.0003152",
+    "held": 0,
+    "unknown": 0,
+    "enabled": false
+  },
+  "captures": {
+    "coach-local-usage-1797364447688922100.json": "1202cf9338b044364400713d154e4d7e46aa360046f75a16260b1a7913b97859",
+    "hosted-coach-exports-1797364586093541900.json": "834d788a105ccac4752f704fd5ed60eca7a83729b6f3b3b51f3d3918aa396c9a",
+    "hosted-coach-discovery-1797369145087017700.json": "a5a867cdc844021eb402537f2a1fa9f2be097d07374d8728e8fd01d27bdf07ba",
+    "hosted-coach-provider-pass-1797369466010107100.json": "d27d70dab5663d1d72361a81ca391f6ed2bf05c6f6f53a2d20eaabb7de4e6ce4"
+  },
+  "live": {
+    "model": "gpt-5.4-nano",
+    "environment": "local",
+    "maxUsd": "1.00",
+    "testCeilingUsd": "0.004",
+    "usageUsd": "0.0003152",
+    "calls": 3,
+    "inputTokens": 876,
+    "outputTokens": 112,
+    "cachedTokens": 0,
+    "held": 0,
+    "unknown": 0,
+    "enabled": false
+  },
+  "prior": "9a308cd02ec181e9d32ca0421cca4083091f3272598875defefc85d4df1a3815",
+  "cumulativeUsd": "0.0006304",
+  "limitations": [
+    "Historical external processing and distribution deferred and denied",
+    "No release, capacity or coach impact approval"
+  ]
+}

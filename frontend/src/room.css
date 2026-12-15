@@ -1,6 +1,21 @@
 * {
   box-sizing: border-box;
 }
+.coach { overflow-wrap:anywhere; min-width:0 }
+.coach .record { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-block:14px }
+.coach .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr)); gap:12px }
+.coach .fields label { display:grid; gap:6px; min-width:0 }
+.coach .fields :is(select,input) {width:100%; min-width:0 }
+.coach article {border-top:1px solid var(--line); padding:18px 0}
+.coach h3,.coach h4 {margin:6px 0}
+.coach article p {max-width:78ch; margin-block:8px}
+.coach .finding {font-size:1.1rem; color:var(--series-two)}
+.coach .evidence {border-inline-start:3px solid var(--series-two);padding-inline:14px;margin-block:14px}
+.coach button[aria-pressed=true] {border-color:var(--series-two);text-decoration:underline;text-underline-offset:4px}
+@media print {
+  body:has(.workspace) main {display:none}
+  body:has(.workspace)::before {content:"Use the authorized print view in AI Reports."}
+}
 body {
   margin: 0;
 }

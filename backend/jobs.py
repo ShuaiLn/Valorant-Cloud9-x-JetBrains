@@ -170,6 +170,9 @@ def provider_version(m):
 
 
 def compute(job, m):
+    if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):
+        from .coach_work import compute as coach_compute
+        return coach_compute(job)
     if job.get("scope_id"):
         return advanced.compute(job)
     if job["step"] == 0:
@@ -206,7 +209,10 @@ def finish(job, value, m):
         )
         if value is None:
             advanced.record_retry(db, job, "Step unavailable")
-        if job.get("scope_id") and (value is not None or job["tries"] >= 3):
+        if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):
+            from .coach_work import finish as coach_finish
+            coach_finish(db,job,value)
+        elif job.get("scope_id") and (value is not None or job["tries"] >= 3):
             advanced.complete_step(db, job, value)
         elif value is None:
             if job.get("scope_id"):
@@ -368,7 +374,7 @@ def listing(owner: Owner):
 def detail(jid: uuid.UUID, owner: Owner):
     with transaction(owner) as db:
         row = db.execute(
-            """SELECT j.id,j.created,j.changed,j.state,j.scope_id,j.restricted,j.retries,
+            """SELECT j.id,j.created,j.changed,j.state,j.scope_id,j.restricted,j.retries,j.source_version,
             j.failure,j.attempts,j.step,r.payload AS result FROM private.jobs j
             LEFT JOIN private.results r ON r.digest=j.result WHERE j.id=%s AND j.owner=%s""",
             (jid, owner),
@@ -386,6 +392,8 @@ def transition(jid, owner, action):
         if not row:
             raise HTTPException(404)
         if action not in advanced.actions(row["state"]):
+            raise HTTPException(409)
+        if action=="retry" and row["source_version"] in ("coach-ai-1","coach-pdf-1"):
             raise HTTPException(409)
         step = row["step"]
         if action == "cancel":
@@ -411,6 +419,9 @@ def transition(jid, owner, action):
         )
         db.execute("SELECT set_config('match.internal','on',true)")
         if action == "cancel":
+            if row["source_version"]=="coach-ai-1":
+                from .coach_work import cancel as cancel_ai
+                cancel_ai(db,jid)
             resources.release(db, jid)
         else:
             steps = resources.outstanding(db, jid, step, row["scope_id"])

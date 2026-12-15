@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -545,3 +545,19 @@ Keep independent controls, historical compatibility, units and floor mandatory f
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 [Display and eligibility rules](docs/spatial-density.md) separate strict registration from approximate placement. Require patch-specific start and plant support, reviewed orientation, scale and asset pins. Preserve layout vetoes. Clip intersecting cells without moving their centers. Bound and disclose omitted locations, preserve the source index and denominators, and use complete replay extrema. Pool automatic display settings across comparison panels. No estimated density enters evidence.
+
+### PHASE-6-LOCAL-001 · 2026-12-15
+
+For [6A through 6F](docs/phase-6.md) use the existing provider environment, transactional settings lock and durable queue. Limit interpretation to validated action selections. Keep private player and death evidence on the authorized device. Rebuild saved projections from scoped references and reject drift. HTML and the isolated PDF writer share one permission filter. Re-rendering a small document on redemption avoids storing a transferable copy. Retain the master plan unchanged and place local status in the implementation register.
+
+### PHASE-6-ACCEPTANCE-001 · 2026-12-15
+
+Use [server-authored fictional cases](docs/phase-6.md) with a separate pin and no historical inputs. Bind temporary spend to one code, cost version and cumulative ceiling. Count unresolved costs at full reservation across UTC boundaries. Preserve disabled defaults, explicit actions and historical denials.
+
+### PHASE-6-ACCEPTANCE-002 · 2026-12-15
+
+### ADR-078 Deployment-specific discovery and bounded acceptance
+
+Use OPENAI_API_KEY directly. Scope Preview discovery to the deployment so a stale denial cannot mask a corrected credential. Expose only allowlisted status and category in [administrator diagnostics](docs/phase-6.md). Preserve the approved plan as a pinned baseline and validate the six current records separately against its dependencies.
+
+HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001

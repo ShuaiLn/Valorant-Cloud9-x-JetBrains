@@ -228,6 +228,11 @@ def complete_step(db, job, value):
 def display(db, row):
     state = row["state"]
     row.update(label=LABELS[state], actions=actions(state))
+    kind = row.pop("source_version", None)
+    if kind in ("coach-ai-1", "coach-pdf-1"):
+        row["label"] = ("Report interpretation" if kind=="coach-ai-1" else "Report PDF") + " · " + row["label"]
+        if state in TERMINAL:
+            row["actions"]=[]
     if row["restricted"]:
         try:
             require_starter()

@@ -896,6 +896,7 @@ async function run(cmd: string, value: any) {
       value.q,
       value.other,
       value.page,
+      value.coaching===true,
     );
     if (bytes.encode(JSON.stringify(data)).length > 524288)
       throw Error("invalid");

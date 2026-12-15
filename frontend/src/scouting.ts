@@ -696,7 +696,13 @@ function findings(rows: R[], previous: R[]) {
   );
   return [...team, ...players];
 }
-export function report(all: R[], q: Filter, other: Filter, page = 0) {
+export function report(
+  all: R[],
+  q: Filter,
+  other: Filter,
+  page = 0,
+  coaching = false,
+) {
   const { current, previous, total } = cohort(all, q);
   const opposite = cohort(all, other);
   const matches = new Set(
@@ -736,6 +742,17 @@ export function report(all: R[], q: Filter, other: Filter, page = 0) {
     exact: "",
   }).current.filter((r) => !current.some((v) => v.sid === r.sid));
   return {
+    coaching: coaching
+      ? {
+          opponentPatterns: patterns(opposite.current)
+            .filter((v) => v.recurring)
+            .slice(0, 48),
+          opponentFindings: findings(
+            opposite.current,
+            opposite.previous,
+          ).filter((v) => v.effect != null),
+        }
+      : undefined,
     scopes,
     total,
     profiles,
