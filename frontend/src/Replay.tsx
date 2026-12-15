@@ -1,11 +1,20 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import {
+  catalog,
+  project,
+  referenceFor,
+  hasRegistration,
+  type Catalog,
+} from "./heat-plane";
+import { useArt } from "./Heatmap";
+import type { Game } from "./device-scope";
 import { Death, type Link } from "./Death";
 import { get } from "./api";
 import { Feedback } from "./Access";
 import { Snapshot, type WindowData } from "./Observations";
 import { Table } from "./Shell";
 import "./replay.css";
-import { separation, teamSpread } from "./device-tactics";
+import { lifeLabel, separation, teamSpread } from "./device-tactics";
 
 type Point = [number, number];
 type Measure = [unknown, number, string, number, number] | null;
@@ -34,6 +43,7 @@ type Frame = {
   };
   objectiveConflict: boolean;
   lanes: Record<string, Record<string, Measure>>;
+  lifeSupport?: Record<string, [number, number | null]>;
 };
 type Page = {
   kills?: {
@@ -60,6 +70,7 @@ type Page = {
 };
 export type ReplayRead = <T>(path: string, signal: AbortSignal) => Promise<T>;
 type Props = {
+  game?: Game;
   read?: ReplayRead;
   participant?: string;
   initial?: Link;
@@ -231,11 +242,13 @@ function Moment({
   );
 }
 function Stage({
+  game,
   page,
   row,
   selected,
   select,
 }: {
+  game?: Game;
   page: Page;
   row: Frame;
   selected: string;
@@ -246,34 +259,104 @@ function Stage({
     [1, 1],
   ];
   const span = Math.max(right - x, top - y, 1);
+  const [reference, load] = useState<Catalog>();
+  useEffect(() => {
+    if (!game || !hasRegistration(game)) return;
+    let active = true;
+    void catalog()
+      .then((c) => {
+        if (active) load(c);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [game]);
+  const info = useMemo(
+    () => game && referenceFor(game, reference),
+    [game, reference],
+  );
+  const bitmap = useArt(info);
+  const plane =
+    bitmap &&
+    info?.atlas &&
+    page.bounds?.every((p) => project(info.atlas!, p[0], p[1]))
+      ? info.atlas
+      : undefined;
+  const backdrop = useRef<HTMLCanvasElement>(null);
   const [zoom, setZoom] = useState(1);
-  const current = point(row.lanes[selected]?.position);
-  const scale = (p: Point) => [
-    200 +
-      (320 *
-        (p[0] - (current && zoom > 1 ? current[0] : (right + x) / 2)) *
-        zoom) /
-        span,
-    200 -
-      (320 *
-        (p[1] - (current && zoom > 1 ? current[1] : (y + top) / 2)) *
-        zoom) /
-        span,
+  const [layer, setLayer] = useState("all");
+  const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
+  const supported = (id: string) =>
+    layer === "all" ||
+    (!row.paused &&
+      row.order !== "Conflicting" &&
+      (layer === "exact" ? state(id) === 2 : state(id) > 0));
+  const current = supported(selected) && point(row.lanes[selected]?.position);
+  const center =
+    plane && current && zoom > 1 ? project(plane, ...current) : undefined;
+  const translate = [
+    200 - 400 * zoom * (center?.[0] ?? 0.5),
+    200 - 400 * zoom * (center?.[1] ?? 0.5),
   ];
+  const scale = (p: Point) =>
+    plane
+      ? project(plane, ...p)!.map((v, i) => translate[i] + 400 * zoom * v)
+      : [
+          200 +
+            (320 *
+              (p[0] - (current && zoom > 1 ? current[0] : (right + x) / 2)) *
+              zoom) /
+              span,
+          200 -
+            (320 *
+              (p[1] - (current && zoom > 1 ? current[1] : (y + top) / 2)) *
+              zoom) /
+              span,
+        ];
   const [tooltip, hint] = useState("");
   const positions = page.participants.map((p) =>
-    point(row.lanes[p.id]?.position),
+    supported(p.id) ? point(row.lanes[p.id]?.position) : undefined,
   );
+  const plotted = positions.filter(Boolean).length;
+  useEffect(() => {
+    if (plane && bitmap)
+      backdrop.current?.getContext("2d")?.drawImage(bitmap, 0, 0, 1000, 1000);
+  }, [bitmap, plane, plotted]);
   return (
     <div className="replay-stage">
       <div>
-        <h4>Observed XY · source units</h4>
+        <h4>
+          {plane
+            ? "Verified historical plane · " + info?.basis?.floor
+            : "Observed XY · source units"}
+        </h4>
+        {row.lifeSupport && (
+          <>
+            <label>
+              Replay position layer
+              <select value={layer} onChange={(e) => setLayer(e.target.value)}>
+                <option value="all">Reported XY · all states</option>
+                <option value="living">Exact + reconstructed alive</option>
+                <option value="exact">Exact alive only</option>
+              </select>
+            </label>
+            <p>
+              Dashed markers use reconstructed alive evidence up to three
+              seconds old. Faded markers have dead or unverified state.
+              Positions always come from this event.
+            </p>
+          </>
+        )}
         <p>
-          Round extent · X right, Y up. {positions.filter(Boolean).length} exact
-          positions. No floor, walkable geometry or interpolation. The last
-          column measures straight-line differences in reported XY from the
-          selected participant at this event. Source units only. Positions may
-          be stale or on different levels.
+          {plane
+            ? "Catalog axes · +Y right, −X down."
+            : "Round extent · X right, Y up. Floor unknown."}{" "}
+          {plotted} of {page.participants.length} displayed positions. No
+          inferred geometry or interpolation. The last column measures
+          straight-line differences in reported XY from the selected participant
+          at this event. Source units only. Positions may be stale or on
+          different levels.
         </p>
         {page.bounds && positions.some(Boolean) ? (
           <>
@@ -282,14 +365,30 @@ function Stage({
               role="img"
               aria-label="Exact event coordinates by participant number. Values in the participant table."
             >
-              {[40, 120, 200, 280, 360].map((n) => (
-                <path
-                  key={n}
-                  d={"M 20 " + n + " h 360 M " + n + " 20 v 360"}
-                  stroke="currentColor"
-                  opacity=".15"
-                />
-              ))}
+              {plane && (
+                <foreignObject
+                  x={translate[0]}
+                  y={translate[1]}
+                  width={400 * zoom}
+                  height={400 * zoom}
+                >
+                  <canvas
+                    ref={backdrop}
+                    width={1000}
+                    height={1000}
+                    style={{ width: "100%", height: "100%" }}
+                  />
+                </foreignObject>
+              )}
+              {!plane &&
+                [40, 120, 200, 280, 360].map((n) => (
+                  <path
+                    key={n}
+                    d={"M 20 " + n + " h 360 M " + n + " 20 v 360"}
+                    stroke="currentColor"
+                    opacity=".15"
+                  />
+                ))}
               {positions.map((pos, i) => {
                 if (!pos) return null;
                 const p = page.participants[i];
@@ -303,7 +402,13 @@ function Stage({
                     stroke={first ? "var(--series-one)" : "var(--series-two)"}
                     strokeWidth="2"
                   >
-                    <title>{p.name + " · " + pos.join(", ")}</title>
+                    <title>
+                      {p.name +
+                        " · " +
+                        pos.join(", ") +
+                        " · " +
+                        lifeLabel(state(p.id))}
+                    </title>
                     {role(row, p.id) && (
                       <>
                         <circle
@@ -326,11 +431,18 @@ function Stage({
                     {p.id === selected && (
                       <circle r="19" stroke="currentColor" />
                     )}
-                    {first ? (
-                      <circle r="12" />
-                    ) : (
-                      <rect x="-12" y="-12" width="24" height="24" />
-                    )}
+                    <g
+                      strokeDasharray={
+                        state(p.id) > 0 && state(p.id) !== 2 ? "4 3" : undefined
+                      }
+                      opacity={row.lifeSupport && state(p.id) <= 0 ? 0.45 : 1}
+                    >
+                      {first ? (
+                        <circle r="12" />
+                      ) : (
+                        <rect x="-12" y="-12" width="24" height="24" />
+                      )}
+                    </g>
                     <text
                       stroke="none"
                       y="5"
@@ -350,7 +462,9 @@ function Stage({
             </button>
           </>
         ) : (
-          <Feedback>No exact player coordinates at this event.</Feedback>
+          <Feedback>
+            No exact coordinates for the selected layer at this event.
+          </Feedback>
         )}
       </div>
       <div>
@@ -417,7 +531,8 @@ function Stage({
           "Player",
           "Team / side",
           "Agent",
-          "Life",
+          "Last alive flag",
+          "Spatial life evidence",
           "XY",
           "Health",
           "Armor",
@@ -446,8 +561,9 @@ function Stage({
                 </button>
                 {tooltip === p.id && (
                   <span role="tooltip" id="moment-tip">
-                    {p.agent} · {value(lane.alive)} · XY {value(lane.position)}{" "}
-                    · Health {value(lane.currentHealth)} · {row.time}
+                    {p.agent} · {lifeLabel(state(p.id))} · XY{" "}
+                    {value(lane.position)} · Health {value(lane.currentHealth)}{" "}
+                    · {row.time}
                   </span>
                 )}
               </td>
@@ -455,8 +571,14 @@ function Stage({
                 {p.team ?? "Unknown"} · {value(lane.side)}
               </td>
               <td>{p.agent ?? "Unknown"}</td>
+              <td>{value(lane.alive)}</td>
+              <td>
+                {lifeLabel(state(p.id))}
+                {row.lifeSupport?.[p.id]?.[1] != null && (
+                  <> · event {row.lifeSupport[p.id][1]! + 1}</>
+                )}
+              </td>
               {[
-                "alive",
                 "position",
                 "currentHealth",
                 "currentArmor",
@@ -480,6 +602,7 @@ function Stage({
   );
 }
 export function Replay({
+  game,
   filters,
   scopeId,
   mapId,
@@ -818,6 +941,7 @@ export function Replay({
                 />
               )}
               <Stage
+                game={game}
                 page={page}
                 row={row}
                 selected={player}

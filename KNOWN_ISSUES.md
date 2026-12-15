@@ -240,3 +240,7 @@ VERIFY-008 remains partial. Preserve VERIFY-010, VERIFY-032, VERIFY-033 and VERI
 ### Production authentication maintenance · 2026-12-14
 
 Production `7fde58b` fails before credential verification. The shared base URL also points to Preview and would block the Production origin. The local fix awaits owner deployment and a live check. Vercel marks the Production environment selector sensitive. Its value remains unverified. No password reset or schema change is indicated.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+VERIFY-033 remains open for historical artwork alignment. The [map inventory](docs/heatmap-evidence.md) lists 210 indexed keys, 48 tested on cached streams and 162 without such testing. No verified historical floor and independent landmark pairs. Keep source XY and the optional separate catalog. Unknown life state persists on 73.55% of the pooled player-events. Cache-only evaluation cannot establish live delivery or current hosted behavior. Preserve all prior holds.

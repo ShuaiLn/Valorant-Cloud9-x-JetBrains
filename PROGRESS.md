@@ -958,3 +958,7 @@ ADR-068 · [Current T5 rights and sample limits](docs/phase-4-feasibility.md). P
 ### Production authentication maintenance · 2026-12-14
 
 Fixed the Production startup guard and origin selection locally. The owner should confirm Production `APP_ENV=production` and access to [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables), then push and deploy the patch. Use the canonical Production domain to verify health, administrator login, session persistence after reload and logout. No remote settings, deployments, migrations or phase status changed.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+Implemented [shared heatmap and replay maintenance](docs/heatmap-evidence.md) locally. The 50-series audit, local browser, targeted regression and build checks cover available evidence. All historical map overlays remain withheld. Next action is owner review of the local build and the calibration gaps. Keep 43/78 unchanged. Hosted verification needs separate authorization.

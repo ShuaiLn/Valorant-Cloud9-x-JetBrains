@@ -327,11 +327,22 @@ class Decoder {
       const full = e.includesFullState === true;
       if (full) this.state.clear();
       const ids = new Set<string>();
+      // Preserve invalidations before scalar() collapses nulls and negative
+      // damage remainders. An omitted field in a delta has different semantics.
+      const lifeBreaks: string[] = [];
       for (const team of g.teams ?? [])
         for (const player of team.players ?? []) {
           const pid = player.id;
           if (!pid || !team.id || ids.has(pid)) throw Error();
           ids.add(pid);
+          if (
+            player.deleted ||
+            ("alive" in player && typeof player.alive !== "boolean") ||
+            ("currentHealth" in player &&
+              (!Number.isSafeInteger(player.currentHealth) ||
+                player.currentHealth <= 0))
+          )
+            lifeBreaks.push(pid);
           if (player.deleted) {
             this.state.delete(pid);
             continue;
@@ -443,6 +454,8 @@ class Decoder {
               ? "Unknown"
               : "Verified",
         break: cut,
+        ...(full ? { full: true } : {}),
+        ...(lifeBreaks.length ? { lifeBreaks } : {}),
         paused,
         clockSeconds: g.clock?.currentSeconds ?? null,
         elapsedMs:

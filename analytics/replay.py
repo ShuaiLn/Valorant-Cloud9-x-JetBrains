@@ -11,8 +11,9 @@ from backend.fusion import digest
 
 from . import frames, timeline
 from .components import Planner, read_chunk
+from .movement import Life
 
-VERSION = "replay-1"
+VERSION = "replay-2"
 FIELDS = ("alive", "position", "currentHealth", "currentArmor", "side", "money", "orientation")
 LIMIT = 32 * 1024 * 1024
 _lock = threading.Lock()
@@ -94,6 +95,7 @@ def build(rows, actions):
     annotations = {r["eventId"]: r for r in ledger["combat"] + ledger["spike"]["rows"]}
     state = {}
     lives = {}
+    support = Life()
     last = None
     low: list[float | None] = [None, None]
     high: list[float | None] = [None, None]
@@ -102,12 +104,18 @@ def build(rows, actions):
             state.clear()
             lives.clear()
             last = None
-        frames.change(state, lives, orjson.loads(f[-1]), i, f[8])
+        players = orjson.loads(f[-1])
+        frames.change(state, lives, players, i, f[8])
+        support.begin(f)
         entry = chronology[i]
         event = annotations.get(f[4], {})
         fact = (actions or {}).get(f[4], {})
         entry["action"] = {k: v for k, v in fact.items() if v is not None and k != "action"}
         entry["role"] = "Cast" if f[7] == "player-used-ability" else event.get("role")
+        victim = fact.get("target") if entry["role"] == "Elimination" else None
+        for pid, _, _, patch in players:
+            support.observe(pid, patch, i, f[1], pid == victim)
+        entry["lifeSupport"] = {pid: support.read(pid, i, f[1])[:2] for pid in state}
         if event.get("role") == "Spike":
             last = {"eventId": f[4], "time": f[5], "action": event["objective"], "actor": event["actor"]}
         entry["lastSpikeEvent"] = last

@@ -41,6 +41,7 @@ type FileRef = { path: string; sha: string; size: number };
 type Item = { key: string; iv: Uint8Array; until: number; body: ArrayBuffer };
 let directoryGames = new Map<string, Game[]>();
 type Summary = {
+  heatVersion: number;
   economyVersion: number;
   maps: Game[];
   sid: string;
@@ -52,6 +53,9 @@ type Summary = {
   bytes: number;
 };
 let grant: Grant, db: IDBDatabase, vaultKey: CryptoKey;
+// A renewed access grant cannot extend an existing cached input or anything
+// derived from it, including a re-indexed replay and in-memory comparisons.
+let cacheDeadline = Infinity;
 let files = new Map<string, FileRef>(),
   games: RecordRow[] = [],
   active: Summary | undefined;
@@ -69,6 +73,7 @@ function ensure() {
     !grant.material ||
     now() >= grant.until ||
     now() >= grant.cacheUntil ||
+    now() >= cacheDeadline ||
     now() >= 1801695600
   )
     throw Error("expired");
@@ -128,7 +133,7 @@ let usage = 0,
 async function put(key: string, data: Uint8Array) {
   ensure();
   const iv = crypto.getRandomValues(new Uint8Array(12)),
-    until = grant.cacheUntil;
+    until = Math.min(grant.cacheUntil, cacheDeadline);
   const body = await crypto.subtle.encrypt(
     {
       name: "AES-GCM",
@@ -140,6 +145,7 @@ async function put(key: string, data: Uint8Array) {
   );
   if (usage + body.byteLength > cap) throw Error("storage");
   await commit((s) => s.put({ key, iv, body, until }));
+  cacheDeadline = Math.min(cacheDeadline, until);
   usage += body.byteLength;
 }
 async function read(key: string) {
@@ -148,7 +154,7 @@ async function read(key: string) {
   if (!item || item.until <= now()) return;
   const { iv, body, until } = item;
   try {
-    return new Uint8Array(
+    const plain = new Uint8Array(
       await crypto.subtle.decrypt(
         {
           name: "AES-GCM",
@@ -159,6 +165,8 @@ async function read(key: string) {
         body,
       ),
     );
+    cacheDeadline = Math.min(cacheDeadline, until);
+    return plain;
   } catch {
     throw Error("corrupt");
   }
@@ -320,6 +328,7 @@ async function openSeries(sid: string, file?: File) {
     if (
       index.sid === sid &&
       index.version === ref.sha &&
+      index.heatVersion === 5 &&
       index.economyVersion === 2
     ) {
       active = index;
@@ -355,7 +364,7 @@ async function openSeries(sid: string, file?: File) {
       if (retained && retained.index.version === index.version)
         index.maps = retained.index.maps;
       if (!trackCache.has(sid)) {
-        const stored = await read("tracks-4");
+        const stored = await read("tracks-5");
         if (stored && !index.maps.every((m) => m.quality)) {
           const metadata = await read("map-quality-4");
           if (metadata) index.maps = json(metadata);
@@ -418,6 +427,7 @@ async function openSeries(sid: string, file?: File) {
     if (new Set(m.participants.map((p) => p.id)).size !== m.participants.length)
       throw Error("invalid");
   const index: Summary = {
+    heatVersion: 5,
     economyVersion: 2,
     sid,
     version: ref.sha,
@@ -448,7 +458,17 @@ async function openSeries(sid: string, file?: File) {
       if (points > 300000) throw Error("storage");
       const gear = measure(map, r);
       const rows = ordered(r);
-      tracks.push(...buildTrack(map, r.roundId, rows, gear));
+      const roundTracks = buildTrack(map, r.roundId, rows, gear);
+      for (const track of roundTracks) {
+        for (const point of track.events) {
+          const e = rows[point.index];
+          (e.lifeSupport ??= Object.create(null))[track.pid] = [
+            point.state,
+            point.source ?? null,
+          ];
+        }
+      }
+      tracks.push(...roundTracks);
       observations.push(...observe(sid, map, r.roundId, rows));
       if (r.economy) {
         const rows = ledgers.get(r.mapId) ?? [];
@@ -570,7 +590,7 @@ async function keepTracks(index: Summary, rows: Track[], persist: boolean) {
   if (packed.length > cap / 3) throw Error("storage");
   rememberTracks(index, packed);
   if (persist && usage + packed.length + 16 <= cap)
-    await put("tracks-4", packed);
+    await put("tracks-5", packed);
 }
 function allowed(sid: string, mapId: string, team?: string) {
   return scope.some(
@@ -590,18 +610,23 @@ async function tactics(v: {
   ensure();
   const owner = trackCache.get(v.sid)?.index,
     map = owner?.maps.find((m) => m.mapId === v.mapId);
+  const peer = v.filter.compare ? v.filter.against?.focus : undefined;
   if (
     !map ||
     !owner ||
     owner.sid !== v.sid ||
     !allowed(v.sid, v.mapId) ||
+    (peer &&
+      (v.filter.all ||
+        !allowed(peer.sid, peer.mapId) ||
+        !trackCache.has(peer.sid))) ||
     !Number.isSafeInteger(v.offset) ||
     v.offset < 0
   )
     throw Error("invalid");
   const key = JSON.stringify([v.sid, v.mapId, v.filter]);
   if (result?.key !== key) {
-    const id = JSON.stringify([v.sid, v.mapId, v.filter.all]);
+    const id = JSON.stringify([v.sid, v.mapId, v.filter.all, peer]);
     const previous = loaded?.id === id ? loaded : undefined;
     const rows: Track[] = previous?.rows ?? [];
     const sources: string[] = previous?.sources ?? [];
@@ -612,6 +637,7 @@ async function tactics(v: {
             (m) =>
               allowed(sid, m.mapId) &&
               ((sid === v.sid && m.mapId === map.mapId) ||
+                (sid === peer?.sid && m.mapId === peer.mapId) ||
                 (v.filter.all &&
                   map.quality?.patchVerified &&
                   map.patch &&
@@ -626,7 +652,8 @@ async function tactics(v: {
         for (const row of data)
           if (ids.includes(row.mapId)) {
             if (
-              (sid !== v.sid || scope.some((a) => a.team === row.team)) &&
+              ((sid !== v.sid && sid !== peer?.sid) ||
+                scope.some((a) => a.team === row.team)) &&
               !allowed(sid, row.mapId, row.team)
             )
               continue;
@@ -637,13 +664,25 @@ async function tactics(v: {
       }
     ensure();
     loaded = { id, rows, sources };
-    result = { key, data: aggregate(rows, v.filter, sources) };
+    result = {
+      key,
+      data: aggregate(rows, v.filter, sources, { sid: v.sid, mapId: v.mapId }),
+    };
   }
   const data = result.data(v.offset);
   if (bytes.encode(JSON.stringify(data)).length > 524288)
     throw Error("invalid");
   return data;
 }
+// Decrypted rounds are immutable. A weak key keeps adjacent pages and
+// moment inspections on one event ordering without retaining evicted rounds.
+const replayIndexes = new WeakMap<
+  Round,
+  {
+    rows: ReturnType<typeof ordered>;
+    kills: ReturnType<typeof eliminations>;
+  }
+>();
 async function view(path: string) {
   ensure();
   const url = new URL(path, "https://device.invalid"),
@@ -659,7 +698,13 @@ async function view(path: string) {
   const m = active.maps.find((g) => g.mapId === gid)!;
   if (!allowed(active.sid, gid)) throw Error("invalid");
   const r = await loadRound(gid, n);
-  const rows = ordered(r);
+  let replay = replayIndexes.get(r);
+  if (!replay) {
+    const rows = ordered(r);
+    replay = { rows, kills: eliminations(rows) };
+    replayIndexes.set(r, replay);
+  }
+  const { rows, kills } = replay;
   const root = "/matches/" + active.sid;
   if (
     q.get("matchId") === active.sid &&
@@ -716,7 +761,9 @@ async function view(path: string) {
   if (url.pathname === root + "/observations")
     return around(r, q.get("eventId")!, q.get("playerId")!);
   if (url.pathname !== root + "/replay/windows") throw Error("invalid");
-  const mask = [active.version, algorithm, gid, n].join("-");
+  const mask = [active.version, algorithm, active.heatVersion, gid, n].join(
+    "-",
+  );
   const cursor = q.get("cursor");
   const start = cursor
     ? Number(cursor.slice(mask.length + 1))
@@ -738,7 +785,7 @@ async function view(path: string) {
     mask,
     participants: m.participants,
     bounds: r.bounds,
-    kills: eliminations(rows),
+    kills,
     events: [] as any[],
     nextCursor: null as string | null,
     hasFacts: true,
@@ -896,7 +943,7 @@ self.onmessage = (e) => {
         bytes.encode(JSON.stringify(data)).length > 524288
       )
         throw Error("invalid");
-      post({ id, data });
+      post({ id, data, cacheDeadline });
     } catch (err) {
       const error = err instanceof Error ? err.message : "";
       post({

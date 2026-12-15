@@ -64,6 +64,7 @@ const reasons: Record<string, string> = {
   invalid: "Unsupported or conflicting historical evidence. No replay loaded.",
 };
 class Client {
+  cacheDeadline = Infinity;
   private worker = new Worker(new URL("./device-worker.ts", import.meta.url), {
     type: "module",
   });
@@ -74,7 +75,9 @@ class Client {
   >();
   constructor(progress: (p: number) => void) {
     this.worker.onmessage = (e) => {
-      const { id, error, data, pct } = e.data;
+      const { id, error, data, pct, cacheDeadline } = e.data;
+      if (Number.isFinite(cacheDeadline))
+        this.cacheDeadline = Math.min(this.cacheDeadline, cacheDeadline);
       if (pct !== undefined) {
         progress(pct);
         return;
@@ -173,7 +176,12 @@ export function useDevice(
       })
       .catch(() => {});
     const check = () => {
-      if (expires.current && Date.now() >= expires.current * 1000) {
+      if (
+        expires.current &&
+        Date.now() >=
+          Math.min(expires.current, client.current?.cacheDeadline ?? Infinity) *
+            1000
+      ) {
         reset();
         status("Authorization expired");
       }
@@ -668,7 +676,9 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
   const shown = !!map && !!result && !!client;
   const processed = d.ids.filter((id) => d.reports.has(id)).length;
   const available = d.ids.filter((id) => d.retained.includes(id)).length;
-  const heat = route.startsWith("tactical") || route === "player";
+  const heat =
+    route.startsWith("tactical") ||
+    ["player", "team", "opponent"].includes(route);
   const initial =
     d.target.sid === sid &&
     d.target.mapId === map?.mapId &&
@@ -736,9 +746,9 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
       {!overview && (
         <>
           <p>
-            {processed} / {d.ids.length} series processed.{" "}
-            {available} / {d.ids.length} series indexed in memory. Processing
-            completion does not establish field completeness.{" "}
+            {processed} / {d.ids.length} series processed. {available} /{" "}
+            {d.ids.length} series indexed in memory. Processing completion does
+            not establish field completeness.{" "}
             <a href="#data">Inspect coverage</a>
           </p>
           <div className="fields">
@@ -871,9 +881,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
               {!quality && !analysis && (
                 <>
                   <details open={heat}>
-                    <summary>
-                      Local tactical analysis · round event counts
-                    </summary>
+                    <summary>Heatmap and round evidence</summary>
                     <Heatmap
                       key={sid + map.mapId}
                       sid={sid}
@@ -956,6 +964,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                         }
                       />
                       <Replay
+                        game={map}
                         participant={query?.player ? player?.id : undefined}
                         key={[sid, map.mapId, round, initial?.index].join("-")}
                         filters={{

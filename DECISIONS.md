@@ -529,3 +529,7 @@ Use source-specific scope projections under one Team Explorer selection. Keep un
 ### Production authentication maintenance · 2026-12-14
 
 Require matching application and Vercel environments. Production trusts only the HTTPS origin of `VERCEL_PROJECT_PRODUCTION_URL`. Preview keeps the configured `APP_BASE_URL`. Derive a separate Production session key under the existing secret to isolate cookies and login counters on the shared database. Keep the scrypt verifier, access-code digests, permissions and deadlines unchanged.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+[Spatial evidence rules](docs/heatmap-evidence.md) preserve exact XY and field timestamps. Positive health adds bounded life evidence only. Unknown or contradictory life cannot support sampled living density. Clip at life and phase boundaries. Use 500 ms and 200 source units by default. Count visits once per player-round and cell. Smooth cell shares only in the display. Reuse encrypted inputs under their earliest expiry and keep the two comparison samples independent.

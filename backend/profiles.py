@@ -1,7 +1,7 @@
 """Scoped historical profiles. Unavailable stages never inherit cast eligibility."""
 
 from time import time
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 import orjson
@@ -17,6 +17,7 @@ router = APIRouter()
 
 
 class Profile(Selection):
+    cell: Literal["50", "100", "200", "300", "400", "500"] = "200"
     mapId: str
     matchId: str
     roundId: int | None = Field(None, ge=1, le=1000)
@@ -82,7 +83,7 @@ def profile(kind, owner, q):
         raise HTTPException(422)
     result: dict = {
         "schemaVersion": 1,
-        "algorithmVersion": "kit-1",
+        "algorithmVersion": "kit-2",
         "scopeId": str(q.scopeId),
         "matchId": q.matchId,
         "mapId": q.mapId,
@@ -121,11 +122,11 @@ def profile(kind, owner, q):
                 covered = {k for k in covered if k[1] == q.roundId}
             if kind == "utility":
                 result.update(
-                    summary=utility(rows, kit),
+                    summary=utility(rows, kit, int(q.cell)),
                     reason="Event state and prior frame are separate. No verified landing, effect or placement density.",
                 )
             else:
-                summary = operator(rows, covered)
+                summary = operator(rows, covered, int(q.cell))
                 summary["unclassifiedMapActions"] = unknown
                 if q.playerId:
                     summary["teams"] = []
@@ -140,7 +141,7 @@ def profile(kind, owner, q):
             q.model_dump(mode="json", exclude={"cursor"}),
             report["maskDigest"],
             digest(rows),
-            "kit-1",
+            "kit-2",
         ]
     )
     start = offset(key, q.cursor)

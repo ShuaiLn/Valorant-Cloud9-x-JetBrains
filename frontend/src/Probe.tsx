@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { type useUpdates } from "./Activity";
 import { get } from "./api";
+import { SourceGrid } from "./Heatmap";
+import { resolutions, windowCells } from "./device-tactics";
 type Entry = {
   id: string;
   ms: number;
@@ -203,6 +205,7 @@ export function Probe({ feed }: { feed: ReturnType<typeof useUpdates> }) {
 }
 export function Replay({ sid, index }: { sid: string; index: number }) {
   const [radius, setRadius] = useState(10);
+  const [size, resize] = useState(200);
   const [cursor, seek] = useState(0);
   const [i, pick] = useState(0);
   const [error, show] = useState(false);
@@ -227,8 +230,10 @@ export function Replay({ sid, index }: { sid: string; index: number }) {
       ac.signal,
     )
       .then((w) => {
-        pick(0);
-        set(w);
+        if (!ac.signal.aborted) {
+          pick(0);
+          set(w);
+        }
       })
       .catch(() => {
         if (!ac.signal.aborted) show(true);
@@ -236,6 +241,7 @@ export function Replay({ sid, index }: { sid: string; index: number }) {
     return () => ac.abort();
   }, [radius, sid, index, cursor]);
   const sample = page?.observations[i];
+  const density = page && windowCells(page.observations, size);
   return (
     <section className="probe">
       <header>
@@ -282,10 +288,38 @@ export function Replay({ sid, index }: { sid: string; index: number }) {
           <div className="points">
             {sample.players.map(([id, xy]) => (
               <small key={id}>
-                #{id} · {xy.map(Math.round).join(", ")}
+                #{id} · {xy.join(", ")}
               </small>
             ))}
           </div>
+          {density && (
+            <details>
+              <summary>Reported XY · current replay page</summary>
+              <p>
+                {density.total} distinct player timestamps · {density.conflicts}{" "}
+                conflicting samples excluded. Millisecond precision. Alive state
+                and elapsed exposure are unavailable. Page gaps stay empty.
+              </p>
+              <label>
+                Grid resolution
+                <select value={size} onChange={(e) => resize(+e.target.value)}>
+                  {resolutions.map((n) => (
+                    <option key={n} value={n}>
+                      {n} units
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <SourceGrid cells={density.cells} size={size} />
+              <ol>
+                {density.cells.map((c) => (
+                  <li key={[c.x, c.y].join(",")}>
+                    {c.x}, {c.y} · {c.count} observations
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
           {cursor > 0 && (
             <button onClick={() => seek(cursor - 100)}>Previous page</button>
           )}

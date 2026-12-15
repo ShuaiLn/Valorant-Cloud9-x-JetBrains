@@ -274,7 +274,7 @@ def replay_windows(match_id: str, owner: Owner, q: Annotated[Replay, Query()]):
         "mapId": q.mapId,
         "roundId": q.roundId,
         "kind": "replay",
-        "algorithmVersion": "replay-1",
+        "algorithmVersion": "replay-2",
         "sourceVersions": report["sourceVersions"],
         "evidenceIds": report["evidenceIds"],
         "mask": report["maskDigest"],

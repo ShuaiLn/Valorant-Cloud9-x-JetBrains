@@ -9791,3 +9791,7 @@ HANDOFF-5F-001 · WP-5F · Separate form, roster and style summaries from shared
 2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
 
 HANDOFF-5G-001 · WP-5G · Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Keep observed selections and suppress unsupported alternatives.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+The owner requested a bounded maintenance correction across existing spatial and replay consumers under T1 and E2E-43. The [implementation and evidence record](docs/heatmap-evidence.md) defines the sampling windows, state recovery, raw and Gaussian views, independent comparison filters and historical registration checks. This addendum changes no approved package, dependency, phase, release gate or frozen result.
