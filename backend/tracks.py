@@ -23,7 +23,8 @@ class Movement(Selection):
     historicalTeam: str | None = None
     roundId: int | None = Field(None, ge=1, le=1000)
     phase: Literal["Freeze", "Active", "Post-plant", "Unknown"] | None = None
-    stepMs: Literal["500", "1000"] = "500"
+    stepMs: Literal["100", "250", "500", "1000"] = "500"
+    cell: Literal["50", "100", "200", "300", "400", "500"] = "200"
     limit: int = Field(100, ge=1, le=100)
     cursor: str | None = None
 
@@ -56,7 +57,7 @@ def page(q, owner, match, kind):
     n = q.roundId or min(game["rounds"])
     result: dict = {
         "schemaVersion": 1,
-        "algorithmVersion": "tracks-2",
+        "algorithmVersion": "tracks-3",
         "kind": kind,
         "state": "Partial",
         "matchId": match,
@@ -85,7 +86,7 @@ def page(q, owner, match, kind):
                     raise HTTPException(404)
                 samples, part = select(frames, q.playerId, q.historicalTeam, q.phase, int(q.stepMs))
                 result["summary"] = {
-                    **density([part]),
+                    **density([part], int(q.cell)),
                     "stepMs": int(q.stepMs),
                     "validClock": part.get("valid"),
                     "observations": len(samples),

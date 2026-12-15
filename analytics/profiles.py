@@ -240,18 +240,20 @@ def project(parts, facts, gear, casts, roster):
     return use, items, kit, observed, unresolved
 
 
-def sample_grid(rows, field, label):
+def sample_grid(rows, field, label, unit=200):
+    if unit not in (50, 100, 200, 300, 400, 500):
+        raise ValueError("Unsupported cell")
     cells = defaultdict(list)
     for row in rows:
         xy = row.get(field)
         if xy is None:
             continue
         x, y = xy
-        cells[floor(x / 200) * 200, floor(y / 200) * 200].append(row)
+        cells[floor(x / unit) * unit, floor(y / unit) * unit].append(row)
     total = sum(len(cell) for cell in cells.values())
     return {
         "label": label,
-        "unit": 200,
+        "unit": unit,
         "sample": total,
         "missing": len(rows) - total,
         "cells": [
@@ -282,7 +284,7 @@ def uses(rr):
     }
 
 
-def utility(rows, kit):
+def utility(rows, kit, unit=200):
     groups = []
     for pid, name in sorted({(r["actor"], r["ability"]) for r in rows if r["actor"] and r["ability"]}):
         rr = [r for r in rows if r["actor"] == pid and r["ability"] == name]
@@ -315,9 +317,9 @@ def utility(rows, kit):
         "casts": len(rows),
         "matched": sum(r["matched"] for r in rows),
         "grids": [
-            sample_grid(rows, "position", "Event-state XY"),
-            sample_grid(rows, "prior", "Supplement prior frame"),
-            sample_grid(rows, "landing", "Verified landing"),
+            sample_grid(rows, "position", "Event-state XY", unit),
+            sample_grid(rows, "prior", "Supplement prior frame", unit),
+            sample_grid(rows, "landing", "Verified landing", unit),
         ],
         "simultaneousWindowMs": 2000,
         "positions": sum(r["position"] is not None for r in rows),
@@ -330,7 +332,7 @@ def utility(rows, kit):
     }
 
 
-def operator(rows, observed):
+def operator(rows, observed, unit=200):
     teams = []
     for team in sorted({r["team"] for r in rows if r["team"]} | {t for t, n in observed}):
         rr = [r for r in rows if r["team"] == team]
@@ -385,7 +387,9 @@ def operator(rows, observed):
         "actions": dict(Counter(r["kind"] for r in rows)),
         "locations": sum(r.get("position") is not None for r in rows),
         "grids": [
-            sample_grid([r for r in rows if r["kind"] == label], "position", label + " event-state XY")
+            sample_grid(
+                [r for r in rows if r["kind"] == label], "position", label + " event-state XY", unit
+            )
             for label in ("Possession", "Selection", "Use")
         ],
         "selectionDurationMs": None,

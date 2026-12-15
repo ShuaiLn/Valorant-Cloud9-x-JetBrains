@@ -491,3 +491,7 @@ HANDOFF-5G-001 · Five maps and four assignment sets matched cached rosters. Rep
 ### Production authentication maintenance · 2026-12-14
 
 Production `7fde58b` returned HTTP 500 for health, anonymous session and an empty administrator request. Function logs showed `RuntimeError: Invalid environment` during configuration import. Protected Preview passed sign-in, session, secure host-only cookie and logout checks. Read-only hosted checks confirmed TLS, authentication grants, row policies and migrations 001–015. Local checks passed 31 Python and two frontend tests. Edge exercised simulated 401, 403, 429 and 500 responses at 360 and 1366 pixels. Production success remains unverified.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+[Local evidence and reproduction](docs/heatmap-evidence.md) cover 50 series, 124 games, 13 maps and 48 map-patch combinations. With a fixed 1,805,708.820 player-second denominator, sampled exposure changed from 46,066.835 to 59,980.803 seconds. This is a pooled observation of the cache. Production was not tested. Targeted Python tests passed 21 cases and frontend tests passed 50. Local Edge passed six layout and theme checks. The maximum worker reply measured 246,075 bytes. No account or release gate changed.

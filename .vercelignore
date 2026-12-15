@@ -51,6 +51,7 @@
 !frontend/src/moments.ts
 !frontend/src/deaths.ts
 !frontend/src/device-tactics.ts
+!frontend/src/heat-plane.ts
 !frontend/package.json
 !frontend/package-lock.json
 !frontend/tsconfig.json

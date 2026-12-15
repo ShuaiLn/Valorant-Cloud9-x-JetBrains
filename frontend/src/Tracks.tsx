@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { get } from "./api";
 import { Feedback } from "./Access";
+import { SourceGrid } from "./Heatmap";
+import { resolutions, intervals, lifeLabel } from "./device-tactics";
 
 type Point = [number, number];
 type Observation = {
+  lifeSupport?: [number, number | null];
   id?: string;
   team?: string;
   eventId: string;
@@ -31,7 +34,13 @@ type Observation = {
   before?: unknown;
   after?: unknown;
 };
-type Cell = { x: number; y: number; fraction: number; seconds: number };
+type Cell = {
+  x: number;
+  y: number;
+  fraction: number;
+  seconds: number;
+  reconstructed?: number;
+};
 type TracksData = {
   reason: string;
   scopeId: string;
@@ -228,12 +237,12 @@ function CoverageStrip({
   const [zoom, scale] = useState(1),
     [shift, pan] = useState(0);
   const players = Array.from(new Set(anchors.map((a) => a[0]))).sort();
-  const count = anchors.reduce(
-    (n, r) => Math.max(n, Math.floor(r[1] / step) + 1),
-    1,
-  );
+  const first = Math.min(0, ...anchors.map((a) => Math.floor(a[1] / step)));
+  const count =
+    anchors.reduce((n, r) => Math.max(n, Math.floor(r[1] / step) + 1), 1) -
+    first;
   const width = Math.ceil(count / zoom);
-  const start = Math.round(((count - width) * shift) / 100);
+  const start = first + Math.round(((count - width) * shift) / 100);
   const end = start + width;
   useEffect(() => {
     const c = ref.current;
@@ -352,6 +361,7 @@ export function Tracks({
     [player, choose] = useState(""),
     [phase, limit] = useState(""),
     [step, rate] = useState("500"),
+    [unit, resize] = useState("200"),
     [team, side] = useState("");
   const [data, save] = useState<TracksData>(),
     [error, fail] = useState(false);
@@ -369,6 +379,7 @@ export function Tracks({
   if (mode < 2) {
     params.set("matchId", match);
     params.set("stepMs", step);
+    params.set("cell", unit);
     if (phase) params.set("phase", phase);
     if (team) params.set("historicalTeam", team);
   }
@@ -453,8 +464,27 @@ export function Tracks({
                       rate(e.target.value);
                     }}
                   >
-                    <option value="1000">1 second</option>
-                    <option value="500">500 ms</option>
+                    {intervals.map((n) => (
+                      <option key={n} value={n}>
+                        {n} ms
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Grid resolution
+                  <select
+                    value={unit}
+                    onChange={(e) => {
+                      seek("");
+                      resize(e.target.value);
+                    }}
+                  >
+                    {resolutions.map((n) => (
+                      <option key={n} value={n}>
+                        {n} units
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label>
@@ -466,7 +496,7 @@ export function Tracks({
                       limit(e.target.value);
                     }}
                   >
-                    <option value="">All phases</option>
+                    <option value="">Live exposure · exclude buy</option>
                     {["Freeze", "Active", "Post-plant", "Unknown"].map((p) => (
                       <option key={p}>{p}</option>
                     ))}
@@ -518,11 +548,12 @@ export function Tracks({
                       name={name}
                     />
                   )}
-                  {mode === 1 && !!summary.rawCells?.length && (
+                  {!!summary.rawCells?.length && (
                     <details>
                       <summary>
-                        Source grid · sample density by 200-unit cell
+                        Source grid · sample density by {unit}-unit cell
                       </summary>
+                      <SourceGrid cells={summary.rawCells} size={+unit} />
                       <p>
                         Uncalibrated coordinates. Lower bounds X and Y. Share of
                         sample time · {bands.join(" / ")}. Empty player-time
@@ -543,7 +574,9 @@ export function Tracks({
                               aria-hidden="true"
                             />{" "}
                             X {r.x} Y {r.y} · {r.seconds.toFixed(3)} s ·{" "}
-                            {(100 * r.fraction).toFixed(2)}%
+                            {(100 * r.fraction).toFixed(2)}% ·{" "}
+                            {(r.reconstructed ?? 0).toFixed(3)} s with
+                            reconstructed alive state
                           </li>
                         ))}
                       </ol>
@@ -603,6 +636,7 @@ export function Tracks({
                         <>
                           {" "}
                           · {r.phase} · X {r.xy[0]} Y {r.xy[1]}{" "}
+                          {r.lifeSupport && " · " + lifeLabel(r.lifeSupport[0])}
                           {r.break && " · " + r.break}
                         </>
                       ) : (

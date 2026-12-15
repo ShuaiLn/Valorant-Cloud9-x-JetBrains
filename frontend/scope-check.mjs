@@ -130,6 +130,8 @@ try {
             Object.assign(window.audit, {
               cells: g.cellCount,
               points: g.sampleCount,
+              contributions: g.count,
+              reconstructed: g.reconstructed,
               requested: g.requested,
               observed: g.observed,
             });
@@ -225,6 +227,8 @@ try {
   await panel.getByText("Replay", { exact: true }).click();
   const lanes = panel.getByRole("region", { name: "Replay participants" });
   await expect(lanes.locator("tbody tr")).toHaveCount(10, { timeout: 60000 });
+  await panel.getByLabel("Replay position layer").selectOption("living");
+  await panel.getByLabel("Replay position layer").selectOption("all");
   result.openMs = Math.round(performance.now() - start);
   const map = panel.getByRole("combobox", { name: "Device map" });
   const id = await map
@@ -264,8 +268,44 @@ try {
   });
   await choose.selectOption({ index: 1 });
   await expect(panel.getByText(/1215.33 s eligible/)).toBeVisible();
-  await panel.getByText("Zoom in").click();
-  await panel.getByLabel("Smooth within cells").check();
+  const heat = panel.getByRole("region", { name: "Position heatmap" });
+  const control = (name) => heat.getByRole("combobox", { name, exact: true });
+  const read = async () => {
+    await expect(heat.locator("canvas").first()).toBeVisible();
+    return page.evaluate(() => ({ ...window.audit }));
+  };
+  const observed = await read();
+  await heat.getByText(/Gaps in sampled time/).click();
+  await expect(heat.getByRole("region", { name: "Empty sampling windows" })
+    .locator("tbody tr").first()).toBeVisible();
+  await control("Visualization").selectOption("kde");
+  await heat.getByLabel(/Smoothing radius/).press("ArrowRight");
+  await heat.getByLabel(/Opacity/).press("ArrowLeft");
+  await control("Intensity scaling").selectOption("Logarithmic");
+  const styled = await read();
+  if (
+    styled.observed !== observed.observed ||
+    styled.points !== observed.points ||
+    styled.cells !== observed.cells
+  )
+    throw Error("Styling changed support");
+  await control("Grid resolution").selectOption("100");
+  if ((await read()).observed !== observed.observed)
+    throw Error("Grid changed sampled time");
+  await control("Sampling interval").selectOption("250");
+  await read();
+  await control("Sampling interval").selectOption("500");
+  await control("Grid resolution").selectOption("200");
+  await heat.getByLabel("Exclude buy phase").uncheck();
+  if ((await read()).requested <= observed.requested)
+    throw Error("Missing freeze time");
+  await heat.getByLabel("Exclude buy phase").check();
+  await control("Heatmap metric").selectOption("observations");
+  const all = await read();
+  if (all.observed !== 0 || all.points < observed.points)
+    throw Error("All-state coverage");
+  await control("Heatmap metric").selectOption("exposure");
+  await heat.getByText("Zoom in").click();
   await panel.locator("canvas").press("ArrowRight");
   await panel.getByText(/Ordered position samples/).click();
   await expect(
@@ -323,6 +363,17 @@ try {
   await expect(panel.getByRole("combobox", { name: "Device map" })).toHaveValue(
     id,
   );
+  stage = "shared heatmaps";
+  for (const target of ["team", "player", "opponent", "tactical/heatmaps"]) {
+    await page.evaluate((route) => (location.hash = route), target);
+    await expect(heat.locator("canvas").first()).toBeVisible();
+    await control("Heatmap metric").selectOption("kills");
+    await read();
+    await control("Heatmap metric").selectOption("deaths");
+    await read();
+    await control("Heatmap metric").selectOption("exposure");
+    await read();
+  }
   stage = "scouting";
   await panel.getByText("Analyze opened series").click();
   await expect(
@@ -365,6 +416,10 @@ try {
   });
   stage = "combine";
   await page.evaluate(() => (location.hash = "tactical/heatmaps"));
+  await control("Compare with").selectOption({ index: 1 });
+  await control("Comparison series and map").selectOption({ index: 1 });
+  await control("Comparison round side").selectOption("defender");
+  await expect(heat.locator("canvas")).toHaveCount(2);
   await panel.getByLabel(/Combine indexed/).check();
   await page.waitForFunction(() => window.audit.multi === 2);
   await panel

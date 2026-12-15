@@ -3,6 +3,8 @@ import { Lifecycle } from "./Lifecycle";
 import { get } from "./api";
 import { Feedback } from "./Access";
 import { Table } from "./Shell";
+import { SourceGrid } from "./Heatmap";
+import { resolutions } from "./device-tactics";
 
 type Group = {
   player: string;
@@ -76,14 +78,25 @@ type Grid = {
 };
 function Heatmap({ grid }: { grid: Grid }) {
   const [cell, select] = useState(0);
+  const [open, show] = useState(false);
   const current = grid.cells[cell] ?? grid.cells[0];
   return (
-    <details>
+    <details onToggle={(e) => show(e.currentTarget.open)}>
       <summary>
         {grid.label} · {grid.sample} observations · {grid.missing} unknown
       </summary>
       {current ? (
         <>
+          {open && (
+            <SourceGrid
+              size={grid.unit}
+              cells={grid.cells.map((c) => ({
+                x: c.x,
+                y: c.y,
+                fraction: c.share,
+              }))}
+            />
+          )}
           <p>
             Source coordinate cells · {grid.unit} units. Color shows share of
             observations, from under 1% to at least 25%. Select a cell to see
@@ -182,6 +195,7 @@ export function Profiles({
     [error, fail] = useState(false),
     [focus, choose] = useState("");
   const casts = kind === "utility";
+  const [unit, resize] = useState("200");
   const q = new URLSearchParams({
     ...filters,
     scopeId: scope,
@@ -196,7 +210,9 @@ export function Profiles({
     "/" +
     kind +
     "?" +
-    q.toString().replaceAll("+", "%20");
+    q.toString().replaceAll("+", "%20") +
+    "&cell=" +
+    unit;
   useEffect(() => {
     const ac = new AbortController();
     fail(false);
@@ -366,6 +382,22 @@ export function Profiles({
                 Observation density ·{" "}
                 {casts ? "selected abilities" : "equipment states"}
               </h4>
+              <label>
+                Grid resolution
+                <select
+                  value={unit}
+                  onChange={(e) => {
+                    seek("");
+                    resize(e.target.value);
+                  }}
+                >
+                  {resolutions.map((n) => (
+                    <option value={n} key={n}>
+                      {n} units
+                    </option>
+                  ))}
+                </select>
+              </label>
               {summary.grids.map((grid) => (
                 <Heatmap key={grid.label} grid={grid} />
               ))}

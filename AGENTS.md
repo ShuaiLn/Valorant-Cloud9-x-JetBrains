@@ -267,3 +267,7 @@ Use scripts.scope_checkpoint for this tree. Follow the [integration record](docs
 ### Production authentication maintenance · 2026-12-14
 
 Use the [targeted authentication checks](tests/test_production_auth.py) for this change. Keep the S2 checkpoint tied to its archived bytes. The owner handles GitHub pushes and Production deployments. Preserve Preview protection and all phase boundaries.
+
+### Heatmap and replay maintenance · 2026-12-14
+
+Use the [local heatmap and replay checks](docs/heatmap-evidence.md) on the authorized device or private cache. Keep original life stamps, reconstructed support, reported cells and visual smoothing distinct. Verify any future map registration against the historical evidence and rights requirements. Preserve prior checkpoints, release holds and the Phase 5 boundary. No push or deployment.

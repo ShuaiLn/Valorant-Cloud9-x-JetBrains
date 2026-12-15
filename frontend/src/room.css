@@ -1009,3 +1009,15 @@ td[data-time]:is(:hover, :focus)::after {
 .scroll tr[aria-selected=true] {outline:2px solid var(--focus);outline-offset:-2px}
 .panel select {min-width:0;max-width:100%}
 .scopebar {overflow-wrap:anywhere}
+.heat {min-width:0; overflow-wrap:anywhere; margin-block:1rem}
+.heat .fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:.75rem; margin:.8rem 0}
+.heat input[type=range] {padding-inline:0; width:100%; margin:0}
+.heat fieldset {min-inline-size:0; border:1px solid var(--line);border-radius:var(--radius)}
+.heat .heat-tools {display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-block:.55rem}
+.heat .heat-stats {display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.heat-stats div {padding:.75rem;color:var(--color-text-secondary);background:var(--color-page);font-size:.9rem}
+.heat-stats strong {display:block;color:var(--color-text-primary);font-size:1.4rem}
+.heat .density canvas {aspect-ratio:1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:10% 10%}
+.heat .scroll {max-height:25rem}
+.heat summary {padding-block:.55rem;cursor:pointer}
+.heat .pair article {min-width:0}
