@@ -88,7 +88,25 @@ def marker(lane: dict, at, rows) -> list | None:
     return None
 
 
-def build(rows, actions):
+def camera(points, bounds):
+    """Same distinct-location outer fence as spatial.framing, for native pages."""
+    if not points:
+        return None
+    k = len(points) // 10
+    if not k:
+        return {"fit": bounds, "full": bounds, "outside": 0}
+    axes = [sorted(values) for values in zip(*points)]
+    margin = 2 * max(1, *(axis[-1 - k] - axis[k] for axis in axes))
+    core = [
+        p
+        for p in points
+        if all(axis[k] - margin <= v <= axis[-1 - k] + margin for axis, v in zip(axes, p))
+    ]
+    fit = [[op(axis) for axis in zip(*core)] for op in (min, max)]
+    return {"fit": fit, "full": bounds, "outside": len(points) - len(core)}
+
+
+def build(rows, actions, *, framing=False):
     events = frames.events(rows)
     chronology = {row["causalIndex"]: row for row in events}
     ledger = timeline.reduce_round(rows, actions or {})
@@ -99,6 +117,7 @@ def build(rows, actions):
     last = None
     low: list[float | None] = [None, None]
     high: list[float | None] = [None, None]
+    points = set()
     for i, f in enumerate(rows):
         if f[9] or f[10] or i and rows[i - 1][10]:
             state.clear()
@@ -127,15 +146,19 @@ def build(rows, actions):
             fields["possession"] = marker(lane, at, rows)
             position = fields["position"]
             if position and position[2] == "Exact":
+                if framing:
+                    points.add(tuple(position[0]))
                 for axis, x in enumerate(position[0]):
                     a, b = low[axis], high[axis]
                     low[axis] = x if a is None else min(a, x)
                     high[axis] = x if b is None else max(b, x)
             lanes[pid] = fields
         entry["lanes"] = lanes
+    bounds = [low, high] if low[0] is not None else None
     return {
         "events": events,
-        "bounds": [low, high] if low[0] is not None else None,
+        "bounds": bounds,
+        **({"frame": camera(points, bounds)} if framing else {}),
         "hasFacts": actions is not None,
     }
 

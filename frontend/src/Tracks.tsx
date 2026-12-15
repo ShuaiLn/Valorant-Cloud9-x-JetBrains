@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { get } from "./api";
 import { Feedback } from "./Access";
-import { SourceGrid } from "./Heatmap";
+import { Reference, SourceGrid, usePlane } from "./Heatmap";
+import type { SpatialMap } from "./heat-plane";
 import { resolutions, intervals, lifeLabel } from "./device-tactics";
 
 type Point = [number, number];
@@ -75,7 +76,27 @@ const modes = ["movement", "heatmaps", "combat", "spike"] as const;
 const labels = ["Movement", "Heatmap", "Combat events", "Spike timeline"];
 const bands = ["<1%", "1–<5%", "5–<10%", "10–<25%", "≥25%"];
 
-function Density({ cells, rows }: { cells: Cell[]; rows: Observation[] }) {
+function Density({
+  cells,
+  rows,
+  spatial,
+}: {
+  cells: Cell[];
+  rows: Observation[];
+  spatial?: SpatialMap;
+}) {
+  // Already normalized cells require their own verified registration.
+  // Only the raw source grid above can opt in to an approximate projection.
+  const { info, layer } = usePlane(spatial);
+  const art =
+    info?.basis &&
+    layer.art &&
+    cells.every((c) =>
+      [c.x, c.y].every((v) => Number.isInteger(v) && v >= 0 && v < 20),
+    ) &&
+    rows.every((r) => !r.point || r.point.every((v) => v >= 0 && v <= 1))
+      ? layer.art
+      : undefined;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [layers, set] = useState([true, true, true, true, true, true]);
   const [scale, zoom] = useState(1);
@@ -98,6 +119,7 @@ function Density({ cells, rows }: { cells: Cell[]; rows: Observation[] }) {
       ctx.fillRect(0, 0, size, size);
       const span = size * scale;
       ctx.translate(size * (0.5 + x) - span / 2, size * (0.5 + y) - span / 2);
+      if (art) ctx.drawImage(art, 0, 0, span, span);
       if (layers[0]) {
         for (const cell of cells) {
           const i = [0.01, 0.05, 0.1, 0.25].filter(
@@ -160,9 +182,12 @@ function Density({ cells, rows }: { cells: Cell[]; rows: Observation[] }) {
       ro.disconnect();
       mo.disconnect();
     };
-  }, [cells, rows, layers, scale, x, y]);
+  }, [cells, rows, layers, scale, x, y, art]);
   return (
     <section aria-label="Calibrated density">
+      {art && spatial && info && (
+        <Reference map={spatial} info={info} layer={layer} fits />
+      )}
       <p>
         Share of mapped sample time · {bands.join(" / ")}. Dashed associations
         connect observations only within a segment. Empty cells have no
@@ -344,12 +369,14 @@ function CoverageStrip({
   );
 }
 export function Tracks({
+  spatial,
   scopeId,
   filters,
   mapId,
   roundId,
   players,
 }: {
+  spatial?: SpatialMap;
   scopeId: string;
   filters: Record<string, string>;
   mapId: string;
@@ -553,9 +580,13 @@ export function Tracks({
                       <summary>
                         Source grid · sample density by {unit}-unit cell
                       </summary>
-                      <SourceGrid cells={summary.rawCells} size={+unit} />
+                      <SourceGrid
+                        cells={summary.rawCells}
+                        size={+unit}
+                        map={spatial}
+                      />
                       <p>
-                        Uncalibrated coordinates. Lower bounds X and Y. Share of
+                        Source coordinates. Lower bounds X and Y. Share of
                         sample time · {bands.join(" / ")}. Empty player-time
                         bins {summary.emptyBins ?? "unknown"}.
                       </p>
@@ -596,6 +627,7 @@ export function Tracks({
                   )}
                   {!!summary.mappedSeconds && (
                     <Density
+                      spatial={spatial}
                       cells={summary.cells}
                       rows={mode === 0 ? data.records : []}
                     />

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   CELL,
   STEP,
@@ -16,7 +16,13 @@ import { type Game } from "./device-scope";
 import {
   catalog,
   referenceFor,
-  verifiedArt,
+  overlayArt,
+  deviceMap,
+  type MapReference,
+  mapArt,
+  project,
+  residuals,
+  type SpatialMap,
   fits,
   layout,
   gaussian,
@@ -36,6 +42,7 @@ const pct = (n: number, total: number) =>
 type View = { z: number; x: number; y: number };
 const initial = { z: 1, x: 0, y: 0 };
 type Style = {
+  full: boolean;
   smooth: boolean;
   radius: number;
   opacity: number;
@@ -119,6 +126,7 @@ function Density({
       ctx.globalAlpha = style.opacity / 100;
       if (image) ctx.drawImage(image, 0, 0, 1000, 1000);
       for (const { l, t, w, h, s, kind } of boxes) {
+        if (![l, t, w, h].every(Number.isFinite)) continue;
         if (!image) {
           const f = intensity(s, peak, style.scale);
           ctx.fillStyle = color(Math.round(f * 10) / 10);
@@ -152,6 +160,7 @@ function Density({
           point: [x, y],
           kind,
         } of symbols) {
+          if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
           const r = (kind === "Plant" ? 8 : 5) / view.z;
           ctx.lineWidth = 2 / view.z;
           ctx.strokeStyle = ink;
@@ -212,6 +221,16 @@ function Density({
   };
   return (
     <figure className="density">
+      {plan.outside > 0 && (
+        <p role="status">
+          {plan.outside}{" "}
+          {plan.outside === 1
+            ? "cell or reference point"
+            : "cells or reference points"}{" "}
+          outside the fitted view. Use Full XY extent to see all. Evidence
+          totals include every displayed and off-screen cell.
+        </p>
+      )}
       <canvas
         ref={canvas}
         width="1000"
@@ -286,87 +305,266 @@ function Density({
   );
 }
 
-export function useArt(ref?: ReturnType<typeof referenceFor>) {
-  const [loaded, set] = useState<{
-    icon: string;
-    sha: string;
-    bitmap: ImageBitmap;
-  }>();
+// Keep the opt-in local to this view and reviewed map/patch. It never
+// changes the analytical query or survives withdrawal of the reference.
+function useOverlay(info?: MapReference, patch?: string) {
+  const [choice, select] = useState("");
+  const key = info?.approximate
+    ? [info.icon, info.version, patch, info.approximate.sha256].join("|")
+    : "";
+  useEffect(() => {
+    select("");
+  }, [key]);
+  const opted = !!key && key === choice;
+  const ref = info?.basis || opted ? info : undefined;
+  const [loaded, set] = useState<{ ref: MapReference; bitmap?: ImageBitmap }>();
   useEffect(() => {
     let disposed = false,
       bitmap: ImageBitmap | undefined;
     set(undefined);
     if (!ref) return;
-    const basis = ref.basis;
-    if (!basis) return;
-    void verifiedArt(ref)
+    void overlayArt(ref, opted)
       .then((b) => {
         if (disposed) {
           b.close();
           return;
         }
         bitmap = b;
-        set({ icon: ref.icon, sha: basis.sha256, bitmap: b });
+        set({ ref, bitmap: b });
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!disposed) set({ ref });
+      });
     return () => {
       disposed = true;
       bitmap?.close();
     };
-  }, [ref]);
-  return ref && loaded?.icon === ref.icon && loaded.sha === ref.basis?.sha256
-    ? loaded.bitmap
-    : undefined;
+  }, [ref, opted]);
+  const result = loaded?.ref === ref ? loaded : undefined;
+  return {
+    art: result?.bitmap,
+    failed: !!result && !result.bitmap,
+    opted,
+    toggle: () => select(opted ? "" : key),
+  };
 }
-function Reference({
+export function useCatalog(enabled = true) {
+  const [data, set] = useState<Catalog>();
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    void catalog()
+      .then((c) => {
+        if (active) set(c);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [enabled]);
+  return data;
+}
+export function usePlane(map?: SpatialMap) {
+  const data = useCatalog(Boolean(map));
+  const info = useMemo(
+    () => map && referenceFor(map, data),
+    [
+      map?.name,
+      map?.patch,
+      map?.revision,
+      map?.source,
+      map?.quality?.patchVerified,
+      data,
+    ],
+  );
+  const layer = useOverlay(info, map?.patch);
+  return { info, layer, data };
+}
+
+function CatalogMap({ info }: { info: ReturnType<typeof referenceFor> }) {
+  const [open, set] = useState(false),
+    [failed, fail] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const a = info.atlas!;
+  const places = (a.callouts ?? []).flatMap((c) => {
+    const p = c?.location && project(a, c.location.x, c.location.y);
+    return p
+      ? [
+          {
+            p,
+            name: [c.superRegionName, c.regionName].filter(Boolean).join(" "),
+          },
+        ]
+      : [];
+  });
+  const [index, choose] = useState(0);
+  const current = places[index];
+  const [bitmap, loaded] = useState<ImageBitmap>();
+  useEffect(() => {
+    if (!open || bitmap) return;
+    let active = true;
+    void mapArt(info.icon)
+      .then((bitmap) => {
+        if (active) loaded(bitmap);
+        else bitmap.close();
+      })
+      .catch(() => {
+        if (active) fail(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [info.icon, open, bitmap]);
+  useEffect(() => {
+    if (!bitmap) return;
+    return () => bitmap.close();
+  }, [bitmap]);
+  useEffect(() => {
+    const ctx = canvas.current?.getContext("2d");
+    if (!bitmap || !ctx) return;
+    ctx.clearRect(0, 0, 1000, 1000);
+    ctx.drawImage(bitmap, 0, 0, 1000, 1000);
+    if (current) {
+      ctx.beginPath();
+      ctx.arc(1000 * current.p[0], 1000 * current.p[1], 14, 0, Math.PI * 2);
+      ctx.strokeStyle = "#111a29";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.strokeStyle = "#ffea61";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+  }, [bitmap, index]);
+  return (
+    <details onToggle={(e) => set(e.currentTarget.open)}>
+      <summary>
+        Separate {a.displayName} reference · Valorant-API {info.version}
+      </summary>
+      <p>
+        Current catalog only · +Y right, −X down. No historical positions on
+        this reference.
+      </p>
+      {open && <Attribution />}
+      {failed ? (
+        <small>Map artwork unavailable.</small>
+      ) : (
+        <>
+          {current && (
+            <label>
+              Catalog callout
+              <select value={index} onChange={(e) => choose(+e.target.value)}>
+                {places.map((v, i) => (
+                  <option value={i} key={i}>
+                    {v.name || "Landmark " + (i + 1)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <canvas
+            className="atlas"
+            ref={canvas}
+            width={1000}
+            height={1000}
+            role="img"
+            aria-label={
+              a.displayName +
+              " catalog minimap · " +
+              (current?.name ?? "Reference only")
+            }
+          />
+        </>
+      )}
+    </details>
+  );
+}
+function Attribution() {
+  return (
+    <small>
+      Match Room uses Riot Games assets via Valorant-API under Riot’s{" "}
+      <a
+        href="https://www.riotgames.com/en/legal"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Legal Jibber Jabber
+      </a>{" "}
+      policy. Riot Games does not endorse or sponsor this project.
+    </small>
+  );
+}
+export function Reference({
   info,
   map,
-  overlay,
+  layer,
+  fits,
 }: {
-  info: ReturnType<typeof referenceFor>;
-  map: Game;
-  overlay: boolean;
+  info: MapReference;
+  map: SpatialMap;
+  layer: ReturnType<typeof useOverlay>;
+  fits: boolean;
 }) {
-  const [failed, fail] = useState(false);
-  if (overlay)
+  const uncertainty = useId();
+  const active = !!layer.art && fits;
+  if (active && info.basis) {
+    const err = residuals(info.atlas!, info.basis)!;
     return (
       <p>
-        Verified historical overlay · {info.version} · {info.basis?.floor} ·{" "}
-        {info.basis?.controls.length} anchors and {info.basis?.holdouts.length}{" "}
-        holdouts.
+        <strong>Verified Overlay</strong> · {map.name} {map.patch} ·
+        Valorant-API {info.version} · {info.basis.floor} ·{" "}
+        {info.basis.controls.length} anchors and {info.basis.holdouts.length}{" "}
+        holdouts. Maximum normalized error{" "}
+        {Math.max(err.forward, err.inverse).toExponential(2)}.{" "}
+        {info.basis.evidence} <Attribution />
       </p>
     );
+  }
   return (
     <>
-      <p>
-        <strong>Raw XY · X right, Y up</strong> · {map.name} {map.patch}.{" "}
-        {info.basis
-          ? "Artwork or extent check pending or unavailable."
-          : !map.quality?.patchVerified
-            ? "Historical patch unverified."
-            : info.version &&
-                info.version.split(".").slice(0, 2).join(".") !== map.patch
-              ? "Catalog patch differs. Historical alignment unavailable."
-              : "No verified historical floor and independent control pairs."}
-      </p>
-      {info.icon && !failed ? (
-        <details>
-          <summary>
-            Separate {map.name} reference · Valorant-API {info.version}
-          </summary>
-          <p>
-            Current catalog · +Y right, −X down. Layout compatibility is
-            unverified.
-          </p>
-          <img
-            src={info.icon}
-            alt={map.name + " catalog minimap"}
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            className="atlas"
-            onError={() => fail(true)}
-          />
-        </details>
+      <div className="map-mode">
+        <p role="status">
+          <strong>
+            {active ? "Approximate Overlay" : "Raw XY · X right, Y up"}
+          </strong>
+          {" · "}
+          {map.name} {map.patch}.{" "}
+          {info.approximate || info.basis
+            ? !fits
+              ? "Incomplete or out-of-bounds data."
+              : layer.failed
+                ? "Could not verify the catalog geometry or image."
+                : active
+                  ? "+Y right, −X down."
+                  : layer.opted || info.basis
+                    ? "Checking artwork…"
+                    : ""
+            : info.reason}
+        </p>
+        {info.approximate && (
+          <>
+            <label>
+              <input
+                type="checkbox"
+                aria-describedby={uncertainty}
+                checked={layer.opted}
+                disabled={!fits && !layer.opted}
+                onChange={layer.toggle}
+              />
+              Show Approximate Overlay
+            </label>
+            <small id={uncertainty}>
+              Round starts favor the catalog axes and scale. Plant samples fall
+              within the image. Valorant-API {info.version} artwork may differ
+              from patch {map.patch}. Alignment error and floors are unknown.
+              Visual context only. Excluded from precise analysis, floor
+              analysis and prediction.
+            </small>
+            {active && <Attribution />}
+          </>
+        )}
+      </div>
+      {info.icon ? (
+        <CatalogMap key={info.icon} info={info} />
       ) : (
         <small>Map artwork unavailable.</small>
       )}
@@ -374,6 +572,7 @@ function Reference({
   );
 }
 const defaults: Style = {
+  full: false,
   smooth: false,
   radius: 3,
   opacity: 85,
@@ -454,6 +653,15 @@ function Appearance({
           Zoom out
         </button>
         <button onClick={() => move(initial)}>Reset view</button>
+        <button
+          aria-pressed={style.full}
+          onClick={() => {
+            move(initial);
+            update({ ...style, full: !style.full });
+          }}
+        >
+          Full XY extent
+        </button>
         <small>{view.z.toFixed(1)}× · Drag or use arrow keys</small>
       </div>
       <p>
@@ -468,7 +676,9 @@ function Appearance({
 export function SourceGrid({
   cells,
   size,
+  map,
 }: {
+  map?: SpatialMap;
   cells: {
     x: number;
     y: number;
@@ -481,6 +691,8 @@ export function SourceGrid({
   const [style, update] = useState(defaults),
     [view, move] = useState(initial),
     [selected, select] = useState(-1);
+  const { info, layer } = usePlane(map);
+  const { art } = layer;
   const plan = useMemo(() => {
     const group = {
       density: cells
@@ -493,21 +705,42 @@ export function SourceGrid({
         ]),
       landmarks: [],
     };
-    const plane = layout(group, [group], size);
+    const valid = !!(
+      info?.atlas &&
+      cells.length &&
+      cells.length === group.density.length &&
+      fits(info.atlas, group, size)
+    );
+    const overlay = !!art && valid;
+    const plane = layout(
+      group,
+      [group],
+      size,
+      overlay ? info?.atlas : undefined,
+      style.full,
+    );
     return {
+      overlay,
+      valid,
       ...plane,
       field: style.smooth ? gaussian(plane.boxes, style.radius) : undefined,
     };
-  }, [cells, size, style.smooth, style.radius]);
+  }, [cells, size, style.smooth, style.radius, style.full, art, info]);
   const peak = plan.field?.peak ?? Math.max(0, ...plan.boxes.map((b) => b.s));
   return (
     <section className="heat" aria-label="Source density">
       <Appearance {...{ style, update, view, move, size }} />
+      {map && info ? (
+        <Reference map={map} info={info} layer={layer} fits={plan.valid} />
+      ) : (
+        <p>Raw XY · X right, Y up. Historical geometry and floor unverified.</p>
+      )}
       <p>
-        Source XY · X right, Y up. Dots mark direct contributions. Slashes mark
-        reconstructed alive support. Historical geometry and floor unverified.
+        Dots mark direct contributions. Slashes mark reconstructed alive
+        support.
       </p>
       <Density
+        art={plan.overlay ? art : undefined}
         {...{ style, view, move, peak, plan, selected }}
         inspect={select}
       />
@@ -555,8 +788,8 @@ export function Heatmap({
     [message, tell] = useState(""),
     [view, move] = useState(initial),
     [style, update] = useState(defaults);
-  const [reference, load] = useState<Catalog>(),
-    [enabled, enable] = useState(false);
+  const [enabled, enable] = useState(false);
+  const reference = useCatalog(enabled);
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
     const parent = root.current?.closest("details");
@@ -568,18 +801,6 @@ export function Heatmap({
     parent.addEventListener("toggle", toggle);
     return () => parent.removeEventListener("toggle", toggle);
   }, []);
-  useEffect(() => {
-    if (!enabled) return;
-    let valid = true;
-    catalog()
-      .then((c) => {
-        if (valid) load(c);
-      })
-      .catch(() => {});
-    return () => {
-      valid = false;
-    };
-  }, [enabled]);
   useEffect(() => {
     if (!enabled || !d.client) return;
     const ac = new AbortController();
@@ -627,9 +848,10 @@ export function Heatmap({
       .map((m) => ({ sid: id, map: m })),
   );
   const peer = filter.compare ? filter.against?.focus : undefined;
-  const other =
-    indexed.find((x) => x.sid === peer?.sid && x.map.mapId === peer.mapId)
-      ?.map ?? map;
+  const comparison = indexed.find(
+    (x) => x.sid === peer?.sid && x.map.mapId === peer.mapId,
+  );
+  const other = comparison?.map ?? map;
   const compatible = indexed.filter(
     (x) =>
       x.map.quality?.patchVerified &&
@@ -640,47 +862,56 @@ export function Heatmap({
   const right = filter.all ? maps : [other];
   const people = [...maps, ...right].flatMap((m) => m.participants);
   const names = new Map(people.map((p) => [p.teamId, p.team]));
-  const leftInfo = useMemo(
-    () => referenceFor(map, reference),
-    [map, reference],
-  );
-  const rightInfo = useMemo(
-    () => (other === map ? leftInfo : referenceFor(other, reference)),
-    [other, map, leftInfo, reference],
-  );
-  const leftArt = useArt(leftInfo),
-    rightArt = useArt(rightInfo === leftInfo ? undefined : rightInfo);
   const consistent =
     map === other ||
     (map.name === other.name &&
       map.patch === other.patch &&
       !!map.quality?.patchVerified &&
       !!other.quality?.patchVerified);
+  const leftInfo = useMemo(
+    () => referenceFor(deviceMap(map), reference),
+    [map, reference],
+  );
+  const rightInfo = useMemo(
+    () => (consistent ? leftInfo : referenceFor(deviceMap(other), reference)),
+    [other, consistent, leftInfo, reference],
+  );
+  const leftLayer = useOverlay(leftInfo, map.patch);
+  const rightLayer = useOverlay(
+    consistent ? undefined : rightInfo,
+    other.patch,
+  );
+  const leftArt = leftLayer.art,
+    rightArt = rightLayer.art;
   const charts = useMemo(() => {
     if (!data) return [];
     const panels = data.groups.map((group, i) => {
       const info = i ? rightInfo : leftInfo,
-        bitmap = i && rightInfo !== leftInfo ? rightArt : leftArt;
-      const show =
-        bitmap &&
+        bitmap = i && !consistent ? rightArt : leftArt;
+      const valid = !!(
         info.atlas &&
-        (!consistent ||
-          data.groups.length === 1 ||
-          (leftArt && (leftInfo === rightInfo || rightArt))) &&
-        (consistent ? data.groups : [group]).every((g) =>
-          fits(info.atlas!, g, size),
-        );
+        (!peer || comparison) &&
+        (consistent ? data.groups : [group]).every(
+          (g) =>
+            g.cellCount === g.density.length &&
+            (!style.context || g.contextCount === g.landmarks.length) &&
+            fits(info.atlas!, g, size),
+        )
+      );
+      const show = bitmap && valid;
       const plane = layout(
         group,
         consistent ? data.groups : [group],
         size,
         show ? info.atlas : undefined,
+        style.full,
       );
       const field = style.smooth
         ? gaussian(plane.boxes, style.radius)
         : undefined;
       return {
         info,
+        valid,
         art: show ? bitmap : undefined,
         plan: { ...plane, field },
         maximum: field?.peak ?? Math.max(0, ...plane.boxes.map((b) => b.s)),
@@ -695,6 +926,9 @@ export function Heatmap({
     rightArt,
     size,
     consistent,
+    !!comparison,
+    style.context,
+    style.full,
     style.smooth,
     style.radius,
   ]);
@@ -1056,7 +1290,10 @@ export function Heatmap({
         </p>
       )}
       <p role="status">{message}</p>
-      {data && !message && (
+      {peer && !comparison && (
+        <p>Comparison no longer indexed. Choose a retained series.</p>
+      )}
+      {data && !message && (!peer || comparison) && (
         <>
           <div className={data.groups.length > 1 ? "pair" : ""}>
             {data.groups.map((g, i) => {
@@ -1107,7 +1344,8 @@ export function Heatmap({
                     key={m.mapId}
                     info={chart.info}
                     map={m}
-                    overlay={!!chart.art}
+                    layer={i && !consistent ? rightLayer : leftLayer}
+                    fits={chart.valid}
                   />
                   <Density
                     plan={chart.plan}

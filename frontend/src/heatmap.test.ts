@@ -263,7 +263,8 @@ test("registration requires matching source, confirmed patch, landmarks, signed 
     ],
     holdouts: [[100, 100, 0.6, 0.4]],
   };
-  expect(referenceFor(map, catalog, [proof]).basis).toBe(proof);
+  const confirmed = { ...map, source: proof.source, revision: proof.revision };
+  expect(referenceFor(confirmed, catalog, [proof]).basis).toBe(proof);
   for (const bad of [
     { floor: "" },
     { holdouts: [] },
@@ -271,7 +272,7 @@ test("registration requires matching source, confirmed patch, landmarks, signed 
     { holdouts: [[100, 100, 0.6, 0.5]] as Registration["holdouts"] },
   ])
     expect(
-      referenceFor(map, catalog, [{ ...proof, ...bad }]).basis,
+      referenceFor(confirmed, catalog, [{ ...proof, ...bad }]).basis,
     ).toBeUndefined();
   expect(referenceFor(map, catalog).basis).toBeUndefined();
   const cells = { density: [[0, 0, 0.3, 0]], landmarks: [] };

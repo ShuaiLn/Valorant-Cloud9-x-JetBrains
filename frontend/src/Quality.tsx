@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Replay } from "./Replay";
+import type { Workspace } from "./Device";
+import { localMap } from "./heat-plane";
 import { Profiles } from "./Profiles";
 import { Tracks } from "./Tracks";
 import { Observations } from "./Observations";
@@ -71,10 +73,12 @@ const show = (v: number | null) =>
   v == null ? "Unknown" : v.toLocaleString("en-US");
 
 export function Quality({
+  workspace,
   scope,
   completed,
   topic,
 }: {
+  workspace?: Workspace;
   topic?: string;
   scope: Scope;
   completed?: number;
@@ -142,6 +146,7 @@ export function Quality({
       </div>
       {entry ? (
         <Inspect
+          workspace={workspace}
           key={[scope.id, team, module, entry.id].join("/")}
           scopeId={scope.id}
           filters={{ team, module, matchId: entry.id }}
@@ -156,11 +161,13 @@ export function Quality({
 }
 
 function Inspect({
+  workspace,
   scopeId,
   filters,
   completed,
   topic,
 }: {
+  workspace?: Workspace;
   topic?: string;
   scopeId: string;
   filters: Record<string, string>;
@@ -229,6 +236,10 @@ function Inspect({
   }, [report, inspect, params, scopeId]);
   const choices = base?.maps.find((m) => m.mapId === detail.mapId);
   const map = report?.maps[0];
+  const spatial =
+    map && report
+      ? localMap(workspace, filters.matchId, map, report.sourceVersions)
+      : undefined;
   return (
     <>
       <div className="record">
@@ -319,6 +330,7 @@ function Inspect({
               </p>
               {replay && map.rounds.length > 0 && (
                 <Replay
+                  game={spatial}
                   key={
                     "replay" + [endpoint, map.mapId, tick, completed].join("/")
                   }
@@ -335,6 +347,7 @@ function Inspect({
               {(topic === "Utility Analysis" ||
                 topic === "Operator Profiler") && (
                 <Profiles
+                  spatial={spatial}
                   key={[endpoint, map.mapId, tick, completed].join("/")}
                   scope={scopeId}
                   match={filters.matchId}
@@ -350,6 +363,7 @@ function Inspect({
                 />
               )}
               <Tracks
+                spatial={spatial}
                 key={
                   "tracks" + [endpoint, map.mapId, tick, completed].join("/")
                 }

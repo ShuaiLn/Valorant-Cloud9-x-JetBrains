@@ -257,11 +257,13 @@ export function Shell({ local }: { local: boolean }) {
         )}
         {route === "match" && local && selection.scope && (
           <LocalReview
+            workspace={d}
             key={selection.scope.id}
             matches={entries(selection.scope)
               .filter((m) => m.source === "GRID Starter")
               .map((m) => ({
                 id: m.id,
+                version: m.version,
                 date: m.date,
                 event: m.event ?? "",
                 label: m.names.join(" vs "),
@@ -280,6 +282,7 @@ export function Shell({ local }: { local: boolean }) {
           topic === "Death Analysis") &&
           (selection.scope ? (
             <Quality
+              workspace={d}
               key={route + selection.scope.id}
               scope={selection.scope}
               topic={topic}

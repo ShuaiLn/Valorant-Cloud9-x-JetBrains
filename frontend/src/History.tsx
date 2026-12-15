@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
 import { Replay } from "./Probe";
+import type { Workspace } from "./Device";
+import { localMap, type SpatialMap } from "./heat-plane";
 import { get } from "./api";
 type Team = { id: string; name: string; score: number };
-type Entry = { id: string; label: string; date: string; event: string };
+type Entry = {
+  id: string;
+  label: string;
+  date: string;
+  event: string;
+  version: string;
+};
 type Game = {
+  spatial?: SpatialMap;
   id: string;
   name: string;
   patch: string;
@@ -79,18 +88,17 @@ function Wait({ error, label }: { error?: string; label: string }) {
 }
 
 function Evidence({
-  sid,
+  data,
+  error,
   play,
   game,
 }: {
-  sid: string;
+  data?: Snapshot;
+  error?: string;
   play: Play;
   game: Game;
 }) {
   const [side, setSide] = useState<"before" | "after">("after");
-  const { data, error } = useData<Snapshot>(
-    `/kills/${sid}/${play.index}/snapshot`,
-  );
   if (!data) return <Wait error={error} label="Loading event evidence…" />;
   const first = game.teams[0].id;
   const people = [...data[side]].sort(
@@ -195,6 +203,10 @@ function Round({ sid, game, n }: { sid: string; game: Game; n: number }) {
     `/matches/${sid}/events?game=${game.id}&number=${n}`,
   );
   const [i, select] = useState(0);
+  const play = data?.events[i];
+  const snapshot = useData<Snapshot>(
+    play ? `/kills/${sid}/${play.index}/snapshot` : "",
+  );
   if (!data) return <Wait error={error} label="Reading round…" />;
   if (!data.events.length)
     return <p role="status">No eligible elimination events in this round.</p>;
@@ -221,9 +233,26 @@ function Round({ sid, game, n }: { sid: string; game: Game; n: number }) {
             ))}
           </div>
         </section>
-        <Evidence sid={sid} game={game} play={data.events[i]} />
+        <Evidence {...snapshot} game={game} play={data.events[i]} />
       </div>
-      <Replay key={i} sid={sid} index={data.events[i].index} />
+      <Replay
+        key={i}
+        sid={sid}
+        index={data.events[i].index}
+        map={game.spatial}
+        mapId={game.id}
+        participants={
+          snapshot.data?.key[4] === game.id
+            ? snapshot.data.after.map((p) => ({
+                id: p.id,
+                name: p.name,
+                teamId: p.team,
+                team: game.teams.find((t) => t.id === p.team)?.name,
+                agent: p.agent,
+              }))
+            : undefined
+        }
+      />
     </>
   );
 }
@@ -273,7 +302,15 @@ function MapDetail({ game, sid }: { game: Game; sid: string }) {
     </>
   );
 }
-function Match({ sid }: { sid: string }) {
+function Match({
+  sid,
+  version,
+  workspace,
+}: {
+  sid: string;
+  version: string;
+  workspace?: Workspace;
+}) {
   const { data, error } = useData<Report>("/matches/" + sid);
   const [map, set] = useState(0);
   if (!data)
@@ -300,7 +337,22 @@ function Match({ sid }: { sid: string }) {
         </nav>
       </header>
       {data.excluded > 0 && <p>{data.excluded} unverified maps excluded.</p>}
-      <MapDetail key={map} sid={sid} game={data.maps[map]} />
+      <MapDetail
+        key={map}
+        sid={sid}
+        game={{
+          ...data.maps[map],
+          spatial: localMap(
+            workspace,
+            sid,
+            { ...data.maps[map], mapId: data.maps[map].id },
+            [
+              "GRID Starter",
+              version.slice(0, 10) === data.source ? version : "",
+            ],
+          ),
+        }}
+      />
       <footer>
         GRID Starter · Historical series {sid} · Source {data.source} ·{" "}
         {data.date.slice(0, 10)}
@@ -308,7 +360,13 @@ function Match({ sid }: { sid: string }) {
     </>
   );
 }
-export function LocalReview({ matches }: { matches: Entry[] }) {
+export function LocalReview({
+  matches,
+  workspace,
+}: {
+  matches: Entry[];
+  workspace?: Workspace;
+}) {
   const [sid, set] = useState("");
   if (!matches.length) return null;
   return (
@@ -326,7 +384,12 @@ export function LocalReview({ matches }: { matches: Entry[] }) {
       </label>
       {sid && matches.some((m) => m.id === sid) && (
         <div className="review">
-          <Match key={sid} sid={sid} />
+          <Match
+            key={sid}
+            sid={sid}
+            workspace={workspace}
+            version={matches.find((m) => m.id === sid)!.version}
+          />
         </div>
       )}
     </section>

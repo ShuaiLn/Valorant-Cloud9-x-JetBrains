@@ -1,0 +1,511 @@
+import { useState, useMemo, useEffect, useRef } from "react";
+import { type usePlane, Reference } from "./Heatmap";
+import { portrait, project, type SpatialMap } from "./heat-plane";
+import { norm } from "./device-scope";
+import { lifeLabel } from "./device-tactics";
+import {
+  exactXY,
+  frameCamera,
+  inside,
+  placeLabels,
+  trail,
+  type Bounds,
+  type Point,
+  type SequenceFrame,
+  type framing,
+} from "./spatial";
+
+export type Person = {
+  id: string;
+  name?: string;
+  team?: string;
+  teamId?: string;
+  agent?: string;
+};
+export const initialCamera = {
+  zoom: 1,
+  full: false,
+  follow: "",
+  names: true,
+  seconds: 3,
+  layer: "all",
+};
+export type Camera = typeof initialCamera;
+
+function AgentIcon({ name, url }: { name: string; url?: string }) {
+  const [image, set] = useState<{ url: string; src: string }>();
+  useEffect(() => {
+    if (!url) return;
+    let active = true,
+      src = "";
+    void portrait(url)
+      .then((blob) => {
+        if (!active) return;
+        src = URL.createObjectURL(blob);
+        set({ url, src });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      if (src) URL.revokeObjectURL(src);
+    };
+  }, [url]);
+  return image && image.url === url ? (
+    <image
+      href={image.src}
+      x={-16}
+      y={-16}
+      width={32}
+      height={32}
+      onError={() => set(undefined)}
+    />
+  ) : (
+    <text
+      y={7}
+      textAnchor="middle"
+      fontWeight="bold"
+      fontSize={18}
+      fill="currentColor"
+    >
+      {name.slice(0, 2).toUpperCase() || "?"}
+    </text>
+  );
+}
+
+export function ReplayBoard({
+  map,
+  reference,
+  participants,
+  row,
+  history,
+  frame,
+  bounds,
+  camera,
+  update,
+  select,
+  selected,
+  legacy = false,
+  scope = "Round",
+}: {
+  map?: SpatialMap;
+  reference: ReturnType<typeof usePlane>;
+  participants: Person[];
+  row: SequenceFrame;
+  history: SequenceFrame[];
+  frame: ReturnType<typeof framing>;
+  bounds?: Bounds | null;
+  camera: Camera;
+  update: (c: Camera) => void;
+  select: (id: string) => void;
+  selected: string;
+  legacy?: boolean;
+  scope?: string;
+}) {
+  const { info, layer: overlay, data } = reference;
+  const { art } = overlay;
+  const backdrop = useRef<HTMLCanvasElement>(null);
+  const { layer, seconds, follow, names, zoom, full } = camera;
+  const set = (patch: Partial<Camera>) => update({ ...camera, ...patch });
+  const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
+  const allowed = (id: string) =>
+    layer === "all" ||
+    (!row.paused &&
+      row.order !== "Conflicting" &&
+      (layer === "exact" ? state(id) === 2 : state(id) > 0));
+  const teams = [
+    ...new Map(
+      participants
+        .filter((p) => p.teamId || p.team)
+        .map((p) => [p.teamId || p.team, p.team || p.teamId]),
+    ).entries(),
+  ];
+  const color = (team: number) =>
+    team === 0
+      ? "var(--series-one)"
+      : team === 1
+        ? "var(--series-two)"
+        : "var(--color-text-primary)";
+  const players = participants.flatMap((p) => {
+    const xy = allowed(p.id) && exactXY(row.lanes?.[p.id]?.position);
+    const team = teams.findIndex(([id]) => id === (p.teamId || p.team));
+    return xy ? [{ ...p, xy, teamIndex: team, ink: color(team) }] : [];
+  });
+  const fullBounds = bounds ?? frame?.full;
+  const atlas = info?.atlas;
+  const extent = legacy ? frame?.full : bounds;
+  const valid = !!(
+    atlas &&
+    extent?.length === 2 &&
+    extent[0][0] <= extent[1][0] &&
+    extent[0][1] <= extent[1][1] &&
+    extent.every(([x, y]) => project(atlas, x, y)) &&
+    players.every((p) => inside(p.xy, extent) && project(atlas, ...p.xy))
+  );
+  const plane = valid && art ? atlas : undefined;
+  const box = (!full && frame?.outside ? frame.fit : fullBounds) ?? [
+    [0, 0],
+    [1, 1],
+  ];
+  const raw = frameCamera(box);
+  const focus = players.find((p) => p.id === follow)?.xy;
+  const center = plane && focus ? project(plane, ...focus) : undefined;
+  const transform: Point = [
+    300 - 600 * zoom * (center?.[0] ?? 0.5),
+    300 - 600 * zoom * (center?.[1] ?? 0.5),
+  ];
+  function scale(xy: Point): Point | undefined {
+    if (plane) {
+      const uv = project(plane, ...xy);
+      if (!uv) return;
+      return [
+        transform[0] + 600 * zoom * uv[0],
+        transform[1] + 600 * zoom * uv[1],
+      ];
+    }
+    const [x, y] = raw.at(xy, focus);
+    return [300 + 500 * x * zoom, 300 + 500 * y * zoom];
+  }
+  const visible = (xy: Point) => {
+    const p = scale(xy);
+    return p &&
+      inside(p, [
+        [0, 0],
+        [600, 600],
+      ])
+      ? p
+      : undefined;
+  };
+  const plotted = players.flatMap((p) => {
+    const anchor = visible(p.xy);
+    return anchor ? [{ ...p, anchor }] : [];
+  });
+  const width = names ? 140 : 44,
+    height = 44;
+  const labels = placeLabels(
+    plotted.map((p) => p.anchor),
+    width,
+    height,
+  );
+  const paths = useMemo(
+    () =>
+      participants.map((p) => ({
+        id: p.id,
+        samples: legacy ? [] : trail(history, p.id, seconds, layer === "exact"),
+      })),
+    [participants, history, seconds, layer, legacy],
+  );
+  useEffect(() => {
+    if (plane && art) {
+      const ctx = backdrop.current?.getContext("2d");
+      ctx?.clearRect(0, 0, 1024, 1024);
+      ctx?.drawImage(art, 0, 0, 1024, 1024);
+    }
+  }, [plane, art, !!players.length]);
+  const reset = () => set({ zoom: 1, follow: "", full: false });
+  return (
+    <div className="spatial-board">
+      <h4>
+        {plane
+          ? info?.basis
+            ? "Historical tactical map"
+            : "2D map reference"
+          : "Observed XY · source units"}
+      </h4>
+      {map && info ? (
+        <Reference info={info} map={map} layer={overlay} fits={valid} />
+      ) : (
+        <p>Raw XY · Map identity unavailable.</p>
+      )}
+      <div className="board-controls">
+        {row.lifeSupport && (
+          <label>
+            Replay position layer
+            <select
+              value={layer}
+              onChange={(e) => set({ layer: e.target.value })}
+            >
+              <option value="all">Reported XY · all states</option>
+              <option value="living">Exact + reconstructed alive</option>
+              <option value="exact">Exact alive only</option>
+            </select>
+          </label>
+        )}
+        {!legacy && (
+          <label>
+            Observation trails
+            <select
+              value={seconds}
+              onChange={(e) => set({ seconds: +e.target.value })}
+            >
+              {[0, 1, 3, 5, 10].map((n) => (
+                <option key={n} value={n}>
+                  {n ? n + " s" : "Off"}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label>
+          Follow player
+          <select
+            value={follow}
+            onChange={(e) =>
+              set({
+                follow: e.target.value,
+                zoom: e.target.value ? Math.max(2, zoom) : 1,
+              })
+            }
+          >
+            <option value="">Overview</option>
+            {participants.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name || p.id} · {p.agent || "Unknown"}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="record">
+        <button disabled={zoom >= 8} onClick={() => set({ zoom: zoom * 2 })}>
+          Zoom in
+        </button>
+        <button disabled={zoom <= 1} onClick={() => set({ zoom: zoom / 2 })}>
+          Zoom out
+        </button>
+        <button onClick={reset}>Fit view</button>
+        {!plane && (
+          <button
+            aria-pressed={full}
+            onClick={() => set({ full: !full, zoom: 1, follow: "" })}
+          >
+            Full XY extent
+          </button>
+        )}
+        <button aria-pressed={names} onClick={() => set({ names: !names })}>
+          Names
+        </button>
+      </div>
+      <div className="board-legend">
+        {teams.map(([key, name], i) => (
+          <strong key={key} style={{ color: color(i) }}>
+            {i === 0 ? "● " : "■ "}
+            {name}
+          </strong>
+        ))}
+        <span>
+          {zoom}× · {plotted.length}/{participants.length} displayed
+        </span>
+      </div>
+      {!plane && (
+        <small>
+          {frame?.outside && !full
+            ? scope +
+              " fit · " +
+              frame.outside +
+              (frame.outside === 1
+                ? " distant XY location"
+                : " distant XY locations") +
+              " outside fitted bounds. "
+            : scope + " extent. "}
+          Floor unknown.
+        </small>
+      )}
+      {follow && !focus && (
+        <p role="status">Follow paused. No selected position on this layer.</p>
+      )}
+      {plotted.length < players.length && (
+        <p role="status">
+          {players.length - plotted.length}{" "}
+          {players.length - plotted.length === 1 ? "position" : "positions"}{" "}
+          outside view. Use {plane ? "Fit view" : "Full XY extent"} to inspect.
+        </p>
+      )}
+      {players.length ? (
+        <svg
+          viewBox="0 0 600 600"
+          role="group"
+          aria-label={
+            legacy
+              ? "Reported player positions. Select a badge to follow."
+              : "Reported player positions. Select a badge for player details."
+          }
+        >
+          {plane ? (
+            <foreignObject
+              x={transform[0]}
+              y={transform[1]}
+              width={600 * zoom}
+              height={600 * zoom}
+            >
+              <canvas
+                ref={backdrop}
+                width={1024}
+                height={1024}
+                style={{ width: "100%", height: "100%" }}
+              />
+            </foreignObject>
+          ) : (
+            Array.from({ length: 11 }, (_, i) => (
+              <path
+                key={i}
+                d={"M 0 " + i * 60 + " h 600 M " + i * 60 + " 0 v 600"}
+                stroke="currentColor"
+                opacity=".12"
+              />
+            ))
+          )}
+          {plotted.map((p) =>
+            paths
+              .find((v) => v.id === p.id)
+              ?.samples.map(({ xy, age, state }, i) => {
+                const pt = visible(xy);
+                if (!pt) return null;
+                return (
+                  <circle
+                    className="breadcrumb"
+                    key={p.id + "-" + i}
+                    cx={pt[0]}
+                    cy={pt[1]}
+                    r={4}
+                    opacity={0.85 - (0.65 * age) / seconds}
+                    stroke={p.ink}
+                    strokeWidth={2}
+                    fill={state === 2 ? p.ink : "var(--color-surface)"}
+                  >
+                    <title>
+                      {p.name || p.id} · −{age} s · {xy.join(", ")} ·{" "}
+                      {lifeLabel(state)}
+                    </title>
+                  </circle>
+                );
+              }),
+          )}
+          {plotted.map(({ id, anchor, ink }, i) => (
+            <line
+              key={id}
+              x1={anchor[0]}
+              y1={anchor[1]}
+              x2={labels[i][0]}
+              y2={labels[i][1]}
+              stroke={ink}
+              strokeWidth={2}
+            />
+          ))}
+          {plotted.map((p, i) => {
+            const [x, y] = labels[i],
+              life = state(p.id),
+              active = selected === p.id || follow === p.id;
+            const label = p.name || p.id,
+              agent = p.agent || "";
+            const role =
+              row.role === "Elimination"
+                ? row.action.actor === p.id
+                  ? "Killer"
+                  : row.action.target === p.id
+                    ? "Victim"
+                    : ""
+                : "";
+            const description = [
+              label,
+              agent || "Unknown agent",
+              p.team,
+              role,
+              p.xy.join(", "),
+              lifeLabel(life),
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            return (
+              <g
+                key={p.id}
+                transform={"translate(" + x + " " + y + ")"}
+                role="button"
+                tabIndex={0}
+                aria-label={description}
+                aria-pressed={selected === p.id}
+                className="player-badge"
+                onClick={() => select(p.id)}
+                onKeyDown={(e) => {
+                  if (["Enter", " "].includes(e.key)) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    select(p.id);
+                  }
+                }}
+              >
+                <title>{description}</title>
+                <rect
+                  className="badge-shell"
+                  x={-width / 2}
+                  y={-height / 2}
+                  width={width}
+                  height={height}
+                  rx={p.teamIndex === 0 ? 18 : 5}
+                  fill="var(--color-surface)"
+                  stroke={p.ink}
+                  strokeWidth={active ? 5 : 3}
+                  strokeDasharray={life > 0 && life !== 2 ? "6 4" : undefined}
+                />
+                <g
+                  transform={"translate(" + (names ? -46 : 0) + " 0)"}
+                  opacity={row.lifeSupport && life <= 0 ? 0.5 : 1}
+                >
+                  <AgentIcon
+                    name={agent}
+                    url={data?.portraits?.[norm(agent)]}
+                  />
+                </g>
+                {names && (
+                  <g
+                    fill="var(--color-text-primary)"
+                    fontWeight={700}
+                    fontSize={17}
+                  >
+                    <text x={-23} y={-1}>
+                      {Array.from(label).length > 8
+                        ? Array.from(label).slice(0, 7).join("") + "…"
+                        : label}
+                    </text>
+                    <text x={-23} y={16} fontSize={14} fill={p.ink}>
+                      {role ||
+                        (life < 0 ? "Out" : agent.slice(0, 10) || "Unknown")}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          })}
+          {plotted.map(({ id, anchor: [x, y], ink, teamIndex }) => (
+            <g
+              key={id}
+              transform={"translate(" + x + " " + y + ")"}
+              fill={ink}
+              stroke="var(--color-page)"
+              strokeWidth={2}
+              pointerEvents="none"
+            >
+              {teamIndex === 0 ? (
+                <circle r={6} />
+              ) : (
+                <rect x={-5} y={-5} width={10} height={10} />
+              )}
+            </g>
+          ))}
+        </svg>
+      ) : (
+        <p role="status">
+          No exact coordinates for the selected layer at this event.
+        </p>
+      )}
+      <small>
+        Dots and squares mark reported XY. Lines point to movable labels.{" "}
+        {row.lifeSupport &&
+          "Dashed borders indicate reconstructed life. Faded icons indicate dead or unknown state. "}
+        {!legacy &&
+          seconds > 0 &&
+          "Fading trails show up to 40 earlier observations per player within the available window. Gaps interrupt trails. "}
+        No interpolation. Different levels may overlap.
+      </small>
+    </div>
+  );
+}

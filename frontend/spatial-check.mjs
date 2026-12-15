@@ -1,0 +1,387 @@
+// In-memory, isolated browser fixture. No network, private data or build output.
+import { chromium, expect } from "@playwright/test";
+import { build } from "esbuild";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+
+const dir = fileURLToPath(new URL(".", import.meta.url));
+const origin = "http://127.0.0.1:5173";
+const uuid = "00000000-0000-0000-0000-000000000001";
+const base = "https://media.valorant-api.com/";
+const icon = base + "maps/" + uuid + "/displayicon.png";
+const face = base + "agents/" + uuid + "/displayiconsmall.png";
+const points = [
+  [0, 0],
+  [0, 100],
+  [100, 0],
+  [100, 100],
+];
+const map = {
+  uuid,
+  mapUrl: "fixture",
+  displayIcon: icon,
+  displayName: "Museum",
+  xMultiplier: 0.001,
+  yMultiplier: -0.001,
+  xScalarToAdd: 0.5,
+  yScalarToAdd: 0.5,
+  callouts: points.map(([x, y]) => ({ location: { x, y } })),
+};
+const browser = await chromium.launch({ channel: "msedge", headless: true });
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1366, height: 850 },
+  });
+  const errors = [],
+    requests = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const png = Buffer.from(
+    await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#144532";
+      ctx.fillRect(0, 0, 128, 128);
+      return c.toDataURL().split(",")[1];
+    }),
+    "base64",
+  );
+  const sha256 = createHash("sha256").update(png).digest("hex");
+  const record = {
+    name: "Museum",
+    uuid,
+    patch: "1.02",
+    version: "1.02.00",
+    source: "GRID Starter",
+    revision: "af2355877299e99b27e247951415e6fb5a40fc82",
+    evidence: "Synthetic fixture",
+    floor: "fixture",
+    units: true,
+    sha256,
+    controls: [
+      [0, 0, 0.5, 0.5],
+      [0, 100, 0.6, 0.5],
+      [100, 0, 0.5, 0.4],
+    ],
+    holdouts: [[100, 100, 0.6, 0.4]],
+    historical: {
+      version: "1.02.00",
+      geometry: JSON.stringify([
+        uuid,
+        "fixture",
+        0.001,
+        -0.001,
+        0.5,
+        0.5,
+        points,
+      ]),
+      sha256,
+      evidence: "Synthetic fixture",
+    },
+  };
+  const entry = `
+  import React from "react";
+  import {createRoot} from "react-dom/client";
+  import {Replay} from "./src/Replay";
+  import {SourceGrid,Heatmap} from "./src/Heatmap";
+  import "./src/theme.css";import "./src/room.css";
+  const participants=Array.from({length:10},(_,i)=>({id:"p"+i,name:"Player"+i,team:i<5?"Red":"Blue",agent:"Example"}));
+  const events=[0,100,220,4200,4300].map((t,n)=>({
+    eventId:"e"+n,tickNs:String(t*1e6),time:t+"ms",precisionNs:1,session:1,sequence:n,ordinal:0,type:"Sample",order:"Verified",action:{},paused:false,
+    lifeSupport:Object.fromEntries(participants.map(p=>[p.id,[2,n]])),
+    lanes:Object.fromEntries(participants.map(p=>[p.id,{position:[[n*8,n*5],0,"Exact",n,1]}]))
+  }));
+  const approximate=location.hash==="#approximate";
+  const game={name:"Museum",source:"GRID Starter",revision:"af2355877299e99b27e247951415e6fb5a40fc82",mapId:"m",patch:approximate?"1.03":"1.02",quality:{patchVerified:true},rounds:[1],participants:participants.map(p=>({...p,teamId:p.team}))};
+  const workspace={retained:["s"],ready:[{sid:"s",mapId:"m",team:"Red"}],reports:new Map([["s",[game]]]),client:{call:async(_,q)=>({
+    groups:(q.filter.compare?["Red","Blue"]:["Red"]).map(team=>({team,cellCount:1,count:1,expected:2,observed:.5,requested:1,fresh:1,events:1,series:1,sampleCount:1,markCount:0,cells:[],marks:[],samples:[],landmarks:[],contextCount:0,density:[[0,0,1,0]]}))
+  })}};
+  const read=async path=>{
+    const q=new URL(path,location.origin).searchParams;
+    const start=Number(q.get("cursor")??q.get("start"));
+    return {participants,events:events.slice(start,start+2),scopeId:"device",matchId:"s",mapId:"m",roundId:1,start,total:5,mask:"fixture",bounds:[[0,0],[32,20]],nextCursor:start+2<5?String(start+2):null,hasFacts:true,sourceVersions:["GRID Starter · on device",game.revision]};
+  };
+  createRoot(document.querySelector("#root")).render(<>
+    <Replay game={game} read={read} scopeId="device" filters={{team:"a",module:"device",matchId:"s"}} mapId="m" round={1} rounds={[1]} choose={()=>{}}/>
+    <SourceGrid map={game} size={100} cells={[{x:0,y:0,fraction:1}]}/>
+    <details open><summary>Device</summary><Heatmap sid="s" map={game} team="Red" d={workspace} round={1}/></details>
+    <SourceGrid map={{...game,patch:approximate?game.patch:"1.01"}} size={100} cells={Array.from({length:12},(_,i)=>({x:i===11?1e7:i*100,y:0,fraction:.08}))}/>
+  </>);
+ `;
+  const bundle = await build({
+    stdin: { contents: entry, loader: "tsx", resolveDir: dir },
+    absWorkingDir: dir,
+    bundle: true,
+    write: false,
+    outdir: "out",
+    format: "esm",
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' },
+    plugins: [
+      {
+        name: "isolated-test-data",
+        setup(b) {
+          b.onLoad({ filter: /overlay-catalog\.json$/ }, () => ({
+            loader: "json",
+            contents: JSON.stringify({
+              source: record.source,
+              revision: record.revision,
+              version: "1.04.00",
+              maps: [
+                {
+                  name: "museum",
+                  uuid,
+                  mapUrl: map.mapUrl,
+                  transform: [0.001, -0.001, 0.5, 0.5],
+                  geometry: createHash("sha256")
+                    .update(record.historical.geometry)
+                    .digest("hex"),
+                  patches: ["1.03"],
+                  conflicts: [],
+                  sha256,
+                },
+              ],
+            }),
+          }));
+          b.onLoad({ filter: /heat-plane\.ts$/ }, ({ path }) => {
+            const original = readFileSync(path, "utf8");
+            const contents = original.replace(
+              /const registrations: readonly Registration\[\] = \[\];/,
+              "const registrations = " + JSON.stringify([record]) + ";",
+            );
+            if (contents === original)
+              throw Error("Fixture could not be isolated");
+            return { contents, loader: "ts" };
+          });
+        },
+      },
+    ],
+  });
+  const files = Object.fromEntries(
+    bundle.outputFiles.map((f) => [f.path.split(".").at(-1), f.text]),
+  );
+  let invalid = false;
+  await page.route("**/*", async (route) => {
+    const url = route.request().url();
+    if (url === origin + "/")
+      return route.fulfill({
+        contentType: "text/html",
+        body: '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/test.css"><div id="root"></div><script type="module" src="/test.js"></script>',
+      });
+    if (url === origin + "/test.js" || url === origin + "/test.css")
+      return route.fulfill({
+        body: files[url.split(".").at(-1)],
+        contentType: url.endsWith("js") ? "text/javascript" : "text/css",
+      });
+    requests.push(url);
+    const headers = { "access-control-allow-origin": "*" };
+    if (url === face || url === icon)
+      return route.fulfill({
+        headers,
+        contentType: "image/png",
+        body:
+          invalid && url === icon
+            ? Buffer.concat([png, Buffer.from([0])])
+            : png,
+      });
+    const data = {
+      "https://valorant-api.com/v1/version": { version: "1.04.00" },
+      "https://valorant-api.com/v1/maps": [map],
+      "https://valorant-api.com/v1/agents": [
+        {
+          uuid,
+          displayName: "Example",
+          role: { displayName: "Test" },
+          displayIconSmall: face,
+        },
+      ],
+    }[url];
+    if (data) return route.fulfill({ headers, json: { data } });
+    errors.push("unexpected request");
+    return route.abort();
+  });
+  await page.goto(origin);
+  const viewer = page.getByRole("region", { name: "Historical replay" });
+  const boards = page.locator(".heat"),
+    badge = viewer.locator(".player-badge");
+  await expect(viewer).toContainText("Verified Overlay");
+  await expect(boards.first()).toContainText("Verified Overlay");
+  await expect(boards.nth(1)).toContainText("Verified Overlay");
+  await expect(boards.last()).toContainText("Raw XY");
+  await expect(boards.last()).toContainText("outside the fitted view");
+  await boards.last().getByRole("button", { name: "Full XY extent" }).click();
+  await expect(boards.last()).not.toContainText("outside the fitted view");
+  await expect(badge.locator("image")).toHaveCount(10);
+  const pixel = async (locator) =>
+    locator.evaluate((c) =>
+      Array.from(c.getContext("2d").getImageData(5, 5, 1, 1).data),
+    );
+  for (const c of [
+    viewer.locator("foreignObject canvas"),
+    boards.first().locator(".density canvas"),
+    boards.nth(1).locator(".density canvas"),
+  ])
+    await expect.poll(() => pixel(c)).toEqual([20, 69, 50, 255]);
+  await boards
+    .last()
+    .getByText(/Separate Museum reference/)
+    .click();
+  await boards.last().getByLabel("Catalog callout").selectOption("1");
+  await expect
+    .poll(() => pixel(boards.last().locator(".atlas")))
+    .toEqual([20, 69, 50, 255]);
+  await boards.first().getByLabel("Visualization").selectOption("kde");
+  await expect
+    .poll(() => pixel(boards.first().locator(".density canvas")))
+    .toEqual([20, 69, 50, 255]);
+  for (const theme of ["light", "dark", "system"])
+    for (const width of [360, 1366]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.evaluate(
+        (theme) => (document.documentElement.dataset.theme = theme),
+        theme,
+      );
+      const collision = await badge.evaluateAll((nodes) => {
+        const labels = nodes.map((n) => n.getBoundingClientRect());
+        return labels.some((a, i) =>
+          labels
+            .slice(i + 1)
+            .some(
+              (b) =>
+                a.left < b.right &&
+                a.right > b.left &&
+                a.top < b.bottom &&
+                a.bottom > b.top,
+            ),
+        );
+      });
+      expect(collision).toBe(false);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > window.innerWidth,
+        ),
+      ).toBe(false);
+    }
+  await viewer.getByLabel("Follow player").selectOption("p3");
+  await viewer.focus();
+  await viewer.press("ArrowRight");
+  await expect(viewer.locator(".breadcrumb")).toHaveCount(10);
+  await viewer.press("Space");
+  await expect(viewer).toContainText("Observation gap");
+  await expect(viewer.locator(".breadcrumb")).toHaveCount(20);
+  await expect(viewer.getByLabel("Follow player")).toHaveValue("p3");
+  await viewer.getByText("Next event", { exact: true }).click();
+  await expect(viewer.locator(".breadcrumb")).toHaveCount(0);
+  await viewer.focus();
+  await viewer.press("End");
+  await expect(viewer).toContainText("End of round");
+  await viewer.press("Home");
+  await expect(viewer.locator(".breadcrumb")).toHaveCount(0);
+  expect(requests.length).toBe(5);
+  invalid = true;
+  await page.reload();
+  await expect(badge).toHaveCount(10);
+  await expect.poll(() => requests.length).toBe(10);
+  await expect(viewer).toContainText("Raw XY");
+  await expect(boards.first()).toContainText("Raw XY");
+  await expect(boards.nth(1)).toContainText("Raw XY");
+  await expect(viewer.locator("foreignObject")).toHaveCount(0);
+  invalid = false;
+  await page.goto(origin + "/#approximate");
+  await page.reload();
+  const opt = (loc) =>
+    loc.getByRole("checkbox", { name: "Show Approximate Overlay" });
+  const status = (loc) => loc.locator(".map-mode strong");
+  await expect(opt(viewer)).not.toBeChecked();
+  await expect(opt(viewer)).toHaveAccessibleDescription(
+    /error and floors are unknown/,
+  );
+  await expect(opt(boards.last())).toBeDisabled();
+  await expect(viewer).toContainText("floors are unknown");
+  await expect(status(viewer)).toContainText("Raw XY");
+  await expect(badge.locator("image")).toHaveCount(10);
+  expect(requests.filter((url) => url === icon)).toHaveLength(2);
+  await opt(viewer).focus();
+  await opt(viewer).press("Space");
+  await expect(status(viewer)).toHaveText("Approximate Overlay");
+  await expect
+    .poll(() => pixel(viewer.locator("foreignObject canvas")))
+    .toEqual([20, 69, 50, 255]);
+  await viewer.focus();
+  await viewer.press("End");
+  await expect(viewer).toContainText("End of round");
+  await expect(status(viewer)).toHaveText("Approximate Overlay");
+  await expect(opt(boards.first())).not.toBeChecked();
+  await opt(boards.first()).check();
+  await expect(status(boards.first())).toHaveText("Approximate Overlay");
+  await expect
+    .poll(() => pixel(boards.first().locator(".density canvas")))
+    .toEqual([20, 69, 50, 255]);
+  const device = boards.nth(1);
+  await device.getByLabel("Compare with").selectOption("Blue");
+  await expect(opt(device)).toHaveCount(2);
+  await opt(device).first().check();
+  await expect(status(device)).toHaveText([
+    "Approximate Overlay",
+    "Approximate Overlay",
+  ]);
+  for (const theme of ["light", "dark", "system"])
+    for (const width of [360, 1366]) {
+      await page.setViewportSize({ width, height: 850 });
+      await page.evaluate(
+        (t) => (document.documentElement.dataset.theme = t),
+        theme,
+      );
+      const contrast = await viewer
+        .locator(".map-mode small")
+        .first()
+        .evaluate((node) => {
+          const luminance = (rgb) => {
+            const [r, g, b] = rgb
+              .match(/\d+/g)
+              .map(Number)
+              .map((v) => v / 255)
+              .map((v) =>
+                v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+              );
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const text = luminance(getComputedStyle(node).color);
+          const background = luminance(
+            getComputedStyle(node.closest(".map-mode")).backgroundColor,
+          );
+          return (
+            (Math.max(text, background) + 0.05) /
+            (Math.min(text, background) + 0.05)
+          );
+        });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+    }
+  await opt(device).last().uncheck();
+  await expect(status(device)).toHaveText([/Raw XY/, /Raw XY/]);
+  await opt(viewer).uncheck();
+  await expect(viewer.locator("foreignObject")).toHaveCount(0);
+  await expect(viewer).toContainText("End of round");
+  expect(requests.filter((url) => url === icon)).toHaveLength(3);
+  invalid = true;
+  await page.reload();
+  await expect(opt(viewer)).not.toBeChecked();
+  await opt(viewer).check();
+  await expect(viewer).toContainText("Could not verify");
+  await expect(status(viewer)).toContainText("Raw XY");
+  await expect(viewer.locator("foreignObject")).toHaveCount(0);
+  expect(errors).toEqual([]);
+  console.log(
+    "Edge",
+    browser.version(),
+    "· twelve layout checks, three tiers, opt-in, comparison, hash rejection, paged trails and controls passed",
+  );
+} finally {
+  await browser.close();
+}

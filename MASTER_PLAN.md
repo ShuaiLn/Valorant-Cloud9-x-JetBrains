@@ -9795,3 +9795,7 @@ HANDOFF-5G-001 · WP-5G · Compare map picks, player preferences, lineup outcome
 ### Heatmap and replay maintenance · 2026-12-14
 
 The owner requested a bounded maintenance correction across existing spatial and replay consumers under T1 and E2E-43. The [implementation and evidence record](docs/heatmap-evidence.md) defines the sampling windows, state recovery, raw and Gaussian views, independent comparison filters and historical registration checks. This addendum changes no approved package, dependency, phase, release gate or frozen result.
+
+### Historical map and replay maintenance · 2026-12-14
+
+Bounded T1 and E2E-43 maintenance adds [geometry-based cross-version checks and replay controls](docs/spatial-compatibility.md) to existing consumers. The original evidence, floor, numerical, authorization and resource gates remain in force. No dependency, phase, completed package or archived acceptance result changes.

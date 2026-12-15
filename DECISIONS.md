@@ -533,3 +533,11 @@ Require matching application and Vercel environments. Production trusts only the
 ### Heatmap and replay maintenance · 2026-12-14
 
 [Spatial evidence rules](docs/heatmap-evidence.md) preserve exact XY and field timestamps. Positive health adds bounded life evidence only. Unknown or contradictory life cannot support sampled living density. Clip at life and phase boundaries. Use 500 ms and 200 source units by default. Count visits once per player-round and cell. Smooth cell shares only in the display. Reuse encrypted inputs under their earliest expiry and keep the two comparison samples independent.
+
+### Historical map and replay maintenance · 2026-12-14
+
+[Cross-version registration](docs/spatial-compatibility.md) requires historical geometry and artwork identity, independent controls and holdouts, verified floor and units. Known layout changes veto reuse. The robust camera never qualifies an invalid extent. Preserve raw positions, separate observation trails from label leaders and break trails at missing or uncertain evidence.
+
+### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
+
+Keep independent controls, historical compatibility, units and floor mandatory for Verified Overlay. Permit [approximate display](docs/spatial-compatibility.md) only with a confirmed screened patch, supporting axes and scale, no recorded layout break, pinned catalog geometry and art, valid extent and explicit opt-in. Exclude approximate placement from precise analysis, floor analysis and prediction.
