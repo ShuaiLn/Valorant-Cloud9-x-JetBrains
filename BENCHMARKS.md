@@ -495,3 +495,11 @@ Production `7fde58b` returned HTTP 500 for health, anonymous session and an empt
 ### Heatmap and replay maintenance · 2026-12-14
 
 [Local evidence and reproduction](docs/heatmap-evidence.md) cover 50 series, 124 games, 13 maps and 48 map-patch combinations. With a fixed 1,805,708.820 player-second denominator, sampled exposure changed from 46,066.835 to 59,980.803 seconds. This is a pooled observation of the cache. Production was not tested. Targeted Python tests passed 21 cases and frontend tests passed 50. Local Edge passed six layout and theme checks. The maximum worker reply measured 246,075 bytes. No account or release gate changed.
+
+### Historical map and replay maintenance · 2026-12-14
+
+[Spatial maintenance checks](docs/spatial-compatibility.md) reused the pinned inventory and archived diagnostics without event acquisition or decoding. Of 210 keys, 48 had prior screens, 41 preferred the catalog orientation and zero passed historical registration. Eight targeted Python and 27 frontend tests passed. Edge 159.0.4402.55 passed six fixture theme and width combinations, overlay and hash checks, paging and gap controls. TypeScript and Vite passed locally. Synthetic alignment cannot establish historical calibration.
+
+### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
+
+[Local verification](docs/spatial-compatibility.md) reused 48 screens across 13 maps without decoding event streams. 38 opt-in pairs on ten maps, zero verified. Eight targeted Python and 29 frontend tests passed. Edge 159 passed twelve synthetic layout and theme checks and validated ten real image and geometry pins in 13 public requests. TypeScript and Vite passed.

@@ -299,12 +299,13 @@ def replay_windows(match_id: str, owner: Owner, q: Annotated[Replay, Query()]):
         result["reason"] = "Missing or conflicting replay partition. Refresh Advanced Analysis."
         n = str(q.roundId)
         if active and (rows := active[0].get(q.mapId, {}).get(n)):
-            data = replay.build(rows, active[1].get(q.mapId, {}).get(n))
+            data = replay.build(rows, active[1].get(q.mapId, {}).get(n), framing=True)
             people = replay.roster(idx, match_id, q.mapId)
             result.update(
                 state="Partial",
                 participants=people,
-                reason="Observed events only. Unverified floors and transforms prevent a map overlay. Raw coordinates have no inferred paths.",
+                frame=data["frame"],
+                reason="Observed events only. Historical alignment is checked separately. No inferred paths.",
             )
             key = digest(
                 [

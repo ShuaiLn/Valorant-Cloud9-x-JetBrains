@@ -1,13 +1,19 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { deviceMap, type SpatialMap } from "./heat-plane";
+import { usePlane } from "./Heatmap";
 import {
-  catalog,
-  project,
-  referenceFor,
-  hasRegistration,
-  type Catalog,
-} from "./heat-plane";
-import { useArt } from "./Heatmap";
-import type { Game } from "./device-scope";
+  ReplayBoard,
+  initialCamera,
+  type Camera,
+  type Person,
+} from "./ReplayBoard";
+import {
+  change,
+  roundFrame,
+  trailTail,
+  type SequenceFrame,
+  type Point,
+} from "./spatial";
 import { Death, type Link } from "./Death";
 import { get } from "./api";
 import { Feedback } from "./Access";
@@ -16,9 +22,7 @@ import { Table } from "./Shell";
 import "./replay.css";
 import { lifeLabel, separation, teamSpread } from "./device-tactics";
 
-type Point = [number, number];
 type Measure = [unknown, number, string, number, number] | null;
-type Person = { id: string; name: string; team: string; agent: string };
 type Frame = {
   eventId: string;
   time: string;
@@ -59,18 +63,19 @@ type Page = {
   roundId: number;
   mask: string;
   events: Frame[];
-  participants: Person[];
+  participants: (Person & { name: string })[];
   reason: string;
   start: number;
   total: number | null;
   nextCursor: string | null;
   bounds: [Point, Point] | null;
+  frame?: ReturnType<typeof roundFrame>;
   sourceVersions: string[];
   hasFacts: boolean;
 };
 export type ReplayRead = <T>(path: string, signal: AbortSignal) => Promise<T>;
 type Props = {
-  game?: Game;
+  game?: SpatialMap;
   read?: ReplayRead;
   participant?: string;
   initial?: Link;
@@ -95,26 +100,6 @@ const value = (v: Measure) =>
             ? JSON.stringify(v[0])
             : String(v[0])) +
       (v[2] === "Exact" ? "" : " · " + v[2] + " " + v[1] + " ms");
-function point(v: Measure) {
-  return v?.[2] === "Exact" && Array.isArray(v[0])
-    ? (v[0] as Point)
-    : undefined;
-}
-function change(a: Frame | undefined, b: Frame | undefined) {
-  if (!a || !b) return null;
-  const delta = Number(BigInt(b.tickNs) - BigInt(a.tickNs)) / 1e6;
-  return {
-    ms: delta,
-    stop:
-      delta > 3000 ||
-      delta < 0 ||
-      a.session !== b.session ||
-      !!b.break ||
-      a.paused ||
-      b.paused ||
-      b.order === "Conflicting",
-  };
-}
 function Detail({ path, read }: { path: string; read: ReplayRead }) {
   const [response, set] = useState<WindowData>(),
     [error, fail] = useState(false);
@@ -243,230 +228,47 @@ function Moment({
 }
 function Stage({
   game,
+  reference,
   page,
   row,
   selected,
   select,
+  history,
+  camera,
+  update,
 }: {
-  game?: Game;
+  game?: SpatialMap;
+  reference: ReturnType<typeof usePlane>;
   page: Page;
   row: Frame;
   selected: string;
   select: (id: string) => void;
+  history: SequenceFrame[];
+  camera: Camera;
+  update: (v: Camera) => void;
 }) {
-  const [[x, y], [right, top]] = page.bounds ?? [
-    [0, 0],
-    [1, 1],
-  ];
-  const span = Math.max(right - x, top - y, 1);
-  const [reference, load] = useState<Catalog>();
-  useEffect(() => {
-    if (!game || !hasRegistration(game)) return;
-    let active = true;
-    void catalog()
-      .then((c) => {
-        if (active) load(c);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [game]);
-  const info = useMemo(
-    () => game && referenceFor(game, reference),
-    [game, reference],
-  );
-  const bitmap = useArt(info);
-  const plane =
-    bitmap &&
-    info?.atlas &&
-    page.bounds?.every((p) => project(info.atlas!, p[0], p[1]))
-      ? info.atlas
-      : undefined;
-  const backdrop = useRef<HTMLCanvasElement>(null);
-  const [zoom, setZoom] = useState(1);
-  const [layer, setLayer] = useState("all");
-  const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
-  const supported = (id: string) =>
-    layer === "all" ||
-    (!row.paused &&
-      row.order !== "Conflicting" &&
-      (layer === "exact" ? state(id) === 2 : state(id) > 0));
-  const current = supported(selected) && point(row.lanes[selected]?.position);
-  const center =
-    plane && current && zoom > 1 ? project(plane, ...current) : undefined;
-  const translate = [
-    200 - 400 * zoom * (center?.[0] ?? 0.5),
-    200 - 400 * zoom * (center?.[1] ?? 0.5),
-  ];
-  const scale = (p: Point) =>
-    plane
-      ? project(plane, ...p)!.map((v, i) => translate[i] + 400 * zoom * v)
-      : [
-          200 +
-            (320 *
-              (p[0] - (current && zoom > 1 ? current[0] : (right + x) / 2)) *
-              zoom) /
-              span,
-          200 -
-            (320 *
-              (p[1] - (current && zoom > 1 ? current[1] : (y + top) / 2)) *
-              zoom) /
-              span,
-        ];
   const [tooltip, hint] = useState("");
-  const positions = page.participants.map((p) =>
-    supported(p.id) ? point(row.lanes[p.id]?.position) : undefined,
-  );
-  const plotted = positions.filter(Boolean).length;
-  useEffect(() => {
-    if (plane && bitmap)
-      backdrop.current?.getContext("2d")?.drawImage(bitmap, 0, 0, 1000, 1000);
-  }, [bitmap, plane, plotted]);
+  const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
+  const frame = useMemo(() => page.frame ?? roundFrame(page.events), [page]);
   return (
     <div className="replay-stage">
-      <div>
-        <h4>
-          {plane
-            ? "Verified historical plane · " + info?.basis?.floor
-            : "Observed XY · source units"}
-        </h4>
-        {row.lifeSupport && (
-          <>
-            <label>
-              Replay position layer
-              <select value={layer} onChange={(e) => setLayer(e.target.value)}>
-                <option value="all">Reported XY · all states</option>
-                <option value="living">Exact + reconstructed alive</option>
-                <option value="exact">Exact alive only</option>
-              </select>
-            </label>
-            <p>
-              Dashed markers use reconstructed alive evidence up to three
-              seconds old. Faded markers have dead or unverified state.
-              Positions always come from this event.
-            </p>
-          </>
-        )}
-        <p>
-          {plane
-            ? "Catalog axes · +Y right, −X down."
-            : "Round extent · X right, Y up. Floor unknown."}{" "}
-          {plotted} of {page.participants.length} displayed positions. No
-          inferred geometry or interpolation. The last column measures
-          straight-line differences in reported XY from the selected participant
-          at this event. Source units only. Positions may be stale or on
-          different levels.
-        </p>
-        {page.bounds && positions.some(Boolean) ? (
-          <>
-            <svg
-              viewBox="0 0 400 400"
-              role="img"
-              aria-label="Exact event coordinates by participant number. Values in the participant table."
-            >
-              {plane && (
-                <foreignObject
-                  x={translate[0]}
-                  y={translate[1]}
-                  width={400 * zoom}
-                  height={400 * zoom}
-                >
-                  <canvas
-                    ref={backdrop}
-                    width={1000}
-                    height={1000}
-                    style={{ width: "100%", height: "100%" }}
-                  />
-                </foreignObject>
-              )}
-              {!plane &&
-                [40, 120, 200, 280, 360].map((n) => (
-                  <path
-                    key={n}
-                    d={"M 20 " + n + " h 360 M " + n + " 20 v 360"}
-                    stroke="currentColor"
-                    opacity=".15"
-                  />
-                ))}
-              {positions.map((pos, i) => {
-                if (!pos) return null;
-                const p = page.participants[i];
-                const [cx, cy] = scale(pos);
-                const first = p.team === page.participants[0].team;
-                return (
-                  <g
-                    key={p.id}
-                    transform={"translate(" + cx + " " + cy + ")"}
-                    fill="none"
-                    stroke={first ? "var(--series-one)" : "var(--series-two)"}
-                    strokeWidth="2"
-                  >
-                    <title>
-                      {p.name +
-                        " · " +
-                        pos.join(", ") +
-                        " · " +
-                        lifeLabel(state(p.id))}
-                    </title>
-                    {role(row, p.id) && (
-                      <>
-                        <circle
-                          r="16"
-                          stroke="currentColor"
-                          strokeDasharray={
-                            role(row, p.id) === "Victim" ? "3 3" : "none"
-                          }
-                        />
-                        <text
-                          fill="currentColor"
-                          y="-19"
-                          textAnchor="middle"
-                          stroke="none"
-                        >
-                          {role(row, p.id)}
-                        </text>
-                      </>
-                    )}
-                    {p.id === selected && (
-                      <circle r="19" stroke="currentColor" />
-                    )}
-                    <g
-                      strokeDasharray={
-                        state(p.id) > 0 && state(p.id) !== 2 ? "4 3" : undefined
-                      }
-                      opacity={row.lifeSupport && state(p.id) <= 0 ? 0.45 : 1}
-                    >
-                      {first ? (
-                        <circle r="12" />
-                      ) : (
-                        <rect x="-12" y="-12" width="24" height="24" />
-                      )}
-                    </g>
-                    <text
-                      stroke="none"
-                      y="5"
-                      textAnchor="middle"
-                      fill="currentColor"
-                      fontSize="14"
-                      fontWeight="bold"
-                    >
-                      {i + 1}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-            <button onClick={() => setZoom(zoom === 1 ? 2 : 1)}>
-              {zoom === 1 ? "Zoom 2×" : "Reset zoom"}
-            </button>
-          </>
-        ) : (
-          <Feedback>
-            No exact coordinates for the selected layer at this event.
-          </Feedback>
-        )}
-      </div>
+      <ReplayBoard
+        map={game}
+        reference={reference}
+        participants={page.participants}
+        {...{ row, selected, select, history, camera, update, frame }}
+        bounds={
+          page.bounds ??
+          (page.total === page.events.length ? frame?.full : null)
+        }
+        scope={
+          page.frame || page.total === page.events.length
+            ? "Round"
+            : frame?.outside && !camera.full
+              ? "Page"
+              : "Round"
+        }
+      />
       <div>
         <h4>
           {row.role ?? "Observation"} · {row.type}
@@ -512,6 +314,10 @@ function Stage({
             })}
           </>
         )}
+        <p>
+          XY separation is measured from the selected participant at this event
+          in source units. Positions may be stale or on different levels.
+        </p>
         <h4>Spike · last observed event</h4>
         {row.lastSpikeEvent ? (
           <p>
@@ -634,6 +440,23 @@ export function Replay({
     [retry, reload] = useState(0),
     [request, seek] = useState({ start: initial?.index ?? 0, cursor: "" }),
     [notice, tell] = useState("");
+  const [camera, update] = useState(initialCamera);
+  // Keep the view choice across paging within the same replay. Check the
+  // page lineage against the worker or native source before enabling art.
+  const device = scopeId === "device";
+  const source = device ? "GRID Starter · on device" : "GRID Starter";
+  const target = game && device ? deviceMap(game) : game;
+  const spatial =
+    page &&
+    target &&
+    (page.sourceVersions?.[0] !== source ||
+      page.sourceVersions[1] !== target.revision ||
+      page.mapId !== mapId ||
+      page.matchId !== filters.matchId)
+      ? { ...target, revision: "" }
+      : target;
+  const reference = usePlane(spatial);
+  const [previous, remember] = useState<SequenceFrame[]>([]);
   const count = useRef(0);
   const identity = useRef("");
   const query = new URLSearchParams({
@@ -706,6 +529,10 @@ export function Replay({
   }, [page, playing, path, adjacent]);
   const i = page ? index - page.start : -1;
   const row = page?.events[i];
+  const history = useMemo(
+    () => [...previous, ...(page?.events.slice(0, i + 1) ?? [])],
+    [page, i, previous],
+  );
   const next = page?.events[i + 1] ?? adjacent?.events[0];
   const jump = (n: number, auto = false) => {
     if (n < 0 || n >= count.current) return;
@@ -716,6 +543,11 @@ export function Replay({
     focus("");
     setIndex(n);
     if (page && n >= page.start && n < page.start + page.events.length) return;
+    remember(
+      page && n === index + 1 && n === page.start + page.events.length
+        ? trailTail(history)
+        : [],
+    );
     if (
       adjacent &&
       n >= adjacent.start &&
@@ -760,6 +592,29 @@ export function Replay({
   const position = rounds.indexOf(round);
   const last = count.current - 1;
   const delta = change(row, next);
+  const toggle = () => {
+    if (!row) return;
+    focus("");
+    tell("");
+    if (index === last) {
+      jump(0);
+      return;
+    }
+    play(!playing);
+  };
+  const moveKill = (direction: number) => {
+    const kill =
+      direction > 0
+        ? page?.kills?.find((k) => k.index > index)
+        : page?.kills
+            ?.slice()
+            .reverse()
+            .find((k) => k.index < index);
+    if (kill) {
+      pick(kill);
+      jump(kill.index);
+    }
+  };
   const detail =
     row && player
       ? root +
@@ -774,8 +629,27 @@ export function Replay({
     <section
       aria-label="Historical replay"
       className="replay"
+      tabIndex={0}
+      aria-keyshortcuts="Space ArrowRight ArrowLeft Home End"
       onKeyDown={(e) => {
         if (e.key === "Escape" && player) close();
+        if (
+          !row ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey ||
+          (e.target as Element).closest(
+            "select,input,textarea,button,a,[role=button]",
+          )
+        )
+          return;
+        if (e.key === " ") toggle();
+        else if (e.key === "ArrowRight") jump(index + 1);
+        else if (e.key === "ArrowLeft") jump(index - 1);
+        else if (e.key === "Home") jump(0);
+        else if (e.key === "End") jump(last);
+        else return;
+        e.preventDefault();
       }}
     >
       <h3>
@@ -818,15 +692,11 @@ export function Replay({
       {last >= 0 && (
         <>
           <div className="record">
-            <button
-              disabled={!row || index === last}
-              onClick={() => {
-                focus("");
-                tell("");
-                play(!playing);
-              }}
-            >
-              {playing ? "Pause" : "Play"}
+            <button disabled={!row} onClick={toggle}>
+              {playing ? "Pause" : index === last ? "Restart" : "Play"}
+            </button>
+            <button disabled={!index} onClick={() => jump(0)}>
+              First event
             </button>
             <button disabled={!index} onClick={() => jump(index - 1)}>
               Previous event
@@ -834,13 +704,32 @@ export function Replay({
             <button disabled={index >= last} onClick={() => jump(index + 1)}>
               Next event
             </button>
+            <button disabled={index >= last} onClick={() => jump(last)}>
+              Last event
+            </button>
+            {!!page?.kills?.length && (
+              <>
+                <button
+                  disabled={!page.kills.some((k) => k.index < index)}
+                  onClick={() => moveKill(-1)}
+                >
+                  Previous elimination
+                </button>
+                <button
+                  disabled={!page.kills.some((k) => k.index > index)}
+                  onClick={() => moveKill(1)}
+                >
+                  Next elimination
+                </button>
+              </>
+            )}
             <label>
               Playback speed
               <select
                 value={speed}
                 onChange={(e) => rate(Number(e.target.value))}
               >
-                {[0.25, 0.5, 1, 2, 4].map((n) => (
+                {[0.25, 0.5, 1, 2, 4, 8].map((n) => (
                   <option key={n} value={n}>
                     {n}×
                   </option>
@@ -923,9 +812,10 @@ export function Replay({
                 </select>
               </label>
               <p>
-                Event steps preserve order. Playback pauses at gaps over three
-                seconds and feed breaks. Only exact positions are plotted. Other
-                fields show their own offsets.
+                Focus the replay region to use Space for play or pause, arrows
+                for event steps and Home or End for round limits. Playback
+                pauses at gaps over three seconds and feed breaks. Only exact
+                positions are plotted. Other fields show their own offsets.
               </p>
               {anchor && (
                 <Death
@@ -941,7 +831,9 @@ export function Replay({
                 />
               )}
               <Stage
-                game={game}
+                {...{ history, camera, update }}
+                game={spatial}
+                reference={reference}
                 page={page}
                 row={row}
                 selected={player}

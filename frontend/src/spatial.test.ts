@@ -1,0 +1,408 @@
+import { expect, test } from "vitest";
+import pins from "./overlay-catalog.json";
+import {
+  geometry,
+  layout,
+  layoutChange,
+  referenceFor,
+  localMap,
+  residuals,
+  portrait,
+  mapArt,
+  overlayArt,
+  deviceMap,
+  type Atlas,
+  type Registration,
+} from "./heat-plane";
+import {
+  roundFrame,
+  trail,
+  trailTail,
+  change,
+  framing,
+  frameCamera,
+  placeLabels,
+  type Point,
+  type SequenceFrame,
+} from "./spatial";
+const uuid = "00000000-0000-0000-0000-000000000001";
+const atlas: Atlas = {
+  uuid,
+  displayName: "Museum",
+  mapUrl: "test",
+  displayIcon:
+    "https://media.valorant-api.com/maps/" + uuid + "/displayicon.png",
+  xMultiplier: 0.001,
+  yMultiplier: -0.001,
+  xScalarToAdd: 0.5,
+  yScalarToAdd: 0.5,
+  callouts: [
+    [0, 0],
+    [20, -50],
+    [130, 0],
+    [50, 20],
+  ].map(([x, y]) => ({ location: { x, y } })),
+};
+const map = {
+  source: "GRID Starter",
+  revision: "af2355877299e99b27e247951415e6fb5a40fc82",
+  name: "Museum",
+  mapId: "a",
+  patch: "1.02",
+  quality: { patchVerified: true },
+};
+const catalog = { version: "2.01.00.2", maps: [atlas], roles: {} };
+const proof: Registration = {
+  uuid,
+  version: "1.04.00.1",
+  patch: map.patch,
+  source: "GRID Starter",
+  revision: "af2355877299e99b27e247951415e6fb5a40fc82",
+  name: map.name,
+  sha256: "1".repeat(64),
+  evidence: "fixture",
+  floor: "test",
+  units: true,
+  controls: [
+    [0, 0, 0.5, 0.5],
+    [10, 0, 0.5, 0.49],
+    [200, 0, 0.5, 0.3],
+    [0, 200, 0.7, 0.5],
+  ],
+  holdouts: [[100, 80, 0.58, 0.4]],
+  historical: {
+    version: "1.02.00.1",
+    geometry: geometry(atlas)!,
+    sha256: "1".repeat(64),
+    evidence: "fixture historical",
+  },
+};
+test("identical catalog geometry may span patches with independent history and landmark evidence", () => {
+  expect(referenceFor(map, catalog, [proof]).basis).toBe(proof);
+  expect(residuals(atlas, proof)?.inverse).toBeLessThan(1e-6);
+  expect(
+    geometry({ ...atlas, callouts: atlas.callouts.slice().reverse() }),
+  ).toBe(geometry(atlas));
+  for (const bad of [
+    { mapUrl: "other" },
+    { xMultiplier: 0.002 },
+    { callouts: atlas.callouts.slice(1) },
+    { callouts: [] },
+    { yMultiplier: 0.001 },
+    { xScalarToAdd: 0.4 },
+  ]) {
+    expect(
+      referenceFor(map, { ...catalog, maps: [{ ...atlas, ...bad }] }, [proof])
+        .basis,
+    ).toBeUndefined();
+  }
+  for (const bad of [
+    { historical: undefined },
+    { units: false },
+    { historical: { ...proof.historical!, version: "1.03" } },
+    { sha256: "5".repeat(64) },
+    { controls: proof.controls.slice(0, 3) },
+    { holdouts: [[10, 0, 0.5, 0.49]] },
+    { holdouts: [[100, 80, 0.58, 0.401]] },
+  ]) {
+    expect(
+      referenceFor(map, catalog, [{ ...proof, ...bad } as Registration]).basis,
+    ).toBeUndefined();
+  }
+  expect(referenceFor(map, catalog, [proof, proof]).basis).toBeUndefined();
+  expect(
+    referenceFor({ ...map, revision: "invalid" }, catalog, [proof]).basis,
+  ).toBeUndefined();
+  expect(
+    referenceFor({ ...map, quality: undefined }, catalog, [proof]).basis,
+  ).toBeUndefined();
+});
+test("recorded geometry breaks veto even a numerically matching plane", () => {
+  expect(layoutChange("Lotus", "12.04", "13.11.00.1")).toBe("12.05");
+  expect(layoutChange("Lotus", "12.05", "13.11.00.1")).toBeUndefined();
+  const changed = {
+    ...proof,
+    name: "Lotus",
+    patch: "12.04",
+    version: "12.05.00",
+    historical: { ...proof.historical!, version: "12.04.00" },
+  };
+  expect(
+    referenceFor(
+      { ...map, name: "Lotus", patch: "12.04" },
+      {
+        ...catalog,
+        version: "12.05.00",
+        maps: [{ ...atlas, displayName: "Lotus" }],
+      },
+      [changed],
+    ).basis,
+  ).toBeUndefined();
+});
+function candidate(name: string, patch: string) {
+  const pin = pins.maps.find((p) => p.name === name)!;
+  const [xMultiplier, yMultiplier, xScalarToAdd, yScalarToAdd] = pin.transform;
+  const a = {
+    displayName: pin.name,
+    uuid: pin.uuid,
+    mapUrl: pin.mapUrl,
+    displayIcon:
+      "https://media.valorant-api.com/maps/" + pin.uuid + "/displayicon.png",
+    xMultiplier,
+    yMultiplier,
+    xScalarToAdd,
+    yScalarToAdd,
+    // Deliberately different callouts. The numerical screen alone must
+    // never grant an image, even though these points all project in bounds.
+    callouts: [
+      [0.3, 0.3],
+      [0.7, 0.3],
+      [0.7, 0.7],
+    ].map(([u, v]) => ({
+      location: {
+        x: (v - yScalarToAdd) / yMultiplier,
+        y: (u - xScalarToAdd) / xMultiplier,
+      },
+    })),
+  };
+  const game = deviceMap({ name, patch, quality: { patchVerified: true } });
+  return { game, a, data: { version: pins.version, maps: [a], roles: {} } };
+}
+
+test("screened 2D references cannot supply calibration or pass with substituted geometry", async () => {
+  let count = 0;
+  for (const p of pins.maps) {
+    for (const patch of p.patches) {
+      const { game, data } = candidate(p.name, patch);
+      const ref = referenceFor(game, data);
+      expect(ref.approximate?.sha256).toBe(p.sha256);
+      expect(ref.basis).toBeUndefined();
+      expect(ref.state).toBe("Provisional");
+      await expect(overlayArt(ref)).rejects.toThrow(
+        "Approximate overlay disabled",
+      );
+      await expect(overlayArt(ref, true)).rejects.toThrow(
+        "Catalog geometry changed",
+      );
+      count++;
+    }
+    for (const patch of p.conflicts) {
+      const { game, data } = candidate(p.name, patch);
+      expect(referenceFor(game, data).reason).toMatch(/orientation/);
+      expect(referenceFor(game, data).approximate).toBeUndefined();
+    }
+  }
+  expect(count).toBe(38);
+  expect(pins.maps).toHaveLength(13);
+});
+
+test("missing, crossed and contradicted evidence stays raw", () => {
+  for (const [name, patch] of [
+    ["corrode", "12.04"],
+    ["lotus", "11.00"],
+    ["abyss", "11.07"],
+    ["breeze", "11.00"],
+    ["pearl", "11.00"],
+  ]) {
+    const { game, data } = candidate(name, patch);
+    expect(referenceFor(game, data).reason).toMatch(/changed/);
+  }
+  const { game, data, a } = candidate("haven", "12.04");
+  for (const bad of [
+    { patch: "12.03" },
+    { patch: "12.04.00" },
+    { quality: undefined },
+    { source: undefined },
+    { source: "Other" },
+    { revision: undefined },
+    { revision: "old" },
+  ])
+    expect(referenceFor({ ...game, ...bad }, data).approximate).toBeUndefined();
+  for (const bad of [
+    { uuid },
+    { displayIcon: a.displayIcon + "?x=1" },
+    { mapUrl: "other" },
+    { callouts: [] },
+    { xMultiplier: -a.xMultiplier },
+    { yMultiplier: 0 },
+    { xScalarToAdd: 0 },
+    { yScalarToAdd: NaN },
+  ])
+    expect(
+      referenceFor(game, { ...data, maps: [{ ...a, ...bad }] }).approximate,
+    ).toBeUndefined();
+  expect(
+    referenceFor(game, { ...data, maps: [a, a] }).approximate,
+  ).toBeUndefined();
+  expect(
+    referenceFor(game, { ...data, version: "12.04.00" }).approximate,
+  ).toBeUndefined();
+  const invalid = {
+    ...proof,
+    name: game.name,
+    patch: "12.04",
+    uuid: a.uuid,
+    units: false,
+  };
+  expect(referenceFor(game, data, [invalid]).approximate).toBeUndefined();
+  expect(
+    referenceFor(game, data, [invalid, invalid]).approximate,
+  ).toBeUndefined();
+});
+
+test("local metadata inherits confirmation only within the identical retained selection", () => {
+  const d = {
+    ready: [{ sid: "match", mapId: "a" }],
+    confirmed: true,
+    client: {},
+    retained: ["match"],
+    reports: new Map([["match", [map]]]),
+  };
+  const local = (options: {}, game = map) =>
+    localMap({ ...d, ...options } as any, "match", game, [
+      proof.source,
+      proof.revision,
+    ]).quality?.patchVerified;
+  expect(local({})).toBe(true);
+  for (const denied of [
+    { confirmed: false },
+    { client: null },
+    { ready: [] },
+    { retained: [] },
+  ])
+    expect(local(denied)).toBe(false);
+  expect(local({}, { ...map, patch: "1.01" })).toBe(false);
+});
+test("images reject arbitrary urls before a request", async () => {
+  await expect(portrait("https://invalid.example/icon")).rejects.toThrow();
+  await expect(mapArt(atlas.displayIcon + "?other")).rejects.toThrow();
+});
+test("framing limits an isolated location without altering source samples or shared scales", () => {
+  const points: Point[] = Array.from({ length: 15 }, (_, i) => [
+    i * 100,
+    i * 100,
+  ]);
+  const all = [...points, ...Array(100).fill(points[0]), [1e8, 5] as Point];
+  const view = framing(all)!;
+  expect(view.outside).toBe(1);
+  expect(view.fit).toEqual([
+    [0, 0],
+    [1400, 1400],
+  ]);
+  expect(view.full[1][0]).toBe(1e8);
+  expect(
+    framing([
+      [0, 0],
+      [0, 0],
+      [20000, 100],
+    ])?.outside,
+  ).toBe(0);
+  const group = { density: all.map(([x, y]) => [x, y, 0.5, 0]), landmarks: [] };
+  const peer = { density: [[200, 200, 0.35, 0]], landmarks: [] };
+  const fit = layout(group, [group, peer], 100);
+  expect(fit.boxes[2].l).toBe(layout(peer, [group, peer], 100).boxes[0].l);
+  expect(fit.boxes.length).toBe(all.length);
+  expect(fit.outside).toBe(1);
+  expect(layout(group, [group, peer], 100, undefined, true).outside).toBe(0);
+  expect(
+    frameCamera([
+      [-1e308, 0],
+      [1e308, 0],
+    ]).at([1e308, 0]),
+  ).toEqual([0.5, 0]);
+  expect(
+    frameCamera([
+      [0, 0],
+      [0, 0],
+    ]).at([0, 0]),
+  ).toEqual([0, 0]);
+});
+test("ten overlapping participants retain distinct labels including at corners", () => {
+  for (const v of [0, 300, 600]) {
+    const points = Array.from({ length: 10 }, (): Point => [v, v]);
+    const labels = placeLabels(points, 140, 44);
+    expect(labels).toEqual(placeLabels(points, 140, 44));
+    labels.forEach(([x, y], i) => {
+      expect(x >= 70 && x <= 530 && y >= 22 && y <= 578).toBe(true);
+      expect(
+        labels
+          .slice(0, i)
+          .every(([u, w]) => Math.abs(x - u) >= 140 || Math.abs(y - w) >= 44),
+      ).toBe(true);
+    });
+  }
+});
+function event(n: number, extra: Partial<SequenceFrame> = {}): SequenceFrame {
+  return {
+    type: "",
+    session: 1,
+    sequence: n,
+    ordinal: 0,
+    tickNs: String(n * 1e9),
+    paused: false,
+    order: "Verified",
+    lifeSupport: { a: [2, n] },
+    lanes: { a: { position: [[n, 1], 0, "Exact"] } },
+    action: {},
+    ...extra,
+  };
+}
+test("trails retain distinct exact observations in the prefix only", () => {
+  const rows = [event(0), event(1, { lifeSupport: { a: [1, 0] } }), event(2)];
+  expect(trail(trailTail(rows), "a", 3, false)).toEqual(
+    trail(rows, "a", 3, false),
+  );
+  expect(trailTail(Array(100).fill(rows[0]))).toHaveLength(40);
+  expect(trail(rows, "a", 3, false).map((x) => x.age)).toEqual([1, 2]);
+  expect(trail(rows, "a", 1, false).map((x) => x.age)).toEqual([1]);
+  expect(trail(rows, "a", 3, true)).toEqual([]);
+  expect(trail(rows, "a", 0, false)).toEqual([]);
+  expect(roundFrame(rows)?.full).toEqual([
+    [0, 1],
+    [2, 1],
+  ]);
+  const conflict = event(1, {
+    ordinal: 1,
+    lanes: { a: { position: [[5, 5], 0, "Exact"] } },
+  });
+  expect(trail([rows[0], rows[1], conflict, rows[2]], "a", 5, false)).toEqual(
+    [],
+  );
+});
+test("trail and playback cut at invalid boundaries without filling holes", () => {
+  const a = event(1);
+  for (const extra of [
+    { paused: true },
+    { break: "reset" },
+    { order: "Conflicting" },
+    { session: 2 },
+    { sequence: 3 },
+    { tickNs: "0" },
+    { tickNs: "4000000001" },
+  ]) {
+    const b = event(2, extra);
+    expect(change(a, b)?.stop).toBe(true);
+    expect(trail([a, b], "a", 10, false)).toEqual([]);
+  }
+  for (const extra of [
+    { lifeBreaks: ["a"] },
+    { lifeSupport: {} },
+    { lifeSupport: { a: [-1, 0] } },
+    { type: "teleport" },
+    { lanes: {} },
+    { lanes: { a: { position: [[0, 1], 0, "Nearby"] } } },
+    { lanes: { a: { position: [[NaN, 0], 0, "Exact"] } } },
+  ]) {
+    expect(
+      trail(
+        [event(0), event(1, extra as Partial<SequenceFrame>), event(2)],
+        "a",
+        5,
+        false,
+      ),
+    ).toEqual([]);
+  }
+  expect(trail([event(0), event(1, { full: true })], "a", 3, false)).toEqual(
+    [],
+  );
+});

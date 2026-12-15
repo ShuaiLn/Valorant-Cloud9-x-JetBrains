@@ -962,3 +962,11 @@ Fixed the Production startup guard and origin selection locally. The owner shoul
 ### Heatmap and replay maintenance · 2026-12-14
 
 Implemented [shared heatmap and replay maintenance](docs/heatmap-evidence.md) locally. The 50-series audit, local browser, targeted regression and build checks cover available evidence. All historical map overlays remain withheld. Next action is owner review of the local build and the calibration gaps. Keep 43/78 unchanged. Hosted verification needs separate authorization.
+
+### Historical map and replay maintenance · 2026-12-14
+
+Local [historical compatibility and replay](docs/spatial-compatibility.md) work covers 13 maps and 210 indexed versions. The shared renderer supports independently verified cross-version art. No real registration qualified. Next work on VERIFY-033 requires an authorized historical survey with independent XY pairs and floor evidence. Preserve 43/78 and the earlier health holds.
+
+### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
+
+[Historical overlays](docs/spatial-compatibility.md) completed locally across the shared heatmap and replay views. Of 210 pairs, 38 support opt-in reference art and 172 remain raw only. No verified historical registration. Next action is owner review of S3. Historical Completion remains 43/78 and release holds continue.

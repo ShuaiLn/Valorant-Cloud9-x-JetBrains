@@ -100,7 +100,7 @@ def page(q, owner, match, kind):
                 }
                 rows = samples if kind == "movement" else result["summary"]["cells"]
                 result["reason"] = (
-                    "Raw source grid only. No calibrated floor. Map overlays and paths withheld."
+                    "Raw source grid. Historical alignment is checked separately. No inferred paths."
                 )
             else:
                 from analytics.timeline import reduce_round

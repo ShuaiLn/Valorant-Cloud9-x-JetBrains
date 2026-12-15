@@ -271,3 +271,11 @@ Use the [targeted authentication checks](tests/test_production_auth.py) for this
 ### Heatmap and replay maintenance · 2026-12-14
 
 Use the [local heatmap and replay checks](docs/heatmap-evidence.md) on the authorized device or private cache. Keep original life stamps, reconstructed support, reported cells and visual smoothing distinct. Verify any future map registration against the historical evidence and rights requirements. Preserve prior checkpoints, release holds and the Phase 5 boundary. No push or deployment.
+
+### Historical map and replay maintenance · 2026-12-14
+
+Use the [geometry and replay checks](docs/spatial-compatibility.md) for local maintenance. Reuse the signed-off historical screens. Require independently reviewed historical controls, floor, units and asset rights before registering any player overlay. Keep the earlier checkpoints, consent and release holds. No Phase 6, push or deployment.
+
+### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
+
+Use [the overlay checks](docs/spatial-compatibility.md) and `scripts.overlay_checkpoint` on S3. Keep approximate art opt-in and display-only. Recheck public image and geometry pins before expanding coverage. Retain earlier archives and the Phase 5 boundary. No push or deployment.

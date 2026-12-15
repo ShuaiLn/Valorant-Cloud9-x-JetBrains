@@ -11,6 +11,7 @@ import { report } from "./scouting";
 import type { Ledger } from "./economy";
 import { death, opportunities, patterns, type Opportunity } from "./deaths";
 import { ordered, eliminations, snapshot } from "./moments";
+import { roundFrame } from "./spatial";
 import {
   around,
   csv,
@@ -681,6 +682,7 @@ const replayIndexes = new WeakMap<
   {
     rows: ReturnType<typeof ordered>;
     kills: ReturnType<typeof eliminations>;
+    frame?: ReturnType<typeof roundFrame>;
   }
 >();
 async function view(path: string) {
@@ -761,6 +763,7 @@ async function view(path: string) {
   if (url.pathname === root + "/observations")
     return around(r, q.get("eventId")!, q.get("playerId")!);
   if (url.pathname !== root + "/replay/windows") throw Error("invalid");
+  replay.frame ??= roundFrame(rows);
   const mask = [active.version, algorithm, active.heatVersion, gid, n].join(
     "-",
   );
@@ -785,13 +788,13 @@ async function view(path: string) {
     mask,
     participants: m.participants,
     bounds: r.bounds,
+    frame: replay.frame,
     kills,
     events: [] as any[],
     nextCursor: null as string | null,
     hasFacts: true,
     sourceVersions: ["GRID Starter · on device", rev],
-    reason:
-      "Observed event states. Raw XY only. Floor and map transform unverified.",
+    reason: "Observed event states. Map alignment is checked separately.",
   };
   let left = 524288 - bytes.encode(JSON.stringify(page)).length - 256;
   for (const event of rows.slice(start, start + 100)) {

@@ -1,0 +1,147 @@
+{
+  "version": "13.11.00.6022148",
+  "source": "GRID Starter",
+  "revision": "af2355877299e99b27e247951415e6fb5a40fc82",
+  "maps": [
+    {
+      "name": "abyss",
+      "uuid": "224b0a95-48b9-f703-1bd8-67aca101a61f",
+      "mapUrl": "/Game/Maps/Infinity/Infinity",
+      "transform": [8.1e-5, -8.1e-5, 0.5, 0.5],
+      "geometry": "eb2742e73a2cece2075c31b737881ab7165423f1707a932e4edf1ab38200bc51",
+      "sha256": "466a3d18f78c251b416533959471bdef80b75e9dd3f8a89b1601e6c1ed4d299f",
+      "patches": ["13.05"],
+      "conflicts": []
+    },
+    {
+      "name": "ascent",
+      "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319",
+      "mapUrl": "/Game/Maps/Ascent/Ascent",
+      "transform": [7e-5, -7e-5, 0.813895, 0.573242],
+      "geometry": "3034e8de14c6c79d0b2542353d04e29a86e003427e037899541d419c26dcc2bc",
+      "sha256": "287357fcfce230ecb67704cafdb519a5bdb91602ed30f897474a65e86469c550",
+      "patches": ["10.10", "11.00", "12.09", "13.05"],
+      "conflicts": []
+    },
+    {
+      "name": "bind",
+      "uuid": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba",
+      "mapUrl": "/Game/Maps/Duality/Duality",
+      "transform": [5.9e-5, -5.9e-5, 0.576941, 0.967566],
+      "geometry": "457140dd55ae005fec0f06a7c9d51bc565a6de5a16ac649b9fee0e054e136fb1",
+      "sha256": "84f5ff72aa58bf677617ab5792def847c1c154b38f6e7458f7234121baa3507f",
+      "patches": ["11.00", "12.04"],
+      "conflicts": []
+    },
+    {
+      "name": "breeze",
+      "uuid": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53",
+      "mapUrl": "/Game/Maps/Foxtrot/Foxtrot",
+      "transform": [7e-5, -7e-5, 0.465123, 0.833078],
+      "geometry": "4633b0ff2d89c05592fe59ed37ddfa7dc1b7d8eae11320455f6332fa40d507ed",
+      "sha256": "82c6472afe6f34ac4c0d979fbf6df0a739c174292edf593f29b9495f3b3f84a2",
+      "patches": ["12.02", "12.09"],
+      "conflicts": []
+    },
+    {
+      "name": "corrode",
+      "uuid": "1c18ab1f-420d-0d8b-71d0-77ad3c439115",
+      "mapUrl": "/Game/Maps/Rook/Rook",
+      "transform": [7e-5, -7e-5, 0.526158, 0.5],
+      "geometry": "1c9aa15e334d889e673765fcd9446dc306459f3d0a54c61fe798e2b65df15bc0",
+      "sha256": "",
+      "patches": [],
+      "conflicts": ["11.00"]
+    },
+    {
+      "name": "fracture",
+      "uuid": "b529448b-4d60-346e-e89e-00a4c527a405",
+      "mapUrl": "/Game/Maps/Canyon/Canyon",
+      "transform": [7.8e-5, -7.8e-5, 0.556952, 1.155886],
+      "geometry": "3bc6c09b2f0c4348545f502d9d3d58730832a1a410ed12e7de07dc0cc4cade23",
+      "sha256": "d41e013eca94e680a61a4d4572929e46d818efce0fb3f065410d9d36399d1a6b",
+      "patches": ["10.07", "12.06", "12.09"],
+      "conflicts": []
+    },
+    {
+      "name": "haven",
+      "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047",
+      "mapUrl": "/Game/Maps/Triad/Triad",
+      "transform": [7.5e-5, -7.5e-5, 1.09345, 0.642728],
+      "geometry": "4e5c64ec77594261f5bea442840ca13a2961eb1a6d36045367021acf330330bd",
+      "sha256": "f8ccc9cfffaf3eeed0b735cf3ecffc1ce46f0fbb54bdb69d9ba72b63d32b4936",
+      "patches": [
+        "11.00",
+        "12.02",
+        "12.04",
+        "12.07",
+        "12.08",
+        "12.09",
+        "12.11",
+        "13.02",
+        "13.04"
+      ],
+      "conflicts": []
+    },
+    {
+      "name": "icebox",
+      "uuid": "e2ad5c54-4114-a870-9641-8ea21279579a",
+      "mapUrl": "/Game/Maps/Port/Port",
+      "transform": [7.2e-5, -7.2e-5, 0.460214, 0.304687],
+      "geometry": "221c1d634fbe0f59665144d38f4a980f646c00461c97690dcc5c89357b9c7254",
+      "sha256": "85b9cef2682985b2cf44f260d995d8123d40246f6d078dbf188fe27ed71723db",
+      "patches": ["10.07", "10.10", "11.00"],
+      "conflicts": []
+    },
+    {
+      "name": "lotus",
+      "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+      "mapUrl": "/Game/Maps/Jam/Jam",
+      "transform": [7.2e-5, -7.2e-5, 0.454789, 0.917752],
+      "geometry": "6ddee8fc53c83b089795400ddd6184fe8e1ed9cdd493ba71696e3d8d229aae8f",
+      "sha256": "d533af2a6fbc09f12579b2d33438a610d5846db61e56842ad3038087155851c2",
+      "patches": ["12.08", "12.09", "12.11", "13.01", "13.02", "13.05"],
+      "conflicts": []
+    },
+    {
+      "name": "pearl",
+      "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2",
+      "mapUrl": "/Game/Maps/Pitt/Pitt",
+      "transform": [7.8e-5, -7.8e-5, 0.480469, 0.916016],
+      "geometry": "acf777b54c5af3560edf011afcc26888196ba61d91b8268423f2e03d4c91641b",
+      "sha256": "",
+      "patches": [],
+      "conflicts": ["12.07", "12.09", "12.11"]
+    },
+    {
+      "name": "split",
+      "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2",
+      "mapUrl": "/Game/Maps/Bonsai/Bonsai",
+      "transform": [7.8e-5, -7.8e-5, 0.842188, 0.697578],
+      "geometry": "bb2741101ccd80385b006ebde20370433400dcd5ea824afcf943a2cfd6df2a60",
+      "sha256": "cc102270353627dab124a7c4ecc429fa150982aa7f243b944ac15f8f83b5b7c8",
+      "patches": ["10.10", "12.04", "12.06", "12.07", "12.09", "13.02"],
+      "conflicts": []
+    },
+    {
+      "name": "summit",
+      "uuid": "756da597-416b-c0f2-f47b-afbdf28670bc",
+      "mapUrl": "/Game/Maps/Plummet/Plummet",
+      "transform": [7.5e-5, -7.5e-5, 0.047401, 0.978891],
+      "geometry": "5c4624d073eb1efa54131d7f1e33b44ca09e86f7a06115b8ed75a28fc1beba2e",
+      "sha256": "e3ceb9a90958953933aa2e0a7821cb42eb80d622700be89c288d933ac855075f",
+      "patches": ["13.01", "13.02"],
+      "conflicts": []
+    },
+    {
+      "name": "sunset",
+      "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498",
+      "mapUrl": "/Game/Maps/Juliett/Juliett",
+      "transform": [7.8e-5, -7.8e-5, 0.5, 0.515625],
+      "geometry": "9c0da6fb77734af05524d72735db0009e3de55224521c6dc366033ddc16e6ed6",
+      "sha256": "",
+      "patches": [],
+      "conflicts": ["10.10", "11.00", "13.04"]
+    }
+  ]
+}

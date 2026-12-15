@@ -101,3 +101,19 @@ def test_grid_and_phase_separation():
         assert min(c["x"] for c in actions["cells"]) == -unit
     with pytest.raises(ValueError):
         density([part], 0)
+
+
+def test_native_camera_uses_full_round_and_keeps_original_extrema():
+    from analytics.replay import build, camera
+
+    points = {(i * 100, i * 100) for i in range(15)} | {(100000000, 5)}
+    bounds = [[0, 0], [100000000, 1400]]
+    assert camera(points, bounds) == {"fit": [[0, 0], [1400, 1400]], "full": bounds, "outside": 1}
+    assert camera(set(), None) is None
+    assert camera({(0, 0), (10, 10000)}, [[0, 0], [10, 10000]])["outside"] == 0
+    rows = [event(i * 100, i * 100, "sample", alive=True) for i in range(15)]
+    rows.append(event(1500, 100000000, "sample", alive=True))
+    result = build(rows, None, framing=True)
+    assert result["frame"]["outside"] == 1
+    assert result["frame"]["full"] == result["bounds"]
+    assert result["frame"]["fit"][1][0] == 1400

@@ -221,7 +221,7 @@ def describe(name, patch, source, show_reference):
             out.update(atlas(version, record))
             if out["catalogPatch"] != patch:
                 out["reason"] = (
-                    "Historical patch differs or is unknown. Only the separate catalog reference is shown."
+                    "Separate catalog reference. Historical geometry and floor remain unverified."
                 )
         except (Unavailable, StopIteration, ValueError, KeyError, TypeError, AttributeError):
             out["reason"] = "Reference unavailable. Keep the historical evidence table."

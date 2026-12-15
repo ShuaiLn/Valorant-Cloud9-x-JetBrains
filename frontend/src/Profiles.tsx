@@ -4,6 +4,7 @@ import { get } from "./api";
 import { Feedback } from "./Access";
 import { Table } from "./Shell";
 import { SourceGrid } from "./Heatmap";
+import type { SpatialMap } from "./heat-plane";
 import { resolutions } from "./device-tactics";
 
 type Group = {
@@ -76,7 +77,7 @@ type Grid = {
     example: string;
   }[];
 };
-function Heatmap({ grid }: { grid: Grid }) {
+function Heatmap({ grid, spatial }: { grid: Grid; spatial?: SpatialMap }) {
   const [cell, select] = useState(0);
   const [open, show] = useState(false);
   const current = grid.cells[cell] ?? grid.cells[0];
@@ -89,6 +90,7 @@ function Heatmap({ grid }: { grid: Grid }) {
         <>
           {open && (
             <SourceGrid
+              map={spatial}
               size={grid.unit}
               cells={grid.cells.map((c) => ({
                 x: c.x,
@@ -100,7 +102,7 @@ function Heatmap({ grid }: { grid: Grid }) {
           <p>
             Source coordinate cells · {grid.unit} units. Color shows share of
             observations, from under 1% to at least 25%. Select a cell to see
-            its rounds. No calibrated floor.
+            its rounds.
           </p>
           <div className="profile-grid">
             {grid.cells.map((r, i) => (
@@ -178,12 +180,14 @@ function position(x: number[] | null) {
   return x ? x.join(", ") + " · one sample" : "Unknown";
 }
 export function Profiles({
+  spatial,
   kind,
   scope,
   match,
   map,
   filters,
 }: {
+  spatial?: SpatialMap;
   kind: string;
   scope: string;
   match: string;
@@ -399,7 +403,7 @@ export function Profiles({
                 </select>
               </label>
               {summary.grids.map((grid) => (
-                <Heatmap key={grid.label} grid={grid} />
+                <Heatmap key={grid.label} grid={grid} spatial={spatial} />
               ))}
               {!casts && (
                 <details>

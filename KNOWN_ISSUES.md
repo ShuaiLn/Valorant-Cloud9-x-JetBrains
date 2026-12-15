@@ -244,3 +244,11 @@ Production `7fde58b` fails before credential verification. The shared base URL a
 ### Heatmap and replay maintenance · 2026-12-14
 
 VERIFY-033 remains open for historical artwork alignment. The [map inventory](docs/heatmap-evidence.md) lists 210 indexed keys, 48 tested on cached streams and 162 without such testing. No verified historical floor and independent landmark pairs. Keep source XY and the optional separate catalog. Unknown life state persists on 73.55% of the pooled player-events. Cache-only evaluation cannot establish live delivery or current hosted behavior. Preserve all prior holds.
+
+### Historical map and replay maintenance · 2026-12-14
+
+VERIFY-033 remains open. The [compatibility audit](docs/spatial-compatibility.md) found 43 indexed versions separated from the inspected catalog by documented layout changes. Seven of 48 screens favor a different orientation. No certified historical floor or paired landmark set is available. All real samples retain raw XY, with optional separate catalog art. Live delivery and hosted behavior remain untested for this change.
+
+### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
+
+VERIFY-033 remains open. [Coverage](docs/spatial-compatibility.md) excludes 162 unscreened pairs, seven orientation conflicts and three more layout mismatches. A changed catalog build or failed image check withholds approximate art. Preserve VERIFY-008 partial and all earlier release holds. No hosted application retest.

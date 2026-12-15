@@ -52,6 +52,9 @@
 !frontend/src/deaths.ts
 !frontend/src/device-tactics.ts
 !frontend/src/heat-plane.ts
+!frontend/src/spatial.ts
+!frontend/src/map-changes.json
+!frontend/src/overlay-catalog.json
 !frontend/package.json
 !frontend/package-lock.json
 !frontend/tsconfig.json
