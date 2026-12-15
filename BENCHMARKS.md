@@ -545,3 +545,9 @@ All 13 reference priorities matched. The hosted live brief retained its saved se
 ### BM-6F-001 · One-use PDF
 
 Both protected sizes produced three pages and 30,510 bytes each. Used, expired and revoked receipts were denied.
+
+### BM-2D-002 · Worker environment isolation · MEASURED_LOCAL
+
+2026-12-15. The [targeted tests](docs/worker-routing.md) passed 49 distinct Python cases across two batches and four Node relay cases. PostgreSQL 017 upgrade, guarded local downgrade and reapply retained 76 historical local jobs. Both simulated hosted logins completed a two-step job with two usage records and no remaining reservation. Wrong host, environment, signature, replay, stale lease, lost delivery and missing signing configuration were exercised. Vault, Cron, network delivery and provider responses were simulated. Hosted inspection was read-only. No paid generation or hosted throughput measurement.
+
+Hosted rehearsal on 2026-12-15 preserved all 37 completed jobs with both routes disabled and rolled back to 016. The private backup covers 45 tables. Both Edge origins and Preview protection matched. Protected candidate dpl_DKjrQ4wR1zMbFGrUQc1LZVSoBtdC returned HTTP 500 during database login. Five targeted startup and credential diagnostic checks passed locally. Live worker acceptance remains open.

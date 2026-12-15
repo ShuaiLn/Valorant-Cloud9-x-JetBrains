@@ -35,10 +35,12 @@ def transaction(owner=None):
         engine.begin() as connection,
         connection.connection.driver_connection.cursor(row_factory=dict_row) as db,
     ):
-        if owner is None:
-            db.execute("SELECT set_config('match.internal','on',true)")
-        else:
-            db.execute("SELECT set_config('match.owner',%s,true)", (str(owner),))
+        db.execute(
+            """SELECT set_config('match.environment',%s,true),
+                      set_config('match.sync_destination',%s,true),
+                      set_config('match.internal',%s,true),set_config('match.owner',%s,true)""",
+            (settings.environment, settings.sync_destination, "on" if owner is None else "off", str(owner or "")),
+        )
         yield db
 
 

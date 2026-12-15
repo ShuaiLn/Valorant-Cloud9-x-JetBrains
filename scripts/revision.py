@@ -4,14 +4,25 @@ import csv
 import hashlib
 import json
 import re
+import subprocess
+from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
+from zipfile import ZipFile
 
 from scripts.validate import ALLOWED, LEAK, REF, SECTIONS, require, validate_legacy
 
 BASE = Path("docs/revision-5-baseline.json")
 LIVE = Path("docs/phase-4.json")
 COACH = Path("docs/phase-6.json")
+ACCEPTED_COMMIT = "1195c2c03331e1ae583d62f9d45867b69e7c35ed"
+ROUTING_CHANGES = {
+    "backend/ai.py",
+    "backend/coach_work.py",
+    "backend/jobs.py",
+    "backend/reports.py",
+    "scripts/revision.py",
+}
 PLAN_SHA = "469566c0e84616cc4a3d9946e3479332cf6a50e3e1f5a6e07957dd2e5e82cd63"
 GRID_GRANT = Path("docs/phase-5-authorization.json")
 PHASE4_ZIP = "affb5363b7591f4fe5c94b34af8bcc2c25518ea5330f99fb91f26482e3b6dba4"
@@ -37,6 +48,23 @@ def digest(data):
 
 def sha(path):
     return digest(Path(path).read_bytes())
+
+
+@lru_cache
+def accepted_source(name):
+    """Read the original bytes for a file superseded by routing maintenance."""
+    require(name in ROUTING_CHANGES, "Unexpected historical source")
+    try:
+        data = subprocess.check_output(
+            ["git", "--no-lazy-fetch", "cat-file", "blob", f"{ACCEPTED_COMMIT}:{name}"],
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        from scripts.recovery import FOLDER
+
+        with ZipFile(FOLDER / "PHASE-6-ACCEPTANCE-002.zip") as archive:
+            data = archive.read(name)
+    return digest(data)
 
 
 def locked(key, text):
@@ -152,13 +180,20 @@ def check_record(p, detail, state, refs, progress):
             )
             if (p, name) in ARCHIVED:
                 path = Path("docs/phase-4-snapshots") / Path(name).name
-            require(sha(path) == value, "Evidence drift " + name)
+            actual = (
+                accepted_source(name) if p.startswith("6") and name in ROUTING_CHANGES else sha(path)
+            )
+            require(actual == value, "Evidence drift " + name)
     else:
         require(re.search(r"(VERIFY|ISSUE)-\d+", block), "Missing blocker")
     return code
 
 
 def current(docs):
+    routing = json.loads(Path("docs/worker-routing.json").read_bytes())
+    require(ROUTING_CHANGES <= routing.keys(), "Incomplete worker inputs")
+    for name, expected in routing.items():
+        require(sha(name) == expected, "Worker input drift " + name)
     pins = json.loads(BASE.read_bytes())
     live = json.loads(LIVE.read_bytes())
     # The signed plan retains its Phase 5 header and review log.

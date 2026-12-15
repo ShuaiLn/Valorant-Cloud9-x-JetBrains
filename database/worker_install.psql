@@ -1,0 +1,29 @@
+\set ON_ERROR_STOP on
+-- Run through the approved session pooler as postgres. No passwords or signing keys here.
+BEGIN;
+SET LOCAL lock_timeout='5s';
+SELECT set_config('worker.expected_preview', :'preview_origin',true);
+LOCK TABLE private.migrations,private.jobs IN ACCESS EXCLUSIVE MODE;
+DO $$
+BEGIN
+ IF current_user<>'postgres' OR current_database()<>'postgres'
+    OR (SELECT array_agg(version ORDER BY version) FROM private.migrations)
+       IS DISTINCT FROM ARRAY(SELECT generate_series(1,16))
+    OR NOT EXISTS(SELECT FROM private.preview_origin WHERE origin=
+       current_setting('worker.expected_preview',true))
+ THEN RAISE EXCEPTION 'Check project, original Preview alias and installed schema'; END IF;
+ IF EXISTS(SELECT FROM private.jobs WHERE state IN ('PROCESSING','FETCHING','VERIFYING','ANALYZING'))
+    OR EXISTS(SELECT FROM private.ai_requests WHERE state='sent')
+    OR EXISTS(SELECT FROM private.relay_tickets WHERE created>now()-interval '60 seconds')
+ THEN RAISE EXCEPTION 'Drain active leases and in-flight requests first'; END IF;
+ IF EXISTS(SELECT FROM private.jobs WHERE state IN ('QUEUED','WAITING_RETRY','PAUSED_BUDGET'))
+    AND current_setting('worker.legacy_preview_confirmed',true) IS DISTINCT FROM 'yes'
+ THEN RAISE EXCEPTION 'Verify every untagged pending job belongs to Preview before continuing'; END IF;
+END $$;
+\ir 017.up.sql
+\ir worker_hosted.sql
+INSERT INTO private.worker_routes(environment,origin) VALUES('production', :'production_origin');
+INSERT INTO private.migrations(version) VALUES(17);
+SELECT environment,enabled,origin FROM private.worker_routes ORDER BY environment;
+SELECT environment,state,count(*) FROM private.jobs GROUP BY 1,2;
+COMMIT;

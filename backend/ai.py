@@ -115,6 +115,9 @@ def scoped_settings(row):
 
 
 def settings_row(db, lock=False):
+    if lock:
+        # Separate policies still draw from the same account-wide spend ceiling.
+        db.execute("SELECT pg_advisory_xact_lock(420016)")
     return scoped_settings(
         db.execute("SELECT * FROM private.ai_settings" + (" FOR UPDATE" if lock else "")).fetchone()
     )
@@ -429,6 +432,7 @@ def reserve(db, owner, version, job, payload, revision, automatic=False):
     key = fingerprint(version, p)
     previous = db.execute(
         """SELECT job,state FROM private.ai_requests WHERE owner=%s AND fingerprint=%s
+        AND environment=private.worker_environment()
         AND state NOT IN ('released','rejected')""",
         (owner, key),
     ).fetchone()

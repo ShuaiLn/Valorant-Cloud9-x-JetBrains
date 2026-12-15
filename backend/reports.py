@@ -429,7 +429,7 @@ def response(report, row, owner, cached):
         known = db.execute(
             """SELECT i.selections,r.model FROM private.ai_interpretations i
             JOIN private.ai_requests r ON i.request=r.id WHERE i.owner=%s AND i.version=%s
-            AND r.fingerprint=%s AND r.state='accepted'""",
+            AND r.environment=private.worker_environment() AND r.fingerprint=%s AND r.state='accepted'""",
             (owner, version, ai.fingerprint(version, p)),
         ).fetchone()
     allowed = [s for s in report["sections"] if granted(s, "ai")]

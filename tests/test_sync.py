@@ -10,6 +10,7 @@ from backend.auth import transaction
 
 @pytest.fixture
 def isolated(monkeypatch):
+    monkeypatch.setattr(sync.settings, "sync_destination", "preview")
     monkeypatch.setenv("SYNC_SIGNING_SECRET", uuid.uuid4().hex)
     with transaction() as db, db.connection.transaction(force_rollback=True):
 
@@ -87,3 +88,36 @@ def test_invalid_payloads(isolated, monkeypatch):
     assert sync.drain(sync.receive)["claimed"] == 0
     with pytest.raises(HTTPException):
         sync.result(items[1]["id"])
+
+
+def test_independent_delivery_and_acknowledgement(isolated, monkeypatch):
+    db, version, items = isolated
+    monkeypatch.setenv("WORKER_PREVIEW_ORIGIN", "https://protected.example.org")
+    monkeypatch.setenv("WORKER_PRODUCTION_ORIGIN", "https://app.example.org")
+    monkeypatch.setenv("SYNC_ENABLED", "1")
+    monkeypatch.setenv("SYNC_PREVIEW_PROTECTION", "preview-only")
+    monkeypatch.setenv("SYNC_PRODUCTION_SIGNING_SECRET", sync.os.environ["SYNC_SIGNING_SECRET"])
+    preview = sync.envelope("upsert", [sync.packet(version, items[0])])
+    monkeypatch.setattr(sync.settings, "sync_destination", "production")
+    db.execute("SELECT set_config('match.sync_destination','production',true)")
+    assert not sync.claim()[1]
+    for headers in [preview[1], {**preview[1], "x-sync-environment": "production"}]:
+        with pytest.raises(HTTPException) as e:
+            sync.receive(preview[0], headers)
+        assert e.value.status_code == 403
+    sync.enqueue(db, version, items)
+
+    def delivery(url, *, content, headers, timeout, follow_redirects):
+        assert url == "https://app.example.org" + sync.PATH
+        assert "x-vercel-protection-bypass" not in headers
+        assert not follow_redirects
+        return sync.httpx.Response(
+            200, request=sync.httpx.Request("POST", url), json=sync.receive(content, headers)
+        )
+
+    monkeypatch.setattr(sync.httpx, "post", delivery)
+    assert sync.drain()["accepted"] == 2
+    assert not sync.claim()[1]
+    db.execute("SELECT set_config('match.sync_destination','preview',true)")
+    monkeypatch.setattr(sync.settings, "sync_destination", "preview")
+    assert len(sync.claim()[1]) == 2

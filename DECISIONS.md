@@ -561,3 +561,7 @@ Use [server-authored fictional cases](docs/phase-6.md) with a separate pin and n
 Use OPENAI_API_KEY directly. Scope Preview discovery to the deployment so a stale denial cannot mask a corrected credential. Expose only allowlisted status and category in [administrator diagnostics](docs/phase-6.md). Preserve the approved plan as a pinned baseline and validate the six current records separately against its dependencies.
 
 HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001
+
+### ADR-079 Bind worker claims and delivery to the application environment
+
+Require an inherited restricted login and matching transaction context for each hosted queue. Intersect environment and existing owner policies at the database. Keep account limits shared under the original claim lock and serialize AI budget admission across policies. Sign separate relay and worker messages for a single authorized origin. Preserve existing local synchronization leases and bind each outbox entry and signature to one destination. See [rollout and recovery](docs/worker-routing.md).

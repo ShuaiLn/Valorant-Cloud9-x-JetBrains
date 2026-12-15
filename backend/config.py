@@ -1,3 +1,4 @@
+import logging
 import os
 import re
 from datetime import UTC, datetime
@@ -5,9 +6,22 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 
 ROOT = Path("D:/ValorantIntelligenceData")
+HOSTED = ("preview", "production")
+
+
+def authorized_origin(origin):
+    return bool(
+        re.fullmatch(
+            r"https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+            r"(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+",
+            origin,
+        )
+    )
+
+
 if not os.getenv("VERCEL") and os.getenv("APP_ENV", "local") == "local":
     load_dotenv(ROOT / ".env", interpolate=False)
 
@@ -15,8 +29,10 @@ if not os.getenv("VERCEL") and os.getenv("APP_ENV", "local") == "local":
 class Settings:
     def __init__(self):
         env = os.getenv("APP_ENV", "")
+        self.environment = env
         self.local = env == "local"
         self.production = env == "production"
+        self.sync_destination = os.getenv("SYNC_DESTINATION", "preview") if self.local else env
         vercel = os.getenv("VERCEL")
         if (
             env not in {"local", "preview", "production"}
@@ -47,13 +63,12 @@ class Settings:
             ):
                 raise RuntimeError("Use the local D: cache and loopback services")
         elif not (
-            self.origin.startswith("https://")
-            and urlsplit(self.origin).path == ""
+            authorized_origin(self.origin)
             and parse_qs(urlsplit(self.url).query).get("sslmode") in (["require"], ["verify-full"])
         ):
             raise RuntimeError("Hosted environments require TLS")
         elif vercel and (
-            not (urlsplit(self.url).username or "").startswith("match_app.")
+            not (urlsplit(self.url).username or "").startswith(("match_app.", f"match_app_{env}."))
             or any(os.getenv(k) for k in ("DIRECT_DATABASE_URL", "DATABASE_DIRECT_URL"))
         ):
             raise RuntimeError("Use a restricted hosted login")
@@ -85,6 +100,40 @@ engine = create_engine(
     connect_args={"connect_timeout": 5, "prepare_threshold": None},
     hide_parameters=True,
 )
+
+
+def connection_failure(url, environment, error):
+    """Return a fixed diagnostic only. Driver messages can contain private values."""
+    if url.username != f"match_app_{environment}.vswghpcnggjehzbrrtgg":
+        return "role"
+    if url.host != "aws-1-us-west-2.pooler.supabase.com" or url.port != 6543 or url.database != "postgres":
+        return "pool"
+    if not url.password:
+        return "missing-password"
+    message = str(error).lower()
+    for phrase, category in (
+        ("password authentication", "authentication"),
+        ("wrong password", "authentication"),
+        ("authentication failed", "authentication"),
+        ("tenant or user", "pool-identity"),
+        ("permission denied", "permissions"),
+        ("does not exist", "missing-object"),
+        ("too many", "capacity"),
+        ("timeout", "timeout"),
+        ("ssl", "tls"),
+        ("resolve", "dns"),
+    ):
+        if phrase in message:
+            return category
+    return "unavailable"
+
+
+@event.listens_for(engine, "handle_error")
+def report_database_failure(context):
+    if not settings.local and (context.connection is None or context.is_disconnect):
+        category = connection_failure(engine.url, settings.environment, context.original_exception)
+        logging.getLogger("match_room").error("Database connection category=%s", category)
+
 
 # local storage, cloud compute, cloud persistence, judge display, visitor display, AI, training
 POLICY = {

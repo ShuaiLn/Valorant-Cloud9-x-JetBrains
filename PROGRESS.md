@@ -6,7 +6,7 @@ Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Las
 
 ## Current summary
 
-Completed phases 7/10. Overall completion is 49/78 (62.82%). See [Phase 6 acceptance](docs/phase-6.md) for current evidence and limitations. The following Phase 3 records are historical.
+Completed phases 7/10. Overall completion is 49/78 (62.82%). [Worker routing maintenance](docs/worker-routing.md) is local at schema 017. Hosted cutover remains pending. See [Phase 6 acceptance](docs/phase-6.md) for archived evidence. The following Phase 3 records are historical.
 
 Latest integrated evidence is [BM-3E-001](BENCHMARKS.md) and [Phase 3 acceptance](docs/phase-3-report.md). The protected build dpl_GPzS5yEfdC866baaQR3esPRJkBQ3 matched local dashboard evidence. VCT round jobs recovered independently of the browser. Local YouTube playback and short seek passed, but no live publisher event index and a failed long seek leave VERIFY-008 partial. See [provider evidence](docs/providers.md) and [verification backlog](KNOWN_ISSUES.md). The 117 Python, three Vitest, 20 local Edge and 20 protected appearance checks are archived results.
 
@@ -28,7 +28,7 @@ The table above is historical. Consult [current health](#phase-4-operations) for
 
 Resume only with separate owner authorization. Stop after Phase 6. Keep generation disabled and preserve all release holds.
 
-Latest recovery is PHASE-6-ACCEPTANCE-002. Verify offline with scripts.coach_checkpoint. Preserve S4, LOCAL-001 and ACCEPTANCE-001.
+Latest phase recovery is PHASE-6-ACCEPTANCE-002. Use scripts.coach_checkpoint only on that archived tree. For routing maintenance use scripts.validate and the [targeted checks](docs/worker-routing.md). Next is an owner-authorized coordinated hosted rollout. Preserve S4, LOCAL-001 and ACCEPTANCE-001.
 
 ## Revision 5.0 tracker
 
@@ -1022,3 +1022,9 @@ Limits — Historical export denied. Blockers none within owner scope. Owner rev
 Objective — Limit PDF distribution. Components — PDF writer and download receipts. REQ-REVIEW-008, ADR-078.
 Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6F-001.
 Limits — No isolated hosted cold-start or monthly capacity claim. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — Stop at Phase 6.
+
+### Worker routing maintenance · 2026-12-15
+
+Local 017 applied. Hosted 016 unchanged. [Implementation and rollout](docs/worker-routing.md) cover the shared queue, protected relay, signed synchronization, owner visibility and budgets. ADR-079 and BM-2D-002 record the design and offline checks. Production and Preview still require coordinated hosted activation and independent live verification. All existing release holds remain.
+
+The owner approved coordinated rollout through main and retains the push. Hosted 017 rehearsal rolled back successfully. Resolve Preview database authentication and check both scoped URLs before cutover. Leave the live aliases, schema 016 and relay v4 in service until the protected build passes.

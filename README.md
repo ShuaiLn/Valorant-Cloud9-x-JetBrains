@@ -1,5 +1,7 @@
 # Match Room
 
+Use the [schema 017 worker rollout](docs/worker-routing.md) for current Production and protected Preview routing, local sync configuration, verification and recovery. Earlier single-destination setup instructions apply to their archived builds.
+
 Match Room provides authenticated VALORANT scouting, durable analysis and notification history. Start with the [Phase 3 completion report](docs/phase-3-report.md) and [scouting, playback and recovery guide](docs/phase-3.md). Read the [Phase 2 completion report](docs/phase-2-report.md) and [verification and recovery guide](docs/phase-2.md). Read the [Phase 1 service guide](docs/phase-1.md) and [completion report](docs/phase-1-report.md). [Resume development](PROGRESS.md) or review the [plan](MASTER_PLAN.md), [verification gaps](KNOWN_ISSUES.md) and [measurements](BENCHMARKS.md). The original planning documents are preserved. Read the [current Phase 0 report](docs/phase-0-hosted.md), [original local checkpoint](docs/phase-0.md), [workload results](docs/capacity.md) and [network and storage results](docs/resources.md).
 
 ## Local Windows setup

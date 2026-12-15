@@ -270,3 +270,9 @@ VERIFY-033 remains open. Of 65 [raw-only pairs](docs/spatial-density.md), 43 cro
 [Hosted denial resolved](docs/phase-6.md). The previous credential failed authentication with HTTP 401 invalid_api_key. VERIFY-014 through VERIFY-016 passed for the bounded test. Keep VERIFY-025 deferred for historical AI and export, VERIFY-035 open for later integration, VERIFY-036 open for study evidence and VERIFY-008 partial. Release remains held.
 
 HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001
+
+### Worker routing hosted verification · 2026-12-15
+
+The shared hosted installation remains on 016. The old relay and app logins cannot service 017 jobs. Keep hosted activation on hold until both restricted roles, independent signing values, protected relay and matching applications are ready. Confirm pooler session identity, Vercel origin handling, per-environment completion and actual Cron recovery using the [runbook](docs/worker-routing.md). Local stand-ins cannot establish hosted availability. Existing release and provider holds remain.
+
+The protected 017 candidate failed startup with a database authentication rejection. Both restricted roles exist and inherit health access. Use scripts.worker_login with hidden input before the next build. The serving Preview alias remains healthy. Hold the owner push until the coordinated cutover is ready.

@@ -15,12 +15,11 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import cache
 from .auth import transaction, visitor
-from .config import settings
+from .config import HOSTED, authorized_origin, settings
 from .fusion import digest
 
 router = APIRouter()
 PATH = "/api/v1/internal/sync/results"
-DESTINATION = "https://match-room-0d-vswghpcn-ning17.vercel.app" + PATH
 LIMIT = 16384
 
 
@@ -52,15 +51,30 @@ class Batch(Strict):
 
 
 def signing_key():
-    value = os.getenv("SYNC_SIGNING_SECRET", "")
+    if settings.sync_destination not in HOSTED:
+        return None
+    key = "SYNC_SIGNING_SECRET"
+    if settings.local and settings.sync_destination == "production":
+        key = "SYNC_PRODUCTION_SIGNING_SECRET"
+    value = os.getenv(key, "")
     return value.encode() if len(value) >= 32 else None
+
+
+def target():
+    if not settings.local:
+        return settings.origin
+    preview = os.getenv("WORKER_PREVIEW_ORIGIN", "")
+    production = os.getenv("WORKER_PRODUCTION_ORIGIN", "")
+    if preview == production:
+        return ""
+    return preview if settings.sync_destination == "preview" else production
 
 
 def signed(body, stamp, nonce):
     mac_key = signing_key()
     if not mac_key:
         raise ValueError("Sync disabled")
-    prefix = f"POST\n{PATH}\n{stamp}\n{nonce}\n".encode()
+    prefix = f"POST\n{PATH}\n{settings.sync_destination}\n{target()}\n{stamp}\n{nonce}\n".encode()
     return hmac.new(mac_key, prefix + body, hashlib.sha256).hexdigest()
 
 
@@ -72,6 +86,7 @@ def envelope(operation, entries):
     nonce = str(uuid.uuid4())
     return body, {
         "Content-Type": "application/json",
+        "x-sync-environment": settings.sync_destination,
         "x-sync-at": stamp,
         "x-sync-nonce": nonce,
         "x-sync-signature": signed(body, stamp, nonce),
@@ -91,7 +106,7 @@ def packet(version, result):
 
 
 def enqueue(db, version, results):
-    if not settings.local or not cache.permitted():
+    if not settings.local or settings.sync_destination not in HOSTED or not cache.permitted():
         return
     for item in results:
         entry = packet(version, item)
@@ -99,7 +114,7 @@ def enqueue(db, version, results):
         db.execute(
             """INSERT INTO private.sync_outbox AS o(key,content_hash,payload,expires)
             VALUES (%s,%s,%s,now()+interval '7 days')
-            ON CONFLICT(key) DO UPDATE SET content_hash=excluded.content_hash,payload=excluded.payload,
+            ON CONFLICT(key,destination) DO UPDATE SET content_hash=excluded.content_hash,payload=excluded.payload,
             state='Pending',due=now(),attempts=0,lease=NULL,expires=excluded.expires,updated=now()
             WHERE o.content_hash<>excluded.content_hash OR o.expires<=now()""",
             (token, entry["content_hash"], Jsonb(entry)),
@@ -115,7 +130,8 @@ def receive(body, headers):
         stamp = headers["x-sync-at"]
         nonce = headers["x-sync-nonce"]
         if (
-            abs(time.time() - int(stamp)) > 60
+            headers["x-sync-environment"] != settings.sync_destination
+            or abs(time.time() - int(stamp)) > 60
             or str(uuid.UUID(nonce)) != nonce
             or not hmac.compare_digest(signed(body, stamp, nonce), headers["x-sync-signature"])
         ):
@@ -165,7 +181,7 @@ def receive(body, headers):
                     raise HTTPException(503)
                 db.execute(
                     """INSERT INTO private.sync_records(key,content_hash) VALUES (%s,%s)
-                    ON CONFLICT(key) DO UPDATE SET content_hash=excluded.content_hash,received=now()""",
+                    ON CONFLICT(key,environment) DO UPDATE SET content_hash=excluded.content_hash,received=now()""",
                     (token, entry.content_hash),
                 )
             if stored or entry.result:
@@ -177,6 +193,8 @@ def receive(body, headers):
 async def upload(request: Request):
     from starlette.concurrency import run_in_threadpool
 
+    if not settings.local and request.headers.get("host") != settings.origin[8:]:
+        raise HTTPException(403)
     body = bytearray()
     async for part in request.stream():
         if len(body) + len(part) > LIMIT:
@@ -188,9 +206,16 @@ async def upload(request: Request):
 def send(body, headers):
     if not settings.local or os.getenv("SYNC_ENABLED") != "1":
         raise ValueError("Disabled")
-    if os.getenv("SYNC_PREVIEW_PROTECTION"):
-        headers["x-vercel-protection-bypass"] = os.environ["SYNC_PREVIEW_PROTECTION"]
-    r = httpx.post(DESTINATION, content=body, headers=headers, timeout=20, follow_redirects=False)
+    origin = target()
+    lane = settings.sync_destination
+    if lane not in HOSTED or not authorized_origin(origin) or headers.get("x-sync-environment") != lane:
+        raise ValueError("Missing sync route")
+    bypass = os.getenv(f"SYNC_{lane.upper()}_PROTECTION")
+    if lane == "preview" and not bypass:
+        raise ValueError("Preview protection required")
+    if bypass:
+        headers = {**headers, "x-vercel-protection-bypass": bypass}
+    r = httpx.post(origin + PATH, content=body, headers=headers, timeout=20, follow_redirects=False)
     r.raise_for_status()
     return r.json()
 
@@ -254,7 +279,7 @@ def drain(transport=send):
             else:
                 db.execute(
                     """INSERT INTO private.sync_errors(key,reason) VALUES (%s,'Delivery unavailable')
-                    ON CONFLICT(key) DO UPDATE SET updated=now()""",
+                    ON CONFLICT(key,destination) DO UPDATE SET updated=now()""",
                     (token,),
                 )
     return usage
@@ -262,7 +287,7 @@ def drain(transport=send):
 
 def worker(stop):
     while not stop.wait(5):
-        if signing_key() and os.getenv("SYNC_ENABLED") == "1":
+        if signing_key() and authorized_origin(target()) and os.getenv("SYNC_ENABLED") == "1":
             try:
                 drain()
             except Exception:  # noqa: BLE001 - Recover expired leases without exposing failures.

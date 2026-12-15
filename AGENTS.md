@@ -297,3 +297,7 @@ Owner approved S4 and LOCAL-001 and authorized bounded Phase 6 live testing and 
 Phase 6 accepted. Stop here. Use [offline acceptance checks](docs/phase-6.md) and scripts.coach_checkpoint. Use only the shared backend credential. Preserve disabled generation, protected access, historical processing and export denials, release holds and approved plans. No push, Production deployment or Phase 7.
 
 HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001
+
+### Environment-aware worker maintenance · 2026-12-15
+
+Use the [schema 017 runbook](docs/worker-routing.md) and scripts.validate. Keep database logins, origins and one-use grants environment-specific. Preserve shared caps, local-only sources and the archived Phase 6 inputs. The hosted migration and relay affect both environments. No hosted cutover, push, paid generation or Phase 7 is authorized by this maintenance record.
