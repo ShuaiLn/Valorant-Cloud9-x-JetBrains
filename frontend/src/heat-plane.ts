@@ -1,6 +1,13 @@
 import changes from "./map-changes.json";
 import catalogPins from "./overlay-catalog.json";
-import { framing, frameCamera, type Point } from "./spatial";
+import {
+  framing,
+  frameCamera,
+  inside,
+  pair,
+  type Bounds,
+  type Point,
+} from "./spatial";
 import { norm } from "./device-scope";
 import type { Workspace } from "./Device";
 import type { Page } from "./device-tactics";
@@ -83,6 +90,9 @@ function png(url: string, agent: boolean) {
     return data.slice(0, length);
   })();
   assets.set(url, job);
+  // A transient network failure may be retried by an explicit toggle.
+  // Every attempt still consumes the shared public request allowance.
+  void job.catch(() => assets.delete(url));
   return job;
 }
 export async function portrait(icon: string) {
@@ -111,7 +121,8 @@ export async function mapArt(icon: string, sha?: string) {
   )
     throw Error();
   const bytes = await png(icon, false);
-  if (sha !== undefined && (await sha256(bytes)) !== sha) throw Error();
+  if (sha !== undefined && (await sha256(bytes)) !== sha)
+    throw Error("Catalog image changed");
   return createImageBitmap(new Blob([bytes], { type: "image/png" }));
 }
 export async function overlayArt(reference: MapReference, optIn = false) {
@@ -203,7 +214,9 @@ export function catalog() {
 }
 // Same signed affine convention and tolerance as backend.calibration.atlas.
 // Catalog callouts test the catalog plane only. GRID needs independent evidence.
-export function project(a: Atlas, x: number, y: number) {
+// Unbounded only for intersecting display rectangles with the image. A
+// strict point projection, including every calibration test, stays bounded.
+function coordinates(a: Atlas, x: number, y: number) {
   if (
     ![x, y, a.xMultiplier, a.yMultiplier, a.xScalarToAdd, a.yScalarToAdd].every(
       Number.isFinite,
@@ -212,16 +225,17 @@ export function project(a: Atlas, x: number, y: number) {
     return;
   const u = a.xMultiplier * y + a.xScalarToAdd,
     v = a.yMultiplier * x + a.yScalarToAdd;
-  if (!(
+  if (
     a.xMultiplier > 0 &&
     a.yMultiplier < 0 &&
-    u >= 0 &&
-    u <= 1 &&
-    v >= 0 &&
-    v <= 1
-  ))
-    return;
-  return [u, v];
+    Number.isFinite(u) &&
+    Number.isFinite(v)
+  )
+    return [u, v];
+}
+export function project(a: Atlas, x: number, y: number) {
+  const p = coordinates(a, x, y);
+  if (p?.every((v) => v >= 0 && v <= 1)) return p;
 }
 export type SpatialMap = {
   name: string;
@@ -485,12 +499,17 @@ function displayCandidate(
     return { reason: "No matching catalog artwork." };
   if (pin.conflicts.some((v) => v === patch))
     return {
-      reason: "Historical observations conflict with the catalog orientation.",
+      reason:
+        "Round starts conflict with the catalog orientation." +
+        (changed ? " Map geometry changed in patch " + changed + "." : ""),
     };
   if (changed)
     return { reason: "Map geometry changed in patch " + changed + "." };
   if (!pin.patches.some((v) => v === patch))
-    return { reason: "No supporting 2D screen for this patch." };
+    return {
+      reason:
+        "No qualifying round-start and plant screen for this historical patch.",
+    };
   const transform = [
     atlas.xMultiplier,
     atlas.yMultiplier,
@@ -572,6 +591,122 @@ export function fits(a: Atlas, group: Group, size: number) {
   );
 }
 type Group = Pick<Page["groups"][number], "density" | "landmarks">;
+export type DisplayCheck = {
+  reason?: string;
+  clipped: number;
+  omitted: number;
+};
+const clear = { clipped: 0, omitted: 0 };
+const blocked = (reason: string): DisplayCheck => ({ ...clear, reason });
+
+// Isolated display omissions only. A small tail of cells cannot hide a
+// dominant share. Never move its mass to the nearest edge or renormalize.
+function allowance(count: number) {
+  return count < 5 ? 0 : Math.max(1, Math.floor(count / 10));
+}
+export function gridCheck(
+  info: MapReference | undefined,
+  group: Group,
+  size: number,
+  complete: boolean,
+  context = false,
+): DisplayCheck {
+  const a = info?.atlas;
+  if (!a || !complete)
+    return blocked("The grid or selected reference layer is incomplete.");
+  if (!info.basis && !info.approximate)
+    return blocked(info.reason || "No compatible map reference.");
+  if (!Number.isFinite(size) || size <= 0) return blocked("Invalid cell size.");
+  if (info.basis)
+    return fits(a, group, size)
+      ? clear
+      : blocked(
+          "Verified placement requires all grid corners and references inside the image.",
+        );
+  let clipped = 0,
+    omitted = 0,
+    lost = 0,
+    total = 0;
+  for (const [x, y, s] of group.density) {
+    const p = coordinates(a, x, y),
+      q = coordinates(a, x + size, y + size);
+    if (!p || !q || !(s >= 0) || !Number.isFinite(s))
+      return blocked("Invalid grid coordinates or weights.");
+    total += s;
+    if (q[0] <= 0 || p[0] >= 1 || p[1] <= 0 || q[1] >= 1) {
+      omitted++;
+      lost += s;
+    } else if (p[0] < 0 || q[0] > 1 || q[1] < 0 || p[1] > 1) clipped++;
+  }
+  const n = group.density.length;
+  if (
+    omitted > allowance(n) ||
+    lost > total * Math.max(0.1, 1 / Math.max(n, 1)) + 1e-10 ||
+    (n && !(total > lost))
+  )
+    return blocked(
+      "Too many cells or too much sample weight fall outside the map.",
+    );
+  if (context) {
+    let missing = 0;
+    for (const [x, y] of group.landmarks) {
+      if (!coordinates(a, x, y))
+        return blocked("Invalid reference coordinates.");
+      if (!project(a, x, y)) missing++;
+    }
+    if (missing > allowance(group.landmarks.length))
+      return blocked("Too many reference points fall outside the map.");
+    omitted += missing;
+  }
+  return { clipped, omitted };
+}
+
+function validBounds(b?: Bounds | null): b is Bounds {
+  return (
+    !!b && b.length === 2 && b.every(pair) && b[0].every((x, i) => x <= b[1][i])
+  );
+}
+export function replayCheck(
+  info: MapReference | undefined,
+  extent: Bounds | null | undefined,
+  frame: ReturnType<typeof framing>,
+  players: Point[],
+): DisplayCheck {
+  const a = info?.atlas;
+  if (!a || !validBounds(extent) || !players.every((p) => inside(p, extent)))
+    return blocked("Complete, consistent replay bounds are unavailable.");
+  if (!info.basis && !info.approximate)
+    return blocked(info.reason || "No compatible map reference.");
+  const within = (b: Bounds) => b.every(([x, y]) => project(a, x, y));
+  if (within(extent)) return clear;
+  if (info.basis)
+    return blocked(
+      "Verified placement requires the full replay extent inside the map.",
+    );
+  // Each inset discards at most one more extreme per axis end. The sum
+  // bounds omissions conservatively, including corner points counted twice.
+  if (
+    frame?.insets?.length &&
+    frame.full.every((p, i) => p.every((v, j) => v === extent[i][j]))
+  ) {
+    let last = extent,
+      omitted = 0;
+    for (const b of frame.insets) {
+      if (!validBounds(b) || !b.every((p) => inside(p, last))) break;
+      for (const p of last) {
+        const uv = coordinates(a, ...p);
+        if (!uv) return blocked("Invalid replay coordinates.");
+        omitted += uv.filter((v) => v < 0 || v > 1).length;
+      }
+      if (omitted > frame.insets.length) break;
+      if (within(b)) return { clipped: 0, omitted };
+      last = b;
+    }
+  }
+  return blocked(
+    "The replay extent crosses the image without enough in-bounds support.",
+  );
+}
 export type Box = {
   l: number;
   t: number;
@@ -581,6 +716,7 @@ export type Box = {
   y: number;
   s: number;
   kind: number;
+  hidden?: boolean;
 };
 export function layout(
   group: Group,
@@ -611,7 +747,7 @@ export function layout(
   );
   function locate(x: number, y: number) {
     if (atlas) {
-      const [u, v] = project(atlas, x, y)!;
+      const [u, v] = coordinates(atlas, x, y) ?? [NaN, NaN];
       return [1000 * u, 1000 * v];
     }
     const [dx, dy] = camera.at([x, y]);
@@ -629,6 +765,7 @@ export function layout(
       y,
       s,
       kind,
+      hidden: !!atlas && (c <= 0 || a >= 1000 || b <= 0 || d >= 1000),
     };
   });
   const symbols = group.landmarks.map(([x, y, kind]) => ({
@@ -636,50 +773,96 @@ export function layout(
     kind,
   }));
   const off = (n: number) => !(n >= 0 && n <= 1000);
-  const outside =
-    boxes.filter((b) => off(b.l + b.w / 2) || off(b.t + b.h / 2)).length +
-    symbols.filter((m) => m.point.some(off)).length;
+  const outside = atlas
+    ? 0
+    : boxes.filter((b) => off(b.l + b.w / 2) || off(b.t + b.h / 2)).length +
+      symbols.filter((m) => m.point.some(off)).length;
   return { boxes, symbols, outside, canFit: !!frame?.outside };
 }
 // Display-only binned Gaussian KDE. Evaluate a finite kernel around each cell
 // centre in grid units. The density field never enters the evidence index.
-export const raster = 320;
-export function gaussian(boxes: Box[], radius: number) {
+export const raster = 512;
+// Use one bandwidth and tone curve for comparable panels. Effective support
+// shrinks when a few cells carry most of the mass. Zoom never changes it.
+export function appearance(planes: Box[][]) {
+  const shares = planes
+    .flat()
+    .filter((b) => !b.hidden && b.s > 0)
+    .map((b) => b.s);
+  const sum = shares.reduce((a, b) => a + b, 0);
+  const squares = shares.reduce((a, b) => a + b * b, 0);
+  const effective = squares
+    ? (sum * sum) / squares / Math.max(1, planes.filter((p) => p.length).length)
+    : 0;
+  const sparse = 1 / (1 + Math.sqrt(effective / 32));
+  return {
+    sigma: 14 + 25 * sparse,
+    opacity: Math.round(74 + 16 * sparse),
+    contrast: 2 + 28 * (1 - sparse) ** 2,
+  };
+}
+export function gaussian(boxes: Box[], radius: number, autoSigma?: number) {
   const pixels = new Float32Array(raster * raster);
-  if (!Number.isFinite(radius) || radius < 1 || radius > 6)
+  if (
+    !Number.isFinite(radius) ||
+    radius < 1 ||
+    radius > 6 ||
+    (autoSigma !== undefined && !(autoSigma >= 14 && autoSigma <= 39))
+  )
     throw Error("invalid radius");
+  const scale = raster / 1000;
+  const edge = Math.exp(-4.5);
+  const kernel = new Float64Array(raster);
+  // Automatic widths follow the projected map scale, with a cap for a
+  // single large raw cell and a floor for subpixel cells on fine grids.
+  const reach = (width: number) =>
+    autoSigma === undefined
+      ? radius * width
+      : 3 * Math.min(80, Math.max(autoSigma, width * 0.65));
   let peak = 0;
   for (const b of boxes) {
-    const cx = ((b.l + b.w / 2) * raster) / 1000,
-      cy = ((b.t + b.h / 2) * raster) / 1000;
-    const rx = (radius * b.w * raster) / 1000,
-      ry = (radius * b.h * raster) / 1000;
+    if (
+      b.hidden ||
+      !(b.s > 0) ||
+      ![b.l, b.t, b.w, b.h, b.s].every(Number.isFinite)
+    )
+      continue;
+    const cx = (b.l + b.w / 2) * scale,
+      cy = (b.t + b.h / 2) * scale;
+    const rx = reach(b.w) * scale,
+      ry = reach(b.h) * scale;
     if (!(rx > 0 && ry > 0)) continue;
+    const left = Math.max(0, Math.floor(cx - rx)),
+      right = Math.min(raster, cx + rx);
+    for (let i = left; i < right; i++)
+      kernel[i] = Math.exp(-4.5 * ((i + 0.5 - cx) / rx) ** 2);
     for (
       let j = Math.max(0, Math.floor(cy - ry));
       j < Math.min(raster, cy + ry);
       j++
     ) {
       const dy = (j + 0.5 - cy) / ry;
-      for (
-        let i = Math.max(0, Math.floor(cx - rx));
-        i < Math.min(raster, cx + rx);
-        i++
-      ) {
-        const dx = (i + 0.5 - cx) / rx;
-        const r2 = dx * dx + dy * dy;
-        if (r2 > 1) continue;
+      const row = Math.exp(-4.5 * dy * dy);
+      for (let i = left; i < right; i++) {
+        const weight = row * kernel[i] - edge;
+        if (weight <= 0) continue;
         const idx = j * raster + i;
-        pixels[idx] += b.s * Math.exp(-4.5 * r2);
+        pixels[idx] += (b.s * weight) / (1 - edge);
         peak = Math.max(peak, pixels[idx]);
       }
     }
   }
-  return { pixels, peak };
+  return { pixels, peak, radius: boxes.length ? reach(boxes[0].w) : 0 };
 }
-export type Scale = "Linear" | "Square root" | "Logarithmic";
-export function intensity(value: number, peak: number, scale: Scale) {
+export type Scale = "Auto" | "Linear" | "Square root" | "Logarithmic";
+export function intensity(
+  value: number,
+  peak: number,
+  scale: Scale,
+  contrast = 10,
+) {
   const f = peak > 0 ? Math.min(1, Math.max(0, value / peak)) : 0;
+  if (scale === "Auto") return Math.log1p(contrast * f) / Math.log1p(contrast);
   return scale === "Linear"
     ? f
     : scale === "Square root"

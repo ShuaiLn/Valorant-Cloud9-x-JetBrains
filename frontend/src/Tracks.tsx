@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { get } from "./api";
 import { Feedback } from "./Access";
-import { Reference, SourceGrid, usePlane } from "./Heatmap";
+import { SourceGrid } from "./Heatmap";
 import type { SpatialMap } from "./heat-plane";
 import { resolutions, intervals, lifeLabel } from "./device-tactics";
 
@@ -85,113 +85,56 @@ function Density({
   rows: Observation[];
   spatial?: SpatialMap;
 }) {
-  // Already normalized cells require their own verified registration.
-  // Only the raw source grid above can opt in to an approximate projection.
-  const { info, layer } = usePlane(spatial);
-  const art =
-    info?.basis &&
-    layer.art &&
+  const [layers, set] = useState([true, false, false, false, false, false]);
+  const valid =
     cells.every((c) =>
       [c.x, c.y].every((v) => Number.isInteger(v) && v >= 0 && v < 20),
-    ) &&
-    rows.every((r) => !r.point || r.point.every((v) => v >= 0 && v <= 1))
-      ? layer.art
-      : undefined;
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [layers, set] = useState([true, true, true, true, true, true]);
-  const [scale, zoom] = useState(1);
-  const [x, pan] = useState(0),
-    [y, rise] = useState(0);
-  useEffect(() => {
-    const c = canvas.current;
-    if (!c) return;
-    const paint = () => {
-      const ctx = c.getContext("2d");
-      if (!ctx) return;
-      const size = c.getBoundingClientRect().width;
-      if (!size) return;
-      const ratio = window.devicePixelRatio || 1;
-      c.width = c.height = Math.round(size * ratio);
-      ctx.scale(ratio, ratio);
-      const css = getComputedStyle(c);
-      const color = (v: string) => css.getPropertyValue(v);
-      ctx.fillStyle = color("--color-page");
-      ctx.fillRect(0, 0, size, size);
-      const span = size * scale;
-      ctx.translate(size * (0.5 + x) - span / 2, size * (0.5 + y) - span / 2);
-      if (art) ctx.drawImage(art, 0, 0, span, span);
-      if (layers[0]) {
-        for (const cell of cells) {
-          const i = [0.01, 0.05, 0.1, 0.25].filter(
-            (b) => cell.fraction >= b,
-          ).length;
-          ctx.fillStyle = color("--series-one");
-          ctx.globalAlpha = [0.16, 0.32, 0.5, 0.72, 0.95][i];
-          ctx.fillRect(
-            (cell.x * span) / 20,
-            (cell.y * span) / 20,
-            span / 20,
-            span / 20,
-          );
-        }
-        ctx.globalAlpha = 1;
+    ) && rows.every((r) => !r.point || r.point.every((v) => v >= 0 && v <= 1));
+  const paint = (ctx: CanvasRenderingContext2D, zoom: number) => {
+    const span = 1000;
+    const css = getComputedStyle(ctx.canvas);
+    const color = (token: string) => css.getPropertyValue(token);
+    ctx.save();
+    ctx.lineWidth = 2 / zoom;
+    const prev = new Map<string, Observation>();
+    for (const r of rows) {
+      if (!r.point || !r.id) continue;
+      const [px, py] = r.point.map((v) => v * span);
+      const last = prev.get(r.id);
+      if (layers[2] && r.linked && last?.point && last.segment === r.segment) {
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = color("--color-text-primary");
+        ctx.beginPath();
+        ctx.moveTo(last.point[0] * span, last.point[1] * span);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
-      const prev = new Map<string, Observation>();
-      for (const r of rows) {
-        if (!r.point || !r.id) continue;
-        const [px, py] = r.point.map((v) => v * span);
-        const last = prev.get(r.id);
-        if (
-          layers[2] &&
-          r.linked &&
-          last?.point &&
-          last.segment === r.segment
-        ) {
-          ctx.setLineDash([4, 5]);
-          ctx.strokeStyle = color("--color-text-primary");
-          ctx.beginPath();
-          ctx.moveTo(last.point[0] * span, last.point[1] * span);
-          ctx.lineTo(px, py);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        const special =
-          (layers[3] && r.action.includes("killed")) ||
-          (layers[4] && r.action.includes("ability")) ||
-          (layers[5] && r.action.includes("Bomb"));
-        if (layers[1] || special) {
-          ctx.beginPath();
-          ctx.arc(px, py, special ? 6 : 3, 0, Math.PI * 2);
-          ctx.fillStyle = color(
-            special ? "--color-text-primary" : "--series-two",
-          );
-          ctx.fill();
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = color("--color-page");
-          ctx.stroke();
-        }
-        prev.set(r.id, r);
+      const special =
+        (layers[3] && r.action.includes("killed")) ||
+        (layers[4] && r.action.includes("ability")) ||
+        (layers[5] && r.action.includes("Bomb"));
+      if (layers[1] || special) {
+        ctx.beginPath();
+        ctx.arc(px, py, (special ? 10 : 5) / zoom, 0, Math.PI * 2);
+        ctx.fillStyle = color(
+          special ? "--color-text-primary" : "--series-two",
+        );
+        ctx.fill();
+        ctx.lineWidth = 2 / zoom;
+        ctx.strokeStyle = color("--color-page");
+        ctx.stroke();
       }
-    };
-    const ro = new ResizeObserver(paint);
-    ro.observe(c);
-    const mo = new MutationObserver(paint);
-    mo.observe(document.documentElement, { attributes: true });
-    paint();
-    return () => {
-      ro.disconnect();
-      mo.disconnect();
-    };
-  }, [cells, rows, layers, scale, x, y, art]);
+      prev.set(r.id, r);
+    }
+
+    ctx.restore();
+  };
   return (
     <section aria-label="Calibrated density">
-      {art && spatial && info && (
-        <Reference map={spatial} info={info} layer={layer} fits />
-      )}
       <p>
-        Share of mapped sample time · {bands.join(" / ")}. Dashed associations
-        connect observations only within a segment. Empty cells have no
-        evidence.
+        Share of mapped sample time. Dashed associations connect observations
+        only within a segment.
       </p>
       <div className="record">
         {[
@@ -211,31 +154,11 @@ function Density({
           </button>
         ))}
       </div>
-      <div className="record">
-        {[
-          ["Scale", scale, zoom],
-          ["Horizontal", x, pan],
-          ["Vertical", y, rise],
-        ].map(([label, value, set], i) => (
-          <label key={String(label)}>
-            {String(label)}
-            <input
-              type="range"
-              min={i ? -1 : 1}
-              max={i ? 1 : 5}
-              step=".1"
-              value={Number(value)}
-              onChange={(e) =>
-                (set as (v: number) => void)(Number(e.target.value))
-              }
-            />
-          </label>
-        ))}
-      </div>
-      <canvas
-        ref={canvas}
-        style={{ width: "100%", maxWidth: 660, aspectRatio: 1 }}
-        aria-label="Observed position and density layers"
+      <SourceGrid
+        cells={cells}
+        size={1}
+        map={spatial}
+        normalized={{ valid, paint, hideDensity: !layers[0] }}
       />
       <details>
         <summary>Cell values</summary>
@@ -576,7 +499,7 @@ export function Tracks({
                     />
                   )}
                   {!!summary.rawCells?.length && (
-                    <details>
+                    <details open={mode === 1}>
                       <summary>
                         Source grid · sample density by {unit}-unit cell
                       </summary>

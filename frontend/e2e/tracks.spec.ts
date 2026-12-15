@@ -106,9 +106,13 @@ test("synthetic calibrated density retains layers and gaps", async ({
       },
     });
   });
-  await enter(page);
-  await page.getByText("Compare latest five").press("Enter");
-  await expect(page.locator(".scopebar")).toContainText("3/5");
+  await enter(page, "/#explorer");
+  await page
+    .getByRole("combobox", { name: "Own team", exact: true })
+    .selectOption("vct:LOUD");
+  await page.getByLabel("Series per team").selectOption("1");
+  await page.getByText("Apply selection").press("Enter");
+  await expect(page.locator(".scopebar")).toContainText("1/1");
   await page.getByRole("link", { name: "Data Center" }).press("Enter");
   const tracks = page.getByRole("region", { name: "Round analysis" });
   await tracks
@@ -116,7 +120,12 @@ test("synthetic calibrated density retains layers and gaps", async ({
     .press("Enter");
   const area = tracks.getByRole("region", { name: "Calibrated density" });
   await expect(area.locator("canvas")).toBeVisible();
+  await expect(area.getByLabel("Visualization")).toHaveValue("kde");
+  await expect(area.getByLabel("Evidence markers")).not.toBeChecked();
   const btn = area.getByRole("button", { name: "Associations" });
+  await expect(btn).toHaveAttribute("aria-pressed", "false");
+  await btn.press("Enter");
+  await expect(btn).toHaveAttribute("aria-pressed", "true");
   await btn.press("Enter");
   await expect(btn).toHaveAttribute("aria-pressed", "false");
   await reflow(page);

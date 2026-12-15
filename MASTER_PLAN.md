@@ -9799,3 +9799,7 @@ The owner requested a bounded maintenance correction across existing spatial and
 ### Historical map and replay maintenance · 2026-12-14
 
 Bounded T1 and E2E-43 maintenance adds [geometry-based cross-version checks and replay controls](docs/spatial-compatibility.md) to existing consumers. The original evidence, floor, numerical, authorization and resource gates remain in force. No dependency, phase, completed package or archived acceptance result changes.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+Bounded T1 and E2E-43 maintenance under the owner’s request covers [map availability, replay and density presentation](docs/spatial-density.md). Gaussian density is the default presentation across existing consumers. The discrete raw view and evidence markers remain optional diagnostics. Verified registration, source and analysis requirements remain in force. No package, dependency, phase or frozen result changes.

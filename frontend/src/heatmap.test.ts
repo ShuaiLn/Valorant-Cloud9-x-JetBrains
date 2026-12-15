@@ -220,11 +220,12 @@ test("an independent map comparison never contaminates the primary player sample
 test("binned Gaussian adds neighboring mass only in display space and truncates the kernel", () => {
   const box = { l: 450, t: 450, w: 100, h: 100, x: 0, y: 0, s: 0.5, kind: 0 };
   const field = gaussian([box, { ...box, l: 650 }], 2);
-  const at = (x: number) => field.pixels[160 * raster + x];
-  expect(at(192)).toBeGreaterThan(0);
-  expect(at(192)).toBeLessThan(at(160));
-  expect(at(80)).toBe(0);
-  expect(gaussian([box], 3).pixels[160 * raster + 80]).toBeGreaterThan(0);
+  const at = (fraction: number) =>
+    (raster * raster) / 2 + Math.floor(fraction * raster);
+  expect(field.pixels[at(0.6)]).toBeGreaterThan(0);
+  expect(field.pixels[at(0.6)]).toBeLessThan(field.pixels[at(0.5)]);
+  expect(field.pixels[at(0.25)]).toBe(0);
+  expect(gaussian([box], 3).pixels[at(0.25)]).toBeGreaterThan(0);
   expect(box.s).toBe(0.5);
   expect(intensity(0.01, 1, "Logarithmic")).toBeGreaterThan(
     intensity(0.01, 1, "Linear"),

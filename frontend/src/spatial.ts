@@ -39,7 +39,18 @@ export function framing(input: Point[], minimumSpan = 1) {
       }
     return [lo, hi];
   }
-  return { full: extent(points), fit: extent(core), outside: n - core.length };
+  // Nested marginal extrema bound isolated image omissions without sending
+  // a round's XY history to the renderer. Neither camera extent is changed.
+  const insets = Array.from({ length: Math.min(8, k) }, (_, i): Bounds => [
+    [axes[0][i + 1], axes[1][i + 1]],
+    [axes[0][n - 2 - i], axes[1][n - 2 - i]],
+  ]);
+  return {
+    full: extent(points),
+    fit: extent(core),
+    outside: n - core.length,
+    insets,
+  };
 }
 export function frameCamera([[x, y], [r, t]]: Bounds, padding = 0) {
   // Half-ranges avoid overflow even when finite coordinates have opposite signs.

@@ -503,3 +503,7 @@ Production `7fde58b` returned HTTP 500 for health, anonymous session and an empt
 ### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
 
 [Local verification](docs/spatial-compatibility.md) reused 48 screens across 13 maps without decoding event streams. 38 opt-in pairs on ten maps, zero verified. Eight targeted Python and 29 frontend tests passed. Edge 159 passed twelve synthetic layout and theme checks and validated ten real image and geometry pins in 13 public requests. TypeScript and Vite passed.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+[Combined local diagnostics](docs/spatial-density.md) checked all 210 pairs across 13 maps, with 48 archived and 123 new event screens. The new screen reused 63 private partitions on repeat. 145 opt-in pairs, 65 raw only and zero verified. Edge checked ten real image and geometry pins in 13 requests. The isolated fixture passed twelve width and theme checks. Local integration exercised three cached series, a real Haven overlay, six layout and theme checks and a maximum 246,631-byte worker reply. The targeted suite passed 22 Python and 63 frontend tests. No hosted performance or release claim.

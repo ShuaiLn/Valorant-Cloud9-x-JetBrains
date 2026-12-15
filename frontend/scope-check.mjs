@@ -261,7 +261,9 @@ try {
   stage = "density";
   const before = performance.now();
   await page.evaluate(() => (location.hash = "tactical/heatmaps"));
-  await expect(panel.locator("canvas").first()).toBeVisible({ timeout: 25000 });
+  await expect(panel.locator(".density canvas").first()).toBeVisible({
+    timeout: 25000,
+  });
   result.renderMs = Math.round(performance.now() - before);
   const choose = panel.getByRole("combobox", {
     name: "Historical participant",
@@ -271,10 +273,20 @@ try {
   const heat = panel.getByRole("region", { name: "Position heatmap" });
   const control = (name) => heat.getByRole("combobox", { name, exact: true });
   const read = async () => {
-    await expect(heat.locator("canvas").first()).toBeVisible();
+    await expect(heat.locator(".density canvas").first()).toBeVisible();
     return page.evaluate(() => ({ ...window.audit }));
   };
   const observed = await read();
+  await expect(control("Visualization")).toHaveValue("kde");
+  await expect(heat.getByLabel("Evidence markers")).not.toBeChecked();
+  const opt = heat.getByLabel("Show Approximate Overlay");
+  await expect(opt).toBeEnabled({ timeout: 15000 });
+  await opt.check();
+  await expect(heat.locator(".map-mode strong")).toHaveText(
+    "Approximate Overlay",
+    { timeout: 15000 },
+  );
+  await opt.uncheck();
   await heat.getByText(/Gaps in sampled time/).click();
   await expect(heat.getByRole("region", { name: "Empty sampling windows" })
     .locator("tbody tr").first()).toBeVisible();
@@ -306,7 +318,7 @@ try {
     throw Error("All-state coverage");
   await control("Heatmap metric").selectOption("exposure");
   await heat.getByText("Zoom in").click();
-  await panel.locator("canvas").press("ArrowRight");
+  await heat.locator(".density canvas").press("ArrowRight");
   await panel.getByText(/Ordered position samples/).click();
   await expect(
     panel
@@ -366,7 +378,7 @@ try {
   stage = "shared heatmaps";
   for (const target of ["team", "player", "opponent", "tactical/heatmaps"]) {
     await page.evaluate((route) => (location.hash = route), target);
-    await expect(heat.locator("canvas").first()).toBeVisible();
+    await expect(heat.locator(".density canvas").first()).toBeVisible();
     await control("Heatmap metric").selectOption("kills");
     await read();
     await control("Heatmap metric").selectOption("deaths");
@@ -419,7 +431,7 @@ try {
   await control("Compare with").selectOption({ index: 1 });
   await control("Comparison series and map").selectOption({ index: 1 });
   await control("Comparison round side").selectOption("defender");
-  await expect(heat.locator("canvas")).toHaveCount(2);
+  await expect(heat.locator(".density canvas")).toHaveCount(2);
   await panel.getByLabel(/Combine indexed/).check();
   await page.waitForFunction(() => window.audit.multi === 2);
   await panel
@@ -444,7 +456,7 @@ try {
   await expect(panel.getByText(/Indexed observations reused/)).toBeVisible({
     timeout: 18000,
   });
-  await expect(panel.locator("canvas").first()).toBeVisible();
+  await expect(panel.locator(".density canvas").first()).toBeVisible();
   result.switched = result.files === 3;
   await page.evaluate(() => (location.hash = "explorer"));
   await access.getByText("Delete device cache").click();

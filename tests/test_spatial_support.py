@@ -117,3 +117,5 @@ def test_native_camera_uses_full_round_and_keeps_original_extrema():
     assert result["frame"]["outside"] == 1
     assert result["frame"]["full"] == result["bounds"]
     assert result["frame"]["fit"][1][0] == 1400
+    assert result["frame"]["insets"] == [[[100, 20], [1400, 20]]]
+    assert len(camera({(x, x) for x in range(120)}, [[0, 0], [119, 119]], insets=True)["insets"]) == 8

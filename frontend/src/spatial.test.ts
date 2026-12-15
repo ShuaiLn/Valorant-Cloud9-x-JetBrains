@@ -2,6 +2,12 @@ import { expect, test } from "vitest";
 import pins from "./overlay-catalog.json";
 import {
   geometry,
+  appearance,
+  fits,
+  gridCheck,
+  replayCheck,
+  gaussian,
+  intensity,
   layout,
   layoutChange,
   referenceFor,
@@ -192,7 +198,7 @@ test("screened 2D references cannot supply calibration or pass with substituted 
       expect(referenceFor(game, data).approximate).toBeUndefined();
     }
   }
-  expect(count).toBe(38);
+  expect(count).toBe(145);
   expect(pins.maps).toHaveLength(13);
 });
 
@@ -209,7 +215,7 @@ test("missing, crossed and contradicted evidence stays raw", () => {
   }
   const { game, data, a } = candidate("haven", "12.04");
   for (const bad of [
-    { patch: "12.03" },
+    { patch: "12.00" },
     { patch: "12.04.00" },
     { quality: undefined },
     { source: undefined },
@@ -248,6 +254,101 @@ test("missing, crossed and contradicted evidence stays raw", () => {
   expect(
     referenceFor(game, data, [invalid, invalid]).approximate,
   ).toBeUndefined();
+});
+
+test("partial cells stay at their true centers and isolated outside cells never bleed into the field", () => {
+  const { game, data } = candidate("haven", "12.03");
+  const ref = { ...referenceFor(game, data), atlas };
+  const strict = referenceFor(map, catalog, [proof]);
+  const group = {
+    density: [
+      [-550, 0, 0.2, 1],
+      [0, 450, 0.2, 0],
+      [0, 0, 0.2, 2],
+      [100, 100, 0.2, 0],
+      [200, -200, 0.15, 0],
+      [510, 0, 0.05, 0],
+    ],
+    landmarks: [],
+  };
+  const original = structuredClone(group);
+  expect(fits(atlas, group, 100)).toBe(false);
+  expect(gridCheck(strict, group, 100, true).reason).toMatch(/Verified/);
+  expect(gridCheck(ref, group, 100, true)).toEqual({ clipped: 2, omitted: 1 });
+  expect(gridCheck(ref, group, 100, false).reason).toMatch(/incomplete/);
+  const { boxes } = layout(group, [group], 100, atlas);
+  expect(boxes[0].t + boxes[0].h / 2).toBeCloseTo(1000);
+  expect(boxes[1].l + boxes[1].w / 2).toBeCloseTo(1000);
+  expect(boxes[5].hidden).toBe(true);
+  const display = gaussian(boxes, 3);
+  expect(display.peak).toBeGreaterThan(0);
+  const withoutHidden = gaussian(boxes.slice(0, 5), 3).pixels;
+  expect(display.pixels.every((p, i) => p === withoutHidden[i])).toBe(true);
+  expect(group).toEqual(original);
+  for (const outside of [
+    [[510, 0, 0.7, 0]],
+    [
+      [510, 0, 0.01, 0],
+      [0, 520, 0.01, 0],
+    ],
+    [[NaN, 1, 0.01, 0]],
+  ]) {
+    expect(
+      gridCheck(
+        ref,
+        { ...group, density: [...group.density.slice(0, 5), ...outside] },
+        100,
+        true,
+      ).reason,
+    ).toBeTruthy();
+  }
+  const markers = {
+    ...group,
+    landmarks: [[700, 500, "Plant"] as [number, number, string]],
+  };
+  expect(gridCheck(ref, markers, 100, true, false).reason).toBeUndefined();
+  expect(gridCheck(ref, markers, 100, true, true).reason).toMatch(
+    /reference points/,
+  );
+});
+test("replay uses complete distinct-location bounds and never upgrades a clipped frame", () => {
+  const { game, data } = candidate("haven", "12.03");
+  const ref = { ...referenceFor(game, data), atlas };
+  const strict = referenceFor(map, catalog, [proof]);
+  const core = Array.from({ length: 12 }, (_, i): Point => [i, i]);
+  const frame = framing([...core, [501, 0]])!;
+  expect(replayCheck(strict, frame.full, frame, core).reason).toMatch(
+    /Verified/,
+  );
+  expect(replayCheck(ref, frame.full, frame, [[501, 0]])).toEqual({
+    clipped: 0,
+    omitted: 1,
+  });
+  expect(replayCheck(ref, frame.full, framing(core), core).reason).toBeTruthy();
+  expect(replayCheck(ref, frame.full, frame, [[502, 1]]).reason).toBeTruthy();
+  expect(replayCheck(ref, null, frame, core).reason).toBeTruthy();
+  const bad = framing([...core, [503, 0], [504, 0]])!;
+  expect(replayCheck(ref, bad.full, bad, core).reason).toBeTruthy();
+});
+test("automatic KDE scales with screen size and pooled effective support, preserving raw shares", () => {
+  const cell = { l: 450, t: 450, w: 1, h: 1, x: 0, y: 0, kind: 0, s: 1 };
+  const sparse = appearance([[cell]]);
+  const dense = appearance([
+    Array.from({ length: 300 }, () => ({ ...cell, s: 1 / 300 })),
+  ]);
+  expect(sparse.sigma).toBeGreaterThan(dense.sigma);
+  expect(sparse.opacity).toBeGreaterThan(dense.opacity);
+  expect(appearance([[cell], [cell]])).toEqual(sparse);
+  const a = gaussian([cell], 3, sparse.sigma);
+  expect(a.pixels.filter((v) => v > 0).length).toBeGreaterThan(1000);
+  expect(a.pixels[0]).toBe(0);
+  expect(
+    gaussian([{ ...cell, w: 100 }], 3, sparse.sigma).radius,
+  ).toBeGreaterThan(a.radius);
+  expect(gaussian([], 3, sparse.sigma).peak).toBe(0);
+  expect(intensity(0, 1, "Auto", dense.contrast)).toBe(0);
+  expect(intensity(0.5, 1, "Auto", dense.contrast)).toBeLessThan(1);
+  expect(cell.s).toBe(1);
 });
 
 test("local metadata inherits confirmation only within the identical retained selection", () => {

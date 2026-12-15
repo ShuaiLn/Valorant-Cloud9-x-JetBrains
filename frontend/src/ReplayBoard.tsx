@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
-import { type usePlane, Reference } from "./Heatmap";
-import { portrait, project, type SpatialMap } from "./heat-plane";
+import { type usePlane, Reference, Fullscreen } from "./Heatmap";
+import { portrait, project, replayCheck, type SpatialMap } from "./heat-plane";
 import { norm } from "./device-scope";
 import { lifeLabel } from "./device-tactics";
 import {
@@ -24,6 +24,8 @@ export type Person = {
 };
 export const initialCamera = {
   zoom: 1,
+  panX: 0,
+  panY: 0,
   full: false,
   follow: "",
   names: true,
@@ -104,6 +106,7 @@ export function ReplayBoard({
   const { info, layer: overlay, data } = reference;
   const { art } = overlay;
   const backdrop = useRef<HTMLCanvasElement>(null);
+  const drag = useRef<Point | null>(null);
   const { layer, seconds, follow, names, zoom, full } = camera;
   const set = (patch: Partial<Camera>) => update({ ...camera, ...patch });
   const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
@@ -133,15 +136,13 @@ export function ReplayBoard({
   const fullBounds = bounds ?? frame?.full;
   const atlas = info?.atlas;
   const extent = legacy ? frame?.full : bounds;
-  const valid = !!(
-    atlas &&
-    extent?.length === 2 &&
-    extent[0][0] <= extent[1][0] &&
-    extent[0][1] <= extent[1][1] &&
-    extent.every(([x, y]) => project(atlas, x, y)) &&
-    players.every((p) => inside(p.xy, extent) && project(atlas, ...p.xy))
+  const check = replayCheck(
+    info,
+    extent,
+    frame,
+    players.map((p) => p.xy),
   );
-  const plane = valid && art ? atlas : undefined;
+  const plane = !check.reason && art ? atlas : undefined;
   const box = (!full && frame?.outside ? frame.fit : fullBounds) ?? [
     [0, 0],
     [1, 1],
@@ -149,9 +150,14 @@ export function ReplayBoard({
   const raw = frameCamera(box);
   const focus = players.find((p) => p.id === follow)?.xy;
   const center = plane && focus ? project(plane, ...focus) : undefined;
+  const limit = 300 * (zoom - 1);
+  const clamp = (v: number) =>
+    follow ? 0 : Math.min(limit, Math.max(-limit, v));
+  const panX = clamp(camera.panX),
+    panY = clamp(camera.panY);
   const transform: Point = [
-    300 - 600 * zoom * (center?.[0] ?? 0.5),
-    300 - 600 * zoom * (center?.[1] ?? 0.5),
+    300 + panX - 600 * zoom * (center?.[0] ?? 0.5),
+    300 + panY - 600 * zoom * (center?.[1] ?? 0.5),
   ];
   function scale(xy: Point): Point | undefined {
     if (plane) {
@@ -163,7 +169,7 @@ export function ReplayBoard({
       ];
     }
     const [x, y] = raw.at(xy, focus);
-    return [300 + 500 * x * zoom, 300 + 500 * y * zoom];
+    return [300 + panX + 500 * x * zoom, 300 + panY + 500 * y * zoom];
   }
   const visible = (xy: Point) => {
     const p = scale(xy);
@@ -201,7 +207,16 @@ export function ReplayBoard({
       ctx?.drawImage(art, 0, 0, 1024, 1024);
     }
   }, [plane, art, !!players.length]);
-  const reset = () => set({ zoom: 1, follow: "", full: false });
+  const reset = () =>
+    set({ zoom: 1, follow: "", full: false, panX: 0, panY: 0 });
+  const magnify = (factor: number) => {
+    const next = Math.max(1, Math.min(8, zoom * factor));
+    set({
+      zoom: next,
+      panX: next === 1 ? 0 : (panX * next) / zoom,
+      panY: next === 1 ? 0 : (panY * next) / zoom,
+    });
+  };
   return (
     <div className="spatial-board">
       <h4>
@@ -212,7 +227,7 @@ export function ReplayBoard({
           : "Observed XY · source units"}
       </h4>
       {map && info ? (
-        <Reference info={info} map={map} layer={overlay} fits={valid} />
+        <Reference info={info} map={map} layer={overlay} check={check} />
       ) : (
         <p>Raw XY · Map identity unavailable.</p>
       )}
@@ -252,6 +267,8 @@ export function ReplayBoard({
             onChange={(e) =>
               set({
                 follow: e.target.value,
+                panX: 0,
+                panY: 0,
                 zoom: e.target.value ? Math.max(2, zoom) : 1,
               })
             }
@@ -266,17 +283,20 @@ export function ReplayBoard({
         </label>
       </div>
       <div className="record">
-        <button disabled={zoom >= 8} onClick={() => set({ zoom: zoom * 2 })}>
+        <button disabled={zoom >= 8} onClick={() => magnify(2)}>
           Zoom in
         </button>
-        <button disabled={zoom <= 1} onClick={() => set({ zoom: zoom / 2 })}>
+        <button disabled={zoom <= 1} onClick={() => magnify(0.5)}>
           Zoom out
         </button>
         <button onClick={reset}>Fit view</button>
+        <Fullscreen />
         {!plane && (
           <button
             aria-pressed={full}
-            onClick={() => set({ full: !full, zoom: 1, follow: "" })}
+            onClick={() =>
+              set({ full: !full, zoom: 1, follow: "", panX: 0, panY: 0 })
+            }
           >
             Full XY extent
           </button>
@@ -310,19 +330,79 @@ export function ReplayBoard({
           Floor unknown.
         </small>
       )}
-      {follow && !focus && (
+      {follow && (!focus || (plane && !center)) && (
         <p role="status">Follow paused. No selected position on this layer.</p>
       )}
       {plotted.length < players.length && (
         <p role="status">
           {players.length - plotted.length}{" "}
           {players.length - plotted.length === 1 ? "position" : "positions"}{" "}
-          outside view. Use {plane ? "Fit view" : "Full XY extent"} to inspect.
+          outside view. Use{" "}
+          {plane && check.omitted
+            ? "Raw XY and Full XY extent"
+            : plane
+              ? "Fit view"
+              : "Full XY extent"}{" "}
+          to inspect.
         </p>
       )}
       {players.length ? (
         <svg
           viewBox="0 0 600 600"
+          tabIndex={0}
+          style={{
+            touchAction: limit && !follow ? "none" : "auto",
+            cursor: limit && !follow ? "grab" : "auto",
+          }}
+          onKeyDown={(e) => {
+            if (
+              e.target !== e.currentTarget ||
+              !e.key.startsWith("Arrow") ||
+              !limit ||
+              follow
+            )
+              return;
+            e.preventDefault();
+            e.stopPropagation();
+            set({
+              panX: clamp(
+                panX +
+                  (e.key === "ArrowLeft"
+                    ? 40
+                    : e.key === "ArrowRight"
+                      ? -40
+                      : 0),
+              ),
+              panY: clamp(
+                panY +
+                  (e.key === "ArrowUp" ? 40 : e.key === "ArrowDown" ? -40 : 0),
+              ),
+            });
+          }}
+          onPointerDown={(e) => {
+            if (
+              !limit ||
+              follow ||
+              (e.target as Element).closest(".player-badge")
+            )
+              return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            drag.current = [e.clientX, e.clientY];
+          }}
+          onPointerMove={(e) => {
+            if (
+              !drag.current ||
+              !e.currentTarget.hasPointerCapture(e.pointerId)
+            )
+              return;
+            const scale = 600 / e.currentTarget.getBoundingClientRect().width;
+            set({
+              panX: clamp(panX + scale * (e.clientX - drag.current[0])),
+              panY: clamp(panY + scale * (e.clientY - drag.current[1])),
+            });
+            drag.current = [e.clientX, e.clientY];
+          }}
+          onLostPointerCapture={() => (drag.current = null)}
           role="group"
           aria-label={
             legacy
@@ -498,6 +578,7 @@ export function ReplayBoard({
         </p>
       )}
       <small>
+        Zoom in and drag or focus the map and use arrow keys to pan in Overview.{" "}
         Dots and squares mark reported XY. Lines point to movable labels.{" "}
         {row.lifeSupport &&
           "Dashed borders indicate reconstructed life. Faded icons indicate dead or unknown state. "}

@@ -95,7 +95,7 @@ try {
   const approximate=location.hash==="#approximate";
   const game={name:"Museum",source:"GRID Starter",revision:"af2355877299e99b27e247951415e6fb5a40fc82",mapId:"m",patch:approximate?"1.03":"1.02",quality:{patchVerified:true},rounds:[1],participants:participants.map(p=>({...p,teamId:p.team}))};
   const workspace={retained:["s"],ready:[{sid:"s",mapId:"m",team:"Red"}],reports:new Map([["s",[game]]]),client:{call:async(_,q)=>({
-    groups:(q.filter.compare?["Red","Blue"]:["Red"]).map(team=>({team,cellCount:1,count:1,expected:2,observed:.5,requested:1,fresh:1,events:1,series:1,sampleCount:1,markCount:0,cells:[],marks:[],samples:[],landmarks:[],contextCount:0,density:[[0,0,1,0]]}))
+    groups:(q.filter.compare?["Red","Blue"]:["Red"]).map(team=>({team,cellCount:team==="Red"?1:2,count:1,expected:2,observed:.5,requested:1,fresh:1,events:1,series:1,sampleCount:1,markCount:0,cells:[],marks:[],samples:[],landmarks:[],contextCount:0,density:team==="Red"?[[0,0,1,0]]:[[0,0,.5,1],[-400,-400,.5,0]]}))
   })}};
   const read=async path=>{
     const q=new URL(path,location.origin).searchParams;
@@ -106,6 +106,7 @@ try {
     <Replay game={game} read={read} scopeId="device" filters={{team:"a",module:"device",matchId:"s"}} mapId="m" round={1} rounds={[1]} choose={()=>{}}/>
     <SourceGrid map={game} size={100} cells={[{x:0,y:0,fraction:1}]}/>
     <details open><summary>Device</summary><Heatmap sid="s" map={game} team="Red" d={workspace} round={1}/></details>
+    <SourceGrid map={game} size={100} cells={Array.from({length:10},(_,i)=>({x:i===9?5000:i===8?460:i*100-400,y:0,fraction:.1}))}/>
     <SourceGrid map={{...game,patch:approximate?game.patch:"1.01"}} size={100} cells={Array.from({length:12},(_,i)=>({x:i===11?1e7:i*100,y:0,fraction:.08}))}/>
   </>);
  `;
@@ -208,6 +209,10 @@ try {
   await expect(viewer).toContainText("Verified Overlay");
   await expect(boards.first()).toContainText("Verified Overlay");
   await expect(boards.nth(1)).toContainText("Verified Overlay");
+  await expect(boards.nth(2).locator(".map-mode strong")).toContainText(
+    "Raw XY",
+  );
+  await expect(boards.nth(2)).toContainText("all grid corners");
   await expect(boards.last()).toContainText("Raw XY");
   await expect(boards.last()).toContainText("outside the fitted view");
   await boards.last().getByRole("button", { name: "Full XY extent" }).click();
@@ -231,7 +236,38 @@ try {
   await expect
     .poll(() => pixel(boards.last().locator(".atlas")))
     .toEqual([20, 69, 50, 255]);
-  await boards.first().getByLabel("Visualization").selectOption("kde");
+  const raw = boards.last();
+  const field = raw.locator(".density canvas");
+  await expect(raw.getByLabel("Visualization")).toHaveValue("kde");
+  await expect(raw.getByLabel("Evidence markers")).not.toBeChecked();
+  await expect(raw.getByLabel("Intensity scaling")).toHaveValue("Auto");
+  await expect
+    .poll(() =>
+      field.evaluate((c) => {
+        const data = c
+          .getContext("2d")
+          .getImageData(0, 0, c.width, c.height).data;
+        const alpha = new Set();
+        for (let i = 3; i < data.length; i += 4) alpha.add(data[i]);
+        return alpha.has(0) && !alpha.has(255) && alpha.size > 100;
+      }),
+    )
+    .toBe(true);
+  await field.press("+");
+  await field.press("ArrowRight");
+  await expect(raw).toContainText("1.5×");
+  await field.press("Home");
+  await expect(raw).toContainText("1.0×");
+  await raw.getByRole("button", { name: "Fullscreen" }).click();
+  await expect(page.locator(".density:fullscreen")).toHaveCount(1);
+  await raw.getByRole("button", { name: "Exit fullscreen" }).click();
+  await expect(page.locator(":fullscreen")).toHaveCount(0);
+  await raw.getByLabel("Visualization").selectOption("grid");
+  await expect(field).toHaveAccessibleName(/Raw grid/);
+  await raw.getByLabel("Evidence markers").check();
+  await raw.getByText("Auto appearance").click();
+  await expect(raw.getByLabel("Evidence markers")).not.toBeChecked();
+  await expect(field).toHaveAccessibleName(/Gaussian estimate/);
   await expect
     .poll(() => pixel(boards.first().locator(".density canvas")))
     .toEqual([20, 69, 50, 255]);
@@ -305,6 +341,30 @@ try {
   await opt(viewer).focus();
   await opt(viewer).press("Space");
   await expect(status(viewer)).toHaveText("Approximate Overlay");
+  const board = viewer.locator(".spatial-board");
+  await board.getByRole("button", { name: "Fullscreen" }).click();
+  await expect(page.locator(".spatial-board:fullscreen")).toHaveCount(1);
+  await board.getByRole("button", { name: "Zoom in" }).click();
+  await board.locator("svg").press("ArrowLeft");
+  await expect(board.locator("foreignObject")).toHaveAttribute("x", "-260");
+  await board.getByRole("button", { name: "Fit view" }).click();
+  await board.getByRole("button", { name: "Exit fullscreen" }).click();
+  const edges = boards.nth(2);
+  await opt(edges).check();
+  await expect(status(edges)).toHaveText("Approximate Overlay");
+  await expect(edges).toContainText("1 boundary cell clipped");
+  await expect(edges).toContainText("up to 1");
+  await edges.getByLabel("Visualization").selectOption("grid");
+  const corner = edges.locator(".density canvas");
+  await expect
+    .poll(() =>
+      corner.evaluate((c) =>
+        Array.from(c.getContext("2d").getImageData(550, 8, 1, 1).data),
+      ),
+    )
+    .not.toEqual([20, 69, 50, 255]);
+  await opt(edges).uncheck();
+  await expect(edges).toContainText("outside the fitted view");
   await expect
     .poll(() => pixel(viewer.locator("foreignObject canvas")))
     .toEqual([20, 69, 50, 255]);
@@ -326,6 +386,17 @@ try {
     "Approximate Overlay",
     "Approximate Overlay",
   ]);
+  const levels = await device.locator(".density-ticks").allTextContents();
+  expect(levels).toHaveLength(2);
+  expect(levels[0]).toBe(levels[1]);
+  const pixels = await device
+    .locator(".density canvas")
+    .evaluateAll((nodes) =>
+      nodes.map((c) =>
+        Array.from(c.getContext("2d").getImageData(600, 400, 1, 1).data),
+      ),
+    );
+  expect(pixels[0]).not.toEqual(pixels[1]);
   for (const theme of ["light", "dark", "system"])
     for (const width of [360, 1366]) {
       await page.setViewportSize({ width, height: 850 });

@@ -14,8 +14,8 @@ def version(v):
     return int(major), int(minor)
 
 
-def audit():
-    groups, records = inputs()
+def audit(combined=None):
+    groups, records = combined if combined is not None else inputs()
     changes = orjson.loads(Path("frontend/src/map-changes.json").read_bytes())
     catalog = orjson.loads(Path("frontend/src/overlay-catalog.json").read_bytes())
     pins = {p["name"]: p for p in catalog["maps"]}
@@ -32,7 +32,7 @@ def audit():
     ):
         raise ValueError("Display catalog identity mismatch")
     totals = Counter()
-    print("Catalog", build, "· archived historical diagnostics only")
+    print("Catalog", build, "· combined screens" if combined else "· archived screens only")
     for name, patches in sorted(groups.items()):
         stats = Counter(indexed=len(patches))
         signatures = set()
@@ -90,9 +90,13 @@ def audit():
                     eligible.append(patch)
             else:
                 conflicts.append(patch)
+
+        def screen_scope(values, map_name=name):
+            return [v for v in values if combined is not None or map_name + "/" + v in records]
+
         if (
-            eligible != pin["patches"]
-            or conflicts != pin["conflicts"]
+            eligible != screen_scope(pin["patches"])
+            or conflicts != screen_scope(pin["conflicts"])
             or bool(eligible) != bool(pin["sha256"])
             or (eligible and len(bytes.fromhex(pin["sha256"])) != 32)
             or len(bytes.fromhex(pin["geometry"])) != 32
@@ -116,6 +120,7 @@ def audit():
     if totals["screened"] != len(records):
         raise ValueError("Unmatched evidence")
     print(dict(totals))
+    return totals
 
 
 if __name__ == "__main__":

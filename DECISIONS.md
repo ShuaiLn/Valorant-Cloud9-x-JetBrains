@@ -541,3 +541,7 @@ Require matching application and Vercel environments. Production trusts only the
 ### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
 
 Keep independent controls, historical compatibility, units and floor mandatory for Verified Overlay. Permit [approximate display](docs/spatial-compatibility.md) only with a confirmed screened patch, supporting axes and scale, no recorded layout break, pinned catalog geometry and art, valid extent and explicit opt-in. Exclude approximate placement from precise analysis, floor analysis and prediction.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+[Display and eligibility rules](docs/spatial-density.md) separate strict registration from approximate placement. Require patch-specific start and plant support, reviewed orientation, scale and asset pins. Preserve layout vetoes. Clip intersecting cells without moving their centers. Bound and disclose omitted locations, preserve the source index and denominators, and use complete replay extrema. Pool automatic display settings across comparison panels. No estimated density enters evidence.

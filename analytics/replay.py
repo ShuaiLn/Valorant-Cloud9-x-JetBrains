@@ -88,7 +88,7 @@ def marker(lane: dict, at, rows) -> list | None:
     return None
 
 
-def camera(points, bounds):
+def camera(points, bounds, *, insets=False):
     """Same distinct-location outer fence as spatial.framing, for native pages."""
     if not points:
         return None
@@ -103,7 +103,13 @@ def camera(points, bounds):
         if all(axis[k] - margin <= v <= axis[-1 - k] + margin for axis, v in zip(axes, p))
     ]
     fit = [[op(axis) for axis in zip(*core)] for op in (min, max)]
-    return {"fit": fit, "full": bounds, "outside": len(points) - len(core)}
+    result = {"fit": fit, "full": bounds, "outside": len(points) - len(core)}
+    if insets:
+        # Same marginal bounds as spatial.framing. Camera and evidence stay intact.
+        result["insets"] = [
+            [[a[i] for a in axes], [a[-1 - i] for a in axes]] for i in range(1, min(8, k) + 1)
+        ]
+    return result
 
 
 def build(rows, actions, *, framing=False):
@@ -158,7 +164,7 @@ def build(rows, actions, *, framing=False):
     return {
         "events": events,
         "bounds": bounds,
-        **({"frame": camera(points, bounds)} if framing else {}),
+        **({"frame": camera(points, bounds, insets=True)} if framing else {}),
         "hasFacts": actions is not None,
     }
 

@@ -249,7 +249,14 @@ function Stage({
 }) {
   const [tooltip, hint] = useState("");
   const state = (id: string) => row.lifeSupport?.[id]?.[0] ?? 0;
-  const frame = useMemo(() => page.frame ?? roundFrame(page.events), [page]);
+  const frame = useMemo(() => {
+    if (page.frame) return page.frame;
+    const local = roundFrame(page.events);
+    // A page can share the round extrema without sharing its distribution.
+    return local && page.total !== page.events.length
+      ? { ...local, insets: [] }
+      : local;
+  }, [page]);
   return (
     <div className="replay-stage">
       <ReplayBoard

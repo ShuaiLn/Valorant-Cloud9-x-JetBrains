@@ -53,10 +53,12 @@ def inventory(idx):
     return valid, candidates, sum(len(s) >= 5 for s in pools.values())
 
 
-def scan(idx, sid, games, planner, stats):
+def scan(idx, sid, games, planner, stats, *, spatial_only=False):
     # A supplement frame is always a caster sample, never landing or pre-decision proof.
-    old = read_chunk(planner.path(sid, "utility", dependencies(idx, sid)))
-    if old and old["meta"].get("supplement") == idx.supplements.get(sid, {}).get("sha"):
+    old = None if spatial_only else read_chunk(planner.path(sid, "utility", dependencies(idx, sid)))
+    if spatial_only:
+        linked, extra = set(), None
+    elif old and old["meta"].get("supplement") == idx.supplements.get(sid, {}).get("sha"):
         linked = {(base[4], base[6], actor) for base, actor, _, ref in old["data"] if ref}
         extra = old["meta"]["extra_casts"]
         stats["utilityHits"] += 1
@@ -147,6 +149,8 @@ def scan(idx, sid, games, planner, stats):
                     r["end"].append([ms, actor])
                 if kind == "player-completed-plantBomb" and xy:
                     r["plants"].append(xy)
+                if spatial_only:
+                    continue
                 if kind == "player-used-ability":
                     target = (e.get("target") or {}).get("state") or {}
                     counts["explicitLandingFields"] += int("landingPosition" in target)

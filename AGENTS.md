@@ -279,3 +279,7 @@ Use the [geometry and replay checks](docs/spatial-compatibility.md) for local ma
 ### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
 
 Use [the overlay checks](docs/spatial-compatibility.md) and `scripts.overlay_checkpoint` on S3. Keep approximate art opt-in and display-only. Recheck public image and geometry pins before expanding coverage. Retain earlier archives and the Phase 5 boundary. No push or deployment.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+Use the [combined overlay and density checks](docs/spatial-density.md) for this tree. Keep S3 tied to its archived bytes. Check new screens against the pinned historical revision, signed catalog geometry, layout changes and image digests. Keep approximate placement opt-in and all smoothing and clipping display-only. Preserve private storage, the six evidence types, release holds and the Phase 5 boundary. No push or deployment.

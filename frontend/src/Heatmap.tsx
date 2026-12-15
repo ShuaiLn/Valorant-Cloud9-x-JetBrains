@@ -23,7 +23,9 @@ import {
   project,
   residuals,
   type SpatialMap,
-  fits,
+  gridCheck,
+  appearance,
+  type DisplayCheck,
   layout,
   gaussian,
   raster,
@@ -37,10 +39,65 @@ import { Table } from "./Shell";
 import type { Link } from "./Death";
 
 const fmt = (n: number) => n.toFixed(2);
+const shareLabel = (v: number) =>
+  (v > 0 && v < 0.0001 ? "<0.01" : fmt(v * 100)) + "%";
 const pct = (n: number, total: number) =>
   total ? fmt((n * 100) / total) + "%" : "Unavailable";
 type View = { z: number; x: number; y: number };
 const initial = { z: 1, x: 0, y: 0 };
+function bound(view: View) {
+  const z = Math.min(8, Math.max(1, view.z));
+  const limit = 500 * (z - 1) + 160;
+  const clamp = (v: number) => Math.min(limit, Math.max(-limit, v));
+  return { z, x: clamp(view.x), y: clamp(view.y) };
+}
+function zoom(view: View, factor: number, x = 0, y = 0) {
+  const z = Math.min(8, Math.max(1, view.z * factor));
+  return z === 1
+    ? initial
+    : bound({
+        z,
+        x: x - ((x - view.x) * z) / view.z,
+        y: y - ((y - view.y) * z) / view.z,
+      });
+}
+export function Fullscreen() {
+  const button = useRef<HTMLButtonElement>(null);
+  const [active, set] = useState(false);
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const change = () =>
+      set(!!document.fullscreenElement?.contains(button.current));
+    document.addEventListener("fullscreenchange", change);
+    return () => document.removeEventListener("fullscreenchange", change);
+  }, []);
+  async function toggle() {
+    const root = button.current?.closest<HTMLElement>(
+      ".density,.spatial-board",
+    );
+    if (!root) return;
+    try {
+      if (active) await document.exitFullscreen();
+      else await root.requestFullscreen();
+      fail(false);
+    } catch {
+      fail(true);
+    }
+  }
+  return (
+    <>
+      <button type="button" ref={button} onClick={toggle}>
+        {active ? "Exit fullscreen" : "Fullscreen"}
+      </button>
+      {failed && (
+        <small role="status">
+          Fullscreen is unavailable in this browser. Zoom controls remain
+          available.
+        </small>
+      )}
+    </>
+  );
+}
 type Style = {
   full: boolean;
   smooth: boolean;
@@ -48,14 +105,17 @@ type Style = {
   opacity: number;
   scale: Scale;
   context: boolean;
+  markers: boolean;
 };
 const palette = [
-  [49, 81, 172],
-  [25, 166, 219],
-  [57, 213, 181],
-  [253, 220, 90],
-  [251, 123, 52],
-  [221, 41, 72],
+  [44, 63, 158],
+  [31, 115, 224],
+  [0, 198, 221],
+  [36, 221, 162],
+  [245, 225, 85],
+  [255, 141, 46],
+  [250, 67, 45],
+  [233, 22, 65],
 ];
 const ramp = Array.from({ length: 256 }, (_, i) => {
   const t = (i * (palette.length - 1)) / 255,
@@ -65,6 +125,26 @@ const ramp = Array.from({ length: 256 }, (_, i) => {
   );
 });
 const color = (v: number) => "rgb(" + ramp[Math.round(255 * v)].join(",") + ")";
+type Tone = ReturnType<typeof appearance>;
+type Plane = ReturnType<typeof layout> & {
+  field?: ReturnType<typeof gaussian>;
+};
+function drawField(plane: Plane, style: Style, tone: Tone) {
+  const field = style.smooth
+    ? gaussian(
+        plane.boxes,
+        style.radius || 3,
+        style.radius ? undefined : tone.sigma,
+      )
+    : undefined;
+  return {
+    plan: { ...plane, field },
+    maximum:
+      field?.peak ??
+      Math.max(0, ...plane.boxes.filter((b) => !b.hidden).map((b) => b.s)),
+  };
+}
+type Paint = (ctx: CanvasRenderingContext2D, zoom: number) => void;
 function Density({
   plan,
   style,
@@ -74,8 +154,16 @@ function Density({
   inspect,
   art,
   selected,
+  tone,
+  label,
+  paintExtra,
+  hideDensity,
 }: {
-  plan: ReturnType<typeof layout> & { field?: ReturnType<typeof gaussian> };
+  plan: Plane;
+  tone: Tone;
+  label: string;
+  paintExtra?: Paint;
+  hideDensity?: boolean;
   style: Style;
   peak: number;
   view: View;
@@ -88,6 +176,15 @@ function Density({
   const canvas = useRef<HTMLCanvasElement>(null),
     drag = useRef<{ x: number; y: number; view: View } | null>(null);
   const [hover, hint] = useState("");
+  const opacity = (style.opacity || tone.opacity) / 100;
+  const scale = (v: number) => intensity(v, peak, style.scale, tone.contrast);
+  const midpoint =
+    style.scale === "Linear"
+      ? 0.5
+      : style.scale === "Square root"
+        ? 0.25
+        : 1 /
+          (1 + Math.sqrt(1 + (style.scale === "Auto" ? tone.contrast : 99)));
   const image = useMemo(() => {
     if (!field) return;
     const off = document.createElement("canvas");
@@ -97,13 +194,13 @@ function Density({
     const frame = ctx.createImageData(raster, raster);
     field.pixels.forEach((v, i) => {
       if (!v) return;
-      const f = intensity(v, peak, style.scale);
+      const f = scale(v);
       frame.data.set(ramp[Math.round(f * 255)], i * 4);
-      frame.data[4 * i + 3] = 255 * Math.min(1, f * 3);
+      frame.data[4 * i + 3] = 255 * (1 - (1 - f) ** 2.2);
     });
     ctx.putImageData(frame, 0, 0);
     return off;
-  }, [field, peak, style.scale]);
+  }, [field, peak, style.scale, tone.contrast]);
   useEffect(() => {
     const el = canvas.current,
       ctx = el?.getContext("2d");
@@ -111,6 +208,7 @@ function Density({
     const paint = () => {
       const css = getComputedStyle(el);
       const ink = css.getPropertyValue("--color-text-primary");
+      ctx.save();
       ctx.resetTransform();
       ctx.clearRect(0, 0, 1000, 1000);
       ctx.setTransform(
@@ -123,44 +221,57 @@ function Density({
       );
       ctx.globalAlpha = 1;
       if (art) ctx.drawImage(art, 0, 0, 1000, 1000);
-      ctx.globalAlpha = style.opacity / 100;
-      if (image) ctx.drawImage(image, 0, 0, 1000, 1000);
-      for (const { l, t, w, h, s, kind } of boxes) {
-        if (![l, t, w, h].every(Number.isFinite)) continue;
-        if (!image) {
-          const f = intensity(s, peak, style.scale);
-          ctx.fillStyle = color(Math.round(f * 10) / 10);
-          ctx.fillRect(l, t, Math.max(0.1, w - 0.65), Math.max(0.1, h - 0.65));
-        }
-        // Glyphs denote underlying occupied cells only. KDE pixels have no
-        // source links of their own.
-        const x = l + w / 2,
-          y = t + h / 2;
-        const radius = Math.min(w / 4, h / 4, 3.5 / view.z);
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        if (kind !== 2) {
-          ctx.fillStyle = "#fff";
-          ctx.fill();
-        }
-        ctx.lineWidth = 1.3 / view.z;
-        ctx.strokeStyle = "#111a29";
-        ctx.stroke();
-        if (kind !== 0) {
-          ctx.strokeStyle = ink;
+      ctx.globalAlpha = opacity;
+      ctx.beginPath();
+      ctx.rect(0, 0, 1000, 1000);
+      ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      if (image && !hideDensity) ctx.drawImage(image, 0, 0, 1000, 1000);
+      if ((!image || style.markers) && !hideDensity)
+        for (const { l, t, w, h, s, kind, hidden } of boxes) {
+          if (hidden || ![l, t, w, h].every(Number.isFinite)) continue;
+          if (!image) {
+            const f = scale(s);
+            ctx.fillStyle = color(Math.round(f * 10) / 10);
+            ctx.fillRect(
+              l,
+              t,
+              Math.max(0.1, w - 0.65),
+              Math.max(0.1, h - 0.65),
+            );
+          }
+          if (!style.markers) continue;
+          // Glyphs denote underlying occupied cells only. KDE pixels have no
+          // source links of their own.
+          const x = l + w / 2,
+            y = t + h / 2;
+          const radius = Math.min(w / 4, h / 4, 3.5 / view.z);
           ctx.beginPath();
-          ctx.moveTo(l + w * 0.18, t + h * 0.82);
-          ctx.lineTo(l + w * 0.82, t + h * 0.18);
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          if (kind !== 2) {
+            ctx.fillStyle = "#fff";
+            ctx.fill();
+          }
+          ctx.lineWidth = 1.3 / view.z;
+          ctx.strokeStyle = "#111a29";
           ctx.stroke();
+          if (kind !== 0) {
+            ctx.strokeStyle = ink;
+            ctx.beginPath();
+            ctx.moveTo(l + w * 0.18, t + h * 0.82);
+            ctx.lineTo(l + w * 0.82, t + h * 0.18);
+            ctx.stroke();
+          }
         }
-      }
       ctx.globalAlpha = 1;
+      paintExtra?.(ctx, view.z);
       if (style.context)
         for (const {
           point: [x, y],
           kind,
         } of symbols) {
-          if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+          if (!(x >= 0 && x <= 1000 && y >= 0 && y <= 1000)) continue;
           const r = (kind === "Plant" ? 8 : 5) / view.z;
           ctx.lineWidth = 2 / view.z;
           ctx.strokeStyle = ink;
@@ -180,11 +291,12 @@ function Density({
           ctx.stroke();
         }
       const box = boxes[selected];
-      if (box) {
+      if (box && !box.hidden) {
         ctx.lineWidth = 3 / view.z;
         ctx.strokeStyle = ink;
         ctx.strokeRect(box.l, box.t, box.w, box.h);
       }
+      ctx.restore();
     };
     paint();
     const observer = new MutationObserver(paint);
@@ -193,7 +305,45 @@ function Density({
       attributeFilter: ["data-theme"],
     });
     return () => observer.disconnect();
-  }, [plan, image, style, peak, view, art, selected, boxes, symbols]);
+  }, [
+    plan,
+    image,
+    style,
+    peak,
+    view,
+    art,
+    selected,
+    boxes,
+    symbols,
+    opacity,
+    paintExtra,
+    hideDensity,
+    tone.contrast,
+  ]);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        (!el.matches(":focus") && !el.matches(":fullscreen *"))
+      )
+        return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      move(
+        zoom(
+          view,
+          Math.exp(-Math.sign(e.deltaY) * 0.2),
+          (1000 * (e.clientX - r.left)) / r.width - 500,
+          (1000 * (e.clientY - r.top)) / r.height - 500,
+        ),
+      );
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, [view, move, boxes.length]);
   if (!boxes.length) return <p>No supported density for these filters.</p>;
   function cellAt(e: React.PointerEvent<HTMLCanvasElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -203,8 +353,10 @@ function Density({
     const y =
       (((e.clientY - rect.top) * 1000) / rect.height - 500 - view.y) / view.z +
       500;
+    if (x < 0 || x > 1000 || y < 0 || y > 1000) return -1;
     return boxes.findIndex(
-      (b) => x >= b.l && x < b.l + b.w && y >= b.t && y < b.t + b.h,
+      (b) =>
+        !b.hidden && x >= b.l && x < b.l + b.w && y >= b.t && y < b.t + b.h,
     );
   }
   const describe = (i: number) => {
@@ -214,13 +366,28 @@ function Density({
           ", " +
           b.y +
           " · " +
-          fmt(b.s * 100) +
-          "% raw share · " +
+          shareLabel(b.s) +
+          " raw share · " +
           ["Direct", "Mixed evidence", "Reconstructed alive"][b.kind]
       : "";
   };
   return (
-    <figure className="density">
+    <figure className="density" aria-label={label}>
+      <strong className="density-title">{label}</strong>
+      <div className="heat-tools">
+        <button disabled={view.z >= 8} onClick={() => move(zoom(view, 1.5))}>
+          Zoom in
+        </button>
+        <button
+          disabled={view.z <= 1}
+          onClick={() => move(zoom(view, 1 / 1.5))}
+        >
+          Zoom out
+        </button>
+        <button onClick={() => move(initial)}>Reset view</button>
+        <Fullscreen />
+        <small>{view.z.toFixed(1)}×</small>
+      </div>
       {plan.outside > 0 && (
         <p role="status">
           {plan.outside}{" "}
@@ -239,20 +406,31 @@ function Density({
         tabIndex={0}
         aria-label={
           (image ? "Gaussian estimate" : "Raw grid") +
-          " with underlying cells. Arrow keys pan. Inspect cells in the table."
+          " with underlying cells. Arrow keys pan, plus and minus zoom, Home resets. Inspect cells below."
         }
         onKeyDown={(e) => {
+          if (["+", "=", "-", "Home"].includes(e.key)) {
+            e.preventDefault();
+            move(
+              e.key === "Home"
+                ? initial
+                : zoom(view, e.key === "-" ? 1 / 1.5 : 1.5),
+            );
+            return;
+          }
           if (!e.key.startsWith("Arrow")) return;
           e.preventDefault();
-          move({
-            ...view,
-            x:
-              view.x +
-              (e.key === "ArrowLeft" ? 50 : e.key === "ArrowRight" ? -50 : 0),
-            y:
-              view.y +
-              (e.key === "ArrowUp" ? 50 : e.key === "ArrowDown" ? -50 : 0),
-          });
+          move(
+            bound({
+              ...view,
+              x:
+                view.x +
+                (e.key === "ArrowLeft" ? 50 : e.key === "ArrowRight" ? -50 : 0),
+              y:
+                view.y +
+                (e.key === "ArrowUp" ? 50 : e.key === "ArrowDown" ? -50 : 0),
+            }),
+          );
         }}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -267,11 +445,13 @@ function Density({
             return;
           }
           const rect = e.currentTarget.getBoundingClientRect();
-          move({
-            ...d.view,
-            x: d.view.x + (1000 * (e.clientX - d.x)) / rect.width,
-            y: d.view.y + (1000 * (e.clientY - d.y)) / rect.height,
-          });
+          move(
+            bound({
+              ...d.view,
+              x: d.view.x + (1000 * (e.clientX - d.x)) / rect.width,
+              y: d.view.y + (1000 * (e.clientY - d.y)) / rect.height,
+            }),
+          );
         }}
         onPointerUp={(e) => {
           const d = drag.current;
@@ -284,23 +464,59 @@ function Density({
       <figcaption>
         {hover ||
           describe(selected) ||
-          "Select a marked cell to locate its source in the table."}
+          "Drag or use arrows to pan. Focus to zoom with the wheel or + and −. Select a cell for evidence."}
       </figcaption>
-      <div
-        className="scale"
-        style={{
-          background:
-            "linear-gradient(to right," +
-            Array.from({ length: 11 }, (_, i) => color(i / 10)).join(",") +
-            ")",
-        }}
-      />
-      <small>
-        {image
-          ? "Low to peak · Gaussian estimate"
-          : "0 to " + fmt(peak * 100) + "% · raw share"}{" "}
-        · {style.scale} scale
-      </small>
+      {!hideDensity && (
+        <>
+          <div className="density-key">
+            <strong>
+              {image ? "Gaussian density · weighted share" : "Raw cell share"}
+            </strong>
+            <span>
+              {style.scale} scale · {Math.round(opacity * 100)}% opacity
+            </span>
+          </div>
+          <div
+            className="scale"
+            style={{
+              background:
+                "linear-gradient(to right," +
+                Array.from({ length: 11 }, (_, i) =>
+                  image
+                    ? "rgba(" +
+                      ramp[Math.round(i * 25.5)].join(",") +
+                      "," +
+                      opacity * (1 - (1 - i / 10) ** 2.2) +
+                      ")"
+                    : color(i / 10) +
+                      " " +
+                      (i ? 10 * i - 5 : 0) +
+                      "% " +
+                      (i === 10 ? 100 : 10 * i + 5) +
+                      "%",
+                ).join(",") +
+                ")",
+            }}
+          />
+          <div className="density-ticks">
+            <span>0%</span>
+            <span>{shareLabel(peak * midpoint)}</span>
+            <span>Peak · {shareLabel(peak)}</span>
+          </div>
+          {field && (
+            <small>
+              {style.radius ? "Manual" : "Auto"} smoothing · σ{" "}
+              {fmt(field.radius / 30)}% of view width. Shading can cross walls
+              and gaps.
+            </small>
+          )}
+        </>
+      )}
+      {art && (
+        <div className="fullscreen-only">
+          <Attribution />
+        </div>
+      )}
     </figure>
   );
 }
@@ -317,7 +533,11 @@ function useOverlay(info?: MapReference, patch?: string) {
   }, [key]);
   const opted = !!key && key === choice;
   const ref = info?.basis || opted ? info : undefined;
-  const [loaded, set] = useState<{ ref: MapReference; bitmap?: ImageBitmap }>();
+  const [loaded, set] = useState<{
+    ref: MapReference;
+    bitmap?: ImageBitmap;
+    error?: string;
+  }>();
   useEffect(() => {
     let disposed = false,
       bitmap: ImageBitmap | undefined;
@@ -332,8 +552,20 @@ function useOverlay(info?: MapReference, patch?: string) {
         bitmap = b;
         set({ ref, bitmap: b });
       })
-      .catch(() => {
-        if (!disposed) set({ ref });
+      .catch((error) => {
+        if (disposed) return;
+        const reason = error instanceof Error ? error.message : "";
+        set({
+          ref,
+          error:
+            reason === "quota"
+              ? "The public asset request limit was reached."
+              : reason === "Catalog geometry changed"
+                ? "Could not verify the catalog geometry. The reviewed layout differs."
+                : reason === "Catalog image changed"
+                  ? "Could not verify the image. Its digest differs from the reviewed artwork."
+                  : "Could not verify or load the map image. The request failed or the file was invalid.",
+        });
       });
     return () => {
       disposed = true;
@@ -343,7 +575,7 @@ function useOverlay(info?: MapReference, patch?: string) {
   const result = loaded?.ref === ref ? loaded : undefined;
   return {
     art: result?.bitmap,
-    failed: !!result && !result.bitmap,
+    error: result?.error,
     opted,
     toggle: () => select(opted ? "" : key),
   };
@@ -434,7 +666,7 @@ function CatalogMap({ info }: { info: ReturnType<typeof referenceFor> }) {
       ctx.lineWidth = 4;
       ctx.stroke();
     }
-  }, [bitmap, index]);
+  }, [bitmap, index, open]);
   return (
     <details onToggle={(e) => set(e.currentTarget.open)}>
       <summary>
@@ -445,7 +677,7 @@ function CatalogMap({ info }: { info: ReturnType<typeof referenceFor> }) {
         this reference.
       </p>
       {open && <Attribution />}
-      {failed ? (
+      {!open ? null : failed ? (
         <small>Map artwork unavailable.</small>
       ) : (
         <>
@@ -497,15 +729,15 @@ export function Reference({
   info,
   map,
   layer,
-  fits,
+  check,
 }: {
   info: MapReference;
   map: SpatialMap;
   layer: ReturnType<typeof useOverlay>;
-  fits: boolean;
+  check: DisplayCheck;
 }) {
   const uncertainty = useId();
-  const active = !!layer.art && fits;
+  const active = !!layer.art && !check.reason;
   if (active && info.basis) {
     const err = residuals(info.atlas!, info.basis)!;
     return (
@@ -529,15 +761,15 @@ export function Reference({
           {" · "}
           {map.name} {map.patch}.{" "}
           {info.approximate || info.basis
-            ? !fits
-              ? "Incomplete or out-of-bounds data."
-              : layer.failed
-                ? "Could not verify the catalog geometry or image."
+            ? check.reason
+              ? check.reason
+              : layer.error
+                ? layer.error
                 : active
                   ? "+Y right, −X down."
                   : layer.opted || info.basis
                     ? "Checking artwork…"
-                    : ""
+                    : "Optional map reference available."
             : info.reason}
         </p>
         {info.approximate && (
@@ -547,22 +779,44 @@ export function Reference({
                 type="checkbox"
                 aria-describedby={uncertainty}
                 checked={layer.opted}
-                disabled={!fits && !layer.opted}
+                disabled={!!check.reason && !layer.opted}
                 onChange={layer.toggle}
               />
               Show Approximate Overlay
             </label>
             <small id={uncertainty}>
-              Round starts favor the catalog axes and scale. Plant samples fall
-              within the image. Valorant-API {info.version} artwork may differ
-              from patch {map.patch}. Alignment error and floors are unknown.
-              Visual context only. Excluded from precise analysis, floor
-              analysis and prediction.
+              Round starts favor the catalog axes and scale. Valorant-API{" "}
+              {info.version} artwork may differ from patch {map.patch}.
+              Alignment error and floors are unknown. Visual context only.
+              Excluded from precise analysis, floor analysis and prediction.
             </small>
+            {active && !!(check.clipped || check.omitted) && (
+              <small role="status">
+                {check.clipped > 0 && (
+                  <>
+                    {check.clipped} boundary{" "}
+                    {check.clipped === 1 ? "cell" : "cells"} clipped.{" "}
+                  </>
+                )}
+                {check.omitted > 0 && (
+                  <>
+                    Outside the map · up to {check.omitted} cells or locations
+                    omitted.{" "}
+                  </>
+                )}
+                Clear the overlay for Raw XY. Evidence totals are unchanged.
+              </small>
+            )}
             {active && <Attribution />}
           </>
         )}
       </div>
+      {!active && (
+        <small>
+          Verified Overlay requires a reviewed historical registration, units,
+          floor and independent controls.
+        </small>
+      )}
       {info.icon ? (
         <CatalogMap key={info.icon} info={info} />
       ) : (
@@ -573,25 +827,32 @@ export function Reference({
 }
 const defaults: Style = {
   full: false,
-  smooth: false,
-  radius: 3,
-  opacity: 85,
-  scale: "Square root",
+  smooth: true,
+  radius: 0,
+  opacity: 0,
+  scale: "Auto",
   context: false,
+  markers: false,
 };
 function Appearance({
   style,
   update,
-  view,
   move,
   size,
+  fixed,
+  sample,
 }: {
   style: Style;
   update: (s: Style) => void;
-  view: View;
   move: (v: View) => void;
   size: number;
+  fixed?: boolean;
+  sample?: { plan: Plane; tone: Tone };
 }) {
+  const opacity = style.opacity || sample?.tone.opacity || 80;
+  const width = sample?.plan.boxes[0]?.w;
+  const autoRadius =
+    width && sample?.plan.field ? sample.plan.field.radius / width : 3;
   return (
     <>
       <div className="heat-controls fields">
@@ -615,58 +876,75 @@ function Appearance({
               update({ ...style, scale: e.target.value as Scale })
             }
           >
-            {["Linear", "Square root", "Logarithmic"].map((v) => (
+            {["Auto", "Linear", "Square root", "Logarithmic"].map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
         </label>
         <label>
-          Opacity · {style.opacity}%
+          Opacity · {style.opacity ? "" : "Auto "}
+          {opacity}%
           <input
             type="range"
             min={10}
             max={100}
-            step={5}
-            value={style.opacity}
+            step={1}
+            value={opacity}
+            aria-valuetext={opacity + "%" + (style.opacity ? "" : " automatic")}
             onChange={(e) => update({ ...style, opacity: +e.target.value })}
           />
         </label>
         {style.smooth && (
           <label>
-            Smoothing radius · {style.radius * size} units
+            Smoothing radius ·{" "}
+            {style.radius
+              ? style.radius * size + (size === 1 ? " cells" : " units")
+              : "Auto"}
             <input
               type="range"
               min={1}
               max={6}
               step={0.5}
-              value={style.radius}
+              value={style.radius || Math.max(1, Math.min(6, autoRadius))}
+              aria-valuetext={
+                style.radius ? style.radius + " cell widths" : "Automatic"
+              }
               onChange={(e) => update({ ...style, radius: +e.target.value })}
             />
           </label>
         )}
       </div>
       <div className="heat-tools">
-        <button onClick={() => move({ ...view, z: Math.min(8, view.z * 1.5) })}>
-          Zoom in
-        </button>
-        <button onClick={() => move({ ...view, z: Math.max(1, view.z / 1.5) })}>
-          Zoom out
-        </button>
-        <button onClick={() => move(initial)}>Reset view</button>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={style.markers}
+            onChange={() => update({ ...style, markers: !style.markers })}
+          />
+          Evidence markers
+        </label>
         <button
-          aria-pressed={style.full}
-          onClick={() => {
-            move(initial);
-            update({ ...style, full: !style.full });
-          }}
+          onClick={() =>
+            update({ ...defaults, context: style.context, full: style.full })
+          }
         >
-          Full XY extent
+          Auto appearance
         </button>
-        <small>{view.z.toFixed(1)}× · Drag or use arrow keys</small>
+        {!fixed && (
+          <button
+            aria-pressed={style.full}
+            onClick={() => {
+              move(initial);
+              update({ ...style, full: !style.full });
+            }}
+          >
+            Full XY extent
+          </button>
+        )}
       </div>
       <p>
         {style.smooth
-          ? "Gaussian estimate from cell centers · radius covers three standard deviations. Color between markers is smoothing only and can cross walls or missing areas."
+          ? "Gaussian estimate from cell centers · the radius spans three standard deviations. Smoothing adds no observations."
           : "Raw cell totals · blank cells have no displayed contribution."}{" "}
         No paths or continuous movement inferred.
       </p>
@@ -677,8 +955,10 @@ export function SourceGrid({
   cells,
   size,
   map,
+  normalized,
 }: {
   map?: SpatialMap;
+  normalized?: { valid: boolean; paint: Paint; hideDensity: boolean };
   cells: {
     x: number;
     y: number;
@@ -693,7 +973,7 @@ export function SourceGrid({
     [selected, select] = useState(-1);
   const { info, layer } = usePlane(map);
   const { art } = layer;
-  const plan = useMemo(() => {
+  const chart = useMemo(() => {
     const group = {
       density: cells
         .slice(0, 4096)
@@ -705,43 +985,87 @@ export function SourceGrid({
         ]),
       landmarks: [],
     };
-    const valid = !!(
-      info?.atlas &&
-      cells.length &&
-      cells.length === group.density.length &&
-      fits(info.atlas, group, size)
-    );
-    const overlay = !!art && valid;
-    const plane = layout(
-      group,
-      [group],
-      size,
-      overlay ? info?.atlas : undefined,
-      style.full,
-    );
-    return {
-      overlay,
-      valid,
-      ...plane,
-      field: style.smooth ? gaussian(plane.boxes, style.radius) : undefined,
-    };
-  }, [cells, size, style.smooth, style.radius, style.full, art, info]);
-  const peak = plan.field?.peak ?? Math.max(0, ...plan.boxes.map((b) => b.s));
+    // The legacy 20 x 20 grid is already normalized. Never project its
+    // indices through a source XY transform or offer approximate art on it.
+    const check: DisplayCheck = normalized
+      ? {
+          clipped: 0,
+          omitted: 0,
+          reason:
+            normalized.valid && info?.basis
+              ? undefined
+              : "Normalized cells require a verified registration and complete bounds.",
+        }
+      : gridCheck(
+          info,
+          group,
+          size,
+          !!cells.length && cells.length === group.density.length,
+        );
+    const overlay = !!art && !check.reason;
+    const plane = normalized
+      ? {
+          boxes: group.density.map(([x, y, s, kind]) => ({
+            x,
+            y,
+            s,
+            kind,
+            l: 50 * x,
+            t: 50 * y,
+            w: 50,
+            h: 50,
+            hidden: false,
+          })),
+          symbols: [],
+          outside: 0,
+          canFit: false,
+        }
+      : layout(
+          group,
+          [group],
+          size,
+          overlay ? info?.atlas : undefined,
+          style.full,
+        );
+    const tone = appearance([plane.boxes]);
+    return { overlay, check, tone, ...drawField(plane, style, tone) };
+  }, [
+    cells,
+    size,
+    style.smooth,
+    style.radius,
+    style.full,
+    art,
+    info,
+    normalized?.valid,
+  ]);
+  const { overlay, check, tone, plan, maximum: peak } = chart;
   return (
     <section className="heat" aria-label="Source density">
-      <Appearance {...{ style, update, view, move, size }} />
-      {map && info ? (
-        <Reference map={map} info={info} layer={layer} fits={plan.valid} />
+      <Appearance
+        {...{ style, update, move, size }}
+        sample={chart}
+        fixed={overlay || !!normalized}
+      />
+      {normalized && !info?.basis ? (
+        <p>{check.reason} Artwork withheld.</p>
+      ) : map && info ? (
+        <Reference map={map} info={info} layer={layer} check={check} />
       ) : (
         <p>Raw XY · X right, Y up. Historical geometry and floor unverified.</p>
       )}
-      <p>
-        Dots mark direct contributions. Slashes mark reconstructed alive
-        support.
-      </p>
+      {style.markers && (
+        <p>
+          Dots mark direct contributions. Slashes mark reconstructed alive
+          support.
+        </p>
+      )}
       <Density
-        art={plan.overlay ? art : undefined}
-        {...{ style, view, move, peak, plan, selected }}
+        art={overlay ? art : undefined}
+        label={chartLabel(map, overlay, info, !!normalized)}
+        paintExtra={normalized?.paint}
+        hideDensity={normalized?.hideDensity}
+        {...{ style, view, move, peak, plan, selected, tone }}
         inspect={select}
       />
       {cells.length > 4096 && (
@@ -749,6 +1073,21 @@ export function SourceGrid({
       )}
     </section>
   );
+}
+function chartLabel(
+  map: SpatialMap | undefined,
+  overlay: boolean,
+  info?: MapReference,
+  normalized = false,
+) {
+  const mode = overlay
+    ? info?.basis
+      ? "Verified Overlay"
+      : "Approximate Overlay · unknown error and floor"
+    : normalized
+      ? "Normalized grid"
+      : "Raw XY";
+  return [map?.name, map?.patch, mode].filter(Boolean).join(" · ");
 }
 export function Heatmap({
   sid,
@@ -885,20 +1224,29 @@ export function Heatmap({
     rightArt = rightLayer.art;
   const charts = useMemo(() => {
     if (!data) return [];
+    const checks = data.groups.map((g, i) =>
+      gridCheck(
+        i ? rightInfo : leftInfo,
+        g,
+        size,
+        (!peer || !!comparison) &&
+          g.cellCount === g.density.length &&
+          (!style.context || g.contextCount === g.landmarks.length),
+        style.context,
+      ),
+    );
+    const failure = consistent && checks.find((c) => c.reason);
     const panels = data.groups.map((group, i) => {
       const info = i ? rightInfo : leftInfo,
         bitmap = i && !consistent ? rightArt : leftArt;
-      const valid = !!(
-        info.atlas &&
-        (!peer || comparison) &&
-        (consistent ? data.groups : [group]).every(
-          (g) =>
-            g.cellCount === g.density.length &&
-            (!style.context || g.contextCount === g.landmarks.length) &&
-            fits(info.atlas!, g, size),
-        )
-      );
-      const show = bitmap && valid;
+      const check =
+        failure && !checks[i].reason
+          ? {
+              ...checks[i],
+              reason: "Comparison panel blocked. " + failure.reason,
+            }
+          : checks[i];
+      const show = bitmap && !check.reason;
       const plane = layout(
         group,
         consistent ? data.groups : [group],
@@ -906,18 +1254,14 @@ export function Heatmap({
         show ? info.atlas : undefined,
         style.full,
       );
-      const field = style.smooth
-        ? gaussian(plane.boxes, style.radius)
-        : undefined;
-      return {
-        info,
-        valid,
-        art: show ? bitmap : undefined,
-        plan: { ...plane, field },
-        maximum: field?.peak ?? Math.max(0, ...plane.boxes.map((b) => b.s)),
-      };
+      return { info, check, art: show ? bitmap : undefined, plane };
     });
-    return panels;
+    const tone = appearance(panels.map((c) => c.plane.boxes));
+    return panels.map(({ plane, ...panel }) => ({
+      ...panel,
+      tone,
+      ...drawField(plane, style, tone),
+    }));
   }, [
     data,
     leftInfo,
@@ -1275,12 +1619,17 @@ export function Heatmap({
           establish use. Filters apply to both panels.
         </small>
       </details>
-      <Appearance {...{ style, update, view, move, size }} />
+      <Appearance
+        {...{ style, update, move, size }}
+        sample={charts.find((c) => c.plan.boxes.length)}
+        fixed={charts.length > 0 && charts.every((c) => !!c.art)}
+      />
       <p>
         {descriptions[metric]}{" "}
-        {usesLife(metric)
-          ? "Dot = explicit alive. Slash = reconstructed alive. Both = mixed. All XY are reported."
-          : "Dots mark reported event cells."}
+        {style.markers &&
+          (usesLife(metric)
+            ? "Dot = explicit alive. Slash = reconstructed alive. Both = mixed. All XY are reported."
+            : "Dots mark reported event cells.")}
       </p>
       {style.context && (
         <p>
@@ -1345,10 +1694,18 @@ export function Heatmap({
                     info={chart.info}
                     map={m}
                     layer={i && !consistent ? rightLayer : leftLayer}
-                    fits={chart.valid}
+                    check={chart.check}
                   />
                   <Density
                     plan={chart.plan}
+                    tone={chart.tone}
+                    label={[
+                      names.get(g.team),
+                      metrics[metric],
+                      chartLabel(m, !!chart.art, chart.info),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                     {...{ style, view, move, peak }}
                     art={chart.art}
                     selected={pos}

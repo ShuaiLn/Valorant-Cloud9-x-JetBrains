@@ -252,3 +252,7 @@ VERIFY-033 remains open. The [compatibility audit](docs/spatial-compatibility.md
 ### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
 
 VERIFY-033 remains open. [Coverage](docs/spatial-compatibility.md) excludes 162 unscreened pairs, seven orientation conflicts and three more layout mismatches. A changed catalog build or failed image check withholds approximate art. Preserve VERIFY-008 partial and all earlier release holds. No hosted application retest.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+VERIFY-033 remains open. Of 65 [raw-only pairs](docs/spatial-density.md), 43 cross documented changes and 22 others have conflicting orientation. Matching authorized historical art and independent floor and landmark evidence remain unavailable. A changed catalog, asset failure, incomplete grid or excessive outside support also withholds placement. Smoothing can cross walls and gaps. Preserve VERIFY-008 partial and existing release holds. No hosted retest.

@@ -970,3 +970,7 @@ Local [historical compatibility and replay](docs/spatial-compatibility.md) work 
 ### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
 
 [Historical overlays](docs/spatial-compatibility.md) completed locally across the shared heatmap and replay views. Of 210 pairs, 38 support opt-in reference art and 172 remain raw only. No verified historical registration. Next action is owner review of S3. Historical Completion remains 43/78 and release holds continue.
+
+### Historical overlay coverage and Gaussian density · 2026-12-15
+
+[Local historical map and heatmap maintenance](docs/spatial-density.md) expands opt-in approximate art to 145 of 210 indexed pairs. Default Gaussian rendering, shared comparison scales, optional diagnostics and replay controls use the existing samples. No real verified registration qualifies. Historical Completion stays 43/78. Next action is local owner review. Preserve release holds and earlier archives. No Phase 6, push or deployment.
