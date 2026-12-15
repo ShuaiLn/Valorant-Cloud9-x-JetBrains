@@ -22,7 +22,11 @@ GRID_AUDIENCES = ("participant", "judge")
 
 
 def digest(value, key="SESSION_SECRET"):
-    return hmac.new(os.environ[key].encode(), value.encode(), hashlib.sha256).hexdigest()
+    signing_key = os.environ[key].encode()
+    if settings.production and key == "SESSION_SECRET":
+        # The hosted database and secret can be shared. Keep sessions and rate limits separate.
+        signing_key = hmac.digest(signing_key, b"match-room/production/session/v1", "sha256")
+    return hmac.new(signing_key, value.encode(), hashlib.sha256).hexdigest()
 
 
 @contextmanager

@@ -4,6 +4,7 @@ import { Samples, entries, type Selection } from "./Explorer";
 import { get } from "./api";
 import { Table } from "./Shell";
 import { Integrations } from "./Integrations";
+import { Device } from "./Device";
 import { Quality } from "./Quality";
 import type { Job } from "./Activity";
 type Cache = {
@@ -44,6 +45,7 @@ export function DataCenter({
         <a href="#analysis">Open Analysis Manager</a>
         <button onClick={() => retry((x) => x + 1)}>Refresh storage</button>
       </div>
+      <Device d={selection.device} route="data" />
       <Integrations admin={false} />
       {error && (
         <Feedback error>Some storage readings are unavailable.</Feedback>
@@ -92,7 +94,7 @@ export function DataCenter({
         </section>
       </div>
       <section className="panel">
-        <h2>Processing</h2>
+        <h2>Server processing</h2>
         <p role="status">
           {job
             ? job.label +
@@ -101,7 +103,7 @@ export function DataCenter({
               " of " +
               job.total +
               " steps saved"
-            : "No job for this selection"}
+            : "No server job for this selection"}
         </p>
         <small>
           Advanced analysis pauses when capacity runs low. The operating reserve
@@ -109,9 +111,11 @@ export function DataCenter({
         </small>
       </section>
       {!scope ? (
-        <Feedback>
-          <a href="#explorer">Select teams</a> to inspect coverage.
-        </Feedback>
+        selection.device.query ? null : (
+          <Feedback>
+            <a href="#explorer">Select teams</a> to inspect coverage.
+          </Feedback>
+        )
       ) : (
         <>
           <Quality key={scope.id} scope={scope} completed={job?.completed} />

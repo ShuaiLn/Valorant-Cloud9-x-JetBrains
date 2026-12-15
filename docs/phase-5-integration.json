@@ -1,0 +1,86 @@
+{
+  "checkpoint": "HANDOFF-5G-001-S2",
+  "parent": "da7788981368eb5c43da007e19e14727d2aaf4d903bfb2a78bd4ef0bccae688a",
+  "master": "345c8c6a6c893dd0d115530d69eb6f270f03d6dd1dbdaf558667e6e6f0f82800",
+  "matrix": "bb5080f74323655a42bf2f96ab37b6c04354c2288cdc3506f1119f4358b7f015",
+  "trace": [
+    "WP-3B",
+    "WP-3D",
+    "WP-4A",
+    "WP-4B",
+    "WP-4E",
+    "WP-4F",
+    "WP-4G",
+    "WP-4J",
+    "WP-5A",
+    "WP-5D",
+    "WP-5E",
+    "WP-5F",
+    "WP-5G"
+  ],
+  "inputs": "ee95f00d1950671a49a7bd84ab78fdf737e0f2226a4a4020c1102bf99d8eb768",
+  "changed": [
+    ".vercelignore",
+    "AGENTS.md",
+    "BENCHMARKS.md",
+    "DECISIONS.md",
+    "KNOWN_ISSUES.md",
+    "PROGRESS.md",
+    "README.md",
+    "analytics/movement.py",
+    "analytics/profiles.py",
+    "backend/scopes.py",
+    "backend/tracks.py",
+    "frontend/src/Activity.tsx",
+    "frontend/src/Dashboard.tsx",
+    "frontend/src/DataCenter.tsx",
+    "frontend/src/Device.tsx",
+    "frontend/src/Explorer.tsx",
+    "frontend/src/History.tsx",
+    "frontend/src/Quality.tsx",
+    "frontend/src/Replay.tsx",
+    "frontend/src/RoundEconomy.tsx",
+    "frontend/src/ScoutingRoom.tsx",
+    "frontend/src/Shell.tsx",
+    "frontend/src/Tracks.tsx",
+    "frontend/src/device-tactics.ts",
+    "frontend/src/device-worker.ts",
+    "frontend/src/room.css"
+  ],
+  "added": [
+    "benchmarks/scope_browser.py",
+    "benchmarks/scope_sampling.py",
+    "docs/phase-5-integration.json",
+    "docs/phase-5-integration.md",
+    "frontend/scope-check.mjs",
+    "frontend/scope-sampling.mjs",
+    "frontend/src/Heatmap.tsx",
+    "frontend/src/device-quality.ts",
+    "frontend/src/device-scope.test.ts",
+    "frontend/src/device-scope.ts",
+    "scripts/scope_checkpoint.py",
+    "tests/test_scope_integration.py"
+  ],
+  "captures": {
+    "spatial": [
+      "phase5-support-c3cf4d58b0d5291c2f42fefa1c2f2138ce881fd2e82b6237bea6e6094ecc1706.json",
+      "c3cf4d58b0d5291c2f42fefa1c2f2138ce881fd2e82b6237bea6e6094ecc1706"
+    ],
+    "raw": [
+      "scope-sampling.json",
+      "998311c59da42c2f9152d3e8d2e2eac18df850afa68dbdedfb345d3950b282d7"
+    ],
+    "windows": [
+      "scope-windows.json",
+      "44ec80a014f7b890a90ba3cc2c40c8f749812d37f20193c3e1012535e1a61e01"
+    ],
+    "local": [
+      "scope-browser-True-1797294039960077200.json",
+      "b1c8fa93ff697066c5fb374b967ad1b50d60ebcb08cd1935d7e701719f678078"
+    ],
+    "preview": [
+      "scope-browser-False-1797294062118865300.json",
+      "282d54ef39622cbd0e628949c0b93364dc298b0f09056134d932d83fd92d9dc8"
+    ]
+  }
+}

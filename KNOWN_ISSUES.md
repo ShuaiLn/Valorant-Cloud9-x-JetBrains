@@ -232,3 +232,11 @@ HANDOFF-5G-001 · VERIFY-033 · Sparse combinations and unverified agent availab
 ### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
 
 VERIFY-032 and VERIFY-033 remain evidence-limited. No verified at-risk arm, exhaustive purchases, historical geometry, paired landmark accuracy or placement proof. Catalog continuity is inferred and ability prices are partial. Keep VERIFY-008 partial and preserve VERIFY-010 and VERIFY-037. [Scope and fallbacks](docs/phase-5-supplement.md).
+
+### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
+
+VERIFY-008 remains partial. Preserve VERIFY-010, VERIFY-032, VERIFY-033 and VERIFY-037. Missing historical anchors, floor evidence and reliable life intervals still limit interpretation. An evicted replay needs its source again. Protected API verification used the local bundle and cached original inputs. Current hosted deployment, fresh network delivery and broader capacity remain unverified for S2. [Limits](docs/phase-5-integration.md).
+
+### Production authentication maintenance · 2026-12-14
+
+Production `7fde58b` fails before credential verification. The shared base URL also points to Preview and would block the Production origin. The local fix awaits owner deployment and a live check. Vercel marks the Production environment selector sensitive. Its value remains unverified. No password reset or schema change is indicated.

@@ -86,7 +86,9 @@ export function Quality({
   const entry = group.selected[index];
   return (
     <section className="panel" aria-labelledby="telemetry-title">
-      <h2 id="telemetry-title">Telemetry quality</h2>
+      <h2 id="telemetry-title">
+        Telemetry quality · {entry?.source ?? "Server sample"}
+      </h2>
       <p className="caption">
         Inspect one frozen sample at a time. Missing fields restrict only the
         analyses that need them.

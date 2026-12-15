@@ -950,3 +950,11 @@ ADR-068 · [Current T5 rights and sample limits](docs/phase-4-feasibility.md). P
 ### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
 
 [Supplementary implementation and verification](docs/phase-5-supplement.md) complete for the supported scope. Current Health covers the measured local and protected paths. The 50-series screen supplies no eligible control and no historical floor calibration. Prices are nominal references. Historical Completion stays 43/78. No subsequent work authorized.
+
+### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
+
+[Integration and targeted verification](docs/phase-5-integration.md) cover Team Explorer, device scope, coverage, analysis jobs and 200-unit spatial views. Historical Completion remains 43/78. The protected API check used the local compiled frontend. No build was deployed. Verify S2 with scripts.scope_checkpoint. Next action is owner review. No further phase is authorized.
+
+### Production authentication maintenance · 2026-12-14
+
+Fixed the Production startup guard and origin selection locally. The owner should confirm Production `APP_ENV=production` and access to [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables), then push and deploy the patch. Use the canonical Production domain to verify health, administrator login, session persistence after reload and logout. No remote settings, deployments, migrations or phase status changed.

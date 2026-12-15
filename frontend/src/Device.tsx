@@ -1,5 +1,19 @@
 import { useEffect, useState, useRef } from "react";
-import type { TacticalPage } from "./device-tactics";
+import { useMemo, useLayoutEffect } from "react";
+import {
+  nextInput,
+  teamOptions,
+  resolve,
+  sourceId,
+  linkedScope,
+  norm,
+  forRoute,
+  type Directory,
+  type Query,
+  type Game,
+} from "./device-scope";
+import type { Scope } from "./Explorer";
+import { Heatmap, catalog } from "./Heatmap";
 import type { Link } from "./Death";
 import { get } from "./api";
 import { Replay, type ReplayRead } from "./Replay";
@@ -11,18 +25,9 @@ import { ScoutingRoom } from "./ScoutingRoom";
 type Grant = {
   enabled: boolean;
   until: number;
+  cacheUntil: number;
   namespace: string;
   audience: string;
-};
-type Directory = {
-  series: {
-    id: string;
-    date: string;
-    teams: string;
-    event: string;
-    size: number;
-  }[];
-  usage: number;
 };
 type Summary = {
   sid: string;
@@ -31,21 +36,11 @@ type Summary = {
   full: number;
   gaps: number;
   stats: Record<string, string>[];
-  maps: {
-    mapId: string;
-    name: string;
-    patch: string;
-    rounds: number[];
-    participants: {
-      id: string;
-      name: string;
-      team: string;
-      teamId: string;
-      agent: string;
-    }[];
-  }[];
+  maps: Game[];
 };
 type Open = {
+  compact?: boolean;
+  retained: string[];
   index: Summary;
   usage: number;
   received: number;
@@ -94,6 +89,9 @@ class Client {
       this.close();
     };
   }
+  cancel() {
+    this.worker.postMessage({ cmd: "cancel" });
+  }
   close() {
     this.worker.terminate();
     for (const p of this.pending.values()) p.no(Error("cancelled"));
@@ -120,425 +118,167 @@ class Client {
   read: ReplayRead = <T,>(path: string, signal: AbortSignal) =>
     this.call<T>("view", path, signal);
 }
-function ExposurePlot({ data }: { data: TacticalPage }) {
-  if (!data.density.length) return null;
-  const cells = data.density,
-    peak = cells[0].seconds;
-  const left = Math.min(...cells.map((c) => c.x)),
-    top = Math.max(...cells.map((c) => c.y));
-  const w = Math.max(...cells.map((c) => c.x)) - left + 500,
-    h = top - Math.min(...cells.map((c) => c.y)) + 500;
-  return (
-    <figure>
-      <svg
-        style={{ width: "100%", maxHeight: 340 }}
-        viewBox={`0 0 ${w} ${h}`}
-        role="img"
-        aria-label="Raw XY density. Exposure values and replay links are in the cell table."
-      >
-        {cells.map((c) => (
-          <rect
-            key={c.x + "," + c.y}
-            x={c.x - left}
-            y={top - c.y}
-            width={490}
-            height={490}
-            fill="var(--series-one)"
-            opacity={0.18 + (0.82 * c.seconds) / peak}
-          >
-            <title>
-              {c.x}, {c.y} · {c.seconds.toFixed(2)} s
-            </title>
-          </rect>
-        ))}
-      </svg>
-      <figcaption>
-        X right, Y up · {cells.length} highest exposure cells of{" "}
-        {data.cellCount}. Darker or brighter cells indicate more sampled time,
-        up to {peak.toFixed(2)} s. Blank cells have no displayed sample.
-      </figcaption>
-    </figure>
-  );
-}
-function PlayerEvidence({
-  sid,
-  map,
-  client,
-  visit,
-}: {
-  sid: string;
-  map: Summary["maps"][number];
-  client: Client;
-  visit: (link: Link) => void;
-}) {
-  const [pid, select] = useState(map.participants[0]?.id ?? "");
-  const [data, set] = useState<TacticalPage>();
-  const [offset, move] = useState(0);
-  const [status, tell] = useState("");
-  const busy = status === "Reading cached rounds…";
-  const load = async (offset: number) => {
-    tell("Reading cached rounds…");
-    try {
-      set(
-        await client.call<TacticalPage>("tactics", {
-          sid,
-          mapId: map.mapId,
-          pid,
-          offset,
-        }),
-      );
-      move(offset);
-      tell("");
-    } catch {
-      set(undefined);
-      tell(
-        "Unable to read this map. Reopen the verified series or check access.",
-      );
-    }
-  };
-  const jump = (row: { round: number; index: number }) => (
-    <button
-      onClick={() =>
-        visit({ sid, mapId: map.mapId, round: row.round, index: row.index })
-      }
-    >
-      Round {row.round} · event {row.index + 1}
-    </button>
-  );
-  return (
-    <section aria-label="Player analysis">
-      <h3>Player evidence on {map.name}</h3>
-      <div className="fields">
-        <label>
-          Historical participant
-          <select
-            value={pid}
-            disabled={busy}
-            onChange={(e) => {
-              select(e.target.value);
-              set(undefined);
-              tell("");
-            }}
-          >
-            {map.participants.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name} · {p.team} · {p.agent}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button disabled={busy || !pid} onClick={() => load(0)}>
-          Analyze cached map
-        </button>
-      </div>
-      <p role="status">{status}</p>
-      {data && (
-        <>
-          <p>
-            Estimated exposure {data.observed.toFixed(2)} s from{" "}
-            {data.requested.toFixed(2)} s of eligible round time.{" "}
-            {data.excluded} rounds excluded from density for timing or
-            continuity. {data.cellCount} occupied cells.
-          </p>
-          <p>
-            Raw XY density uses one living position sample nearest each
-            one-second bin center. Missing bins stay empty. Cell origins use 500
-            source units. No floor or map alignment is assumed. Open the first
-            contributing sample in each cell.
-          </p>
-          <p>
-            {data.casts} recorded casts · {data.held} Operator possession
-            observations · {data.uses} Operator damage or elimination events.
-            Counts use all recorded rounds. Possession alone cannot establish
-            use. Player XY at cast time cannot confirm landing or contact.
-          </p>
-          <ExposurePlot data={data} />
-          <div className="record">
-            <button
-              disabled={!offset || busy}
-              onClick={() => load(offset - 20)}
-            >
-              Previous evidence
-            </button>
-            <span>
-              Page {1 + offset / 20} of{" "}
-              {Math.max(
-                1,
-                Math.ceil(
-                  Math.max(data.cellCount, data.markCount, data.sampleCount) /
-                    20,
-                ),
-              )}
-            </span>
-            <button
-              disabled={
-                busy ||
-                offset + 20 >=
-                  Math.max(data.cellCount, data.markCount, data.sampleCount)
-              }
-              onClick={() => load(offset + 20)}
-            >
-              Next evidence
-            </button>
-          </div>
-          {data.samples.length > 0 && (
-            <details>
-              <summary>Ordered position samples · {data.sampleCount}</summary>
-              <p>
-                One observed point per covered second. No movement is inferred
-                between samples.
-              </p>
-              <Table
-                label="Observed position samples"
-                columns={["Source time", "Reported XY", "Event"]}
-              >
-                {data.samples.map((r) => (
-                  <tr key={r.round + "/" + r.index}>
-                    <td>{r.time}</td>
-                    <td>
-                      {r.x}, {r.y}
-                    </td>
-                    <td>{jump(r)}</td>
-                  </tr>
-                ))}
-              </Table>
-            </details>
-          )}
-          {data.cells.length > 0 && (
-            <Table
-              label="Exposure by raw XY cell"
-              columns={["Raw XY", "Seconds", "Estimated share", "Sample"]}
-            >
-              {data.cells.map((r, i) => (
-                <tr key={i}>
-                  <td>
-                    {r.x}, {r.y}
-                  </td>
-                  <td>{r.seconds.toFixed(2)}</td>
-                  <td>
-                    <meter
-                      aria-label="Exposure share"
-                      value={r.seconds / data.observed}
-                      max={1}
-                    />{" "}
-                    {((r.seconds * 100) / data.observed).toFixed(2)}%
-                  </td>
-                  <td>{jump(r)}</td>
-                </tr>
-              ))}
-            </Table>
-          )}
-          {data.marks.length > 0 && (
-            <Table
-              label="Recorded player actions and possession"
-              columns={["Evidence", "Source time", "Player XY", "Event"]}
-            >
-              {data.marks.map((r, i) => (
-                <tr key={i}>
-                  <td>{r.label}</td>
-                  <td>{r.time}</td>
-                  <td>{r.xy}</td>
-                  <td>{jump(r)}</td>
-                </tr>
-              ))}
-            </Table>
-          )}
-        </>
-      )}
-    </section>
-  );
-}
-function Evidence({
-  open,
-  client,
-  initial,
-  visit,
-}: {
-  open: Open;
-  client: Client;
-  initial?: Link;
-  visit: (link: Link) => void;
-}) {
-  const { index } = open;
-  const first = Math.max(
-    0,
-    index.maps.findIndex((m) => m.mapId === initial?.mapId),
-  );
-  const [mi, chooseMap] = useState(first),
-    [ri, chooseRound] = useState(
-      Math.max(0, index.maps[first].rounds.indexOf(initial?.round ?? -1)),
-    );
-  const map = index.maps[mi],
-    n = map.rounds[ri];
-  const stats = index.stats.filter((r) => r.mapId === map.mapId);
-  return (
-    <>
-      <p role="status">
-        {open.reused ? "Verified cache reused" : "Historical series indexed"} ·{" "}
-        {index.frames} events · {index.full} with ten lanes · {index.gaps} gaps
-        over three seconds.
-      </p>
-      <p>
-        Encrypted cache {open.usage.toLocaleString("en-US")} bytes · received
-        this session {open.received.toLocaleString("en-US")} bytes from GitHub ·{" "}
-        {open.attempts} requests.
-      </p>
-      <div className="fields">
-        <label>
-          Device map
-          <select
-            value={mi}
-            onChange={(e) => {
-              chooseMap(Number(e.target.value));
-              chooseRound(0);
-            }}
-          >
-            {index.maps.map((m, i) => (
-              <option value={i} key={m.mapId}>
-                {i + 1} · {m.name} · {m.patch || "Unknown patch"}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Device round
-          <select
-            value={ri}
-            onChange={(e) => chooseRound(Number(e.target.value))}
-          >
-            {map.rounds.map((r, i) => (
-              <option key={r} value={i}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <details>
-        <summary>Local tactical analysis · round event counts</summary>
-        <p>
-          Counts describe recorded events in the selected map. A cast does not
-          establish landing or contact. Spike actions can include several events
-          per attempt.
-        </p>
-        <PlayerEvidence
-          key={map.mapId}
-          sid={index.sid}
-          map={map}
-          client={client}
-          visit={visit}
-        />
-        <Table
-          label="Device round evidence"
-          columns={[
-            "Round",
-            "Events",
-            "Ability casts",
-            "Damage events",
-            "Eliminations",
-            "Spike actions",
-          ]}
-        >
-          {stats.map((r, i) => (
-            <tr key={i}>
-              <td>
-                <button onClick={() => chooseRound(i)}>Round {r.round}</button>
-              </td>
-              {["events", "Cast", "Damage", "Elimination", "Spike"].map((k) => (
-                <td key={k}>{r[k] ?? 0}</td>
-              ))}
-            </tr>
-          ))}
-        </Table>
-      </details>
-      <ScoutingRoom
-        key={"scout" + map.mapId}
-        people={map.participants}
-        visit={visit}
-        load={(q, other, page) =>
-          client.call("scout", { sid: index.sid, q, other, page })
-        }
-      />
-      <Economy
-        key={map.mapId}
-        sid={index.sid}
-        map={map}
-        visit={visit}
-        load={() =>
-          client.call("economy", { sid: index.sid, mapId: map.mapId })
-        }
-      />
-      <Replay
-        key={map.mapId + "-" + n}
-        filters={{ matchId: index.sid, module: "device", team: "device" }}
-        mapId={map.mapId}
-        scopeId="device"
-        round={n}
-        rounds={map.rounds}
-        choose={(r) => chooseRound(map.rounds.indexOf(r))}
-        read={client.read}
-        visit={visit}
-        initial={
-          initial?.mapId === map.mapId && initial.round === n
-            ? initial
-            : undefined
-        }
-      />
-    </>
-  );
-}
-export function Device() {
-  const [target, route] = useState<Link>();
+type Reports = Map<string, Game[]>;
+export function useDevice(
+  scope: Scope | undefined,
+  presets: Record<string, string[]> | undefined,
+  route: string,
+) {
   const [active, show] = useState(false),
     [confirmed, allow] = useState(false),
     [list, setList] = useState<Directory>(),
-    [chosen, setChosen] = useState(""),
-    [query, search] = useState(""),
+    [query, commit] = useState<Query>(),
     [result, save] = useState<Open>(),
-    [busy, working] = useState(false),
+    [reports, record] = useState<Reports>(new Map()),
+    [target, focus] = useState<Partial<Link>>({}),
+    [busy, working] = useState(""),
     [percent, setPercent] = useState(0),
-    [notice, tell] = useState("");
-  const client = useRef<Client | null>(null);
-  const expires = useRef(0);
+    [notice, tell] = useState(""),
+    [limit, bound] = useState(0),
+    [roles, setRoles] = useState<Record<string, string>>({}),
+    [state, status] = useState("Access unverified"),
+    [retained, retain] = useState<string[]>([]);
+  const client = useRef<Client | null>(null),
+    expires = useRef(0),
+    running = useRef(false),
+    cancelled = useRef(false);
   const reset = () => {
     client.current?.close();
     client.current = null;
-    setList(undefined);
-    setChosen("");
-    search("");
-    save(undefined);
-    working(false);
-    setPercent(0);
     expires.current = 0;
+    running.current = false;
+    cached.current.clear();
+    setRoles({});
+    setList(undefined);
+    commit(undefined);
+    record(new Map());
+    retain([]);
+    save(undefined);
+    focus({});
+    working("");
+    allow(false);
+    tell("");
   };
   const stop = () => {
     reset();
-    allow(false);
+    status("Consent required");
     tell("Device session ended.");
   };
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (expires.current && Date.now() >= expires.current * 1000) stop();
-    }, 1000);
+    let mounted = true;
+    get<Grant>("/device/access")
+      .then((g) => {
+        if (mounted)
+          status(g.enabled ? "Consent required" : "Permission restricted");
+      })
+      .catch(() => {});
+    const check = () => {
+      if (expires.current && Date.now() >= expires.current * 1000) {
+        reset();
+        status("Authorization expired");
+      }
+    };
+    const timer = setInterval(check, 1000);
     window.addEventListener("pagehide", stop);
+    document.addEventListener("visibilitychange", check);
     return () => {
-      clearInterval(interval);
+      mounted = false;
+      clearInterval(timer);
       window.removeEventListener("pagehide", stop);
+      document.removeEventListener("visibilitychange", check);
       client.current?.close();
       client.current = null;
     };
   }, []);
-  const command = async (
-    cmd: "connect" | "open" | "clear",
-    file?: File,
-    link?: Link,
-  ) => {
-    if (busy || (!confirmed && cmd !== "clear")) return;
-    route(link);
-    working(true);
+  const options = useMemo(() => (list ? teamOptions(list) : []), [list]);
+  const cached = useRef(new Set<string>());
+  const calculate = (data: Reports) =>
+    list && query && presets
+      ? resolve(list, query, presets, data, limit, roles, cached.current)
+      : undefined;
+  const local = useMemo(
+    () => calculate(reports),
+    [list, query, presets, reports, limit, roles],
+  );
+  const linked = useMemo(
+    () => (list && scope ? linkedScope(list, scope) : undefined),
+    [scope, list],
+  );
+  const samples = useMemo(
+    () => [...(local?.samples ?? []), ...(linked?.samples ?? [])],
+    [local, linked],
+  );
+  const assignments = useMemo(() => {
+    const module = forRoute(
+      samples,
+      route,
+      query?.modules ?? scope?.request.modules,
+    );
+    if (
+      route === "match/match-replay" &&
+      target.index != null &&
+      !module.some((a) => a.sid === target.sid && a.mapId === target.mapId)
+    )
+      return [
+        ...module,
+        ...samples.filter(
+          (a) => a.sid === target.sid && a.mapId === target.mapId && !a.pending,
+        ),
+      ];
+    return module;
+  }, [samples, route, query, scope, target]);
+  const ids = [...new Set(assignments.map((a) => a.sid))];
+  const sid = ids.includes(target.sid ?? "")
+    ? target.sid!
+    : (ids.find((id) => !assignments.some((a) => a.sid === id && a.pending)) ??
+      ids[0]);
+  const ready = assignments.filter((a) => !a.pending);
+  const maps =
+    result?.index.sid === sid
+      ? (result?.index.maps.filter((m) =>
+          ready.some((a) => a.sid === sid && a.mapId === m.mapId),
+        ) ?? [])
+      : [];
+  const map =
+    maps.find((m) => m.mapId === target.mapId && sid === target.sid) ?? maps[0];
+  const round =
+    map?.rounds.find(
+      (n) =>
+        target.sid === sid && target.mapId === map.mapId && n === target.round,
+    ) ?? map?.rounds[0];
+  const apply = (q?: Query) => {
+    cached.current = new Set(reports.keys());
+    if (list?.cached) cached.current.add(list.cached);
+    commit(q);
+    bound((q?.n ?? 0) * 2);
+    focus({});
     tell("");
+    if (q?.role)
+      void catalog()
+        .then((c) => setRoles(c.roles))
+        .catch(() =>
+          tell("Role catalog unavailable. Role eligibility is unverified."),
+        );
+  };
+  const pick = (value: Partial<Link>) => {
+    focus(value);
+    tell("");
+  };
+  const visit = (link: Link) => {
+    pick(link);
+    location.hash = "match/match-replay";
+  };
+  const fullReplay = route.startsWith("match/") || route === "economy";
+  const command = async (
+    cmd: "connect" | "clear" | "open" | "batch" | "search",
+    file?: File,
+  ) => {
+    if (running.current || (!confirmed && cmd !== "clear")) return;
+    running.current = true;
+    cancelled.current = false;
+    working(cmd);
     setPercent(0);
-    save(undefined);
+    tell("");
     let current: Client | undefined;
     try {
       if (
@@ -553,55 +293,204 @@ export function Device() {
       current = client.current ?? new Client(setPercent);
       client.current = current;
       const grant = await get<Grant>("/device/access");
-      if (current !== client.current) return;
+      if (client.current !== current) return;
       if (cmd === "clear") {
         await current.call("clear", grant);
         reset();
-        allow(false);
+        status(grant.enabled ? "Consent required" : "Permission restricted");
         tell("Device cache deleted for this access code.");
         return;
       }
       if (grant.audience === "visitor") throw Error("visitor");
       if (!grant.enabled) throw Error("expired");
-      expires.current = grant.until;
+      expires.current = Math.min(grant.until, grant.cacheUntil);
+      if (cancelled.current) throw Error("cancelled");
       if (cmd === "connect") {
         const directory = await current.call<Directory>("connect", grant);
-        if (current === client.current) setList(directory);
-      } else {
-        await current.call("renew", grant);
-        const data = await current.call<Open>("open", {
-          sid: link?.sid ?? chosen,
-          file,
-        });
-        if (current === client.current) save(data);
+        while (directory.series.length < directory.total) {
+          if (cancelled.current) throw Error("cancelled");
+          const more = await current.call<Directory["series"]>(
+            "directory",
+            directory.series.length,
+          );
+          if (!more.length) throw Error("invalid");
+          directory.series.push(...more);
+        }
+        if (current === client.current) {
+          setList(directory);
+          status("Authorized");
+        }
+        return;
       }
-    } catch (err) {
+      await current.call("renew", grant);
+      const data = new Map(reports);
+      let next = assignments,
+        used = 0,
+        last = "";
+      while (!cancelled.current) {
+        const id =
+          cmd === "open"
+            ? sid
+            : nextInput(next, data, list?.cached, cmd === "search");
+        if (!id) break;
+        if (used++ >= 10) {
+          tell(
+            "Device batch limit reached. Review this batch before continuing. Up to ten compact histories are retained.",
+          );
+          break;
+        }
+        if (current !== client.current) return;
+        working(id);
+        setPercent(0);
+        save(undefined);
+        await current.call("scope", next);
+        if (cancelled.current) throw Error("cancelled");
+        const opened = await current.call<Open>("open", {
+          sid: id,
+          file,
+          compact: cmd === "open" && !fullReplay,
+        });
+        if (current !== client.current) return;
+        data.set(id, opened.index.maps);
+        record(new Map(data));
+        if (!opened.compact)
+          setList((old) => (old ? { ...old, cached: id } : old));
+        retain(opened.retained);
+        last = id;
+        save(opened);
+        next = forRoute(
+          [...(calculate(data)?.samples ?? []), ...(linked?.samples ?? [])],
+          route,
+          query?.modules ?? scope?.request.modules,
+        );
+        if (cmd === "open") break;
+      }
+      if (cancelled.current) throw Error("cancelled");
+      if (last && cmd !== "open") focus({ sid: last });
+    } catch (e) {
       if (current && client.current !== current) return;
-      const code = err instanceof Error ? err.message : "";
-      if (["visitor", "expired", "cancelled", "401"].includes(code)) stop();
+      const code = e instanceof Error ? e.message : "";
+      if (["visitor", "expired", "401", "rights"].includes(code)) {
+        reset();
+        status("Permission restricted");
+      }
       tell(
         reasons[code] ??
-          (code === "browser"
-            ? "Use an updated browser with secure storage and compression streams."
-            : "Unable to verify or process this dataset. Check source access, browser storage and file format."),
+          (code === "cancelled"
+            ? "Processing cancelled. Resume from verified data."
+            : code === "browser"
+              ? "Secure browser storage and compression streams are required."
+              : "Could not process the selected source. Check storage or retry."),
       );
     } finally {
-      if (!current || client.current === current) working(false);
+      if (!current || current === client.current) {
+        working("");
+        running.current = false;
+      }
     }
   };
-  const choices =
-    list?.series.filter((s) =>
-      (s.teams + " " + s.id + " " + s.event)
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-    ) ?? [];
-  const selected = choices.find((s) => s.id === chosen);
+  const shouldLoad =
+    [
+      "match/match-replay",
+      "match/major-events",
+      "match/kill-moments",
+      "match/death-analysis",
+      "player",
+      "economy",
+      "agents",
+      "opponent",
+      "team",
+    ].includes(route) ||
+    route.startsWith("tactical") ||
+    (route === "data" && !reports.has(sid));
+  useLayoutEffect(() => {
+    if (!list || busy || !client.current) return;
+    const c = client.current;
+    void c.call("scope", assignments).catch(() => {
+      if (c === client.current) stop();
+    });
+    if (notice) return;
+    if (assignments.some((a) => a.pending)) void command("search");
+    else if (
+      shouldLoad &&
+      sid &&
+      (result?.index.sid !== sid || (result?.compact && fullReplay))
+    )
+      void command("open");
+  }, [
+    list,
+    assignments,
+    sid,
+    busy,
+    notice,
+    shouldLoad,
+    result,
+    local,
+    fullReplay,
+  ]);
+  return {
+    active,
+    show,
+    confirmed,
+    allow,
+    state,
+    list,
+    options,
+    query,
+    filters: query ?? (scope && { custom: [], ...scope.request }),
+    local,
+    linked,
+    samples,
+    assignments,
+    ids,
+    ready,
+    apply,
+    pick,
+    visit,
+    sid,
+    maps,
+    map,
+    round,
+    target,
+    reports,
+    retained,
+    result,
+    client: client.current,
+    command,
+    busy,
+    notice,
+    percent,
+    stop,
+    reset,
+    expand: () => bound(limit + 2 * (query?.n ?? 1)),
+    cancel: () => {
+      cancelled.current = true;
+      client.current?.cancel();
+    },
+  };
+}
+export type Workspace = ReturnType<typeof useDevice>;
+export function DeviceAccess({ d }: { d: Workspace }) {
+  const {
+    active,
+    show,
+    confirmed,
+    allow,
+    list,
+    busy,
+    notice,
+    command,
+    stop,
+    reset,
+  } = d;
   return (
-    <section className="panel" aria-label="On-device replay">
-      <h2>On-device match replay</h2>
+    <section className="panel" aria-label="GRID access">
+      <h2>GRID Starter · on device</h2>
       <p>
-        Process one GRID Starter series in this browser. Files and tactical
-        results stay on this device.
+        {d.state} ·{" "}
+        {list
+          ? list.series.length + " historical series in Team Explorer"
+          : "Device data stays in this browser."}
       </p>
       <button
         aria-expanded={active}
@@ -636,11 +525,13 @@ export function Device() {
           </p>
           <p>
             Private device only. GitHub receives requests for the pinned
-            directory and selected file. One encrypted series is retained for up
-            to 24 hours of use, with a 96 MiB limit. Switching series replaces
-            the previous index. Up to ten series of compact comparison rows
-            remain in worker memory until close. This workspace closes after
-            five minutes without renewing access.
+            directory and selected files. Tactical references use the public
+            Valorant-API catalog and artwork without sending match records. One
+            encrypted series is retained for up to 24 hours of use, with a 96
+            MiB limit. Switching series replaces the previous index. Up to ten
+            series of compact comparison rows remain in worker memory until
+            close. This workspace closes after five minutes without renewing
+            access.
           </p>
           <label>
             <input
@@ -654,26 +545,18 @@ export function Device() {
             I am an authorized judge or eligible project participant and accept
             these terms.
           </label>
+
           <div className="record">
             {!list && (
               <button
-                disabled={!confirmed || busy}
+                disabled={!confirmed || !!busy}
                 onClick={() => command("connect")}
               >
                 Load GRID directory
               </button>
             )}
             {busy ? (
-              <button
-                onClick={() => {
-                  reset();
-                  tell(
-                    "Processing cancelled. Reopen the directory to resume from the verified source.",
-                  );
-                }}
-              >
-                Cancel processing
-              </button>
+              <button onClick={d.cancel}>Cancel processing</button>
             ) : (
               <button onClick={() => command("clear")}>
                 Delete device cache
@@ -681,84 +564,522 @@ export function Device() {
             )}
           </div>
           {notice && <Feedback>{notice}</Feedback>}
-          {busy && <p role="status">Reading verified source · {percent}%</p>}
-          {list && (
-            <>
-              <div className="fields">
-                <label>
-                  Find series
-                  <input
-                    disabled={busy}
-                    value={query}
-                    placeholder="Team, event or series ID"
-                    onChange={(e) => {
-                      search(e.target.value);
-                      setChosen("");
-                      save(undefined);
-                    }}
-                  />
-                </label>
-                <label>
-                  GRID series
-                  <select
-                    disabled={busy}
-                    value={chosen}
-                    onChange={(e) => {
-                      setChosen(e.target.value);
-                      save(undefined);
-                    }}
+          {busy && <p role="status">Reading verified source · {d.percent}%</p>}
+        </>
+      )}
+    </section>
+  );
+}
+export function DeviceSummary({ d }: { d: Workspace }) {
+  if (!d.list) return null;
+  const { query, local } = d;
+  return (
+    <section className="scopebar" aria-label="GRID sample">
+      <strong>
+        GRID Starter ·{" "}
+        {query?.teams
+          .map((t) => d.options.find((o) => o.id === t)?.name)
+          .join(" / ") || "Cross-provider links"}
+      </strong>
+      {local && (
+        <p>
+          {query?.mode} ·{" "}
+          {query?.shared ? "Shared intersection" : "Independent samples"} ·{" "}
+          {local.unverified} pending · {local.excluded} excluded
+        </p>
+      )}
+      {query?.teams.map((t) => (
+        <div key={t}>
+          {query.modules.map((k) => {
+            const a = d.samples.filter(
+              (x) => x.team === sourceId(t) && x.module === k && !x.pending,
+            );
+            return (
+              <small key={k}>
+                {d.options.find((o) => o.id === t)?.name} · {k} ·{" "}
+                {new Set(a.map((x) => x.sid)).size} of{" "}
+                {query.chosen?.[t]?.length || query.n} series · {a.length} maps
+              </small>
+            );
+          })}
+        </div>
+      ))}
+      {!!d.linked?.failed && (
+        <p>
+          Unverified GRID identity for {d.linked.failed} source sample entries.
+          Kept separate because a unique start time, map order and both rosters
+          could not be confirmed.
+        </p>
+      )}
+      {local?.more && (
+        <button disabled={!!d.busy} onClick={d.expand}>
+          Expand GRID search
+        </button>
+      )}
+      {d.samples.length > 0 && (
+        <a href="#match/match-replay">Open selected replay</a>
+      )}
+    </section>
+  );
+}
+export function Device({ d, route }: { d: Workspace; route: string }) {
+  const {
+    list,
+    busy,
+    command,
+    notice,
+    result,
+    sid,
+    maps,
+    map,
+    round,
+    client,
+    visit,
+    filters: query,
+  } = d;
+  if (!list || !d.ids.length)
+    return (
+      <Feedback>
+        GRID Starter · {list ? "No matching series for this module" : d.state}.{" "}
+        <a href="#explorer">Review Team Explorer</a>
+      </Feedback>
+    );
+  const series = list.series.find((s) => s.id === sid)!;
+  const teams = [...new Set(d.ready.map((a) => a.team))];
+  const primary = d.ready.find(
+    (a) => a.sid === sid && a.mapId === map?.mapId,
+  )?.team;
+  const people = map
+    ? [...map.participants].sort(
+        (a, b) => Number(b.teamId === primary) - Number(a.teamId === primary),
+      )
+    : [];
+  const player = people.find(
+    (p) =>
+      p.teamId === primary &&
+      (!query?.agent || norm(p.agent) === norm(query.agent)) &&
+      (!query?.player ||
+        norm(p.name) === norm(query.player) ||
+        p.id === query.player),
+  );
+  const quality = route === "data",
+    analysis = route === "analysis",
+    overview = ["overview", "match", "explorer"].includes(route);
+  const shown = !!map && !!result && !!client;
+  const processed = d.ids.filter((id) => d.reports.has(id)).length;
+  const available = d.ids.filter((id) => d.retained.includes(id)).length;
+  const heat = route.startsWith("tactical") || route === "player";
+  const initial =
+    d.target.sid === sid &&
+    d.target.mapId === map?.mapId &&
+    d.target.round === round
+      ? (d.target as Link)
+      : undefined;
+  return (
+    <section className="panel" aria-label="GRID device workspace">
+      <small className="eyebrow">
+        GRID Starter · private device · af235587
+      </small>
+      <h2>
+        {analysis
+          ? "Selected analysis"
+          : quality
+            ? "Telemetry quality · GRID"
+            : overview
+              ? "Selected historical series"
+              : "On-device match analysis"}
+      </h2>
+      {overview && (
+        <Table
+          label="Selected GRID matches"
+          columns={["Series", "Maps and historical results", "Evidence"]}
+        >
+          {d.ids.map((id) => {
+            const s = list.series.find((s) => s.id === id)!;
+            return (
+              <tr key={id}>
+                <td>
+                  {s.date.slice(0, 10)} · {s.teams}
+                  <small>
+                    {s.event} · {id}
+                  </small>
+                </td>
+                <td>
+                  {s.maps
+                    .filter((m) =>
+                      d.assignments.some(
+                        (a) => a.sid === id && a.mapId === m.mapId,
+                      ),
+                    )
+                    .map((m) => (
+                      <p key={m.mapId}>
+                        {m.name} · {m.patch} · {m.score || "Score unavailable"}{" "}
+                        · Winner{" "}
+                        {m.participants.find((p) => p.teamId === m.winner)
+                          ?.team ?? "Unverified"}
+                      </p>
+                    ))}
+                </td>
+                <td>
+                  <a
+                    href="#match/match-replay"
+                    onClick={() => d.pick({ sid: id })}
                   >
-                    <option value="">Choose a series</option>
-                    {choices.map((s) => (
-                      <option value={s.id} key={s.id}>
-                        {s.date.slice(0, 10)} · {s.teams} · {s.id}
+                    Replay
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </Table>
+      )}
+      {!overview && (
+        <>
+          <p>
+            {processed} / {d.ids.length} series processed.{" "}
+            {available} / {d.ids.length} series indexed in memory. Processing
+            completion does not establish field completeness.{" "}
+            <a href="#data">Inspect coverage</a>
+          </p>
+          <div className="fields">
+            <label>
+              Selected series
+              <select
+                disabled={!!busy}
+                value={sid}
+                onChange={(e) => d.pick({ sid: e.target.value })}
+              >
+                {d.ids.map((id) => {
+                  const s = list.series.find((s) => s.id === id)!;
+                  return (
+                    <option key={id} value={id}>
+                      {s.date.slice(0, 10)} · {s.teams} · {id}
+                    </option>
+                  );
+                })}
+              </select>
+            </label>
+            {shown && (
+              <>
+                <label>
+                  Device map
+                  <select
+                    value={map.mapId}
+                    onChange={(e) => d.pick({ sid, mapId: e.target.value })}
+                  >
+                    {maps.map((m) => (
+                      <option key={m.mapId} value={m.mapId}>
+                        {m.name} · {m.patch || "Unverified patch"}
                       </option>
                     ))}
                   </select>
                 </label>
+                <label>
+                  Device round
+                  <select
+                    value={round}
+                    onChange={(e) =>
+                      d.pick({
+                        sid,
+                        mapId: map.mapId,
+                        round: Number(e.target.value),
+                      })
+                    }
+                  >
+                    {map.rounds.map((n) => (
+                      <option key={n}>{n}</option>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
+          </div>
+          <p className="caption">
+            {series.event} · {series.size.toLocaleString("en-US")} compressed
+            bytes ·{" "}
+            {d.assignments
+              .filter((a) => a.sid === sid)
+              .map((a) => a.module)
+              .filter((v, i, x) => x.indexOf(v) === i)
+              .join(" / ")}
+          </p>
+          {(analysis || quality) && <QualityDevice d={d} />}
+          {busy ? (
+            <div role="status">
+              Processing {busy} · {d.percent}%{" "}
+              <progress max="100" value={d.percent} />
+              <button onClick={d.cancel}>Cancel processing</button>
+            </div>
+          ) : (
+            <>
+              {notice && <Feedback>{notice}</Feedback>}
+              <div className="record">
+                {(!shown || notice) && (
+                  <button onClick={() => command("open")}>
+                    {notice ? "Retry on device" : "Load selected series"}
+                  </button>
+                )}
+                {(analysis || d.ids.length > 1) && (
+                  <button
+                    disabled={processed === d.ids.length}
+                    onClick={() => command("batch")}
+                  >
+                    {processed
+                      ? "Resume selected analysis"
+                      : "Process selected series"}
+                  </button>
+                )}
               </div>
-              {selected && (
+              <details>
+                <summary>Device storage and recovery</summary>
+                <p>
+                  Up to 18 requests and 32 MiB per session. One encrypted replay
+                  and up to ten compact histories. A replaced replay requires
+                  the pinned source again.
+                </p>
+                <label>
+                  Import matching local file
+                  <input
+                    type="file"
+                    accept=".zst"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = "";
+                      if (f) void command("open", f);
+                    }}
+                  />
+                </label>
+              </details>
+            </>
+          )}
+          {shown && !busy && (
+            <>
+              <p role="status">
+                {result.compact
+                  ? "Indexed observations reused"
+                  : result.reused
+                    ? "Verified cache reused"
+                    : "Historical series indexed"}{" "}
+                · {result.index.frames} events · {result.index.full} with ten
+                lanes · {result.index.gaps} gaps over three seconds.
+              </p>
+              <small>
+                Encrypted storage {result.usage.toLocaleString("en-US")} bytes ·{" "}
+                {result.received.toLocaleString("en-US")} received ·{" "}
+                {result.attempts} requests · {result.index.version.slice(0, 12)}
+              </small>
+              {!quality && !analysis && (
                 <>
-                  <p>
-                    Compressed size {selected.size.toLocaleString("en-US")}{" "}
-                    bytes · pinned revision af235587
-                  </p>
-                  <div className="record">
-                    <button disabled={busy} onClick={() => command("open")}>
-                      Load on this device
-                    </button>
-                    <label>
-                      Import matching local file
-                      <input
-                        type="file"
-                        disabled={busy}
-                        accept=".zst"
-                        onChange={(e) => {
-                          const f = e.target.files?.[0];
-                          e.target.value = "";
-                          if (f) command("open", f);
-                        }}
+                  <details open={heat}>
+                    <summary>
+                      Local tactical analysis · round event counts
+                    </summary>
+                    <Heatmap
+                      key={sid + map.mapId}
+                      sid={sid}
+                      map={map}
+                      d={d}
+                      team={primary ?? ""}
+                      player={query?.player ? player?.id : ""}
+                      round={round}
+                    />
+                    <Table
+                      label="Device round evidence"
+                      columns={[
+                        "Round",
+                        "Events",
+                        "Ability casts",
+                        "Damage events",
+                        "Eliminations",
+                        "Spike actions",
+                      ]}
+                    >
+                      {result.index.stats
+                        .filter((r) => r.mapId === map.mapId)
+                        .map((r) => (
+                          <tr key={r.round}>
+                            <td>
+                              <button
+                                onClick={() =>
+                                  d.pick({
+                                    sid,
+                                    mapId: map.mapId,
+                                    round: Number(r.round),
+                                  })
+                                }
+                              >
+                                Round {r.round}
+                              </button>
+                            </td>
+                            {[
+                              "events",
+                              "Cast",
+                              "Damage",
+                              "Elimination",
+                              "Spike",
+                            ].map((k) => (
+                              <td key={k}>{r[k] ?? 0}</td>
+                            ))}
+                          </tr>
+                        ))}
+                    </Table>
+                  </details>
+                  <ScoutingRoom
+                    key={"scout" + sid + map.mapId + route}
+                    people={people}
+                    teams={teams}
+                    initial={query}
+                    player={query?.player ? player?.id : ""}
+                    route={route}
+                    visit={visit}
+                    load={(q, other, page) =>
+                      client.call("scout", { sid, q, other, page })
+                    }
+                  />
+                  {result.compact ? (
+                    <p>
+                      Compact history ·{" "}
+                      <a href="#match/match-replay">Open full replay</a> to
+                      restore this series from its pinned source.
+                    </p>
+                  ) : (
+                    <>
+                      <Economy
+                        key={"econ" + sid + map.mapId}
+                        sid={sid}
+                        map={{ ...map, participants: people }}
+                        player={query?.player ? player?.id : ""}
+                        roundNumber={round}
+                        visit={visit}
+                        load={() =>
+                          client.call("economy", { sid, mapId: map.mapId })
+                        }
                       />
-                    </label>
-                  </div>
+                      <Replay
+                        participant={query?.player ? player?.id : undefined}
+                        key={[sid, map.mapId, round, initial?.index].join("-")}
+                        filters={{
+                          matchId: sid,
+                          module: "device",
+                          team: "device",
+                        }}
+                        mapId={map.mapId}
+                        scopeId="device"
+                        round={round}
+                        rounds={map.rounds}
+                        choose={(r) =>
+                          d.pick({ sid, mapId: map.mapId, round: r })
+                        }
+                        read={client.read}
+                        visit={visit}
+                        initial={initial}
+                      />
+                    </>
+                  )}
                 </>
               )}
             </>
           )}
-          {result && client.current && (
-            <Evidence
-              open={result}
-              client={client.current}
-              initial={target}
-              visit={(link) => {
-                setChosen(link.sid);
-                search("");
-                void command("open", undefined, link);
-              }}
-            />
-          )}
         </>
       )}
     </section>
+  );
+}
+function QualityDevice({ d }: { d: Workspace }) {
+  return (
+    <>
+      <p>
+        GRID Starter · Original event stream. Local use only. Presence counts
+        include exact player fields at recorded events. Event recall and
+        continuous time coverage remain unverified.
+      </p>
+      {d.ids.map((id) => {
+        const maps = d.reports.get(id);
+        return (
+          <details key={id} open={id === d.sid}>
+            <summary>
+              {id} ·{" "}
+              {maps
+                ? d.retained.includes(id)
+                  ? "Processing completed"
+                  : "Processed · compact history evicted"
+                : d.list?.cached === id
+                  ? "Downloaded · verification pending"
+                  : d.busy === id
+                    ? "Processing"
+                    : "Not yet downloaded"}
+            </summary>
+            {maps
+              ?.filter((m) =>
+                d.assignments.some((a) => a.sid === id && a.mapId === m.mapId),
+              )
+              .map((m) => {
+                const q = m.quality!;
+                return (
+                  <article key={m.mapId}>
+                    <h3>
+                      {m.name} · {m.patch} ·{" "}
+                      {q.patchVerified ? "Patch confirmed" : "Patch unverified"}
+                    </h3>
+                    <p>
+                      {q.rounds} rounds · {q.events} events · {q.completeXY}{" "}
+                      rounds with at least one complete ten-player XY snapshot ·{" "}
+                      {q.conflicts} sequence, pause or clock warnings · {q.gaps}{" "}
+                      observation gaps
+                    </p>
+                    <p>
+                      {Object.entries(q.categories)
+                        .map(([name, n]) => name + " · " + n)
+                        .join(" / ")}
+                      . Event totals do not prove exhaustive recall.
+                    </p>
+                    <p>
+                      {Object.entries(q.features)
+                        .map(([k, v]) => k + " · " + v)
+                        .join(" / ")}
+                    </p>
+                    <Table
+                      label={"GRID field coverage " + m.mapId}
+                      columns={[
+                        "Field",
+                        "Exact / expected lanes",
+                        "Missing",
+                        "Status",
+                      ]}
+                    >
+                      {Object.entries(q.fields).map(([key, n]) => (
+                        <tr key={key}>
+                          <td>{key}</td>
+                          <td>
+                            {n} / {q.expected}
+                          </td>
+                          <td>{q.expected - n}</td>
+                          <td>
+                            {!n
+                              ? "Missing"
+                              : n === q.expected
+                                ? "Observed throughout"
+                                : "Incomplete"}
+                          </td>
+                        </tr>
+                      ))}
+                    </Table>
+                    <p>
+                      Floor, impact, placement and trajectory unavailable.
+                      Calibrated position unverified.{" "}
+                      <a
+                        href="#tactical/heatmaps"
+                        onClick={() => d.pick({ sid: id, mapId: m.mapId })}
+                      >
+                        Review position sampling
+                      </a>
+                    </p>
+                  </article>
+                );
+              })}
+          </details>
+        );
+      })}
+    </>
   );
 }

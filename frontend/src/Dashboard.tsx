@@ -2,7 +2,7 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import { ChevronRight, Users, ArrowUpRight } from "lucide-react";
 import { Feedback } from "./Access";
 import { get } from "./api";
-import type { Entry, Scope, Selection } from "./Explorer";
+import type { Entry, Selection } from "./Explorer";
 import { Plot, Table } from "./Shell";
 const Chart = lazy(() => import("./Chart"));
 type Rate = { wins: number; total: number; percent: number | null };
@@ -30,13 +30,7 @@ const pc = (r?: Rate) =>
   r?.percent == null ? "Insufficient Data" : r.percent + "%";
 const fact = (r?: Rate) =>
   r?.total ? pc(r) + " · " + r.wins + "/" + r.total : "Insufficient Data";
-function Start({ selection }: { selection: Selection }) {
-  const [busy, wait] = useState(false),
-    [error, fail] = useState(false);
-  const teams = ["vct:LOUD", "vct:Team Vitality"];
-  const available = teams.every((id) =>
-    selection.catalog?.teams.some((t) => t.id === id),
-  );
+function Start() {
   return (
     <section className="panel start">
       <small className="eyebrow">Team comparison</small>
@@ -48,38 +42,6 @@ function Start({ selection }: { selection: Selection }) {
       <a href="#explorer">
         <Users /> Open Team Explorer <ChevronRight />
       </a>
-      {available && (
-        <>
-          <hr />
-          <small className="eyebrow">Historical sample · VCT Reference</small>
-          <h3>LOUD vs Team Vitality</h3>
-          <button
-            disabled={busy}
-            className="primary"
-            onClick={async () => {
-              wait(true);
-              try {
-                selection.setScope(
-                  await get<Scope>("/scopes/resolve", undefined, {
-                    teams,
-                    n: 5,
-                    modules: ["Results"],
-                  }),
-                );
-              } catch {
-                fail(true);
-              } finally {
-                wait(false);
-              }
-            }}
-          >
-            {busy ? "Checking coverage…" : "Compare latest five"}
-          </button>
-        </>
-      )}
-      {error && (
-        <Feedback error>Sample unavailable. Select a different team.</Feedback>
-      )}
     </section>
   );
 }
@@ -111,7 +73,7 @@ export function Dashboard({
       });
     return () => ac.abort();
   }, [id, module, tick]);
-  if (!scope) return <Start selection={selection} />;
+  if (!scope) return <Start />;
   if (error)
     return (
       <Feedback error>

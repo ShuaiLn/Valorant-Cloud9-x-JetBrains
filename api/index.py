@@ -1,4 +1,4 @@
-"""ASGI entrypoint for the isolated preview."""
+"""ASGI entrypoint for Vercel Preview and Production."""
 
 from backend.app import app
 

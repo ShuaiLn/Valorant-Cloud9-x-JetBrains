@@ -1,4 +1,5 @@
 import os
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -15,11 +16,22 @@ class Settings:
     def __init__(self):
         env = os.getenv("APP_ENV", "")
         self.local = env == "local"
-        if env not in {"local", "preview"} or (
-            os.getenv("VERCEL") and (self.local or os.getenv("VERCEL_ENV") != "preview")
+        self.production = env == "production"
+        vercel = os.getenv("VERCEL")
+        if (
+            env not in {"local", "preview", "production"}
+            or (vercel and (self.local or os.getenv("VERCEL_ENV") != env))
+            or (self.production and vercel != "1")
         ):
             raise RuntimeError("Invalid environment")
-        self.origin = os.getenv("APP_BASE_URL", "").rstrip("/")
+        if self.production:
+            # Only trust Vercel's canonical domain, never a request header or a Preview alias.
+            host = os.getenv("VERCEL_PROJECT_PRODUCTION_URL", "").lower()
+            if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", host):
+                raise RuntimeError("Invalid Production domain")
+            self.origin = "https://" + host
+        else:
+            self.origin = os.getenv("APP_BASE_URL", "").rstrip("/")
         self.url = os.getenv("DATABASE_URL", "")
         if not self.url.startswith("postgresql://") or any(
             len(os.getenv(k, "")) < 32
@@ -39,12 +51,12 @@ class Settings:
             and urlsplit(self.origin).path == ""
             and parse_qs(urlsplit(self.url).query).get("sslmode") in (["require"], ["verify-full"])
         ):
-            raise RuntimeError("Preview requires TLS")
-        elif os.getenv("VERCEL") and (
+            raise RuntimeError("Hosted environments require TLS")
+        elif vercel and (
             not (urlsplit(self.url).username or "").startswith("match_app.")
             or any(os.getenv(k) for k in ("DIRECT_DATABASE_URL", "DATABASE_DIRECT_URL"))
         ):
-            raise RuntimeError("Use a restricted login in Preview")
+            raise RuntimeError("Use a restricted hosted login")
         self.downloads = int(os.getenv("DOWNLOAD_CONCURRENCY", "3"))
         if not 1 <= self.downloads <= 3:
             raise RuntimeError("Use one to three downloads")

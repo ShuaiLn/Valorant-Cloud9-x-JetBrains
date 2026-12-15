@@ -23,7 +23,7 @@ class Movement(Selection):
     historicalTeam: str | None = None
     roundId: int | None = Field(None, ge=1, le=1000)
     phase: Literal["Freeze", "Active", "Post-plant", "Unknown"] | None = None
-    stepMs: Literal["500", "1000"] = "1000"
+    stepMs: Literal["500", "1000"] = "500"
     limit: int = Field(100, ge=1, le=100)
     cursor: str | None = None
 
@@ -56,7 +56,7 @@ def page(q, owner, match, kind):
     n = q.roundId or min(game["rounds"])
     result: dict = {
         "schemaVersion": 1,
-        "algorithmVersion": "tracks-1",
+        "algorithmVersion": "tracks-2",
         "kind": kind,
         "state": "Partial",
         "matchId": match,

@@ -1,3 +1,4 @@
+import { sampleSize } from "./device-scope";
 import { useState } from "react";
 import { Table } from "./Shell";
 import { defaults, type Filter, type Report } from "./scouting";
@@ -688,20 +689,51 @@ const tabs = [
   "Compositions",
 ];
 export function ScoutingRoom({
+  teams,
+  initial,
+  player,
+  route,
   people,
   load,
   visit,
 }: {
+  teams: string[];
+  initial?: import("./device-scope").Query;
+  player?: string;
+  route: string;
   people: Participant[];
   load: (q: Filter, other: Filter, page: number) => Promise<Report>;
   visit: Visit;
 }) {
-  const ids = [...new Set(people.map((p) => p.teamId))];
-  const [q, set] = useState({ ...defaults, team: ids[0] }),
-    [other, opp] = useState({ ...defaults, team: ids[1] });
+  const ids = [...new Set([...teams, ...people.map((p) => p.teamId)])];
+  const preset = {
+    ...defaults,
+    n: Math.min(sampleSize(initial, ids[0]), 10),
+    map: initial?.map_name?.toLowerCase() ?? "",
+    patch: initial?.patch ?? "",
+    agent:
+      people.find(
+        (p) => p.agent.toLowerCase() === initial?.agent?.toLowerCase(),
+      )?.agent ?? "",
+    player: player ?? "",
+  };
+  const [q, set] = useState({ ...preset, team: ids[0] }),
+    [other, opp] = useState({
+      ...defaults,
+      n: Math.min(sampleSize(initial, ids[1]), 10),
+      team: ids[1],
+    });
   const [r, save] = useState<Report>(),
     [last, keep] = useState<[Filter, Filter]>(),
-    [tab, choose] = useState(0),
+    [tab, choose] = useState(
+      route === "agents"
+        ? 5
+        : route === "player"
+          ? 3
+          : route === "tactical/utility-analysis"
+            ? 1
+            : 0,
+    ),
     [page, move] = useState(0);
   const [message, tell] = useState(""),
     busy = message === "Reading device evidence…";
@@ -724,9 +756,8 @@ export function ScoutingRoom({
     <section aria-label="Device scouting" className="scouting">
       <h3>Scouting notebook</h3>
       <p>
-        Use up to ten series opened in this workspace. Load additional series
-        with the same directory. Each team has its own sample. Latest means
-        latest among opened series. No background downloads.
+        Use up to ten indexed series from Team Explorer. Each team has its own
+        sample. Latest means latest in the indexed sample.
       </p>
       {r && (
         <details>

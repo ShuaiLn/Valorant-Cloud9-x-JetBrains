@@ -180,7 +180,7 @@ def density(parts):
             marks.append([row["id"], row.get("offsetMs"), round(weight / 1e6, 6)])
             if row.get("xy"):
                 x, y = row["xy"]
-                raw_cells[floor(x / 500), floor(y / 500)] += weight
+                raw_cells[floor(x / 200), floor(y / 200)] += weight
             if row["point"] is None:
                 continue
             x, y = row["point"]
@@ -189,9 +189,9 @@ def density(parts):
     return {
         "grid": 20,
         "anchors": marks,
-        "rawUnit": 500,
+        "rawUnit": 200,
         "rawCells": [
-            {"x": x * 500, "y": y * 500, "seconds": v / NS, "fraction": v / raw}
+            {"x": x * 200, "y": y * 200, "seconds": v / NS, "fraction": v / raw}
             for (x, y), v in sorted(raw_cells.items())
         ],
         "bands": [0, 0.01, 0.05, 0.1, 0.25],

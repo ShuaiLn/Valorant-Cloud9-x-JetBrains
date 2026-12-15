@@ -2,6 +2,7 @@
 
 import time
 from datetime import UTC, date, datetime
+from functools import lru_cache
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -148,12 +149,52 @@ def sample():
     return row, keys
 
 
+@lru_cache(maxsize=2)
+def _rosters(version, ids):
+    from analytics.feeds import Reference
+
+    ref = Reference()
+    if ref.version != version:
+        return {}
+    loaded = {}
+    for row in ref.query(
+        """SELECT DISTINCT match_id,team_idx,player_name FROM player_map
+           JOIN players USING(player_id) WHERE match_id IN (SELECT unnest(?))
+           ORDER BY match_id,team_idx,player_name""",
+        [list(ids)],
+    ):
+        if row["team_idx"] in (0, 1) and row["player_name"]:
+            loaded.setdefault(str(row["match_id"]), [[], []])[row["team_idx"]].append(row["player_name"])
+    return loaded
+
+
+def reference_rosters(source):
+    """Read only the authorized VCT sample. A limited projection has no implicit identity."""
+    supplied = {str(r["id"]): r["rosters"] for r in source["payload"] if r.get("rosters")}
+    if not settings.local or len(supplied) == len(source["payload"]):
+        return supplied
+    import duckdb
+
+    from analytics.feeds import FILE
+
+    if not FILE.is_file():
+        return supplied
+    try:
+        ids = tuple(str(x["id"]) for x in source["payload"] if str(x["id"]).isdecimal())
+        if ids:
+            supplied.update(_rosters(source["revision"], ids))
+    except (OSError, duckdb.Error):
+        return supplied
+    return supplied
+
+
 def vct_rows():
     from .cache import permitted
 
     if not permitted():
         return []
     source, keys = sample()
+    rosters = reference_rosters(source) if source else {}
     rows = []
     for x in source["payload"] if source else []:
         sid = x["id"]
@@ -165,7 +206,9 @@ def vct_rows():
             "start": datetime.fromtimestamp(x["ms"] / 1000, UTC).isoformat(),
             "names": x["teams"],
             "firstSides": {str(r[0]): [r[1], r[3], r[4]] for r in x["rounds"] if r[2] == 1},
-            "mapNames": list(dict.fromkeys(r[1] for r in x["rounds"])),
+            "mapNames": list({str(r[0]): r[1] for r in x["rounds"]}.values()),
+            "orderedMapIds": list(dict.fromkeys(str(r[0]) for r in x["rounds"])),
+            **({"rosters": rosters[str(sid)]} if str(sid) in rosters else {}),
             "coverage": describe(
                 {"results": "Available", "rounds": "Available" if x["rounds"] else "Missing"},
                 "Complete" if sid in keys else "Pending",
@@ -196,6 +239,7 @@ def current_rows():
                 "version": digest(r),
                 "start": instant(r["start"]),
                 "names": [t["name"] for t in teams],
+                "rosters": [[p["name"] for p in t["players"] if p.get("name")] for t in teams],
                 "teamIds": [sid.split("-")[0] + ":" + str(t["id"]) for t in teams],
                 "currentVerified": bool(r["official"] and data["fresh"]),
                 "event": r["event"],
@@ -235,8 +279,15 @@ def directory_entries():
     return sorted(teams.values(), key=lambda t: t["name"])
 
 
+def device_presets(owner: Owner):
+    # Directory outages must not disable independent on-device selection.
+    return {"teams": [], "presets": PRESETS, "features": FEATURES}
+
+
 @router.get("/scopes/teams")
-def options(owner: Owner):
+def options(owner: Owner, presets: bool = False):
+    if presets:
+        return device_presets(owner)
     rows = directory_entries()
     if settings.local:
         from .history import teams
@@ -335,6 +386,8 @@ def label(row):
             "currentVerified",
             "mapIds",
             "mapNames",
+            "rosters",
+            "orderedMapIds",
             "event",
             "teamIds",
         )

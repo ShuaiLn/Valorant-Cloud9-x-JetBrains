@@ -259,3 +259,11 @@ HANDOFF-5G-001 · See [delivery and reproduction](docs/phase-5-report.md). Stop 
 ### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
 
 Use the [supplementary handoff](docs/phase-5-supplement.md) and run scripts.phase5_checkpoint for this tree. Keep the 5G archive and approved plan immutable. Preserve the private evidence scope and all release holds. Stop here.
+
+### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
+
+Use scripts.scope_checkpoint for this tree. Follow the [integration record](docs/phase-5-integration.md). Team Explorer owns selection. Only the authorized device may use private directory rows, compact history and replay. Keep the frozen 500-unit benchmark isolated. Preserve the one-series vault, the previous archives and all release holds. Stop here.
+
+### Production authentication maintenance · 2026-12-14
+
+Use the [targeted authentication checks](tests/test_production_auth.py) for this change. Keep the S2 checkpoint tied to its archived bytes. The owner handles GitHub pushes and Production deployments. Preserve Preview protection and all phase boundaries.

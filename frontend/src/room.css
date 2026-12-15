@@ -1000,3 +1000,12 @@ td[data-time]:is(:hover, :focus)::after {
 @media(max-width:740px){.profile-timeline button{grid-template-columns:1fr;gap:.25rem}}
 
 .profile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.35rem;max-height:18rem;overflow:auto}.profile-grid button[aria-pressed=true]{border-color:var(--series-one)}.profile-results summary{padding-block:.6rem;cursor:pointer}
+
+.density {max-width: 620px;margin:1rem auto}
+.density canvas,.atlas {width:100%;max-width:620px;display:block;background:var(--color-page);border:1px solid var(--line);border-radius:var(--radius)}
+.density canvas {touch-action:none;cursor:crosshair}
+.density .scale {height:10px;margin:.65rem 0 .25rem;border-radius:3px}
+.density figcaption {min-height:1.6em}
+.scroll tr[aria-selected=true] {outline:2px solid var(--focus);outline-offset:-2px}
+.panel select {min-width:0;max-width:100%}
+.scopebar {overflow-wrap:anywhere}

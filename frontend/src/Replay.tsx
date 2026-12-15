@@ -61,6 +61,7 @@ type Page = {
 export type ReplayRead = <T>(path: string, signal: AbortSignal) => Promise<T>;
 type Props = {
   read?: ReplayRead;
+  participant?: string;
   initial?: Link;
   visit?: (entry: Link) => void;
   filters: Record<string, string>;
@@ -486,6 +487,7 @@ export function Replay({
   rounds,
   choose,
   read = get,
+  participant,
   initial,
   visit,
 }: Props) {
@@ -504,7 +506,7 @@ export function Replay({
     [index, setIndex] = useState(initial?.index ?? 0),
     [playing, play] = useState(false),
     [speed, rate] = useState(1),
-    [player, focus] = useState(""),
+    [player, focus] = useState(participant ?? ""),
     [error, fail] = useState(false),
     [retry, reload] = useState(0),
     [request, seek] = useState({ start: initial?.index ?? 0, cursor: "" }),

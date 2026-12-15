@@ -308,52 +308,27 @@ function Match({ sid }: { sid: string }) {
     </>
   );
 }
-function History({ id }: { id: string }) {
-  const matches = useData<Entry[]>("/teams/" + id + "/matches");
-  const [choice, select] = useState("");
-  const selected = choice || matches.data?.[0]?.id;
+export function LocalReview({ matches }: { matches: Entry[] }) {
+  const [sid, set] = useState("");
+  if (!matches.length) return null;
   return (
-    <>
+    <section className="panel">
       <label>
-        Historical match
-        <select value={selected ?? ""} onChange={(e) => select(e.target.value)}>
-          {matches.data?.map((m) => (
+        Local historical review
+        <select value={sid} onChange={(e) => set(e.target.value)}>
+          <option value="">Inspect a selected local series</option>
+          {matches.map((m) => (
             <option key={m.id} value={m.id}>
               {m.date} · {m.label}
             </option>
           ))}
         </select>
       </label>
-      <div className="review">
-        {selected ? (
-          <Match key={selected} sid={selected} />
-        ) : (
-          <Wait error={matches.error} label="Opening history…" />
-        )}
-      </div>
-    </>
-  );
-}
-export function Directory() {
-  const { data, error } = useData<Team[]>("/teams");
-  const [choice, select] = useState("");
-  const id =
-    choice || data?.find((t) => t.name === "Cloud9")?.id || data?.[0]?.id;
-  if (!id)
-    return <Wait error={error} label="Checking the historical directory…" />;
-  return (
-    <div className="directory">
-      <label>
-        Team
-        <select value={id} onChange={(e) => select(e.target.value)}>
-          {data?.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <History key={id} id={id} />
-    </div>
+      {sid && matches.some((m) => m.id === sid) && (
+        <div className="review">
+          <Match key={sid} sid={sid} />
+        </div>
+      )}
+    </section>
   );
 }

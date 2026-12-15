@@ -322,7 +322,7 @@ export function Activity({
     jobs.find((j) => j.id === selected) ??
     jobs.find((j) => j.scope_id) ??
     jobs[0];
-  const teams = selection.failed ? [] : selection.catalog?.teams;
+
   async function act(fn: () => Promise<void>) {
     wait(true);
     fail("");
@@ -335,30 +335,6 @@ export function Activity({
     } finally {
       wait(false);
     }
-  }
-  async function submit(form: FormData) {
-    const ids = [String(form.get("first")), String(form.get("second"))].filter(
-      Boolean,
-    );
-    if (new Set(ids).size !== ids.length) {
-      fail("Choose different teams or leave the second team empty.");
-      return;
-    }
-    const scope = await get<{ id: string }>("/scopes/resolve", undefined, {
-      teams: ids,
-      n: Number(form.get("size")),
-      modules: [
-        "Results",
-        "Round Outcomes",
-        ...(form.has("utility") ? ["Utility Analysis"] : []),
-      ],
-    });
-    const result = await get<Job>("/jobs", undefined, {
-      scope_id: scope.id,
-      request_key: crypto.randomUUID(),
-    });
-    select(result.id);
-    await changed();
   }
   const submission = useRef<{ scope: string; key: string } | undefined>(
     undefined,
@@ -442,61 +418,15 @@ export function Activity({
           </div>
         ) : (
           <p>
-            <a href="#explorer">Select a scope</a> or start a separate quick
-            analysis below.
+            Server jobs use eligible server sources from{" "}
+            <a href="#explorer">Team Explorer</a>. Private GRID jobs run in this
+            browser.
           </p>
         )}
-        <details open={!scope}>
-          <summary>Quick analysis · Separate selection</summary>
-          {!teams ? (
-            <Feedback>Loading eligible teams…</Feedback>
-          ) : !teams.length ? (
-            <Feedback error>No eligible teams available.</Feedback>
-          ) : (
-            <form
-              className="inline"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const form = new FormData(e.currentTarget);
-                void act(() => submit(form));
-              }}
-            >
-              {["first", "second"].map((key, i) => (
-                <label key={key}>
-                  {i ? "Second team" : "First team"}
-                  <select name={key} defaultValue={i ? "" : teams[0].id}>
-                    {i === 1 && <option value="">None</option>}
-                    {teams.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name} · {t.source}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-              <label>
-                Latest actual
-                <select name="size" defaultValue="3">
-                  {[1, 3, 5, 10].map((n) => (
-                    <option key={n} value={n}>
-                      {n} per team
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="check">
-                <input type="checkbox" name="utility" /> Include utility
-              </label>
-              <button disabled={busy} className="primary">
-                {busy ? "Working…" : "Run analysis"}
-              </button>
-            </form>
-          )}
-          <p className="caption">
-            Results and round outcomes · Each team keeps its own sample. Missing
-            observations stay visible.
-          </p>
-        </details>
+        <p className="caption">
+          Saved steps describe processing progress. Review source coverage in{" "}
+          <a href="#data">Data Center</a>.
+        </p>
         {(offline || error) && (
           <Feedback error>
             {offline ? "Updates interrupted. Reconnecting…" : error}{" "}
@@ -594,7 +524,8 @@ export function Activity({
                 {job.samples.map((s) => (
                   <li key={s.team + "/" + s.module}>
                     <strong>
-                      {teams?.find((t) => t.id === s.team)?.name || s.team}
+                      {selection.catalog?.teams.find((t) => t.id === s.team)
+                        ?.name || s.team}
                     </strong>{" "}
                     · {s.module} · {s.eligible}/{s.requested} eligible
                     {s.eligible < s.requested

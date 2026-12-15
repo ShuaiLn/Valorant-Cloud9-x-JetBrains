@@ -105,7 +105,7 @@ if settings.local:
     from .history import router
 
     app.include_router(router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
-else:
+elif not settings.production:
     from .preview_metrics import router
 
     app.include_router(router, prefix="/api/v1")

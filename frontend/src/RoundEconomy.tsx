@@ -11,11 +11,15 @@ const items = (v?: string[] | null) =>
   v ? v.join(", ") || "None recorded" : "Unknown";
 
 export function Economy({
+  player,
+  roundNumber,
   sid,
   map,
   load,
   visit,
 }: {
+  player?: string;
+  roundNumber: number;
   sid: string;
   map: {
     mapId: string;
@@ -29,7 +33,7 @@ export function Economy({
   const [rows, set] = useState<Ledger[]>(),
     [status, tell] = useState("");
   const [team, select] = useState(map.participants[0]?.teamId ?? ""),
-    [pid, choose] = useState("");
+    [pid, choose] = useState(player ?? "");
   const [round, show] = useState(0);
   const teams = new Map(map.participants.map((p) => [p.teamId, p.team]));
   const members = map.participants.filter((p) => p.teamId === team);
@@ -61,7 +65,14 @@ export function Economy({
         if (!e.currentTarget.open || rows || status === "Reading…") return;
         tell("Reading…");
         try {
-          set(await load());
+          const ledger = await load();
+          set(ledger);
+          show(
+            Math.max(
+              0,
+              ledger.findIndex((r) => r.round === roundNumber),
+            ),
+          );
           tell("");
         } catch {
           tell(

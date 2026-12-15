@@ -351,7 +351,7 @@ export function Tracks({
     [cursor, seek] = useState(""),
     [player, choose] = useState(""),
     [phase, limit] = useState(""),
-    [step, rate] = useState("1000"),
+    [step, rate] = useState("500"),
     [team, side] = useState("");
   const [data, save] = useState<TracksData>(),
     [error, fail] = useState(false);
@@ -521,7 +521,7 @@ export function Tracks({
                   {mode === 1 && !!summary.rawCells?.length && (
                     <details>
                       <summary>
-                        Source grid · sample density by 500-unit cell
+                        Source grid · sample density by 200-unit cell
                       </summary>
                       <p>
                         Uncalibrated coordinates. Lower bounds X and Y. Share of

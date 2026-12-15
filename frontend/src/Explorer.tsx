@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useDevice, DeviceAccess, DeviceSummary, Device } from "./Device";
+import { historical, sourceId, type Query } from "./device-scope";
 import { get } from "./api";
 import { Feedback } from "./Access";
 export type Team = { id: string; name: string; source: string };
@@ -8,6 +10,13 @@ type Directory = {
   features: string[];
 };
 export type Entry = {
+  start?: string;
+  rosters?: string[][];
+  mapNames?: string[];
+  orderedMapIds?: string[];
+  mapIds?: string[];
+  games?: string[];
+  teamIds?: string[];
   id: string;
   date: string;
   names: string[];
@@ -62,7 +71,7 @@ export type Scope = {
     }
   >;
 };
-export function useSelection() {
+export function useSelection(route: string) {
   const [catalog, save] = useState<Directory>(),
     [scope, setScope] = useState<Scope>(),
     [failed, fail] = useState(false),
@@ -70,8 +79,14 @@ export function useSelection() {
   useEffect(() => {
     const ac = new AbortController();
     fail(false);
+    const timer = window.setTimeout(() => {
+      get<Directory>("/scopes/teams?presets=1", ac.signal)
+        .then((d) => save((old) => old ?? d))
+        .catch(() => {});
+    }, 1200);
     get<Directory>("/scopes/teams", ac.signal)
       .then((d) => {
+        clearTimeout(timer);
         d.teams.sort(
           (a, b) =>
             Number(b.source === "VCT Reference") -
@@ -82,12 +97,20 @@ export function useSelection() {
       .catch(() => {
         if (!ac.signal.aborted) fail(true);
       });
-    return () => ac.abort();
+    return () => {
+      clearTimeout(timer);
+      ac.abort();
+    };
   }, [attempt]);
+  const device = useDevice(scope, catalog?.presets, route);
   return {
+    device,
     catalog,
     scope,
-    setScope,
+    setScope: (s: Scope | undefined, q?: Query) => {
+      device.apply(q);
+      setScope(s);
+    },
     failed,
     reload: () => retry((x) => x + 1),
   };
@@ -291,11 +314,17 @@ function Picker({
   );
 }
 function Roster({
+  device,
+  chosen,
+  toggle,
   team,
   choose,
   exact,
 }: {
   team: string;
+  chosen: string[];
+  toggle: (ids: string[]) => void;
+  device: Selection["device"];
   choose: (x: string) => void;
   exact: string;
 }) {
@@ -304,6 +333,38 @@ function Roster({
     [error, fail] = useState(false);
   useEffect(() => {
     if (!team) return;
+    if (team.startsWith("device:")) {
+      if (!device.list) {
+        set(undefined);
+        return;
+      }
+      const rows = historical(device.list, team);
+      const matches = rows.map((s) => ({
+        id: s.id,
+        date: s.date.slice(0, 10),
+        names: [s.teams],
+        maps: s.maps.map((m) => ({
+          id: m.mapId,
+          name: m.name,
+          patch: m.patch,
+        })),
+      })) as Entry[];
+      const players =
+        rows
+          .find((s) => s.id === series)
+          ?.maps.flatMap((m) =>
+            m.participants
+              .filter((p) => p.teamId === sourceId(team))
+              .map((p) => ({
+                game: m.mapId,
+                name: p.name,
+                agent: p.agent,
+                status: "active",
+              })),
+          ) ?? [];
+      set({ matches, players });
+      return;
+    }
     const ac = new AbortController();
     fail(false);
     get<History>("/scouting/matches", ac.signal, {
@@ -315,7 +376,7 @@ function Roster({
         if (!ac.signal.aborted) fail(true);
       });
     return () => ac.abort();
-  }, [team, series]);
+  }, [team, series, device.list]);
   if (!team) return null;
   if (error) return <Feedback error>Match directory unavailable.</Feedback>;
   if (!data) return <Feedback>Loading series…</Feedback>;
@@ -339,8 +400,34 @@ function Roster({
           ))}
         </select>
       </label>
+      {team.startsWith("device:") && chosen.length > 0 && (
+        <p>
+          Explicit series · {chosen.join(", ")}{" "}
+          <button type="button" onClick={() => toggle([])}>
+            Clear list
+          </button>
+        </p>
+      )}
       {series && (
         <>
+          {team.startsWith("device:") && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={chosen.includes(series)}
+                disabled={chosen.length >= 10 && !chosen.includes(series)}
+                onChange={(e) => {
+                  choose("");
+                  toggle(
+                    e.target.checked
+                      ? [...chosen, series]
+                      : chosen.filter((id) => id !== series),
+                  );
+                }}
+              />
+              Include inspected series in this team sample
+            </label>
+          )}
           <label className="check">
             <input
               type="checkbox"
@@ -400,6 +487,50 @@ function Roster({
     </div>
   );
 }
+export function Example({ selection }: { selection: Selection }) {
+  const [busy, wait] = useState(false),
+    [error, fail] = useState(false);
+  const teams = ["vct:LOUD", "vct:Team Vitality"];
+  const available = teams.every((id) =>
+    selection.catalog?.teams.some((t) => t.id === id),
+  );
+  return (
+    <>
+      {available && (
+        <>
+          <hr />
+          <small className="eyebrow">Historical sample · VCT Reference</small>
+          <h3>LOUD vs Team Vitality</h3>
+          <button
+            disabled={busy}
+            className="primary"
+            onClick={async () => {
+              wait(true);
+              try {
+                selection.setScope(
+                  await get<Scope>("/scopes/resolve", undefined, {
+                    teams,
+                    n: 5,
+                    modules: ["Results"],
+                  }),
+                );
+              } catch {
+                fail(true);
+              } finally {
+                wait(false);
+              }
+            }}
+          >
+            {busy ? "Checking coverage…" : "Compare latest five"}
+          </button>
+        </>
+      )}
+      {error && (
+        <Feedback error>Sample unavailable. Select a different team.</Feedback>
+      )}
+    </>
+  );
+}
 export function Explorer({ selection }: { selection: Selection }) {
   const { scope, catalog, setScope } = selection;
   const [first, a] = useState(""),
@@ -408,11 +539,22 @@ export function Explorer({ selection }: { selection: Selection }) {
     [busy, wait] = useState(""),
     [error, fail] = useState(""),
     [n, size] = useState("3");
+  const d = selection.device;
+  const [chosen, mark] = useState<Record<string, string[]>>({});
+  useEffect(() => {
+    if (!d.list) {
+      mark({});
+      if (first.startsWith("device:")) a("");
+      if (second.startsWith("device:")) b("");
+      if (first.startsWith("device:") || second.startsWith("device:")) pick("");
+    }
+  }, [d.list]);
   async function run(form?: FormData) {
     const id = crypto.randomUUID();
     wait(id);
     fail("");
     try {
+      let local: Query | undefined = d.query;
       let url = "/scopes/" + scope?.id + "/expand?search_id=" + id,
         body: object = {};
       if (form) {
@@ -432,14 +574,63 @@ export function Explorer({ selection }: { selection: Selection }) {
           exact: exact || null,
           teams: [first, second].filter(Boolean),
           shared: form.has("shared"),
-          modules: modules.length ? modules : [form.get("mode")==="Latest Complete"?"Default":"Results"],
+          modules: modules.length
+            ? modules
+            : [form.get("mode") === "Latest Complete" ? "Default" : "Results"],
           custom,
           search_id: id,
         };
+        const q = body as Query;
+        const devices = q.teams.filter((t) => t.startsWith("device:"));
+        const remote = q.teams.filter((t) => !t.startsWith("device:"));
+        local = undefined;
+        if (devices.length) {
+          if (
+            !d.list ||
+            devices.some((t) => !d.options.some((o) => o.id === t)) ||
+            (q.start && q.end && q.start > q.end)
+          )
+            throw Error("invalid");
+          local = { ...q, teams: devices, chosen: q.exact ? {} : chosen };
+          if (!remote.length) {
+            setScope(undefined, local);
+            return;
+          }
+          if (
+            Object.keys(q).some(
+              (k) =>
+                ![
+                  "n",
+                  "mode",
+                  "teams",
+                  "exact",
+                  "shared",
+                  "modules",
+                  "custom",
+                  "search_id",
+                ].includes(k),
+            ) ||
+            q.exact
+          ) {
+            fail(
+              "Source-specific filters cannot be sent with a mixed private selection. Use independent module filters or choose teams from the same source.",
+            );
+            return;
+          }
+          body = {
+            n: q.n,
+            teams: remote,
+            mode: q.mode,
+            shared: q.shared,
+            modules: q.modules,
+            custom: q.custom,
+            search_id: id,
+          };
+        }
         url = "/scopes/resolve";
       }
       const next = await get<Scope>(url, undefined, body);
-      setScope(next);
+      setScope(next, local);
     } catch (e) {
       fail(
         String(e).endsWith("409")
@@ -450,16 +641,29 @@ export function Explorer({ selection }: { selection: Selection }) {
       wait("");
     }
   }
-  if (selection.failed)
+  if (!catalog)
     return (
-      <Feedback error>
-        Team directory unavailable.{" "}
-        <button onClick={selection.reload}>Retry</button>
-      </Feedback>
+      <>
+        <DeviceAccess d={d} />
+        {selection.failed ? (
+          <Feedback error>
+            Server directory unavailable.{" "}
+            <button onClick={selection.reload}>Retry</button>
+          </Feedback>
+        ) : (
+          <Feedback>Loading teams…</Feedback>
+        )}
+      </>
     );
-  if (!catalog) return <Feedback>Loading teams…</Feedback>;
   return (
     <>
+      <DeviceAccess d={d} />
+      {selection.failed && (
+        <Feedback error>
+          Server directory unavailable.{" "}
+          <button onClick={selection.reload}>Retry</button>
+        </Feedback>
+      )}
       <form
         className="panel editor"
         onSubmit={(e) => {
@@ -467,7 +671,7 @@ export function Explorer({ selection }: { selection: Selection }) {
           void run(new FormData(e.currentTarget));
         }}
       >
-        <fieldset disabled={!!busy}>
+        <fieldset disabled={!!busy || !!d.busy}>
           <legend>Teams</legend>
           <div className="pair">
             {[first, second].map((team, i) => (
@@ -475,13 +679,25 @@ export function Explorer({ selection }: { selection: Selection }) {
                 <Picker
                   title={i ? "Opponent" : "Own team"}
                   team={team}
-                  teams={catalog.teams}
+                  teams={[...d.options, ...catalog.teams]}
                   update={(v) => {
+                    mark((old) => ({ ...old, [team]: [] }));
                     (i ? b : a)(v);
                     pick("");
                   }}
                 />
-                <Roster key={team} team={team} choose={pick} exact={exact} />
+                <Roster
+                  device={d}
+                  key={team}
+                  team={team}
+                  choose={(v) => {
+                    pick(v);
+                    if (v) mark({});
+                  }}
+                  exact={exact}
+                  chosen={chosen[team] ?? []}
+                  toggle={(ids) => mark((old) => ({ ...old, [team]: ids }))}
+                />
               </div>
             ))}
           </div>
@@ -538,16 +754,15 @@ export function Explorer({ selection }: { selection: Selection }) {
             </div>
           </details>
           <details>
-            <summary>Coverage presets</summary><p className="caption">With no preset chosen, Latest Actual checks results. Latest Complete requires results, players, rounds, kills and economy.</p>
+            <summary>Coverage presets</summary>
+            <p className="caption">
+              With no preset chosen, Latest Actual checks results. Latest
+              Complete requires results, players, rounds, kills and economy.
+            </p>
             <div className="fields">
               {Object.keys(catalog.presets).map((k) => (
                 <label key={k} className="check">
-                  <input
-                    name="modules"
-                    type="checkbox"
-                    value={k}
-
-                  />
+                  <input name="modules" type="checkbox" value={k} />
                   {k}
                 </label>
               ))}
@@ -569,7 +784,14 @@ export function Explorer({ selection }: { selection: Selection }) {
           <button className="primary">Apply selection</button>
         </fieldset>
       </form>
+      {!d.busy && !busy && !scope && !d.query && <Example selection={selection} />}
       {error && <Feedback error>{error}</Feedback>}
+      {d.list && (
+        <>
+          <DeviceSummary d={d} />
+          {!!d.ids.length && <Device d={d} route="explorer" />}
+        </>
+      )}
       {busy && (
         <Feedback>
           Checking coverage…{" "}

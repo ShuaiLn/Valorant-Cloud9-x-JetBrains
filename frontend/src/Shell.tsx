@@ -25,8 +25,9 @@ import { Activity, useUpdates } from "./Activity";
 import { Probe } from "./Probe";
 import { Quality } from "./Quality";
 import { DataCenter } from "./DataCenter";
-import { Device } from "./Device";
-import { Directory } from "./History";
+import { LocalReview } from "./History";
+import { entries } from "./Explorer";
+import { Device, DeviceSummary } from "./Device";
 
 const groups: [string, [string, string, LucideIcon][]][] = [
   [
@@ -110,11 +111,13 @@ function current() {
 export function Shell({ local }: { local: boolean }) {
   const [route, set] = useState(current),
     [open, show] = useState(false);
+  const [diagnostic, inspect] = useState(false);
   const [bookmarks, save] = useState<Record<string, Video[]>>({});
   const heading = useRef<HTMLHeadingElement>(null),
     menu = useRef<HTMLButtonElement>(null);
   const feed = useUpdates(),
-    selection = useSelection();
+    selection = useSelection(route);
+  const d = selection.device;
   const [parent, detail] = route.split("/");
   const area = areas.find(([id]) => id === parent);
   const topic =
@@ -210,6 +213,7 @@ export function Shell({ local }: { local: boolean }) {
           </a>
         </header>
         <Context selection={selection} />
+        {route !== "explorer" && <DeviceSummary d={d} />}
         {route === "vod" && (
           <VideoRoom
             key={selection.scope?.id}
@@ -235,32 +239,40 @@ export function Shell({ local }: { local: boolean }) {
             ))}
           </nav>
         )}
-        {(route === "overview" || route === "team") && (
-          <Dashboard selection={selection} detail={route === "team"} />
+        {(route === "overview" || route === "team") &&
+          (selection.scope || !d.query) && (
+            <Dashboard selection={selection} detail={route === "team"} />
+          )}
+        {([
+          "economy",
+          "player",
+          "agents",
+          "opponent",
+          "match",
+          "analysis",
+        ].includes(parent) ||
+          parent === "tactical" ||
+          (["team", "overview"].includes(route) && d.ids.length > 0)) && (
+          <Device d={d} route={route} />
         )}
-        {(["economy", "player", "agents", "opponent"].includes(route) ||
-          topic === "Match Replay" ||
-          topic === "Kill Moments" ||
-          topic === "Death Analysis") && <Device />}
+        {route === "match" && local && selection.scope && (
+          <LocalReview
+            key={selection.scope.id}
+            matches={entries(selection.scope)
+              .filter((m) => m.source === "GRID Starter")
+              .map((m) => ({
+                id: m.id,
+                date: m.date,
+                event: m.event ?? "",
+                label: m.names.join(" vs "),
+              }))}
+          />
+        )}
         {route === "match" && (
           <p>
             <a href="#match/match-replay">Open on-device replay</a>
           </p>
         )}
-        {topic === "Match Replay" && local && !selection.scope && (
-          <p>
-            <a href="#match">Open local historical directory</a>
-          </p>
-        )}
-        {route === "match" &&
-          (local ? (
-            <Directory />
-          ) : (
-            <Feedback>
-              Server-side GRID evidence is restricted to local review. Recorded
-              VCT rounds are available in Analysis Manager.
-            </Feedback>
-          ))}
         {(parent === "tactical" ||
           topic === "Match Replay" ||
           topic === "Major Events" ||
@@ -276,7 +288,7 @@ export function Shell({ local }: { local: boolean }) {
                   ?.completed
               }
             />
-          ) : (
+          ) : d.query ? null : (
             <Feedback>
               Select a historical sample in{" "}
               <a href="#explorer">Team Explorer</a>.
@@ -290,7 +302,15 @@ export function Shell({ local }: { local: boolean }) {
           feed={feed}
           active={route === "analysis"}
         />
-        {route === "analysis" && <Probe feed={feed} />}
+        {route === "analysis" && (
+          <details
+            className="panel"
+            onToggle={(e) => inspect(e.currentTarget.open)}
+          >
+            <summary>Diagnostics · Reference workload</summary>
+            {diagnostic && <Probe feed={feed} />}
+          </details>
+        )}
         {![
           "overview",
           "economy",

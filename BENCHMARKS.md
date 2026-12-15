@@ -483,3 +483,11 @@ HANDOFF-5G-001 · Five maps and four assignment sets matched cached rosters. Rep
 ### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
 
 [Measured supplement](docs/phase-5-supplement.md) across 50 series, 124 games and 2,619 usable rounds. Screened 63,547 live casts, 48 map and patch combinations and 59,472 priceable inventory rows. No matched lift or historical map calibration. Local and protected Edge matched on one series, 66 position samples, 31 cells and 1,034 team casts. See the [evidence manifest](docs/phase-5-supplement.json).
+
+### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
+
+[Measured integration](docs/phase-5-integration.md) covers 270 cached Haven player-map rows, a 20-player-map window comparison and three series in each browser run. The matched 1,215.328-second cases both contributed 74 half-second bins. Two compatible series aggregated, cancellation resumed and indexed switching used no additional event fetch. The local bundle exercised the protected API. No hosted build or account capacity claim.
+
+### Production authentication maintenance · 2026-12-14
+
+Production `7fde58b` returned HTTP 500 for health, anonymous session and an empty administrator request. Function logs showed `RuntimeError: Invalid environment` during configuration import. Protected Preview passed sign-in, session, secure host-only cookie and logout checks. Read-only hosted checks confirmed TLS, authentication grants, row policies and migrations 001–015. Local checks passed 31 Python and two frontend tests. Edge exercised simulated 401, 403, 429 and 500 responses at 360 and 1366 pixels. Production success remains unverified.

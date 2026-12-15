@@ -521,3 +521,11 @@ HANDOFF-5G-001 · Exclude mirrored agent picks from non-mirror outcomes and resp
 ### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
 
 Retain ADR-072 and the strict series and balance gates. Screen on verified pre-cast context. Compare raw event coordinates without inferring floors or paths. Require index and observed patch agreement for the generated nominal price table. Preserve separate spending, legal bundle and carryover evidence. See the [supplement](docs/phase-5-supplement.md).
+
+### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
+
+Use source-specific scope projections under one Team Explorer selection. Keep uncertain identities separate and restrict queries to selected maps and independent teams. Reuse normalized rounds and compact device features. Use 500 ms midpoint sampling, 200-unit cells, separate exact XY and time estimates, and the existing historical calibration veto. [Decision evidence](docs/phase-5-integration.md).
+
+### Production authentication maintenance · 2026-12-14
+
+Require matching application and Vercel environments. Production trusts only the HTTPS origin of `VERCEL_PROJECT_PRODUCTION_URL`. Preview keeps the configured `APP_BASE_URL`. Derive a separate Production session key under the existing secret to isolate cookies and login counters on the shared database. Keep the scrypt verifier, access-code digests, permissions and deadlines unchanged.

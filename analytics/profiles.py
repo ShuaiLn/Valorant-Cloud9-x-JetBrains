@@ -247,11 +247,11 @@ def sample_grid(rows, field, label):
         if xy is None:
             continue
         x, y = xy
-        cells[floor(x / 500) * 500, floor(y / 500) * 500].append(row)
+        cells[floor(x / 200) * 200, floor(y / 200) * 200].append(row)
     total = sum(len(cell) for cell in cells.values())
     return {
         "label": label,
-        "unit": 500,
+        "unit": 200,
         "sample": total,
         "missing": len(rows) - total,
         "cells": [
