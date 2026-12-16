@@ -19,7 +19,7 @@ from sqlalchemy.engine import URL
 
 from backend import auth, coach_work, jobs, resources
 from backend.app import app
-from backend.config import connection_failure, settings
+from backend.config import connection_failure, database_url, settings
 from scripts import worker_login
 
 PATH = "/api/v1/internal/jobs/dispatch"
@@ -62,6 +62,12 @@ def test_worker_login_only_uses_pinned_pooler(monkeypatch, lane):
         (lane,),
     ]
     value = f"postgresql://{user}:sample%40value@{worker_login.POOL}:6543/postgres?sslmode=require"
+    assert database_url(f'\ufeffDATABASE_URL="{value}"\r\n', lane) == value
+    assert database_url(f"  {value}\r\n", lane) == value
+    with pytest.raises(RuntimeError):
+        database_url(f"'{value.replace(worker_login.POOL, 'other.example')}'", lane)
+    with pytest.raises(RuntimeError):
+        database_url(f"'{value}'", "preview" if lane == "production" else "production")
     assert worker_login.check(lane, value.replace(worker_login.POOL, "other.example")) != "PASS"
     assert worker_login.check(lane, value.replace("%40", "@")) != "PASS"
     fake.assert_not_called()

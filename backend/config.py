@@ -22,6 +22,27 @@ def authorized_origin(origin):
     )
 
 
+def database_url(value, environment):
+    # A pasted dotenv assignment can include quoting or a leading BOM. Accept
+    # wrappers only around the exact scoped Supabase URL checked by worker_login.
+    if environment not in HOSTED:
+        return value
+    cleaned = value.strip().removeprefix("\ufeff").strip()
+    cleaned = cleaned.removeprefix("DATABASE_URL=").strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ("'", '"'):
+        cleaned = cleaned[1:-1].strip()
+    if cleaned != value and not re.fullmatch(
+        rf"postgresql://match_app_{environment}\.vswghpcnggjehzbrrtgg:"
+        r"(?:[a-zA-Z0-9._~-]|%[0-9a-fA-F]{2})+@aws-1-us-west-2\.pooler\.supabase\.com"
+        r":6543/postgres\?sslmode=require",
+        cleaned,
+    ):
+        raise RuntimeError("Invalid database URL wrapper")
+    if not cleaned.startswith("postgresql://"):
+        raise RuntimeError("Invalid database URL scheme" if cleaned else "Missing database URL")
+    return cleaned
+
+
 if not os.getenv("VERCEL") and os.getenv("APP_ENV", "local") == "local":
     load_dotenv(ROOT / ".env", interpolate=False)
 
@@ -48,12 +69,13 @@ class Settings:
             self.origin = "https://" + host
         else:
             self.origin = os.getenv("APP_BASE_URL", "").rstrip("/")
-        self.url = os.getenv("DATABASE_URL", "")
+        self.url = database_url(os.getenv("DATABASE_URL", ""), env)
+        if len(os.getenv("DISPATCH_SIGNING_SECRET", "")) < 32:
+            raise RuntimeError("Missing dispatch signing configuration")
         if not self.url.startswith("postgresql://") or any(
-            len(os.getenv(k, "")) < 32
-            for k in ("SESSION_SECRET", "ACCESS_CODE_PEPPER", "DISPATCH_SIGNING_SECRET")
+            len(os.getenv(k, "")) < 32 for k in ("SESSION_SECRET", "ACCESS_CODE_PEPPER")
         ):
-            raise RuntimeError("Missing database or authentication settings")
+            raise RuntimeError("Missing application authentication settings")
         self.root = Path(os.getenv("LOCAL_DATA_DIR") or ROOT)
         if self.local:
             if (
@@ -106,7 +128,11 @@ def connection_failure(url, environment, error):
     """Return a fixed diagnostic only. Driver messages can contain private values."""
     if url.username != f"match_app_{environment}.vswghpcnggjehzbrrtgg":
         return "role"
-    if url.host != "aws-1-us-west-2.pooler.supabase.com" or url.port != 6543 or url.database != "postgres":
+    if (
+        url.host != "aws-1-us-west-2.pooler.supabase.com"
+        or url.port != 6543
+        or url.database != "postgres"
+    ):
         return "pool"
     if not url.password:
         return "missing-password"
