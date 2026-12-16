@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud9 · 赛前侦察操作流程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f4;color:#202324;font:15px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 24px 80px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:600 12px monospace;letter-spacing:.08em;border-bottom:2px solid;padding-bottom:16px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;margin:22px 0 0}h2{font-size:23px;margin-top:28px}h3{font-size:17px}a{color:inherit;text-underline-offset:4px}nav{justify-content:flex-start;border-bottom:1px solid #ccc;gap:4px 24px}nav a{text-decoration:none;padding:10px 0;font-weight:650}nav a:hover{box-shadow:0 2px}small,.sub{color:#595e61;font-size:13px}button,select{font:inherit;border:1px solid #babdbf;background:white;border-radius:6px;padding:7px 12px;color:#222;cursor:pointer}button:hover,select:hover{border-color:black}button:focus-visible,select:focus-visible{outline:3px solid #676767;outline-offset:3px}.dark,button[aria-pressed=true]{background:#232526;color:white;border-color:#232526}.dark:hover{background:black}.box,details,.frame{background:white;border:1px solid #d3d5d5;border-radius:10px;padding:18px;margin:10px 0}.frame{padding:0;overflow:hidden}.bar{padding:14px 20px;border-bottom:1px solid #ddd;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.steps{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.steps span{padding:6px 10px;background:#e8e9e7;font-size:13px;border-radius:5px}.steps .active{background:#292b2b;color:white}.screen{padding:24px;min-height:256px}.screen h3{font-size:23px;letter-spacing:-.03em}.screen p{max-width:740px}.chart{display:flex;align-items:flex-end;gap:5px;height:95px;margin:12px 0}.chart i{background:#444;flex:1;border-radius:3px 3px 0 0}.big{font-size:32px;line-height:1.2;font-weight:700}.note{padding:12px 18px;background:#edeeec;border-left:3px solid #565957;margin:14px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:635px;background:white;font-size:14px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #ddd;vertical-align:top}th{background:#e9eae8;white-space:nowrap}summary{cursor:pointer;font-weight:bold}details p{font-size:14px;margin:12px 0}.tree{border-left:1px solid #999;margin-left:16px}.tree div{position:relative;margin-left:22px;padding:10px 14px;border-radius:6px;background:white;margin-bottom:7px;border:1px solid #ddd}.tree div:before{content:'';position:absolute;top:50%;left:-24px;width:23px;border-top:1px solid #999}.tree b{display:inline-block;min-width:190px}.tree span{font-size:14px}.flow{max-width:690px;margin:auto;text-align:center}.node{padding:10px 16px;border:1px solid #aaa;background:white;border-radius:6px}.end{border-radius:40px;background:#242626;color:white;width:fit-content;margin:auto}.arrow{color:#555;font-size:18px}.choice{border:1.5px dashed #555;background:#eee;padding:8px;border-radius:5px;font-weight:bold}.flow .grid{gap:8px}.flow .node{font-size:14px}footer{border-top:1px solid #ccc;padding-top:18px;margin-top:32px;font-size:13px}label{display:inline-grid;gap:4px;margin:4px 12px 4px 0} @media(max-width:680px){main{padding:14px}.grid:not(.flow .grid){grid-template-columns:1fr;gap:3px}.screen{padding:16px}.tree b{display:block}.bar{padding:12px}.box,details{padding:12px}nav{gap:4px 14px}.steps span{font-size:12px;padding:5px}}@media print{details{break-inside:avoid}h2{break-after:avoid}.table{overflow:visible}table{min-width:0}nav{display:none}}
+</style><main>
+<header><span>C9　/　VALORANT　 +　 UX REVIEW</span><span>16 DEC 2026　·　讨论稿</span></header>
+<h1>从一个问题到一条备战重点</h1>
+<p>教练想知道对手在某张地图上是否重复释放同一种技能。先看统计，再查原始回合，最后决定是否带到会前讨论。</p>
+<nav><a href="#demo">01 线框走查</a><a href="#ia">02 信息架构</a><a href="#flow">03 用户流程</a><a href="#tasks">04 任务表</a><a href="#state">05 状态与分工</a></nav>
+<section id="demo"><h2>01　点击走一遍赛前复盘</h2>
+<p>先点 <b>开始演示</b>，再按深色按钮走完。换一个场景可测试异常路径。所有数据均为虚构，操作只影响当前页面，无需账号，不连接项目服务。</p>
+<div class="row"><label>测试场景<select id="mode"><option value="normal">设备端 · 仅有释放位置</option><option value="list">设备端 · 没有坐标</option><option value="few">样本不足 · 尝试扩大范围</option><option value="report">服务端 · 有权查看简报</option><option value="fail">加载失败 · 可重试</option></select></label><button onclick="reset()">重新开始</button></div>
+<div class="steps" id="steps"></div><div class="frame"><div class="row bar"><b id="crumb"></b><small id="tag"></small></div><div class="screen" id="screen" aria-live="polite"></div></div><div class="note" id="why"></div>
+</section>
+<section id="ia"><h2>02　信息架构 · 功能放在哪里</h2>
+<p>左侧保留五个常用工作区。教练可沿推荐流程前进，分析师也可直接进入地图或比赛。首次访问缺少研究对象时，只补选必要条件。</p>
+<b>L0　访问码 → 工作区</b><div class="tree">
+<div><b>总览</b><span>样本范围、最多三项发现、地图预览、近期表现</span></div>
+<div><b>侦察</b><span>战队、对手、选手、阵容和经济。切换研究对象即可自查。</span></div>
+<div><b>战术分析</b><span>热力图、技能、Operator 资料。地图和列表使用相同筛选条件。</span></div>
+<div><b>比赛中心</b><span>历史比赛、回放、关键事件、VOD。缺失录像索引时只列视频。</span></div>
+<div><b>教练工作区</b><span>设备端 本机笔记 与获准的服务端报告分开显示。</span></div>
+<div style="border-style:dashed"><b>策略模拟 · 预留</b><span>仅在 Phase 7 确定有可供该用户使用的功能后显示。历史对比保留在 侦察。</span></div>
+</div>
+<div class="table"><table><tr><th>层级</th><th>示例路径</th><th>展示规则</th></tr>
+<tr><td>L1 工作区</td><td>战术分析</td><td>侧栏高亮当前工作区</td></tr>
+<tr><td>L2 子页</td><td>Utility Analysis</td><td>展开当前组，兼容原 #tactical/utility-analysis 链接</td></tr>
+<tr><td>L3 操作</td><td>查看证据 → 打开回合</td><td>在侧栏抽屉核对样本，再跳转到回合</td></tr>
+<tr><td>L4 高级选项</td><td>显示原始点位、版本筛选、排除原因</td><td>放在当前页面的展开区，样本量和限制始终可见</td></tr>
+<tr><td>全局工具</td><td>战队选择、任务进度、通知、数据中心、设置</td><td>筛选和任务放顶部，低频工具放辅助菜单。管理入口按权限展示。</td></tr></table></div>
+</section>
+<section id="flow"><h2>03　用户流程 · 系统如何回应</h2>
+<div class="flow"><div class="node end">进入工作区</div><div class="arrow">↓</div><div class="choice">◇ 有可用的研究范围吗？</div><div class="grid"><div>↓ 有<div class="node">恢复本次会话的选择</div></div><div>↓ 无<div class="node">选战队、地图、攻防方和时段</div></div></div>
+<div class="arrow">↓</div><div class="node">核对来源和权限，加载样本。临时失败保留条件并允许重试。</div><div class="arrow">↓</div>
+<div class="choice">◇ 有足够证据支持这条发现吗？</div><div class="grid"><div>↓ 无<div class="node">解释缺口 → 修改范围后重新检查，或结束</div></div><div>↓ 有<div class="node">查看分子、分母与反例 → 打开回合</div></div></div>
+<div class="arrow">↓ 仅沿有证据的路径继续</div><div class="choice">◇ 该条证据可以进入哪个工作区？</div><div class="grid"><div>↓ 设备端限定<div class="node">本机笔记 查阅，保留来源限制</div></div><div>↓ 服务端允许<div class="node">查看同版本 赛前简报，外部 AI 默认关闭</div></div></div>
+<div class="arrow">↓</div><div class="node end">复述一条发现、依据及其局限</div></div>
+</section>
+<section id="tasks"><h2>04　任务表 · 给前后端共同核对</h2><p>展开查看每个任务的起点、操作、系统反馈和异常出口。表内编号只用于走查。</p><div id="tasklist"></div></section>
+<section id="state"><h2>05　交互状态与交接</h2><div class="table"><table>
+<tr><th>状态</th><th>界面行为</th><th>需要核对的数据</th></tr>
+<tr><td>默认 / 未选</td><td>只显示 选择战队 入口，深链接保留目标页面</td><td>有效会话、当前范围</td></tr>
+<tr><td>悬停 / 键盘焦点</td><td>同样可见的高亮和文字提示，Enter 操作，Esc 关闭详情并归还焦点</td><td>无额外请求</td></tr>
+<tr><td>加载 / 切换中</td><td>明确处理步骤，阻止重复提交，迟到的旧结果不能覆盖新范围</td><td>scopeId、任务 ID、处理位置、状态</td></tr>
+<tr><td>部分可用</td><td>只有人物坐标时标为 释放位置；缺少坐标时仅显示事件列表</td><td>坐标所属对象、时间精度、地图校准、位置来源</td></tr>
+<tr><td>样本不足 / 零次</td><td>未知用破折号并解释。只有可观测且分母有效时才能显示 0/N</td><td>有效回合、观察覆盖、排除原因、独立系列赛数</td></tr>
+<tr><td>权限限制</td><td>解释可用去向。禁止将受限数据传出设备，打印、导出和 AI 单独判断</td><td>来源、受众、外发及导出权限</td></tr>
+<tr><td>失败 / 过期</td><td>临时失败可重试，失效证据关闭详情并重新选择。付费操作不自动重试</td><td>失效原因、可重试标志、等待时间</td></tr>
+<tr><td>返回 / 完成</td><td>恢复原卡片、滚动、筛选、焦点。改变范围后清空旧选中项</td><td>同一会话中的范围与证据引用</td></tr></table></div>
+<div class="grid"><div class="box"><h3>前端 · Celeste</h3>先打通 总览 → 证据 → 回合 → 返回。测试两次操作到回合、键盘返回和窄屏重排。再接入 本机笔记 或 赛前简报。</div><div class="box"><h3>数据与后端 · 队友</h3>核对释放位置和最终落点是否分别有证据、同回合能否去重、回合引用能否定位。提供 Phase 7 精简后可展示的输出清单。</div></div>
+<p><b>共同验收建议</b>　样本准备好后，让首次使用者在 60 秒内说出一项发现、分母和限制。记录操作数与误解点。关闭 AI、移除坐标后再试一次。这些是待验证的目标。</p>
+</section>
+<footer>2026-12-16 · 基于 Product Review 01、02 及 <a href="https://github.com/ShuaiLn/Valorant-Cloud9-x-JetBrains/blob/4655211ecc2989793a80e7792cd8ff1ada796f36/frontend/src/Shell.tsx">main / Shell.tsx</a> 的讨论稿。五组导航为拟议调整。A 经典黑红、B 极简专业、C 赛博科技均保留。未更改代码或发布状态。</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let n=0,mode='',wide=false,own=false,round=0;
+function reset(){mode=el('mode').value;wide=false;own=false;round=0;go(0)}
+function go(k){
+n=k;
+const server=mode==='report',list=mode==='list'||server,who=own?'Cloud9':'Sentinels',range=wide?'近 90 天':'近 30 天';
+const btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+a+'">'+t+'</button>',next=(t,k)=>btn(t,'go('+k+')','dark'),actions=(...b)=>'<div class="actions">'+b.join('')+'</div>';
+let title,body,note,step;
+const claim=server?'防守回合获胜比例':'Cypher 技能释放回合占比',doCheck=mode==='few'&&!wide?7:mode==='fail'?8:2;
+const fact=server?'20 个有效防守回合中赢下 12 个。':'20 个有效防守回合中，12 个回合记录到至少一次 Cypher 技能释放。';
+const limit=server?'仅有回合结果，无位置数据。':list?'无坐标，仅显示事件。':'仅显示施放时的角色位置，最终落点未知。';
+let sample='<small>'+who+' · Ascent · 防守方 · '+range+'</small>';
+if(k===0){step=0;title='访问码';body='<h3>欢迎进入赛前侦察</h3><p>模拟登录 · 无需输入凭证</p>'+actions(next('开始演示 →',1));note='真实登录由现有系统处理。这里模拟已获准的教练会话，不收集任何凭证。'}
+if(k===1){step=1;title='战队选择';body='<h3>选择研究范围</h3><label>研究对象<select id="who"><option>Sentinels · 对手</option><option '+(own?'selected':'')+'>Cloud9 · 己方</option></select></label><label>地图与阵营<b>Ascent · 防守方</b></label><label>时段<b>'+range+'</b></label>'+actions(btn('应用选择 →',"own=!!el('who').selectedIndex;go("+doCheck+")",'dark'));note='为方便对照，线框固定地图和攻防方，可切换对手或己方。两队共用演示数据，真实产品会分别加载。'}
+if(k===2){step=2;title='总览';body=sample+'<div class="grid"><div class="box"><b>01　'+claim+'</b><div class="big">60%</div><p>'+fact+'</p><small>3 场系列赛 · 排除 2 个回合</small>'+actions(next('查看证据 →',3),nextLight('调整范围',1))+'</div><div class="box"><b>'+(list?'回合记录':'释放位置 · 示意图')+'</b>'+(list?'<p>R04 · R07 · R12</p>':'<svg viewBox="0 0 300 95" width="100%" height="100" aria-label="选手位置示意"><path d="M5 6h95v25h95V6h100v83h-80V65H95v24H5Z" fill="#eee" stroke="#999"/><g fill="#333"><circle cx="50" cy="42" r="5"/><circle cx="63" cy="49" r="5"/><circle cx="79" cy="35" r="5"/></g><text x="157" y="53" font-size="12">3 个示例</text></svg>')+'<p>'+limit+'</p></div></div>';note='一个问题只展示一条有依据的发现。22 个候选回合中排除 2 个，剩余 20 个作为分母。没有地图坐标仍可核对事件。'}
+if(k===3){step=3;title='总览 / 证据';body=sample+'<h3>'+claim+'</h3><p>'+fact+' 3 场系列赛 · 2 个回合因记录不完整被排除。</p><p>'+(server?'其余 8 个回合失利。':'共释放 18 次，同一回合多次释放只计 1 个回合。')+'</p>'+actions(btn('打开回合 04 →','round=4;go(4)','dark'),btn('查看反例 · R09','round=9;go(4)'),nextLight('返回总览',2));note='抽屉列出支持案例和反例。前端显示有效回合和总次数，不能把 18 次释放写成 18 个回合。'}
+if(k===4){step=3;title='比赛中心 / 回合复盘';body=sample+'<h3>系列赛 02 · 回合 0'+round+'</h3><div class="note">'+(server?(round===4?'防守方获胜':'防守方失利'):round===4?'00:08　第 1 次释放　·　00:26　第 2 次释放':'记录完整 · 未发现 Cypher 技能释放')+'</div><p>'+limit+'</p>'+actions(next('返回发现 →',5),nextLight('全部证据',3));note='从发现到回合共两次点击。反例也能打开。这里只展示回合摘要，不模拟没有依据的轨迹。'}
+if(k===5){step=4;title='总览 / 已核对样本';body=sample+'<h3>'+claim+'</h3><p>'+fact+' '+limit+'</p>'+actions(next(server?'打开简报 →':'打开本机笔记 →',6),nextLight('再次核对',3));note='复核后回到同一范围。根据证据权限显示可用入口，核对过样本也不代表存在因果关系。'}
+if(k===6){step=5;title=server?'教练工作区 / 赛前简报':'教练工作区 / 本机笔记';body=sample+'<h3>会前笔记</h3><p>'+fact+' '+limit+'</p><small>复盘示例 · 系列赛 02 / 回合 0'+round+' · '+(server?'获准查看的报告预览':'仅限本机 · 不可调用 AI 或导出')+'</small>'+actions(next('重新打开回合',4),btn('重新开始','reset()'));note='教练能复述结论、样本和限制，即可完成这次任务。示例不会保存笔记、上传数据或调用 AI。'}
+if(k===7){step=2;title='总览 / 样本不足';body=sample+'<h3>有效回合不足</h3><p>仅一场系列赛有可用记录，暂不展示重复规律。</p>'+actions(btn('扩大至 90 天 →','wide=true;go(2)','dark'),nextLight('调整范围',1));note='样本不足不显示 0%。扩大日期范围需要用户主动选择。'}
+if(k===8){step=2;title='总览 / 临时错误';body=sample+'<h3>样本加载失败</h3><p>当前选择已保留，暂无结果。</p>'+actions(next('重试 →',2),nextLight('调整范围',1));note='只有可重试的临时读取失败显示 重试。此处模拟重试成功。'}
+el('steps').innerHTML=['登录','选择范围','发现','验证','返回','备战'].map((s,i)=>'<span class="'+(i===step?'active':'')+'">0'+(i+1)+'　'+s+'</span>').join('');
+el('crumb').textContent=title;el('tag').textContent=(server?'服务端样本':'设备端样本')+' · AI 已关闭';el('screen').innerHTML=body;el('why').textContent=note;
+if(k>0)el("screen").querySelector(k===2?"button":"select,button").focus({preventScroll:true});
+}
+function nextLight(t,k){return '<button onclick="go('+k+')">'+t+'</button>'}
+el('mode').onchange=reset;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n===3)go(2)});reset();
+const tasks=[
+['进入工作区','使用已授权会话进入目标页','访问网站或深链接','有访问码或有效会话','登录|提交访问码|验证权限，不回显凭证|02;工作区|进入目标页|检查有效研究范围|T02 或 T03','无效码保留登录页。已经登录时跳过验证表单。'],
+['选择研究范围','明确研究对象与样本','选择战队','已登录','选择器|选对手或己方、地图、攻防方和日期|预览来源与可用性|02;选择器|应用选择|建立新范围，区分本机与服务端|03;总览|核对样本|显示有效数与排除原因|T03','取消保留旧范围。加载失败允许按原条件重试。'],
+['核对战术发现','追溯到原始回合','查看证据','有一条可查证的历史发现','总览|点击发现的证据按钮|同步抽屉和地图选中项|02;证据|打开支持回合或反例|定位到对应系列赛、地图和回合|03;比赛中心|返回发现|恢复原卡片和筛选|T05','无坐标保留事件列表。没有可查回合时说明限制，不提供空链接。'],
+['复盘一场比赛','从已知比赛出发查事件','比赛中心','已选比赛且有访问权限','历史列表|选择比赛和回合|加载对应时间窗口|02;回放|选择事件|显示已知状态和缺失范围|03;回放|查看对应录像或返回|仅在时标已核实时跳转视频|结束','无时标只打开视频列表。无回放只呈现授权摘要。'],
+['准备会前讨论','保留证据和适用范围','返回已核对的发现','有有效证据引用','发现|打开备战入口|检查当前证据可用去向|02 或 03;本机笔记|核对本机记录|保留设备边界|04;赛前简报|查看允许的简报|复用相同版本和引用|04;工作区|重新打开一条引用|定位原证据|结束','失效时重新选择。禁用 AI 不妨碍查阅，未授权导出不生成文件。'],
+['对比己方与对手','判断某种行为是否也在己方出现','侦察 → 对比','两个独立且口径可比的样本','侦察|选择双方与同一指标|分别解析两个样本|02;对比页|核对地图、版本和分母|显示双方独立计数、覆盖差异|03;对比页|打开任意一侧的证据|仅定位该队范围|T03','条件不可比时分开展示，省略差值。无需 Phase 7。']];
+el('tasklist').innerHTML=tasks.map(([name,obj,trigger,pre,rows,alt],i)=>'<details '+(i===2?'open':'')+'><summary>T0'+(i+1)+'　'+name+'</summary><p>目标　'+obj+'　｜　前提　'+pre+'　｜　触发　'+trigger+'</p><div class="table"><table><tr><th>步骤</th><th>页面</th><th>用户操作</th><th>系统反馈</th><th>下一步</th></tr>'+rows.split(';').map((r,j)=>'<tr><td>0'+(j+1)+'</td><td>'+r.split('|').join('</td><td>')+'</td></tr>').join('')+'</table></div><p>分支　'+alt+'</p></details>').join('');
+</script></html>
