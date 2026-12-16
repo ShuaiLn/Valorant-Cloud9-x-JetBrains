@@ -4,6 +4,10 @@ Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Las
 
 **Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
 
+> **Product review 01 · Updated 2026-12-15 (Pacific) · Draft for team review**  
+> [Product focus, users and usability targets](#product-review-01) · Based on `celeste-eureka` commit `bfd1268b`.  
+> Revision 5.0 was approved on 2026-12-13. The original milestones below are historical. See [PROGRESS.md](PROGRESS.md) for implementation status. This proposal changes no approvals or completed packages.
+
 ## Document control and review boundary
 
 **Approved 13 December 2026 Pacific.** Revision 5.0 and all nine amendments govern Phase 5. [Current operations](#phase-5-operations) and the [tracker](PROGRESS.md) supersede planning status labels. Preserve the audited review and all prior handoffs. Stop before Phase 6.
@@ -4986,6 +4990,44 @@ All scoped clauses below have force under A. Follow the shared chapter for ident
 ### Product and retained requirements · R41 / 19–83
 
 ## 1. Product objectives and audience
+
+<a id="product-review-01"></a>
+### Product focus and users · Review 01
+
+Help professional VALORANT and Game Changers coaching staff reduce manual video review before a match. Start with one question on one map, identify a recurring opponent or own-team tendency, and let the coach check the original rounds before choosing what to discuss with players.
+
+| User | Question | Useful outcome |
+|---|---|---|
+| Head coach | What deserves time in our next team meeting? | Up to three preparation priorities per map, each with a reason, a limitation and a link to the evidence. |
+| Analyst or assistant coach | Does the pattern persist across series, patches and roster changes? | A reproducible sample, supporting rounds and any counterexamples, with exclusions visible. |
+| Player | Which part of the review applies to my role? | A selected historical example with the relevant player, event and round context. |
+
+Judges follow the same coach workflow using an authorized, reproducible sample. Administrative setup stays outside that walkthrough.
+
+### The first scouting task
+
+1. **Discover.** Select an opponent or the team itself, a map, side and date range. Show the resolved sample. Start with a question about placeable utility or in-game Operator possession, whichever has stronger eligible evidence.
+2. **Verify.** Show the count of qualifying rounds over eligible rounds, the number of distinct series and relevant exclusions. Open the supporting event in context and inspect a counterexample when available. Preserve the selection on return.
+3. **Prepare.** Carry the verified finding and its limitations into the permitted review view. Use the on-device notebook for restricted history. Use the briefing only for eligible evidence under D2. A coach can finish this task with external AI disabled.
+
+For example, an analyst checking repeated Cypher casts on one map should see where the player stood at cast time. When placement evidence is missing, label that point as a cast and leave the final trap location unknown. Count repeated casts in one round once for round frequency. Show total casts separately.
+
+The same review can reveal whether the team's own habits recur across series. Keep historical comparisons available independently of Phase 7. Show hypothetical outcomes only when the applicable validation and permission checks pass.
+
+### Proposed usability checks for Phase 8D
+
+Use a prepared, authorized sample. Measure data preparation separately. These are proposed test targets to review with the team.
+
+| Task | Proposed measure |
+|---|---|
+| Identify a tendency | Within 60 seconds of the sample becoming ready, a first-time reviewer can state the finding, its denominator and one limitation. |
+| Check the evidence | Reach a supporting round in at most two actions from the finding and return without reselecting the map or team. |
+| Explain missing evidence | With cast-only data, the reviewer correctly identifies what the marker represents. With insufficient data, the view explains the gap and omits the unsupported claim. |
+| Prepare without AI | With generation disabled, the reviewer can locate a supported item for discussion and reopen its evidence in the permitted view. |
+
+Record task time, errors and assistance needed alongside E2E-66. Compare with manual review of the same question before claiming time savings.
+
+### Existing product scope
 
 This roadmap consolidates Revision 4.0, retained Revision 3.0 requirements, subsequent analytical expansions, serverless resource constraints and the latest owner-managed API credential requirements.
 
