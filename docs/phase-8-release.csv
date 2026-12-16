@@ -1,0 +1,48 @@
+task,package,version,domains,verdict,export,reason,fallback
+round,7B,prefix-1,all,WITHHELD,DENY,Independent review and domain validation absent,Labeled local study or round history
+buy,7C,prefix-1,all,WITHHELD,DENY,No qualified receipts or labels,Verified inventory only
+spend,7C,prefix-1,all,WITHHELD,DENY,Insufficient target variation,Observed balances
+recovery,7C,prefix-1,all,WITHHELD,DENY,Independent review and domain validation absent,Labeled local study or historical loss context
+map,7D,prefix-1,all,WITHHELD,DENY,Independent review and domain validation absent,Labeled local study or map results
+match,7D,prefix-1,all,WITHHELD,DENY,Frozen sample below 1000 outcomes,Dated series results
+composition,7D,prefix-1,all,WITHHELD,DENY,Insufficient lineup support,Verified lineup evidence
+site,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+timing,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+split,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+rotation,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+fake,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+retake,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+rush,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+defense,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+route,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+equipment,7I,prefix-1,all,WITHHELD,DENY,No validated operational label or intent,Historical rule matches when supported
+region-1,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+joint-1,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+direction-1,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+trajectory-1,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+region-3,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+joint-3,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+direction-3,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+trajectory-3,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+region-5,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+joint-5,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+direction-5,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+trajectory-5,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+region-10,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+joint-10,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+direction-10,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+trajectory-10,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+region-20,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+joint-20,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+direction-20,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+trajectory-20,7K,prefix-1,all,WITHHELD,DENY,Insufficient same-life support or geometry,Observed cells and gaps
+caster,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+ability,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+order,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+origin,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+landing,7L,prefix-1,all,WITHHELD,DENY,No verified terminal coordinates,Manual schematic only
+delay,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+coordination,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+no-use,7L,prefix-1,all,WITHHELD,DENY,No validated per-task clock and domain,Attributed observations or manual timing
+encounter,7P,prefix-1,all,WITHHELD,DENY,7P.C1 independent encounter validation absent,Censor combat
+terminal,7P,prefix-1,all,WITHHELD,DENY,7P.C1 independent terminal validation absent,Manual timing only

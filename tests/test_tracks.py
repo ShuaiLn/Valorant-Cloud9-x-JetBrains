@@ -127,7 +127,7 @@ def test_real_parity():
 
 
 def test_scoped_services():
-    uid, code = issue()
+    uid, code = issue(audience="participant")
     try:
         c = TestClient(app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin})
         assert c.post("auth/access-code", json={"code": code}).status_code == 200

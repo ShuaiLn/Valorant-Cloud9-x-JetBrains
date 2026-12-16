@@ -9,7 +9,7 @@ from benchmarks.phase3 import REQUEST
 
 
 def test_scoped_deaths():
-    uid, code = issue()
+    uid, code = issue(audience="participant")
     try:
         client = TestClient(
             app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin}

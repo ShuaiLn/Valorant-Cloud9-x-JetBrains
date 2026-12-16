@@ -168,6 +168,9 @@ def provider_version(m):
 
 
 def compute(job, m):
+    if job.get("source_version") == "scenario-1":
+        from .lab import compute as simulate
+        return simulate(job)
     if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):
         from .coach_work import compute as coach_compute
         return coach_compute(job)
@@ -205,6 +208,13 @@ def finish(job, value, m):
             VALUES(%s,%s,%s,%s,%s,%s)""",
             (job["id"], job["attempts"], m["cpu_s"], m["elapsed_s"], m["rss_bytes"], m["bytes"]),
         )
+        if job.get("source_version") == "scenario-1":
+            from .coach_work import active
+            if not active(db, job):
+                db.execute("""UPDATE private.jobs SET state='CANCELLED',token=NULL,lease=NULL,
+                            changed=clock_timestamp() WHERE id=%s""", (job["id"],))
+                resources.reconcile(db,job,None,m)
+                return True
         if value is None:
             advanced.record_retry(db, job, "Step unavailable")
         if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):

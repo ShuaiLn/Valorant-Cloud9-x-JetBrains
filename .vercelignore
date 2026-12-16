@@ -7,6 +7,14 @@
 !backend/credentials.py
 !backend/metrics.py
 !backend/app.py
+!backend/lab.py
+!backend/forecast.py
+!backend/simulation.py
+!backend/tactics.py
+!frontend/src/lab.css
+!frontend/src/phase7.ts
+!frontend/src/practice-data.ts
+!frontend/src/practice.css
 !backend/ai.py
 !backend/coach_work.py
 !backend/reports.py

@@ -14,6 +14,7 @@ from . import (
     dashboard,
     fusion,
     jobs,
+    lab,
     observations,
     profiles,
     providers,
@@ -26,7 +27,7 @@ from . import (
     updates,
     video,
 )
-from .config import engine, settings
+from .config import StarterDenied, engine, settings, starter_until
 from .metrics import audit, measurement
 from . import ai, reports, printing
 
@@ -76,11 +77,14 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 @app.middleware("http")
 async def boundary(request: Request, call_next):
     start, cpu = perf_counter(), process_time()
+    token = starter_until.set(0)
     try:
         response = await call_next(request)
     except Exception:  # noqa: BLE001 - Suppress private exception details at service boundaries.
         audit("failed")
         response = JSONResponse({"detail": "Service unavailable"}, 503)
+    finally:
+        starter_until.reset(token)
     if not settings.local and response.status_code < 400 and request.url.path != "/api/v1/health":
         response.headers["Server-Timing"] = (
             f"app;dur={(perf_counter() - start) * 1000:.3f}, "
@@ -89,6 +93,11 @@ async def boundary(request: Request, call_next):
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
+
+
+@app.exception_handler(StarterDenied)
+async def restricted(request, exc):
+    return JSONResponse({"detail": "Source unavailable"}, 403)
 
 
 @app.exception_handler(RequestValidationError)
@@ -104,12 +113,16 @@ def health():
 
 if settings.local:
     from .history import router
+    from . import practice
+
+    app.include_router(practice.router, prefix="/api/v1")
 
     app.include_router(router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 elif not settings.production:
     from .preview_metrics import router
 
     app.include_router(router, prefix="/api/v1")
+app.include_router(lab.router, prefix="/api/v1")
 app.include_router(cache.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(fusion.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(providers.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])

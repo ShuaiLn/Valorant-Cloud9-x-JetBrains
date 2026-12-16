@@ -138,7 +138,7 @@ def test_partial_conflict_and_denied(monkeypatch):
 
 
 def test_real_quality_links_and_isolation(monkeypatch):
-    users = [issue() for _ in range(2)]
+    users = [issue(audience="participant") for _ in range(2)]
     c, other = [
         TestClient(app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin})
         for _ in users

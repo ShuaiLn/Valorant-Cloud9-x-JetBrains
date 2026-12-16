@@ -1,6 +1,6 @@
 # Environment-aware worker rollout
 
-The repository contains schema 017, the FastAPI changes and a replacement for the existing `phase0-dispatch` Edge Function. Only loopback PostgreSQL has been upgraded. On 2026-12-15 the authorized Supabase project reported 016, 37 jobs, no pending jobs, no outstanding relay tickets, no reserved or sent AI requests and one active minute schedule owned by postgres. Recheck these counts before changing anything. The shared database and relay affect both environments. Coordinate a maintenance window and obtain Production approval before cutover. No change to the approved plan, access policy or generation authority.
+**Hosted state · 2026-12-15.** Production and protected Preview use schema 017 and `phase0-dispatch` v5. Both routes are enabled. The owner pushed main at `4655211`. The migration retained all 37 original jobs and one minute schedule. See [BM-2D-003](../BENCHMARKS.md) and [remaining sender configuration](../KNOWN_ISSUES.md). The setup and installation steps below describe the original 016 cutover. Skip them on this project. Use the recovery procedure below for an affected route. Keep generation disabled.
 
 ## Routing contract
 

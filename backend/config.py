@@ -1,6 +1,7 @@
 import logging
 import os
 import re
+from contextvars import ContextVar
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -193,6 +194,19 @@ def training_permitted(source, revision, purpose):
     )
 
 
+class StarterDenied(PermissionError):
+    """The local source is unavailable to this request."""
+
+
+# Offline readers have no HTTP audience. Web requests begin denied and the
+# authenticated dependency narrows the grant to the current request only.
+starter_until = ContextVar("starter_until", default=None)
+
+
 def require_starter():
-    if not (settings.local and POLICY["starter"][0] and grid_active(datetime.now(UTC).timestamp())):
-        raise PermissionError("Historical source disabled")
+    now = datetime.now(UTC).timestamp()
+    until = starter_until.get()
+    if not (settings.local and POLICY["starter"][0] and grid_active(now)) or (
+        until is not None and now >= until
+    ):
+        raise StarterDenied("Historical source disabled")

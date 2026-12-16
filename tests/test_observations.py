@@ -155,7 +155,7 @@ def test_real_resume_and_legacy(tmp_path):
 
 
 def test_real_scoped_pages_and_denial():
-    users = [issue() for _ in range(2)]
+    users = [issue(audience="participant") for _ in range(2)]
     client, other = [
         TestClient(app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin})
         for _ in users

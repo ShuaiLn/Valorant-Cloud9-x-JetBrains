@@ -14,7 +14,7 @@
   "database/worker_hosted.sql": "d14399ec43c9caf9a6880bdb9e86dd93c34d4b82774aae9bd8b2a8e30185543f",
   "database/worker_install.psql": "965c14a7a4b7ab7d37b43bafcb98c538e3e89a1df1200b8277185908d1476bce",
   "database/worker_roles.sql": "c58c4f402d7040a4c34a790f1cbba3c92fed81a74a47ef5bc9c79c728fd743c3",
-  "docs/worker-routing.md": "a046faf9eca2d3d93d38d11ec4be562e213c94388a77573aa56ab349019f6729",
+  "docs/worker-routing.md": "f00eafe627b74f8185f25a7298f58979e4a2a884fc89603a1cd8a5b13616f0eb",
   "scripts/preview.py": "0cf07e9127cc21e33c8497bde09bd2b1a6fc099af9fbbdbcf9a15a124ccffd33",
   "scripts/revision.py": "28e580361479788238694cdc0eff444de1b01dde7a39f66c35c35bce05e98127",
   "scripts/worker_login.py": "69588775ea7a9e5313851ef724dc29d4ec4357814fc0f4631f37817aa560c83d",

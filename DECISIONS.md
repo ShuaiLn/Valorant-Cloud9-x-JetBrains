@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
+**Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -565,3 +565,97 @@ HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-
 ### ADR-079 Bind worker claims and delivery to the application environment
 
 Require an inherited restricted login and matching transaction context for each hosted queue. Intersect environment and existing owner policies at the database. Keep account limits shared under the original claim lock and serialize AI budget admission across policies. Sign separate relay and worker messages for a single authorized origin. Preserve existing local synchronization leases and bind each outbox entry and signature to one destination. See [rollout and recovery](docs/worker-routing.md).
+
+Hosted application of ADR-079 · 2026-12-15. Enable each route only after its scoped application passes authentication. Both live consumers inherited the existing grants, so direct login to the parent role was retired. Preserve the single minute schedule and recover forward with a compatible application and relay. Keep local sender activation separate from worker activation. The Production pricing approval passed validation while the administrator policy kept paid and automatic generation off.
+
+## Phase 7 operations
+
+2026-12-15T16:55:46-08:00 · Phase 7 authorized through 7P only. Start 7A and independent 7F. Verified 1B–1D, 2B, 2F, 5D and 6E dependencies, prior 443-member archive, schema 017 baseline and local training purpose. Group dependent implementation in graph order. Keep generation, synchronization, publication and Production disabled. Preserve the approved plan unchanged.
+
+### PHASE-7-LOCAL-001 · 2026-12-15T17:24:37-08:00
+
+### ADR-080 Keep local statistical diagnostics separate from the scenario worker
+
+Use the project grant, a pinned private cohort and authenticated numeric artifacts. The existing scopes store immutable manual versions under an environment-specific namespace without a search cursor. Retain the 017 job queue, fenced steps, account reservations and notification history. A 32-draw commit can be recovered by index. Avoid a second queue or browser database login. Realtime has no measured benefit under an approved subscription grant. Retain polling. Only explicit timing assumptions can run in the Lab until the graph, labels and model gates qualify. Preserve combat censoring. See the [Phase 7 report](docs/phase-7.md) and [work register](docs/phase-7.json).
+
+### PHASE-7-STUDY-002 · 2026-12-15T21:40:14-08:00
+
+### ADR-081 Separate directory, event and utility holdouts
+
+Reuse the pinned directory without downloading a stream for every map. Share normalized event components and preserve a time gap between the three folds. Keep technical model selection on training and development. The second ability study uses 36 previously uninspected utility streams and the original fitting partitions. Model diagnostics stay on the local workstation. The existing protected scenario worker can execute hypothetical charge reservations because their inputs and constraints are explicit. Never convert reservation readiness into a game forecast.
+
+See the [expanded study](docs/phase-7-study.md), [Phase 7 baseline](docs/phase-7.md) and [work register](docs/phase-7.json).
+
+### PHASE-7-GATES-003 · 2026-12-15T22:27:06-08:00
+
+HANDOFF-7A-001 · HANDOFF-7F-001 · See the [gate report](docs/phase-7-gates.md), [Phase 7 history](docs/phase-7.md) and [register](docs/phase-7.json).
+
+### ADR-082 Separate cohort acceptance from predictive release
+
+Accept the reproducible training infrastructure with date, source, missingness, duplicate and grant checks. Keep the two new diagnostic samples outside the frozen evaluations. The registered map adjustment failed subgroup calibration and the ordered utility method lost whole-chain accuracy. Preserve both findings without promotion. Use only linked, eligible final stages for landing estimates.
+
+### ADR-083 Close the optional delivery evaluation with polling
+
+The existing scoped revision feed and durable history passed disconnection, isolation, revocation and duplicate-claim checks. The measured local delay comparison cannot establish quota or hosted transport benefit. Do not activate private subscriptions. Retain the current fallback, session checks and one feed.
+
+### PHASE-7-CONTINUATIONS-004 · 2026-12-15T22:53:17-08:00
+
+See [local results and resumption criteria](docs/phase-7-continuations.md), [Phase 7 history](docs/phase-7.md) and the [register](docs/phase-7.json).
+
+### ADR-084 Bound new analysis by evidence
+
+Keep acceptance fixed at 7A and 7F. End experiments on an exhausted population, a failed bounded comparison or absent external evidence. Require material new support before resuming. Keep observed cast timing and local hypothetical edits separate. Count exact manual schedules without introducing game priors. Preserve the approved plan and previous denials.
+
+### PHASE-7-PRACTICAL-005 · 2026-12-16T00:10:05-08:00
+
+See [P7.1 acceptance and recovery](docs/phase-7-practical.md), [original record](docs/phase-7.md) and [package trace](docs/phase-7-trace.csv).
+
+### ADR-085 Practical research delivery under P7.1
+
+The owner approved targeted replacement of fourteen package deliverables and dependencies. Preserve original advanced requirements and the 7A and 7F decisions. Accept observed frequencies, deterministic scenarios and gated experimental estimates separately. Use only past-available model features, maintain original tests and deny unsupported predictions. Keep GRID local and transient reports off print and external paths. Negative feasibility counts only for 7P, never as successful predictive performance.
+
+HANDOFF-7B-001 · HANDOFF-7C-001 · HANDOFF-7D-001 · HANDOFF-7E-001 · HANDOFF-7G-001 · HANDOFF-7H-001 · HANDOFF-7I-001 · HANDOFF-7J-001 · HANDOFF-7K-001 · HANDOFF-7L-001 · HANDOFF-7M-001 · HANDOFF-7N-001 · HANDOFF-7O-001 · HANDOFF-7P-001
+
+## Phase 8 operations
+
+2026-12-16 Pacific · PHASE-8-INTEGRATION-001 · [Report](docs/phase-8.md) · [Register](docs/phase-8.json)
+
+HANDOFF-8A-001 · HANDOFF-8B-001 · HANDOFF-8C-001 · HANDOFF-8D-001 · HANDOFF-8E-001
+
+### ADR-086 · Keep owner instructions within budget and preserve history
+
+Preserve every historical handoff and original identifier in its authoritative record. Consolidate time-specific operating notes into the plan, provider and phase references. Validate the compact active contract separately from the 58-stage projection. Keep the 32,768-byte setting unchanged. The Phase 8 overlay identifies replacements against the owner-approved 521-member PHASE-7-PRACTICAL-005. Preserve the approved plan, five mutable live records and earlier archive bytes. Rewriting old packages would invalidate their verification.
+
+### ADR-087 · Separate device evaluation from server study access
+
+Use a request-scoped expiring participant grant and deny by default. A judge evaluates approved files on the device. Do not infer server rights from a successful access-code login or a visible route. Clip study lifetime at the earliest cutoff, compare device identity in memory and preserve legitimate local study links. A shared server history grant would widen the permitted audience. BM-8A-001, BM-8B-001 and BM-8E-001.
+
+### ADR-088 · Keep evidence and release decisions independent
+
+Apply ADR-084 and ADR-085 unchanged. A measured local subset cannot fill a missing monthly hosted cell. A scoring fixture cannot supply independent human outcomes. Preserve the 8C and 8D holds, withheld registry, separately verified rollback and original advanced objectives. No additional deployment under this authorization. Resume only the affected verification on material new evidence. BM-8C-001 and BM-8D-001.
+
+## Phase 8 acceptance under P8.1
+
+2026-12-16T14:56:24-08:00 to 2026-12-16T15:09:07-08:00 PHASE-8-ACCEPTANCE-002
+
+[Acceptance and health](docs/phase-8-acceptance.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+HANDOFF-8C-002 / HANDOFF-8D-002 / HANDOFF-8G-001 / HANDOFF-8F-001
+
+### ADR-089 · Use P8.1 for measurement and numerical acceptance
+
+The owner approved PHASE-8-INTEGRATION-001 and the targeted amendment. Supersede only the 8C and 8D package holds in ADR-088. Preserve the original W8 requirements and prior transitions. Accept BM-8C-002 on measured subsets, resource and application counters. Full monthly capacity remains unknown. Accept BM-8D-002 on numerical reproduction and evidence trace. Preserve 8D.C1 as optional research and the impact veto. Repeating the measurements or synthesizing a study would supply no missing independent evidence.
+
+### ADR-090 · Record the negative release decision and retain the access gate
+
+BM-8G-001 accepts the verified withholding matrix, including the independent combat and terminal vetoes. No forecast, artifact, export, generalization or paid generation authorized. BM-8F-001 accepts the internal rollback evidence only. The protected endpoint requires platform access, so 8F remains blocked on O2. Weakening protection or redeploying the same topology would not verify independent access. Preserve the rehearsal and the separate final URL gate.
+
+## Phase 8 completion
+
+2026-12-16T15:28:12-08:00 to 2026-12-16T15:30:50-08:00 / PHASE-8-FINAL-003 / HANDOFF-8F-002
+
+[Final acceptance](docs/phase-8-completion.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+### ADR-091 · Accept the protected 8F rehearsal and defer independent access
+
+The owner approved PHASE-8-ACCEPTANCE-002 and amended P8.1 for 8F only. Supersede the 8F hold in ADR-090. Accept BM-8F-002 on the existing internal rehearsal, migration, rollback, security and recovery evidence. Repeating a protected deployment cannot prove judge access. Keep ISSUE-008, VERIFY-037, E2E-67 and O2 for the actual release target. Preserve protection, all forecast restrictions and the six earlier acceptances. No release or Phase 9 authorization.

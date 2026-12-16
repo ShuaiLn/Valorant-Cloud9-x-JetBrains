@@ -2,302 +2,134 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
+**Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
 
-**Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
+## Authority and scope
 
-## Revision 5.0 operating instructions
+Use [Revision 5.0](MASTER_PLAN.md#authority), the [P7.1 amendment](MASTER_PLAN.md#p71-practical-amendment) and current [progress](PROGRESS.md). Read [Phase 8 operations](#phase-8-operations) for this authorization. Earlier status, next-action and permission statements in archived material apply only to their own checkpoints.
 
-Retain the session procedure and permanent rules below. Read the current [handoff](PROGRESS.md), [authority and graph](MASTER_PLAN.md#authority), [decisions](DECISIONS.md), [issues](KNOWN_ISSUES.md) and [benchmarks](BENCHMARKS.md). Use [package cards](MASTER_PLAN.md#work), [matrix](docs/revision-5-trace.csv), [changes](docs/revision-5-changes.md) and [audit](docs/revision-5-audit.md). New owner IDs use REQ-VISION group and item numbers. Retain historical REQ, ADR, VERIFY, ISSUE, BM and E2E identifiers. Apply A2, S, I, O, E and W with the detailed original gates. Preserve 4H through 4G and use the Phase 5 dependency order. No extension belongs to a completed phase.
-
-Preserve 0A–0E, 1A–1F, 2A–2F and 3A–3E unchanged. Do not reopen, restart, rewrite or revalidate them for this revision. Handle a new compatibility gap or regression as a bounded future 4+ task with justification, evidence, regression and fallback. Keep the application, interfaces, database, test results and all historical handoffs intact. Existing review log next actions are historical.
-
-The default scripts.validate checks 78 stages and the frozen legacy projection. Run it with the approved SDK and separately verify the current inventory and counts. Use scripts.phase3_checkpoint only against an exact restored 3E tree under appropriate authorization. Its full entry point reads private settings and compares the archived six documents byte for byte. Do not run it on revised planning files or retrieve secrets for document review. Use the dual-revision checker from 4H onward. Never change the archive to fit a later plan.
-
-Use automatic authorized structured acquisition, feature-specific evidence, immutable independent samples, source permissions, the existing durable worker, transactional budgets and UI tokens. Keep hypothetical simulation offline and segregated. Deny unsupported estimates, external processing, exports and expired derivatives. Treat VERIFY-008 as partial. Preserve the spent synthetic allowance. Only permitted Phase 5 work and protected Preview verification are authorized. Never push main.
-
-## Review controls for future work
-
-Apply [C18–C26 and the nine review items](MASTER_PLAN.md#review) with E2E-59–67. Phase 5 only. Continue to separate Historical Completion from Current Health and block affected release on an unresolved required check. At 4I require the predictive feasibility and rights report. Verify local and permitted hosted behavior at each Phase 5 delivery. A summary cannot qualify a full replay. Preserve probability gates by task, separately verify adaptation and censor unmodeled combat. Deliver authorized HTML first. 6F is independent of Phase 7. Keep the six evidence types separate. External contact, real studies and release checks require suitable authorization. Preserve Preview protection. The final judge path must work without a hosting login or a developer workstation.
+- Keep all active requirements. Apply C01–C26, the nine [review items](MASTER_PLAN.md#review), A2, A3, S, T, U, P, V, D, I, O, E and W together with applicable inherited clauses. Resolve conflicts in the order in A. Read each [package card](MASTER_PLAN.md#work) with its detailed phase section, direct and inherited dependencies, management table, UI and acceptance tests.
+- Use the [trace matrix](docs/revision-5-trace.csv), [change report](docs/revision-5-changes.md) and [audit](docs/revision-5-audit.md) as indexes. Keep approved planning sources, review matrix and original package assignments immutable. Record implementation and approved changes in versioned overlays. Retain every historical REQ, ADR, VERIFY, ISSUE, BM, WP, E2E and handoff ID. Use REQ-VISION group and item numbers for new owner requirements.
+- Freeze 0A–0E, 1A–1F, 2A–2F and 3A–3E. Never restart, rewrite, reopen or revalidate those decisions. Keep the application, interfaces, database, tests and evidence intact. Isolate new compatibility failures in authorized 4+ work with justification, regression tests, evidence and fallback. Preserve every completed phase. Assign extensions to later work.
+- Use English for code, comments, interfaces, evidence, manuals, presentations and reports. Keep the established architecture, feature set and dependencies. Preserve behavior when refactoring. Shared local and hosted features must use equivalent controls and calculations for identical permitted inputs.
+- This application supports offline research and preparation. No live competitive assistant, game client connection, screen capture, automated media extraction, OCR, computer vision or live action advice. Keep hypothetical work offline and isolated from historical records.
 
 ## 4.2 Mandatory session-start procedure
 
-At the beginning of every development session, Codex must:
+1. Read this file, then the current summary, health, handoff and next action in [PROGRESS.md](PROGRESS.md).
+2. Review the active requirements, graph, gates and relevant sub-phase in [MASTER_PLAN.md](MASTER_PLAN.md). Read applicable [decisions](DECISIONS.md), open [issues](KNOWN_ISSUES.md) and relevant [benchmarks](BENCHMARKS.md), in that order.
+3. Inspect the workspace, Git state and relevant running processes. Reconcile the tracker with actual implementation, including untracked work. Preserve prior changes, unrelated processes and private environments. Do not reconstruct a working image from HEAD alone.
+4. Identify the next independently executable task. Continue from the latest verified checkpoint, checking changed inputs or missing evidence. Preserve earlier work across sessions. Confirm authorization, record start time, dependency evidence, scope and versioned inputs before implementation.
 
-1. Read `AGENTS.md`.
-2. Read the current summary and next action in `PROGRESS.md`.
-3. Review the active requirements and relevant sub-phase in `MASTER_PLAN.md`.
-4. Review applicable decisions in `DECISIONS.md`.
-5. Review open blockers and affected components in `KNOWN_ISSUES.md`.
-6. Review applicable performance baselines in `BENCHMARKS.md`.
-7. Inspect the current workspace and Git state when available.
-8. Reconcile recorded progress with actual implementation.
-9. Identify the next independently executable task.
-10. Continue from the latest verified development checkpoint.
+### Feasibility stop-loss
 
-A new conversation must never cause Codex to restart completed phases unnecessarily.
+Implement and integrate first. Reuse signed inputs, cached features, existing models, measurements, tests, scripts and verified checkpoints when versions, scope, permissions and assumptions match. Batch compatible verification. Use targeted checks while developing and comprehensive regression at mandatory acceptance boundaries. Do not repeat whole suites, context reconstruction, recovery checks, provider investigations or documentation merely because a session changed.
+
+Apply [the feasibility decision](DECISIONS.md#adr-084-bound-new-analysis-by-evidence) and [the resumption criteria](docs/phase-7-continuations.md). Stop a line of work when its eligible population is exhausted, a bounded comparison fails, or required access, coverage, independent evidence or capability is confirmed absent. Record the finding once with the attempted scope, evidence, limit, affected claims, fallback and material change needed to resume. Redirect effort to feasible tasks. Do not reduce thresholds, widen permissions, consume held-out labels or drop failed attempts. Repair actual bugs and retest affected paths. Keep every mandatory gate.
 
 ## 4.3 Permanent development instructions
 
-`AGENTS.md` will explicitly preserve the following rules.
+### Credentials and access
 
-### Project scope
+- Load provider credentials exclusively from backend environment variables. Use the shared backend credential where applicable. Never implement BYOK, API key fields or credential editing through administrator settings. Missing optional configuration disables only the dependent integration.
+- Never expose credentials, code values, session cookies, signed grants, bypass material or private settings through browser bundles, responses, database records, queues, errors, logs, tool output, screenshots, reports, exports or public files. Keep service and administrative URLs separate. Use ignored private configuration only through the established backend loaders. Do not retrieve secrets for document review.
+- Preserve access-code-only authentication for visitors and judges, independent administration, secure session and origin checks, least privilege and row-level security. Recheck owner, audience, purpose, revocation and expiry on reads, links, job steps, writes, retries, exports and cache hits. Keep personal settings, job history, costs and notifications isolated. Test cross-code denials and stale links.
+- Inspect tracked and proposed files, source history, deployment allowlist, compiled assets, source maps, requests, errors, database exposure, internal endpoints and export paths as applicable. Use sanitized counts and synthetic sentinels. Keep all private data, configuration, archives, captures, keys, models and reconstructable derivatives out of Git and deployment packages.
 
-- Maintain all active requirements.
-- Preserve local and hosted feature parity.
-- Keep application interfaces, code, comments and documentation in English.
-- Avoid unrequested feature removal.
-- Preserve earlier completed functionality during refactoring.
-- Follow the established architecture and implementation dependencies.
+### Sources, acquisition and retention
 
-### Credentials and security
-
-- Load third-party credentials exclusively from backend environment variables.
-- Never create API key entry fields.
-- Never implement BYOK.
-- Never expose provider credentials through browser code, database records, logs or public files.
-- Keep administrator controls independent of provider credential editing.
-- Disable only the affected integration when optional credentials are missing.
-- Preserve access-code-only authentication for visitors and judges.
-
-### Data acquisition
-
-- Automatically discover and acquire requested historical data.
-- Never require manual historical match preparation.
-- Check caches before downloading.
-- Never acquire the complete historical event collection during initialization.
-- Preserve streaming decompression.
-- Keep restricted cached data outside the repository.
-- Maintain automatic incremental synchronization.
+- Use [source policy](MASTER_PLAN.md#sources), [capability evidence](docs/phase-1.md), [provider scope](docs/providers.md) and the effective grant. Check source, interface, field, version, historical span, audience, purpose, location, precision, quota, expiry and lineage independently. Intersect permissions across all inputs and derivatives. Unknown permission disables the affected operation. Do not assume public availability permits training, cloud storage, AI, exports or redistribution.
+- Automatically discover and acquire requested history. Never require manual match preparation or fetch the entire event collection on initialization. Check caches first. Use content pins, locks, bounded structured downloads, streaming decompression, incremental synchronization and the existing shared extraction. Distinguish integrity decoding from measured analytical passes. Keep restricted caches, GRID outputs, directory labels and lazy rosters outside the repository on D:. Avoid permanent uncompressed copies. Preserve original decoder parity and independent reference calculations.
+- Retain documented ordinary access only. No scraping, special GRID application or undocumented interface. Recheck fields and limits only when access or evidence changes. Respect quota guards and scheduled-refresh exclusions. Keep File Download unavailable without entitlement. Directory and delayed state samples, Loopfeed tests and roster matches do not establish event coverage. Use publisher-provided offsets alone for video chapters. Keep VERIFY-008 partial. Do not infer offsets from seeking or fixtures.
+- Preserve signed, idempotent, audience-checked transfers and the existing compact VCT allowlist. At most 12 series and 16 KiB per sync batch, re-derived on receipt, seven-day cache with early invalidation. No expansion to private data, prompts, models or reports. Keep automatic local sync disabled. Preserve independent outboxes and route credentials. A stale sender or missing signature needs explicit configuration work before verification.
+- Invalidate dependent observations, summaries, indexes, artifacts, explanations, saved references, exports and cached results on changes, expiry or withdrawal. Enforce the earliest cutoff at use and on restoration. Follow the purge and retention rules for private storage and backups. Never revive an expired result from an older release.
 
 ### Analytical integrity
 
-- Calculate numerical results through deterministic backend algorithms.
-- Never fabricate missing statistics, observations, probabilities or player ratings.
-- Preserve actual historical identities and dates.
-- Preserve independent team samples.
-- Preserve source evidence and uncertainty.
-- Never silently replace Latest Actual matches with older complete matches.
-- Never claim unsupported movement paths or definitive death causes.
+- Compute numerical results deterministically in the shared backend or expressly approved device implementation. Never fabricate statistics, observations, probabilities, ratings, placements or missing evidence. Keep actual historical identities and dates, per-field provenance, clocks, precision, uncertainty and exclusions. Preserve differences between unknown, absent, blocked, conflicting, failed, partial, untested and verified zero.
+- Team Explorer owns selection. Freeze independent team samples, filters, inclusion order and child scopes. Keep Latest Actual results visible even when incomplete. Never silently substitute older complete matches. Split independent team evidence from direct encounters. Preserve raw patch observations separately from comparability. Invalidate stale views and links on scope changes. Keep the isolated 500-unit benchmark outside operational samples.
+- Preserve eligibility, matched denominators, support, weighting, intervals, alternative explanations and counterexamples. Treat series as clusters. Distinguish event order, possession, selection, attributed use and impact. Strict matching and exploratory associations are separate. Wider comparison tiers require independent evaluation. Never imply intent, an unsupported path, definitive death cause or causal effect.
+- Keep observed, reconstructed, associated, estimated, hypothetical and generated material visibly distinct. Gate probabilities by task and domain. Verify adaptation independently. Censor unmodeled combat. Show historical alternatives or clear abstention where evidence fails. Never use generated text as numerical evidence or publish an ineligible session.
 
-### Infrastructure
+### Worker, budget and reliability
 
-- Preserve Vercel Hobby and Supabase Free compatibility.
-- Account for monthly Active CPU.
-- Preserve durable PostgreSQL jobs.
-- Preserve checkpoint recovery.
-- Preserve authenticated dispatch and notifications.
-- Never introduce additional hosting providers or purchases without owner authorization.
-- Never deploy production without explicit owner authorization.
+- Retain the Python/FastAPI engine, typed interfaces, React/TypeScript/Vite, shared UI tokens and charts, PostgreSQL durable jobs, local scheduler, Supabase Free queue and Vercel Hobby. Preserve wire fields, units, signatures, schema compatibility and earlier clients. Use additive migrations and adapters. No alternative worker or new hosting provider.
+- Use immutable job inputs and policy digests, transactional reservations, fenced leases and authenticated dispatch. Recheck cancellation and permissions around each slice. Atomically commit output, checkpoint, counters, reconciled holds and terminal notification. Reject stale commits, replay and duplicate work. Recover from the last committed boundary after interruption, process only missing steps and retain eligible results after cancellation. Count repeated decoding and never rebill.
+- Preserve the original [operating limits](MASTER_PLAN.md#operations), including checkpoints by 45 seconds, steps under 60 seconds, memory below 1 GB with pressure control at 850 MiB, heartbeat 15 seconds, lease 150 seconds, three attempts, two global jobs and one per code. Keep 90-second dispatch and 75-second HTTP timeout. Stop earlier on pressure. Bound work by measured time, bytes, quotas and simulation counters.
+- Reuse only identical compatible products. Include source content, scope, filters, masks, clocks, method versions, rights, audience and relevant model, scenario, report and seed inputs in dependency keys. Exclude cosmetic settings. Preserve legacy signatures, cross-code policy checks, authenticated consolidated polling, original intervals and durable notifications. No private subscription activation.
+- Reserve CPU, storage, calls and quotas first. Apply the strictest current, authorized and measured limits. Pause or deny heavy work when constrained. Keep basic and eligible cached functionality. Preserve the 30% Active CPU reserve of 4,320 seconds from 14,400. Account once for existing use and outstanding holds. For each workload divide remaining nonnegative seconds by that size's measured mean uncached CPU, round down and enforce all non-CPU caps. Check actual allocations and billing windows before relying on historical estimates.
 
-### Development completion
+### UI, reporting and acceptance
 
-- Run applicable tests.
-- Verify acceptance criteria.
-- Update all six management files.
-- Record unfinished work accurately.
-- Preserve reproducible evidence.
-- Record the next development action.
-
+- Apply REQ-UI-015 through REQ-UI-020, R42 §14.4 and E2E-36 through E2E-40 on every service and view. Verify English display contracts, light and dark tokens, saved and system modes, first paint, responsive reflow, contrast, visible keyboard focus, reduced motion, text alternatives and evidence parity. Check denied and partial states. Appearance changes must add no requests, computation, jobs or charges and store only an allowed preference.
+- Deliver approved printable HTML before lightweight PDF. Keep ordinary displays, prediction and core coaching independent of the renderer. Recheck sources and grants at assembly and download. Deny unsupported sections and stale exports. Preserve citations, uncertainty, limitations and deterministic alternatives. No implicit generation from navigation, exports, themes or playback. What-If interpretation always requires explicit authorization and action.
+- Apply [A2 and A3](MASTER_PLAN.md#authority) and [E2E-01–67](MASTER_PLAN.md#acceptance) at the applicable stage. Require the row-specific checks, full Definition of Done, independent dated real-data comparisons, exceptional fixtures, negative tests, appropriate resource measurements, integration and recovery. Never substitute a fixture, archived build, summary transfer or local projection for a required real or hosted run.
+- Keep Unit Test, Integration Test, E2E Test, Real-data Validation, Model Validation and Coach Evaluation separate per build, role, feature and claim. Record PASS, FAIL, BLOCKED, NOT_RUN or justified NOT_APPLICABLE with evidence. Follow [V2](MASTER_PLAN.md#review-9) for the timed and independently scored protocol. Require suitable authorization and consent for outreach, real studies, sharing and release checks. No user impact claim without a study.
 
 ## Local verification
 
-Read [progress](PROGRESS.md), [master plan](MASTER_PLAN.md), [decisions](DECISIONS.md), [issues](KNOWN_ISSUES.md) and [benchmarks](BENCHMARKS.md) in order. Use D:\envs\env\Scripts\python.exe only after checking PyCharm's SDK. Run python -m scripts.validate with that interpreter. Never install globally. Keep PostgreSQL and caches on D: and npm dependencies in frontend. Use the README for command details. Authorization ends at Phase 5. Run the original checkpoint command only on its exact restoration. Earlier stop instructions and original source comparisons apply at their respective archived handoffs. Preserve earlier evidence when reopening work.
+Use the previously checked PyCharm SDK at D:\envs\env\Scripts\python.exe, Python 3.12.8. Check against the approved SDK record before use. Do not collect additional IDE evidence. Never install globally. Keep PostgreSQL, caches and temporary measurement data on D: and npm dependencies in frontend. Use [README](README.md) and the matching runbooks. Run pytest and Edge sequentially. Check ports before scripts.startup and include Windows launcher children in measurements.
 
-## Approved UI requirements
+Run python -B -m scripts.validate with that interpreter. Confirm the graph, unique inventory, dependencies and phase counts separately. The default checker covers 78 packages and the frozen 58-stage projection. Use --revision 4.2 only for the original schema. Use scripts.phase3_checkpoint only on the exact restored 3E tree under authorization for its private-setting and six-file checks. Never run it on revised documents or change an archive to fit a later plan. Later checkpoint-specific commands likewise belong to their exact trees.
 
-Follow REQ-UI-015 through REQ-UI-020, §14.4 and E2E-36 through E2E-40. Verify the assigned English display data with each delivered service and view. Test both themes, responsive layouts, contrast, keyboard access, evidence and resource parity as each view ships. The earlier stop at Phase 0 has been superseded. Never push main or deploy production.
+### Completion and recovery
+
+- Follow the [management contract](MASTER_PLAN.md#work) and [historical compatibility record](docs/phase-4-management.md). Verify dependency completion first. Track authorized transitions and prior blocked attempts. Count COMPLETED only, once per package, over 78 packages and ten phases. Pending and failed gates earn no credit. Use the regression and new-requirement procedure for mutable work. Verify reopening in disposable copies.
+- At each delivery review all six management files together, retaining an explicit no-change review where applicable. Preserve the approved master plan and use implementation overlays for status and evidence. Keep instructions current and concise. Record decisions and alternatives, issues with reproduction and resolution, benchmark scope and measurements. Update progress last. Include start and stop, objective, components, schema/API/environment effects, tests, evidence, limitations, dependencies, release holds, owner actions and next executable task.
+- Check ID integrity, assignments, transitions, checksums, trace rows, references, blockers, counts, security and matching handoff before promotion and again afterward. Preserve previous measurements and document corrections alongside them. At a safe stop persist versioned inputs, committed boundary, outstanding work, commands, methods, cursor, limitations and reproducible evidence. Keep private recovery checksums. No automatic promotion.
+- Keep Historical Completion separate from Current Health. For each affected capability record build, environment, grant, schema, configuration, dependencies, timestamp, expected and observed behavior, evidence, issue, impact, workaround, owner and retest trigger. Use HEALTHY only after current checks. Preserve DEGRADED, FAILED, BLOCKED, UNKNOWN and justified NOT_APPLICABLE. Propagate the worst required finding through consumers. Missing required evidence vetoes affected release. Isolate optional failures only with tested fallback. Link a successful retest on the target and regress affected consumers before clearing a failure.
+- Create exclusive source-only recovery archives from an explicit allowlist. Include the matching management transaction, including valid untracked inputs. Preserve every predecessor and sidecar. Verify SHA-256, CRCs, safe unique relative members, expected inventory and source bytes. Restore into a new empty private directory and compare every byte. Keep databases, backups, settings, provider reservations, quota ledgers, caches, signed study inputs and evidence captures separate. Use matching readers and policy versions. Recheck permissions before restored data becomes available.
+- Preserve the protected build for rollback. Drain jobs or resume at committed checkpoints. Restore compatible code, migrations, registry, roles and management evidence together. Verify isolation, continued eligible results and appearance before resuming.
 
 ## Review log
 
-0A opened. No exceptions.
+Use [the indexed handoffs](PROGRESS.md) for prior decisions and reproduction scope.
 
-HANDOFF-0A-001 · 0A reviewed. Run scripts.startup with both local ports free. Include Windows launcher children in resource measurements. See [decisions](DECISIONS.md) ADR-001, ADR-002, ADR-004, ADR-022, ADR-027 and [issues](KNOWN_ISSUES.md) VERIFY-001, VERIFY-020.
-
-HANDOFF-0B-001 · 0B reviewed. Use content-pinned files and locks. Keep all GRID outputs outside the project. Separate integrity decoding on download from measured analytical passes. See [decisions](DECISIONS.md) ADR-006, ADR-007, ADR-016 and [issues](KNOWN_ISSUES.md) VERIFY-003, VERIFY-004.
-
-HANDOFF-0C-001 · 0C reviewed. Keep independent extraction and original-decoder parity tests. Never publish ineligible sessions or inferred placement. See [decisions](DECISIONS.md) ADR-003, ADR-008, ADR-020 and [issues](KNOWN_ISSUES.md) VERIFY-003, VERIFY-004.
-
-HANDOFF-0D-001 · 0D reviewed. Run the preview procedures only against identified free development resources. Use the local D: code privately. Never label SQL stand-ins or input ZIP size as hosted results. See [decisions](DECISIONS.md) ADR-011, ADR-012, ADR-014, ADR-018, ADR-023 and [issues](KNOWN_ISSUES.md) ISSUE-001, VERIFY-009, VERIFY-011.
-
-HANDOFF-0E-001 · 0E reviewed. Reuse the archived measurements and run the preview suite only on identified development resources. Record missing data and usage separately. A local CPU projection cannot close either hosted gate. See [decisions](DECISIONS.md) ADR-008, ADR-013, ADR-014, ADR-016, ADR-028 and [issues](KNOWN_ISSUES.md) ISSUE-001, ISSUE-002, VERIFY-009, VERIFY-010, VERIFY-011.
-
-HANDOFF-0D-002 · 0D completed. Use the fixed Preview origin and explicit scripts.preview loader. Keep match_app separate from local admin URLs. Preserve the signed one-use relay, protected access and the existing production deployment. ADR-029 and BM-0D-002.
-
-HANDOFF-0E-002 · 0E reviewed. See [evidence](docs/hosted.md), [handoff](docs/phase-0-hosted.md), ADR-013, ADR-028, ADR-029, ADR-030 and ISSUE-002. Preserve local GRID and protected Preview evidence separately. Verify the five input hashes in docs/hosted.json before reusing the results. Keep the administrative URL in the ignored project file. Use explicit Preview commands only. Obtain dashboard totals without credentials or paid access. No production changes or Phase 1.
-
-HANDOFF-0E-003 · 0E and Phase 0 completed. Read [current progress](PROGRESS.md), [capacity](docs/account-capacity.md), ADR-030 and ADR-031. ISSUE-002 resolved. Reproduce the frozen assessment with benchmarks.account_capacity. Keep the dashboard periods separate and preserve the 30% CPU reserve. Recheck current allocations before relying on old projections. Original instructions still apply. Stop at Phase 0.
-
-HANDOFF-1A-001 · 1A COMPLETED · REQ-DATA-026, REQ-DATA-033, REQ-AI-009, REQ-UI-008, REQ-UI-019, REQ-UI-020. ADR-032, BM-1A-001. Blockers none. Run pytest and Edge sequentially. Keep restricted directory labels and lazy rosters on D:.
-
-HANDOFF-1B-001 · 1B COMPLETED · REQ-DATA-027, REQ-DATA-039, REQ-DATA-040, REQ-DATA-041, REQ-DATA-042, REQ-RESOURCE-007, REQ-SEC-015, REQ-DATA-071, REQ-UI-019, REQ-UI-020. ADR-033, BM-1B-001. Blockers none. Use [source capabilities](docs/phase-1.md). Do not enable an undocumented interface. Recheck available fields and limits when ordinary access is configured.
-
-HANDOFF-1C-001 · 1C COMPLETED · REQ-DATA-028, REQ-DATA-043, REQ-DATA-044, REQ-UI-019, REQ-UI-020. ADR-034, BM-1C-001. Blockers none. Treat comparable patch values and raw observations separately. Use source-linked evidence for eligibility.
-
-HANDOFF-1D-001 · 1D COMPLETED · REQ-CACHE-003, REQ-CACHE-001, REQ-CACHE-005, REQ-DATA-036, REQ-DATA-037, REQ-CACHE-006, REQ-CACHE-007, REQ-UI-019, REQ-UI-020. ADR-035, BM-1D-001. Blockers none. Preserve legacy signatures. Recheck both audience and source handling before using cross-code cache entries.
-
-HANDOFF-1E-001 · 1E COMPLETED · REQ-CACHE-004, REQ-CACHE-008, REQ-DATA-044, REQ-UI-019, REQ-UI-020. ADR-036, BM-1E-001. Blockers none. Follow [sync verification](docs/phase-1.md). Preserve the original protected build for rollback. No production push.
-
-HANDOFF-1F-001 · 1F COMPLETED · REQ-FILTER-004, REQ-FILTER-006, REQ-DATA-045, REQ-FILTER-007, REQ-FILTER-008, REQ-FILTER-009, REQ-DATA-046, REQ-FILTER-010, REQ-FILTER-012, REQ-UTILITY-005, REQ-FILTER-014, REQ-UI-019, REQ-UI-020. ADR-037, BM-1F-001. Blockers none. Stop at 1F. See [Phase 1 report](docs/phase-1-report.md), ADR-037 and [progress](PROGRESS.md). Keep Preview access restricted. Do not start Phase 2 until separately authorized.
-
-HANDOFF-2A-001 · 2A COMPLETED · REQ-SEC-006, REQ-SEC-016, REQ-SEC-017, REQ-UI-015, REQ-UI-016, REQ-UI-017, REQ-UI-018, REQ-UI-019, REQ-UI-020. ADR-038, BM-2A-001. Blockers none. Implement 2B backend credential isolation, RLS and safe availability. Read [Phase 2 verification](docs/phase-2.md).
-
-HANDOFF-2B-001 · 2B COMPLETED · REQ-CRED-001, REQ-SEC-007, REQ-CRED-005, REQ-CRED-008, REQ-CRED-009, REQ-CRED-010, REQ-SEC-015, REQ-CRED-011, REQ-DATA-071, REQ-SEC-018, REQ-UI-017, REQ-UI-019, REQ-UI-020. ADR-039, BM-2B-001. Blockers none. Implement 2C immutable advanced scopes and recoverable, fenced processing. Read [Phase 2 verification](docs/phase-2.md).
-
-HANDOFF-2C-001 · 2C COMPLETED · REQ-JOB-009, REQ-DEPLOY-007, REQ-JOB-012, REQ-DATA-062, REQ-JOB-013, REQ-JOB-014, REQ-DATA-063, REQ-DATA-064, REQ-RESOURCE-010, REQ-DATA-065, REQ-DATA-066, REQ-FILTER-014, REQ-UI-019, REQ-UI-020. ADR-040, BM-2C-001. Blockers none. Implement 2D signed dispatch, bounded continuation and independent recovery. Read [Phase 2 verification](docs/phase-2.md).
-
-HANDOFF-2D-001 · 2D COMPLETED · REQ-SEC-008, REQ-DATA-064, REQ-JOB-015, REQ-JOB-016, REQ-SEC-013, REQ-DEPLOY-008, REQ-JOB-018, REQ-JOB-019, REQ-UI-019, REQ-UI-020. ADR-041, BM-2D-001. Blockers none. Implement 2E transactional reservations, resource reconciliation and administration. Read [Phase 2 verification](docs/phase-2.md).
-
-HANDOFF-2E-001 · 2E COMPLETED · REQ-RESOURCE-004, REQ-RESOURCE-011, REQ-DATA-068, REQ-UI-019, REQ-UI-020. ADR-042, BM-2E-001. Blockers none. Implement 2F consolidated authenticated updates and durable notification history. Stop after final regression. Read [Phase 2 verification](docs/phase-2.md).
-
-HANDOFF-2F-001 · 2F COMPLETED · REQ-SEC-009, REQ-DATA-065, REQ-SEC-014, REQ-DATA-067, REQ-UI-016, REQ-UI-018, REQ-UI-019, REQ-UI-020. ADR-043, BM-2F-001. Blockers none. Stop at Phase 2F. No Phase 3 or production authorization. Await separate approval before 3A. Read [Phase 2 verification](docs/phase-2.md).
-
-Run scripts.verify_phase2 at this checkpoint. Preserve the [completion report](docs/phase-2-report.md), all earlier archives and the existing production deployment.
-
-HANDOFF-2F-002 - 2F provider supplement - ADR-044, BM-2F-002. [Verification and permissions](docs/providers.md). Run scripts.provider_checkpoint after scripts.verify_phase2. Preserve all private environments, earlier evidence and the one-use test reservation separately. Stop here. No further generation, Phase 3, push or release authorization.
-
-HANDOFF-3A-001 · 3A COMPLETED · ADR-045, BM-3A-001. Responsive application shell. Blockers none. Implement 3B Team Explorer and global selection.
-
-HANDOFF-3B-001 · 3B COMPLETED · ADR-046, BM-3B-001. Independent samples and reproducible map filters. Blockers none. Implement 3C weighted comparison and linked evidence.
-
-HANDOFF-3C-001 · 3C COMPLETED · ADR-047, BM-3C-001. Weighted coaching dashboard. Blockers none. Implement 3D Data Center and Analysis Manager.
-
-HANDOFF-3D-001 · 3D COMPLETED · ADR-048, BM-3D-001. Independent coverage and job controls. Blockers none. Implement 3E independent VOD discovery and playback, then verify the protected Preview.
-
-HANDOFF-3E-001 · 3E COMPLETED · ADR-049, BM-3E-001. Independent VOD discovery, playback and integrated regression. Blockers none. Read the [Phase 3 report](docs/phase-3-report.md). Verify the archive with scripts.phase3_checkpoint. Avoid repeat paid or quota-limited probes. Stop at Phase 3E. No Phase 4, generation, push or production change.
+- [Foundation and hosted evidence](docs/phase-0-hosted.md) · HANDOFF-0A-001 · HANDOFF-0B-001 · HANDOFF-0C-001 · HANDOFF-0D-001 · HANDOFF-0E-001 · HANDOFF-0D-002 · HANDOFF-0E-002 · HANDOFF-0E-003. Before reusing [hosted measurements](docs/hosted.md), verify the five input hashes in docs/hosted.json. Preserve distinct account periods and use [the frozen capacity assessment](docs/account-capacity.md) only at its stated scope.
+- [Data and scope](docs/phase-1-report.md) · HANDOFF-1A-001 · HANDOFF-1B-001 · HANDOFF-1C-001 · HANDOFF-1D-001 · HANDOFF-1E-001 · HANDOFF-1F-001.
+- [Security and jobs](docs/phase-2-report.md) · HANDOFF-2A-001 · HANDOFF-2B-001 · HANDOFF-2C-001 · HANDOFF-2D-001 · HANDOFF-2E-001 · HANDOFF-2F-001 · HANDOFF-2F-002. Preserve [verification order](docs/phase-2.md) and the separate provider supplement.
+- [Application and playback](docs/phase-3-report.md) · HANDOFF-3A-001 · HANDOFF-3B-001 · HANDOFF-3C-001 · HANDOFF-3D-001 · HANDOFF-3E-001.
 
 ## Phase 4 operations
 
-2026-12-13T15:47:14-08:00 · 4H IN_PROGRESS · Owner approved Revision 5.0, all nine amendments and Phase 4 only. 3E archive and approved review verified. Direct prerequisites 0E, 1F, 2F and 3A–3E accepted. Scope includes document compatibility, recovery and the release veto.
+Use the [implementation overlay](docs/phase-4.json) and [feasibility and rights report](docs/phase-4-feasibility.md) for T5. Keep 4I limits for that campaign, including no downloads, 12 memberships, 96 MiB additional writes, 120 CPU seconds and 300 elapsed seconds per invocation. Preserve earlier slice deadlines and the private cache budget. Separate the account gate from feature eligibility.
 
-HANDOFF-4H-001 · Use scripts.validate for the current 78-package inventory. Use --revision 4.2 for the original archive. Keep the review matrix immutable and update [the implementation overlay](docs/phase-4.json). Run scripts.health for affected scopes and scripts.recovery to verify the latest archive. See [instructions](docs/phase-4-management.md).
-
-HANDOFF-4I-001 · On this archive run scripts.verify_4i --scope eligibility for T5 and permitted O1. Keep the account check separate and withheld. No hosted GRID replay or training clearance. Next 4A and 4J can share one protected build after their common dependency is verified.
-
-2026-12-13T16:42:50-08:00 · 4A and 4J IN_PROGRESS. Dependencies verified. 4I ZIP b39ab08a81847bc8207cee44c1780b2c33ec892a04e5851eae9ba89e0f080b31. Preserve 4I budgets. Limit observation pages to 512 KiB, 100 events. Require independent holdouts and confirmed floors before overlays. Group compatible Preview checks.
-
-HANDOFF-4A-001 · Run scripts.verify_native on the restored tree. See [record](docs/phase-4-spatial.md). Finish the independently developed 4J verification.
-
-HANDOFF-4J-001 · Run scripts.verify_native on the restored tree. See [record](docs/phase-4-spatial.md). Verify recovery before 4B and 4K.
-
-2026-12-13T17:02:13-08:00 · 4B and 4K IN_PROGRESS. Prerequisites and recovery verified. Movement exposure and event ledgers. No unsupported calibration. Retain O1, 512 KiB windows and 4I budgets.
-
-HANDOFF-4B-001 · Run scripts.verify_tracks on the matching recovery tree. See [record](docs/phase-4-tracks.md). Verify independent 4K records before advancing.
-
-HANDOFF-4K-001 · Run scripts.verify_tracks on the matching recovery tree. See [record](docs/phase-4-tracks.md). Verify recovery before 4C and 4D.
-
-2026-12-13T17:20:22-08:00 · 4C and 4D IN_PROGRESS. Prerequisites and recovery verified. Ability and equipment projections. Retain field-specific uncertainty. Retain O1, 512 KiB windows and 4I budgets.
-
-HANDOFF-4C-001 · See [delivery and reproduction](docs/phase-4-profiles.md). Verify the independently tested 4D record.
-
-HANDOFF-4D-001 · See [delivery and reproduction](docs/phase-4-profiles.md). Verify recovery and start 4L.
-
-2026-12-13T21:05:51-08:00 · 4L IN_PROGRESS. Prior checkpoint and dependencies verified. Use direct lifecycle links and withhold unsupported impact. Preserve O1 and 4I budgets.
-
-HANDOFF-4L-001 · See [delivery and reproduction](docs/phase-4-lifecycle.md). Verify 4L recovery before starting 4E.
-
-2026-12-13T21:15:08-08:00 · 4E IN_PROGRESS. Prior checkpoint and dependencies verified. Bounded historical replay and hosted availability. Preserve O1 and 4I budgets.
-
-HANDOFF-4E-001 · See [delivery and reproduction](docs/phase-4-replay.md). Obtain a rights-cleared hosted ten-player series and verify full O1 parity before 4F.
-
-2026-12-13T21:59:54-08:00 · 4E resumed from verified archive 001. Owner authorized an on-device implementation subject to source permission. Original release veto retained pending measurement.
-
-HANDOFF-4E-002 · See [delivery and reproduction](docs/phase-4-device.md). Verify recovery and begin 4F.
-
-2026-12-13T22:10:57-08:00 · 4F IN_PROGRESS. Prior checkpoint and dependencies verified. Kill inspection, bounded signed evidence and historical participant lanes. Preserve O1 and 4I budgets.
-
-HANDOFF-4F-001 · See [delivery and reproduction](docs/phase-4-moments.md). Verify the 4F archive before 4G.
-
-2026-12-13T22:19:19-08:00 · 4G IN_PROGRESS. Prior checkpoint and dependencies verified. Death evidence, five-second trade checks and comparable independent series. Preserve O1 and 4I budgets.
-
-HANDOFF-4G-001 · See [delivery and reproduction](docs/phase-4-deaths.md). Stop after Phase 4. Phase 5 is outside this authorization.
+- [Spatial evidence](docs/phase-4-spatial.md) and [tracks](docs/phase-4-tracks.md) · HANDOFF-4H-001 · HANDOFF-4I-001 · HANDOFF-4A-001 · HANDOFF-4J-001 · HANDOFF-4B-001 · HANDOFF-4K-001. Bound observation pages to 512 KiB and 100 events. Preserve native coordinates, time gaps, life boundaries and uncalibrated fallback.
+- [Profiles](docs/phase-4-profiles.md) and [lifecycle](docs/phase-4-lifecycle.md) · HANDOFF-4C-001 · HANDOFF-4D-001 · HANDOFF-4L-001. Require direct links for attributed effects. Separate cast, deployment, landing, status and affected player.
+- [Replay](docs/phase-4-replay.md), [device evidence](docs/phase-4-device.md), [inspection](docs/phase-4-moments.md) and [death comparisons](docs/phase-4-deaths.md) · HANDOFF-4E-001 · HANDOFF-4E-002 · HANDOFF-4F-001 · HANDOFF-4G-001. Preserve both replay decisions. A summary or reference window cannot qualify full ten-player replay. Test clock offsets, interruptions, recovery and missing layers.
 
 ## Phase 5 operations
 
-2026-12-13T22:50:29-08:00 · Owner approved HANDOFF-4G-001 and Phase 5 only. This section supersedes earlier stops and permission holds for the two [confirmed GRID purposes](docs/phase-5-authorization.json). Authorized judges may download and process historical data directly on device for evaluation. Local predictive training is permitted within this project at its Phase 7 stages. No model execution in Phase 5. No public access, redistribution, commercial or post-hackathon use, new hosting, production, purchases, paid generation or push.
+The [confirmed GRID purposes](docs/phase-5-authorization.json) recorded 2026-12-13T22:50:29-08:00 cover direct judge-device evaluation and designated local project training. Preserve the pinned source, notices and separate validation, quality, feasibility and resource gates. No public access, redistribution, commercial or post-hackathon use, external processing, hosted raw records, hosted models or restricted exports. Stop on withdrawal, revocation, disqualification, termination or February 3, 2027 at 15:00 Pacific, whichever comes first.
 
-5A IN_PROGRESS · 0C, 1C, 4D and 4G accepted. Verified all 332 recovery members and sidecar before changes. Scope covers targeted access checks and evidence-backed round economy. Preserve separate validation, quality, feasibility and resource gates.
+Issue dedicated participant or judge codes through administrator access management. Generic and legacy visitor codes have no GRID workspace. Keep private directory rows, compact history and replay on the authorized device. Use the original source directly. Allow one AES-GCM encrypted series per code and origin for at most 24 hours, subject to earlier cutoffs. Reuse verified partitions. Honor revocation on open, restore and expiry.
 
-Issue dedicated judge or participant codes through administrator access management. Generic and legacy visitor codes have no GRID workspace. Use the authorized source directly, allow one encrypted series per code and origin and enforce the earliest cutoff. Reuse cached inputs and test affected consumers only. Do not repeat the Phase 4 suite.
+- [Economy](docs/phase-5-economy.md) and [comparison evidence](docs/phase-5-report.md) · HANDOFF-5A-001 · HANDOFF-5B-001 · HANDOFF-5C-001 · HANDOFF-5H-001 · HANDOFF-5I-001 · HANDOFF-5D-001 · HANDOFF-5E-001 · HANDOFF-5F-001 · HANDOFF-5G-001. Withhold unsupported buy categories. Distinguish observed balances, receipt evidence and hypothetical alternatives. Keep prior benchmark series disjoint.
+- [Supplement](docs/phase-5-supplement.md), [scope integration](docs/phase-5-integration.md) and [authentication checks](tests/test_production_auth.py) govern their respective changes. Keep S1–S4 and prior source images tied to their actual bytes.
+- Apply [heatmap](docs/heatmap-evidence.md), [geometry](docs/spatial-compatibility.md) and [density](docs/spatial-density.md) checks. Keep life stamps, reconstructed support and reported cells separate. Require independent historical controls, holdouts, units, floor and asset rights for registration. Recheck pinned image digests, signed geometry, revision and layout changes before expansion. Approximate art stays opt-in. Smoothing, clipping and approximate placement are display-only.
 
-HANDOFF-5A-001 · See [delivery and reproduction](docs/phase-5-economy.md). Verify the 5A archive and implement 5B buy strategy and recovery.
+## Phase 6 operations
 
-2026-12-13T23:11:03-08:00 · 5B IN_PROGRESS. Prior checkpoint and dependencies verified. WP-5B · Versioned buy classification, coordination, efficiency and loss-streak recovery. Reuse verified device partitions, withhold unsupported economic categories and check actual historical support. Preserve O1 and 4I budgets.
+[Coaching and export](docs/phase-6.md) · HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001. Preserve the separate 6F obligation. Keep PHASE-6-ACCEPTANCE-002 and its archived inputs. The synthetic allowance is spent and bounded live testing is closed. Use offline evidence only. Preserve disabled generation, historical AI and export denials and existing budget holds.
 
-2026-12-13T23:23:38-08:00 · Owner authorizes GitHub synchronization on development/phase-5 and grouped protected Vercel Preview verification through Phase 5. This supersedes earlier push restrictions for that branch only. Check staged bytes for credentials and restricted data. Preserve main, production, private recovery, quotas and the approved roadmap. No Phase 6. Starting remote main a4812d2 already contains 5A and the 5B start record.
+Follow the [schema 017 runbook](docs/worker-routing.md) and BM-2D-003. Keep logins, origins and one-use grants environment-specific, shared caps intact and local sources isolated. Preserve the existing Cron schedule, post-commit eligibility check, signed fixed-destination relay, protected access and NOLOGIN parent. Vault is for internal dispatch only. No reusable bypass in the queue. Skip initial provisioning and installation. Recover only the affected route. Use the explicit scripts.preview loader for authorized development checks on the fixed origin. Check [open configuration issues](KNOWN_ISSUES.md) before using any direct connection. Never change shared infrastructure for a rehearsal.
 
-HANDOFF-5B-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5C in the same measured build.
+## Phase 7 operations
 
-2026-12-13T23:52:44-08:00 · 5C IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5C work. Compare opening balances, earlier observed budgets and legal alternatives. Preserve O1 and 4I budgets.
+PHASE-7-PRACTICAL-005 is owner-approved. All sixteen packages are accepted under P7.1 including the original 7A and 7F decisions. See [practical acceptance](docs/phase-7-practical.md), [register](docs/phase-7.json), [trace](docs/phase-7-trace.csv), [history](docs/phase-7.md), [study](docs/phase-7-study.md) and [gates](docs/phase-7-gates.md). Use scripts.phase7_practical on that image only. Preserve the [advanced objectives](docs/phase-7-amendment.json) for future work.
 
-HANDOFF-5C-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5H in the same measured build.
+HANDOFF-7A-001 · HANDOFF-7F-001 · HANDOFF-7B-001 · HANDOFF-7C-001 · HANDOFF-7D-001 · HANDOFF-7E-001 · HANDOFF-7G-001 · HANDOFF-7H-001 · HANDOFF-7I-001 · HANDOFF-7J-001 · HANDOFF-7K-001 · HANDOFF-7L-001 · HANDOFF-7M-001 · HANDOFF-7N-001 · HANDOFF-7O-001 · HANDOFF-7P-001
 
-2026-12-13T23:52:50-08:00 · 5H IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5H work. Separate timed associations, strict decision matching, possession and attributed use. Preserve O1 and 4I budgets.
+Apply ADR-084 and ADR-085. Keep signed experiments local to authorized participants. Preserve both sealed event tests, the original T5 holdout and the 13 supplemental outcomes outside fitting. Keep past-only features, grouped temporal splits, uncertainty, orientation, paired order, missing-input abstention and model provenance. Private interpretation stays transient and screen-only. Recheck the session and the earlier of five minutes or grant expiry. Preserve Level 2 observed edges, schematic manual coverage and constrained timing only. No inferred landing, joint trajectory, causal swing, encounter or terminal win claim. Preserve the separate 7P.C1 veto, original per-task minima of 200 independent series and 1,000 observations, baseline, calibration and independent validation requirements. Practical acceptance confers no qualified predictive release.
 
-HANDOFF-5H-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5I in the same measured build.
+## Phase 8 operations
 
-2026-12-13T23:52:56-08:00 · 5I IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5I work. Inspect ordered actions, examples, contrasting rounds and subsequent ten-second windows. Preserve O1 and 4I budgets.
+Use the [owner-approved P8.1 amendment](docs/phase-8-acceptance.md) and [current register](docs/phase-8-amendment.json) over [W8](MASTER_PLAN.md#phase-8). Retain the [initial register](docs/phase-8.json) and [recovery procedure](docs/phase-8.md). Preserve ADR-084, all operating limits and the [Phase 5 grants](#phase-5-operations). The single protected Preview and rollback are closed. Preserve the protected predecessor. No new deployment, push, Production change, purchase, paid generation, provider probe, automatic sync, private configuration change, Phase 9 or new IDE evidence.
 
-HANDOFF-5I-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5D in the same measured build.
+Apply [O1](MASTER_PLAN.md#review-6) to authorized paired local and protected checks. Batch identical eligible inputs. Record build, digest, role, grant, route, viewport, theme, expected and observed values, exclusions, CPU, latency, bytes, memory, polling and failures. Accept the recorded 8C subset and 8D numerical audit. Retain 100 monthly complete uncached analyses per size as unverified. Preserve the 500 and 1,000 goals. No metric probes. Keep automatic incremental discovery within current grants and sender limits. Coach study optional and NOT_RUN. No recruitment or benefit claims. Preserve all 47 prediction holds.
 
-2026-12-13T23:53:02-08:00 · 5D IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5D work. Compare paired radar tables, map trends, agents, survival and attributed equipment outcomes. Preserve O1 and 4I budgets.
+8F accepted under [amended P8.1](docs/phase-8-completion.md) using protected rehearsal evidence only. ISSUE-008 and VERIFY-037 remain unverified. Require [O2](MASTER_PLAN.md#review-10) at final release, with free code-only access through judging without a platform login, bypass, workstation, local worker or special setup. No protection changes or new domains. Stop before Phase 9.
 
-HANDOFF-5D-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5E in the same measured build.
+Use scripts.phase8_final for PHASE-8-FINAL-003. Use scripts.phase8_recovery and scripts.phase8_checkpoint only on their respective owner-approved images PHASE-8-ACCEPTANCE-002 and PHASE-8-INTEGRATION-001.
 
-2026-12-13T23:53:07-08:00 · 5E IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5E work. Evaluate each selected team and its players against disjoint earlier series. Preserve O1 and 4I budgets.
-
-HANDOFF-5E-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5F in the same measured build.
-
-2026-12-13T23:53:12-08:00 · 5F IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5F work. Separate form, roster and style summaries from shared direct encounters. Preserve O1 and 4I budgets.
-
-HANDOFF-5F-001 · See [delivery and reproduction](docs/phase-5-report.md). Verify recovery and review 5G in the same measured build.
-
-2026-12-13T23:53:18-08:00 · 5G IN_PROGRESS. Prior checkpoint and dependencies verified. Open acceptance of the integrated 5G work. Compare map picks, player preferences, lineup outcomes and eligible same-roster alternatives. Preserve O1 and 4I budgets.
-
-HANDOFF-5G-001 · See [delivery and reproduction](docs/phase-5-report.md). Stop after Phase 5. Keep release holds and preserve the final archive.
-
-### HANDOFF-5G-001-S1 - Phase 5 supplement - 2026-12-14
-
-Use the [supplementary handoff](docs/phase-5-supplement.md) and run scripts.phase5_checkpoint for this tree. Keep the 5G archive and approved plan immutable. Preserve the private evidence scope and all release holds. Stop here.
-
-### HANDOFF-5G-001-S2 - Phase 5 integration supplement - 2026-12-14
-
-Use scripts.scope_checkpoint for this tree. Follow the [integration record](docs/phase-5-integration.md). Team Explorer owns selection. Only the authorized device may use private directory rows, compact history and replay. Keep the frozen 500-unit benchmark isolated. Preserve the one-series vault, the previous archives and all release holds. Stop here.
-
-### Production authentication maintenance · 2026-12-14
-
-Use the [targeted authentication checks](tests/test_production_auth.py) for this change. Keep the S2 checkpoint tied to its archived bytes. The owner handles GitHub pushes and Production deployments. Preserve Preview protection and all phase boundaries.
-
-### Heatmap and replay maintenance · 2026-12-14
-
-Use the [local heatmap and replay checks](docs/heatmap-evidence.md) on the authorized device or private cache. Keep original life stamps, reconstructed support, reported cells and visual smoothing distinct. Verify any future map registration against the historical evidence and rights requirements. Preserve prior checkpoints, release holds and the Phase 5 boundary. No push or deployment.
-
-### Historical map and replay maintenance · 2026-12-14
-
-Use the [geometry and replay checks](docs/spatial-compatibility.md) for local maintenance. Reuse the signed-off historical screens. Require independently reviewed historical controls, floor, units and asset rights before registering any player overlay. Keep the earlier checkpoints, consent and release holds. No Phase 6, push or deployment.
-
-### HANDOFF-5G-001-S3 · Historical overlays · 2026-12-14
-
-Use [the overlay checks](docs/spatial-compatibility.md) and `scripts.overlay_checkpoint` on S3. Keep approximate art opt-in and display-only. Recheck public image and geometry pins before expanding coverage. Retain earlier archives and the Phase 5 boundary. No push or deployment.
-
-### Historical overlay coverage and Gaussian density · 2026-12-15
-
-Use the [combined overlay and density checks](docs/spatial-density.md) for this tree. Keep S3 tied to its archived bytes. Check new screens against the pinned historical revision, signed catalog geometry, layout changes and image digests. Keep approximate placement opt-in and all smoothing and clipping display-only. Preserve private storage, the six evidence types, release holds and the Phase 5 boundary. No push or deployment.
-
-### PHASE-6-LOCAL-001 · 2026-12-15
-
-Owner accepted the spatial and Gaussian supplement at S4 and authorized local Phase 6 only. Use the [local implementation register](docs/phase-6.md) and scripts.coach_checkpoint. Keep approved master plans and historical completion frozen. No live provider tests, paid generation, GRID transfers, push, deployments or Phase 7. Keep all release holds.
-
-### PHASE-6-ACCEPTANCE-001 · 2026-12-15
-
-Owner approved S4 and LOCAL-001 and authorized bounded Phase 6 live testing and protected Preview. [Acceptance and recovery](docs/phase-6.md) supersede the local testing stop for this run. Use scripts.coach_checkpoint and offline benchmarks.coach_preview. The test is closed. No repeat spend, historical transfer or export, push, Production or Phase 7. Preserve prior archives, shared credentials and release holds.
-
-### PHASE-6-ACCEPTANCE-002 · 2026-12-15
-
-Phase 6 accepted. Stop here. Use [offline acceptance checks](docs/phase-6.md) and scripts.coach_checkpoint. Use only the shared backend credential. Preserve disabled generation, protected access, historical processing and export denials, release holds and approved plans. No push, Production deployment or Phase 7.
-
-HANDOFF-6A-001 · HANDOFF-6B-001 · HANDOFF-6C-001 · HANDOFF-6D-001 · HANDOFF-6E-001 · HANDOFF-6F-001
-
-### Environment-aware worker maintenance · 2026-12-15
-
-Use the [schema 017 runbook](docs/worker-routing.md) and scripts.validate. Keep database logins, origins and one-use grants environment-specific. Preserve shared caps, local-only sources and the archived Phase 6 inputs. The hosted migration and relay affect both environments. No hosted cutover, push, paid generation or Phase 7 is authorized by this maintenance record.
+HANDOFF-8A-001 · HANDOFF-8B-001 · HANDOFF-8C-001 · HANDOFF-8D-001 · HANDOFF-8E-001 · HANDOFF-8C-002 · HANDOFF-8D-002 · HANDOFF-8G-001 · HANDOFF-8F-001 · HANDOFF-8F-002

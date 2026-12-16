@@ -92,7 +92,7 @@ def test_lifecycle():
 
 
 def test_stages_scope():
-    uid, code = issue()
+    uid, code = issue(audience="participant")
     try:
         client = TestClient(
             app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin}

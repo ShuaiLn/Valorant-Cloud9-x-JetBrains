@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
+**Revision 5.0 · [P7.1 practical amendment](#p71-practical-amendment) | W7 scope approved | Prior header · Revision 5.0 | APPROVED Phase 5 | 43/78 (55.13%) | Last completed 5G | HANDOFF-5G-001 | 5G COMPLETED**
 
 ## Document control and review boundary
 
@@ -2439,26 +2439,26 @@ Administrator spending limits, model selection and emergency shutdown are operat
 
 <a id="phase-7"></a>
 
-## W7 · Phase 7 · Advanced analytics and simulation · PLANNED
+## W7 · Phase 7 · Practical analytics and simulation · P7.1
 
 | Package and objective | Priority | Direct dependencies | Inputs and method | Reuse, tasks and outputs | Specific check and evidence |
 |---|---|---|---|---|---|
 | **7A** Historical benchmark and training infrastructure | P1 | 1B, 1C, 1D, 5D, 6E | V • eligible source snapshots and cohorts | Local manifests, registry and cohort browser | Reproduce time cuts, permissions, deduplication and missing fields. Refresh T5 and register V1 task boundaries. Pending 7A |
-| **7B** Round Win Probability and Round Swing | P1 | 7A, 4E, 5A | V • pre-event and post-event prefixes | Validated timeline estimates and signed probability change records | Compare logistic and empirical baseline, withhold failed probabilities. Pending 7B |
-| **7C** Economy forecasting and purchase predictions | P1 | 5A, 5B, 5C, 7A | V • purchase categories and loss history | Conditional buy and recovery forecasts and ranking | Evaluate unseen teams, class imbalance and price drift. Pending 7C |
-| **7D** Team style, match forecasts and composition modeling | P1 | 5F, 5G, 7A | V U5 • rolling team and composition context | Style and outcome models, clusters and forecast cards | Test style stability, seasons, cold roster and gated probabilities. Pending 7D |
-| **7E** Advanced pattern detection and highlight ranking | P1 | 4G, 5E, 7B, 7C, 7D | U5 V • highlights and validated swing | Ranked event collections with timestamp evidence | Verify deterministic significance when model or VOD index absent. Pending 7E |
+| **7B** Round Win Probability and Round Swing | P1 | 7A, 4E, 5A | P7.1 • Frozen round model and paired event prefixes | Display pre/post estimates, signed percentage-point changes, replay and model note | Verify time masks, complete pairs, team direction, abstention and the outcome-only 76.48% note. See WP-7B |
+| **7C** Economy scenarios and purchase evidence | P1 | 5A, 5B, 5C, 7A | P7.1 • Versioned prices, receipts and credits | Compare affordable baskets, matched purchase counts, win/loss credit scenarios and experimental recovery | Verify price intervals, slots, charge units, streak cap, survival exception and no inference from possession. See WP-7C |
+| **7D** Historical team style and experimental map estimates | P1 | 5F, 5G, 7A | P7.1 • 807 eligible outcomes, team history and compositions | Compare map exposure, roster, lineup and recorded style with experimental map cards | Keep 13 additions outside fitting, withhold qualified match forecasts and report calibration gaps. See WP-7D |
+| **7E** Patterns and explained highlights | P1 | 4G, 5E, 7B, 7C, 7D | P7.1 • Observed actions and loadout changes | Rank events with optional estimated swing, stable ties and evidence links. Preserve observed fallback | Verify deterministic order, components, repetition counts and missing evidence. See WP-7E |
 | **7F** Optional secure Realtime enhancement | P1 | 2F, 2B, 6E | O • authorized notification revisions | Optional subscription evaluation, history reuse, comparison record | Demonstrate revocation, fallback and measured benefit before optional enablement. Pending 7F |
-| **7G** Historical scenario retrieval | P1 | 7A, 4J, 5I | P1 • comparable prefixes and permitted roles | Build immutable scenario editor data, search index, neighbors API and tiered evidence table | Check manual rank, clock cut, sparse roster and tier isolation on eligible rounds. Pending 7G |
-| **7H** Tactical labeling and classification | P1 | 7G, 5I | P2 • map zones, phases and labeled sequences | Implement observable predicates, uncertainty labels, tactics API and reviewable class details | Independently annotate prior rounds, check overlaps, impossible intent and classification metrics. Pending 7H |
-| **7I** Tactical probability estimation | P1 | 7H, 7A | P3 V • eligible targets and transition features | Train and calibrate lightweight baselines, publish task cards and supported distributions | Verify exclusive mass, overlapping labels, chronological holdout and all probability gates. Verify conditional eligibility and adaptation fallback. Pending 7I |
-| **7J** Map navigation and rules | P1 | 4A, 4L, 5A, 7A | P4 • calibrated nodes, patch constraints and timing | Build rules registry, navigation API, precision legend and legal action engine | Check verified paths and forbidden crossings, elapsed time, blocked edges, dead actors, illegal casts and Spike state. Pending 7J |
-| **7K** Player and joint movement prediction | P1 | 7I, 7J | P3 V • verified position sequences and joint masks | Fit region, route and coordinated movement models. Add distribution layers and trajectory metrics | Evaluate verified times only, compare baselines and five-player mode validity, withhold unsupported precision. Pending 7K |
-| **7L** Utility sequence and interaction prediction | P1 | 7I, 7J, 4L | P3 V • casts, charges, geometry, teammate windows | Fit caster, sequence, time and placement heads. Add predicted event lanes and interaction classes | Measure timing and positioning separately, test missing landing, no-use and joint charge validity. Pending 7L |
-| **7M** Constrained Monte Carlo simulation | P1 | 7K, 7L | P4 O • versions, RNG, limits and state edits | Add bounded run service, chunks, alternatives and sensitivity summaries through existing worker | Reproduce uninterrupted versus restored seeds, cancellation, duplicate submission, paired edits and zero impossible actions. Pending 7M |
-| **7N** Interactive What-If comparison | P1 | 7M, 4E | D1 • comparison versions and scenario windows | Add What-If workspace, play controls, alternative routes, animated abilities and comparison API | Compare baseline and changes on a historical prefix. Check focus, reduced motion, seeking and mode identity with no generated content. Pending 7N |
-| **7O** Scenario interpretation and coaching integration | P1 | 7N, 6D, 6E | D2 D3 • validated run, allowed narrative and report IDs | Integrate approved scenarios and explicit interpretation in reports, briefing and printable projections | Reject fabricated predictions, references and changed scope. Verify projection denial and withdrawal independently of the PDF renderer. Pending 7O |
-| **7P** Advanced model feasibility and comparison | P2 | 7K, 7L, 7M | P3 V • matched candidate runs and resource envelope | Evaluate each advanced candidate locally. Record decision table and model-card evidence including unrun reasons | Compare identical chronological samples, missingness, joint errors and CPU. No unsupported promotion. Record a separate 7P.C1 disposition under P5. Pending 7P |
+| **7G** Historical scenario retrieval | P1 | 7A, 4J, 5I | P7.1 • First eligible paired action prefixes | Rank earlier independent rounds by weighted context with patch and roster tiers | Manually recompute ordering and coverage. Test clock boundaries, sparse rosters, ties and missing fields independently. See WP-7G |
+| **7H** Observable tactical classification | P1 | 7G, 5I | P7.1 • Event-linked observed movement and actions | Report overlapping rule labels, holds, rotations, coordinated entries and plant evidence | Test life boundaries, clocks, threshold cases, abstention and observable support. No invented accuracy. See WP-7H |
+| **7I** Empirical tactical frequencies | P1 | 7H, 7A | P7.1 • Comparable map, side and patch observations | Show team counts, denominators and observed transitions | Verify group isolation and overlapping labels. No calibration claim. See WP-7I |
+| **7J** Level 2 historical route graph | P1 | 4A, 4L, 5A, 7A | P7.1 • Native positions and life segments | Index direct cell transitions by map, patch and side with travel intervals | Test connectivity, death, pause, ties, gap breaks and absence of inferred edges. See WP-7J |
+| **7K** Experimental movement and observed team patterns | P1 | 7J, 7I | P7.1 • Existing damped motion and historical routes | Show 1/3/5/10/20 s estimates, route shares and team positioning comparisons | Check past-only anchors, endpoint errors against persistence and linear, displacement and sparse horizons. See WP-7K |
+| **7L** Utility sequence and interaction analysis | P1 | 4L, 5I, 7A | P7.1 • Ordered casts, timing and historical alternatives | Compare usage, agents, charges, timing windows, previous-round baselines and manual schematic coverage | Check chronological copy, calibrated token evidence separately, charge failures and absence of any landing claim. See WP-7L |
+| **7M** Constrained timing simulation | P1 | 7K, 7L | P7.1 • Observed transition intervals and manual constraints | Resample paired timing scenarios with sensitivity and reuse durable exercises | Verify seeds, restoration, resource denials, unsupported distributions, deadline and coordination counts. See WP-7M |
+| **7N** Interactive What-If comparison | P1 | 7M, 4E, 7B, 7C, 7D, 7E, 7G | P7.1 • Historical evidence and separate hypothetical edits | Compare selected routes, replay-linked timing, credits, placed ability animation and charges | Check keyboard, themes, reduced motion, seeking, reset, scope and scenario separation. See WP-7N |
+| **7O** Scenario interpretation and coaching | P1 | 7N, 6D, 6E | P7.1 • Current local selection and manual job history | Include deterministic evidence, classifications, estimates and hypothetical comparisons in the report workspace | Verify live references, withdrawal, no historical export or generation and retained job briefings. See WP-7O |
+| **7P** Model feasibility and comparison | P2 | 7B, 7C, 7D, 7I, 7K, 7L, 7M | P7.1 • Existing studies and local measurements | Compare quality, computation, uncertainty and limitations. Negative findings are valid | Reconcile denominators, metrics and resource evidence. Record rejected and unrun candidates and separate encounter veto. See WP-7P |
 
 **7G risk, fallback and recovery.** Expose historical filters when sparse. Persist shortlist, distance version and cutoff.
 
@@ -9803,3 +9803,40 @@ Bounded T1 and E2E-43 maintenance adds [geometry-based cross-version checks and 
 ### Historical overlay coverage and Gaussian density · 2026-12-15
 
 Bounded T1 and E2E-43 maintenance under the owner’s request covers [map availability, replay and density presentation](docs/spatial-density.md). Gaussian density is the default presentation across existing consumers. The discrete raw view and evidence markers remain optional diagnostics. Verified registration, source and analysis requirements remain in force. No package, dependency, phase or frozen result changes.
+
+## P7.1 practical amendment
+
+The owner authorized this targeted amendment after PHASE-7-CONTINUATIONS-004. It governs only the fourteen revised W7 cards, their direct dependencies and their Phase 7 acceptance. The prior plan, P1–P5, T5, V, V1, W, historical requirements, tests and estimates remain the historical and higher-confidence specification. For conflicting Phase 7 deliverables, the revised cards and this section take precedence. The original cards and dependencies remain in [the amendment record](docs/phase-7-amendment.json). See [implementation trace](docs/phase-7-trace.csv) and [technical acceptance](docs/phase-7-practical.md). 7A and 7F retain their original decisions.
+
+### Capability and dependency rules
+
+* A signed, bounded local experiment may expose estimates to authorized local participants. Retain data provenance, pre/post event order, grouped temporal splits, identity orientation, denial on incomplete inputs, model version and uncertainty. No newly qualified probability products. Preserve 200 independent series and 1,000 task observations, baseline comparisons, calibration and independent validation for higher-confidence release. Do not infer causation from an estimate. Keep protected labels sealed.
+* Historical retrieval stands independently of model quality. Tactical labels, empirical rates, transitions and motion diagnostics can use observed data with explicit support. Team movements describe available player-rounds. No invented synchronized trajectories. Level 2 edges describe observed entry sequences only. Level 3 requires independent geometry, units, collision and floor evidence. Actual ability landing prediction is removed from Phase 7. Retain its historical zero-coverage record. Keep manual coverage schematic.
+* The dependency column of W7 controls. 7L uses historical cast and interaction evidence independently of navigation and tactical models. 7M requires both route and ability constraints. 7N connects accepted research, economy, ranking, replay and simulation results. 7O provides deterministic screen-only private interpretation. 7P evaluates available evidence, including negative findings, without forcing new training. Retain the separate 7P.C1 encounter and terminal veto. Do not infer a simulated win rate.
+
+### Delivery, recovery and testing
+
+Each revised card requires functioning local behavior, its specific check, relevant real evidence or measured absence plus fixture boundary tests, appropriate resource measurements, reproducible code, trace, security checks and recovery. Review in graph order. Keep outstanding advanced goals distinct from practical blockers. Use one final regression across the affected platform. Test English views, keyboard navigation, responsive light and dark layouts, explicit confidence, source references, unknown states and supported edits. Retain the historical application, access-code authentication, database policies, durable worker, limits and private grant cutoff. Separate observed, estimated and hypothetical results from generated text and exports.
+
+The revised acceptance boundary is local. Exercise protected-route exclusion and packaged behavior locally. Preserve earlier Preview evidence within its original scope. A new Preview deployment or hosted parity assertion is outside this decision. Keep models, reconstructable derivatives, private evidence and inputs outside source control and deployments. Check the signed offline inputs and reproducible derived caches. Checkpoint the allowlisted source and management records together, verify restoration and retain the previous archive. Report current health separately. Preserve all downstream release, safety, rights, capacity, access and O2 gates.
+
+### Downstream compatibility and retained advanced goals
+
+8A can consume the same package IDs through the revised contracts. Future integration and regression must check evidence labels, source boundaries and honest unavailable states. 8B must check session isolation, revocation and export controls. 8C must measure actual authorized workloads. Later availability, judge, presentation and release work must distinguish local features from hosted behavior, preserve the independent judge path and keep restricted evidence out of public artifacts. No Phase 8 or 9 implementation, authorization or progress follows automatically.
+
+| Package | Future development or original objective |
+|---|---|
+| 7B | Independently validated swings and domain transfer |
+| 7C | Purchase prediction, exhaustive receipts, legality and recommendations |
+| 7D | 1,000 outcomes, calibrated match, subgroup transfer and roster modeling |
+| 7E | Validated significance, comprehensive VOD and causal attribution |
+| 7G | Blinded relevance study, certified layouts and learned similarity |
+| 7H | Blinded human annotations, site intent and expert validation |
+| 7I | Calibrated tactical probabilities, adaptation and independent domain tests |
+| 7J | Level 3 verified navigation, collision geometry, floor, meshes and rules |
+| 7K | Precise coordinates and probabilistic joint trajectories |
+| 7L | Landing prediction removed. Independent interaction and caster models deferred |
+| 7M | Validated spatial priors, encounters and tactical wins |
+| 7N | Joint world playback and validated counterfactual effects |
+| 7O | Separate export authorization and generated interpretation |
+| 7P | Qualified joint, encounter and terminal models |
