@@ -164,6 +164,54 @@ function Finding({ s, r, open }: { s: Section; r: Report; open?: () => void }) {
   );
 }
 
+import { PracticePanel } from "./PracticePanel";
+function ScenarioBrief({ jobs }: { jobs: Job[] }) {
+  const [summary, show] = useState<{
+    version: string;
+    body: string;
+    limits: string;
+    trigger: string;
+  } | null>(null);
+  const [message, note] = useState("");
+  const ready = jobs.filter((j) => "scenario" in j && j.state === "COMPLETED");
+  return (
+    <details>
+      <summary>What-If briefing · manual exercises</summary>
+      <p>
+        Only timing assumptions appear here. Historical export and generated
+        interpretations are unavailable.
+      </p>
+      {ready.map((job) => (
+        <button
+          key={job.id}
+          onClick={async () => {
+            show(null);
+            try {
+              show(await get("/simulations/" + job.id + "/briefing"));
+              note("");
+            } catch {
+              note("This exercise is no longer available.");
+            }
+          }}
+        >
+          Review {job.id.slice(0, 8)}
+        </button>
+      ))}
+      {message && <p role="alert">{message}</p>}
+      {summary && (
+        <article>
+          <h3>Manual exercise · {summary.version.slice(0, 8)}</h3>
+          <p>{summary.trigger}</p>
+          <p>{summary.body}</p>
+          <small>{summary.limits}</small>
+        </article>
+      )}
+      <p>
+        <a href="#lab">Open What-If Lab</a>
+      </p>
+    </details>
+  );
+}
 export function Reports({
   scope,
   jobs,
@@ -304,6 +352,8 @@ export function Reports({
     <section aria-label="Scouting reports" className="panel coach">
       <small className="eyebrow">Scouting / Match preparation</small>
       <h2>Coach reports</h2>
+      <ScenarioBrief jobs={jobs} />
+      <PracticePanel brief />
       {!scope && !device && recent.length > 0 && (
         <details open>
           <summary>Restore a saved sample</summary>

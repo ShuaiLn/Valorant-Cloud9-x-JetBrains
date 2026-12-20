@@ -13,7 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
-from .config import GRID_END, GRID_REVISION, POLICY, engine, grid_active, settings
+from .config import GRID_END, GRID_REVISION, POLICY, engine, grid_active, settings, starter_until
 
 router = APIRouter()
 COOKIE = "match_room"
@@ -35,10 +35,12 @@ def transaction(owner=None):
         engine.begin() as connection,
         connection.connection.driver_connection.cursor(row_factory=dict_row) as db,
     ):
-        if owner is None:
-            db.execute("SELECT set_config('match.internal','on',true)")
-        else:
-            db.execute("SELECT set_config('match.owner',%s,true)", (str(owner),))
+        db.execute(
+            """SELECT set_config('match.environment',%s,true),
+                      set_config('match.sync_destination',%s,true),
+                      set_config('match.internal',%s,true),set_config('match.owner',%s,true)""",
+            (settings.environment, settings.sync_destination, "on" if owner is None else "off", str(owner or "")),
+        )
         yield db
 
 
@@ -50,7 +52,7 @@ def origin(request: Request):
         raise HTTPException(403)
 
 
-def access_session(request: Request):
+def checked_session(request: Request):
     origin(request)
     token = request.cookies.get(COOKIE)
     if not token:
@@ -70,8 +72,21 @@ def access_session(request: Request):
     return row
 
 
-def visitor(request: Request):
-    return access_session(request)["owner"]
+async def access_session(session: dict = Depends(checked_session)):
+    # FastAPI copies this task's context into synchronous route handlers.
+    # A browser judge grant authorizes device processing only.
+    until = 0
+    if settings.local and session["tag"] == "grid1-participant":
+        until = min(session["code_end"], session["session_end"], GRID_END)
+    token = starter_until.set(until)
+    try:
+        yield session
+    finally:
+        starter_until.reset(token)
+
+
+def visitor(session: dict = Depends(access_session)):
+    return session["owner"]
 
 
 def code_digest(code: str, audience: Audience):
@@ -214,7 +229,7 @@ def session(request: Request):
     if request.cookies.get(ADMIN):
         administrator(request)
         return describe(True)
-    visitor(request)
+    checked_session(request)
     return describe(False)
 
 
@@ -297,7 +312,7 @@ def revoke(key: UUID):
 @router.get("/device/access")
 def device_access(request: Request, response: Response):
     """Authorize the private browser workspace without accepting any match identifier."""
-    session = access_session(request)
+    session = checked_session(request)
     owner = session["owner"]
     audience = next((a for a in GRID_AUDIENCES if session["tag"] == "grid1-" + a), "visitor")
     stop = min(GRID_END, session["code_end"])

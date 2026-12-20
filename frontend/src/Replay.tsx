@@ -22,6 +22,7 @@ import { Table } from "./Shell";
 import "./replay.css";
 import { lifeLabel, separation, teamSpread } from "./device-tactics";
 
+import { ReplaySwing } from "./Practice";
 type Measure = [unknown, number, string, number, number] | null;
 type Frame = {
   eventId: string;
@@ -570,6 +571,23 @@ export function Replay({
     setPage(undefined);
     seek({ start: n, cursor: cursor ?? "" });
   };
+  const visited = useRef("");
+  useEffect(() => {
+    if (
+      !page ||
+      !initial?.eventId ||
+      initial.sid !== page.matchId ||
+      initial.mapId !== page.mapId ||
+      initial.round !== page.roundId ||
+      visited.current === initial.eventId
+    )
+      return;
+    const target = page.kills?.find((k) => k.eventId === initial.eventId);
+    if (target) {
+      visited.current = initial.eventId;
+      jump(target.index);
+    }
+  }, [initial, page]);
   useEffect(() => {
     if (!playing || !row || !page?.total) return;
     if (index + 1 >= page.total) {
@@ -662,6 +680,15 @@ export function Replay({
       <h3>
         Round {round} · {rounds.length} recorded rounds
       </h3>
+      <ReplaySwing
+        device={filters.module === "device"}
+        series={filters.matchId}
+        game={mapId}
+        round={round}
+        current={row?.eventId}
+        kills={page?.kills}
+        jump={jump}
+      />
       <div className="record">
         <button
           disabled={position <= 0}

@@ -67,6 +67,7 @@ def compute(job):
         row = db.execute(
             """SELECT a.*,r.pricing,r.maximum FROM private.ai_requests a
         JOIN private.ai_reservations r ON r.request=a.id WHERE a.job=%s AND a.owner=%s
+        AND a.environment=private.worker_environment()
         AND a.state='reserved' AND r.expires>now() AND a.day=(now() AT TIME ZONE 'UTC')::date""",
             (job["id"], job["owner"]),
         ).fetchone()

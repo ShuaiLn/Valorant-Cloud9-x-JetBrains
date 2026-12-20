@@ -196,6 +196,11 @@ def complete_step(db, job, value):
         if any(d["missing"] for d in value["dependencies"].values())
         else "COMPLETED"
     )
+    if job.get("source_version") == "scenario-1" and value is None:
+        db.execute("UPDATE private.job_steps SET state='FAILED' WHERE job=%s AND seq=%s",(jid,job["step"]))
+        db.execute("""UPDATE private.jobs SET state='FAILED',token=NULL,lease=NULL,
+                     changed=clock_timestamp(),failure='Simulation interrupted' WHERE id=%s""",(jid,))
+        return
     db.execute(
         """UPDATE private.job_steps SET state=CASE WHEN %s AND result IS NOT NULL THEN 'PARTIALLY_COMPLETED' ELSE %s END,
         result=coalesce(%s,result) WHERE job=%s AND seq=%s""",
@@ -229,6 +234,12 @@ def display(db, row):
     state = row["state"]
     row.update(label=LABELS[state], actions=actions(state))
     kind = row.pop("source_version", None)
+    if kind == "scenario-1":
+        row["label"]="What-If timing · "+row["label"]
+        row["scenario"]=str(row.pop("scope_id"))
+        row.update(db.execute("""SELECT count(*) AS total,count(*) FILTER(WHERE state='COMPLETED') AS completed
+                        FROM private.job_steps WHERE job=%s""",(row["id"],)).fetchone())
+        return row
     if kind in ("coach-ai-1", "coach-pdf-1"):
         row["label"] = ("Report interpretation" if kind=="coach-ai-1" else "Report PDF") + " · " + row["label"]
         if state in TERMINAL:

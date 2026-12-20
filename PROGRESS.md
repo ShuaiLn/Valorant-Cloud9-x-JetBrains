@@ -2,11 +2,11 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
+**Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
 
 ## Current summary
 
-Completed phases 7/10. Overall completion is 49/78 (62.82%). See [Phase 6 acceptance](docs/phase-6.md) for current evidence and limitations. The following Phase 3 records are historical.
+Completed phases 9/10. Overall completion is 72/78 (92.31%). Phase 7 accepted under P7.1. Phase 8 complete, 7/7 under [amended P8.1](docs/phase-8-completion.md). Release BLOCKED pending independent access. See [final handoff](#phase-8-completion). Prior records reflect their own builds.
 
 Latest integrated evidence is [BM-3E-001](BENCHMARKS.md) and [Phase 3 acceptance](docs/phase-3-report.md). The protected build dpl_GPzS5yEfdC866baaQR3esPRJkBQ3 matched local dashboard evidence. VCT round jobs recovered independently of the browser. Local YouTube playback and short seek passed, but no live publisher event index and a failed long seek leave VERIFY-008 partial. See [provider evidence](docs/providers.md) and [verification backlog](KNOWN_ISSUES.md). The 117 Python, three Vitest, 20 local Edge and 20 protected appearance checks are archived results.
 
@@ -26,9 +26,9 @@ The table above is historical. Consult [current health](#phase-4-operations) for
 
 ## Resume Development Here
 
-Resume only with separate owner authorization. Stop after Phase 6. Keep generation disabled and preserve all release holds.
+Stop at PHASE-8-FINAL-003. Phase 8 is complete. Resume only with separate owner authorization for Phase 9, release checks, deployment, configuration changes, sharing, push, Production or spending.
 
-Latest recovery is PHASE-6-ACCEPTANCE-002. Verify offline with scripts.coach_checkpoint. Preserve S4, LOCAL-001 and ACCEPTANCE-001.
+Use scripts.phase8_final for this image. Preserve protected access. O2 and VERIFY-037 remain unverified until final release. Keep all 47 prediction holds, original grants and 7P.C1. Monthly capacity unverified. Coach Evaluation NOT_RUN.
 
 ## Revision 5.0 tracker
 
@@ -85,29 +85,29 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 | 6D | AI Counter-Strategy and death explanations | P0 | 4G, 5C, 5D, 5E, 5F, 5G, 6C | COMPLETED | BM-6D-001 |
 | 6E | Coach Briefing Mode | P0 | 6C, 6D | COMPLETED | BM-6E-001 |
 | 6F | Permission-aware PDF export | P1 | 6E | COMPLETED | BM-6F-001 |
-| 7A | Historical benchmark and training infrastructure | P1 | 1B, 1C, 1D, 5D, 6E | PLANNED | Pending 7A |
-| 7B | Round Win Probability and Round Swing | P1 | 7A, 4E, 5A | PLANNED | Pending 7B |
-| 7C | Economy forecasting and purchase predictions | P1 | 5A, 5B, 5C, 7A | PLANNED | Pending 7C |
-| 7D | Team style, match forecasts and composition modeling | P1 | 5F, 5G, 7A | PLANNED | Pending 7D |
-| 7E | Advanced pattern detection and highlight ranking | P1 | 4G, 5E, 7B, 7C, 7D | PLANNED | Pending 7E |
-| 7F | Optional secure Realtime enhancement | P1 | 2F, 2B, 6E | PLANNED | Pending 7F |
-| 7G | Historical scenario retrieval | P1 | 7A, 4J, 5I | PLANNED | Pending 7G |
-| 7H | Tactical labeling and classification | P1 | 7G, 5I | PLANNED | Pending 7H |
-| 7I | Tactical probability estimation | P1 | 7H, 7A | PLANNED | Pending 7I |
-| 7J | Map navigation and rules | P1 | 4A, 4L, 5A, 7A | PLANNED | Pending 7J |
-| 7K | Player and joint movement prediction | P1 | 7I, 7J | PLANNED | Pending 7K |
-| 7L | Utility sequence and interaction prediction | P1 | 7I, 7J, 4L | PLANNED | Pending 7L |
-| 7M | Constrained Monte Carlo simulation | P1 | 7K, 7L | PLANNED | Pending 7M |
-| 7N | Interactive What-If comparison | P1 | 7M, 4E | PLANNED | Pending 7N |
-| 7O | Scenario interpretation and coaching integration | P1 | 7N, 6D, 6E | PLANNED | Pending 7O |
-| 7P | Advanced model feasibility and comparison | P2 | 7K, 7L, 7M | PLANNED | Pending 7P |
-| 8A | Complete functional integration | P0 | 1F, 2F, 3E, 4G, 5G, 6F, 7E, 7F, 7O, 7P | PLANNED | Pending 8A |
-| 8B | Security and credential exposure audit | P0 | 2A, 2B, 6A, 6B, 8A | PLANNED | Pending 8B |
-| 8C | Full workload and monthly capacity benchmarks | P0 | 8A, 8B | PLANNED | Pending 8C |
-| 8D | Data quality and analytical correctness audit | P0 | 4G, 5G, 6F, 7E, 7O, 7P, 8A | PLANNED | Pending 8D |
-| 8E | Source licensing and production data review | P0 | 1B, 1C, 1D, 1E, 6C, 7A, 8A | PLANNED | Pending 8E |
-| 8G | Independent prediction and simulation release gate | P0 | 8C, 8D, 8E | PLANNED | Pending 8G |
-| 8F | Deployment rehearsal and recovery | P0 | 8A, 8B, 8C, 8D, 8E, 8G | PLANNED | Pending 8F |
+| 7A | Historical benchmark and training infrastructure | P1 | 1B, 1C, 1D, 5D, 6E | COMPLETED | BM-7A-001 |
+| 7B | Round Win Probability and Round Swing | P1 | 7A, 4E, 5A | COMPLETED | BM-7B-001 |
+| 7C | Economy scenarios and purchase evidence | P1 | 5A, 5B, 5C, 7A | COMPLETED | BM-7C-001 |
+| 7D | Historical team style and experimental map estimates | P1 | 5F, 5G, 7A | COMPLETED | BM-7D-001 |
+| 7E | Patterns and explained highlights | P1 | 4G, 5E, 7B, 7C, 7D | COMPLETED | BM-7E-001 |
+| 7F | Optional secure Realtime enhancement | P1 | 2F, 2B, 6E | COMPLETED | BM-7F-001 |
+| 7G | Historical scenario retrieval | P1 | 7A, 4J, 5I | COMPLETED | BM-7G-001 |
+| 7H | Observable tactical classification | P1 | 7G, 5I | COMPLETED | BM-7H-001 |
+| 7I | Empirical tactical frequencies | P1 | 7H, 7A | COMPLETED | BM-7I-001 |
+| 7J | Level 2 historical route graph | P1 | 4A, 4L, 5A, 7A | COMPLETED | BM-7J-001 |
+| 7K | Experimental movement and observed team patterns | P1 | 7J, 7I | COMPLETED | BM-7K-001 |
+| 7L | Utility sequence and interaction analysis | P1 | 4L, 5I, 7A | COMPLETED | BM-7L-001 |
+| 7M | Constrained timing simulation | P1 | 7K, 7L | COMPLETED | BM-7M-001 |
+| 7N | Interactive What-If comparison | P1 | 7M, 4E, 7B, 7C, 7D, 7E, 7G | COMPLETED | BM-7N-001 |
+| 7O | Scenario interpretation and coaching | P1 | 7N, 6D, 6E | COMPLETED | BM-7O-001 |
+| 7P | Model feasibility and comparison | P2 | 7B, 7C, 7D, 7I, 7K, 7L, 7M | COMPLETED | BM-7P-001 |
+| 8A | Complete functional integration | P0 | 1F, 2F, 3E, 4G, 5G, 6F, 7E, 7F, 7O, 7P | COMPLETED | BM-8A-001 |
+| 8B | Security and credential exposure audit | P0 | 2A, 2B, 6A, 6B, 8A | COMPLETED | BM-8B-001 |
+| 8C | Full workload and monthly capacity benchmarks | P0 | 8A, 8B | COMPLETED | BM-8C-002 |
+| 8D | Data quality and analytical correctness audit | P0 | 4G, 5G, 6F, 7E, 7O, 7P, 8A | COMPLETED | BM-8D-002 |
+| 8E | Source licensing and production data review | P0 | 1B, 1C, 1D, 1E, 6C, 7A, 8A | COMPLETED | BM-8E-001 |
+| 8G | Independent prediction and simulation release gate | P0 | 8C, 8D, 8E | COMPLETED | BM-8G-001 |
+| 8F | Deployment rehearsal and recovery | P0 | 8A, 8B, 8C, 8D, 8E, 8G | COMPLETED | BM-8F-002 |
 | 9A | Complete English documentation | P0 | 8F | PLANNED | Pending 9A |
 | 9B | JetBrains records and hackathon methodology | P0 | 8F, 0A | PLANNED | Pending 9B |
 | 9C | Public repository and approved production release | P0 | 8F, 9A, 9B | PLANNED | Pending 9C |
@@ -124,8 +124,8 @@ Current rows and prerequisites follow. All original handoff histories and the pl
 - Phase 4 · 12/12 (100%)
 - Phase 5 · 9/9 (100%)
 - Phase 6 · 6/6 (100%)
-- Phase 7 · 0/16 (0%)
-- Phase 8 · 0/7 (0%)
+- Phase 7 · 16/16 (100%)
+- Phase 8 · 7/7 (100%)
 - Phase 9 · 0/6 (0%)
 
 ## Planning review on 2026-12-13
@@ -1022,3 +1022,179 @@ Limits — Historical export denied. Blockers none within owner scope. Owner rev
 Objective — Limit PDF distribution. Components — PDF writer and download receipts. REQ-REVIEW-008, ADR-078.
 Database 016 · API v1 · Environment local and protected Preview · Tests PASS · Evidence BM-6F-001.
 Limits — No isolated hosted cold-start or monthly capacity claim. Blockers none within owner scope. Owner review and Six-file checks share PHASE-6-ACCEPTANCE-002. Next — Stop at Phase 6.
+
+### Worker routing maintenance · 2026-12-15 · Pre-cutover history
+
+Local 017 applied. Hosted 016 unchanged. [Implementation and rollout](docs/worker-routing.md) cover the shared queue, protected relay, signed synchronization, owner visibility and budgets. ADR-079 and BM-2D-002 record the design and offline checks. Production and Preview still require coordinated hosted activation and independent live verification. All existing release holds remain.
+
+The owner approved coordinated rollout through main and retains the push. Hosted 017 rehearsal rolled back successfully. Resolve Preview database authentication and check both scoped URLs before cutover. Leave the live aliases, schema 016 and relay v4 in service until the protected build passes.
+
+### Hosted worker cutover · 2026-12-15
+
+The owner pushed main at `4655211`. Production recovered from the old build's login failure. Both Vercel applications use restricted roles with schema 017 and Edge Function v5. The original 37 jobs remain complete. Four verification jobs completed. See ADR-079, BM-2D-003 and [remaining configuration](KNOWN_ISSUES.md). The private pre-cutover dump and function source remain available. Recover forward on 017. Phase 6 acceptance and all release holds remain unchanged.
+
+## Phase 7 operations
+
+2026-12-15T16:55:46-08:00 · Phase 7 authorized through 7P only. Start 7A and independent 7F. Verified 1B–1D, 2B, 2F, 5D and 6E dependencies, prior 443-member archive, schema 017 baseline and local training purpose. Group dependent implementation in graph order. Keep generation, synchronization, publication and Production disabled. Preserve the approved plan unchanged.
+
+### PHASE-7-LOCAL-001 · 2026-12-15T17:24:37-08:00
+
+Objective · Phase 7 local implementation and evaluation through 7P. Components, dependencies, changed files, feature and model versions, masks, timings and recovery are in the [Phase 7 report](docs/phase-7.md) and [work register](docs/phase-7.json). Database 017 unchanged. API v1 now includes the Lab, scenarios, predictions, simulations and timing briefs. Environment local. ADR-080. REQ-REVIEW-001, REQ-REVIEW-002, REQ-REVIEW-003, REQ-REVIEW-006. Tests passed for the scoped local checks in BM-7A-001 through BM-7P-001. The signature checks exclude private artifacts from the source archive.
+
+Historical Completion remains 49/78. 7A and 7F reached IMPLEMENTED locally. The dependency tracker does not advance dependent stages ahead of their mandatory acceptance gates. The register records their integrated partial work separately. Six-file checks use the original master plan digest and a separate work overlay. Current Health for this build is DEGRADED locally for predictions, BLOCKED for protected Preview and UNKNOWN for Production. No release. See VERIFY-029, VERIFY-030, VERIFY-031 and VERIFY-033.
+
+Next · verify approved protected paths and the explicit data denials, then perform package acceptance in dependency order. Preserve all earlier evidence, the untouched holdout boundary and the private ZIP sidecar. Owner approval is needed for a protected deployment. No push, Production or Phase 8.
+
+### PHASE-7-STUDY-002 · 2026-12-15T21:40:14-08:00
+
+Objective · Expand independent samples, improve model selection and test the permitted Preview. Components · shared private prefix partitions, calibrated utility, native movement, roster diagnostics and coordinated reservations. Database · schema 017 unchanged. API · existing protected routes. Environment · local research and protected manual exercises. Tests and Evidence · BM-7A-002 and BM-7M-002. ADR-081. REQ-REVIEW-002, REQ-REVIEW-003 and REQ-REVIEW-006.
+
+Historical Completion remains 49/78. Current Health is PASS for tested Preview paths and DEGRADED for predictive features. Limits · no validated game simulation or production release. Six-file checks preserve the approved master plan digest and append the five mutable logs. Owner retains private IDE evidence. Next · close remaining 7A and 7F acceptance in dependency order, preserve all reserved holdouts and validate the unresolved domains before promotion. Do not begin Phase 8.
+
+See the [expanded study](docs/phase-7-study.md), [Phase 7 baseline](docs/phase-7.md) and [work register](docs/phase-7.json).
+
+### PHASE-7-GATES-003 · 2026-12-15T22:27:06-08:00
+
+See the [gate report](docs/phase-7-gates.md), [Phase 7 history](docs/phase-7.md) and [register](docs/phase-7.json).
+
+### HANDOFF-7A-001 · COMPLETED
+
+Objective · Reproducible training infrastructure. Components · directory, Planner, cohorts, labels, model registry and validation view. Database · unchanged schema 017. API · validation cards and authenticated denials. Environment · local and matching permitted Preview scope. Tests · exclusion, time, lineage, source, missingness and cutoff checks. Evidence · BM-7A-001, BM-7A-002, BM-7A-003, ADR-082, REQ-REVIEW-002 and REQ-REVIEW-003. PASS · Blockers none for infrastructure. Limits · models withheld. Owner · sealed samples remain private. Next · dependent analytics require their own gates. Six-file check retains the pinned master plan and supplement register.
+
+### HANDOFF-7F-001 · COMPLETED
+
+Objective · Evaluate the optional update path. Components · single revision feed, receipt history and polling. Database · unchanged 017. API · jobs updates, notifications and scoped read receipts. Environment · local and matching permitted Preview scope. Tests · duplicate receipt, owner, expiry, reconnect, display and timing. Evidence · BM-7F-001, BM-7F-002, ADR-083 and REQ-SEC-009. PASS · Blockers none for the optional evaluation. Limits · no Realtime activation or hosted latency claim. Owner · no configuration change. Next · remaining Phase 7 technical gates only. Six-file check preserves accepted history and the immutable plan.
+
+### PHASE-7-CONTINUATIONS-004 · 2026-12-15T22:53:17-08:00
+
+See [local results and resumption criteria](docs/phase-7-continuations.md), [Phase 7 history](docs/phase-7.md) and the [register](docs/phase-7.json).
+
+The owner confirmed the prior checkpoint. Local work added whole-sequence and map diagnostics, review and retrieval checks, replay-linked timing edits and exact coordination sensitivity. No new acceptance. Next action is limited to the affected package once a documented prerequisite changes. Keep the original plan, earlier archives, sealed folds and all release holds.
+
+### PHASE-7-PRACTICAL-005 · 2026-12-16T00:10:05-08:00
+
+See [P7.1 acceptance and recovery](docs/phase-7-practical.md), [original record](docs/phase-7.md) and [package trace](docs/phase-7-trace.csv).
+
+Scope P7.1 accepted locally in dependency order. 7A and 7F remain accepted on the prior evidence. Overall 65/78. The protected Preview scope is unchanged. No qualified release, hosted verification of new functionality or downstream work.
+
+### HANDOFF-7B-001 · COMPLETED · P7.1
+
+Objective · Round Win Probability and Round Swing. Components · Frozen round model and paired event prefixes. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify time masks, complete pairs, team direction, abstention and the outcome-only 76.48% note. Evidence · BM-7B-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7B. 10,270 matched nonterminal events in 1,696 rounds. Paired prefix, orientation, replay, sign, missing input and label mutation checks passed. The test accuracy measures round outcomes. PASS · Blockers none in the revised scope. Limits · Independently validated swings and domain transfer. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7C-001 · COMPLETED · P7.1
+
+Objective · Economy scenarios and purchase evidence. Components · Versioned prices, receipts and credits. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify price intervals, slots, charge units, streak cap, survival exception and no inference from possession. Evidence · BM-7C-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7C. Catalog baskets, slot replacement, streaks, survival exception, cap, invalid patch and distinct prior receipt checks passed. 1,613 rounds have a recovery estimate. No complete receipt feed or purchase recommendations. PASS · Blockers none in the revised scope. Limits · Purchase prediction, exhaustive receipts, legality and recommendations. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7D-001 · COMPLETED · P7.1
+
+Objective · Historical team style and experimental map estimates. Components · 807 eligible outcomes, team history and compositions. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Keep 13 additions outside fitting, withhold qualified match forecasts and report calibration gaps. Evidence · BM-7D-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7D. 807 distinct eligible outcomes underpin the population record. All indexed rounds link team identities, historical map summaries, composition, opening activity and a development map estimate. The 13 additions stay reserved. PASS · Blockers none in the revised scope. Limits · 1,000 outcomes, calibrated match, subgroup transfer and roster modeling. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7E-001 · COMPLETED · P7.1
+
+Objective · Patterns and explained highlights. Components · Observed actions and loadout changes. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify deterministic order, components, repetition counts and missing evidence. Evidence · BM-7E-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7E. Recomputed every event score and the exact top 20. Repeated eliminations and large first changes have map and patch denominators. Raw highlights remain available without a model. PASS · Blockers none in the revised scope. Limits · Validated significance, comprehensive VOD and causal attribution. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7G-001 · COMPLETED · P7.1
+
+Objective · Historical scenario retrieval. Components · First eligible paired action prefixes. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Manually recompute ordering and coverage. Test clock boundaries, sparse rosters, ties and missing fields independently. Evidence · BM-7G-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7G. 1,478 queries have earlier independent matches. Checked every returned clock, rank and patch tier plus sparse rosters, missing evidence, duplicates and hand-calculated scores. PASS · Blockers none in the revised scope. Limits · Blinded relevance study, certified layouts and learned similarity. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7H-001 · COMPLETED · P7.1
+
+Objective · Observable tactical classification. Components · Event-linked observed movement and actions. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Test life boundaries, clocks, threshold cases, abstention and observable support. No invented accuracy. Evidence · BM-7H-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7H. Observed movement, holds, convergence, rotation proxies and direct plant events have separate rules. Verified real tag totals and life, gap, pause and tie exclusions. No expert accuracy claim. PASS · Blockers none in the revised scope. Limits · Blinded human annotations, site intent and expert validation. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7I-001 · COMPLETED · P7.1
+
+Objective · Empirical tactical frequencies. Components · Comparable map, side and patch observations. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify group isolation and overlapping labels. No calibration claim. Evidence · BM-7I-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7I. Counts remain grouped by team, map, side and patch. Verified overlapping rule counts and all outgoing frequency denominators. No predictive probability claim. PASS · Blockers none in the revised scope. Limits · Calibrated tactical probabilities, adaptation and independent domain tests. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7J-001 · COMPLETED · P7.1
+
+Objective · Level 2 historical route graph. Components · Native positions and life segments. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Test connectivity, death, pause, ties, gap breaks and absence of inferred edges. Evidence · BM-7J-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7J. 2,576 recorded transitions across 12 map, patch and side contexts. Verified direct edges, entry times, unknown cells and continuity exclusions. Level 2 only. PASS · Blockers none in the revised scope. Limits · Level 3 verified navigation, collision geometry, floor, meshes and rules. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7K-001 · COMPLETED · P7.1
+
+Objective · Experimental movement and observed team patterns. Components · Existing damped motion and historical routes. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Check past-only anchors, endpoint errors against persistence and linear, displacement and sparse horizons. Evidence · BM-7K-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7K. Reused five frozen horizons and the 4,631-segment study. Checked future truncation, observed routes, team summaries, endpoint and displacement displays. No coordinate accuracy percentage. PASS · Blockers none in the revised scope. Limits · Precise coordinates and probabilistic joint trajectories. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7L-001 · COMPLETED · P7.1
+
+Objective · Utility sequence and interaction analysis. Components · Ordered casts, timing and historical alternatives. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Check chronological copy, calibrated token evidence separately, charge failures and absence of any landing claim. Evidence · BM-7L-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7L. 258 disjoint chronological suffix checks and 900 indexed historical copy references. Verified cast order, prior readiness handling, timing edits, charge failures and manual schematic coverage. Landing prediction removed. PASS · Blockers none in the revised scope. Limits · Landing prediction removed. Independent interaction and caster models deferred. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7M-001 · COMPLETED · P7.1
+
+Objective · Constrained timing simulation. Components · Observed transition intervals and manual constraints. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify seeds, restoration, resource denials, unsupported distributions, deadline and coordination counts. Evidence · BM-7M-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7M. 119 starting cells support at least two resampled alternatives. Checked paired seeds, charge denial, deadline sensitivity and existing durable restoration. No combat or win simulation. PASS · Blockers none in the revised scope. Limits · Validated spatial priors, encounters and tactical wins. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7N-001 · COMPLETED · P7.1
+
+Objective · Interactive What-If comparison. Components · Historical evidence and separate hypothetical edits. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Check keyboard, themes, reduced motion, seeking, reset, scope and scenario separation. Evidence · BM-7N-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7N. Authenticated local Lab exercised real route selection, estimated changes, credit baskets, placement, seek, reset and paired exercises. Replay component exercised event navigation and timing edits with isolated inputs. PASS · Blockers none in the revised scope. Limits · Joint world playback and validated counterfactual effects. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7O-001 · COMPLETED · P7.1
+
+Objective · Scenario interpretation and coaching. Components · Current local selection and manual job history. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Verify live references, withdrawal, no historical export or generation and retained job briefings. Evidence · BM-7O-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7O. Authenticated Reports view retained the session comparison and timing edits, displayed references and withheld private print output. Paid and external interpretation paths remained disabled. PASS · Blockers none in the revised scope. Limits · Separate export authorization and generated interpretation. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+### HANDOFF-7P-001 · COMPLETED · P7.1
+
+Objective · Model feasibility and comparison. Components · Existing studies and local measurements. Database · unchanged 017. API · local research and existing platform paths. Environment · local only. Tests · Reconcile denominators, metrics and resource evidence. Record rejected and unrun candidates and separate encounter veto. Evidence · BM-7P-001, BM-7P-002, ADR-085, REQ-REVIEW-003 and WP-7P. Compared the frozen studies, stronger and weaker baselines, calibration, latency, memory and negative feasibility. Independent encounter and terminal predictions remain withheld. PASS · Blockers none in the revised scope. Limits · Qualified joint, encounter and terminal models. Owner · targeted practical authorization. Next · preserve release holds and stop at 7P. Six-file amendment and archive recorded together.
+
+## Phase 8 operations
+
+PHASE-8-INTEGRATION-001 2026-12-16T11:28:08-08:00 · [Completion, current health and reproduction](docs/phase-8.md) · [Versioned transaction](docs/phase-8.json)
+
+The owner confirmed PHASE-7-PRACTICAL-005 and all 16 P7.1 packages. Phase 8 began 2026-12-16T00:45:10-08:00 on the verified 521-member image. The single protected Preview and rollback are closed. Shared verification was reviewed in dependency order. MASTER_PLAN.md retained the approved hash. The earlier development records are historical.
+
+### HANDOFF-8A-001 · COMPLETED
+
+Objective · Complete functional integration with the ten accepted direct dependencies in WP-8A. Components · Authenticated scope, replay, participant study and integrated Edge harness. API v1 retains wire format with stricter local source gates. Database · Existing 017. Environment · Local and protected test scope only. Tests · Two independent samples, page closure, job restoration, keyboard, themes, ten lanes, device isolation and eligible reports. The session fixture and navigation selector were corrected and retested. Evidence · BM-8A-001, ADR-086, ADR-087, ADR-088, REQ-REVIEW-006 and REQ-REVIEW-007. PASS. Blockers none for the accepted scope. Limits · Live generation and inaccessible provider fields stayed gated. Owner · No action for this acceptance. Next · Continue security review under 8B. Six-file review and shared recovery under PHASE-8-INTEGRATION-001.
+
+### HANDOFF-8B-001 · COMPLETED
+
+Objective · Credential and audience isolation after 8A and accepted 2A, 2B, 6A and 6B. Components · Role and deadline checks, local and Git scanner, browser and deployment audit. API v1 denial and expiry regression. Database · Existing 017. Environment · Local and protected test scope only. Tests · Six missing settings, sentinel redaction, admin isolation, replay, stale links and revocation across palettes. Evidence · BM-8B-001, ADR-086, ADR-087, ADR-088, REQ-REVIEW-006 and REQ-REVIEW-007. PASS. Blockers none for the accepted scope. Limits · Only retained platform logs were observable. No Production audit inferred. Owner · No action for this acceptance. Next · Evaluate independent capacity, correctness and source evidence. Six-file review and shared recovery under PHASE-8-INTEGRATION-001.
+
+### HANDOFF-8C-001 · BLOCKED
+
+Objective · Measure full-workload readiness after 8A and 8B. Components · Pinned matrix, latency and quota measurements. API v1 resource report and eligible subset only. Database · Existing 017. Environment · Local and protected test scope only. Tests · 24 local rows, cached route and UI response samples, hosted worker and bundle measurements. Evidence · BM-8C-001, ADR-086, ADR-087, ADR-088, REQ-REVIEW-006 and REQ-REVIEW-007. BLOCKED. Limits · ISSUE-004. Incomplete hosted workload and unreconciled account usage. No monthly credit. Owner · Provide changed access and dated usage evidence before retest. Next · Preserve partial evidence. Continue independent 8D and 8E. Six-file review and shared recovery under PHASE-8-INTEGRATION-001.
+
+### HANDOFF-8D-001 · BLOCKED
+
+Objective · Audit eligible analytical claims after 4G, 5G, 6F, 7E, 7O, 7P and 8A. Components · Independent numerical replay, negative tests and V2 scoring. API v1 reporting remains deterministic. Database · Existing 017. Environment · Local and protected test scope only. Tests · Five signed evaluations, clustered intervals, 119 subgroup comparisons, withheld cards and failure-aware scorer passed. Evidence · BM-8D-001, ADR-086, ADR-087, ADR-088, REQ-REVIEW-006 and REQ-REVIEW-007. BLOCKED. Limits · ISSUE-005. Coach Evaluation NOT_RUN. No impact claim or outreach. Owner · Separate study authorization and consent required. Next · Await consent and independent evaluation. Continue 8E. Six-file review and shared recovery under PHASE-8-INTEGRATION-001.
+
+### HANDOFF-8E-001 · COMPLETED
+
+Objective · Review authorized source use after 1B through 1E, 6C, 7A and 8A. Components · Source matrix, device views and delivery allowlist. API v1 keeps private study local. Database · Existing 017. Environment · Local and protected test scope only. Tests · Direct retrieval, withdrawal, cache reuse and deletion, transfer, denied exports and allowlist passed. Seven intercepted local calls resolved with zero violations. Evidence · BM-8E-001, ADR-086, ADR-087, ADR-088, REQ-REVIEW-006 and REQ-REVIEW-007. PASS. Blockers none for the accepted scope. Limits · No additional processing grant or production release. 8C and 8D remain blocked. Owner · No action for this acceptance. Next · Resume 8C or 8D only when its evidence changes. Hold 8G and then 8F. Six-file review and shared recovery under PHASE-8-INTEGRATION-001.
+
+Current Health · BLOCKED for release under ISSUE-004, ISSUE-005 and VERIFY-037. Independent preparation for 8G and 8F includes all 47 withheld cards, seeded recovery and protected alias restoration. No transition or completion credit. Do not deploy, push, modify Production, enable paid generation or begin Phase 9.
+
+## Phase 8 acceptance under P8.1
+
+2026-12-16T14:56:24-08:00 to 2026-12-16T15:09:07-08:00 PHASE-8-ACCEPTANCE-002
+
+[Acceptance and health](docs/phase-8-acceptance.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+HANDOFF-8C-002 / HANDOFF-8D-002 / HANDOFF-8G-001 / HANDOFF-8F-001
+
+### HANDOFF-8C-002 · COMPLETED
+
+Objective · Accept the P8.1 measured subset after 8A and 8B. Components · Saved matrix, protected performance, counters. API and Database · v1 and 017 unchanged. Environment · Local and prior protected Preview. Tests and Evidence · BM-8C-002, REQ-REVIEW-006, ADR-089. PASS. Blockers none under P8.1. Limits · ISSUE-004 retained for future monthly verification. Owner · No action. Next · Join the 8D and 8E decisions at 8G. Six-file review below.
+
+### HANDOFF-8D-002 · COMPLETED
+
+Objective · Accept analytical correctness after 4G, 5G, 6F, 7E, 7O, 7P and 8A. Components · Signed studies, subgroup comparisons, uncertainty and trace. API and Database · v1 and 017 unchanged. Environment · Pinned local evidence and existing protected checks. Tests and Evidence · BM-8D-002, REQ-REVIEW-009, ADR-089. PASS. Blockers none under P8.1. Limits · ISSUE-005 and VERIFY-036 retained for optional research. Coach Evaluation NOT_RUN. Owner · No outreach. Next · Complete 8G with 8C and 8E. Six-file review below.
+
+### HANDOFF-8G-001 · COMPLETED
+
+Objective · Decide prediction eligibility after 8C, 8D and 8E. Components · Signed registry, release matrix, manual recovery and denial tests. API and Database · v1 and 017 unchanged. Environment · Local and captured protected build. Tests and Evidence · BM-8G-001, REQ-REVIEW-001, REQ-REVIEW-002 and ADR-090. PASS. Blockers none for the withholding decision. Limits · No eligible prediction, trained artifact release, extrapolated capacity, combat or terminal outcome. Owner · No release. Next · Review 8F. Six-file review below.
+
+### HANDOFF-8F-001 · BLOCKED
+
+Objective · Check deployment and recovery after 8A through 8E and 8G. Components · Installation, protected Preview, interrupted staging, rollback and O2. API and Database · v1 and 017 unchanged. Environment · Private staging, prior protected test and restored predecessor only. Tests and Evidence · BM-8F-001, REQ-REVIEW-007, REQ-REVIEW-010, ADR-090. Internal checks passed. Limits · ISSUE-008 and VERIFY-037 prevent an independent account-free rehearsal. Owner · A separately authorized target is required. Next · Resume only the outstanding rehearsal and any checks affected by changed inputs. Preserve all six Phase 9 packages as planned.
+
+**Six-file review** · The approved master plan and historical trace are unchanged. Apply the amendment, trace, task decisions and validator over those pins. Updated instructions, decisions, issue dispositions and benchmarks together. Progress last. The 51 focused tests passed, including the health check on its isolated retry with the database running. No application, configuration, deployment, schema, grant or model change. Historical Completion 71/78. Current Health BLOCKED for release under ISSUE-008. Preserve the predecessor and all earlier attempts. See the linked report for tests, dated inputs, affected claims and reproduction commands.
+
+## Phase 8 completion
+
+2026-12-16T15:28:12-08:00 to 2026-12-16T15:30:50-08:00 / PHASE-8-FINAL-003 / HANDOFF-8F-002
+
+[Final acceptance](docs/phase-8-completion.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+### HANDOFF-8F-002 · COMPLETED
+
+Objective · Conclude Phase 8 under amended P8.1. Owner approved PHASE-8-ACCEPTANCE-002. All six dependencies 8A, 8B, 8C, 8D, 8E and 8G remain accepted. Components · Protected rehearsal evidence, recovery checker, register and trace. API v1, Database 017 and Environment unchanged. Tests and Evidence · BM-8F-002, ADR-091, REQ-REVIEW-007 and REQ-REVIEW-010. PASS. Blockers none for revised 8F. Reuse existing migration, deployment, rollback, interruption, isolation and recovery results. Validate the changed records and final source image only.
+
+Six-file review · Approved plan unchanged. Apply the 8F overlay, instructions, decision, issue disposition and evidence with progress last. Historical Completion 72/78. Current Health BLOCKED for release. Limits · ISSUE-008 and VERIFY-037 remain unverified for independent judge access. Retain prediction, capacity, coaching, grant and security limits. Owner · No action required for Phase 8. Next · Stop. No Phase 9 authorization.

@@ -1,3 +1,4 @@
+import { observations as phase7Observations } from "./phase7";
 import {
   buildTrack,
   aggregate,
@@ -859,6 +860,13 @@ async function run(cmd: string, value: any) {
     }
     const data = await openSeries(value.sid, value.file);
     return { ...data, retained: [...trackCache.keys()] };
+  }
+  if (cmd === "phase7") {
+    ensure();
+    const rows=[...scouting.values()].flat().filter(r=>allowed(r.sid,r.mapId,r.team))
+    const result=phase7Observations(rows)
+    if(bytes.encode(JSON.stringify(result)).length>524288)throw Error("invalid")
+    return result
   }
   if (cmd === "scout") {
     ensure();

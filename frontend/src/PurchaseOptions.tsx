@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { lazy, Suspense } from "react";
+const LedgerBudget = lazy(() =>
+  import("./CreditOptions").then((m) => ({ default: m.LedgerBudget })),
+);
 import { buyers, alternatives, precedents, type Bundle } from "./purchases";
 import type { Ledger, Participant } from "./economy";
 import {
@@ -94,6 +98,22 @@ export function PurchaseOptions({
           </tr>
         ))}
       </Table>
+      {members.length === 1 &&
+        patch &&
+        Number.isFinite(available) &&
+        row.round <= 24 && (
+          <Suspense fallback={<p>Loading credit comparison…</p>}>
+            <LedgerBudget
+              key={JSON.stringify([members[0].id, row.round, patch, available])}
+              rows={rows}
+              round={row.round}
+              pid={members[0].id}
+              patch={patch}
+              cash={available}
+              agent={members[0].agent}
+            />
+          </Suspense>
+        )}
       <h4>Historical list prices · {patch || "Patch unavailable"}</h4>
       <p>
         Catalog {priceVersion}. Nominal credits for recorded freeze-end

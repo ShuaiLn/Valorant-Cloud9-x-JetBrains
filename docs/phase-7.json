@@ -1,0 +1,1453 @@
+{
+  "start": "2026-12-15T16:55:46-08:00",
+  "release": false,
+  "packages": {
+    "7A": {
+      "trace": "WP-7A",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-7A-001",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "scope": "cohort infrastructure",
+      "files": {
+        "analytics/coverage_study.py": "b78e1c47b5ba022d483de807ed30edffa5c4fd6df9ce4097a1311b0248c77ded",
+        "analytics/population.py": "dfdb494f82558aea8e94f34a9628166127eb749ab48db98ad3996a3769e39b97",
+        "analytics/prefixes.py": "cc62a881d2a211c582d363ffd8c08780f7f1bf87cc8b3e497720bf3b9ca9dfee",
+        "benchmarks/gates.py": "c0e8d1e00cd07811a187ef93d232ca7438349f32a3b4fb8bd0f87e40fcf0bc0d",
+        "tests/test_study_gates.py": "7c03074f2283ca2b739e38ca2b6918241911617cba9ffb243b0c36f56bad3b80"
+      }
+    },
+    "7F": {
+      "trace": "WP-7F",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-7F-001",
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "scope": "optional delivery evaluation, polling retained",
+      "files": {
+        "backend/updates.py": "c940c752b840e987ed06d5ed6ba6ff86718780051255bd6f388c77e869df2140",
+        "frontend/src/Activity.tsx": "085da820dc1597f83b303c815d520fa66dd3ae5a26262208c73359f684617c4f",
+        "benchmarks/notification_delivery.py": "d47a1cc8cf9ac5b934e541e6b1ddf6eb250d59e19596218799e18f133dfa355d",
+        "tests/test_updates.py": "f9ed59cd7ac78bf63f55c3851c15728d227d1980bc28947032ad545a177a4720"
+      }
+    },
+    "7B": {
+      "trace": "WP-7B",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7B-001",
+      "scope": "Round Win Probability and Round Swing",
+      "dependencies": [
+        "7A",
+        "4E",
+        "5A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+        "backend/practice.py": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0",
+        "frontend/src/Replay.tsx": "185edaa5e279a2bc43f75547a93bb65813a1565f34ccdbfb6dc2b18f0c003a1d",
+        "frontend/src/Practice.tsx": "1ffff850f0cbd64abf4e58dee1a05daa7f2967f6065a3aa47a607aec51dd5591",
+        "frontend/e2e/rehearsal.mjs": "c076409406e9290a135ab0c3aea1880715032663ba026ff76d064f7d4b9be341"
+      }
+    },
+    "7C": {
+      "trace": "WP-7C",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7C-001",
+      "scope": "Economy scenarios and purchase evidence",
+      "dependencies": [
+        "5A",
+        "5B",
+        "5C",
+        "7A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "frontend/src/CreditOptions.tsx": "4f2b0658ac41df484488b69a2a7f6883e9a774185849002d05afca30195f1c86",
+        "frontend/src/PurchaseOptions.tsx": "81fc853bc5c0447ddd51c6e8176e7e847fd3321efb670f10641f20d4c28b0255",
+        "frontend/src/practice-data.test.ts": "4375c30db07033332f79285275270deea5e2c813bf39212612197e11621db69e",
+        "frontend/src/practice-data.ts": "32dbbb9418d064a1afb5c601e3a5cfaf19364239e92ebcecf42ab94875d9fc8f"
+      }
+    },
+    "7D": {
+      "trace": "WP-7D",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7D-001",
+      "scope": "Historical team style and experimental map estimates",
+      "dependencies": [
+        "5F",
+        "5G",
+        "7A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+        "benchmarks/practical.py": "7498039268fbe1f75672b5dea6fd154511d53c7f25867d933964ab734582c609"
+      }
+    },
+    "7E": {
+      "trace": "WP-7E",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7E-001",
+      "scope": "Patterns and explained highlights",
+      "dependencies": [
+        "4G",
+        "5E",
+        "7B",
+        "7C",
+        "7D"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "frontend/src/phase7.ts": "b371b655d805f86a862f8d773bc330cfab174cacd818d877508bfb0a513925f0",
+        "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+        "benchmarks/practical.py": "7498039268fbe1f75672b5dea6fd154511d53c7f25867d933964ab734582c609"
+      }
+    },
+    "7G": {
+      "trace": "WP-7G",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7G-001",
+      "scope": "Historical scenario retrieval",
+      "dependencies": [
+        "7A",
+        "4J",
+        "5I"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "backend/tactics.py": "9b4d00272113648a46029294bdd0e9da41e05555cd6f2fe37a20325c9ba8dc81",
+        "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+        "benchmarks/practical_check.py": "8fe6336ab4d4d5cee9ad0c8fc627f5853d751eed274ecce65f16650c9679baf5"
+      }
+    },
+    "7H": {
+      "trace": "WP-7H",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7H-001",
+      "scope": "Observable tactical classification",
+      "dependencies": [
+        "7G",
+        "5I"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "backend/tactics.py": "9b4d00272113648a46029294bdd0e9da41e05555cd6f2fe37a20325c9ba8dc81",
+        "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7"
+      }
+    },
+    "7I": {
+      "trace": "WP-7I",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7I-001",
+      "scope": "Empirical tactical frequencies",
+      "dependencies": [
+        "7H",
+        "7A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7",
+        "backend/practice.py": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0"
+      }
+    },
+    "7J": {
+      "trace": "WP-7J",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7J-001",
+      "scope": "Level 2 historical route graph",
+      "dependencies": [
+        "4A",
+        "4L",
+        "5A",
+        "7A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7",
+        "backend/practice.py": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0"
+      }
+    },
+    "7K": {
+      "trace": "WP-7K",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7K-001",
+      "scope": "Experimental movement and observed team patterns",
+      "dependencies": [
+        "7J",
+        "7I"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7",
+        "benchmarks/life_motion.py": "0a1d26852c6500e9d711881b034a1ea30d47dac89cd629ab6100227ff5cbe548"
+      }
+    },
+    "7L": {
+      "trace": "WP-7L",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7L-001",
+      "scope": "Utility sequence and interaction analysis",
+      "dependencies": [
+        "4L",
+        "5I",
+        "7A"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "frontend/src/Lab.tsx": "58c6e555071f458ea72398d1a2ae120e37477b7bee62a30631b2f5966537a40d",
+        "frontend/src/phase7.ts": "b371b655d805f86a862f8d773bc330cfab174cacd818d877508bfb0a513925f0",
+        "benchmarks/practical_check.py": "8fe6336ab4d4d5cee9ad0c8fc627f5853d751eed274ecce65f16650c9679baf5",
+        "frontend/e2e/rehearsal.mjs": "c076409406e9290a135ab0c3aea1880715032663ba026ff76d064f7d4b9be341"
+      }
+    },
+    "7M": {
+      "trace": "WP-7M",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7M-001",
+      "scope": "Constrained timing simulation",
+      "dependencies": [
+        "7K",
+        "7L"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "backend/practice.py": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0",
+        "backend/simulation.py": "a491644e17d747c825871197da08ddf1fd90c1c0172c20c3015340e159b3fa48",
+        "frontend/src/practice-data.ts": "32dbbb9418d064a1afb5c601e3a5cfaf19364239e92ebcecf42ab94875d9fc8f",
+        "tests/test_lab.py": "bebfc9ec63fe6b51b19468330f9e20ed4973ba718dbd3023d422bbebf46afe87"
+      }
+    },
+    "7N": {
+      "trace": "WP-7N",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7N-001",
+      "scope": "Interactive What-If comparison",
+      "dependencies": [
+        "7M",
+        "4E",
+        "7B",
+        "7C",
+        "7D",
+        "7E",
+        "7G"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "frontend/src/Lab.tsx": "58c6e555071f458ea72398d1a2ae120e37477b7bee62a30631b2f5966537a40d",
+        "frontend/src/Shell.tsx": "cb9f87f6beb1fbf4e97eda0ed176bfe9d5eb70f5d8ea0ca8117890e65f7ab22e",
+        "frontend/src/practice.css": "172a60757c9e7f79de9b185c13e5f9ff5ea1414b75367d42b33fb550a0e11b0e",
+        "frontend/e2e/rehearsal.mjs": "c076409406e9290a135ab0c3aea1880715032663ba026ff76d064f7d4b9be341"
+      }
+    },
+    "7O": {
+      "trace": "WP-7O",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7O-001",
+      "scope": "Scenario interpretation and coaching",
+      "dependencies": [
+        "7N",
+        "6D",
+        "6E"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "frontend/src/Reports.tsx": "ffb3e7c34dccd005fbed418223db56095e374b7bd03b27a21934c4885e926b90",
+        "backend/lab.py": "c8fc683a3e34a298702e440b5027f5c25956c6c25ced16e8f9df866efab1f9a8",
+        "frontend/src/practice.css": "172a60757c9e7f79de9b185c13e5f9ff5ea1414b75367d42b33fb550a0e11b0e"
+      }
+    },
+    "7P": {
+      "trace": "WP-7P",
+      "state": "COMPLETED",
+      "revision": "P7.1",
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "handoff": "HANDOFF-7P-001",
+      "scope": "Model feasibility and comparison",
+      "dependencies": [
+        "7B",
+        "7C",
+        "7D",
+        "7I",
+        "7K",
+        "7L",
+        "7M"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "local-boundary": "PASS",
+        "specific": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "holds": [],
+      "files": {
+        "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+        "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+        "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+        "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+        "docs/phase-7-study.md": "c855b738f8d53d226725964d20820034a51f502300cd447f5498d1bccf55503f",
+        "docs/phase-7-gates.md": "372be92a158403495d309b131b668fd97d1fb445f5e98e3cd32fabf2f040d61d",
+        "docs/phase-7-continuations.md": "c061638267a3ed533d0906db6735bcf5bf1132380664a5d374094605df751482",
+        "benchmarks/practical.py": "7498039268fbe1f75672b5dea6fd154511d53c7f25867d933964ab734582c609",
+        "benchmarks/practical_check.py": "8fe6336ab4d4d5cee9ad0c8fc627f5853d751eed274ecce65f16650c9679baf5"
+      }
+    }
+  },
+  "superseded": {
+    "backend/jobs.py": "e42a6b6a37baa176c76e8855c6e2e896168c2d7d304fdc095bd2b4441961e05d",
+    "scripts/revision.py": "28e580361479788238694cdc0eff444de1b01dde7a39f66c35c35bce05e98127"
+  },
+  "current": {
+    "backend/jobs.py": "11358a0c5f1f8411d3d025943733901335ea227734caddb7d0bd702753e109f8",
+    "scripts/revision.py": "7f682af9908bc9f1ff742ce517c31df93882125d8edfdb6222b7286a8fb08e61"
+  },
+  "checkpoint": "PHASE-7-PRACTICAL-005",
+  "prior": "bce48316082141f1a2d94074665044764656290fbe5242728382bc55be3b379c",
+  "approvedPlan": "d8c4340ddf164a2554d5af990f7412b2e3420a542a3a0e0f43c8576b259eb121",
+  "end": "2026-12-16T00:10:05-08:00",
+  "accepted": 65,
+  "inventory": 78,
+  "preview": "Previous build only. No P7.1 deployment",
+  "modelRelease": false,
+  "generation": false,
+  "automaticSync": false,
+  "work": {
+    "7A": {
+      "trace": "WP-7A",
+      "status": "local",
+      "evidence": "analytics/cohort.py",
+      "benchmark": "BM-7A-001",
+      "supplement": "analytics/population.py",
+      "study": "BM-7A-002",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7A-001"
+    },
+    "7B": {
+      "trace": "WP-7B",
+      "status": "local",
+      "evidence": "benchmarks/forecast.py",
+      "benchmark": "BM-7B-001",
+      "supplement": "analytics/prefixes.py",
+      "study": "BM-7A-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7B-001",
+      "decision": "10,270 matched nonterminal events in 1,696 rounds. Paired prefix, orientation, replay, sign, missing input and label mutation checks passed. The test accuracy measures round outcomes.",
+      "advanced": "Independently validated swings and domain transfer"
+    },
+    "7C": {
+      "trace": "WP-7C",
+      "status": "local",
+      "evidence": "analytics/conditional.py",
+      "benchmark": "BM-7C-001",
+      "supplement": "benchmarks/expanded.py",
+      "study": "BM-7A-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7C-001",
+      "decision": "Catalog baskets, slot replacement, streaks, survival exception, cap, invalid patch and distinct prior receipt checks passed. 1,613 rounds have a recovery estimate. No complete receipt feed or purchase recommendations.",
+      "advanced": "Purchase prediction, exhaustive receipts, legality and recommendations"
+    },
+    "7D": {
+      "trace": "WP-7D",
+      "status": "local",
+      "evidence": "benchmarks/forecast.py",
+      "benchmark": "BM-7D-001",
+      "supplement": "benchmarks/phase7_review.py",
+      "study": "BM-7A-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7D-001",
+      "decision": "807 distinct eligible outcomes underpin the population record. All indexed rounds link team identities, historical map summaries, composition, opening activity and a development map estimate. The 13 additions stay reserved.",
+      "advanced": "1,000 outcomes, calibrated match, subgroup transfer and roster modeling"
+    },
+    "7E": {
+      "trace": "WP-7E",
+      "status": "local",
+      "evidence": "frontend/src/phase7.ts",
+      "benchmark": "BM-7E-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7E-001",
+      "decision": "Recomputed every event score and the exact top 20. Repeated eliminations and large first changes have map and patch denominators. Raw highlights remain available without a model.",
+      "advanced": "Validated significance, comprehensive VOD and causal attribution"
+    },
+    "7F": {
+      "trace": "WP-7F",
+      "status": "local",
+      "evidence": "docs/phase-7.md",
+      "benchmark": "BM-7F-001",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7F-001"
+    },
+    "7G": {
+      "trace": "WP-7G",
+      "status": "local",
+      "evidence": "backend/tactics.py",
+      "benchmark": "BM-7G-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7G-001",
+      "decision": "1,478 queries have earlier independent matches. Checked every returned clock, rank and patch tier plus sparse rosters, missing evidence, duplicates and hand-calculated scores.",
+      "advanced": "Blinded relevance study, certified layouts and learned similarity"
+    },
+    "7H": {
+      "trace": "WP-7H",
+      "status": "local",
+      "evidence": "backend/tactics.py",
+      "benchmark": "BM-7H-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7H-001",
+      "decision": "Observed movement, holds, convergence, rotation proxies and direct plant events have separate rules. Verified real tag totals and life, gap, pause and tie exclusions. No expert accuracy claim.",
+      "advanced": "Blinded human annotations, site intent and expert validation"
+    },
+    "7I": {
+      "trace": "WP-7I",
+      "status": "local",
+      "evidence": "analytics/conditional.py",
+      "benchmark": "BM-7I-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7I-001",
+      "decision": "Counts remain grouped by team, map, side and patch. Verified overlapping rule counts and all outgoing frequency denominators. No predictive probability claim.",
+      "advanced": "Calibrated tactical probabilities, adaptation and independent domain tests"
+    },
+    "7J": {
+      "trace": "WP-7J",
+      "status": "local",
+      "evidence": "backend/simulation.py",
+      "benchmark": "BM-7J-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7J-001",
+      "decision": "2,576 recorded transitions across 12 map, patch and side contexts. Verified direct edges, entry times, unknown cells and continuity exclusions. Level 2 only.",
+      "advanced": "Level 3 verified navigation, collision geometry, floor, meshes and rules"
+    },
+    "7K": {
+      "trace": "WP-7K",
+      "status": "local",
+      "evidence": "analytics/continuations.py",
+      "benchmark": "BM-7K-001",
+      "supplement": "benchmarks/native_study.py",
+      "study": "BM-7A-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7K-001",
+      "decision": "Reused five frozen horizons and the 4,631-segment study. Checked future truncation, observed routes, team summaries, endpoint and displacement displays. No coordinate accuracy percentage.",
+      "advanced": "Precise coordinates and probabilistic joint trajectories"
+    },
+    "7L": {
+      "trace": "WP-7L",
+      "status": "local",
+      "evidence": "benchmarks/continuations.py",
+      "benchmark": "BM-7L-001",
+      "supplement": "benchmarks/utility_calibration.py",
+      "study": "BM-7A-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7L-001",
+      "decision": "258 disjoint chronological suffix checks and 900 indexed historical copy references. Verified cast order, prior readiness handling, timing edits, charge failures and manual schematic coverage. Landing prediction removed.",
+      "advanced": "Landing prediction removed. Independent interaction and caster models deferred"
+    },
+    "7M": {
+      "trace": "WP-7M",
+      "status": "local",
+      "evidence": "backend/simulation.py",
+      "benchmark": "BM-7M-001",
+      "supplement": "benchmarks/phase7_audit.py",
+      "study": "BM-7M-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7M-001",
+      "decision": "119 starting cells support at least two resampled alternatives. Checked paired seeds, charge denial, deadline sensitivity and existing durable restoration. No combat or win simulation.",
+      "advanced": "Validated spatial priors, encounters and tactical wins"
+    },
+    "7N": {
+      "trace": "WP-7N",
+      "status": "local",
+      "evidence": "frontend/src/Lab.tsx",
+      "benchmark": "BM-7N-001",
+      "supplement": "frontend/src/Lab.tsx",
+      "study": "BM-7M-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7N-001",
+      "decision": "Authenticated local Lab exercised real route selection, estimated changes, credit baskets, placement, seek, reset and paired exercises. Replay component exercised event navigation and timing edits with isolated inputs.",
+      "advanced": "Joint world playback and validated counterfactual effects"
+    },
+    "7O": {
+      "trace": "WP-7O",
+      "status": "local",
+      "evidence": "frontend/src/Reports.tsx",
+      "benchmark": "BM-7O-001",
+      "supplement": "benchmarks/lab_preview.py",
+      "study": "BM-7M-002",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7O-001",
+      "decision": "Authenticated Reports view retained the session comparison and timing edits, displayed references and withheld private print output. Paid and external interpretation paths remained disabled.",
+      "advanced": "Separate export authorization and generated interpretation"
+    },
+    "7P": {
+      "trace": "WP-7P",
+      "status": "local",
+      "evidence": "docs/phase-7.md",
+      "benchmark": "BM-7P-001",
+      "review": "docs/phase-7-practical.md",
+      "pending": [],
+      "revision": "P7.1",
+      "delivery": "COMPLETED",
+      "acceptance": "HANDOFF-7P-001",
+      "decision": "Compared the frozen studies, stronger and weaker baselines, calibration, latency, memory and negative feasibility. Independent encounter and terminal predictions remain withheld.",
+      "advanced": "Qualified joint, encounter and terminal models"
+    }
+  },
+  "combat": {
+    "task": "7P.C1",
+    "encounter": "Ineligible",
+    "terminal": "Ineligible",
+    "activation": false
+  },
+  "files": {
+    ".vercelignore": "bb5c635eb82579f765e6046b39e0e36f1ac17190357a47c936338672a3aefe4c",
+    "analytics/ability_sample.py": "77d9b56bfd3feaa371cf3fb70209dc3405275d6df8bca44084ccdb1ab3db989d",
+    "analytics/ability_study.py": "88ebf46fc707da32d11f0d38af13a85acad08138ee685b659daa92b091513318",
+    "analytics/cohort.py": "46a23fa386648e89d4bed7f028f36e3a6f963142781f3c9e86566be32fb044c9",
+    "analytics/conditional.py": "e1fd77867a695ce8dec3f2eb49a15a4e8f0fa14c1e594bf96b30e361586cc134",
+    "analytics/continuations.py": "d803d98270c12fdc22a14ef1853acf76c09c01bff5d8accd369bc2f1ffce5d35",
+    "analytics/coverage_study.py": "b78e1c47b5ba022d483de807ed30edffa5c4fd6df9ce4097a1311b0248c77ded",
+    "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7",
+    "analytics/population.py": "dfdb494f82558aea8e94f34a9628166127eb749ab48db98ad3996a3769e39b97",
+    "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+    "analytics/prefixes.py": "cc62a881d2a211c582d363ffd8c08780f7f1bf87cc8b3e497720bf3b9ca9dfee",
+    "analytics/rollout.py": "023aa62f8bb62ae7a43583e8826c8064a116f55836aff86fb45593e4b184d95c",
+    "backend/advanced.py": "879f86e08daf5c0063ae9efe7a9c8fec90ac82dd88e7da1a6a0739ac4b28fca4",
+    "backend/app.py": "97f8800c5221502743a754369b332597a2505ea3d8e756c6aa6d10eb72aa0ac7",
+    "backend/forecast.py": "9621c5595a649a2d3ef1922d8412c21780540ef9387435dbbcbbab53a9126020",
+    "backend/jobs.py": "11358a0c5f1f8411d3d025943733901335ea227734caddb7d0bd702753e109f8",
+    "backend/lab.py": "c8fc683a3e34a298702e440b5027f5c25956c6c25ced16e8f9df866efab1f9a8",
+    "backend/practice.py": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0",
+    "backend/simulation.py": "a491644e17d747c825871197da08ddf1fd90c1c0172c20c3015340e159b3fa48",
+    "backend/tactics.py": "9b4d00272113648a46029294bdd0e9da41e05555cd6f2fe37a20325c9ba8dc81",
+    "benchmarks/continuation_review.py": "bc5b97d6c5428d776e6b7ee696b8047f8ca3864f597b1e786befb6d2766ca4aa",
+    "benchmarks/continuations.py": "23ca1d33b4d0cb6f7f9d29396d777c3b78d83b53d94446f3698768ed18e34f85",
+    "benchmarks/expanded.py": "f8370dc50e84d9e8ba504573af24a49552099b8e8e4c3288b71e3718f5305ccc",
+    "benchmarks/forecast.py": "ebf8346d2086fd05f1211a6bca5f341f54845d3a0d734438cf23a04696f3d2d5",
+    "benchmarks/gates.py": "c0e8d1e00cd07811a187ef93d232ca7438349f32a3b4fb8bd0f87e40fcf0bc0d",
+    "benchmarks/lab_browser.py": "3cc47460875148e9f17e5653298da1e616b21dda1d3466b38c8ef0d2bb58cbfa",
+    "benchmarks/lab_preview.py": "c7f4fe3eabdd1971e40535e3e08bf0de406f0b2777c20b26ba757e30a80ff49c",
+    "benchmarks/life_motion.py": "0a1d26852c6500e9d711881b034a1ea30d47dac89cd629ab6100227ff5cbe548",
+    "benchmarks/map_calibration.py": "b59fb9d580d6c3b3b229ce9a9484691a03fdc526a445d696898869c2c86b04e2",
+    "benchmarks/native_study.py": "9ce7f02c839b028e84b29c2374d92ea0d2fc00df93b66106d6ebdf0c94003f8b",
+    "benchmarks/notification_delivery.py": "d47a1cc8cf9ac5b934e541e6b1ddf6eb250d59e19596218799e18f133dfa355d",
+    "benchmarks/phase7.py": "ce37b9c2583c9b583a779ed2a7451af6846c4c8945776551ecd49f258b810a9f",
+    "benchmarks/phase7_audit.py": "5ea37918e8207f4e934928d781de46ed730054e185d07891dd36ff2d158935ce",
+    "benchmarks/phase7_review.py": "76db136982ccf44562a587dfea0fd9adacba037a13370f58119af79611d519b4",
+    "benchmarks/practical.py": "7498039268fbe1f75672b5dea6fd154511d53c7f25867d933964ab734582c609",
+    "benchmarks/practical_check.py": "8fe6336ab4d4d5cee9ad0c8fc627f5853d751eed274ecce65f16650c9679baf5",
+    "benchmarks/sequence_order.py": "4e56c01fa508a1dfd39dbca40e84fc8ef6e6f14dda93d744deaa85fe20242917",
+    "benchmarks/utility_calibration.py": "074e158b59aecdb52c7dfee5ed7ac5d96c9eece101b9e23cdefdf01e0ec507d9",
+    "docs/phase-7-amendment.json": "6e792e52c9bc8094f00f0b15c43b4dca430a81e0c34b42483d5b300c60c16c1c",
+    "docs/phase-7-continuations.md": "c061638267a3ed533d0906db6735bcf5bf1132380664a5d374094605df751482",
+    "docs/phase-7-gates.md": "372be92a158403495d309b131b668fd97d1fb445f5e98e3cd32fabf2f040d61d",
+    "docs/phase-7-practical.md": "98b4fd42124b1b9fa569311c41bd0cb51cab8184aa403893632de7c8fc62cec4",
+    "docs/phase-7-study.md": "c855b738f8d53d226725964d20820034a51f502300cd447f5498d1bccf55503f",
+    "docs/phase-7-trace.csv": "9e937f1ced11771473674e70517d705f32dec09344a210b940f5dfe6b126f6ad",
+    "docs/phase-7.md": "0d1954d28a0286119dc2caf9c2aca82efa3235cab6df7174c9466ae115341d8f",
+    "frontend/e2e/lab.spec.ts": "717590ea960a3440217575d3faa080513a7dbe7fe3c19eadf8dcbeff64bf4d59",
+    "frontend/e2e/rehearsal.mjs": "c076409406e9290a135ab0c3aea1880715032663ba026ff76d064f7d4b9be341",
+    "frontend/e2e/study.spec.ts": "b8657bfd11ca5acf9fde5cfbb04e0e682a225b341aca18b3bc1b13be420de9cf",
+    "frontend/src/CreditOptions.tsx": "4f2b0658ac41df484488b69a2a7f6883e9a774185849002d05afca30195f1c86",
+    "frontend/src/Lab.tsx": "58c6e555071f458ea72398d1a2ae120e37477b7bee62a30631b2f5966537a40d",
+    "frontend/src/Practice.tsx": "1ffff850f0cbd64abf4e58dee1a05daa7f2967f6065a3aa47a607aec51dd5591",
+    "frontend/src/PracticePanel.tsx": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+    "frontend/src/PurchaseOptions.tsx": "81fc853bc5c0447ddd51c6e8176e7e847fd3321efb670f10641f20d4c28b0255",
+    "frontend/src/Replay.tsx": "185edaa5e279a2bc43f75547a93bb65813a1565f34ccdbfb6dc2b18f0c003a1d",
+    "frontend/src/Reports.tsx": "ffb3e7c34dccd005fbed418223db56095e374b7bd03b27a21934c4885e926b90",
+    "frontend/src/Shell.tsx": "cb9f87f6beb1fbf4e97eda0ed176bfe9d5eb70f5d8ea0ca8117890e65f7ab22e",
+    "frontend/src/device-worker.ts": "f15eb9609a345a8ecc820aad853943a863e0071bbcec9e0bcfe762f6812ea2b6",
+    "frontend/src/lab.css": "f79961b4c5b0752423cee73e1193897b69b1dfe5fc5966dbdeeccf1a2be6895c",
+    "frontend/src/phase7.test.ts": "5a976e4609b7480c8869a3004ee89102655c7d3ce18be33400d20818743fce23",
+    "frontend/src/phase7.ts": "b371b655d805f86a862f8d773bc330cfab174cacd818d877508bfb0a513925f0",
+    "frontend/src/practice-data.test.ts": "4375c30db07033332f79285275270deea5e2c813bf39212612197e11621db69e",
+    "frontend/src/practice-data.ts": "32dbbb9418d064a1afb5c601e3a5cfaf19364239e92ebcecf42ab94875d9fc8f",
+    "frontend/src/practice.css": "172a60757c9e7f79de9b185c13e5f9ff5ea1414b75367d42b33fb550a0e11b0e",
+    "scripts/phase7_checkpoint.py": "3ed55b3a39e0b848f67085b04ffaaf753ad7b7adeb6cac1df3ede4ca1c31d904",
+    "scripts/phase7_continuations.py": "a180673f696a0567fcc07a40fbe3305c1cdd9f64578c3caabc00eacbecfa89d3",
+    "scripts/phase7_gates.py": "e8a5f15b3842e9bd989415ce65ac3fe9ef6e7916b4cfe9c6a3ae3d71708dd09e",
+    "scripts/phase7_practical.py": "1c416940f92f0f714631c9c7964d83fa933aa05f6ecac20e46039b19100b2b75",
+    "scripts/phase7_supplement.py": "dedc046dbb489e92e572a5631400199d3814da1b88ff7f4d872c181e546dde18",
+    "scripts/revision.py": "7f682af9908bc9f1ff742ce517c31df93882125d8edfdb6222b7286a8fb08e61",
+    "tests/test_continuations.py": "cced0e00b8a69bc175f9afad862407bcc1932fa49f2d9736843c33aeba3bc27a",
+    "tests/test_lab.py": "bebfc9ec63fe6b51b19468330f9e20ed4973ba718dbd3023d422bbebf46afe87",
+    "tests/test_phase7_extensions.py": "73a32fd65fef0873d2b145150aa2d7b46328818a3189b4bc2cbe9935af1eb7f9",
+    "tests/test_phase7_study.py": "c293acb149387e910a9c1447a30cc1f4cb1dda10af36a9c1992d918f9ba23254",
+    "tests/test_practical.py": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+    "tests/test_study_gates.py": "7c03074f2283ca2b739e38ca2b6918241911617cba9ffb243b0c36f56bad3b80"
+  },
+  "initialRegister": "PHASE-7-LOCAL-001",
+  "hosted": {
+    "id": "dpl_8yEZFCN5BwiysjGkzfdFZp4Nmh9L",
+    "previous": "dpl_4Z31C4dcEArjwVyUkusRhbyce9UY",
+    "package": "324179fa61004b8aa3542e71dd0180978e7ab9279a731d6f6e861060a73cf8e1",
+    "capture": "3aa2259d1dabfa3bdce0c93f23841d68a1f37734e252297d68a2641d0c1d450d",
+    "cards": 47,
+    "runs": 2,
+    "draws": 128,
+    "seconds": [
+      8.734,
+      8.625
+    ],
+    "pairedReadiness": 1,
+    "browser": true,
+    "revoked": true,
+    "generation": false,
+    "classification": "MEASURED_PREVIEW",
+    "recorded": "2026-12-16T05:00:43.489677+00:00",
+    "origin": "https://match-room-0d-vswghpcn-ning17.vercel.app"
+  },
+  "evaluation": {
+    "map": {
+      "series": 794,
+      "rows": 1926,
+      "foldSeries": [
+        562,
+        110,
+        122
+      ],
+      "split": [
+        1374,
+        256,
+        296
+      ],
+      "numericOnly": true,
+      "release": false,
+      "metrics": {
+        "accuracy": 0.6216216216216216,
+        "logLoss": 0.6536952038576219,
+        "brier": 0.23076490235488314,
+        "ece": 0.04748806018748712
+      },
+      "frequency": {
+        "accuracy": 0.527027027027027,
+        "logLoss": 0.6927132203006844,
+        "brier": 0.24978302514486037,
+        "ece": 0.022660214799953324
+      },
+      "simple": {
+        "accuracy": 0.6047297297297297,
+        "logLoss": 0.6661644889749139,
+        "brier": 0.23660796791365463,
+        "ece": 0.017130664469473172
+      }
+    },
+    "match": {
+      "series": 794,
+      "rows": 794,
+      "foldSeries": [
+        562,
+        110,
+        122
+      ],
+      "split": [
+        562,
+        110,
+        122
+      ],
+      "numericOnly": false,
+      "release": false,
+      "metrics": {
+        "accuracy": 0.5737704918032787,
+        "logLoss": 0.6553638244848004,
+        "brier": 0.2323711580815407,
+        "ece": 0.04420178172876932
+      },
+      "frequency": {
+        "accuracy": 0.5327868852459017,
+        "logLoss": 0.6919748286529538,
+        "brier": 0.24941390447784872,
+        "ece": 0.02211072866227227
+      },
+      "simple": {
+        "accuracy": 0.5983606557377049,
+        "logLoss": 0.6555372454922708,
+        "brier": 0.23171930803396767,
+        "ece": 0.036037324618762155
+      }
+    },
+    "round": {
+      "series": 221,
+      "rows": 135849,
+      "foldSeries": [
+        142,
+        36,
+        43
+      ],
+      "split": [
+        88044,
+        20963,
+        26842
+      ],
+      "numericOnly": true,
+      "release": false,
+      "metrics": {
+        "accuracy": 0.7648088816034573,
+        "logLoss": 0.47424546792801725,
+        "brier": 0.15680986180402703,
+        "ece": 0.006935314125143922
+      },
+      "frequency": {
+        "accuracy": 0.5056627673049698,
+        "logLoss": 0.6931182861533716,
+        "brier": 0.24998555283499344,
+        "ece": 0.004197590802203314
+      },
+      "simple": {
+        "accuracy": 0.7316518888309366,
+        "logLoss": 0.5019722965191717,
+        "brier": 0.16805181476155792,
+        "ece": 0.012814737234610693
+      }
+    },
+    "recovery": {
+      "series": 221,
+      "rows": 10566,
+      "foldSeries": [
+        142,
+        36,
+        43
+      ],
+      "split": [
+        6879,
+        1614,
+        2073
+      ],
+      "numericOnly": true,
+      "release": false,
+      "metrics": {
+        "accuracy": 0.6073323685479981,
+        "logLoss": 0.6401277901760631,
+        "brier": 0.22532830095894768,
+        "ece": 0.024477037182403214
+      },
+      "frequency": {
+        "accuracy": 0.6111915098890497,
+        "logLoss": 0.6684069496769552,
+        "brier": 0.23772958198203822,
+        "ece": 0.009650588243459742
+      },
+      "simple": {
+        "accuracy": 0.6092619392185239,
+        "logLoss": 0.6631551854195036,
+        "brier": 0.23523652081824858,
+        "ece": 0.011723454175951603
+      }
+    },
+    "opening": {
+      "series": 221,
+      "rows": 10455,
+      "foldSeries": [
+        142,
+        36,
+        43
+      ],
+      "split": [
+        6801,
+        1613,
+        2041
+      ],
+      "numericOnly": true,
+      "release": false,
+      "metrics": {
+        "accuracy": 0.6340029397354238,
+        "logLoss": 0.6269780882782406,
+        "brier": 0.21924476577046856,
+        "ece": 0.018243824809198752
+      },
+      "frequency": {
+        "accuracy": 0.6099951004409603,
+        "logLoss": 0.6688800958992104,
+        "brier": 0.2379631370565187,
+        "ece": 0.00787776475504248
+      },
+      "simple": {
+        "accuracy": 0.6099951004409603,
+        "logLoss": 0.6415425242090971,
+        "brier": 0.22595800524518206,
+        "ece": 0.020480869527052935
+      }
+    },
+    "nextRecordedAbility": {
+      "testSeries": 36,
+      "release": false,
+      "metrics": {
+        "n": 48753,
+        "logLoss": 3.2321439624956096,
+        "brier": 0.9345811938703409,
+        "accuracy": 0.1497343753204931,
+        "top3": 0.325928660800361,
+        "ece": 0.047838727424372104
+      }
+    },
+    "native": {
+      "placement": {
+        "total": 63369,
+        "supported": 0,
+        "landing": null,
+        "weight": 0.25
+      },
+      "movement": {
+        "1": {
+          "n": 6563,
+          "eligible": 18754,
+          "weight": 0.3,
+          "meanOffset": 110.02834069785159,
+          "endpoint": 269.68561780175577,
+          "q90": 571.1059311656688,
+          "static": 277.55565969872066,
+          "linear": 337.3211899171248
+        },
+        "3": {
+          "n": 4894,
+          "eligible": 18714,
+          "weight": 0.15,
+          "meanOffset": 108.36125868410298,
+          "endpoint": 853.1046114467315,
+          "q90": 1654.7685884659272,
+          "static": 878.8302264700887,
+          "linear": 1133.4033276287532
+        },
+        "5": {
+          "n": 4560,
+          "eligible": 18658,
+          "weight": 0.15,
+          "meanOffset": 109.5703947368421,
+          "endpoint": 1269.2836117974523,
+          "q90": 2339.83916137549,
+          "static": 1297.6579013295354,
+          "linear": 1807.0967533377473
+        },
+        "10": {
+          "n": 3807,
+          "eligible": 18380,
+          "weight": 0.05,
+          "meanOffset": 108.09850275807723,
+          "endpoint": 1971.3292479863214,
+          "q90": 3624.9836815557555,
+          "static": 1996.2202402392581,
+          "linear": 3335.903912201069
+        },
+        "20": {
+          "n": 3102,
+          "eligible": 17436,
+          "weight": 0.05,
+          "meanOffset": 110.70986460348162,
+          "endpoint": 2772.6229263967934,
+          "q90": 5188.403728501748,
+          "static": 2786.63236832024,
+          "linear": 6318.757145627487
+        }
+      },
+      "release": false,
+      "verifiedLife": false,
+      "calibrated": false
+    },
+    "reserve": {
+      "verified": 13,
+      "population": 807,
+      "release": false
+    },
+    "motionTransfer": {
+      "horizons": {
+        "1": {
+          "n": 1137,
+          "rounds": 105,
+          "means": [
+            108.94283201407212,
+            237.9567536544373,
+            239.72930457498134,
+            295.96457181636845,
+            162.4091448576551,
+            162.58129716781664,
+            198.82640286238617
+          ]
+        },
+        "3": {
+          "n": 484,
+          "rounds": 49,
+          "means": [
+            92.8801652892562,
+            772.569779259964,
+            800.6624277887339,
+            957.9414631646376,
+            438.3342319831958,
+            460.91112538459765,
+            533.5306929980229
+          ]
+        },
+        "5": {
+          "n": 333,
+          "rounds": 32,
+          "means": [
+            112.08408408408408,
+            1264.6105507290079,
+            1329.8571104959885,
+            1605.9063934211777,
+            703.1114733207269,
+            747.585017472761,
+            874.1943851643582
+          ]
+        },
+        "10": {
+          "n": 178,
+          "rounds": 20,
+          "means": [
+            99.78651685393258,
+            1824.8455064782415,
+            1852.0860091824413,
+            2687.4982563883495,
+            1118.9442743075845,
+            1129.7204236571906,
+            1577.7299129913451
+          ]
+        },
+        "20": {
+          "n": 16,
+          "rounds": 3,
+          "means": [
+            132.5625,
+            4475.420739190766,
+            4477.845900250161,
+            4531.4273385238075,
+            2872.0778524770267,
+            2873.9899268506842,
+            2888.215534893666
+          ]
+        }
+      },
+      "release": false
+    },
+    "order": {
+      "testSeries": 32,
+      "metrics": {
+        "n": 45900,
+        "logLoss": 2.996177796301113,
+        "brier": 0.9213399252310187,
+        "accuracy": 0.17549019607843136,
+        "top3": 0.3773856209150327,
+        "ece": 0.03634501287523855,
+        "exact": 0.0010775862068965517,
+        "edit": 0.7265679692680622,
+        "chains": 1856
+      },
+      "release": false
+    },
+    "mapBoundary": {
+      "series": 12,
+      "test": 28,
+      "ece": 0.13763635126404622,
+      "release": false
+    },
+    "continuation": {
+      "scope": "development",
+      "release": false,
+      "trainSeries": 142,
+      "developmentSeries": 36,
+      "counts": {
+        "chains": 982,
+        "targets": 30428,
+        "noHistory": 82,
+        "unknown": 44,
+        "censored": 715
+      },
+      "scores": {
+        "firstOrder": {
+          "exact": 0.0,
+          "edit": 0.9048698342402116,
+          "orderedF1": 0.10400214143207517,
+          "pairF1": 0.041228629745640545,
+          "lengthMAE": 5.929735234215886
+        },
+        "previous": {
+          "exact": 0.0,
+          "edit": 0.7642476052321113,
+          "orderedF1": 0.38577457339567567,
+          "pairF1": 0.17227127497038514,
+          "lengthMAE": 7.504073319755601
+        },
+        "profile": {
+          "exact": 0.0,
+          "edit": 0.780279804977475,
+          "orderedF1": 0.3691259288292711,
+          "pairF1": 0.16528609984320516,
+          "lengthMAE": 5.929735234215886
+        }
+      },
+      "peak": 211812352,
+      "cpu": 3.328125,
+      "seconds": 3.420513899999605
+    },
+    "symmetricMap": {
+      "scope": "development",
+      "release": false,
+      "diagnostics": {
+        "all": {
+          "parent": 0.056826123005056954,
+          "symmetric": 0.050043826615127886
+        },
+        "side/defender": {
+          "parent": 0.07983828728421105,
+          "symmetric": 0.08530051387782747
+        },
+        "side/attacker": {
+          "parent": 0.09902676789895154,
+          "symmetric": 0.04301121108719727
+        },
+        "unseen patch": {
+          "parent": 0.05775490760494351,
+          "symmetric": 0.057312711936283046
+        },
+        "unseen team": {
+          "parent": 0.10533238831738961,
+          "symmetric": 0.09266395874238745
+        }
+      }
+    },
+    "practical": {
+      "release": false,
+      "scope": "P7.1 local experiment",
+      "stats": {
+        "eligible": 807,
+        "prior": 13,
+        "series": 36,
+        "rounds": 1696,
+        "events": 10270,
+        "recovery": 1613,
+        "maps": 1696,
+        "links": 1478,
+        "copies": 900,
+        "groups": 12,
+        "tags": {
+          "Converging teammates": 133,
+          "Attacking movement": 151,
+          "Plant observed": 107,
+          "Rotation proxy": 178,
+          "Position held": 128,
+          "Defensive hold": 128
+        },
+        "edges": 2576,
+        "cpu": 9.671875,
+        "seconds": 9.852608400000463,
+        "peak": 239349760
+      },
+      "suffix": {
+        "series": 7,
+        "n": 258,
+        "censored": 134,
+        "copy": [
+          0.0,
+          0.7530029825902276,
+          0.41189985316315536,
+          0.1881050132583706,
+          8.24031007751938
+        ],
+        "last": [
+          0.0,
+          0.7493386203300909,
+          0.4159597352510956,
+          0.1917304465327568,
+          8.13953488372093
+        ],
+        "range": [
+          0.7492517191450503,
+          0.7569337380087166
+        ],
+        "cpu": 1.953125,
+        "seconds": 2.0100613000013254
+      },
+      "sourceRevision": "af2355877299e99b27e247951415e6fb5a40fc82",
+      "nominalCases": 807,
+      "refits": 0
+    }
+  },
+  "health": {
+    "training": "accepted infrastructure",
+    "updates": "authenticated polling only",
+    "currentPreview": "Historical permitted paths only",
+    "models": "Original qualified tasks withheld. Local P7.1 research only",
+    "release": false,
+    "practical": "Local participant only"
+  },
+  "ownerAccepted": "PHASE-7-GATES-003",
+  "originalPlan": "469566c0e84616cc4a3d9946e3479332cf6a50e3e1f5a6e07957dd2e5e82cd63",
+  "scopeRevision": "P7.1"
+}

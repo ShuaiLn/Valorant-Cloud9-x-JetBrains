@@ -73,7 +73,7 @@ def snapshot(db, period=None):
         "memory_gb_h": row["elapsed"] * 2 / 3600,
         "reserve": RESERVE,
         "allowance": ALLOWANCE,
-        "environment": "Local" if settings.local else "Preview",
+        "environment": settings.environment.title(),
     }
 
 
@@ -131,8 +131,7 @@ def release(db, jid):
 
 
 def resume(db):
-    db.execute("""UPDATE private.jobs SET due=now() WHERE id IN
-        (SELECT id FROM private.jobs WHERE state='PAUSED_BUDGET' AND due>now() ORDER BY created LIMIT 20 FOR UPDATE SKIP LOCKED)""")
+    db.execute("SELECT private.wake_budget()")
 
 
 def reconcile(db, job, value, m):

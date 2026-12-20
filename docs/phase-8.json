@@ -1,0 +1,342 @@
+{
+  "parent": "PHASE-7-PRACTICAL-005",
+  "sha256": "73e6d6aa8b2b02eeae74e78fd20773cefeaa9388a3bca0043d5d4c114198a889",
+  "release": false,
+  "changes": {
+    "backend/app.py": {
+      "prior": "97f8800c5221502743a754369b332597a2505ea3d8e756c6aa6d10eb72aa0ac7",
+      "current": "837393572c04a9010c295787cbecd3e2213e743cbfd847f99b939a76defda0b4"
+    },
+    "backend/auth.py": {
+      "prior": "80af0b0e4ee6599141df8fc65aa2e3888d37af61a47e9274d3d5127d3ba4685f",
+      "current": "9685966e70a7f2deb1775c729835f882368469bf0b2104abd1fd44776d288cb2"
+    },
+    "backend/config.py": {
+      "prior": "b9737bfbedf12b201b28cede3db3ebb42671e552bb49b1cf2ef863c7360ec9b8",
+      "current": "058b19f9793f909ee1327b5c0b70f9ac5cacc6fdad47de337d0a87ed05742107"
+    },
+    "backend/practice.py": {
+      "prior": "551c87c6f7e91df22430b83b810dc65d1ffb5a9c7bda232f9837973e238569c0",
+      "current": "a08c441157bf5d7e3df31f872cbf4b3de6704bba6738f4d53e3de1e418c2bad4"
+    },
+    "frontend/scope-check.mjs": {
+      "prior": "540d16ead5d71937b5ac57b34ff9c7ebefbcffd6fded42dbbd44b4ff5f264df4",
+      "current": "5b7067ca8a21782b27334f3626b79221ee662e42001dc8b4c9f1bab32d8b4fdb"
+    },
+    "frontend/src/Practice.tsx": {
+      "prior": "1ffff850f0cbd64abf4e58dee1a05daa7f2967f6065a3aa47a607aec51dd5591",
+      "current": "0f8b67678967ee48b77775fb7e1c4e8ff54cb670bbd5f80a0ea01d7e50180a73"
+    },
+    "frontend/src/PracticePanel.tsx": {
+      "prior": "8212db034a69483da7a73980276b9e8aeb49a700b9e3f4b1d1253c3932024c3a",
+      "current": "a5ddefc927e653c022f9574195fa6d67a1029d0513767e6365057396333a7306"
+    },
+    "frontend/src/Replay.tsx": {
+      "prior": "185edaa5e279a2bc43f75547a93bb65813a1565f34ccdbfb6dc2b18f0c003a1d",
+      "current": "244aab2604497ba378d6b8be5d498bb19ef5e094321513ecd687108191884297"
+    },
+    "scripts/revision.py": {
+      "prior": "7f682af9908bc9f1ff742ce517c31df93882125d8edfdb6222b7286a8fb08e61",
+      "current": "286615e8899edbc49072ee3d1c5173906993c451f69c0e5ac03b57e09daf10f3"
+    },
+    "tests/test_deaths.py": {
+      "prior": "3451d4af01346bf724e935aa19a75d7fa0789c596149550ed671e02e7c2f6963",
+      "current": "4be22e42ac84e1afcdd6d47c793f86e617e151a768e2f014ad04e0aaf465d72b"
+    },
+    "tests/test_lifecycle.py": {
+      "prior": "fe8e582996965ba1f228a400d6f55f3c3606200e109cdbcf8da8fc4714af2874",
+      "current": "4ad140fc54193afdf18c242a48429d6b02b7542b8439cfe144faad2d53130716"
+    },
+    "tests/test_moments.py": {
+      "prior": "d9a5ad5fb128dbbc2fff4cde3a2f27d698f3d4cfea5aa5501fe4483ac5758abc",
+      "current": "94fb351687af44feeee61af4cfaca93ce8be2eb32b7be4764686267b1c989084"
+    },
+    "tests/test_observations.py": {
+      "prior": "132bc06edf22a2d47d6d5bf248f73f961a1a0d11dd3dbee0d89ce705122ea9af",
+      "current": "e28d2ea55b63e43408706054d5d4bab3d3658b68b339925c1a0eb1572cafada3"
+    },
+    "tests/test_practical.py": {
+      "prior": "19e9b6c54fa5a6cfc9dd2dd57a81eda3bcee4e2f82a8363347c857328bec5cd2",
+      "current": "23ccf502a0384b4b7ad5b18691afde3b85ac4776e179d2f94a45ed8b05b34174"
+    },
+    "tests/test_profiles.py": {
+      "prior": "e96eb18abe8b4c4ac3f1943b3c5cb69bcdebc969652440f75169982faf9f4241",
+      "current": "984bb60b01a78bd666f687ee1fe96be4dfcaa448800cf2bcc8684157efe99e4e"
+    },
+    "tests/test_replay.py": {
+      "prior": "75513aee8087528de148231795150b921810909238097d659872294a6338ea08",
+      "current": "61181a00fc35fa61fbf4bd63ffa375c8ea4898206395d4a2f393068f7ad60a07"
+    },
+    "tests/test_telemetry.py": {
+      "prior": "fc33e5c797093ba94bea5f8691f36050e401c9927ccfe5f7edfdbd960f5a56b1",
+      "current": "c3e715fa69d8aa356e83a8b2dfd53de4569132e62aa8e2397961317b4821833b"
+    },
+    "tests/test_tracks.py": {
+      "prior": "093e75d8d2edbf45695769d4aeec687bb0d063267db5f7dbcd26fb64a3d27a3a",
+      "current": "a5c161d99e2677a8ef4d876061c7eff4105e76898a1740eb147b53e3ba3eb64d"
+    }
+  },
+  "start": "2026-12-16T00:45:10-08:00",
+  "packages": {
+    "8A": {
+      "trace": "WP-8A",
+      "dependencies": [
+        "1F",
+        "2F",
+        "3E",
+        "4G",
+        "5G",
+        "6F",
+        "7E",
+        "7F",
+        "7O",
+        "7P"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8A-001",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "benchmarks/integration.py": "844f1e9942a83c5df5c7fee8c6ababbc53cc186e55b6a927308cd313c0653032",
+        "frontend/e2e/integration.spec.ts": "143d5e151836b08eeafd76af1560f0fff7118c80fc2b06d4f8112ca68f613d98",
+        "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578",
+        "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7",
+        "backend/auth.py": "9685966e70a7f2deb1775c729835f882368469bf0b2104abd1fd44776d288cb2",
+        "backend/config.py": "058b19f9793f909ee1327b5c0b70f9ac5cacc6fdad47de337d0a87ed05742107",
+        "backend/app.py": "837393572c04a9010c295787cbecd3e2213e743cbfd847f99b939a76defda0b4",
+        "backend/practice.py": "a08c441157bf5d7e3df31f872cbf4b3de6704bba6738f4d53e3de1e418c2bad4",
+        "frontend/src/Replay.tsx": "244aab2604497ba378d6b8be5d498bb19ef5e094321513ecd687108191884297",
+        "frontend/src/Practice.tsx": "0f8b67678967ee48b77775fb7e1c4e8ff54cb670bbd5f80a0ea01d7e50180a73",
+        "frontend/src/PracticePanel.tsx": "a5ddefc927e653c022f9574195fa6d67a1029d0513767e6365057396333a7306"
+      }
+    },
+    "8B": {
+      "trace": "WP-8B",
+      "dependencies": [
+        "2A",
+        "2B",
+        "6A",
+        "6B",
+        "8A"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8B-001",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "scripts/phase8_audit.py": "3ce829818e2dee018f65cb314bd7213d3fc7d7862fa4f5794eb4f1589b9ef4c7",
+        "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7",
+        "frontend/e2e/isolation.spec.ts": "490e198e523571cb09a9b074369183e4f6bcdaf86ef8f31bef746ef9f051c9e9",
+        "tests/test_isolation.py": "4e4519c3dcf865092dde01ae44cd55470cae4f8bdec12e9befacfa3f7872deba",
+        "tests/test_access.py": "5724324054ea646eea93fed297b88054d17e4672cce4e352077cbfb1b2d09513",
+        "tests/test_worker_routing.py": "88e6e60bcbae4f2c1cac63d8d96b44355cd1fe0b72229ec8fa2399166c1718a6"
+      }
+    },
+    "8C": {
+      "trace": "WP-8C",
+      "dependencies": [
+        "8A",
+        "8B"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED"
+      ],
+      "state": "BLOCKED",
+      "handoff": "HANDOFF-8C-001",
+      "holds": [
+        "ISSUE-004"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "BLOCKED",
+        "real": "PARTIAL",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "BLOCKED",
+        "monthly": "BLOCKED"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "benchmarks/phase8_capacity.py": "6e57add47b7b1edc9c4a9a6da519b35e39bf054eaedc671cc41307098879f2e2",
+        "benchmarks/phase8_latency.py": "720ed2aa1dee01ed19713dd56aa42156e5ff508dc984bd106130b9f627bd0494",
+        "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578"
+      }
+    },
+    "8D": {
+      "trace": "WP-8D",
+      "dependencies": [
+        "4G",
+        "5G",
+        "6F",
+        "7E",
+        "7O",
+        "7P",
+        "8A"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED"
+      ],
+      "state": "BLOCKED",
+      "handoff": "HANDOFF-8D-001",
+      "holds": [
+        "ISSUE-005"
+      ],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "BLOCKED",
+        "coach": "NOT_RUN"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "benchmarks/phase8_review.py": "3acf0c67c8efbffcea4dbcb3c989f2293c029481d0d11f106173ff8767b4712f",
+        "benchmarks/phase8_study.py": "f3ad6475912e2a4b9c6776efd5cc66f23307267ebeab86b13cba0641d1038908",
+        "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7",
+        "tests/test_practical.py": "23ccf502a0384b4b7ad5b18691afde3b85ac4776e179d2f94a45ed8b05b34174"
+      }
+    },
+    "8E": {
+      "trace": "WP-8E",
+      "dependencies": [
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "6C",
+        "7A",
+        "8A"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8E-001",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "O1-preview": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "frontend/scope-check.mjs": "5b7067ca8a21782b27334f3626b79221ee662e42001dc8b4c9f1bab32d8b4fdb",
+        "docs/phase-5-authorization.json": "407c6123fabae59c29529c8566b2c749f1352b2f3fe52c64238180f41443e116",
+        "scripts/phase8_audit.py": "3ce829818e2dee018f65cb314bd7213d3fc7d7862fa4f5794eb4f1589b9ef4c7",
+        "tests/test_project_grant.py": "a9130b348c59ea8540bc51c20ab970b0b9b7c3757390c7b82df6335189f2586a",
+        "tests/test_sync.py": "2bdee8f13745d3f4174301aa2b0ec172b92bc19aa2fa37afc780d46985ec9bcb",
+        "tests/test_device.py": "eb52d8ec544d32e3efc8e4a1dd2cd6264cb95667a6c5ec05054253abf94825fb"
+      }
+    }
+  },
+  "checkpoint": "PHASE-8-INTEGRATION-001",
+  "stop": "2026-12-16T11:28:08-08:00",
+  "accepted": 68,
+  "approvedPlan": "d8c4340ddf164a2554d5af990f7412b2e3420a542a3a0e0f43c8576b259eb121",
+  "modelRelease": false,
+  "generation": false,
+  "automaticSync": false,
+  "localInputs": "fa681a92a76866a55cb1fb8b50f01e584d9129f24d9b7318fee64f02b2a78fa2",
+  "preview": {
+    "id": "dpl_CU9PAeB2j6WW9Cf3nmGRZdx6ZBeb",
+    "digest": "ca00695de6bfccc10d3113d8f88a3fef4b6264765cbd0f81118a1c125e896d89",
+    "restored": "dpl_8yEZFCN5BwiysjGkzfdFZp4Nmh9L",
+    "rollback": true,
+    "revoked": true,
+    "codes": 8
+  },
+  "captures": {
+    "hosted-phase8-1797443731191350400.json": "b754117ddee669caa695ea5df4948882e7c3cde6303f6c2185c7f785314c5962",
+    "hosted-phase8-device-1797443847003799000.json": "c999e905386ab629c9b9e45d4212c627739d42881cafc864280b9da1d3738a48",
+    "hosted-phase8-rollback-1797448222384090300.json": "3f267dcbbbeabf061001e54b232df5d3c054dedb544eecc48d1a2d60a6151819",
+    "local-phase8-device-1797444026373219600.json": "b6226a443e6e06c523f5b6c9d2e3dd5272c4ec586dbffd20446b231c75998093",
+    "phase8-capacity-1797443731325339900.jsonl": "2000f91b5c2749cdd0ed71e24a2eed700aa891f2fb282626ad2fa1545193d20a",
+    "phase8-latency-1797448420913217800.json": "72b3923caf70640c839c4a6792e11d9898cb7c95c7c2e51d35c2dfec05c13e71",
+    "phase8-preview-inputs.zip": "9a64d9fc785eb601fb27047cdf674cd49de913ba0a9a4a37fed44dff131ea963",
+    "phase8-replay-1797448380751143400.json": "bda289105aeff0e070e941f2b0815a9e239765000b4ac90c5a1e6797a6cea6e8"
+  },
+  "inputs": {
+    "benchmarks/integration.py": "844f1e9942a83c5df5c7fee8c6ababbc53cc186e55b6a927308cd313c0653032",
+    "benchmarks/phase8_capacity.py": "6e57add47b7b1edc9c4a9a6da519b35e39bf054eaedc671cc41307098879f2e2",
+    "benchmarks/phase8_latency.py": "720ed2aa1dee01ed19713dd56aa42156e5ff508dc984bd106130b9f627bd0494",
+    "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578",
+    "benchmarks/phase8_review.py": "3acf0c67c8efbffcea4dbcb3c989f2293c029481d0d11f106173ff8767b4712f",
+    "benchmarks/phase8_rollback.py": "b7b6f995eca34041266a9cd0e9956e69d63bfcc7cb3a7cfa426c17f2c6f3c335",
+    "benchmarks/phase8_study.py": "f3ad6475912e2a4b9c6776efd5cc66f23307267ebeab86b13cba0641d1038908",
+    "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+    "frontend/e2e/integration.spec.ts": "143d5e151836b08eeafd76af1560f0fff7118c80fc2b06d4f8112ca68f613d98",
+    "frontend/e2e/isolation.spec.ts": "490e198e523571cb09a9b074369183e4f6bcdaf86ef8f31bef746ef9f051c9e9",
+    "scripts/phase8_audit.py": "3ce829818e2dee018f65cb314bd7213d3fc7d7862fa4f5794eb4f1589b9ef4c7",
+    "scripts/phase8_checkpoint.py": "12c6f1f09237d0efc9eb4d7ccd1589f048bf1100dbbc252afa74f49c93f217a8",
+    "scripts/phase8_restore.py": "9caa83b15afa4bcda3ae18b8dea990647bdb55e30915cf2ecdf23fb6cc85886e",
+    "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7"
+  },
+  "pending": {
+    "8G": [
+      "8C",
+      "8D"
+    ],
+    "8F": [
+      "8C",
+      "8D",
+      "8G"
+    ]
+  }
+}

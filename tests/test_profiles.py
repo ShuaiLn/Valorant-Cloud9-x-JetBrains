@@ -79,7 +79,7 @@ def test_kit_and_landing():
 
 
 def test_private_and_summary_profiles():
-    uid, code = issue()
+    uid, code = issue(audience="participant")
     try:
         client = TestClient(
             app, base_url="https://localhost/api/v1/", headers={"Origin": settings.origin}

@@ -33,11 +33,11 @@ LABEL = b"preview-protection-v1:vswghpcnggjehzbrrtgg"
 
 def validate_url(url, admin=False):
     parsed = urlsplit(url)
-    role = "postgres" if admin else "match_app"
+    roles = ("postgres",) if admin else ("match_app", "match_app_preview")
     if (
         parsed.scheme != "postgresql"
         or parsed.hostname != POOL
-        or parsed.username != role + "." + PROJECT
+        or parsed.username not in {role + "." + PROJECT for role in roles}
         or not parsed.password
         or parsed.port != (5432 if admin else 6543)
         or parsed.path != "/postgres"
@@ -82,6 +82,8 @@ def load_preview(*, admin=False):
             raise RuntimeError("Administrative TLS connection required")
         os.environ["DIRECT_DATABASE_URL"] = direct
     os.environ.update({k: env[k] for k in RUNTIME})
+    if env.get("WORKER_PREVIEW_BYPASS"):
+        os.environ["WORKER_PREVIEW_BYPASS"] = env["WORKER_PREVIEW_BYPASS"]
     os.environ.update(
         VERCEL_ENV="preview",
         GRID_DISABLED="1",
@@ -92,6 +94,8 @@ def load_preview(*, admin=False):
 
 
 def protection():
+    if os.getenv("WORKER_PREVIEW_BYPASS"):
+        return os.environ["WORKER_PREVIEW_BYPASS"]
     return hmac.new(os.environ["DISPATCH_SIGNING_SECRET"].encode(), LABEL, hashlib.sha256).hexdigest()[
         :32
     ]
@@ -151,6 +155,8 @@ def prepare():
 def provision():
     prepare()
     app = validate_url(os.environ["DATABASE_URL"])
+    if app.username != "match_app." + PROJECT:
+        raise RuntimeError("Use the worker routing runbook for the scoped login")
     with psycopg.connect(os.environ["DIRECT_DATABASE_URL"], connect_timeout=10) as db:
         role = db.execute("""SELECT rolcanlogin FROM pg_roles WHERE rolname='match_app' AND
                NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolbypassrls OR rolreplication)""").fetchone()

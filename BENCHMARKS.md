@@ -2,7 +2,7 @@
 > Frozen implementation header for the archived 58-stage validator<br>
 Revision 4.2 | Reviewed 2026-12-13T11:33:14-08:00 | HANDOFF-3E-001 | 22/58 | Last completed 3E
 
-**Revision 5.0 | Phase 6 accepted | 49/78 (62.82%) | Last completed 6F | HANDOFF-6F-001 | 6F COMPLETED**
+**Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
 
 **Phase 5 approved.** Follow [Revision 5.0](MASTER_PLAN.md) and [current operations](#phase-5-operations). Planning notes and review logs below record earlier boundaries. Preserve frozen results and private archives. No paid generation, purchases, push, production or redistribution.
 
@@ -545,3 +545,210 @@ All 13 reference priorities matched. The hosted live brief retained its saved se
 ### BM-6F-001 · One-use PDF
 
 Both protected sizes produced three pages and 30,510 bytes each. Used, expired and revoked receipts were denied.
+
+### BM-2D-002 · Worker environment isolation · MEASURED_LOCAL
+
+2026-12-15. The [targeted tests](docs/worker-routing.md) passed 49 distinct Python cases across two batches and four Node relay cases. PostgreSQL 017 upgrade, guarded local downgrade and reapply retained 76 historical local jobs. Both simulated hosted logins completed a two-step job with two usage records and no remaining reservation. Wrong host, environment, signature, replay, stale lease, lost delivery and missing signing configuration were exercised. Vault, Cron, network delivery and provider responses were simulated. Hosted inspection was read-only. No paid generation or hosted throughput measurement.
+
+Hosted rehearsal on 2026-12-15 preserved all 37 completed jobs with both routes disabled and rolled back to 016. The private backup covers 45 tables. Both Edge origins and Preview protection matched. Protected candidate dpl_DKjrQ4wR1zMbFGrUQc1LZVSoBtdC returned HTTP 500 during database login. Five targeted startup and credential diagnostic checks passed locally. Live worker acceptance was open at rehearsal.
+
+### BM-2D-003 · Hosted worker cutover · 2026-12-15
+
+Production `dpl_BaqmNXQC455uw1a8WJUaSRQVwg8j` served main `4655211`. Protected Preview `dpl_4Z31C4dcEArjwVyUkusRhbyce9UY` used the same routing implementation. Both returned HTTP 200 on health after retiring the parent login. Supabase retained the original 37 completed jobs and the single active minute schedule on schema 017 with `phase0-dispatch` v5.
+
+| Hosted observation | Preview | Production |
+|---|---:|---:|
+| Completed jobs including verification | 39 | 2 |
+| Attempts with route paused | 0 | 0 |
+| Creation to completion with Cron recovery, seconds | 49.42 | 61.89 |
+| VCT summaries checked | 12 | 12 |
+| Reference job attempts / usage entries | 2 / 2 | 2 / 2 |
+| Synthetic A4 PDF pages / bytes | 3 / 30510 | 3 / 30510 |
+| PDF attempts / usage entries | 1 / 1 | 1 / 1 |
+| Second PDF download | 404 | 404 |
+| Other environment's detail / cancellation | 404 / 404 | 404 / 404 |
+| Unsigned dispatch / sync with opposite environment | 401 / 403 | 401 / 403 |
+
+One visitor submitted the same request key twice in each environment. Each pair returned one ID and the two environments issued distinct IDs. After logout the scheduler recovered both jobs. Each job produced one completion notification. All six relay responses returned 200 without timeout. No job reservations or delivery tickets remained. The verification code was revoked and its sessions were closed. The three historical AI reservation records all predated this check and corresponded to accepted requests. Production recognized the AI approval. Both policies stayed disabled, with zero new AI requests during verification. Signed sync acceptance is still open. Each timing includes the disabled interval and represents one run.
+
+## Phase 7 operations
+
+2026-12-15T16:55:46-08:00 · Phase 7 authorized through 7P only. Start 7A and independent 7F. Verified 1B–1D, 2B, 2F, 5D and 6E dependencies, prior 443-member archive, schema 017 baseline and local training purpose. Group dependent implementation in graph order. Keep generation, synchronization, publication and Production disabled. Preserve the approved plan unchanged.
+
+### PHASE-7-LOCAL-001 · 2026-12-15T17:24:37-08:00
+
+See the [Phase 7 report](docs/phase-7.md) and [work register](docs/phase-7.json) for the measurement boundaries, environment, test instructions and detailed metrics. These are local observations only. No extrapolation to hosted costs, traffic, monthly capacity or model validity.
+
+### BM-7A-001 · WP-7A local evidence
+
+10 series, 26 maps, 581 rounds. 36 cached components, no new event pass. 109 Python regression checks, 16 overlapping final checks, 65 frontend checks, Edge integration and build passed.
+
+### BM-7B-001 · WP-7B local evidence
+
+7,274 nonterminal event states. Held-out logistic log loss 0.4503 and Brier 0.1458. Series floor failed.
+
+### BM-7C-001 · WP-7C local evidence
+
+555 post-loss examples. Log loss 0.6786 exceeded 0.6654 baseline. No qualified buys.
+
+### BM-7D-001 · WP-7D local evidence
+
+16 map examples. Held-out accuracy 1/3. K-Means stability 0.4945. No released forecast.
+
+### BM-7E-001 · WP-7E local evidence
+
+871 candidate local highlight groups. Device rank and duplicate boundaries tested separately.
+
+### BM-7F-001 · WP-7F local evidence
+
+Existing receipts, session isolation, recovery and polling exercised. No private subscription or measured Realtime gain.
+
+### BM-7G-001 · WP-7G local evidence
+
+Clock, cut, sparse tier, manual score and series cap fixtures. Independent rankings unavailable.
+
+### BM-7H-001 · WP-7H local evidence
+
+Observable and unknown predicates tested. No blinded reference labels.
+
+### BM-7I-001 · WP-7I local evidence
+
+Conditional smoothing, masks, empirical pooling and mass tested. No validated tactical output.
+
+### BM-7J-001 · WP-7J local evidence
+
+Constraint fixtures exercised. Zero approved historical graphs.
+
+### BM-7K-001 · WP-7K local evidence
+
+Joint life and endpoint checks tested at fixture level. Zero calibrated paths for displacement claims.
+
+### BM-7L-001 · WP-7L local evidence
+
+3,099 scored cast pairs with 99 abstentions. Log loss 4.9656 vs 4.8545. Conditional time MAE 2.519 s.
+
+### BM-7M-001 · WP-7M local evidence
+
+Manual 64, 256 and 1,024 draws. Identical digests across chunk sizes. No simulated win probability.
+
+### BM-7N-001 · WP-7N local evidence
+
+Edge at 360, 768 and 1366 px. Paired manual comparison and keyboard controls passed.
+
+### BM-7O-001 · WP-7O local evidence
+
+Manual briefing opened in the integrated browser check. Interpretation denial verified. No paid request.
+
+### BM-7P-001 · WP-7P local evidence
+
+Boosting and clustering compared locally. Advanced sequence work deferred. Both 7P.C1 gates ineligible.
+
+### PHASE-7-STUDY-002 · 2026-12-15T21:40:14-08:00
+
+### BM-7A-002 · Expanded private cohorts and validation
+
+map 794 series / 1926 observations / 0.6537 loss · match 794 series / 794 observations / 0.6554 loss · round 221 series / 135849 observations / 0.4742 loss · recovery 221 series / 10566 observations / 0.6401 loss · opening 221 series / 10455 observations / 0.6270 loss. Calibrated next recorded ability over 48753 test pairs achieved 3.2321 loss, 0.9346 Brier and 0.0478 ECE. The aggregate numerical comparisons do not establish release. Per-task filters, comparisons, drift, uncertainty, calibration, runtime and study caveats are linked below.
+
+### BM-7M-002 · Manual coordination and protected checks
+
+The local application and the approved protected build exercised saved versions, paired draws, charge availability, deadlines, evidence boundaries and recovery. The fixed alias points to dpl_8yEZFCN5BwiysjGkzfdFZp4Nmh9L. Both scoped Preview visitors were revoked. 27 distinct targeted Python checks passed. Reuse prior regression results only on unaffected paths. Browser tests caught and resolved implicit form submission. Hosted billing totals were not measured.
+
+See the [expanded study](docs/phase-7-study.md), [Phase 7 baseline](docs/phase-7.md) and [work register](docs/phase-7.json).
+
+### PHASE-7-GATES-003 · 2026-12-15T22:27:06-08:00
+
+HANDOFF-7A-001 · HANDOFF-7F-001 · See the [gate report](docs/phase-7-gates.md), [Phase 7 history](docs/phase-7.md) and [register](docs/phase-7.json).
+
+### BM-7A-003 · Training infrastructure acceptance and research
+
+BM-7A-001 and BM-7A-002 are retained. Independent checks agreed on 794 match and 1,926 map targets. 13 extra outcomes verified. 32 new event test series yielded 45,900 recorded ability pairs. Accuracy 17.55%, loss 2.9962, Brier .92134 and ECE .03635. Exact chain accuracy .108% remains below the .162% parent. Transfer checks used 4,631 native life segments across 170 rounds. See the gate report for masks, timing, subgroup, release and regression evidence.
+
+### BM-7F-002 · Optional transport evaluation acceptance
+
+BM-7F-001 remains the initial implementation evidence. Two authorized local reads of the same revision returned 613 bytes each. One followed an immediate request in 41 ms and one followed a deliberate five-second delay in 5,066 ms. No hosted push measurement or new subscription. Polling and UI reconnection passed.
+
+### PHASE-7-CONTINUATIONS-004 · 2026-12-15T22:53:17-08:00
+
+See [local results and resumption criteria](docs/phase-7-continuations.md), [Phase 7 history](docs/phase-7.md) and the [register](docs/phase-7.json).
+
+### BM-7L-002 · Complete recorded suffixes and map symmetry
+
+The one-pass offline job used 3.328 CPU seconds and 211,812,352 bytes peak working set. Across 982 development sequences the previous round scored .76425 edit distance, the new profile .78028 and first order .90487. All three scored zero exact. Across 256 maps symmetric ECE was .050044 with defender regression. No promotion.
+
+### BM-7M-003 · Exact coordination and local replay edits
+
+Median .879 ms at the tested upper request and jitter bounds. Exhaustive small-case comparisons passed. The affected Python checks passed after the manual clock correction. 67 frontend tests and both local browser checks passed. See the linked report for verification scope and limitations.
+
+### PHASE-7-PRACTICAL-005 · 2026-12-16T00:10:05-08:00
+
+See [P7.1 acceptance and recovery](docs/phase-7-practical.md), [original record](docs/phase-7.md) and [package trace](docs/phase-7-trace.csv).
+
+### BM-7P-002 · P7.1 application and evidence review
+
+All fourteen revised decisions are scoped to local functionality. Existing initial BM identifiers remain historical. The signed data audit checked 10,270 paired events, 1,478 queries with comparables, 2,576 route transitions and 119 origins supporting two empirical distributions. Seven separate series provided 258 suffix comparisons. The grouped boundary passed 294 distinct Python and 70 frontend checks, the authenticated local browser journey, fixture component checks, TypeScript, Vite and the 78-package validator. See the linked measurements, CPU, working set, page sizes, browser and regression scope.
+
+HANDOFF-7B-001 · HANDOFF-7C-001 · HANDOFF-7D-001 · HANDOFF-7E-001 · HANDOFF-7G-001 · HANDOFF-7H-001 · HANDOFF-7I-001 · HANDOFF-7J-001 · HANDOFF-7K-001 · HANDOFF-7L-001 · HANDOFF-7M-001 · HANDOFF-7N-001 · HANDOFF-7O-001 · HANDOFF-7P-001
+
+## Phase 8 operations
+
+2026-12-16 Pacific · PHASE-8-INTEGRATION-001 · [Report](docs/phase-8.md) · [Register](docs/phase-8.json)
+
+HANDOFF-8A-001 · HANDOFF-8B-001 · HANDOFF-8C-001 · HANDOFF-8D-001 · HANDOFF-8E-001
+
+### BM-8A-001 · Integrated verification
+
+Python 3.12.8, schema 017, local build and one protected candidate. 306 Python and 70 Vitest checks passed. Seven local Edge checks, four protected candidate checks, two device exercises and one rollback browser journey passed across the scoped runs. Independent VCT samples 3/5 and 5/5 retained the same team digest. Theme switching produced no extra analysis. A4 and Letter browser print samples 71,349 and 71,312 bytes per target. The initial fixture, selector and device failures and retests are in the report. No paid generation.
+
+### BM-8B-001 · Exposure and session audit
+
+Six individually absent provider settings, concurrent roles, expired sessions, revoked codes in both themes, scoped links, retries, export rechecks, browser storage, admin controls and request isolation passed. No credential matches in the release inputs, ten built files, 1,131 reachable Git objects, two local logs or 42 local tables with 66 policies. One retained Preview info entry was available. Older hosted logs unavailable. No private fields recorded.
+
+### BM-8C-001 · Workload and quota boundary
+
+Two real pairs × four sizes × cold, warm and incremental. All 24 reference digests matched. One 9+10 partial retained separately. First pair cold CPU 8.328, 16.922, 28.234 and 48.906 seconds. Max observed per-series step under 5.17 s and RSS 223,670,272 bytes. Local cached search p95 39.91 ms, kill snapshot 85.20 ms and worst ten-lane hover 23.2 ms. Protected overview warm p95 394.51 ms. See the report for sample sizes, measured CPU, bytes, bundle and limitations. ISSUE-004 prevents a monthly pass at any size.
+
+### BM-8D-001 · Correctness, practical validation and study
+
+Five signed chronological evaluations, 119 strata and 500 whole-series bootstrap repetitions per evaluation reproduced the stored metrics and intervals. Round-state accuracy 76.48% on 26,842 observations from 43 series. All 47 registered prediction tasks withheld. Manual 64/256/1024 draws were identical across chunk sizes. Two protected 64-draw jobs completed in 8.390 and 4.297 seconds including polling. Coach Evaluation NOT_RUN under ISSUE-005. No refit, extra labels or user impact claim.
+
+### BM-8E-001 · Grant and artifact inventory
+
+Pinned device checks on three original files per environment. Nine successful grant reads, six layout checks, 193 points and 699 unmatched casts per target. Final prohibited requests zero. The protected 105-file package excludes local study and history code. The local UI correction changes three source files, recorded separately. Private settings, raw data, training artifacts and restricted exports excluded.
+
+### Independent release and recovery preparation
+
+No package transition for 8G or 8F. The disposable 001–017 installation preserved version 16 on an injected failure and restored 66 policies and the committed result after local down/up. Protected alias rollback preserved the four-step result, scope, session and 47 cards. Returning-browser acknowledgment 830 ms. Eight temporary Preview codes revoked and checked across the campaign. Account-free O2 access remains untested.
+
+## Phase 8 acceptance under P8.1
+
+2026-12-16T14:56:24-08:00 to 2026-12-16T15:09:07-08:00 PHASE-8-ACCEPTANCE-002
+
+[Acceptance and health](docs/phase-8-acceptance.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+HANDOFF-8C-002 / HANDOFF-8D-002 / HANDOFF-8G-001 / HANDOFF-8F-001
+
+### BM-8C-002 · P8.1 performance acceptance
+
+Reuse BM-8C-001 and all 24 local rows with the 9 + 10 partial kept explicit. Protected warm overview p95 394.51 ms. Application ledger 2.508048 seconds accounted, zero held and 4,320 reserved. Account CPU absent. Monthly capacity UNKNOWN at all four sizes. The original 100 complete uncached analyses per size remain a future verification objective.
+
+### BM-8D-002 · P8.1 numerical acceptance
+
+Reuse BM-8D-001. Five signed evaluations and 119 strata, clustered intervals, baselines, subgroup checks and evidence links accepted. Coach Evaluation NOT_RUN. The [optional protocol](docs/phase-8.md#8dc1-protocol-v1-and-evidence-classes) stays independent of numerical correctness.
+
+### BM-8G-001 · W8 release review
+
+Signed prefix-1 registry and [task decisions](docs/phase-8-release.csv) agree. Three local role records × 47 holds, protected 47 withheld. No authorized inference deployment. Seeded manual recovery at 64, 256 and 1,024 local draws. Two protected 64-draw timings only. Denial checks cover expired, changed, thin and incompatible inputs. Both 7P.C1 vetoes stand.
+
+### BM-8F-001 · W8 internal rehearsal
+
+Reuse the installation, 017 rollback, protected restoration and source recovery above. An offline interrupted copy of the actual Preview ZIP failed validation halfway. Completing the copy restored the original hash and 105-file manifest. No live deployment interruption. ISSUE-008 leaves O2 unverified. No new platform call.
+
+## Phase 8 completion
+
+2026-12-16T15:28:12-08:00 to 2026-12-16T15:30:50-08:00 / PHASE-8-FINAL-003 / HANDOFF-8F-002
+
+[Final acceptance](docs/phase-8-completion.md) / [Register](docs/phase-8-amendment.json) / [Trace](docs/phase-8-trace.csv)
+
+### BM-8F-002 · Final acceptance of the existing protected rehearsal
+
+Reuse BM-8F-001, BM-8B-001 and PHASE-8-ACCEPTANCE-002. The 105-file protected package, failed 017 migration recovery, 66 policies, preserved four-step result, role and session isolation, eight revoked codes and interrupted offline transfer meet amended P8.1. The predecessor matched all 544 source members. No new performance, deployment or independent judge-access measurement. VERIFY-037 remains unverified.

@@ -1,0 +1,22 @@
+\set ON_ERROR_STOP on
+BEGIN;
+SELECT set_config('worker.enable_lane', :'lane',true);
+SELECT set_config('worker.expected_origin', :'origin',true);
+DO $$
+DECLARE lane text := current_setting('worker.enable_lane');
+BEGIN
+ IF NOT EXISTS(SELECT FROM private.worker_routes WHERE environment=lane
+    AND origin=current_setting('worker.expected_origin'))
+    OR NOT EXISTS(SELECT FROM pg_roles WHERE rolname='match_app_'||lane AND rolcanlogin
+      AND NOT rolsuper AND NOT rolbypassrls AND pg_has_role(oid,'match_app','USAGE'))
+    OR NOT EXISTS(SELECT FROM cron.job WHERE jobname='dispatch-pending-analysis' AND active)
+    OR NOT EXISTS(SELECT FROM vault.decrypted_secrets
+        WHERE name='match_dispatch_'||lane AND length(decrypted_secret)>=32)
+    OR EXISTS(SELECT FROM vault.decrypted_secrets a JOIN vault.decrypted_secrets b
+        ON a.decrypted_secret=b.decrypted_secret
+        WHERE a.name='match_dispatch_preview' AND b.name='match_dispatch_production')
+ THEN RAISE EXCEPTION 'Check the route, restricted login, scheduler and independent Vault keys'; END IF;
+ UPDATE private.worker_routes SET enabled=true WHERE environment=lane;
+END $$;
+COMMIT;
+-- The existing minute scheduler picks up any eligible backlog.

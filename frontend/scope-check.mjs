@@ -2,7 +2,7 @@
 import { chromium, expect } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { readFileSync } from "node:fs";
-const { origin, series, judge, team, pair, other, protection } = JSON.parse(
+const { origin, series, judge, team, pair, other, protection, deployed = false } = JSON.parse(
   readFileSync(0, "utf8"),
 );
 if (
@@ -15,7 +15,7 @@ if (
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 const result = {
   browser: browser.version(),
-  client: protection ? "Local bundle with Preview API" : "Local",
+  client: deployed ? "Protected Preview" : protection ? "Local bundle with Preview API" : "Local",
   violations: 0,
   errors: 0,
   files: 0,
@@ -29,12 +29,26 @@ try {
     serviceWorkers: "block",
     viewport: { width: 1366, height: 840 },
   });
+  if (deployed) {
+    if (!protection) throw Error("Protected origin required");
+    const response = await ctx.request.get(origin, {
+      maxRedirects: 0,
+      headers: {
+        "x-vercel-protection-bypass": protection,
+        "x-vercel-set-bypass-cookie": "true",
+      },
+    });
+    const cookies = await ctx.cookies();
+    if (response.status() !== 307 || !cookies.length ||
+        cookies.some(c => !c.secure || !c.httpOnly || c.domain !== new URL(origin).hostname))
+      throw Error("Protected access unavailable");
+  }
   await ctx.route("**/*", (route) => {
     const req = route.request(),
       u = new URL(req.url()),
       headers = req.headers();
     if (
-      protection &&
+      protection && !deployed &&
       u.origin === origin &&
       (u.pathname === "/" || /^\/assets\/[\w.-]+\.(js|css)$/.test(u.pathname))
     ) {
@@ -49,7 +63,7 @@ try {
       !u.href.includes("device%3A") &&
       (req.method() === "GET" || u.pathname === "/api/v1/auth/access-code")
     )
-      return protection
+      return protection && !deployed
         ? route.continue({
             headers: { ...headers, "x-vercel-protection-bypass": protection },
           })
@@ -69,6 +83,10 @@ try {
       ].some((k) => k in headers)
     ) {
       result.source++;
+      if (deployed) {
+        if (u.pathname.includes("/events_")) result.files++;
+        return route.continue();
+      }
       const home = "D:/ValorantIntelligenceData/",
         rev = "af2355877299e99b27e247951415e6fb5a40fc82";
       const tree = JSON.parse(
@@ -108,6 +126,7 @@ try {
     )
       return route.continue();
     result.violations++;
+    console.error("Blocked route", u.origin === origin ? u.pathname.split("/").slice(0,4).join("/") : "external");
     return route.abort();
   });
   await ctx.addInitScript(() => {

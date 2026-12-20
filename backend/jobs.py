@@ -50,7 +50,7 @@ def submit(body: Submission, owner: Owner):
         row = db.execute(
             """INSERT INTO private.jobs AS j(owner,request_key,source_version,scope_id,restricted)
             SELECT %s,%s,coalesce(%s, (SELECT revision FROM private.sample)),%s,%s
-            ON CONFLICT(owner,request_key) DO NOTHING
+            ON CONFLICT(environment,owner,request_key) DO NOTHING
             RETURNING id,state,created""",
             (
                 owner,
@@ -94,6 +94,10 @@ def claim():
             AND lease<now() AND tries>=3 FOR UPDATE SKIP LOCKED""").fetchall():
             advanced.record_retry(db, stale, "Lease expired")
             resources.release(db, stale["id"])
+            if stale["source_version"] == "coach-ai-1":
+                from .coach_work import cancel as cancel_ai
+
+                cancel_ai(db, stale["id"])
             if stale["scope_id"]:
                 advanced.complete_step(db, stale, None)
             else:
@@ -102,16 +106,10 @@ def claim():
                     changed=clock_timestamp(),failure='Lease expired' WHERE id=%s""",
                     (stale["id"],),
                 )
-        count = db.execute(
-            """SELECT count(*) n FROM private.jobs WHERE state='PROCESSING' AND lease>=now()"""
-        ).fetchone()
-        if count["n"] >= 2:
-            return None
         job = db.execute("""WITH candidate AS (
           SELECT id FROM private.jobs j WHERE tries<3 AND
           ((state IN ('QUEUED','WAITING_RETRY','PAUSED_BUDGET') AND due<=now()) OR (state='PROCESSING' AND lease<now()))
-          AND NOT EXISTS (SELECT 1 FROM private.jobs other WHERE other.owner=j.owner
-                       AND other.state='PROCESSING' AND other.lease>=now())
+          AND private.worker_slot(j.owner)
           ORDER BY created FOR UPDATE SKIP LOCKED LIMIT 1)
           UPDATE private.jobs j SET state='PROCESSING',attempts=attempts+1,tries=tries+1,token=gen_random_uuid(),
             lease=now()+interval '150 seconds',changed=clock_timestamp()
@@ -170,6 +168,9 @@ def provider_version(m):
 
 
 def compute(job, m):
+    if job.get("source_version") == "scenario-1":
+        from .lab import compute as simulate
+        return simulate(job)
     if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):
         from .coach_work import compute as coach_compute
         return coach_compute(job)
@@ -207,6 +208,13 @@ def finish(job, value, m):
             VALUES(%s,%s,%s,%s,%s,%s)""",
             (job["id"], job["attempts"], m["cpu_s"], m["elapsed_s"], m["rss_bytes"], m["bytes"]),
         )
+        if job.get("source_version") == "scenario-1":
+            from .coach_work import active
+            if not active(db, job):
+                db.execute("""UPDATE private.jobs SET state='CANCELLED',token=NULL,lease=NULL,
+                            changed=clock_timestamp() WHERE id=%s""", (job["id"],))
+                resources.reconcile(db,job,None,m)
+                return True
         if value is None:
             advanced.record_retry(db, job, "Step unavailable")
         if job.get("source_version") in ("coach-ai-1", "coach-pdf-1"):
@@ -297,6 +305,14 @@ def authorize_dispatch(request: Request, prefix=""):
     ts = request.headers.get("x-dispatch-time", "")
     ident = request.headers.get("x-dispatch-id", "")
     signature = request.headers.get("x-dispatch-signature", "")
+    routed = not settings.local and not prefix
+    lane = request.headers.get("x-dispatch-environment")
+    if routed:
+        if lane != settings.environment or request.headers.get("host") != settings.origin[8:]:
+            raise HTTPException(401)
+        prefix = f"worker.v2.{lane}.{settings.origin}."
+    elif lane is not None:
+        raise HTTPException(401)
     try:
         valid = (
             len(ts) == 10
@@ -313,6 +329,10 @@ def authorize_dispatch(request: Request, prefix=""):
     if not valid:
         raise HTTPException(401)
     with transaction() as db:
+        if routed and not db.execute(
+            "SELECT private.redeem_worker(%s,%s,%s) AS accepted", (ident, ts, settings.origin)
+        ).fetchone()["accepted"]:
+            raise HTTPException(409)
         db.execute("DELETE FROM private.dispatches WHERE received<now()-interval '5 minutes'")
         if not db.execute(
             "INSERT INTO private.dispatches(id) VALUES(%s) ON CONFLICT DO NOTHING", (ident,)

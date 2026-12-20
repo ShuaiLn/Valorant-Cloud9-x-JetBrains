@@ -1,0 +1,409 @@
+{
+  "revision": "P8.1",
+  "start": "2026-12-16T15:28:12-08:00",
+  "parent": "PHASE-8-ACCEPTANCE-002",
+  "sha256": "889b9c2d3238dc4ad1076612025ae732c0315859732030d0d08bd1f865ce3e4b",
+  "ownerApproved": true,
+  "scope": "P8.1 amendment to WP-8F only. Accept the protected rehearsal. Defer independent access to final release.",
+  "source": "fa681a92a76866a55cb1fb8b50f01e584d9129f24d9b7318fee64f02b2a78fa2",
+  "checkpoint": "PHASE-8-FINAL-003",
+  "approvedPlan": "d8c4340ddf164a2554d5af990f7412b2e3420a542a3a0e0f43c8576b259eb121",
+  "revised": [
+    "8C",
+    "8D",
+    "8F"
+  ],
+  "stop": "2026-12-16T15:30:50-08:00",
+  "limits": {
+    "monthlyHosted": "UNVERIFIED",
+    "monthlyTargetPerSize": 100,
+    "sizes": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "coachEvaluation": "NOT_RUN",
+    "coachStudy": "OPTIONAL",
+    "independentJudgeAccess": "UNVERIFIED",
+    "release": false,
+    "modelRelease": false,
+    "generation": false,
+    "automaticSync": false,
+    "phase9": false,
+    "releaseGate": [
+      "ISSUE-008",
+      "VERIFY-037",
+      "E2E-67",
+      "O2",
+      "9C",
+      "9D",
+      "9E"
+    ]
+  },
+  "accepted": 72,
+  "preview": {
+    "id": "dpl_CU9PAeB2j6WW9Cf3nmGRZdx6ZBeb",
+    "digest": "ca00695de6bfccc10d3113d8f88a3fef4b6264765cbd0f81118a1c125e896d89",
+    "restored": "dpl_8yEZFCN5BwiysjGkzfdFZp4Nmh9L",
+    "rollback": true,
+    "revoked": true,
+    "codes": 8
+  },
+  "pending": {
+    "8G": [],
+    "8F": []
+  },
+  "packages": {
+    "8C": {
+      "trace": "WP-8C",
+      "revision": "P8.1",
+      "dependencies": [
+        "8A",
+        "8B"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8C-002",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS",
+        "application-counters": "PASS",
+        "matrix-24": "PASS",
+        "protected-subset": "PASS"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "benchmarks/phase8_capacity.py": "6e57add47b7b1edc9c4a9a6da519b35e39bf054eaedc671cc41307098879f2e2",
+        "benchmarks/phase8_latency.py": "720ed2aa1dee01ed19713dd56aa42156e5ff508dc984bd106130b9f627bd0494",
+        "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578",
+        "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+        "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+        "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942"
+      },
+      "prior": [
+        {
+          "trace": "WP-8C",
+          "dependencies": [
+            "8A",
+            "8B"
+          ],
+          "history": [
+            "PLANNED",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "VERIFYING",
+            "BLOCKED"
+          ],
+          "state": "BLOCKED",
+          "handoff": "HANDOFF-8C-001",
+          "holds": [
+            "ISSUE-004"
+          ],
+          "checks": {
+            "O1-local": "PASS",
+            "O1-preview": "BLOCKED",
+            "real": "PARTIAL",
+            "regression": "PASS",
+            "security": "PASS",
+            "recovery": "PASS",
+            "UI": "PASS",
+            "W": "BLOCKED",
+            "monthly": "BLOCKED"
+          },
+          "files": {
+            "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+            "benchmarks/phase8_capacity.py": "6e57add47b7b1edc9c4a9a6da519b35e39bf054eaedc671cc41307098879f2e2",
+            "benchmarks/phase8_latency.py": "720ed2aa1dee01ed19713dd56aa42156e5ff508dc984bd106130b9f627bd0494",
+            "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578"
+          }
+        }
+      ]
+    },
+    "8D": {
+      "trace": "WP-8D",
+      "revision": "P8.1",
+      "dependencies": [
+        "4G",
+        "5G",
+        "6F",
+        "7E",
+        "7O",
+        "7P",
+        "8A"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8D-002",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS",
+        "O1-preview": "PASS",
+        "119-strata": "PASS",
+        "five-evaluations": "PASS",
+        "reproducibility": "PASS",
+        "traceability": "PASS"
+      },
+      "files": {
+        "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+        "benchmarks/phase8_review.py": "3acf0c67c8efbffcea4dbcb3c989f2293c029481d0d11f106173ff8767b4712f",
+        "benchmarks/phase8_study.py": "f3ad6475912e2a4b9c6776efd5cc66f23307267ebeab86b13cba0641d1038908",
+        "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7",
+        "tests/test_practical.py": "23ccf502a0384b4b7ad5b18691afde3b85ac4776e179d2f94a45ed8b05b34174",
+        "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+        "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+        "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942"
+      },
+      "prior": [
+        {
+          "trace": "WP-8D",
+          "dependencies": [
+            "4G",
+            "5G",
+            "6F",
+            "7E",
+            "7O",
+            "7P",
+            "8A"
+          ],
+          "history": [
+            "PLANNED",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "VERIFYING",
+            "BLOCKED"
+          ],
+          "state": "BLOCKED",
+          "handoff": "HANDOFF-8D-001",
+          "holds": [
+            "ISSUE-005"
+          ],
+          "checks": {
+            "O1-local": "PASS",
+            "O1-preview": "PASS",
+            "real": "PASS",
+            "regression": "PASS",
+            "security": "PASS",
+            "recovery": "PASS",
+            "UI": "PASS",
+            "W": "BLOCKED",
+            "coach": "NOT_RUN"
+          },
+          "files": {
+            "docs/phase-8.md": "1ac8bb92e3252e2cc0495a74c8b80f8f8cf41ba0b83cea095583b48c7c40a5d0",
+            "benchmarks/phase8_review.py": "3acf0c67c8efbffcea4dbcb3c989f2293c029481d0d11f106173ff8767b4712f",
+            "benchmarks/phase8_study.py": "f3ad6475912e2a4b9c6776efd5cc66f23307267ebeab86b13cba0641d1038908",
+            "tests/test_phase8.py": "330289bd4e501410233e82f76de780072c0495a4dd73bfb5de8b0277fd201fd7",
+            "tests/test_practical.py": "23ccf502a0384b4b7ad5b18691afde3b85ac4776e179d2f94a45ed8b05b34174"
+          }
+        }
+      ]
+    },
+    "8G": {
+      "trace": "WP-8G",
+      "revision": "W8",
+      "dependencies": [
+        "8C",
+        "8D",
+        "8E"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8G-001",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS",
+        "O1-preview": "PASS",
+        "7P.C1": "PASS",
+        "all-domains": "PASS",
+        "drift-denial": "PASS",
+        "export-denial": "PASS",
+        "manual-timing": "PASS",
+        "registry": "PASS"
+      },
+      "files": {
+        "docs/phase-8-release.csv": "8dd6913d0f5b9d6b6e01fbcf3fa789822ab141eb0f88caeaa6b4e9c3bc9dc851",
+        "backend/forecast.py": "9621c5595a649a2d3ef1922d8412c21780540ef9387435dbbcbbab53a9126020",
+        "backend/lab.py": "c8fc683a3e34a298702e440b5027f5c25956c6c25ced16e8f9df866efab1f9a8",
+        "backend/simulation.py": "a491644e17d747c825871197da08ddf1fd90c1c0172c20c3015340e159b3fa48",
+        "tests/test_lab.py": "bebfc9ec63fe6b51b19468330f9e20ed4973ba718dbd3023d422bbebf46afe87",
+        "tests/test_study_gates.py": "7c03074f2283ca2b739e38ca2b6918241911617cba9ffb243b0c36f56bad3b80",
+        "benchmarks/phase8_review.py": "3acf0c67c8efbffcea4dbcb3c989f2293c029481d0d11f106173ff8767b4712f",
+        "benchmarks/phase8_preview.py": "5b68066eaca4d3fddc814e8ffaeff929396d4726f4e29f5794705e5f5486e578",
+        "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+        "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+        "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942"
+      }
+    },
+    "8F": {
+      "trace": "WP-8F",
+      "revision": "P8.1",
+      "dependencies": [
+        "8A",
+        "8B",
+        "8C",
+        "8D",
+        "8E",
+        "8G"
+      ],
+      "history": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "BLOCKED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "VERIFYING",
+        "COMPLETED"
+      ],
+      "state": "COMPLETED",
+      "handoff": "HANDOFF-8F-002",
+      "holds": [],
+      "checks": {
+        "O1-local": "PASS",
+        "real": "PASS",
+        "regression": "PASS",
+        "security": "PASS",
+        "recovery": "PASS",
+        "UI": "PASS",
+        "W": "PASS",
+        "O1-preview": "PASS",
+        "interrupted-staging": "PASS",
+        "migration": "PASS",
+        "protected-rollback": "PASS",
+        "protected-deployment": "PASS"
+      },
+      "files": {
+        "scripts/phase8_restore.py": "9caa83b15afa4bcda3ae18b8dea990647bdb55e30915cf2ecdf23fb6cc85886e",
+        "benchmarks/phase8_rollback.py": "b7b6f995eca34041266a9cd0e9956e69d63bfcc7cb3a7cfa426c17f2c6f3c335",
+        "scripts/phase8_recovery.py": "a69fe3cfe76b85b1555492a0c23f06d80fc502cd3a8d502ef2fd21ad3e9fb5c5",
+        "frontend/e2e/integration.spec.ts": "143d5e151836b08eeafd76af1560f0fff7118c80fc2b06d4f8112ca68f613d98",
+        "docs/worker-routing.md": "f00eafe627b74f8185f25a7298f58979e4a2a884fc89603a1cd8a5b13616f0eb",
+        "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+        "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+        "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942",
+        "docs/phase-8-completion.md": "e7391d7d1648ae7b71f7973b8423e4d6c538313a50a98254f7709b2f8fb9f5cf",
+        "scripts/phase8_final.py": "40d32ed5e4c4db20095b4858807595763713507f576a7751bede8cc25d47c8c3"
+      },
+      "prior": [
+        {
+          "trace": "WP-8F",
+          "revision": "W8",
+          "dependencies": [
+            "8A",
+            "8B",
+            "8C",
+            "8D",
+            "8E",
+            "8G"
+          ],
+          "history": [
+            "PLANNED",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "VERIFYING",
+            "BLOCKED"
+          ],
+          "state": "BLOCKED",
+          "handoff": "HANDOFF-8F-001",
+          "holds": [
+            "ISSUE-008"
+          ],
+          "checks": {
+            "O1-local": "PASS",
+            "real": "PASS",
+            "regression": "PASS",
+            "security": "PASS",
+            "recovery": "PASS",
+            "UI": "PASS",
+            "W": "BLOCKED",
+            "O1-preview": "PASS",
+            "O2": "BLOCKED",
+            "interrupted-staging": "PASS",
+            "migration": "PASS",
+            "protected-rollback": "PASS"
+          },
+          "files": {
+            "scripts/phase8_restore.py": "9caa83b15afa4bcda3ae18b8dea990647bdb55e30915cf2ecdf23fb6cc85886e",
+            "benchmarks/phase8_rollback.py": "b7b6f995eca34041266a9cd0e9956e69d63bfcc7cb3a7cfa426c17f2c6f3c335",
+            "scripts/phase8_recovery.py": "a69fe3cfe76b85b1555492a0c23f06d80fc502cd3a8d502ef2fd21ad3e9fb5c5",
+            "frontend/e2e/integration.spec.ts": "143d5e151836b08eeafd76af1560f0fff7118c80fc2b06d4f8112ca68f613d98",
+            "docs/worker-routing.md": "f00eafe627b74f8185f25a7298f58979e4a2a884fc89603a1cd8a5b13616f0eb",
+            "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+            "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+            "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942"
+          }
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "docs/phase-8-acceptance.md": "ef1e9480ca125c8705656adda1422875bdf1f559c72cfe0093b5707df5547933",
+    "docs/phase-8-release.csv": "8dd6913d0f5b9d6b6e01fbcf3fa789822ab141eb0f88caeaa6b4e9c3bc9dc851",
+    "docs/phase-8-trace.csv": "93730319c9c6b1cb1bf01f1810d4b61a8c8c54024ffde99c30169be50944ef08",
+    "scripts/phase8_acceptance.py": "77bccfdf774b54ace6c181020149e3df53b27db3686f9cd1b92cb077ce3a0653",
+    "scripts/phase8_amendment.py": "f3d16b28b37887540ed77a416453383bafae15181061dc1b51e3636b29b26c39",
+    "scripts/phase8_recovery.py": "a69fe3cfe76b85b1555492a0c23f06d80fc502cd3a8d502ef2fd21ad3e9fb5c5",
+    "scripts/revision.py": "8707fd64af25e88d93ae9db923f1b823945e41a23b984d7974e283b6d7f15992",
+    "tests/test_phase8_amendment.py": "0e5a8b7ef2d7bb712c5728f022e01b316e1dc313c0f836ba3e0b05a36604a942",
+    "docs/phase-8-completion.md": "e7391d7d1648ae7b71f7973b8423e4d6c538313a50a98254f7709b2f8fb9f5cf",
+    "scripts/phase8_final.py": "40d32ed5e4c4db20095b4858807595763713507f576a7751bede8cc25d47c8c3"
+  },
+  "decision": {
+    "id": "HANDOFF-8G-001",
+    "registry": "prefix-1",
+    "manifest": "docs/phase-8-release.csv",
+    "verdict": "WITHHELD",
+    "released": [],
+    "domains": "all",
+    "tasks": 47
+  },
+  "amendedNow": [
+    "8F"
+  ]
+}

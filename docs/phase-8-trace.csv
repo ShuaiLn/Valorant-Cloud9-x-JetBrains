@@ -1,0 +1,8 @@
+trace,revision,dependencies,status,handoff,benchmark,gate,restriction
+WP-8A,W8,"1F, 2F, 3E, 4G, 5G, 6F, 7E, 7F, 7O, 7P",COMPLETED,HANDOFF-8A-001,BM-8A-001,Integrated role and evidence flows,Eligible grants and scopes only
+WP-8B,W8,"2A, 2B, 6A, 6B, 8A",COMPLETED,HANDOFF-8B-001,BM-8B-001,Isolation and exposure checks,Inspected surfaces only
+WP-8C,P8.1,"8A, 8B",COMPLETED,HANDOFF-8C-002,BM-8C-002,E2E-29 and E2E-63 measured subsets,ISSUE-004 monthly target unverified
+WP-8D,P8.1,"4G, 5G, 6F, 7E, 7O, 7P, 8A",COMPLETED,HANDOFF-8D-002,BM-8D-002,E2E-62 and E2E-66 numerical review,VERIFY-036 optional study NOT_RUN
+WP-8E,W8,"1B, 1C, 1D, 1E, 6C, 7A, 8A",COMPLETED,HANDOFF-8E-001,BM-8E-001,Source inventory and retention,No expanded permissions
+WP-8G,W8,"8C, 8D, 8E",COMPLETED,HANDOFF-8G-001,BM-8G-001,E2E-58 to E2E-60 and E2E-66 withholding,All tasks and subgroups withheld
+WP-8F,P8.1,"8A, 8B, 8C, 8D, 8E, 8G",COMPLETED,HANDOFF-8F-002,BM-8F-002,E2E-64 protected rehearsal and recovery,ISSUE-008 / VERIFY-037 deferred to release. O2 unverified
