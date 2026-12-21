@@ -1,10 +1,10 @@
 # EchoCore | UI and implementation plan
 
-**Revision 3.2 · REQ-VISION-45 · 20 December 2026 · Planning only**
+**Revision 3.3 · REQ-VISION-45 · 21 December 2026 · Owner review · Planning only**
 
 A coach selects an opponent, pauses on a real round, inspects where players appeared, opens a tactical finding, tests a change and returns to the same moment to prepare a briefing. With summaries alone, go directly to the supported findings and analysis. Keep incomplete recent matches selectable.
 
-`UIUX plan.md` controls EchoCore product behavior, interface, navigation, appearance and migration, including exceptions to C15, REQ-UI-015 and the old shell requirement. Preserve the historical master plan, grants, access controls, operating limits, analytical safeguards and recovery images. Historical completion remains 72/78. EchoCore has 0/12 completed packages. EC-00 has not run. This review of local `f3bf2ed9ec70` and schema 017 authorizes no implementation, remote action or release.
+`UIUX plan.md` governs EchoCore, including exceptions to C15, REQ-UI-015, inherited shell and display opt-in instructions. This revision replaces conflicting presentation and interaction decisions in 3.2. Preserve historical decisions, grants, operating limits, access checks, analytical qualification and recovery images. Historical completion remains 72/78. EC-00 passed separately and six of twelve EchoCore packages were accepted through HANDOFF-EC-07-001. Those decisions confer no revised compliance. See `Progress.md`, `EchoCore-Pre-EC-05-Correction-Plan.md` and `EchoCore-Requirements-Traceability.md` in `EchoCore-Engineering-Specs/`. Local 341f1d0, API v1, schema 017. No implementation, external operation or release authorization.
 
 **Scope.** Build an offline preparation and review tool. Never connect to a live game, capture gameplay, automate media extraction, use OCR or advise live play. Engineering instructions, identifiers, estimates, test scenarios and wire examples throughout this document are private implementation material. Only the product content specified in the product views below may reach users. Copy no planning prose into the interface.
 
@@ -14,7 +14,7 @@ A coach selects an opponent, pauses on a real round, inspects where players appe
 
 **Complete Frontend Reconstruction + Backend Evolution + Validated Functionality Preservation.**
 
-`UIUX plan.md` is the authority for EchoCore Revision 3.2 frontend design, presentation, interaction behavior and reconstruction. This strategy controls EC-01 through EC-12, including cross-cutting work and acceptance. Apply it before interpreting package instructions, reuse inventories, estimates or references to existing files. Preserve the EC-00 gate, deployment rules, access boundaries and analytical safeguards.
+`UIUX plan.md` is the authority for EchoCore Revision 3.3 frontend design, presentation, interaction behavior and reconstruction. This strategy controls EC-01 through EC-12, including cross-cutting work and acceptance. Apply it before interpreting package instructions, reuse inventories, estimates or references to existing files. Preserve the EC-00 gate, deployment rules, access boundaries and analytical safeguards.
 
 ### 1. Complete Frontend Reconstruction
 
@@ -44,11 +44,11 @@ Review the full journeys together. Do not start by changing existing CSS, adapti
 - Settings, notifications, job status, administration, charts, analytical visualizations, dialogs, tooltips, contextual panels and interactive branches.
 - Responsive layouts, typography, spacing, visual tokens, animations and micro-interactions.
 
-Build the components, layouts, rendering systems, state controllers and frontend architecture the new experience requires. Do not retain outdated components or force old components into a new composition to save effort. A familiar layout, card structure, navigation hierarchy or interaction can recur only if independently justified by the new composition and validated against its criteria. An equivalent pattern does not justify embedding the legacy dashboard or importing its presentation hierarchy.
+Reconstruct every visible surface independently. No legacy markup, CSS, layout, interaction pattern, renderer, embedded page, route handoff, fallback screen or parallel experience. Extract tested headless logic behind typed boundaries first. Retain reconstructed components only after dependency inspection and rendered conformance. Preserve the predecessor separately for rollback.
 
 ### 4. Preserve and Extend Validated Functionality
 
-**Reuse prevents duplicate development. The full Revision 3.2 specification determines the required depth of every feature.**
+**Reuse prevents duplicate development. The full Revision 3.3 specification determines the required depth of every feature.**
 
 Define the complete user outcome and acceptance criteria before evaluating existing code. Reuse each validated part that meets those criteria. When a capability covers only part of the requirement, keep the valid parts and implement the rest, including new analytical methods, data models, processing, services, rendering and interactions as needed. The current API, data shape, screen or test suite sets no ceiling on the new experience. Never simplify a workflow, reduce analytical granularity, omit evidence or drop interactions to fit an existing implementation.
 
@@ -70,7 +70,7 @@ After validation, remove obsolete presentation code, unused CSS and legacy desig
 
 **REQ-VISION-45-344** · Deliver a purpose-built professional esports intelligence platform. Use the red-and-black brand identity, Light, Dark and System modes, continuous spatial composition, scroll-driven tactical workspace transformations, section-bound sticky navigation, contextual analytical interactions, smooth animations and meaningful micro-interactions. Respect reduced motion. Maintain consistent information hierarchy and interaction behavior across responsive desktop, laptop, tablet and mobile layouts. Keep product interfaces and documentation in English.
 
-The unified Glassmorphism system follows §1.2. Only eligible global controls may use it. Keep main map backgrounds, data tables, radar charts, heatmaps, AI reports and Coach Briefing flat, including their overlays. Favor coherent open compositions, shared surfaces, professional analytical visualization, useful density and spatial continuity. Avoid generic dashboard templates, excessive cards, explanatory clutter, decorative gradients, redundant badges, excessive borders and disconnected components.
+Apply §1.2 to all floating and interactive surfaces across both roles. Compose on an open shared background with purposeful whitespace, clear primary focus, restrained dividers, typography and function-specific visualizations. Remove empty wrappers, repeated generic cards, equal-weight modules, excess borders, redundant titles, badges, decoration and tutorial prose. Require continuous spatial relationships at every size.
 
 ### 7. Implementation and Acceptance Requirements
 
@@ -80,7 +80,9 @@ EC-01 establishes the complete compositions, responsive strategies, design syste
 
 ## Implementation order
 
-Follow the rows in order. The numbers after EC are stable package IDs. The sequence follows data and interaction dependencies. Require all earlier stages plus each package’s listed prerequisites. Test a later integration partner when both sides exist. Keep the detailed cards in Delivery-and-Acceptance.md and the same sequence in Delivery-Graph.json. Re-estimate the full reconstruction, migration, cleanup and required service changes from the EC-01 designs and EC-04 audit.
+Follow this execution order and the hard edges and stage barriers in Delivery-Graph.json. Stable EC numbers identify original obligations. The correction gate adds no EC credit. Preserve approved 3.2 records. Review scope, grants and migration evidence at each transition. The detailed package cards and tests in Delivery-and-Acceptance.md apply together with the correction plan.
+
+Implement by dependency batch. Resolve shared work once. Reuse compatible services, datasets, normalized events, analytical calculations, caches, team metadata, tests, benchmarks and recovery evidence. Run lightweight checks on changed behavior during C0–C7. Consolidate evidence by reference. Avoid repeated audits, environment checks, full regressions and duplicate reporting. C8 is the integrated correction review. Later packages verify their changes and EC-12 checks final integration.
 
 | Step | Package | Deliverable | Required first within the graph |
 |---:|---|---|---|
@@ -91,11 +93,12 @@ Follow the rows in order. The numbers after EC are stable package IDs. The seque
 | 4 | EC-03 | [Team selection and match context](#step-4) | EC-02, EC-04 |
 | 5 | EC-06 | [Replay, timeline and event inspection](#step-5) | EC-03, EC-04 |
 | 6 | EC-07 | [Image-based 2.5D map, heatmap and routes](#step-6) | EC-06 |
-| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04 |
+| Gate | C0–C8 | Owner approval → foundation → integrated corrections → renewed acceptance and recovery | EC-00 and steps 1–6 |
+| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04, EC-07, C8 accepted and owner resumption |
 | 8 | EC-08 | [Finding detail and linked intelligence](#step-8) | EC-05, EC-06 |
-| 9 | EC-09 | [Economy, What-If and similar rounds](#step-9) | EC-06, EC-04 |
+| 9 | EC-09 | [Economy, What-If and similar rounds](#step-9) | EC-06, EC-04, EC-08 |
 | 10 | EC-10 | [Coach Briefing, reports and export](#step-10) | EC-08, EC-09, EC-07 |
-| 11 | EC-11 | [Settings, notifications and administration](#step-11) | EC-02, EC-04 |
+| 11 | EC-11 | [Settings, notifications and administration](#step-11) | EC-02, EC-04, EC-10 |
 | 12 | EC-12 | [Integrated acceptance and recovery](#step-12) | EC-10, EC-11 |
 
 Each chapter defines a new presentation and the validated functionality behind it. The reuse inventory describes engineering dependencies only. Build the complete frontend from EC-01 compositions and extend the backend wherever the new experience requires additional functionality. Keep one authoritative result per permitted runtime.
@@ -104,11 +107,12 @@ Each chapter defines a new presentation and the validated functionality behind i
 
 | Area | Decision |
 |---|---|
-| Analysis order | Map and contextual panel → Timeline & Highlights → Key Tactical Findings → Detailed Analysis → Counter-Strategy → Similar Round Retrieval |
-| Map | Give approved artwork depth. Keep all data on the same measured plane as 2D. |
+| Analysis order | Map and contextual panel → Timeline & Highlights → Key Tactical Findings → Detailed Analysis → Counter-Strategy → Similar Round Retrieval → Limitations |
+| Map | Keep authorized same-map artwork visible even without reliable alignment. Use the §6.1 display order and qualify spatial claims independently. |
 | Findings | One verified moment can be useful. Show the sentence and reference score only. Open Finding Detail for evidence. |
 | Tactical detail | A selected cell, player or event reveals real frequencies, quantities, timing and examples where supported. |
-| Appearance | Flat analytical surfaces. Optional glass only for the limited controls in §1. |
+| Appearance | Frosted interactions over flat analytical content. Fixed floating brand, centered scoreboard and account controls around a narrower centered composition. |
+| Identity | Resolve dated teams and competitive regions through authorized PostgreSQL metadata and licensed Supabase Storage assets. Show only actual historical matchups. |
 | Full experience | 1920×1080, 1440×900, 1366×768 and 1280×720 CSS pixels. Tablet and mobile behavior is required under §1.1. |
 | What-If | One transient edit. Hide playback, lock historical navigation and preserve the paused baseline. |
 
@@ -116,11 +120,15 @@ Each chapter defines a new presentation and the validated functionality behind i
 
 ## Phase 0 · Development and Preview readiness · EC-00
 
-**EC-00 · REQ-VISION-45-000 · ADR-EC-00 · VERIFY-EC-00 · E2E-EC-00 ·  NOT_RUN**
+**EC-00 · REQ-VISION-45-000 · ADR-EC-00 · VERIFY-EC-00 · E2E-EC-00 · COMPLETED under 3.2**
+
+C0 checks changed inputs and the existing schema 017 recovery point. Preview and Production may continue sharing Supabase. Preserve current access boundaries, roles, data and client behavior. No additional database, project, bucket separation or environment is required. Reuse unchanged configuration evidence.
+
+Once correction implementation is authorized, C2 has standing authorization to create and apply necessary compatible migrations, including 018 and successors as needed, update the shared schema and Storage policies and resources, import metadata and upload licensed logos automatically. Reuse existing tables and buckets first. Shared effects are permitted within that scope. No per-change confirmation. Follow Evidence-and-Storage.md for proportional validation and recovery. This amendment starts no implementation and grants no Git or application release authority.
 
 ### 0.1 Branch strategy
 
-Use `ShuaiLn/Valorant-Cloud9-x-JetBrains`. Production follows `main`. The one development and Preview branch is the **existing** `celeste-eureka`. At the original planning snapshot only local main and origin/main appeared in the local refs inspected. That does not establish remote absence. At authorized execution verify repository identity without exposing remote credentials, inventory tracked, untracked and ignored inputs by safe counts, record local HEAD and preserve the owner's edits in a private byte-verified copy. Fetch the two named remote heads and inspect merge base, left/right counts, changed paths and overlapping edits. If the exact branch cannot be verified, stop here. Never create a substitute remote branch.
+Use `ShuaiLn/Valorant-Cloud9-x-JetBrains`. Production follows `main`. The one development and Preview branch is the **existing** `celeste-eureka`. The current review observed celeste-eureka locally. Retain the following original setup procedure for changed or missing baseline evidence only. At authorized execution verify repository identity without exposing remote credentials, inventory tracked, untracked and ignored inputs by safe counts, record local HEAD and preserve the owner's edits in a private byte-verified copy. Fetch the two named remote heads and inspect merge base, left/right counts, changed paths and overlapping edits. If the exact branch cannot be verified, stop here. Never create a substitute remote branch.
 
 Use an existing local checkout or track the verified remote head in a separate clean worktree under the same branch name. Keep unrelated dirty work untouched. Reconcile both local and remote development tips without rewriting history. Review and integrate the latest main locally by fast-forward where possible, otherwise prepare a local integration for explicit owner review. Never merge automatically or change main. Keep both sides of conflicts until resolved and tested. Preserve these planning inputs byte-for-byte. Check ancestry, diff, working inventory, baseline validator, build, tests and rollback point. Abort an unsafe integration in the isolated worktree and preserve the original tips. No reset, force update or automatic discard.
 
@@ -128,13 +136,13 @@ Use an existing local checkout or track the verified remote head in a separate c
 
 The owner identifies `main` as the Production branch of the existing Vercel Git integration. Verify this binding **read-only**. Inspect the linked project and repository, branch, build root, ignore rules, deployment eligibility, automatic routing, protection, aliases and recoverable predecessor. Record a redacted snapshot. Preserve Production configuration, credentials and deployment identity. Report a mismatch to the owner. Never change Production, create a project, buy a domain or reroute shared infrastructure for a test.
 
-Verify that `celeste-eureka` builds in Preview and that its persistent protected URL resolves to the latest successful build for that branch. Record the sanitized alias and matched deployment and commit. Failed or unrelated builds must leave the last working alias intact. Limit any separately authorized correction to Preview.
+For separately authorized hosted checks use the protected alias https://valorant-cloud9-x-jet-brains-git-celeste-eureka-ning17.vercel.app/. Verify that `celeste-eureka` builds in Preview and that its persistent protected URL resolves to the latest successful build for that branch. Record the sanitized alias and matched deployment and commit. Failed or unrelated builds must leave the last working alias intact. Limit any separately authorized correction to Preview.
 
-Check variable **presence and scope only**, Preview origin, callback allowlist where used, API base, session and origin isolation, dispatch route, deployment protection and database separation. Use synthetic fixtures in Preview or an isolated harness to prove denials across environments for reads and writes. Never send a test write to Production. Verify that server-only settings stay out of frontend artifacts. Never print values or inspect secrets. Preserve the working setup if a correction needs a separate grant.
+Check variable **presence and scope only**, Preview origin, callback allowlist where used, API base, session and origin isolation, dispatch route, deployment protection and existing database access controls. Reuse matching denial evidence. Test changed permissions with scoped synthetic reads and rollback-only fixtures. Never send a test write to Production. Verify that server-only settings stay out of frontend artifacts. Never print values or inspect secrets. Preserve the working setup if a correction needs a separate grant.
 
 ### 0.3 Implementation and push restrictions
 
-After Phase 0 passes, perform all implementation phases locally on celeste-eureka. Carry out in-scope local implementation, testing and authorized configuration autonomously. **Never execute `git push` to any branch.** Never create remote commits, merge a pull request, promote a deployment to Production, change remote history or perform a release. Only the repository owner pushes to `celeste-eureka` and creates and merges its release PR into `main`. Automation must never push, merge, promote or manually deploy. The existing Vercel Git integration handles deployments triggered by those owner actions. At each phase boundary report local changes, evidence, failed or blocked checks, rollback point and readiness for a manual owner push.
+After owner authorization for the applicable work, implement locally on celeste-eureka. EC-00 alone grants no authority. Carry out in-scope local implementation, testing and authorized configuration autonomously. **Never execute `git push` to any branch.** Never create remote commits, merge a pull request, promote a deployment to Production, change remote history or perform a release. Only the repository owner pushes to `celeste-eureka` and creates and merges its release PR into `main`. Automation must never push, merge, promote or manually deploy. The existing Vercel Git integration handles deployments triggered by those owner actions. At each phase boundary report local changes, evidence, failed or blocked checks, rollback point and readiness for a manual owner push.
 
 ### 0.4 Development and Preview exit gate
 
@@ -144,7 +152,7 @@ EC-00 covers development and Preview readiness. Record each required check as PA
 |---|---|
 | DEV | Verified repository, preserved work and branch tips, clean isolated `celeste-eureka` worktree, baseline validation, build, tests and local rollback point |
 | CONFIG | Read-only confirmation of the existing Production binding to `main` and the expected Git integration, with protected Preview routing reviewed |
-| ISOLATION | Scoped environment variables, origin and session guards, isolated database and successful denial tests from §0.2 |
+| ISOLATION | Scoped variables, origin and session guards and existing logical access denials under §0.2. Shared infrastructure is permitted. |
 | PREVIEW | Owner push to `celeste-eureka` triggers a successful automatic Preview build. Match the project, branch SHA, environment and persistent protected URL. Test login, one permitted read and one denied action. Verify Production identity is unchanged. |
 
 Accept prior Preview evidence only if the checked commit, project, routing, protections and relevant configuration still match. A settings screenshot alone cannot establish a successful Preview. If Preview evidence is missing, record the specific owner action needed. On failure retain the last good protected alias and restore only affected authorized non-production configuration. Record dependency proof, sanitized configuration diff and owner handoff. Estimate 1–2 engineering days excluding owner actions and external waits.
@@ -175,8 +183,8 @@ After the actual owner-authorized release, record a separate **VERIFY-RELEASE** 
 | Reuse or extend | Use the existing bootstrap behavior and asset checks. Derive semantic tokens from §1 and the new compositions. |
 | New frontend | Define shell boundaries, route ownership, state lifetimes, render layers, type scale, responsive rules and interaction primitives. |
 | Migration and regression | Map every surface in strategy §3 to a composition. Trace entry, recovery and return. Check appearance with invalid or blocked storage. |
-| Visual and interaction acceptance | Cover every workspace and state in strategy §2 across all device classes. Require zero unmapped surfaces or unresolved transitions before component work. |
-| Removal after validation | Keep legacy styles until the last consuming workspace passes migration. Remove unused rules only after checking both themes and first paint. |
+| Visual and interaction acceptance | Map every workspace and state to the supported device classes before component work. Require zero unresolved compositions or transitions. Use representative browser and automated checks under §12.3. |
+| Removal after validation | Keep legacy CSS outside the active import graph. Remove superseded rules after consumer migration, theme, first paint and restore checks. |
 
 | Area | Decision |
 |---|---|
@@ -194,7 +202,7 @@ After the actual owner-authorized release, record a separate **VERIFY-RELEASE** 
 
 ### 1.1 Responsive layouts
 
-Deliver the complete workflow at these four viewport sizes in CSS pixels. Use actual available height after the header and controls. Preserve keyboard access, browser zoom, text resizing, focus order, accessible alternatives, reduced motion and safe reflow. A short layout must retain every action.
+Deliver the complete workflow at these four viewport sizes in CSS pixels. Measure safe insets and floating controls. Center the content independently of the controls. Start with a 1360 px maximum and symmetric gutters sized for the expanded outline plus a clear gap. Measure both sides. Where a 320 px inspector and usable map would no longer fit, switch to a compact outline and reflow the workspace or use an explicit navigation sheet with the map suspended. Never cover active map targets. Preserve zoom, keyboard order, text resizing and focus.
 
 | Viewport | Replay and map | Analysis, edits and briefing |
 |---|---|---|
@@ -205,29 +213,37 @@ Deliver the complete workflow at these four viewport sizes in CSS pixels. Use ac
 
 At every size, use one logical timeline and keyboard access to every mark through the event list. Aim for 44 CSS px targets. Recompute hit regions, chart bounds and sticky offsets after layout changes without losing the camera, selected time or edits. Keep focus visible. Prevent page-wide horizontal overflow and avoid covering map data with a panel.
 
-**Responsive behavior is mandatory.** The four desktop and laptop pairs above retain the complete workflow matrix. Also compose and implement tablet and mobile layouts for every workspace. Test at least one representative tablet and one mobile viewport, recording the exact CSS dimensions, input method and orientation. For each, check both orientations, keyboard and touch equivalents, primary and secondary actions, contextual transitions and the states in strategy §2. Additional resolution-specific optimization can follow later.
+**Responsive behavior is mandatory.** Support the complete workflow at all four desktop and laptop sizes, plus tablet and mobile in both orientations. Cover layout, input, reflow and state continuity using representative browser journeys and automated checks under §12.3. Record dimensions, orientation and input used. Distribute interactions across the sample.
 
 | Layout | Composition and interaction |
 |---|---|
 | Tablet | Collapse navigation to an accessible outline. Stack the inspector below the map when the side column cannot fit. Keep the event rail and active time aligned, and compare charts on common axes. |
-| Mobile | Use one reading column, a compact match context and an in-flow inspector. Offer explicit controls instead of hover-only actions. Keep the map, timeline and branch independently operable. Stack comparisons, preserve table alternatives and offer keyboard reordering in the briefing. |
+| Mobile | Full-width map, compact centered matchup, accessible navigation and inspector sheets, horizontally navigable timeline, one reading column, tap alternatives, direct transitions and stacked comparisons, table alternatives and keyboard briefing reorder. Preserve essential actions and state across both orientations. |
 
-Use the wide layout measurements below only where both columns fit. At smaller sizes release pinning when needed, keep the active selector within its section, and preserve selection, frame, draft, focus and scroll context on rotation. No inaccessible action, unintended page-wide horizontal scrolling, hidden evidence or touch-only dependency may pass. Local numeric table scrolling and deliberate pan or zoom stay available.
+Use the wide layout measurements in plan §1.1 only where both columns fit. At smaller sizes release pinning when needed, keep the active selector within its section, and preserve selection, frame, draft, focus and scroll context on rotation. No inaccessible action, unintended page-wide horizontal scrolling, hidden evidence or touch-only dependency may pass. Local numeric table scrolling and deliberate pan or zoom stay available.
 
-### 1.2 Where glass is allowed
+### 1.2 Frosted-glass interactions and flat content
 
-Use a shared opaque background by default. The only optional glass surfaces are the global navigation strip and a temporary global account or settings menu, away from analytical content. Use at most one translucent layer. Switch to an opaque fill wherever it would blur a protected surface, contrast drops, motion or transparency preferences call for it, or the effect is unsupported. Light and Dark must both work with glass disabled.
+Use one material family in Light, Dark and System. Calibrate these starting tokens in rendered scenes over busy and quiet backgrounds. Use role-specific light neutral and graphite tints, one fine inner light edge, 1 px outer keyline, restrained directional shadow, high-contrast foreground and independent focus ring.
+
+| Role | Initial blur / saturation / tint opacity | Required uses |
+|---|---|---|
+| Control | 14 px / 125% / 64% | Floating controls, sticky headers, selection bars, search, dates, team tabs, selected indicators, Analysis Focus, Start Analysis, replay transport and contextual analytical actions |
+| Floating panel | 20 px / 135% / 72% | Scoreboard, both Outline states, Settings and Notifications controls and panels, editing tools, tooltips, hover details, menus, dropdowns and popovers |
+| Dialog | 26 px / 120% / 80% | Every modal and selection interface including authentication, authorization, teams, matches, filters, events, eliminations and heat configuration |
+
+Use genuine backdrop diffusion. Show softened background detail through the tint and distinguish adjacent layers. Avoid compounded blur, heavy glow, exaggerated reflections and ornamental gradients. Escalate tint to maintain contrast. Provide equivalent opaque elevation and focus for reduced transparency, forced colors, unsupported blur or measured pressure. A translucent rectangle alone fails normal acceptance. Replace exposed native option menus with accessible shared controls. Apply the same rules to future equivalents.
 
 | Always flat | Composition |
 |---|---|
-| Main map background | Unobstructed artwork and a clear data plane. Use solid controls, actor branches and legends. |
+| Main map background | Clear artwork, readable data plane, unobstructed anchors and flat legends. |
 | Data tables | Shared background, aligned values, tabular numerals, sparse row rules and one selected row. |
 | Radar charts | Solid plotting area, clear axes, direct comparison and adjacent factors. |
-| Heatmaps | Preserve the density scale over the base. Keep the raw-cell branch and legend opaque. |
+| Heatmaps | Clear density and legend with readable evidence rows. |
 | AI reports | Readable text column, inline references and restrained section rules. |
 | Coach Briefing | Document outline, continuous page and margins shared by notes and selections. |
 
-Apply these exclusions to backgrounds, wrappers, sticky headers, popovers, tooltips, dialogs, overlays and the pixels behind them. No frosted tint, backdrop blur or glass card in these areas. Heat intensity, chart fills and image shading may encode data or depth. They never blur the content behind them.
+The six exclusions apply to analytical pixels and document content. Their interactive overlays, popups, sticky controls and tooltips use the material above. Keep evidence readable and reposition overlays to clear active targets. Preserve flat print output.
 
 Compose each page around its task. Selection uses a search list and paired team targets. Replay gives the map most space. Comparison aligns scales. Reports read top to bottom. Use spacing and a single divider before adding a container. Avoid nested panels, repeated rounded cards and ornamental frames. Reserve gradients or glow for a meaningful interaction or focal state. Keep the red heat scale legible. Use an icon for an action and a badge only for a state that changes interpretation or available actions. Remove titles, subtitles and instructional copy that repeat a visible relationship. Share typographic, color and focus tokens across these layouts.
 
@@ -236,7 +252,7 @@ Compose each page around its task. Selection uses a search list and paired team 
 | Surface | Show | Reveal on explicit action |
 |---|---|---|
 | Selection | Real teams, dates, relationship, matches and any warning needed before proceeding | Available filters and eligible scope |
-| Key Tactical Findings, View all and automatic briefing rows | One concrete finding sentence and its reference score, or an em dash | Open Finding Detail for context, evidence and score meaning |
+| Key Tactical Findings, View all and automatic briefing rows | One concrete finding sentence and its eligible reference score | Open Finding Detail for context, evidence and score meaning |
 | Map, heatmap, event and chart | The visualization, scale, units and selected state | Open a branch for counts, comparable opportunities, rates, timing, actors, equipment and linked rounds |
 | Finding Detail | Scope, tactical interpretation, supporting examples, contrary cases and useful numbers | Open Analysis, View Replay, Add to briefing or Return |
 | Job and error | Actionable progress, retained results, retry or cancel | Authorized history and recovery options |
@@ -246,7 +262,7 @@ Carry meaningful units and denominators with tactical data. Distinguish player-t
 
 #### Limitations
 
-Collect map and data limitations in one **Limitations** section at the end of Analysis, alongside incomplete coverage, missing video, unsupported comparisons and unavailable predictions. Deduplicate by cause and scope. Explain the consequence and available alternative once. A detail or branch can link to the relevant entry. Reuse the same section for applicable omissions in a briefing or permitted print preview. No standalone map disclaimer, floating warning panel or repeated paragraphs.
+Collect only material consequences in **Limitations** at the end of Analysis or concise text at the relevant workspace foot. Deduplicate by cause and scope. Explain affected coverage, uncertainty and alternatives once, including records kept separate after unresolved cross-provider matching. Preserve attribution and legal notices at required locations. Keep claims appropriately qualified in place. No provider warning cards, speculative list of unavailable features or repeated disclaimers. Carry applicable qualifications into the briefing and permitted print.
 
 Include approximate image alignment, unverified floors, missing positions, incomplete windows and raw-coordinate fallback here when relevant. A small local mode label such as **Approximate** stays beside the affected map control. Qualify a single event in its sentence. Keep immediate errors, required consent and safety-critical state visible at the point of action. When a claim cannot be qualified concisely, narrow it to the observed fact or withhold it.
 
@@ -265,15 +281,15 @@ Create a shared presentation contract separating three independent dimensions.
 | Complete | Normal presentation |
 | Partial | Available information with a compact contextual indicator |
 | Insufficient | Historical observations without unsupported conclusions |
-| Unsupported | Remove the feature and include the reason in the consolidated limitations section |
+| Unsupported | Omit entry, option, controls and empty section. Retain material consequences under §1.3. |
 | Error | Inline failure feedback and an eligible retry action |
 | Estimated | Visible estimate label beside the affected visualization |
 | Verified zero | Display `0` |
-| Unknown | Display an em dash and an accessible explanation |
+| Unknown | Omit missing fields and separators. Leave aligned score cells empty. Never substitute a number or routine placeholder. |
 
 Indicators will expand on hover, keyboard focus, or activation. Shape, text, and accessible names will supplement color.
 
-Use a compact state cue only where it changes interpretation. Preserve unknown, verified zero, pending, absent and denied as distinct states. Keep working content visible during refresh. Apply the single Limitations policy in §1.3.
+Derive capabilities per grant, match, map, round, player and task. Keep absence, uncertainty, conflict, unsupported, insufficient, verified zero, pending, denied and failed distinct internally. Show supported player attributes only. Retain working content on refresh and actionable errors and permissions at their point of use. Remove provider and database IDs, sample policy jargon, full ISO strings, storage details, parameter dumps and debugging prose even from hidden UI, hover and accessibility labels. Give controls meaningful equivalent names and distinguish observations by ordinary context. Settings, Data Center, Analysis Manager and authorized diagnostics own operational detail.
 
 ### 1.5 Brand, type and interaction tokens
 
@@ -385,11 +401,15 @@ Visual animation must never alter historical timestamps, analytical values, or e
 
 #### Complete compositions before component work
 
-Draw the signed-out view, both selection states, loaded and pending replay, summary-only analysis, event inspection, single-edit mode, briefing, settings and management at the four full sizes and in tablet and mobile compositions before building primitives. Give each one a primary task. Keep the brand transition short, preserve actual content during refresh and reserve media sizes. Use skeletons only for unknown geometry where no prior authorized content remains. Apply optimistic updates only to reversible local changes such as a bookmark. Await server confirmation for grants, destructive operations, costs and exports. Virtualize long lists, render changed regions only and use workers for analysis. No generic card grid or mandatory tutorial.
+Draw the signed-out view, both selection states, loaded and pending replay, summary-only analysis, event inspection, single-edit mode, briefing, settings and management at the four full sizes and in tablet and mobile compositions before building primitives. Give each one a primary task. Keep the brand transition short, preserve actual content during refresh and reserve media sizes. Outside Start Analysis use skeletons only for unknown geometry where no prior authorized content remains. Apply optimistic updates only to reversible local changes such as a bookmark. Await server confirmation for grants, destructive operations, costs and exports. Virtualize long lists, render changed regions only and use workers for analysis. No generic card grid or mandatory tutorial.
 
 ### 1.6 Interaction and motion
 
-Share semantic tokens for spacing, typography, visualization, focus, states, layering and motion. Scope optional glass tokens to §1.2. Under reduced motion switch state immediately and preserve reading order.
+Share semantic tokens for typography, spacing, focus, states, chart scales, layering and §1.2 materials. Use transform and opacity for shared transitions. Coordinate the brand, Outline, selection indicator, scoreboard, map fit, panel, rail and evidence return. Keep replacements stable with no flash, delay to interaction or artificial loading. Reduced motion resolves directly with the same state.
+
+#### Shared popup controller
+
+Use a single logical stack across portals. Give every glass control hover, pressed, selected, visible focus and touch responses through tint, edge and subtle elevation. Animate opening from and closing to its origin, interruptibly. Use accessible button, combobox/listbox, menu and dialog semantics as appropriate. Support arrows, Home/End, typeahead, Enter/Space, Tab and Escape. Trap focus only for modal work. Restore focus to the invoking control or nearest surviving peer. A completed outside click or tap and Escape dismiss the top eligible layer only. Track composed paths, pointer down/up, drag capture and scrollbar gestures. Child interaction and internal scroll keep parents open. Consume dismissal without click-through. Retain drafts or confirm discard when necessary. Cancel authorization and destructive prompts safely without granting or committing. Preserve the underlying session, scroll and selection.
 
 #### Unified Motion Design System
 
@@ -594,7 +614,7 @@ Reduce optional blur and motion first to keep controls responsive.
 
 ### 2.1 Authentication and onboarding
 
-Use a centered mark and wordmark, access-code field, primary action, Appearance and a separate Administrator Login. Keep one obvious next action. On successful entry move the mark into the header. On failure retain focus and provide a safe retry.
+Use a centered mark and wordmark, access-code field, primary action, Settings for appearance and motion, and separate Administrator Login. Use the shared glass dialog and dismissal semantics for consent and access. Move the mark to the upper left on success. Retain focus and safe retry on failure.
 
 **Exactly two product roles.** Participant signs in with an access code and has the complete set of EchoCore product permissions, including all analysis, research, playback, simulation, briefing, eligible export and personal controls. There are no reduced feature tiers. Administrator uses separate authentication and owns access management, system policies, integrations, budgets, Administrator Diagnostics and emergency shutdown. Keep administrative actions isolated from participant sessions and private work. Any research access requires its own valid source grant. No role overrides an external restriction, consent, device boundary, cost ceiling or validation hold.
 
@@ -614,74 +634,28 @@ The application will have a short identity transition after successful authentic
 
 Recognize consent once while valid. Renewal of access remains independent. A five-minute device grant, one-day encrypted cache and source license have different clocks. Enforce the earliest applicable boundary at every use. Stop on withdrawal, revocation, disqualification, termination or 3 February 2027 at 15:00 Pacific, whichever occurs first. No permanent entitlement. Inspect the actual grant again before submission.
 
-**Entry journeys.** With full evidence, show the earliest paused frame and ten recorded lanes. With summaries only, lead with the match overview, comparative evidence and bookmarks, with no empty map or scrubber. With a single series, lead into events and match findings even when no score is available. If nothing can be used, keep the selection and offer a specific filter adjustment or permission action. Offer permitted analysis immediately while optional enrichment loads.
+**Entry journeys.** Start Analysis owns preparation under §3. With replay, enter on the earliest supported paused frame with actual lanes. Keep sparse maps visible. With summaries alone show supported comparative evidence, findings and bookmarks without an empty rail. Keep a single series usable without a score. When nothing can be used preserve the draft and offer a specific filter or permission action. Optional enrichment never delays ready work.
 
 ### 2.2 Global application structure
 
-Replace the existing persistent dashboard sidebar and independent feature pages with three connected workspaces.
+Place the EchoCore mark and name upper left with a compact glass Workspace Outline immediately below. Fix independent glass Notifications and Settings controls at upper right. Place Sign Out, Light, Dark, System and motion inside Settings. Use §4.2 for a viewport-centered fixed scoreboard. Remove page-wide headers, workspace strips, page expansion and redundant links. Preserve dedicated map fullscreen. Use previous and next for actual match navigation.
 
-```text
-EchoCore
-│
-├── Selection
-│   ├── Team Selection
-│   ├── Match Selection
-│   ├── Map Selection
-│   ├── Filters
-│   └── Analysis Focus
-│
-├── Analysis
-│   ├── Interactive Replay
-│   ├── Spatial
-│   ├── Heatmap
-│   ├── Key Tactical Findings
-│   ├── Match Overview
-│   ├── Team / Opponent Intelligence
-│   ├── Player Intelligence
-│   ├── Agent Composition
-│   ├── Utility Analysis
-│   ├── Operator / Spike Intelligence
-│   ├── Economy Analysis
-│   ├── Counter-Strategy
-│   ├── Similar Round Retrieval
-│   ├── Contextual What-If
-│   └── Limitations
-│
-├── Coach Briefing
-│   ├── Selected Findings
-│   ├── Coaching Notes
-│   ├── Report Organization
-│   ├── Print Preview
-│   └── PDF Export
-│
-├── Notifications
-│
-├── Settings
-│   ├── Appearance
-│   ├── AI Intelligence & Reports
-│   ├── Analysis Manager
-│   ├── Data Center
-│   ├── Simulation Details
-│   ├── Research History (eligible legacy material only)
-│   ├── Legal & Data Usage
-│   └── Sign Out
-│
-└── Administrator Management
-    └── Administrator Diagnostics
-```
+Show only three primary destinations at rest. Expanding one reveals applicable anchors in a shallow hierarchy.
 
-The global header will contain the EchoCore identity, current match context, optional navigation, notifications, and settings.
+| Destination | Children in workflow order |
+|---|---|
+| Selection | Team Selection, Match Selection, Map Selection, Advanced Filters, Analysis Focus |
+| Analysis | Interactive Replay, Spatial Analysis, Heatmap, Timeline & Highlights, Key Tactical Findings, Detailed Analysis including Match Overview, Team Intelligence, Player Intelligence, Agent Composition, Utility Analysis, Operator Intelligence and Economy Analysis, Counter-Strategy, Similar Round Retrieval, Contextual What-If at an eligible anchor, Limitations |
+| Coach Briefing | Selected Findings, Coaching Notes, Report Organization, Print Preview, Authorized Export |
 
-A collapsible navigation outline will follow the user's workflow and expose anchors for individual analytical sections.
-
-Previous and next workspace controls flank the persistent match context. Follow the task order from team to match and map selection, Analysis and Coach Briefing. The outline can hide or reveal page and section anchors. Keep a direct way to expand the workspace or go to Key Tactical Findings without traversing animation. No custom hotkey vocabulary is required.
+Mark the current workspace and subsection. Animate expansion within the reserved gutter. Fit labels without deep indentation. Support keyboard and touch, outside dismissal and focus return. Preserve selection, active analysis and per-section scroll on collapse and navigation. Keep management and notification entry separate and role-aware.
 
 #### Migration decisions and compatibility
 
 | Existing destination | EchoCore destination | Transition contract |
 |---|---|---|
 | Team Explorer · #explorer | Selection | Keep the selection owner, presets and frozen independent samples. |
-| Dashboard · #overview | Analysis → Match Overview | Retain summary and comparison even without telemetry. |
+| Dashboard · #overview | Analysis → available evidence | Enter the unified map-first workspace. Keep supported summaries within Detailed Analysis. |
 | Latest Actual | Default sample policy | No extra mode selector. Preserve incomplete recent records and dates. |
 | Latest Complete | Selection → Advanced Filters | Explicit opt-in only. Show the changed dates before applying. Never fill gaps silently. |
 | What-If Lab · #lab | Analysis → Contextual What-If | Require an eligible paused reference. A cold link offers selection, never a scratch editor. |
@@ -693,13 +667,13 @@ Previous and next workspace controls flank the persistent match context. Follow 
 | Tactical Map · #tactical | Analysis → Replay, Heatmap or Spatial | Route heatmaps, utility-analysis and operator-profiler to their matching views. |
 | #team, #player, #opponent, #agents, #economy | Detailed Analysis → corresponding section | Preserve subject and compatible filters. |
 | AI Reports · #reports | Coach Briefing and Settings → AI Intelligence & Reports | Preserve eligible prior reports through compatible readers. No version-management panel. |
-| Notifications, access and administration | Header history, sign-in and Administrator Management | Retain one feed and isolated sign-in paths. |
+| Notifications, access and administration | Floating history, sign-in and Administrator Management | Retain one feed and isolated sign-in paths. |
 
 The adapter translates destination fragments before rendering. Keep private references in memory. Back and Forward restore a compatible return frame or offer reselection. Refresh restores authorized durable jobs through the existing service and clears transient edits. Invalid destinations present the closest safe parent without fetching hidden content. Retire legacy presentation only after link, role, state and rollback comparisons pass.
 
 ### 2.3 Frontend architecture
 
-Create a new application entry and modular frontend architecture under `frontend/src/echocore/`.
+Use one application entry under `frontend/src/echocore/`. Own presentation, styles, rendering and route resolution here. Import only independent headless services, pure domain functions, types and permitted assets across that boundary. Enforce the transitive boundary on lazy imports and CSS as well as direct imports. Old fragments are input aliases only. Resolve them before display to a capability-checked section in the current workspace.
 
 ```text
 echocore/
@@ -758,11 +732,11 @@ Navigation fragments will contain destination information only. Private selectio
 
 | Required field | EC-04 commitment |
 |---|---|
-| New composition | Keep the active workspace visible during an authorized read. Place progress, retry and cancellation at the action that initiated it. |
+| New composition | Keep current content during reads. Start Analysis uses only measured progress and percentage in normal operation. Keep recovery and cancellation accessible through Analysis Manager. |
 | Presentation to replace | Page-specific loading overlays, job widgets, error panels and duplicated return state. |
 | Validated functionality | Session isolation, scope revisions, job checkpoints, cancellation, retry, expiry and committed results. |
 | Reuse or extend | Reuse API clients, device messages, updates and jobs. Extend missing view contracts without duplicating workers or polling. |
-| New frontend | Build typed view adapters, a shared activity controller, evidence navigation, a return stack and accessible status announcements. |
+| New frontend | Share typed preparation, metadata and asset adapters, one activity feed, evidence history and accessible announcements. |
 | Migration and regression | Replay out-of-order responses, expiry, partial completion and interruption. Compare committed results, permissions and return anchors. |
 | Visual and interaction acceptance | Announce each transition once. A stale completion must never replace the visible selection or steal focus. |
 | Removal after validation | Remove local job widgets only after all consumers use the shared controller and interrupted work resumes from the same checkpoint. |
@@ -798,15 +772,21 @@ Legacy .tsx files identify behaviors and embedded logic to inspect and migrate. 
 
 ### 3.2 Contracts and storage
 
-The operation matrix (`EchoCore-Engineering-Specs/Endpoint-Matrix.md`) maps each interaction to an existing call and the remaining gap. The thirteen proposed business paths and job-detail representation are candidate contracts. Deliver all required behavior using existing or extended producers. No blanket rollout of routes, Worker commands or migration 018. Use the storage rules (`EchoCore-Engineering-Specs/Evidence-and-Storage.md`) for residency, budgets, revocation and rollback. Use the metric registry (`EchoCore-Engineering-Specs/Metric-Registry.md`) to check meanings and units. Do not copy their formulas into the UI.
+The operation matrix (`EchoCore-Engineering-Specs/Endpoint-Matrix.md`) maps each interaction to an existing call and the remaining gap. The thirteen proposed business paths and job-detail representation are candidate contracts. Deliver all required behavior using existing or extended producers. Extend only missing contracts. Apply the scoped §0 migration authority to necessary catalog changes. Use the storage rules (`EchoCore-Engineering-Specs/Evidence-and-Storage.md`) for residency, budgets, revocation and rollback. Use the metric registry (`EchoCore-Engineering-Specs/Metric-Registry.md`) to check meanings and units. Do not copy their formulas into the UI.
 
 Use one data-routing decision before cache lookup, processing or transport. Device-restricted selections, identifiers, inputs, private findings and derived historical data stay inside the authorized device boundary. Use equivalent typed Worker messages with local IDs. Public metadata, explicitly authorized server scopes and allowed export projections use scoped server adapters. Reject mixed requests if a safe projection cannot be built. Do not send restricted references in logs, query strings, cache keys, errors, tracking, AI prompts or PDF jobs. Check policy on submission, cache read, completion and download. A denied operation never falls back to another processing environment.
 
 ### 3.3 One evidence navigation path
 
-Save the list or chart position, filters, focus, selected subjects, actual match, camera and paused tick before navigating. Check authorization and the exact scope revision. Open a detail page without seeking. Only an explicit replay action loads a frame. Commit all actors, score, timeline, camera and time together. Cancel superseded reads. Back returns to the original authorized selection. Purge revoked content, including cached links, instead of restoring it.
+Preserve list position, filters, focus, subjects, actual match, camera and tick. Opening Finding Detail never seeks. Start Analysis prepares the initial frame automatically. Subsequent explicit map or evidence navigation commits actors, score, rail, panel, camera and time together. Cancel superseded reads. Back restores only compatible authorized state. Purge revoked links and derivatives.
 
-**Ready when** — Compare retained readers with existing results. Exercise denial, expiry, stale replies, exact return and job recovery. Rehearse migration only if an approved change requires one.
+#### Automatic preparation and team services
+
+Start Analysis freezes the selected samples, maps, filters and focus. Resolve the actual server and device memberships once. Prepare the selected scope through the bounded producers in Endpoint-Matrix.md. Reuse normalized history, features, models and compatible projections. Await every required membership disposition, required base results and initial playable resources, then enter Analysis atomically. Load secondary detail lazily. Show only a smooth measured bar and actual percentage during normal preparation. Retain a concise action for genuine failure. No simulated waiting, second start, series reload prompt, replay link, overlay switch or separate replay page.
+
+Use Supabase PostgreSQL for dated canonical teams, roster mappings, region, alias, review and branding references, Supabase Storage for licensed logo bytes and Git for schema, scripts, permitted seeds and recovery instructions. Follow Evidence-and-Storage.md for full-directory incremental acquisition, field confidence, rights and rollback. Reuse one versioned identity read across all workspaces. Team metadata never proves match equivalence.
+
+**Ready when** — Compare retained readers, zero duplicate extraction, startup and recovery under partial support, expiry, denial, cancellation and stale replies. Verify changed metadata and access boundaries once and reuse matching proof at integration.
 
 <a id="step-4"></a>
 
@@ -820,7 +800,7 @@ Save the list or chart position, filters, focus, selected subjects, actual match
 
 | Required field | EC-03 commitment |
 |---|---|
-| New composition | Pair team targets with a searchable directory, match list, map choices and one filter dialog. Keep the selected relationship visible. |
+| New composition | Pair team targets with regional search, graded asset fallbacks, glass match filters and one analysis action. Express relationships through team tabs and a direct encounter action. |
 | Presentation to replace | Explorer forms, old filter arrangement, match tiles and context header. |
 | Validated functionality | Team Explorer selection ownership, Latest Actual, frozen cohorts, roster filters and separate encounter histories. |
 | Reuse or extend | Use scopes and directory producers. Deliver complete preview, paging and membership behavior across supported selection modes. |
@@ -831,10 +811,11 @@ Save the list or chart position, filters, focus, selected subjects, actual match
 
 ### 4.1 Team and match selection
 
-The selection workspace will use generous horizontal composition and progressive disclosure.
+Center the selection composition around team targets, history, optional filters and the primary action. Keep counts of local files and source management in Settings → Data Center. Use shared glass search, filters, date pickers, tabs, menus, sample presets, map and match choices and focus controls. Keep underlying results flat.
 
 ```text
-EchoCore                                             Appearance   Settings
+EchoCore                                          Notifications   Settings
+Outline
 
                   Own Team          VS          Opponent
                   Optional                        Select
@@ -855,15 +836,15 @@ EchoCore                                             Appearance   Settings
 #### Team selection
 
 - Place optional Own Team and required Opponent buttons either side of VS. Support opponent-only analysis and two-team analysis.
-- Display team logos and names within a searchable selection dialog.
-- Group teams by verified competitive region.
+- Both dialogs use heading → immediate search by team and historical aliases → region selector → team list. Include All, Americas, EMEA, Pacific, China and appropriate additional classifications. Support touch and keyboard, selected state and smooth dismissal.
+- Display the actual team name, authorized dated logo and concise supported competitive region. Keep unassigned teams searchable under All with no placeholder heading. Remove provider text and IDs.
 - Sort within each region by available relevant coverage, followed by stable alphabetical ordering.
 - Use initials when an authorized team logo is unavailable.
 - Avoid inventing regional assignments from team names.
 
 **[NEW] Team directory enrichment**
 
-Extend the existing team directory with verified region, branding references, source identity, and coverage summaries. Keep restricted directory information within its permitted execution environment.
+Use the dated Supabase catalog under §3.2 and the full acquisition and verification workflow in Evidence-and-Storage.md. Distinguish roster, organization and branding history. Resolve restricted directory joins locally. Independent team enrichment remains usable when a cross-provider series cannot be joined.
 
 #### Match selection
 
@@ -881,7 +862,7 @@ Allow the following selection options.
 - Recent 1, 3, 5, 10, and custom sample sizes.
 - Map thumbnails for every eligible map, following the asset rules below.
 
-Use one relationship switch in the upper corner of the match dialog with the current mode named above it. If no direct encounter exists, preselect independent histories and let each team open its own matches. A requested direct search that yields none stays empty until the user chooses an alternative. Preserve independent dates when toggling back. Latest Actual is implicit. Place Latest Complete only in Advanced Filters. Keep the main picker free of coverage presets and effective sample statistics.
+Use team-specific tabs with independent dates and an explicit Find direct encounters action. Indicate a direct choice with a selected state. Remove standing mode labels throughout. Start with independent histories. Preserve both date ranges on return. An empty direct search stays empty until the user changes it. Preserve Recent 1, 3, 5, 10, Custom, multi-match and exact map selection, search by competition, date, map and participant, and available filters. Latest Actual remains implicit. Keep Latest Complete in Advanced Filters with explicit review of date changes.
 
 When an exact rematch cannot be resolved, offer the nearest eligible match with its actual date and identity. Require explicit selection before substitution.
 
@@ -911,29 +892,29 @@ Provide seven optional focus choices.
 - Economy
 - Agent Composition
 
-Persist the selected focus within the active workspace session. Use it to calculate tactical finding relevance, update ranking, select contextual details, and organize the briefing.
+Use compact glass choices with a moving selection indicator and distinct primary Start Analysis action. Persist focus in the current session. Update relevance, ranking, context and briefing without repeating extraction. Follow §3 automatically on Start Analysis.
 
 #### Team logos and map thumbnails
 
-Resolve every directory team and every distinct map against a versioned asset manifest at ingestion. Key a logo by source plus team ID and branding revision. Key a thumbnail by map ID, layout revision and patch range. Include authorization, source, dimensions, variant, digest and expiry. Resolve aliases before requesting bytes. Verify image content and aspect ratio. Never guess a logo by name or substitute a different map generation.
+Use one authorized, versioned identity and asset service. Key a logo by dated roster and branding revision with independent license and variant. Key a thumbnail by map identity, layout and patch range. Check source, dimensions, digest, authorization and expiry. Never infer rights or registration from availability.
 
 Load manifest entries for all eligible items. Decode visible images first, prefetch adjacent rows and deduplicate overlapping requests. Use the same resolved asset in selection, scoreboard, comparison, evidence and permitted reports. Reserve stable image boxes. A missing or denied logo uses initials. A missing agent portrait uses a labeled marker. A missing map thumbnail uses the map name. Record every miss by reason in Data Center. Require every eligible item to have an asset result or documented fallback. Test expired URLs, missing images, two teams with similar names and multiple layouts. Asset visibility provides no evidence of coordinate alignment.
 
 ### 4.2 Persistent match context
 
-After selection, maintain a fixed match context across Analysis and Coach Briefing.
+Fix a single glass scoreboard geometrically at the viewport center along the top during relevant Analysis and match-linked briefing work. Anchor at 50% independently of unequal side controls. Reserve its measured height and adapt to narrow screens. Keep one active real matchup. For independent histories provide a compact secondary team mark switching to its actual match. Compress names to marks on downward scroll or after five seconds. Keep the score and useful map name. Never show internal identifiers or policy names.
 
-Initially display team names, competition, date, map, and available score.
+The scoreboard opens a glass popover grouped by real series with logos, names, active selection and per-map scores. Add date or competition only for disambiguation. Preserve previous and next actions. No adjacent select. Prepare the requested instance under the frozen scope and swap the entire frame atomically without a workspace reload. Retain the previous authorized display on failure.
 
-After five seconds or downward scrolling, compress the context into team logos, scores and the active match identifier.
+**Universal result row** · Use `{Map Name} · {Team 1} {Score 1} – {Score 2} {Team 2}` in history, selection, scoreboard choices, evidence, reports and future equivalents. Resolve names and scores by actual ordered map participant IDs at event time, even when a series alias differs. Use map display names dynamically, consistent spacing, alignment and tabular numerals. Never sort by winner or team role. Omit patch and winner labels.
 
-For independent samples, keep two selectable fixed contexts. The active one shows the real participants and score. Collapse the inactive one to the analyzed team mark with an accessible name. Switching restores the other choice only after the target is ready.
+Omit missing map and separator together. For a missing score pair retain both real marks and leave the score area blank. Preserve verified zero. Keep an unmatched score only with its confirmed participant in evidence. Never pair by similar names. Distinguish repeated maps with date, competition or sequence when necessary.
 
 Selecting the context reopens the appropriate selection dialog without discarding unrelated workspace state.
 
 #### Sample scope and active replay
 
-Keep the comparison scope, replay participants and viewport state separate. The scope contains the two team samples, date ranges, filters, mode and revision. The replay identifies exactly one real series, map instance, round, two participants, event and clock. Independent histories retain two selectable sample contexts. Only one replay owns the map. Its scoreboard always shows the real participants and their score. Keep the compact label **Independent histories** or **Head-to-head** visible after compression. A missing score stays unknown.
+Keep independent sample scope, replay identity and viewport separate. Freeze team roles explicitly even when Own Team is absent. Never infer the first sample is Own Team. Exactly one real series, map instance, round, ordered participants, event and clock own the active replay. Preserve the other sample and return anchors independently.
 
 For example, comparing A and B using A–C and B–D must initially show A–C or B–D on the scoreboard. Opening B’s evidence switches to B–D. It never places A and B on a fabricated scoreboard. Keep a return location with the previous camera, event, category and scroll anchor. Test both sides and identical map names from different series.
 
@@ -951,7 +932,7 @@ For example, comparing A and B using A–C and B–D must initially show A–C o
 
 ## 5. Replay, timeline and event inspection · EC-06
 
-**Build** — Construct a new replay stage, scoreboard, controls, event rail, player selection, trade drawer and verified video transitions around one paused frame.
+**Build** — Deliver a single Analysis workspace, integrated scoreboard, tactical stage, playback controls, event rail, inspection, trade drawer and verified video transitions around one paused frame.
 
 **Reuse** — Use observations, tracks, deaths, video and Worker open/view. Group existing events for display. Extend event projections and navigation to preserve every supported evidence link.
 
@@ -959,7 +940,7 @@ For example, comparing A and B using A–C and B–D must initially show A–C o
 
 | Required field | EC-06 commitment |
 |---|---|
-| New composition | Center the map with a contextual panel, full-width timeline, aligned event lanes, inspection dialog and one trade drawer. |
+| New composition | Lead Analysis with one map, contextual panel and in-flow timeline, aligned event lanes, inspection dialog and one trade drawer. |
 | Presentation to replace | ReplayBoard layout, old playback controls, event list, death modal and video page composition. |
 | Validated functionality | Window paging, source clock, player states, trade rules, linked event snapshots and publisher offsets. |
 | Reuse or extend | Use the existing replay, death and VOD producers. Extend missing event bindings without guessing offsets. |
@@ -970,7 +951,7 @@ For example, comparing A and B using A–C and B–D must initially show A–C o
 
 ### 5.1 Composition and scroll behavior
 
-When the corresponding evidence exists, use this single reading order, including keyboard traversal and the compact layout.
+The interactive map takes the first content position. Remove overview and sample blocks, policy names, processed lists, separate launch controls and standalone finding shortcut. Put a useful concise scope summary at upper right only when needed. Preserve evidence and dates in contextual detail. With applicable evidence follow this reading and keyboard order across breakpoints.
 
 ```text
 Persistent scoreboard · actual participants and active map
@@ -985,7 +966,7 @@ Limitations
 
 The right panel contains historical player states, selected evidence details and What-If controls. It never owns the global ranking. Keep Key Tactical Findings immediately after the timeline. The event-specific Trade Analysis expands inside the Timeline & Highlights region as an event detail drawer. Leave it collapsed until a supported event is selected. Do not insert a second permanent module between the timeline and findings.
 
-Start with the centered map. Place Replay, Spatial and Heatmap in a compact upper-right switch with Replay initially selected. The right score expands into the ten historical player states, grouped by actual side, with health, armor and changing equipment. Use portraits and names on demand. When both columns fit, use 70–75% of the expanded width for the map and 25–30% for the panel with a practical minimum of 320 px. Span **Timeline & Highlights and Key Tactical Findings across both columns** on their own rows. Panel changes never shift the timeline or resize the map. Provide keyboard and touch access without scrolling. Keep stage labels, scroll instructions and progress meters off the page.
+Start with the centered fitted map. Put Replay, Spatial and Heatmap in a compact mode switch. Reveal the right contextual panel for supported player states, health, armor and equipment by real side, evidence, filters or editing. Fit 70–75% map and 25–30% inspector with a 320 px practical minimum when possible. Give Timeline & Highlights and findings independent rows spanning both columns. Keep the map and timeline stable on panel changes. Offer keyboard and touch actions without requiring scroll gestures.
 
 Use one native scroll controller with measured geometry and a single scheduled frame. No added motion dependency is required. Use a single scroll progress value over the measured pin range. The following stops are initial tuning values. Measure available height after the scoreboard, safe areas and controls. On short screens switch to the direct expanded layout.
 
@@ -994,7 +975,8 @@ Use one native scroll controller with measured geometry and a single scheduled f
 | 0–25% | Pin the centered map. Interpolate its rectangle toward the measured map column. Reserve the right column first and expose the panel without overlap. |
 | 25–45% | Reveal the single timeline and expand its event lanes. Keep the time-to-pixel transform synchronized. |
 | 45–75% | Hold the workspace open. Replay, inspection and fullscreen stay interactive. |
-| 75–100% | Collapse lanes and sidebar, reduce and recenter the map, release pinning and continue to findings. Reverse on upward scroll. |
+| 75–100% down | Release the map pin with the timeline still beneath it. Let the rail leave naturally in document flow toward findings. Never collapse, remove or fade it on downward exit. |
+| Return upward | Approach the same rail in flow. On reaching the expanded map, stick it to the section bottom using the measured available height. Release at the upper boundary and ease it out above the map. Avoid oscillation on reversals. |
 
 Keep a single map instance. Move its container independently of world coordinates. Recalculate hit testing during transforms. Gesture ownership belongs to the active pointer, modal or targeted interactive control. Suspend scroll transitions during scrubbing, map manipulation, sheet dragging and dialogs. Release capture on cancellation, lost focus or escape. Never trap ordinary page scrolling. While editing What-If keep the workspace expanded and suspend pin exit. On explicit exit restore the previous visual anchor without seeking.
 
@@ -1030,7 +1012,9 @@ Preserve the selected round, timestamp, event, and analytical context across lay
 
 Preserve replay windows, event order, player state data, historical reconstruction, kill snapshots and evidence references. Design the player lanes and transport anew.
 
-Connect the playback controller to the existing frame reader.
+Drive one animation loop from the ordered replay clock. Buffer bounded adjacent windows, discard stale generations, pause at unreadable boundaries and offer a concise Continue to next observation action. Reconcile time, ordinal, participant, life, HP, armor, equipment, ability, Spike and eliminations at the same tick. Cache static art and paths. Update the moving layer without rerendering the full page. Keep exact observations independently selectable. Test drift, jitter, flicker and supported movement in real browser playback.
+
+Replace Camera & layers entirely. Place supported follow, trail, label and observation choices at their point of use, with zoom, pan, reset, depth and map fullscreen. Move attribution and technical coverage to their required context. Put storage and jobs in Settings. Represent state through controls, active events and rail, omitting debug clocks, gap logs, repeated shortcut prose, timing invitations and source disclosures. Preserve shortcuts, authorized timing exploration and analysis via contextual actions.
 
 - Play, pause, speed adjustment, seeking and frame stepping.
 - Round and map transitions.
@@ -1063,7 +1047,7 @@ Use red for elapsed progress and theme-appropriate neutral colors for remaining 
 
 Draw a sparse event rail below the line. Always retain the full chronological accessible event list. See the importance rules below.
 
-After the expanded replay timeline leaves the viewport, show its compact bottom scrubber within the analysis workspace only. Suppress it during video, What-If, conflicting overlays and selection.
+Use the same rail for expansion and section-bound upward stickiness. No duplicate bottom scrubber or global fixed timeline. Suppress playback surfaces during What-If. Keep video transport independent.
 
 #### Timeline mechanics
 
@@ -1098,7 +1082,9 @@ Use one measured horizontal axis across the full workspace. Interpolate its boun
 
 **Importance before density.** Resolve display conflicts independently of analytical priority. In order keep the selected event and its linked response, recorded objective changes and round outcome, opening and other eliminations, then relevant ability or equipment events. Other activity remains in the list. Minor events earn at most a short downward tick. Reserve one lane of portraits by default. Greedily admit nonoverlapping targets by tier, exact tick, ordinal and stable ID. Use a minimum 44 CSS px interactive slot where feasible. Collapse adjacent conflicts into the winning marker with a list of all exact times. Never shift a timestamp, merge the underlying evidence or force zoom. Selected events always win their slot. On touch or keyboard open the same list, then restore focus. Keep phase boundaries independent of marker pruning.
 
-Just above the axis, hover or focus reveals the round phase. Below, reveal supported tactical classification in two rows with actual team marks. Keep these overlays temporary. The sticky bottom version contains the basic phased scrubber only, appears within Analysis when the full rail has passed and shares one clock. Suppress it in Video, What-If, selection and blocking overlays.
+On hover, focus or tap show supported phases above the axis and tactical classifications with team marks below. Use temporary glass surfaces. Use §5.1 for the sole rail.
+
+Use glass event and elimination selectors. Show actor → target for an elimination and only relevant participants and actions in other filters. Omit parent categories, ISO timestamps and identifiers. Disambiguate ties by round-relative time or ordinal only as needed. Preserve exact ordering, previous and next event and elimination, Kill Moment, Death and Trade Analysis, and evidence return.
 
 ##### Event representation
 
@@ -1216,7 +1202,7 @@ Distinguish measured facts, inferred relationships, and uncertain findings. Do n
 
 **On close**
 
-- Automatically jump the timeline to the selected event timestamp.
+- Reconcile the paused event timestamp exactly once. Dismissal adds no second seek.
 - Synchronize the tactical map with that timestamp.
 - Preserve the selected death event.
 - Update the contextual analysis sidebar.
@@ -1330,7 +1316,7 @@ Restrict local experimental estimates to authorized research contexts. Preserve 
 
 ## 6. Image-based 2.5D map, heatmap and routes · EC-07
 
-**Build** — Build restrained image relief, shared camera and inverse hit testing. Open a flat cell branch with frequency, actors, timing and replay links.
+**Build** — Deliver automatic historical projection, unmistakably tilted image relief, a shared camera, inverse hit testing and a contextual cell branch.
 
 **Reuse** — Use validated calibration, movement.density, heat-plane.ts and device-tactics.ts results. Extract any required cell semantics from Heatmap.tsx independently of its presentation. Supply missing distinct-round frequency when supported. Geometry remains optional.
 
@@ -1338,31 +1324,43 @@ Restrict local experimental estimates to authorized research contexts. Preserve 
 
 | Required field | EC-07 commitment |
 |---|---|
-| New composition | Place image relief beneath a shared data plane, with aligned comparison views, a flat legend and a pinned cell branch. |
+| New composition | Use a visibly tilted fitted image with raised sides beneath one projected data plane. Share the right panel, aligned comparisons, flat legends and pinned cell evidence. |
 | Presentation to replace | Heatmap canvas composition, map toolbar, marker presentation and detached spatial panels. |
 | Validated functionality | Source coordinates, life gaps, grid values, independent denominators, calibrated transforms and art permissions. |
 | Reuse or extend | Extract compatible heat-plane and device calculations. Add a supported distinct-round aggregate only where missing. |
 | New frontend | Build layered rendering, camera and inverse picking, comparison controls, cell branch and equivalent evidence table. |
 | Migration and regression | Compare raw cells, actors, shares, duration, frequencies and replay anchors before and after mode changes, zoom and renderer loss. |
-| Visual and interaction acceptance | Require identical values and selection within one CSS pixel of projected anchors. No glass, covered marker or selectable halo without evidence. |
-| Removal after validation | Remove obsolete drawing layers after all map consumers pass picking and 2D recovery. Keep approved art checks and raw-coordinate fallback. |
+| Visual and interaction acceptance | Verify all five display states, recognizable relief, glass controls and flat data. Require unchanged values and ≤1 CSS px error on projected anchors. No covered marker, unsupported hit or selectable halo. |
+| Removal after validation | Retire obsolete drawing layers after picking, reference-only display and 2D recovery pass. Retain asset authorization checks. |
 
 ### 6.1 Image-based 2.5D
 
-Use the approved map image as the visual reference. Reuse the existing image, layout and orientation checks. Give recognizable outlines, entrances and site shapes a shallow raised edge using a hand-authored image mask, a small offset side face and restrained directional shading. Use a near-overhead orthographic view. A layered Canvas implementation is sufficient. WebGL2 may use the same layers. Full wall meshes, real heights, architectural fidelity, new floor surveys and navigation geometry are outside this delivery.
+Apply the following display priority in Replay, Spatial Analysis, Heatmap and every current or future map view. Check same-map identity, rights, expiry, digest and renderability independently of registration. Try the next eligible candidate automatically without a switch or confirmation.
 
-1. Resolve the permitted asset by map, patch, layout and digest. Retain the existing raw XY, verified and explicit approximate choices. On incompatible artwork, render raw coordinates. Without spatial evidence show the historical non-spatial view.
-2. Draw the image and decorative depth below the ground-plane overlays. Use the same authorized transform and camera for image registration, raw cells, player portraits, route observations, casts, kills, Spike and hit testing. Do not raise the analytical plane, push actors away from a painted wall or displace heat to match shadows. Offset crowded labels with leaders while keeping their anchors fixed.
-3. Keep positions, actor identity, team, life, clock and floor from the existing replay. Invert camera and projection before selecting a source cell. A shaded edge has no event identity. Changing 2D/2.5D, zoom, pan, theme or fullscreen preserves time, selected cell, filters and values.
-4. On context loss or weak hardware remove depth and retain the matching 2D frame. If only approximate alignment is allowed, require opt-in, retain the concise Approximate indicator and route the explanation to §1.3 Limitations. Image relief confers no new collision, floor, visibility, distance, occupancy or trajectory evidence.
+| Priority | Display | Condition |
+|---|---|---|
+| 1 | Verified Overlay | Historically appropriate artwork with independently verified registration. |
+| 2 | Approximate Overlay | Automatically project onto exact or compatible historical art when a defensible visual transform exists. |
+| 3 | Closest-version Approximate Overlay | Automatically use the closest suitable authorized version of the same map with a defensible transform. |
+| 4 | Reference artwork | Keep the best renderable authorized same-map image as the primary background when alignment is unreliable. Suppress unsupported markers, heat, paths, spatial hits and linked highlights. Keep chronological and other supported evidence usable. |
+| 5 | Raw XY | Only when no suitable authorized artwork can genuinely be obtained or rendered, including in 2D. Show supported source coordinates only. Without usable coordinates or art, show non-spatial evidence instead of an empty grid. |
 
-**Check alignment.** Compare the same frame and raw cell boundaries in 2D and 2.5D at each target size. Project and pick the same anchors at center and edges before and after transforms. Allow at most one CSS pixel of rendering error. Require the same selected actor, cell, event, time and exact underlying values. Verify occlusion, overlapping portraits, off-image points, gaps, revivals, mismatched layouts and 2D recovery. Screen alignment measures rendering accuracy only. Verified historical placement keeps its independent registration requirements in Evidence-and-Storage.md.
+Incomplete registration, geometry differences, missing positions, unverified measurements or unavailable analytical features never remove usable art. Keep the background on an empty tick and omit unsupported marks. Use a short Approximate or Reference label where relevant. Explain material alignment or rendering issues once in Limitations.
+
+1. Reuse calibration, scale, axis orientation and transforms. Distinguish local layout changes from global frame conflicts, including Lotus 11.00 across 12.05. Reject unreliable placement while retaining suitable artwork. Never fabricate positions or change historical coordinates.
+2. Cache the approved image surface and alpha silhouette. Use an orthographic tilt with clearly visible extruded decorative side faces, raised edges, directional illumination and distinct top shading. Fit the projected footprint and depth into the largest usable rectangle with marker clearance. Compare against flat 2D at normal scale. Small shadow offsets alone fail. Do not infer physical geometry from art.
+3. Share the ground-plane matrix and inverse across Replay, Spatial, Historical Routes, Formation, every heat mode including death and ability, movement and trails, players, kill, death, ability and Spike events, selection, contextual branches, What-If and future consumers. Project marker feet, draw labels upright in screen space and use leaders for collisions. Invert pan, zoom, fit, tilt and registration before source picking. Side faces never supply hits.
+4. Preserve 2D, pan, zoom, reset, follow, player and event selection and map fullscreen. On renderer failure, context loss or insufficient performance recover automatically to matching 2D, retaining camera target, time, round, player, event, filters, cell and context. Approximation and relief establish no verified location, historical layout, wall, floor, height, collision, navigation, movement path, line of sight, visibility or tactical distance. Apply independent evidence gates in both modes.
+
+**Check alignment.** Compare the same frame and raw cell boundaries in 2D and 2.5D at representative sizes with automated breakpoint checks. Where alignment supports projection, project and pick the same anchors at center and edges before and after transforms. Allow at most one CSS pixel of rendering error. Require the same selected actor, cell, event, time and exact underlying values. Verify occlusion, overlapping portraits, off-image points, gaps, revivals, mismatched layouts and 2D recovery. Screen alignment measures rendering accuracy only. Verified historical placement keeps its independent registration requirements in Evidence-and-Storage.md.
 
 ### 6.2 Heatmap and cell inspection
 
+Use the same dynamic right inspector as Replay and Spatial. Place metric including estimated exposure time, team, player, comparison, raw/smoothed, extra map options, filters, layers, side, phase and supported time range in its glass controls. Use the responsive panel or sheet on smaller screens. No additional toolbar above the map. Keep mode, filters, timeline interval, cell and projection synchronized. Bound density to intended plane and extent, independent of verified wall clipping.
+
 Reuse existing density, life boundaries, phase windows, player/team filters, raw-cell evidence, comparison scaling and the default 500 ms interval where supported. Bind exposure, occupancy, death, elimination, ability cast and damage views only when their matching measures exist. Keep the existing raw grid, evidence markers and smoothed display. Use the transparent to deep red, red, orange and yellow ramp. Compare sides with one intensity scale and separate denominators. Apply clipping or wall-aware smoothing only with a compatible verified mask.
 
-A hover or keyboard focus identifies the cell. Click, Enter or Space pins a **flat branch** beside the map. Select a different cell to replace it. Escape closes it and restores focus. Keep the paused time and camera fixed. Resolve the actual raw cell under the cursor, including on smoothed heat. A painted halo alone never supplies an observation.
+Hover, focus or tap identifies the source cell. Click, Enter or Space pins its evidence beside the map. Keep analytical rows flat with glass interactions. Replace on another selection. Escape closes and restores focus. Keep paused time and camera fixed. Smoothed halos supply no observation.
 
 | In the branch | Useful tactical information |
 |---|---|
@@ -1380,7 +1378,7 @@ Changing filters refreshes the branch from the same authorized revision. Preserv
 
 ### 6.3 Spatial analysis
 
-Provide two contextual views.
+Use the shared inspector for two contextual views. Reveal meaningful positioning, comparisons, frequencies, timing and linked historical rounds on selection. Remove always-visible transition counts, raw method summaries and diagnostic position totals.
 
 - **Historical Routes** will expose observed transitions, route frequencies, timing, supporting rounds, and alternatives.
 - **Formation** will expose supported player groupings, spacing, recorded movement, and formation changes.
@@ -1389,11 +1387,13 @@ Use the right-side Historical Routes / Formation switch. Scrub the interval to u
 
 Keep observed transitions, estimated movement, and hypothetical alternatives visually distinct. Unsupported routes and inferred tactical intent remain excluded.
 
-**Ready when** — Compare players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch, estimated mode and renderer loss.
+**Ready when** — Exercise all five §6.1 states, including reference art without hits, sparse ticks and recovery from depth loss. Compare projected players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch and estimated mode.
 
 <a id="step-7"></a>
 
 ## 7. Key Tactical Findings and reference scores · EC-05
+
+Require C8 and owner resumption. Use the prepared workspace, shared identity and evidence return immediately after the timeline. Keep Top 3, View all, ranking safeguards and briefing links. Remove standalone overview shortcuts.
 
 **Build** — Build a new findings list from validated observations. Show only finding text and reference score. Keep every supported family reachable.
 
@@ -1409,7 +1409,7 @@ Keep observed transitions, estimated movement, and hypothetical alternatives vis
 | Reuse or extend | Merge validated outputs across families. Add reference-v2 ordering only in the authorized analytical runtime. |
 | New frontend | Build a list controller, stable row links, reference score column and focus-aware ordering state. |
 | Migration and regression | Compare repeat orders, missing dimensions, single events, ties and rich samples. Retain unscored observations and verify no re-extraction on focus change. |
-| Visual and interaction acceptance | Each row contains exactly one sentence and one score or dash. Hover and focus open no detail. View all exposes every eligible family. |
+| Visual and interaction acceptance | Each row contains exactly one sentence and a score only when eligible. Hover and focus open no detail. View all exposes every eligible family. |
 | Removal after validation | Retire summary components after all families and score states are reachable and detail links pass integration. Retain detector versions and legacy readers. |
 
 ### 7.1 Admit useful observations
@@ -1440,7 +1440,7 @@ Use the score to choose what to review first. It is a descriptive aid, without a
 | Relevance | 15% | Supported relation to the selected focus. |
 | Data Quality | 15% | Measured coverage of the applicable fields and windows. |
 
-For **reference-v2**, allow a score with Evidence plus Frequency or an already qualified Impact. A known opportunity in one series can suffice. Include every other supported component. Missing quality percentages or an unclassified focus do not veto the score. Required source validity, identity and permission checks still apply. A lone fact without a meaningful comparison or frequency stays readable with “—” in the score column. A measured zero is a real value.
+For **reference-v2**, allow a score with Evidence plus Frequency or an already qualified Impact. A known opportunity in one series can suffice. Include every other supported component. Missing quality percentages or an unclassified focus do not veto the score. Required source validity, identity and permission checks still apply. A lone fact without a meaningful comparison or frequency stays readable with an empty score cell. A measured zero is a real value.
 
 Use the supported weighted total without redistributing missing weights. Keep the full precision order and missing contributions in the analysis record. Display a single rounded reference score. Explain missing context in plain language on the detail page. Keep formulas, weights, diagnostics and uncertainty about missing weight off the list. Never substitute a model prediction or generated text for an observation.
 
@@ -1483,7 +1483,7 @@ Accept the score when it helps choose a review target on a traceable sample. Fol
 
 | Required field | EC-08 commitment |
 |---|---|
-| New composition | Use a dedicated detail page leading into a player strip, local sticky selector, linked charts, tables and evidence branches. |
+| New composition | Use a contextual detail view leading into a player strip, local sticky selector, linked charts, tables and evidence branches. |
 | Presentation to replace | Dashboard grids, profile cards, old chart wrappers, intelligence tabs and inline finding expansion. |
 | Validated functionality | Team, opponent, player, lineup, utility, Operator and Spike measures, historical comparisons and evidence bindings. |
 | Reuse or extend | Use validated dashboard and profile results, ECharts and source links. Extend missing associations within permission. |
@@ -1494,7 +1494,9 @@ Accept the score when it helps choose a review target on a traceable sample. Fol
 
 ### 8.1 Finding Detail
 
-Click or press Enter on a finding to open a **dedicated detail page** in the current workspace. Save the originating list, scroll offset, focus, filters, player selection, paused frame and camera. Use an in-memory reference and a safe destination fragment. Check scope, method, grant and revision before reading detail. Opening the page does not move replay or start analysis.
+EC-08 opens scoped details with glass interactions over flat charts and tables, section-bound sticky navigation and the common team and player identities. Preserve selection and evidence return without technical narration.
+
+Click or press Enter on a finding to open a **contextual detail view** in the current workspace. Save the originating list, scroll offset, focus, filters, player selection, paused frame and camera. Use an in-memory reference and a safe destination fragment. Check scope, method, grant and revision before reading detail. Opening the page does not move replay or start analysis.
 
 | Reading order | Contents when supported |
 |---|---|
@@ -1647,6 +1649,8 @@ Use aligned round curves for each team with shared units, focusable points, the 
 
 ### 9.2 Contextual What-If
 
+EC-09 replaces the shared map inspector with glass editing controls for one historical change. Keep comparison visuals flat and hide unsupported actions. Preserve the original paused identity and all navigation locks.
+
 Remove the standalone What-If Lab from the new navigation.
 
 What-If begins at a selected historical replay moment.
@@ -1773,10 +1777,12 @@ Keep strict matches, exploratory alternatives, and incomplete historical referen
 | Reuse or extend | Reuse assembly, printing and permission checks. Extend ordered projections only if needed. |
 | New frontend | Build the document editor, session draft controller, outline, accessible reorder controls, flat AI report and print review. |
 | Migration and regression | Compare ordering, manual edits, tombstones, duplicate prevention, print parity, expiry and revoked downloads. |
-| Visual and interaction acceptance | Preserve focus and reading order across reorder and detail return. No glass on reports or briefing. No private content in print. |
+| Visual and interaction acceptance | Preserve focus and reading order across reorder and detail return. Flat report and briefing content with glass editing controls. No private content in print. |
 | Removal after validation | Retire old report views only after eligible HTML and PDF paths and all denial cases pass. Keep historical report and receipt readers. |
 
 ### 10.1 Editable briefing
+
+EC-10 uses flat readable content with floating glass editing tools and the same dated licensed branding. Recheck print and export rights independently. Retain qualified references without processing metadata.
 
 Use a continuous, flat document with a compact outline, match context and preparation focus. Start each automatic row with only the finding sentence and reference score. Opening a row takes the reader to Finding Detail and returns them to the same draft position. Notes, bookmarks, counter-strategy and explicitly selected supporting material belong to the document. Gather applicable limitations once at the end.
 
@@ -1846,6 +1852,8 @@ Warn before destructive reload with unsaved changes. Restore only valid durable 
 
 ### 11.1 Settings
 
+EC-11 extends the existing floating controls and common dismissible panels. Include Sign Out and motion. Preserve notification history, authorization, role isolation and safe management confirmation. Keep the internal metadata exception queue and maintenance status in authorized administration. Data Center manages sources and Analysis Manager manages work. Never expose private mappings or add credential editing.
+
 Use a compact settings navigation and a continuous content area with aligned controls.
 
 | Destination | Responsibilities |
@@ -1881,7 +1889,7 @@ Reuse authorized management sources. Withhold an unavailable field. Never expose
 
 Reuse the existing consolidated job-update feed, unread tracking, acknowledgement logic, and polling intervals.
 
-Show short-lived corner notifications and a persistent notification history accessible from the header.
+Use short-lived corner notifications and persistent history through the fixed upper-right glass notification control.
 
 Notifications must preserve job identity, recovery actions, and permission checks without exposing private configuration.
 
@@ -1903,7 +1911,7 @@ No automatic paid generation may occur through navigation, replay, appearance ch
 
 ## 12. Integrated acceptance and recovery · EC-12
 
-**Build** — Inspect the complete reconstructed application against EC-01. Verify all twelve migration records, every workspace and fallback, all device classes and the removal of obsolete presentation.
+**Build** — Reconcile C8 and all twelve package records. Verify the final integrated build, reusing compatible evidence and covering changed paths, new features, permissions and recovery. EC-12 cannot absorb unresolved correction work.
 
 **Reuse** — Compare the retained API, Worker and any approved additions. Check schema 017 readers, jobs, budgets, eviction and numerical parity on compatible inputs.
 
@@ -1938,7 +1946,7 @@ Include the twelve E2E-EC-xx-R migration and interaction checks from the package
 | E2E-EC-09-B | Uniform window 3–10 s with deadline 7 s. Then run a synthetic paired fixture with 100 completed pairs, 60 baseline successes and 80 edited successes. | Uniform shows 57.1% with its assumption and no draws or interval. Paired shows 60% → 80%, +20 pp. Details show 100 simulations, baseline 50.2–69.1% and edited 71.1–86.7% at 95% Wilson confidence. No win claim. |
 | E2E-EC-09-C | Remove baseline bounds, invalidate charges, change the edit, cancel and deliver a late result. | No invented interval, stale count or incompatible comparison. Preserve inputs for a valid retry. |
 | E2E-EC-11-A | Open all four diagnostics areas as an authorized administrator. Then try navigation, direct retrieval and cached reads as Participant and after revocation. | Only authorized redacted summaries render. Denied requests return no content from those records. No leakage through DOM, assistive text, logs, exports or notifications. |
-| E2E-EC-12-A | Exercise map, tables, radar, heatmap, AI report and briefing at every target size and theme. Inspect inherited backgrounds, overlays and focused controls. | No glass in the six flat areas, no lost data, clipping or inaccessible actions. |
+| E2E-EC-12-A | Inspect the map, tables, radar, heatmap, AI report and briefing in real browsers across representative layouts and themes. Open associated controls and overlays. | All six content surfaces stay flat. Interactive layers show recognizable frost or justified accessible fallback. No lost data, clipping or inaccessible actions. |
 | VERIFY-RELEASE | Inspect only after the owner's actual merge. | Match the resulting main SHA, environment, live domain and protection. Record failed checks and owner recovery separately from EC-00. |
 
 ### Multi-series acceptance
@@ -1955,7 +1963,7 @@ Review the following decision points in each composition.
 
 | Workspace | First impression and main action | Progressive state and return |
 |---|---|---|
-| Sign-in and selection | Quiet identity, code entry or isolated administration, then two team targets around VS | Consent appears only when required. Region picker replaces its trigger visually. A chosen series exposes maps, optional filters and one start action. |
+| Sign-in and selection | Quiet identity, code entry or isolated administration, then two team targets around VS | Consent appears only when required. Region filtering stays directly below team search. A chosen series exposes maps, optional filters and one start action. |
 | Replay | Active real participants, centered map and clear playback target | Expand into the full rail and contextual panel. Match non-spatial fallback height to the usable information. Keep the first finding accessible without a scroll gesture. |
 | Event investigation | Triggering portrait, participants, outcome and measured change | Close to a paused event. Trace one response, select a contribution, open a contrary example and return without losing the original death. |
 | Detailed Analysis | Linked player strip and single local selector | Open Finding Detail without seeking. Open Analysis moves deliberately. Keep the surrounding page stable. |
@@ -1965,25 +1973,27 @@ Review the following decision points in each composition.
 
 ### 12.3 Visual acceptance
 
-Complete three distinct review passes using actual browser rendering.
+Apply the C8 browser, interaction, data and recovery criteria once after C6 and C7 integrate. At EC-12 verify the integrated product including subsequent features. Carry forward matching results and exercise changes and their consumers. Rendered quality and actual motion require browser observation.
+
+Assess these three dimensions together in the same representative browser journeys.
 
 1. **Composition review** — Assess hierarchy, information density, alignment, whitespace, and page-specific layouts.
 2. **Interaction review** — Inspect motion, contextual expansion, map continuity, selection behavior, and loading stability.
 3. **Final product review** — Verify brand consistency, responsive behavior, accessibility, and removal of unnecessary visual elements.
 
-Exercise 1920×1080, 1440×900, 1366×768 and 1280×720 in both themes, System and reduced motion. At each size check sign-in, selection, summary-only and full replay, dense cell and player branches, collapsed findings, Finding Detail, charts, What-If, briefing, print preview, settings, administration, loading, empty, partial, denied and failed states. Record one outcome for each workflow and viewport. Check no blocked controls, clipped data, lost focus or unexpected seek.
+Cover the four §1.1 sizes and widths 360, 768, 1024, 1280, 1440 and 1920 CSS px efficiently with automated layout and interaction checks. Sample desktop, laptop, tablet and phone, including orientation changes. Distribute Light, Dark, System, reduced motion, keyboard, touch, sign-in, selection, replay, dense events, analysis, reporting, settings and exceptional states across applicable cases. Check clipping, focus, controls and unintended seeks. No exhaustive manual cross-product.
 
-Use sanitized application screenshots and independent visual review. Keep private historical information and credentials out of captured evidence.
+Retain a small set of meaningful, sanitized private screenshots and only relevant, permitted IDE evidence from normal work. Reuse prior evidence. No capture campaigns or runs solely to gather evidence.
 
 #### Mandatory Browser-Based Design Review
 
 Do not consider successful compilation, passing unit tests, or functional implementation sufficient evidence of design quality.
 
-After implementation, open the actual application in a browser and capture rendered screenshots of all major workspaces.
+Inspect the actual application in a browser. Prioritize changed surfaces, risky transitions and representative workflows.
 
-Use the full desktop and laptop matrix and the tablet and mobile checks in §1.1 for every review pass.
+Use automation to cover additional sizes and states. Expand the sample when a regression or material variation warrants it.
 
-Review the following in each rendered state.
+Evaluate the following across the sample.
 
 - Overall composition.
 - Visual hierarchy.
@@ -1991,7 +2001,7 @@ Review the following in each rendered state.
 - Typography.
 - Alignment.
 - Spacing.
-- Flat analytical content and permitted navigation glass only.
+- Recognizable interactive frost and distinct flat analytical content.
 - Background readability.
 - Contrast.
 - Navigation behavior.
@@ -2005,7 +2015,7 @@ Review the following in each rendered state.
 - Cross-component consistency.
 - Responsive behavior.
 
-Capture and review important intermediate interaction states, not only the default page appearance.
+Observe important intermediate states during normal interaction.
 
 Inspect scrolling transitions, expanded workspaces, opened modal dialogs, selected events, active analysis categories, floating details, collapsed states, and loading states.
 
@@ -2023,7 +2033,7 @@ Conduct a dedicated visual and interaction design review separately from code re
 - Avoids generic AI-generated dashboard aesthetics.
 - Communicates clear visual priorities.
 - Maintains consistent but non-template-based layouts.
-- Retains the six opaque analytical surfaces even under overlays.
+- Keeps six analytical content surfaces flat with readable glass interactions.
 - Preserves spatial continuity.
 - Provides meaningful micro-interactions.
 - Feels responsive and fluid.
@@ -2036,20 +2046,7 @@ Do not dismiss design problems merely because the implementation is technically 
 
 #### Iterative Visual Optimization
 
-Perform multiple rounds of design improvement based on actual browser-rendered results.
-
-1. Establish the overall workspace design.
-2. Establish and apply the shared design system.
-3. Implement the functional interface.
-4. Render and inspect the application in a browser.
-5. Capture screenshots and inspect important interaction states.
-6. Independently evaluate visual and interaction quality.
-7. Identify and correct design weaknesses.
-8. Re-render and compare the improved results.
-9. Inspect animation performance and layout stability.
-10. Repeat the evaluation and optimization process until the interface meets the required standard.
-
-Do not stop after the first visually acceptable implementation.
+Fix observed design and interaction defects. Recheck affected states and downstream behavior, including motion and layout stability. Stop when criteria are met. No minimum number of passes or captures.
 
 Do not treat the absence of errors as evidence of good design.
 
@@ -2075,7 +2072,7 @@ Maintain regression coverage for the original backend and analytical implementat
 
 ### 12.5 Performance and release gates
 
-Proposed budgets below require verification on identified hardware. Record CPU, GPU, RAM, browser, display refresh rate, OS, power mode, viewport, workload size and thermal throttling. Test at least one standard 60 Hz desktop and one lower-power laptop at a target viewport. Use both a single authorized map and a large authorized multi-series selection, plus a synthetic stress set with dense markers. Separate cold load from warm cache. Run five 60-second traces after warmup and at least 100 seek and interaction trials per device class.
+Reuse measured benchmarks where execution path, workload, device profile and assumptions still match. Measure changed rendering and interactions in the browser, separating cold and warm results. Sample typical replay, multi-series switching and dense events as relevant. Record browser, viewport, hardware, power, workload, duration, sample count and limits when known. Prefer standard and lower-power devices when available. Otherwise use representative browser profiles and controlled throttling where useful. Label emulation and unmeasured physical behavior. Missing additional hardware alone does not block C8 or unrelated work. Preserve budgets below and investigate regressions.
 
 | Measure | Proposed acceptance |
 |---|---|
@@ -2088,7 +2085,7 @@ Proposed budgets below require verification on identified hardware. Record CPU, 
 | Lifecycle | After 20 open/close cycles no leaked animation loops, old workers or orphaned requests. Stay within existing memory, storage and concurrency budgets. |
 | Scroll, resize and seek | No unintended changes to clock, team or round. No layout overlap or content under the sticky selector. |
 
-Use Phase 0 routing and owner-only pushes. Rehearse any approved additive migration, previous-client reads and a reversible frontend switch locally. Verify the protected Preview build for implementation. Record Production verification separately after the actual owner-authorized release under §0.5. Keep the last compatible frontend, schema journal and checkpoint reader. Exercise rollback during work, invalidate stale projections and isolate mixed versions. Record measured results in the EchoCore ledger and handoff. Never edit the archived master plan or trigger a deployment here.
+Use §0 routing and owner-controlled pushes. Verify changed schema and Storage paths proportionately under Evidence-and-Storage.md. Reuse matching migration and access evidence. Verify the protected Preview application when an owner-triggered build is available. Keep the compatible frontend, schema journal and checkpoint reader. Check rollback, stale projections and mixed readers on affected paths. Record Production release verification only after the owner release under §0.5.
 
 ### 12.6 Final completion criteria
 
@@ -2098,14 +2095,14 @@ EC-12 owns the final decision. Require 12/12 package records with the eight fiel
 
 | Dimension | Pass condition |
 |---|---|
-| Visual consistency | Check every workspace in Light, Dark and System against EC-01 tokens. Zero glass violations across the six flat areas, including overlays. |
+| Visual consistency | Check both roles and all three appearance modes against §1.2. Require flat analytical content and recognizable glass interaction surfaces, including overlays. |
 | Composition and architecture | Compare every workspace and transition with its EC-01 design and route, component and state boundaries. Record zero unresolved deviations and zero embedded dashboard views. |
 | Functional completeness | Reconcile 100% of inventoried capabilities to tested destinations or explicit plan citations for retirement. Require zero unexplained losses. Verify every new requirement against its own acceptance criteria. Zero scope reductions justified by legacy limitations or reuse convenience. |
 | Analytical accuracy and evidence integrity | Compare equivalent authorized inputs with validated results and independent references. Enforce registered tolerances, exact discrete values and reachable authorized anchors. Zero stale or mixed frames. |
 | Interaction quality | Complete primary and secondary flows, branch inspection, deliberate seeks and return. Zero unexpected navigation, seeks, generation, billing or lost drafts. |
-| Responsive behavior | Pass the four full desktop and laptop matrices plus tablet and mobile checks in §1.1. Record layouts, controls, orientations and state continuity. |
+| Responsive behavior | Support §1.1 layouts. Verify controls, reflow, orientation and state continuity through representative browser and automated coverage under §12.3. |
 | Accessibility | Complete each workflow by keyboard. Verify focus, contrast, labels, text alternatives, zoom and reduced motion. Zero unreachable required actions. |
-| Performance | Measure and meet each applicable §12.5 budget on the identified target hardware. No extra analysis or downloads from theme changes. |
+| Performance | Meet applicable §12.5 budgets with matching benchmarks or measured browser results. Record device limitations. No extra analysis or downloads from theme changes. |
 | Security and authorization | Test both roles, cross-code access, expiry, revocation and restricted projections, including cache hits. Zero unauthorized reads, writes, exports or disclosures. |
 | Regression and recovery | Require passing evidence for all required package tests, consumer checks, previous-client compatibility and rollback. Repeat affected checks after removal. |
 | Obsolete presentation removal | Check source imports, routes, CSS, tokens, dependency inventory and active and lazy bundles. Zero obsolete presentation consumers or redundant compatibility layers. Record every required retained adapter and its consumer. |
@@ -2129,7 +2126,7 @@ Implementation acceptance remains separate from Production release authorization
 
 ### Handoff and progress
 
-Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Start with EC-00 NOT_RUN and all implementation packages PLANNED. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
+Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Continue from HANDOFF-EC-07-001. Track C0–C8 independently. Require C8 acceptance and owner resumption before EC-05. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
 
 At interruption save the bounded checkpoint, outstanding holds, generation, next unprocessed step and versioned references privately. Record a sanitized handoff in English with start/stop time, branch, code digest, changed and untracked inputs, API, migration, policy, test commands, results, visuals, limitations, recovery path and next executable step. Review all six existing management files for impact and retain historical bytes. Record decisions in this revision's change ledger and update EchoCore progress last. On resume compare pins, grants and unfinished work before continuing. Repeat only affected checks and mandatory acceptance boundaries. At each phase end include manual push readiness and verification outstanding after an owner action.
 

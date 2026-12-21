@@ -15,7 +15,7 @@ import {
   residuals,
   portrait,
   mapArt,
-  overlayArt,
+  canPlace,
   deviceMap,
   type Atlas,
   type Registration,
@@ -184,12 +184,8 @@ test("screened 2D references cannot supply calibration or pass with substituted 
       expect(ref.approximate?.sha256).toBe(p.sha256);
       expect(ref.basis).toBeUndefined();
       expect(ref.state).toBe("Provisional");
-      await expect(overlayArt(ref)).rejects.toThrow(
-        "Approximate overlay disabled",
-      );
-      await expect(overlayArt(ref, true)).rejects.toThrow(
-        "Catalog geometry changed",
-      );
+      expect(ref.artDigest).toBe(p.sha256);
+      expect(await canPlace(ref)).toBe(false);
       count++;
     }
     for (const patch of p.conflicts) {
@@ -202,16 +198,26 @@ test("screened 2D references cannot supply calibration or pass with substituted 
   expect(pins.maps).toHaveLength(13);
 });
 
-test("missing, crossed and contradicted evidence stays raw", () => {
+test("local changes retain screened axes while conflicts keep reference artwork", () => {
+  const lotus = candidate("lotus", "11.00");
+  const reference = referenceFor(lotus.game, lotus.data);
+  expect(reference.changed).toBe("12.05");
+  expect(reference.approximate?.closest).toBe(true);
+  expect(reference.basis).toBeUndefined();
+  const offline = referenceFor(lotus.game);
+  expect(offline.artDigest).toBe(reference.artDigest);
+  expect(offline.icon).toBe(reference.icon);
+  expect(offline.approximate).toBeUndefined();
+  expect(offline.basis).toBeUndefined();
   for (const [name, patch] of [
     ["corrode", "12.04"],
-    ["lotus", "11.00"],
     ["abyss", "11.07"],
     ["breeze", "11.00"],
     ["pearl", "11.00"],
   ]) {
     const { game, data } = candidate(name, patch);
-    expect(referenceFor(game, data).reason).toMatch(/changed/);
+    expect(referenceFor(game, data).artDigest).toBeTruthy();
+    expect(referenceFor(game, data).basis).toBeUndefined();
   }
   const { game, data, a } = candidate("haven", "12.04");
   for (const bad of [

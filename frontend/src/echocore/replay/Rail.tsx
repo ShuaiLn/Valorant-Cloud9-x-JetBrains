@@ -1,3 +1,5 @@
+import { Picker } from "../design-system/Picker";
+import { resolveFragment } from "../navigation/routes";
 import { memo, useState, useLayoutEffect, useRef, useMemo } from "react";
 import {
   label,
@@ -34,19 +36,6 @@ export function describe(t: Tick, people: People) {
     .filter(Boolean)
     .join(" · ");
 }
-const List = memo(function List({
-  ticks,
-  people,
-}: {
-  ticks: Tick[];
-  people: People;
-}) {
-  return ticks.map((t) => (
-    <option key={t.index} value={t.index}>
-      #{t.index + 1} · {t.time} · {describe(t, people)} · {t.ordinal}
-    </option>
-  ));
-});
 function Axis({
   axis,
   index,
@@ -205,8 +194,7 @@ export function Rail(props: Props) {
   const { ticks, ordered } = axis;
   const ref = useRef<HTMLDivElement>(null);
   const [width, resize] = useState(0),
-    [group, open] = useState<Tick[]>(),
-    [sticky, stick] = useState(false);
+    [group, open] = useState<Tick[]>();
   const [choice, pick] = useState<number>();
   const [origin, remember] = useState<number>();
   const selectedRef = useRef(selected);
@@ -245,15 +233,7 @@ export function Rail(props: Props) {
     if (!el) return;
     const observer = new ResizeObserver(() => resize(el.clientWidth));
     observer.observe(el);
-    const watch = new IntersectionObserver(
-      (entries) => stick(entries[0].boundingClientRect.bottom < 0),
-      { threshold: 0 },
-    );
-    watch.observe(el);
-    return () => {
-      observer.disconnect();
-      watch.disconnect();
-    };
+    return () => observer.disconnect();
   }, [mode]);
   if (mode !== "Replay")
     return (
@@ -342,29 +322,34 @@ export function Rail(props: Props) {
         )}
       </div>
       <div className="ec-list">
-        <select
+        <Picker
           aria-label="Filter highlights"
           value={filter}
-          onChange={(e) => {
+          choose={(picked, position) => {
             pick(undefined);
-            setFilter(e.target.value);
+            setFilter(picked);
           }}
         >
           <option value="">All events</option>
           {[...new Set(ticks.map(category))].map((c) => (
             <option key={c}>{c}</option>
           ))}
-        </select>
-        <select
+        </Picker>
+        <Picker
           aria-label="Chronological events"
           value={choice ?? ""}
-          onChange={(ev) =>
-            pick(ev.target.value === "" ? undefined : Number(ev.target.value))
+          choose={(picked, position) =>
+            pick(picked === "" ? undefined : Number(picked))
           }
         >
           <option value="">{items.length} observations · Choose event</option>
-          <List ticks={items} people={people} />
-        </select>
+          {items.map((t) => (
+            <option key={t.index} value={t.index}>
+              {t.index + 1} · {t.time.slice(11, 23) || t.time} ·{" "}
+              {describe(t, people)}
+            </option>
+          ))}
+        </Picker>
         <button
           disabled={choice == null}
           onClick={() => choice != null && choose(ticks[choice])}
@@ -380,11 +365,6 @@ export function Rail(props: Props) {
             </button>
           ))}
         </Dialog>
-      )}
-      {sticky && ordered && location.hash.startsWith("#match/") && (
-        <div className="ec-sticky">
-          <Axis {...props} compact />
-        </div>
       )}
     </>
   );

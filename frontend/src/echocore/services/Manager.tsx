@@ -1,11 +1,12 @@
+import { Picker } from "../design-system/Picker";
 import { useRef, useState } from "react";
-import type { Selection } from "../../Explorer";
+import type { Selection } from "../selection/state";
 import {
   jobStatus,
   type Job,
   type Match,
   type useUpdates,
-} from "../../Activity";
+} from "../services/updates";
 import { routeRequest } from "./transport";
 import { activeJob, useAction, evidence, frozen } from "./activity";
 import { Dialog } from "../design-system/controls";
@@ -37,11 +38,11 @@ export function Manager({ selection, feed, selected, select }: Props) {
           {scope ? (
             <>
               <p>{scope.request.modules.join(" · ")}</p>
-              <a href="#data">Review coverage</a>
+              <a href="#settings/data">Review coverage</a>
             </>
           ) : (
             <p>
-              <a href="#explorer">Choose a sample</a> to start a server job.
+              <a href="#selection">Choose a sample</a> to start a server job.
               Private GRID history stays on this device.
             </p>
           )}
@@ -84,14 +85,17 @@ export function Manager({ selection, feed, selected, select }: Props) {
         {job && (
           <label>
             Analysis history
-            <select value={job.id} onChange={(e) => select(e.target.value)}>
+            <Picker
+              value={job.id}
+              choose={(picked, position) => select(picked)}
+            >
               {jobs.map((j, i) => (
                 <option key={j.id} value={j.id}>
                   {j.scope_id ? "Analysis" : "Reference"} {i + 1} ·{" "}
                   {jobStatus(j.state)}
                 </option>
               ))}
-            </select>
+            </Picker>
           </label>
         )}
         <button onClick={() => void feed.refresh(true)}>Refresh history</button>
@@ -124,7 +128,7 @@ function Progress({
     return (
       <p role="status">
         Source permission unavailable. Review access in{" "}
-        <a href="#data">Data Center</a>.
+        <a href="#settings/data">Data Center</a>.
       </p>
     );
   return (

@@ -1,5 +1,21 @@
 let lifecycle = new AbortController();
 let binding = "";
+export async function catalogImage(path: string) {
+  if (!/^\/api\/v1\/selection\/assets\/[a-f0-9]{64}\.(png|webp)$/.test(path))
+    throw Error("Invalid image");
+  const { signal } = lifecycle;
+  const response = await fetch(path, {
+    mode: "same-origin",
+    credentials: "same-origin",
+    redirect: "error",
+    referrerPolicy: "no-referrer",
+    cache: "no-store",
+    signal,
+    headers: binding ? { "X-EC-Session": binding } : {},
+  });
+  signal.throwIfAborted();
+  return response;
+}
 export function bindSession(next = "") {
   lifecycle.abort();
   lifecycle = new AbortController();

@@ -1,5 +1,5 @@
 import type { TeamRound } from "./observed";
-import type { Link } from "./Death";
+import type { Link } from "./echocore/replay/identity";
 
 // One descriptive example per covered team-round. Keep actual evidence on the
 // authorized device. No edited values are sent to the scenario service.

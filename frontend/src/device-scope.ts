@@ -1,4 +1,4 @@
-import type { Scope, Entry } from "./Explorer";
+import type { Scope, Entry } from "./echocore/selection/state";
 import type { RecordRow } from "./device-index";
 
 export type Person = {
@@ -17,6 +17,8 @@ export type Game = {
   sides: Record<string, string>;
   winner: string;
   score: string;
+  participantIds?: [string, string];
+  scores?: [number | null, number | null];
   names?: string[];
   quality?: Quality;
 };
@@ -34,6 +36,88 @@ export type Directory = {
   usage: number;
   cached?: string;
 };
+
+// Input is a complete authorized public batch. The matching operation and
+// all local identifiers stay in the device Worker. No series link is implied.
+export type PublicRoster = {
+  day: string;
+  name: string;
+  players: string[];
+  confidence: "verified" | "high";
+  until: number;
+  aliases?: string[];
+  region?: string;
+};
+export function localBrands(
+  series: Series[],
+  batch: PublicRoster[],
+  now = Date.now(),
+) {
+  const candidates = new Map<string, PublicRoster[]>();
+  const key = (day: string, name: string, names: string[]) => {
+    const roster = new Set(names.map(norm).filter(Boolean));
+    if (!norm(name) || names.length !== 5 || roster.size !== 5) return;
+    return JSON.stringify([day, norm(name), [...roster].sort()]);
+  };
+  for (const row of batch) {
+    if (
+      !Number.isFinite(row.until) ||
+      now >= row.until ||
+      !["verified", "high"].includes(row.confidence)
+    )
+      continue;
+    const k = key(row.day, row.name, row.players);
+    if (k) candidates.set(k, [...(candidates.get(k) ?? []), row]);
+  }
+  const matched: Record<
+    string,
+    { aliases: string[]; region?: string; until: number }
+  > = Object.create(null);
+  const seen = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  for (const s of series) {
+    const time = Date.parse(s.date);
+    if (!Number.isFinite(time)) continue;
+    const day = new Date(time).toISOString().slice(0, 10);
+    for (const map of s.maps)
+      for (const id of Object.keys(map.sides)) {
+        const players = map.participants.filter((p) => p.teamId === id);
+        const name = players[0]?.team;
+        if (!name || players.some((p) => p.team !== name)) continue;
+        const k = key(
+          day,
+          name,
+          players.map((p) => p.name),
+        );
+        const rows = k && candidates.get(k);
+        if (!k || !rows || rows.length !== 1) continue;
+        const previous = seen.get(k);
+        if (previous && previous !== id) {
+          ambiguous.add(previous);
+          ambiguous.add(id);
+        }
+        seen.set(k, id);
+        const row = rows[0];
+        const aliases = [
+          ...new Set([...(matched[id]?.aliases ?? []), ...(row.aliases ?? [])]),
+        ];
+        // A past region cannot be displayed as a current affiliation.
+        const region =
+          day === new Date(now).toISOString().slice(0, 10)
+            ? row.region
+            : undefined;
+        if (region && matched[id]?.region && matched[id].region !== region)
+          ambiguous.add(id);
+        matched[id] = {
+          aliases,
+          region: region ?? matched[id]?.region,
+          until: Math.min(row.until, matched[id]?.until ?? Infinity),
+        };
+      }
+  }
+  ambiguous.forEach((id) => delete matched[id]);
+  return matched;
+}
 export type Quality = {
   categories: Record<string, number>;
   fields: Record<string, number>;
@@ -160,6 +244,8 @@ export function directoryMaps(games: RecordRow[], roster: RecordRow[]) {
       sides: { [g.team1_id]: g.team1_side, [g.team2_id]: g.team2_side },
       winner: g.winner_team_id,
       names: [g.team1_name, g.team2_name],
+      participantIds: [g.team1_id, g.team2_id],
+      scores: [scoreValue(g.team1_score), scoreValue(g.team2_score)],
       score:
         g.team1_score && g.team2_score
           ? g.team1_score + " – " + g.team2_score
@@ -169,14 +255,29 @@ export function directoryMaps(games: RecordRow[], roster: RecordRow[]) {
   }
   return result;
 }
-export function teamOptions(d: Directory) {
+function scoreValue(raw: string) {
+  return /^\d+$/.test(raw) && Number.isSafeInteger(Number(raw))
+    ? Number(raw)
+    : null;
+}
+export function teamOptions(
+  d: Directory,
+  brands: ReturnType<typeof localBrands> = {},
+) {
   const unique = new Map<string, string>();
+  const aliases = new Map<string, Set<string>>();
   const counts = new Map<string, Set<string>>();
   for (const s of d.series)
     for (const m of s.maps)
       for (const p of m.participants)
-        if (p.teamId && p.team && !unique.has(p.teamId))
-          unique.set(p.teamId, p.team);
+        if (p.teamId && p.team) {
+          if (!unique.has(p.teamId)) unique.set(p.teamId, p.team);
+          else if (unique.get(p.teamId) !== p.team) {
+            const names = aliases.get(p.teamId) ?? new Set<string>();
+            names.add(p.team);
+            aliases.set(p.teamId, names);
+          }
+        }
   for (const s of d.series)
     for (const m of s.maps)
       for (const id of Object.keys(m.sides)) {
@@ -187,6 +288,13 @@ export function teamOptions(d: Directory) {
   return [...unique]
     .map(([id, name]) => ({
       id: deviceId(id),
+      aliases: [
+        ...new Set([
+          ...(aliases.get(id) ?? []),
+          ...(brands[id]?.aliases ?? []),
+        ]),
+      ],
+      region: brands[id]?.region,
       count: counts.get(id)?.size ?? 0,
       name,
       source: "GRID Starter · on device",

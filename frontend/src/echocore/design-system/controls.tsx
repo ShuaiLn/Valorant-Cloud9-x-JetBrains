@@ -5,7 +5,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { terms, missing, type Reading, type Presentation } from "./content";
+import { terms, type Reading, type Presentation } from "./content";
+import { registerLayer } from "./layers";
 
 export function Value({ reading }: { reading: Reading }) {
   if (reading.kind === "value" && Number.isFinite(reading.value))
@@ -14,13 +15,7 @@ export function Value({ reading }: { reading: Reading }) {
         {reading.value} {reading.unit}
       </>
     );
-  const [glyph, name] =
-    missing[reading.kind === "value" ? "unknown" : reading.kind];
-  return (
-    <span role="img" aria-label={name}>
-      {glyph}
-    </span>
-  );
+  return null;
 }
 export function Cue({
   label,
@@ -63,6 +58,7 @@ export function Cue({
       onMouseLeave={() => show(false)}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
+          e.preventDefault();
           e.stopPropagation();
           show(false);
         }
@@ -70,6 +66,7 @@ export function Cue({
     >
       <button
         ref={button}
+        type="button"
         aria-describedby={open ? id : undefined}
         onFocus={() => show(true)}
         onBlur={() => show(false)}
@@ -124,13 +121,22 @@ export function Dialog({
   close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
+    onDismiss = useRef(close),
     id = useId();
+  useLayoutEffect(() => {
+    onDismiss.current = close;
+  }, [close]);
   useLayoutEffect(() => {
     const dialog = ref.current!,
       origin = document.activeElement;
     dialog.showModal();
-    dialog.querySelector("h2")?.focus({ preventScroll: true });
+    const release = registerLayer(dialog, () => onDismiss.current());
+    const first =
+      dialog.querySelector<HTMLElement>("[data-initial-focus]") ??
+      dialog.querySelector("h2");
+    first?.focus({ preventScroll: true });
     return () => {
+      release();
       dialog.close();
       if (origin instanceof HTMLElement && origin.isConnected)
         origin.focus({ preventScroll: true });
@@ -142,6 +148,7 @@ export function Dialog({
       aria-labelledby={id}
       onCancel={(e) => {
         e.preventDefault();
+        e.stopPropagation();
         close();
       }}
     >
@@ -149,8 +156,115 @@ export function Dialog({
         {title}
       </h2>
       {children}
-      <button onClick={close}>{closeLabel}</button>
+      <button type="button" onClick={close}>
+        {closeLabel}
+      </button>
     </dialog>
+  );
+}
+export function Choice<T extends string>({
+  label,
+  options,
+  value,
+  select,
+  id,
+  disabled,
+}: {
+  disabled?: boolean;
+  label: string;
+  options: Record<T, string>;
+  value: T;
+  select: (key: T) => void;
+  id?: string;
+}) {
+  const [open, show] = useState(false);
+  const keys = Object.keys(options) as T[];
+  const search = useRef({ at: 0, text: "" });
+  const [active, move] = useState(value);
+  const list = useRef<HTMLDivElement>(null);
+  const prefix = useId();
+  const index = Math.max(0, keys.indexOf(active));
+  useLayoutEffect(() => {
+    if (open)
+      list.current?.children[index]?.scrollIntoView({ block: "nearest" });
+  }, [index, open]);
+  function choose(key: T) {
+    show(false);
+    select(key);
+  }
+  if (!keys.length) return null;
+  return (
+    <>
+      <button
+        id={id}
+        type="button"
+        data-glass="control"
+        className="ec-choice"
+        disabled={disabled}
+        aria-label={label + " · " + options[value]}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => {
+          move(value);
+          show(true);
+        }}
+      >
+        {options[value]} <span aria-hidden="true">⌄</span>
+      </button>
+      {open && (
+        <Dialog title={label} close={() => show(false)}>
+          <div
+            role="listbox"
+            ref={list}
+            data-initial-focus=""
+            tabIndex={0}
+            aria-label={label}
+            aria-activedescendant={prefix + index}
+            onKeyDown={(event) => {
+              const { key } = event;
+              if (event.altKey || event.ctrlKey || event.metaKey) return;
+              if (key === "Home") move(keys[0]);
+              else if (key === "End") move(keys.at(-1)!);
+              else if (key === "ArrowDown")
+                move(keys[(index + 1) % keys.length]);
+              else if (key === "ArrowUp")
+                move(keys[(index + keys.length - 1) % keys.length]);
+              else if (key === "Enter" || key === " ") choose(keys[index]);
+              else if (key.length === 1) {
+                const now = performance.now();
+                const text =
+                  (now - search.current.at < 600 ? search.current.text : "") +
+                  key.toLowerCase();
+                search.current = { at: now, text };
+                const match = keys.find((k) =>
+                  options[k].toLowerCase().startsWith(text),
+                );
+                if (match) move(match);
+              } else return;
+              event.preventDefault();
+            }}
+          >
+            {keys.map((key, n) => (
+              <div
+                role="option"
+                id={prefix + n}
+                key={key}
+                aria-selected={value === key}
+                data-active={index === n}
+                onClick={(event) => {
+                  // A surrounding label would forward this click to the trigger.
+                  event.preventDefault();
+                  choose(key);
+                }}
+              >
+                {options[key]}{" "}
+                {value === key && <span aria-hidden="true">✓</span>}
+              </div>
+            ))}
+          </div>
+        </Dialog>
+      )}
+    </>
   );
 }
 export function Switch<T extends string>({
@@ -203,7 +317,10 @@ export function Switch<T extends string>({
       onKeyDown={(e) => {
         const buttons = Array.from(root.current!.querySelectorAll("button"));
         const n = buttons.indexOf(e.target as HTMLButtonElement);
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          buttons.at(e.key === "Home" ? 0 : -1)?.focus();
+        } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
           buttons[
             (n + (e.key === "ArrowLeft" ? -1 : 1) + buttons.length) %

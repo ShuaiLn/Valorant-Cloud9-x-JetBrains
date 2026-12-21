@@ -9,7 +9,7 @@ import {
   type Point,
 } from "./spatial";
 import { norm } from "./device-scope";
-import type { Workspace } from "./Device";
+import type { Workspace } from "./echocore/services/device";
 import type { Page } from "./device-tactics";
 export type Atlas = {
   displayName: string;
@@ -125,18 +125,20 @@ export async function mapArt(icon: string, sha?: string) {
     throw Error("Catalog image changed");
   return createImageBitmap(new Blob([bytes], { type: "image/png" }));
 }
-export async function overlayArt(reference: MapReference, optIn = false) {
-  const { basis, approximate, icon, atlas } = reference;
-  if (!icon || !atlas) throw Error("Unavailable");
-  if (basis) return mapArt(icon, basis.sha256);
-  if (!optIn || !approximate) throw Error("Approximate overlay disabled");
-  const shape = geometry(atlas);
-  if (
-    !shape ||
-    (await sha256(new TextEncoder().encode(shape))) !== approximate.geometry
-  )
-    throw Error("Catalog geometry changed");
-  return mapArt(icon, approximate.sha256);
+export async function overlayArt(reference: MapReference) {
+  const { basis, icon, artDigest } = reference;
+  if (!icon || (!basis && !artDigest)) throw Error("Unavailable");
+  return mapArt(icon, basis?.sha256 ?? artDigest);
+}
+export async function canPlace(reference: MapReference) {
+  if (reference.basis) return true;
+  const shape = reference.atlas && geometry(reference.atlas);
+  return (
+    !!shape &&
+    !!reference.approximate &&
+    (await sha256(new TextEncoder().encode(shape))) ===
+      reference.approximate.geometry
+  );
 }
 export function catalog() {
   const read = async (path: string, cap: number) => {
@@ -503,9 +505,13 @@ function displayCandidate(
         "Round starts conflict with the catalog orientation." +
         (changed ? " Map geometry changed in patch " + changed + "." : ""),
     };
-  if (changed)
-    return { reason: "Map geometry changed in patch " + changed + "." };
-  if (!pin.patches.some((v) => v === patch))
+  const localChange = pin.localTransitions?.some(
+    (t) =>
+      changed === t.change &&
+      t.from === patch &&
+      pin.patches.includes(t.change),
+  );
+  if (!localChange && !pin.patches.some((v) => v === patch))
     return {
       reason:
         "No qualifying round-start and plant screen for this historical patch.",
@@ -525,7 +531,13 @@ function displayCandidate(
     return {
       reason: "Catalog build or transform differs from the reviewed reference.",
     };
-  return { approximate: { sha256: pin.sha256, geometry: pin.geometry } };
+  return {
+    approximate: {
+      sha256: pin.sha256,
+      geometry: pin.geometry,
+      closest: !!changed,
+    },
+  };
 }
 export function referenceFor(
   map: SpatialMap,
@@ -535,16 +547,34 @@ export function referenceFor(
   const candidates = catalog?.maps.filter(
     (a) => norm(a.displayName) === norm(map.name),
   );
-  const atlas = candidates?.length === 1 ? candidates[0] : undefined;
+  const pin = catalogPins.maps.find((p) => p.name === norm(map.name));
+  const approved = candidates?.filter(
+    (a) => a.uuid === pin?.uuid && a.mapUrl === pin.mapUrl,
+  );
+  const atlas =
+    approved?.length === 1
+      ? approved[0]
+      : candidates?.length === 1
+        ? candidates[0]
+        : undefined;
   const version = catalog?.version ?? "";
   const patch = map.quality?.patchVerified === true ? (map.patch ?? "") : "";
-  const icon =
+  const catalogIcon =
     atlas &&
     uuidPattern.test(atlas.uuid) &&
     atlas.displayIcon ===
       "https://media.valorant-api.com/maps/" + atlas.uuid + "/displayicon.png"
       ? atlas.displayIcon
       : "";
+  // If metadata is missing or contradictory, the independently pinned URL
+  // can still supply reference art. Never use that fallback for placement.
+  const artDigest =
+    pin && uuidPattern.test(pin.uuid) && /^[a-f0-9]{64}$/.test(pin.sha256)
+      ? pin.sha256
+      : undefined;
+  const icon = artDigest
+    ? media + "maps/" + pin!.uuid + "/displayicon.png"
+    : catalogIcon;
   const records = registry.filter(
     (b) =>
       b.source === "GRID Starter" &&
@@ -569,15 +599,19 @@ export function referenceFor(
         reason: "Historical registration could not be confirmed.",
         approximate: undefined,
       }
-    : displayCandidate(map, atlas, version, patch, icon, changed);
+    : displayCandidate(map, atlas, version, patch, catalogIcon, changed);
   return {
     atlas,
     version,
     icon,
     state,
     changed,
+    artDigest,
     ...candidate,
-    basis: state === "Verified" && icon ? basis : undefined,
+    basis:
+      state === "Verified" && catalogIcon && catalogIcon === icon
+        ? basis
+        : undefined,
   };
 }
 export function fits(a: Atlas, group: Group, size: number) {

@@ -1,22 +1,24 @@
-import { lazy } from "react";
-import { Dashboard } from "../../Dashboard";
-import { Device } from "../../Device";
-import { entries, type Selection } from "../../Explorer";
-import type { useUpdates } from "../../Activity";
+import { Choice } from "../design-system/controls";
+import { fragment, destinations } from "../navigation/routes";
+import { lazy, Suspense } from "react";
+import { Dashboard } from "../workspace/Form";
+import { Device } from "../workspace/DeviceEvidence";
+import { entries, type Selection } from "../selection/state";
+import type { useUpdates } from "../services/updates";
 import type { Route } from "../navigation/routes";
-import type { Video } from "../../Video";
+import type { Video } from "../replay/publisher";
 
 const VideoRoom = lazy(() =>
-  import("../../Video").then((m) => ({ default: m.VideoRoom })),
+  import("../replay/Footage").then((m) => ({ default: m.VideoRoom })),
 );
 const Quality = lazy(() =>
-  import("../../Quality").then((m) => ({ default: m.Quality })),
+  import("../workspace/Telemetry").then((m) => ({ default: m.Quality })),
 );
 const LocalReview = lazy(() =>
-  import("../../History").then((m) => ({ default: m.LocalReview })),
+  import("../workspace/LocalHistory").then((m) => ({ default: m.LocalReview })),
 );
 const DataCenter = lazy(() =>
-  import("../../DataCenter").then((m) => ({ default: m.DataCenter })),
+  import("../workspace/Storage").then((m) => ({ default: m.DataCenter })),
 );
 const Rehearsal = lazy(() => import("./Rehearsal"));
 const Findings = lazy(() => import("./Findings"));
@@ -48,7 +50,7 @@ export default function Views({
     topic = topics.get(route);
   const selected = !!(scope || d.query);
   const sample = scope ? entries(scope) : [];
-  const inspect = !!topic || route === "tactical" || route === "limits";
+
   const job = feed.jobs.find((j) => j.scope_id === scope?.id);
   if (route === "data")
     return <DataCenter selection={selection} jobs={feed.jobs} />;
@@ -77,15 +79,15 @@ export default function Views({
     return (
       <p>
         Choose an eligible paused observation in{" "}
-        <a href="#match/match-replay">Interactive Replay</a> before exploring a
-        hypothetical change. <a href="#explorer">Select a match</a>
+        <a href="#analysis/replay">Interactive Replay</a> before exploring a
+        hypothetical change. <a href="#selection">Select a match</a>
       </p>
     );
   if (!selected || (!sample.length && !d.ids.length && !d.busy))
     return (
       <p role="status">
         No eligible series in this selection.{" "}
-        <a href="#explorer">Choose teams</a> or{" "}
+        <a href="#selection">Choose teams</a> or{" "}
         <a href="#selection/filters">adjust the date and map filters</a>.
       </p>
     );
@@ -97,14 +99,25 @@ export default function Views({
         device={d}
       />
     );
-  if (
-    (route.startsWith("match/") ||
-      route === "tactical/heatmaps" ||
-      route === "tactical") &&
-    (topic || route === "tactical")
-  ) {
-    if (d.ids.length && !selection.activeMatch)
-      return <Device d={d} route={route} />;
+  const deviceActive = !!d.ids.length && !selection.activeMatch;
+  const mapIntent =
+    route === "overview" ||
+    route === "match" ||
+    route.startsWith("match/") ||
+    route.startsWith("tactical") ||
+    ["team", "player", "agents", "opponent", "economy"].includes(route);
+  const detailed = [
+    "team",
+    "player",
+    "agents",
+    "opponent",
+    "economy",
+    "tactical/utility-analysis",
+    "tactical/operator-profiler",
+  ].includes(route);
+  function scene() {
+    if (!mapIntent) return null;
+    if (deviceActive) return <Device d={d} route="match/match-replay" />;
     if (scope) {
       const selected = selection.activeMatch;
       const team =
@@ -125,6 +138,11 @@ export default function Views({
           (m) => !selected || m.id === selected.sid,
         );
       if (!entry || !module) return <p>No eligible historical match.</p>;
+      if (
+        entry.source !== "GRID Starter" ||
+        entry.coverage.features.positions !== "Available"
+      )
+        return null;
       const mapId = selected?.mapId ?? entry.maps?.[0]?.id;
       if (
         selected?.mapId &&
@@ -151,6 +169,7 @@ export default function Views({
           workspace={d}
           completed={job?.completed}
           active={{
+            scope,
             team,
             module,
             entry,
@@ -166,50 +185,88 @@ export default function Views({
       );
     }
   }
-  const overview = route === "overview" || route === "team";
+  const sections: Route[] = [
+    "overview",
+    "match",
+    "team",
+    ...(deviceActive
+      ? (["opponent", "player", "agents", "economy"] as Route[])
+      : []),
+    "tactical/utility-analysis",
+    "tactical/operator-profiler",
+  ];
+  const focused = sections.find((p) => p === route) ?? "overview";
+  const overview = focused === "overview" || focused === "team";
+  const content = scene();
+
   return (
-    <>
-      {overview && scope && (
-        <Dashboard selection={selection} detail={route === "team"} />
-      )}
-      {route === "overview" && (
-        <nav className="quick">
-          <a href="#vod">Video &amp; Highlights · Bookmarks</a>
-          <a href="#match/major-events">Major Events</a>
-        </nav>
-      )}
-      {d.ids.length > 0 && route !== "limits" && <Device d={d} route={route} />}
-      {route === "match" && (
-        <>
-          {local && scope && (
-            <LocalReview
-              workspace={d}
-              key={scope.id}
-              matches={sample
-                .filter((m) => m.source === "GRID Starter")
-                .map((m) => ({
-                  id: m.id,
-                  version: m.version,
-                  date: m.date,
-                  event: m.event ?? "",
-                  label: m.names.join(" vs "),
-                }))}
+    <div className="ec-analysis">
+      {content}
+      {mapIntent && (
+        <section className="ec-detailed" aria-label="Detailed Analysis">
+          <header>
+            <h2>Detailed Analysis</h2>
+            <Choice<string>
+              label="Analysis section"
+              options={Object.fromEntries(
+                sections.map((p) => [
+                  p,
+                  p === "overview" ? "Recent form" : destinations[p][1],
+                ]),
+              )}
+              value={focused}
+              select={(p) => {
+                location.hash = fragment(p as Route);
+              }}
             />
-          )}
-          <nav className="quick">
-            <a href="#match/match-replay">Interactive Replay</a>
-            <a href="#match/major-events">Major Events</a>
-            <a href="#match/kill-moments">Kill Moments</a>
-            <a href="#match/death-analysis">Death Analysis</a>
+          </header>
+          <Suspense fallback={<p role="status">Opening details…</p>}>
+            {overview && scope && (
+              <Dashboard selection={selection} detail={route === "team"} />
+            )}
+            {deviceActive && <Device d={d} route={focused} />}
+            {route === "match" &&
+              local &&
+              scope &&
+              sample.some((m) => m.source === "GRID Starter") && (
+                <LocalReview
+                  workspace={d}
+                  key={scope.id}
+                  matches={sample
+                    .filter((m) => m.source === "GRID Starter")
+                    .map((m) => ({
+                      id: m.id,
+                      version: m.version,
+                      date: m.date,
+                      event: m.event ?? "",
+                      label: m.names.join(" vs "),
+                    }))}
+                />
+              )}
+            {scope &&
+              (route === "match" ||
+                (!deviceActive && detailed && route !== "team")) && (
+                <Quality
+                  teams={selection.catalog?.teams}
+                  workspace={d}
+                  key={route + scope.id}
+                  scope={scope}
+                  topic={topic}
+                  completed={job?.completed}
+                />
+              )}
+          </Suspense>
+          <nav className="quick" aria-label="Related analysis">
+            <a href="#analysis/vod">Video &amp; Highlights</a>
+            <a href="#analysis/limits">Limitations</a>
           </nav>
-        </>
+        </section>
       )}
-      {inspect && scope && (
+      {route === "limits" && scope && (
         <Quality
+          teams={selection.catalog?.teams}
           workspace={d}
-          key={route + scope.id}
           scope={scope}
-          topic={topic}
           completed={job?.completed}
         />
       )}
@@ -218,10 +275,12 @@ export default function Views({
           <h3>Spatial coverage</h3>
           <p>
             Raw XY uses source units. Verified Overlay requires independent
-            historical registration. Approximate artwork is optional and may
-            differ from the recorded layout. Image relief is decorative. Floor,
-            wall, visibility and landing information remain unknown without
-            separate evidence.
+            historical registration. Approximate overlays can differ from the
+            recorded layout, including after local terrain changes. Reference
+            art hides unsupported positions and density. Raw coordinates appear
+            only when no approved image can be rendered. Image relief is
+            decorative. Floor, wall, visibility and landing information remain
+            unknown without separate evidence.
           </p>
           <p>
             Gaps and life boundaries interrupt movement. Transitions connect
@@ -233,13 +292,6 @@ export default function Views({
         </section>
       )}
       {route === "limits" && d.list && <Device d={d} route="data" />}
-      {!overview && !inspect && route !== "match" && !d.ids.length && (
-        <p>
-          This section needs eligible event data.{" "}
-          <a href="#overview">Review the match summary</a> or{" "}
-          <a href="#data">check source permissions</a>.
-        </p>
-      )}
-    </>
+    </div>
   );
 }

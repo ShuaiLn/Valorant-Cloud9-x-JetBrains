@@ -26,6 +26,9 @@ SPATIAL_PIN = "944ca56a714d8a98d73d274596c7840701d70e5d00ab14dcec0c9f0feb14edbe"
 GITIGNORE_PIN = "9492bc24a19ecdb66d1616bd65dbf8769e883b0c2f68275164c0150aebbb65d7"
 
 
+CORRECTION_PIN = "3e3e8174e724d2a4418fdf61b435897c4375285774e43773ab65f0fcbc22c1b3"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -46,7 +49,19 @@ def checked_predecessor():
     ignore = json.loads(maintenance.read_bytes())[".gitignore"]
     require(sha(".gitignore") == ignore["current"], "Git ignore input drift")
 
+    delta = Path("docs/echocore/3.3/changes-c8-001.json")
+    require(sha(delta) == CORRECTION_PIN, "Correction record drift")
+    corrections = json.loads(delta.read_bytes())
+    for name, change in corrections.items():
+        if change["current"] is None:
+            require(not Path(name).exists() and change["prior"], "Retired input " + name)
+        else:
+            require(sha(name) == change["current"], "3.3 input drift " + name)
+
     def ec07(path):
+        name = Path(path).as_posix()
+        if name in corrections:
+            return corrections[name]["prior"]
         if Path(path).as_posix() == ".gitignore":
             return ignore["prior"]
         return sha(path)

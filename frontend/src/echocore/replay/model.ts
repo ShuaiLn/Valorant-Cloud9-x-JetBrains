@@ -1,7 +1,7 @@
 import type { SpatialMap } from "../../heat-plane";
 import type { Point, roundFrame } from "../../spatial";
-import type { Person } from "../../ReplayBoard";
-import type { Link } from "../../Death";
+import type { Person } from "../replay/identity";
+import type { Link } from "../replay/identity";
 export type Measure = [unknown, number, string, number, number] | null;
 export type Frame = {
   eventId: string;
@@ -60,6 +60,7 @@ export type Props = {
   read?: ReplayRead;
   participant?: string;
   initial?: Link;
+  staged?: Page;
   visit?: (entry: Link) => void;
   rehearse?: (entry: Link) => void;
   filters: Record<string, string>;

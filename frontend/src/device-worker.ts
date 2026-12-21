@@ -7,7 +7,13 @@ import {
   type Track,
   type HeatFilter,
 } from "./device-tactics";
-import { directoryMaps, type Game, type Assignment } from "./device-scope";
+import {
+  directoryMaps,
+  localBrands,
+  type Series,
+  type Game,
+  type Assignment,
+} from "./device-scope";
 import { measure, finish } from "./device-quality";
 import { observe, type TeamRound } from "./observed";
 import { report } from "./scouting";
@@ -881,6 +887,18 @@ async function run(cmd: string, value: any) {
   }
   if (cmd === "directory") {
     ensure();
+    if (Array.isArray(value?.catalog)) {
+      if (
+        value.catalog.length > 500 ||
+        bytes.encode(JSON.stringify(value.catalog)).length > 524288
+      )
+        throw Error("invalid");
+      const joined = localBrands(listing as Series[], value.catalog);
+      ensure();
+      if (bytes.encode(JSON.stringify(joined)).length > 524288)
+        throw Error("invalid");
+      return joined;
+    }
     return listing.slice(value, value + 50);
   }
   if (cmd === "clear") {
@@ -911,12 +929,20 @@ async function run(cmd: string, value: any) {
     return [...trackCache.keys()];
   }
   if (cmd === "open") {
+    ensure();
     if (!scope.some((a) => a.sid === value.sid)) throw Error("invalid");
     const held = trackCache.get(value.sid);
-    if (value.compact && held && scouting.has(value.sid) && !value.file) {
+    const currentFull =
+      active?.sid === value.sid && held?.index.version === active?.version;
+    if (
+      (value.compact || currentFull) &&
+      held &&
+      scouting.has(value.sid) &&
+      !value.file
+    ) {
       return {
         index: held.index,
-        compact: active?.sid !== value.sid,
+        compact: !currentFull,
         reused: true,
         usage,
         received,

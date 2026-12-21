@@ -1,3 +1,5 @@
+import { Picker } from "../design-system/Picker";
+import { resolveFragment } from "../navigation/routes";
 import { Movement } from "../spatial/Movement";
 import { Field } from "../spatial/Field";
 import { spatialState, type State } from "../spatial/analysis";
@@ -14,11 +16,11 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { get } from "../../api";
-import { usePlane } from "../../Heatmap";
+import { usePlane } from "../spatial/Atlas";
 import { deviceMap } from "../../heat-plane";
 import { roundFrame } from "../../spatial";
-import { ReplayBoard, initialCamera } from "../../ReplayBoard";
-import { ReplaySwing } from "../../Practice";
+import { ReplayBoard, initialCamera } from "../replay/Board";
+import { ReplaySwing } from "./Swing";
 import { useReplayMemory, type Position } from "../state/replay";
 import { Switch, Dialog } from "../design-system/controls";
 import { type Props, type Focused } from "./model";
@@ -28,7 +30,7 @@ import { Rail, describe } from "./Rail";
 import { Lanes, contributions } from "./Lanes";
 import { Facts, Trade, useCase } from "./Inspection";
 import { usePin } from "./pin";
-import { Frame, Highlights } from "../../Video";
+import { Frame, Highlights } from "../replay/Footage";
 import { mapped, type Chapter, type Video } from "./publisher";
 import "../spatial/spatial.css";
 import "./workspace.css";
@@ -77,12 +79,38 @@ export function Workspace(props: Props) {
   );
   const [mode, selectMode] = useState<(typeof modes)[number]>(
     saved?.mode ??
-      (location.hash === "#tactical/heatmaps"
+      (resolveFragment(location.hash) === "tactical/heatmaps"
         ? "Heatmap"
-        : location.hash === "#tactical"
+        : resolveFragment(location.hash) === "tactical"
           ? "Spatial"
           : "Replay"),
   );
+  useLayoutEffect(() => {
+    const followIntent = () => {
+      const next = resolveFragment(location.hash);
+      if (
+        next === "tactical" ||
+        next === "tactical/heatmaps" ||
+        next.startsWith("match/")
+      ) {
+        play(false);
+        selectMode(
+          next === "tactical"
+            ? "Spatial"
+            : next === "tactical/heatmaps"
+              ? "Heatmap"
+              : "Replay",
+        );
+        setFilter(
+          ["match/kill-moments", "match/death-analysis"].includes(next)
+            ? "Elimination"
+            : "",
+        );
+      }
+    };
+    window.addEventListener("hashchange", followIntent);
+    return () => window.removeEventListener("hashchange", followIntent);
+  }, []);
   const [analysis, configure] = useState(
     saved?.spatial ?? {
       ...spatialState,
@@ -96,8 +124,8 @@ export function Workspace(props: Props) {
   );
   const [filter, setFilter] = useState(
     saved?.filter ??
-      (location.hash === "#match/kill-moments" ||
-      location.hash === "#match/death-analysis"
+      (resolveFragment(location.hash) === "match/kill-moments" ||
+      resolveFragment(location.hash) === "match/death-analysis"
         ? "Elimination"
         : ""),
   );
@@ -271,7 +299,8 @@ export function Workspace(props: Props) {
   const { ticks } = axis;
   const people = page.participants;
   const icons = reference.data?.portraits;
-  const toggle = () => (index === last ? seek(0) : play(!playing));
+  const toggle = () =>
+    index === last ? seek(0) : delta?.stop ? seek(index + 1) : play(!playing);
   const range =
     mode === "Replay"
       ? ([0, last] as [number, number])
@@ -371,7 +400,7 @@ export function Workspace(props: Props) {
             </header>
           ) : (
             <header className="ec-line">
-              <div className="ec-round">
+              <div className="ec-round" data-glass="control">
                 <button
                   title="Previous round"
                   aria-label="Previous round"
@@ -380,17 +409,17 @@ export function Workspace(props: Props) {
                 >
                   <ChevronLeft />
                 </button>
-                <select
+                <Picker
                   aria-label="Replay round"
                   value={round}
-                  onChange={(e) => choose(+e.target.value)}
+                  choose={(picked, position) => choose(+picked)}
                 >
                   {rounds.map((n) => (
                     <option key={n} value={n}>
                       Round {n}
                     </option>
                   ))}
-                </select>
+                </Picker>
                 <button
                   title="Next round"
                   aria-label="Next round"
@@ -493,8 +522,6 @@ export function Workspace(props: Props) {
                   map={spatial}
                   reader={props.reader}
                   path={root + "/replay/windows?" + query}
-                  raw={camera.raw}
-                  toggleRaw={() => update({ ...camera, raw: !camera.raw })}
                   depth={camera.depth}
                   setDepth={(depth) => update({ ...camera, depth })}
                   jump={(r) => {
@@ -625,7 +652,7 @@ export function Workspace(props: Props) {
                     </button>
                   )}
                   {mode === "Replay" && (
-                    <div className="ec-controls">
+                    <div className="ec-controls" data-glass="control">
                       <button
                         className="ec-play"
                         aria-label={
@@ -657,45 +684,46 @@ export function Workspace(props: Props) {
                           <Icon />
                         </button>
                       ))}
-                      <select
+                      <Picker
                         aria-label="Playback speed"
                         value={speed}
-                        onChange={(e) => rate(+e.target.value)}
+                        choose={(picked, position) => rate(+picked)}
                       >
                         {[0.25, 0.5, 1, 2, 4, 8].map((n) => (
                           <option key={n} value={n}>
                             {n}×
                           </option>
                         ))}
-                      </select>
+                      </Picker>
                     </div>
                   )}
                 </header>
                 {mode === "Replay" && (
                   <div className="ec-line ec-stamp">
-                    <span>
-                      {c.busy ? "Buffering" : playing ? "Playing" : "Paused"} ·
-                      #{index + 1}/{last + 1} · {row.time} ·{" "}
+                    <span role="status">
+                      {c.busy
+                        ? "Buffering"
+                        : playing
+                          ? "Playing"
+                          : index === last
+                            ? "End of round"
+                            : "Paused"}{" "}
+                      · {row.time.slice(11, 23) || row.time} ·{" "}
                       {describe(ticks[index], people)}
                     </span>
-                    <span>
-                      Spike ·{" "}
-                      {row.objectiveConflict
-                        ? "Conflicting"
-                        : (row.lastSpikeEvent?.action ?? "No observation")}
-                    </span>
+                    {row.objectiveConflict ? (
+                      <span>Spike · Conflicting</span>
+                    ) : (
+                      row.lastSpikeEvent && (
+                        <span>Spike · {row.lastSpikeEvent.action}</span>
+                      )
+                    )}
+                    {delta?.stop && index < last && (
+                      <button onClick={() => seek(index + 1)}>
+                        Continue after observation gap
+                      </button>
+                    )}
                   </div>
-                )}
-                {mode === "Replay" && (
-                  <small>
-                    {delta?.stop
-                      ? "Observation gap or feed boundary. Step forward to continue."
-                      : index === last
-                        ? "End of round"
-                        : delta
-                          ? "Next observation · " + delta.ms + " ms"
-                          : "Next window"}
-                  </small>
                 )}
                 {mode === "Heatmap" && analysis.more ? (
                   <button
@@ -763,12 +791,12 @@ export function Workspace(props: Props) {
                         >
                           Previous elimination
                         </button>
-                        <select
+                        <Picker
                           aria-label="Kill moment"
                           value={anchor?.eventId ?? ""}
-                          onChange={(ev) => {
+                          choose={(picked, position) => {
                             const k = page.kills?.find(
-                              (v) => v.eventId === ev.target.value,
+                              (v) => v.eventId === picked,
                             );
                             if (k) accept(ticks[k.index]);
                             else {
@@ -781,10 +809,11 @@ export function Workspace(props: Props) {
                           <option value="">Choose an elimination</option>
                           {page.kills.map((k) => (
                             <option key={k.eventId} value={k.eventId}>
-                              {k.time} · {describe(ticks[k.index], people)}
+                              {k.time.slice(11, 23) || k.time} ·{" "}
+                              {describe(ticks[k.index], people)}
                             </option>
                           ))}
-                        </select>
+                        </Picker>
                         <button
                           disabled={!next}
                           onClick={() => next && accept(ticks[next.index])}
@@ -809,7 +838,7 @@ export function Workspace(props: Props) {
         <section className="ec-finding">
           <div className="ec-line">
             <h3>Key Tactical Findings</h3>
-            <a href="#findings">View all</a>
+            <a href="#analysis/findings">View all</a>
           </div>
           <button onClick={() => jump(evidence.data!.converted!.index)}>
             Recorded trade ·{" "}
@@ -841,11 +870,11 @@ export function Workspace(props: Props) {
               </button>
             )}
           <details>
-            <summary>Replay sources and controls</summary>
+            <summary>Replay controls</summary>
             <p>
-              {page.sourceVersions[0]} · {page.reason} Space toggles playback.
-              Use arrows for event steps and Home or End for round limits. Gaps
-              over three seconds interrupt playback.
+              Space toggles playback. Use arrows for events and Home or End for
+              round limits. Playback pauses at gaps over three seconds or feed
+              breaks. <a href="#analysis/limits">Limitations</a>
             </p>
             <ReplaySwing
               device={scopeId === "device"}
@@ -866,9 +895,11 @@ export function Workspace(props: Props) {
               ? "Kill Moment & Death Analysis"
               : "Event inspection"
           }
-          close={() => accept(preview)}
-          closeLabel="Show in replay"
+          close={() => inspect(undefined)}
         >
+          <button className="primary" onClick={() => accept(preview)}>
+            Show in replay
+          </button>
           {preview.role === "Elimination" ? (
             <Facts
               evidence={
@@ -889,11 +920,6 @@ export function Workspace(props: Props) {
                   {preview.action.source ?? "Source unknown"}
                 </p>
               )}
-              <details>
-                <summary>Source identity</summary>
-                {preview.eventId} · {preview.tickNs} ns · ordinal{" "}
-                {preview.ordinal}
-              </details>
             </>
           )}
         </Dialog>

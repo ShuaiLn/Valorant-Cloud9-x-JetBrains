@@ -2,8 +2,8 @@ import { useReading } from "../services/activity";
 import { routeRequest } from "../services/transport";
 
 import { get } from "../../api";
-import { Table } from "../../Shell";
-import type { Workspace } from "../../Device";
+import { Table } from "../design-system/Data";
+import type { Workspace } from "../services/device";
 
 type Maps = {
   series: string;
@@ -103,7 +103,7 @@ export default function Findings({
                   · {x.loadout} loadout value · {x.margin} prior rounds
                 </p>
               ))}
-              <a href="#match">Open Match history</a>
+              <a href="#analysis/history">Open Match history</a>
             </details>
           ))}
         </section>
@@ -111,8 +111,8 @@ export default function Findings({
         !device.list && (
           <p>
             Tactical findings require recorded events.{" "}
-            <a href="#overview">Review match summaries</a> or{" "}
-            <a href="#data">check access</a>.
+            <a href="#analysis/overview">Review match summaries</a> or{" "}
+            <a href="#settings/data">check access</a>.
           </p>
         )
       )}
@@ -219,7 +219,7 @@ function DeviceHistory({ device }: { device: Workspace }) {
           </Table>
         </>
       )}
-      <a href="#match">Match history</a>
+      <a href="#analysis/history">Match history</a>
     </section>
   );
 }

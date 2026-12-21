@@ -17,11 +17,43 @@ export function zoom(v: View, f: number, x = 0, y = 0) {
     y: y + ((v.y - y) * z) / v.z,
   });
 }
-export function forward(v: View, [x, y]: Point): Point {
-  return [500 + v.x + (x - 500) * v.z, 500 + v.y + (y - 500) * v.z];
+// All scene consumers use a 1000-unit square. Rotate in the ground plane
+// before the orthographic tilt. Depth is decorative screen-space extrusion.
+export const depth = 54;
+const radians = Math.PI / 180;
+const tilt = Math.cos(34 * radians);
+const heading = 8 * radians;
+const fit = 0.94 / (Math.cos(heading) + Math.sin(heading));
+const cos = fit * Math.cos(heading),
+  sin = fit * Math.sin(heading);
+export function matrix(
+  v: View,
+  raised = false,
+): [number, number, number, number, number, number] {
+  const a = raised ? cos * v.z : v.z,
+    c = raised ? -sin * v.z : 0;
+  const b = raised ? -c * tilt : 0,
+    d = raised ? a * tilt : v.z;
+  return [
+    a,
+    b,
+    c,
+    d,
+    500 + v.x - 500 * (a + c),
+    500 + v.y - 500 * (b + d) - (raised ? (v.z * depth) / 2 : 0),
+  ];
 }
-export function inverse(v: View, [x, y]: Point): Point {
-  return [500 + (x - 500 - v.x) / v.z, 500 + (y - 500 - v.y) / v.z];
+export function forward(v: View, [x, y]: Point, raised = false): Point {
+  const [a, b, c, d, tx, ty] = matrix(v, raised);
+  return [a * x + c * y + tx, b * x + d * y + ty];
+}
+export function inverse(v: View, [x, y]: Point, raised = false): Point {
+  const [a, b, c, d, tx, ty] = matrix(v, raised);
+  const det = a * d - b * c;
+  return [
+    (d * (x - tx) - c * (y - ty)) / det,
+    (a * (y - ty) - b * (x - tx)) / det,
+  ];
 }
 // Source cells are half-open in XY. Image axes swap, and vertical runs downward.
 export function indexCells(boxes: Box[]) {
@@ -45,8 +77,8 @@ export function indexCells(boxes: Box[]) {
         buckets.set(k, list);
       }
   });
-  return (view: View, screen: Point) => {
-    const [x, y] = inverse(view, screen);
+  return (view: View, screen: Point, raised = false) => {
+    const [x, y] = inverse(view, screen, raised);
     if (x < 0 || y < 0 || x > 1000 || y > 1000) return -1;
     return (
       buckets.get(bucket(y) * 32 + bucket(x))?.find((i) => {

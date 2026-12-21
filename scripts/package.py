@@ -25,6 +25,49 @@ DESIGN = {
 
 DESIGN.update(
     {
+        Path("frontend/src/echocore/administration/operations.ts"),
+        Path("frontend/src/echocore/app/shell.css"),
+        Path("frontend/src/echocore/authentication/Grant.tsx"),
+        Path("frontend/src/echocore/authentication/errors.ts"),
+        Path("frontend/src/echocore/design-system/Chart.tsx"),
+        Path("frontend/src/echocore/design-system/Data.tsx"),
+        Path("frontend/src/echocore/design-system/Picker.tsx"),
+        Path("frontend/src/echocore/design-system/layers.ts"),
+        Path("frontend/src/echocore/design-system/layout.css"),
+        Path("frontend/src/echocore/replay/Board.tsx"),
+        Path("frontend/src/echocore/replay/Deaths.tsx"),
+        Path("frontend/src/echocore/replay/Footage.tsx"),
+        Path("frontend/src/echocore/replay/Inspector.tsx"),
+        Path("frontend/src/echocore/replay/Observations.tsx"),
+        Path("frontend/src/echocore/replay/Round.tsx"),
+        Path("frontend/src/echocore/replay/Swing.tsx"),
+        Path("frontend/src/echocore/replay/Window.tsx"),
+        Path("frontend/src/echocore/replay/identity.ts"),
+        Path("frontend/src/echocore/replay/prepareAxis.ts"),
+        Path("frontend/src/echocore/selection/Coverage.tsx"),
+        Path("frontend/src/echocore/selection/state.ts"),
+        Path("frontend/src/echocore/services/Notifications.tsx"),
+        Path("frontend/src/echocore/services/device.ts"),
+        Path("frontend/src/echocore/services/preparation.ts"),
+        Path("frontend/src/echocore/services/updates.ts"),
+        Path("frontend/src/echocore/spatial/Atlas.tsx"),
+        Path("frontend/src/echocore/spatial/Tracks.tsx"),
+        Path("frontend/src/echocore/state/practice.tsx"),
+        Path("frontend/src/echocore/workspace/Briefing.tsx"),
+        Path("frontend/src/echocore/workspace/Buys.tsx"),
+        Path("frontend/src/echocore/workspace/Credits.tsx"),
+        Path("frontend/src/echocore/workspace/DeviceEvidence.tsx"),
+        Path("frontend/src/echocore/workspace/Economy.tsx"),
+        Path("frontend/src/echocore/workspace/Exercises.tsx"),
+        Path("frontend/src/echocore/workspace/Form.tsx"),
+        Path("frontend/src/echocore/workspace/Lifecycle.tsx"),
+        Path("frontend/src/echocore/workspace/LocalHistory.tsx"),
+        Path("frontend/src/echocore/workspace/Notebook.tsx"),
+        Path("frontend/src/echocore/workspace/Profiles.tsx"),
+        Path("frontend/src/echocore/workspace/Purchases.tsx"),
+        Path("frontend/src/echocore/workspace/Sources.tsx"),
+        Path("frontend/src/echocore/workspace/Storage.tsx"),
+        Path("frontend/src/echocore/workspace/Telemetry.tsx"),
         Path("frontend/src/echocore/spatial/Field.tsx"),
         Path("frontend/src/echocore/spatial/Movement.tsx"),
         Path("frontend/src/echocore/spatial/Relief.tsx"),
@@ -108,7 +151,9 @@ def sources():
             or f.as_posix() == "api/index.py"
         )
         assert not re.search(LEAK, f.read_text(encoding="utf8"))
-    assert Path("api/index.py") in files and Path("frontend/src/Probe.tsx") in files
+    assert {Path("api/index.py"), Path("frontend/src/main.tsx"), Path("backend/team_catalog.py")} <= set(files)
+    assert all("echocore" in p.parts or p.name == "main.tsx"
+               for p in files if p.suffix in {".tsx", ".css"})
     return files
 
 

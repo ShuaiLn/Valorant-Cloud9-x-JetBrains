@@ -1,7 +1,8 @@
+import { Picker } from "../design-system/Picker";
 import { routeRequest } from "../services/transport";
 import { useEffect, useState } from "react";
-import { Table } from "../../Shell";
-import type { Workspace } from "../../Device";
+import { Table } from "../design-system/Data";
+import type { Workspace } from "../services/device";
 import type { Observations } from "../../phase7";
 
 export default function Rehearsal({ device }: { device: Workspace }) {
@@ -82,10 +83,10 @@ export function SequenceRehearsal({
           </p>
           <label>
             Observed sequence
-            <select
+            <Picker
               value={index}
-              onChange={(e) => {
-                select(+e.target.value);
+              choose={(picked, position) => {
+                select(+picked);
                 choose(1);
                 adjust(0);
               }}
@@ -96,7 +97,7 @@ export function SequenceRehearsal({
                   {w.round}
                 </option>
               ))}
-            </select>
+            </Picker>
           </label>
           <p>
             {window.team} · {window.map} · {window.patch} · {window.side} ·{" "}
@@ -106,10 +107,10 @@ export function SequenceRehearsal({
           <div className="record">
             <label>
               Shift from step
-              <select
+              <Picker
                 value={from}
-                onChange={(e) => {
-                  choose(+e.target.value);
+                choose={(picked, position) => {
+                  choose(+picked);
                   adjust(0);
                 }}
               >
@@ -118,7 +119,7 @@ export function SequenceRehearsal({
                     {i + 2} · {c.ability}
                   </option>
                 ))}
-              </select>
+              </Picker>
             </label>
             <label>
               Timing edit · {shift / 1000} s

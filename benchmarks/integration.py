@@ -101,6 +101,9 @@ def run(files):
                 print(path.name)
                 return
             choices = {"integration", "study", "lab", "coach", "isolation"}
+            if "foundations33" in files:
+                choices.add("foundations33")
+                env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
             if not files or "isolation" in files:
                 env["ISOLATION_ADMIN"] = password
                 for mode in ("DARK", "LIGHT"):

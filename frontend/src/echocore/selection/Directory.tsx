@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import type { Team } from "../../Explorer";
+import type { Team } from "../selection/state";
 import { Switch } from "../design-system/controls";
 import { Mark, logo, thumbnail } from "./Assets";
 import {
   sorted,
-  relationship,
+  resultRow,
   toggle,
   type Draft,
   type Row,
@@ -96,7 +96,7 @@ export function Teams({
           autoComplete="off"
           value={search}
           onChange={(e) => set(e.target.value)}
-          placeholder="Team, source or ID"
+          placeholder="Team, region or alias"
         />
       </label>
       {optional && <button onClick={() => choose("")}>Clear Own Team</button>}
@@ -106,23 +106,27 @@ export function Teams({
         rows={rows}
         render={(team, i) => (
           <>
-            {(!i || rows[i - 1].region !== team.region) && (
-              <h3>{team.region || "Region unverified"}</h3>
+            {team.region && (!i || rows[i - 1].region !== team.region) && (
+              <h3>{team.region}</h3>
             )}
             <button
               className="ec-teamrow"
-              data-team={team.id}
+              data-row-index={i}
               disabled={other === team.id}
               onClick={() => choose(team.id)}
             >
               <Mark item={logo(team)} name={team.name} />
               <span>
                 {team.name}
-                <small>
-                  {team.source} · {team.id}
-                </small>
+                {rows.some((t) => t !== team && t.name === team.name) && (
+                  <small>
+                    {team.source.includes("on device")
+                      ? "On this device"
+                      : "Shared history"}
+                  </small>
+                )}
               </span>
-              <small>{team.count ?? "Unknown"} series</small>
+              {team.count != null && <small>{team.count} series</small>}
             </button>
           </>
         )}
@@ -146,7 +150,6 @@ export function MatchRows({
       render={(r) => (
         <div className="ec-history-row">
           <button
-            data-series={r.id}
             aria-pressed={s.series.includes(r.id)}
             onClick={() => change(toggle(s, r.id))}
           >
@@ -154,15 +157,17 @@ export function MatchRows({
               {r.date} · {r.event || r.source}
             </small>
             {r.names.join(" vs ")} {r.score}
-            <small>{r.id}</small>
           </button>
           <div>
             {r.maps.map((g, i) => (
               <button
                 key={g.id}
-                data-map={g.id}
                 aria-label={
-                  g.name + " · Map " + (i + 1) + " · " + r.id + " · " + g.id
+                  resultRow(g, r.names).label +
+                  " · Map " +
+                  (i + 1) +
+                  " · " +
+                  r.date
                 }
                 aria-pressed={
                   s.series.includes(r.id) &&
@@ -170,13 +175,10 @@ export function MatchRows({
                 }
                 onClick={() => change(toggle(s, r.id, g.id))}
               >
-                <Mark item={thumbnail(r.source, g)} name={g.name} />
-                <small>
-                  {i + 1} · {g.score || "Score unknown"}
-                </small>
+                <Mark item={thumbnail(r.source, g)} name="" />
+                <small>{resultRow(g, r.names).label}</small>
               </button>
             ))}
-            {!r.maps.length && <small>Maps unresolved</small>}
           </div>
         </div>
       )}
@@ -231,7 +233,7 @@ export function Matches({
     (r) =>
       (!s.from || r.date >= s.from) &&
       (!s.through || r.date <= s.through) &&
-      [r.id, r.event, ...r.names, ...r.maps.map((g) => g.name)].some((v) =>
+      [r.date, r.event, ...r.names, ...r.maps.map((g) => g.name)].some((v) =>
         v?.toLowerCase().includes(term.trim().toLowerCase()),
       ),
   );
@@ -249,7 +251,6 @@ export function Matches({
         <Dates s={s} change={change} />
         {d.own && d.opponent && (
           <div>
-            <strong>{relationship(d)}</strong>
             <button
               role="switch"
               aria-checked={d.direct}
@@ -267,7 +268,7 @@ export function Matches({
         Search matches
         <input
           type="search"
-          placeholder="Competition, participant, series ID or map"
+          placeholder="Competition, participant or map"
           value={term}
           onChange={(e) => search(e.target.value)}
         />
@@ -337,7 +338,7 @@ export function Matches({
           }}
         >
           Use nearest series and change dates · {nearest.date} ·{" "}
-          {nearest.names.join(" vs ")} · {nearest.id}
+          {nearest.names.join(" vs ")}
         </button>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { Inspector } from "./Inspector";
 import { useState } from "react";
 import { lifeLabel, separation, teamSpread } from "../../device-tactics";
 import {
@@ -118,11 +119,7 @@ export function Lanes({
     }
   const parts = contributions(player, evidence);
   return (
-    <section
-      className="ec-lanes"
-      aria-label="Replay participants"
-      data-index={index}
-    >
+    <Inspector label="Replay participants" index={index}>
       {person && (
         <div className="ec-branch" key={player}>
           <div className="ec-line">
@@ -172,6 +169,18 @@ export function Lanes({
       )}
       {groups.map((team, i) => {
         const members = people.filter((p) => (p.teamId || p.team) === team);
+        const columns = ["HP", "Armor", "Loadout"]
+          .map((name, i) => ({ name, i }))
+          .filter(({ i }) =>
+            members.some((p) => {
+              const l = row.lanes[p.id];
+              return !![
+                l?.currentHealth,
+                l?.currentArmor,
+                l?.loadoutValue ?? l?.possession,
+              ][i];
+            }),
+          );
         const side = members
           .map((p) => row.lanes[p.id]?.side)
           .find((x) => x?.[2] === "Exact");
@@ -187,15 +196,15 @@ export function Lanes({
               >
                 {members[0].team || "Team unknown"}
               </strong>
-              <small>{side ? value(side) : "Side unknown"}</small>
+              {side && <small>{value(side)}</small>}
             </div>
             <table>
               <thead>
                 <tr>
                   <th>Player</th>
-                  <th>HP</th>
-                  <th>Armor</th>
-                  <th>Loadout</th>
+                  {columns.map((c) => (
+                    <th key={c.name}>{c.name}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -209,7 +218,7 @@ export function Lanes({
                     >
                       <td>
                         <button
-                          data-participant={p.id}
+                          data-participant={people.indexOf(p)}
                           aria-pressed={player === p.id}
                           onPointerEnter={selectTip}
                           onFocus={selectTip}
@@ -223,9 +232,7 @@ export function Lanes({
                           <Face person={p} icons={icons} />
                           <span>
                             {p.name}
-                            <small>
-                              {l.alive ? value(l.alive) : "Unknown"}
-                            </small>
+                            <small>{l.alive && value(l.alive)}</small>
                           </span>
                         </button>
                         {tip === p.id && (
@@ -251,11 +258,13 @@ export function Lanes({
                         l.currentHealth,
                         l.currentArmor,
                         l.loadoutValue ?? l.possession,
-                      ].map((v, j) => (
-                        <td key={j} title={value(v)}>
-                          {v ? value(v) : <span aria-label="Unknown">—</span>}
-                        </td>
-                      ))}
+                      ]
+                        .filter((_, i) => columns.some((c) => c.i === i))
+                        .map((v, j) => (
+                          <td key={j} title={value(v)}>
+                            {v ? value(v) : <span aria-label="Unknown">—</span>}
+                          </td>
+                        ))}
                     </tr>
                   );
                 })}
@@ -272,27 +281,30 @@ export function Lanes({
       <details>
         <summary>Event details · {label(row)}</summary>
         <p>
-          {row.time} · precision {row.precisionNs} ns · {row.order} order ·
-          session {row.session} · {row.sequence}.{row.ordinal} · {row.eventId}
+          {row.time} · {row.order} order
         </p>
-        <p>
-          Feed clock {row.clockSeconds ?? "unknown"} · elapsed from freeze end{" "}
-          {row.elapsedMs ?? "unknown"} ms
-        </p>
-        {Object.entries(row.action).map(([k, v]) => (
-          <p key={k}>
-            {k} · {people.find((p) => p.id === v)?.name ?? v}
-          </p>
-        ))}
+        {row.clockSeconds != null && <p>Round clock · {row.clockSeconds} s</p>}
+        {row.elapsedMs != null && <p>Since freeze end · {row.elapsedMs} ms</p>}
+        {Object.entries(row.action).map(([key, v]) => {
+          const actor = people.find((p) => p.id === v)?.name;
+          const display =
+            actor ??
+            (["actor", "target", "player", "team"].includes(key) ? null : v);
+          return (
+            display != null && (
+              <p key={key}>
+                {key} · {display}
+              </p>
+            )
+          );
+        })}
         {row.lastSpikeEvent && (
           <p>
-            {row.lastSpikeEvent.action} · {row.lastSpikeEvent.time} ·{" "}
-            {people.find((p) => p.id === row.lastSpikeEvent?.actor)?.name ??
-              "Unknown actor"}{" "}
-            · {row.lastSpikeEvent.eventId}
+            {row.lastSpikeEvent.action} · {row.lastSpikeEvent.time}{" "}
+            {people.find((p) => p.id === row.lastSpikeEvent?.actor)?.name}
           </p>
         )}
       </details>
-    </section>
+    </Inspector>
   );
 }

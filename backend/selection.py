@@ -102,6 +102,11 @@ def maps_for(row):
                 "name": g["map"],
                 "patch": g["patch"],
                 "names": [g["team1_name"], g["team2_name"]],
+                "participantIds": [g["team1_id"], g["team2_id"]],
+                "scores": [
+                    int(v) if str(v).isascii() and str(v).isdigit() else None
+                    for v in (g["team1_score"], g["team2_score"])
+                ],
                 "score": f"{g['team1_score']} – {g['team2_score']}"
                 if g["team1_score"] and g["team2_score"]
                 else "",
@@ -111,7 +116,10 @@ def maps_for(row):
         ]
     if row["source"] == "VCT Reference":
         return [
-            {"id": gid, "name": name, "score": row.get("scores", {}).get(gid, "")}
+            {
+                "id": gid, "name": name, "score": row.get("scores", {}).get(gid, ""),
+                "names": row["names"], "participantIds": ["vct:" + n for n in row["names"]],
+            }
             for gid, name in zip(row["orderedMapIds"], row["mapNames"], strict=True)
             if gid in row.get("mapIds", row["orderedMapIds"])
         ]

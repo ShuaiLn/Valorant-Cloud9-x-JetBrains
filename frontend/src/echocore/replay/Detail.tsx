@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Snapshot, type WindowData } from "../../Observations";
-import { Feedback } from "../../Access";
+import { Snapshot, type WindowData } from "../replay/Observations";
+import { Feedback } from "../design-system/Data";
 import type { ReplayRead } from "./model";
 export function Detail({ path, read }: { path: string; read: ReplayRead }) {
   const [response, set] = useState<WindowData>(),

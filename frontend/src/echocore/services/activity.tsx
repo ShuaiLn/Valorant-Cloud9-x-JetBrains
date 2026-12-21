@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { routeRequest } from "./transport";
-import type { Job, Match } from "../../Activity";
-import type { Scope } from "../../Explorer";
+import type { Job, Match } from "../services/updates";
+import type { Scope } from "../selection/state";
 
 export function activeJob(jobs: Job[], selected: string, scope?: string) {
   return (

@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 // Keep at most the last viewed frame in this selection. Never persist a clock or autoplay on return.
-import type { Camera } from "../../ReplayBoard";
+import type { Camera } from "../replay/identity";
 export type Position = {
   key: string;
   index: number;

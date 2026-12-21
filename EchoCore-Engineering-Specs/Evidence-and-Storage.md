@@ -1,4 +1,4 @@
-# EchoCore | Evidence, storage and recovery · Revision 3.2
+# EchoCore | Evidence, storage and recovery · Revision 3.3
 
 ### Reconstruction and rollback
 
@@ -8,9 +8,9 @@ Retain existing infrastructure and readers. Evolve the backend where required by
 
 ### Existing stores first
 
-Keep schema 017, frozen scopes and memberships, job checkpoints, existing report projections, calibration catalog and receipt controls. Store UI filters, reference ordering and draft edits only for their authorized lifetime. Do not materialize an additional workspace, candidate, score, geometry or briefing table merely to match a view type. No migration is scheduled by default.
+Preserve compatibility with schema 017, frozen scopes and memberships, job checkpoints, existing report projections, calibration catalog and receipt controls. Store UI filters, reference ordering and draft edits only for their authorized lifetime. Do not materialize an additional workspace, candidate, score, geometry or briefing table merely to match a view type. The dated team and asset catalog below is the identified persistence gap. The owner has authorized necessary compatible shared Database and Storage changes when correction implementation starts. This planning amendment executes none.
 
-For a demonstrated durable gap, record why existing columns, scoped references or memory cannot satisfy it. Require separate migration authorization. Select only affected objects from the historical options below, then verify the next available version. The following migration checks apply only if that path is used.
+First check whether existing tables, indexes, relationships, objects and buckets already meet the requirement. Extend only proven gaps. Automatic migration authority applies to the correction scope. The historical options below remain conditional and confer no additional scope.
 
 | Conditional option | Purpose |
 |---|---|
@@ -22,7 +22,7 @@ For a demonstrated durable gap, record why existing columns, scoped references o
 | `map_registrations` | Authorized geometry and independent calibration records |
 | `briefing_projections` | Short-lived, session-bound authorized print and export projections |
 
-Apply row-level security, explicit ownership, environment isolation, effective expiration, and least-privilege access.
+Apply row-level security, explicit ownership, existing environment and role boundaries, effective expiration, and least-privilege access.
 
 Keep briefing drafts in session memory. Persist only the permitted projection needed to complete an explicit export.
 
@@ -30,7 +30,54 @@ Preserve existing report versions, queue records, receipt compatibility, and his
 
 For an approved change write a reversible up/down pair. Carry environment, owner, session binding, grant revision, lineage, expiry and versioned primary keys through children with composite foreign keys. Uniquely constrain workspace/sample/member, method/version, finding/revision and projection/digest. Index owner, expiry and purge dependencies. Store idempotency and current result revision with existing job or receipt ownership through additive columns or scoped companion rows. Default-deny RLS, least privilege and cross-code tests apply to every table and reader. Keep source-restricted data out. Do not backfill legacy meaning. Use a reversible role mapping for deliberately reissued identities. Preserve legacy records for rollback without restoring revoked rights.
 
-Test forward, interruption, resume, previous-client reads, cross-owner denials, cascade invalidation, early expiry, partial results and a down migration on isolated data. Switch off new writes, fence affected jobs and drain or resume from the last compatible checkpoint before removing only compatible new objects. Keep the journal and restore readers, permissions and schema together.
+Validate changed objects and policies proportionately. Check forward application, interruption and safe resume, existing records, old readers, affected access denials and applicable invalidation or expiry paths. Verify reversal with disposable data or rollback-only fixtures when needed. Preserve valid earlier recovery evidence. Fence affected writes and drain or resume dependent work before any reversal. Keep journal, readers, permissions and schema compatible.
+
+## Team metadata and asset release · EC-00 / EC-04 / EC-03 · C2
+
+The application has scoped historical teams and directory paging. The empty selection manifest cannot supply durable branding history. Use Supabase PostgreSQL for queryable identity, Supabase Storage for permitted logo bytes and Git for reproducible definitions. Keep the existing source records authoritative for participation and scores. A logo, name or regional assignment can never join two matches.
+
+### Data model and ownership
+
+Reuse compatible relations in the current database. These logical objects can extend existing tables. Preserve existing environment, tenant and audience scoping where applicable, including through joins and release pointers. Use one shared source of permitted public metadata. Use opaque public catalog keys independent of provider keys. Use immutable revision rows and half-open UTC validity intervals, recording precision. A current label never overwrites an historical assertion.
+
+| Logical relation | Required information and constraints |
+|---|---|
+| Organization and team | Canonical team ID, organization link, name, game, competitive roster class, circuit, active/disbanded dates and status. Distinct teams for senior, academy, Game Changers and parallel rosters. Keep separate identities after transfers unless continuity is established. |
+| Names and bindings | Dated names, aliases, normalized search form, authorized source namespace and external mapping, roster and revision. Reject overlapping assignments of a source key to multiple rosters. Names need not be unique. Preserve former names and distinguish rebrands from succession. |
+| Region history | Team, competitive circuit, region, dates and evidence of participation. No assignment from headquarters, country or name alone. Reject conflicting active assignments in the same circuit. |
+| Verification and review | Subject, field, source reference, revision or digest, observed date, permitted uses, verification status, confidence, reason, reviewer disposition, update and last verification timestamps, expiry, next trigger. Keep conflicting candidates separate from published fields. |
+| Branding and assets | Team, historical branding version and dates, variant, object path, media type, size, dimensions, SHA-256, origin, attribution, license reference, allowed audience, display, modification and export rights, expiry, withdrawal and validation state. One active choice per team, date and variant. No binary columns. |
+| Import and release journal | Input digest, importer and policy versions, environment, page checkpoint, quota reservation and actual requests, changed keys, failures, predecessor and candidate revisions, validated manifest hash and active pointer. Unique idempotency key per scoped input and version. |
+
+Source references must themselves be permitted in that store. Keep restricted GRID names, mappings, identifiers, directory, roster and derived links on the authorized device. Match permitted public catalog pages locally against allowed evidence. Never send the selected private teams, hashes of their IDs, search history or a restricted membership list for enrichment or logo retrieval. Use approved selection-independent catalog and asset batches for private joins. If a safe local association or delivery cannot be made retain source identity and initials. No upload of private review queues. Failed cross-provider match verification keeps series separate without suppressing independently eligible branding.
+
+### Inventory, acquisition and maintenance
+
+1. Within each permitted boundary census distinct teams across the full eligible directories, including international, regional, Challengers, minor, inactive, renamed, academy and Game Changers entries. Reuse reliable mappings, cached responses, region history and authorized assets. Diff source revisions, asset digests, expiry and unresolved review triggers. Report separate populations where secure deduplication is impossible.
+2. Use this priority for remaining permitted gaps only. Existing EchoCore → stored VCT Reference / Chiro → [Cito](https://docs.citoapi.com/docs/api/valorant/) bulk discovery where supported → permitted VLR.gg records → [Liquipedia API](https://liquipedia.net/api) → authorized official team or tournament information → individual Google searches for remaining public identities. These are candidates. Establish interface, fields, location, license, caching, attribution, derivative and redistribution rights independently before use. No scraping, special access, runtime web search or assumed endpoint entitlement.
+3. Before a batch compute requests from remaining pages at supported page size plus required lookups, asset fetches, bounded retries and quota weights. Compare with actual window balance less usage, holds and reserve. Check transfer and storage headroom. Reserve first, charge attempts once, reconcile actuals, honor backoff and stop at cap. Prefer cached and paginated bulk responses. Never issue per-team requests for a directory result. Reuse permitted alternatives if Cito is unavailable or costly. Preserve eligible responses and cursors. Halt fruitless searches until evidence changes.
+4. **Existing Verified** reuses current evidence immediately. **High Confidence** accepts one authoritative clear match. **Medium Confidence** retains a sourced plausible association, researching only material ambiguity. Show independently supported fields, never assert an uncertain link as fact. **Low Confidence** retains candidate and source for internal manual review. **Unresolved** retains the canonical record and gap. Review ambiguous aliases, conflicting rosters, dates, regions and rights separately. Never downgrade reliable evidence silently. A correction needs dated justification and a superseding revision. Missing records do not block unrelated work.
+5. On subsequent explicit updates process new teams, changed aliases, renames, organization or circuit changes, expired or replaced assets, conflicts and newly resolvable gaps only. Skip unchanged records and bytes. Merge with precedence for protected verified fields. Rerunning the same input produces zero changed rows, uploads and provider calls. Report total distinct, already reliable, needing acquisition, newly enriched, region assigned, authorized logos, counts by confidence, review queue, unresolved identities, asset limits, requests by provider and remaining budget. Include exclusions and avoid double counting. No artificial coverage target.
+
+### Object lifecycle and read path
+
+Prefer authorized official or licensed provider transparent assets in original proportions, historical branding first. Normalize permitted derivatives to safe optimized PNG or WebP. Validate declared and decoded format, bounded size and dimensions, transparency, digest, variants and duplicate content before publication. Keep candidate references private where usage is unresolved. Never hotlink, commit the logo collection, infer permission from discovery or label initials as verified artwork.
+
+Reuse compatible private Storage resources or create a bucket only when needed. Use paths such as `teams/<catalog-key>/<brand-revision>/<variant>/<sha256>.webp`. Never overwrite bytes or expose a public listing. Reuse exact objects only within equivalent rights and retention. Record the exact object path in PostgreSQL. Deny anonymous reads, listing and writes. Restrict ingestion and publishing to scoped backend maintenance roles. Enforce bucket and object policies plus database RLS and authenticated application checks. Keep service credentials only in established backend environment loaders. Recheck active release, audience, purpose, revocation, digest and earliest expiry on fetch, cache hit, restore and export.
+
+Return an authorized versioned metadata page and bounded same-origin asset references via the service. Keep object paths, grants and private mapping keys out of presentation. Deduplicate requests across consumers. Reserve stable image boxes, load visible assets first when allowed, batch necessary theme variants together to avoid appearance requests. Cache only while permitted in scoped memory. Invalidate changed keys on revision, expiry or withdrawal, revoke object URLs and invalidate dependent displays and exports. Use initials without technical notices if missing, denied or broken. Keep thumbnail and tactical artwork rights independent.
+
+### Automatic implementation and recovery on existing Supabase
+
+| Step | Procedure once correction implementation is authorized | Exit proof |
+|---|---|---|
+| Prepare | Inspect the current 017 journal and pending changes once. Reuse the existing configuration and resources. If needed, create the next free versioned migration pair under `database/` starting at 018, then later versions as required. Include necessary tables, indexes, relationships, grants and policies. Keep scripts, permitted seed manifests and rollback steps in Git. | Check planned changes against existing readers, data, permissions and the recovery point. No secrets, private identifiers or logo binaries in Git. |
+| Apply | Automatically apply necessary compatible migrations using the existing scoped configuration and authorized maintenance role. Follow the transaction, version tracking and lock pattern in `scripts/local.py`. Apply only the reviewed correction delta. Record version, checksum, execution result and recovery reference. | Confirm the intended schema, preserved records and representative old and new reads. Skip applied versions. Stop on unexpected drift or unsafe data loss. |
+| Shared infrastructure | Preview and Production may use the same database and Storage. Necessary changes may affect both. The owner authorizes these operations without individual confirmations. No independent Preview database, separate project, new environment, duplicate configuration or extra isolation exercise is required. | Preserve existing RLS, roles, session and origin controls. Recheck affected permissions when changes warrant it. Reuse unchanged evidence. |
+| Stage assets and metadata | Automatically create or extend needed buckets and policies, upload authorized changed logos and import permitted metadata into a candidate revision. Reuse identical bytes. Read back changed objects, check format, rights and digest, upsert paths and audit references in both directions. | Quarantine invalid or conflicting rows, missing objects and broken links. Retain eligible previous values or fallbacks. Check no unauthorized exposure. |
+| Publish and check | Automatically switch the scoped release pointer transactionally after audit against the expected predecessor. Resume interrupted Storage work by digest. Preserve prior versions subject to retention. | Verify representative date and score joins, withdrawal, cache invalidation, no-op rerun and application compatibility. Reuse the same evidence at C8. |
+| Application release | Database and Storage synchronization is independent of Git. Reuse the shared release without duplicating imports per environment. Owner-only pushes, branch merges and application deployment workflow remain unchanged. | Keep actual application release verification separate. Shared data authorization grants no application deployment authority. |
+| Recover | Fence writes, keep previous compatible readers, allowed database backup, journal and object versions separately. Switch pointer back to last eligible release, invalidate clients and reconcile staged orphans. Restore missing approved bytes by hash. Prefer compatible forward fixes. Use a compatible down migration only after dependent writes are drained and data preserved. | Verify restored integrity, effective permissions, expiry and representative reads. Never revive withdrawn assets. Retain referenced predecessors subject to purge rules. |
 
 ### Processing and residency
 
@@ -85,7 +132,9 @@ Renewal pending or intermittent connectivity cannot extend a grant. At the cutof
 
 Bind Simulation Details to the active authorized scenario result. Keep restricted inputs and results on the originating device. A settings transition preserves the active edit without persisting a run history. Discard its projection on invalidation. Read-only Administrator Diagnostics uses separate authenticated management sources, redacted before delivery. Recheck privileges before any retrieval or cache reuse. Keep sensitive responses out of shared and persistent browser caches. Deny Participant access and clear administrator state on expiry or sign-out. No new retention, export or upload permission is introduced.
 
-### Optional spatial qualification
+### Automatic artwork and independent spatial qualification
+
+Apply §6.1 to Replay, Spatial Analysis, Heatmap and every future map consumer. Prefer verified historical art, automatic approximate alignment, then automatic approximation on the closest suitable authorized same-map version. If alignment fails, keep renderable reference artwork and suppress unsupported placements and hits. Missing observations, layout changes or incomplete measurements never disqualify usable art by themselves. Raw XY is last, only with supported coordinates when no eligible image can be obtained or rendered even in 2D. Keep a short mode cue and consolidate details in Limitations. Preserve independent analytical qualification below.
 
 EC-07 needs an authorized image and the existing placement policy. Decorative depth can ship without any verified wall model. The historical inventory from [spatial density](../docs/spatial-density.md) covers 210 map/patch pairs including 145 eligible approximate references and zero independently verified registrations in that assessment. It does not confer current approval. Apply the controls below only when claiming new verified placement, walkability, interpolation or geometry-dependent analysis. Keep those capabilities withheld on unsupported inputs. Use the single Limitations section in plan §1.3.
 
@@ -99,7 +148,7 @@ EC-07 needs an authorized image and the existing placement policy. Decorative de
 
 #### Historical map delivery ledger
 
-Start from the default branch’s historical density report. Each count below represents a map/patch pair. Approximate means eligible for optional approximate display. All historical registration decisions need their own evidence. Put new results in a dated ledger keyed by map, patch, layout and floor.
+Start from the default branch’s historical density report. Each count below represents a map/patch pair. Approximate means historically screened for approximate display. All historical registration decisions need their own evidence. Put new results in a dated ledger keyed by map, patch, layout and floor.
 
 | Map | Indexed | Approximate | Layout conflict | Orientation conflict |
 |---|---:|---:|---:|---:|

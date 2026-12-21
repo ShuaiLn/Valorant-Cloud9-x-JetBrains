@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { authorized } from "./state/session";
 import {
+  fragment,
   destinations,
   paths,
   resolveFragment,
@@ -87,5 +88,13 @@ test("A late response cannot cross the session boundary even when transport igno
     await expect(result).rejects.toThrow();
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test("workspace section URLs round trip without legacy page names", () => {
+  expect(new Set(paths.map(fragment)).size).toBe(paths.length);
+  for (const path of paths) {
+    expect(resolveFragment("#" + fragment(path))).toBe(path);
+    expect(resolveFragment("#" + path)).toBe(path);
   }
 });

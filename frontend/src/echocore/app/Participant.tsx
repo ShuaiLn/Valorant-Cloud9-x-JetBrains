@@ -5,27 +5,21 @@ import {
   useLayoutEffect,
   type ReactNode,
 } from "react";
-import {
-  Bell,
-  ChevronLeft,
-  ChevronRight,
-  Menu,
-  Settings,
-  Maximize,
-  Minimize,
-} from "lucide-react";
+import { Bell, Menu, Settings } from "lucide-react";
 import { ReplayMemory } from "../state/replay";
-import { Activity, useUpdates } from "../../Activity";
-import { PracticeProvider } from "../../Practice";
+import { Activity } from "../services/Notifications";
+import { useUpdates } from "../services/updates";
+import { PracticeProvider } from "../state/practice";
 import { SelectionWorkspace } from "../selection/Selection";
 import { MatchContext } from "../selection/Context";
 import { AssetReport } from "../selection/Assets";
-import { Context, entries, useSelection } from "../../Explorer";
-import { DeviceAccess, DeviceTerms, DeviceSummary, Device } from "../../Device";
+import { entries, useSelection } from "../selection/state";
+import { DeviceAccess, DeviceTerms } from "../authentication/Grant";
+import { Device } from "../workspace/DeviceEvidence";
 import { Consent } from "../authentication/Consent";
-import { Appearance } from "../design-system/appearance";
 import { Dialog } from "../design-system/controls";
 import {
+  fragment,
   destinations,
   entry,
   order,
@@ -35,18 +29,20 @@ import {
 } from "../navigation/routes";
 import { useHistory, History } from "../workspace/History";
 import type { Session } from "../state/session";
-import type { Video } from "../../Video";
+import type { Video } from "../replay/publisher";
 const Reports = lazy(() =>
-  import("../../Reports").then((m) => ({ default: m.Reports })),
+  import("../workspace/Briefing").then((m) => ({ default: m.Reports })),
 );
 const Views = lazy(() => import("../workspace/Views"));
 
 export default function Participant({
   user,
   header,
+  account,
 }: {
   user: Session;
   header: ReactNode;
+  account: ReactNode;
 }) {
   const nav = useNavigation(),
     { path, area, title } = nav;
@@ -57,7 +53,7 @@ export default function Participant({
   const locked = route === "lab" && !!d.reference;
   nav.locked.current = locked;
   const [panel, show] = useState<"outline" | "settings">();
-  const [wide, expand] = useState(false);
+  const [expanded, expand] = useState<string>();
   const [bookmarks, save] = useState<Record<string, Video[]>>({});
   const [briefing, remember] = useState("");
   const rows = useHistory(panel === "settings" || path === "settings/history");
@@ -79,19 +75,6 @@ export default function Participant({
     coverage?.players === "Available"
   );
   const analysis = entry(full || native, count);
-  const steps: Route[] = [
-    "explorer",
-    "selection/matches",
-    "selection/maps",
-    analysis === "explorer" ? "overview" : analysis,
-    "reports",
-  ];
-  const step =
-    area === "Selection"
-      ? Math.max(0, steps.indexOf(path))
-      : area === "Analysis"
-        ? 3
-        : 4;
   nav.current.current =
     (scope?.id ?? "") + "|" + JSON.stringify(d.query ?? null);
   const identity = nav.current.current;
@@ -103,7 +86,7 @@ export default function Participant({
   const link = (value: Route, text?: string) => (
     <a
       key={value}
-      href={"#" + value}
+      href={"#" + fragment(value)}
       aria-current={
         text === area || (!text && path === value) ? "page" : undefined
       }
@@ -115,33 +98,63 @@ export default function Participant({
       {text ?? destinations[value][1]}
     </a>
   );
-  const arrow = (direction: number) => {
-    const target = steps[step + direction];
-    return (
-      <button
-        disabled={!target}
-        aria-label={
-          (direction === 1 ? "Next" : "Previous") +
-          (target ? " · " + destinations[target][1] : "")
-        }
-        onClick={() => {
-          if (path === target) {
-            nav.focus();
-            return;
-          }
-          location.hash = target;
-        }}
-      >
-        {direction === 1 ? <ChevronRight /> : <ChevronLeft />}
-      </button>
-    );
-  };
+  const outline = (
+    <nav className="ec-tree" aria-label="Workspaces">
+      {order
+        .filter((group) => group !== "Settings")
+        .map((group) => {
+          const target =
+            group === "Selection"
+              ? "explorer"
+              : group === "Analysis"
+                ? analysis === "explorer"
+                  ? "overview"
+                  : analysis
+                : "reports";
+          const children = paths.filter(
+            (p) =>
+              destinations[p][0] === group &&
+              p !== "match" &&
+              (p !== "lab" || !!d.reference),
+          );
+          return (
+            <div key={group}>
+              <div className="ec-tree-line">
+                {link(target, group)}
+                {children.length > 1 && (
+                  <button
+                    aria-label={group + " sections"}
+                    aria-expanded={expanded === group}
+                    onClick={() =>
+                      expand(expanded === group ? undefined : group)
+                    }
+                  >
+                    ⌄
+                  </button>
+                )}
+              </div>
+              {expanded === group && (
+                <div className="ec-tree-items">
+                  {children.map((p) => link(p))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+    </nav>
+  );
+  const scoreboard =
+    count > 0 && (area === "Analysis" || area === "Coach Briefing");
   return (
     <ReplayMemory identity={identity} shared={d.evidence.memory}>
       <PracticeProvider local={user.local && user.purpose === "project"}>
-        <header className="ec-bar">
+        <div className="ec-corner">
           {header}
+          <div className="ec-dock" data-glass="control">
+            {outline}
+          </div>
           <button
+            data-glass="control"
             className="outline-open"
             aria-label="Workspace outline"
             aria-expanded={panel === "outline"}
@@ -149,15 +162,11 @@ export default function Participant({
           >
             <Menu />
           </button>
-          <div className="match-context">
-            {arrow(-1)}
-            <MatchContext
-              selection={selection}
-              locked={!!d.reference && route === "lab"}
-            />
-            {arrow(1)}
-          </div>
+        </div>
+        {scoreboard && <MatchContext selection={selection} locked={locked} />}
+        <div className="ec-tools">
           <button
+            data-glass="control"
             id="history-button"
             aria-label={"Notifications · " + feed.unread + " unread"}
             aria-haspopup="dialog"
@@ -167,49 +176,54 @@ export default function Participant({
             {feed.unread > 0 && feed.unread}
           </button>
           <button
+            data-glass="control"
             aria-label="Settings"
             aria-expanded={panel === "settings"}
             onClick={() => show("settings")}
           >
             <Settings />
           </button>
-        </header>
-        <div className={"surface" + (wide ? " expanded" : "")}>
-          <nav aria-label="Workspaces" className="workflow">
-            {link("explorer", "Selection")}
-            {link(analysis === "explorer" ? "overview" : analysis, "Analysis")}
-            {link("reports", "Coach Briefing")}
-            <button
-              aria-label={wide ? "Restore workspace" : "Expand workspace"}
-              aria-pressed={wide}
-              onClick={() => expand(!wide)}
-            >
-              {wide ? <Minimize /> : <Maximize />}
-            </button>
-          </nav>
+        </div>
+        <div className="surface" data-score={scoreboard}>
           <header className="page-title" key={path}>
-            <h1 ref={nav.heading} tabIndex={-1}>
+            <h1
+              ref={nav.heading}
+              tabIndex={-1}
+              className={
+                area === "Analysis" && scoreboard ? "sr-only" : undefined
+              }
+            >
               {title}
             </h1>
-            {area !== "Settings" && path !== "findings" && link("findings")}
+            {area === "Analysis" && count > 1 && !locked && (
+              <button
+                className="ec-scope"
+                onClick={() =>
+                  selection.edit(
+                    selection.activeMatch?.team ??
+                      scope?.request.teams[0] ??
+                      d.query?.teams[0],
+                  )
+                }
+              >
+                Selection · {count} series
+              </button>
+            )}
           </header>
-          {!route.startsWith("match/") && <Context selection={selection} />}
+
           {locked && (
             <button
               id="exit-what-if"
               onClick={() => {
                 nav.locked.current = false;
                 d.exitRehearsal();
-                location.hash = "match/match-replay";
+                location.hash = "analysis/replay";
               }}
             >
               Exit What-If and return to replay
             </button>
           )}
           {d.evidence.bar}
-          {route !== "explorer" && !route.startsWith("match/") && (
-            <DeviceSummary d={d} />
-          )}
           {route === "explorer" && (
             <div className="directory-status">
               {d.busy === "connect" ? (
@@ -231,7 +245,7 @@ export default function Participant({
           {route === "data" && <DeviceAccess d={d} />}
           {route === "settings" && (
             <>
-              <Appearance />
+              {account}
               <p>Only your appearance preference is saved on this device.</p>
               <nav className="quick">
                 {link("data")}
@@ -267,26 +281,24 @@ export default function Participant({
             route !== "reports" &&
             (route !== "analysis" || !!d.query) &&
             !route.startsWith("settings") && (
-              <Suspense fallback={<p role="status">Opening {title}…</p>}>
-                <Views
-                  route={route}
-                  local={user.local && user.purpose === "project"}
-                  selection={selection}
-                  feed={feed}
-                  bookmarks={bookmarks}
-                  onSave={(id, items) =>
-                    save((old) => ({ ...old, [id]: items }))
-                  }
-                />
-              </Suspense>
+              <div
+                inert={d.busy === "switch" || d.busy === "prepare"}
+                aria-busy={d.busy === "switch"}
+              >
+                <Suspense fallback={<p role="status">Opening {title}…</p>}>
+                  <Views
+                    route={route}
+                    local={user.local && user.purpose === "project"}
+                    selection={selection}
+                    feed={feed}
+                    bookmarks={bookmarks}
+                    onSave={(id, items) =>
+                      save((old) => ({ ...old, [id]: items }))
+                    }
+                  />
+                </Suspense>
+              </div>
             )}
-          {route.startsWith("match/") && (
-            <details>
-              <summary>Selection and coverage</summary>
-              <Context selection={selection} />
-              <DeviceSummary d={d} />
-            </details>
-          )}
           {(route === "reports" || briefing === identity) && (
             <div hidden={route !== "reports"}>
               <Suspense fallback={<p role="status">Opening briefing…</p>}>
@@ -321,26 +333,23 @@ export default function Participant({
             title={panel === "outline" ? "Workspace outline" : "Settings"}
             close={() => show(undefined)}
           >
-            <nav className="ec-outline" aria-label="Destinations">
-              {order
-                .filter((group) =>
-                  panel === "settings"
-                    ? group === "Settings"
-                    : group !== "Settings",
-                )
-                .map((group) => (
-                  <div key={group}>
-                    {group !== "Settings" && <h3>{group}</h3>}
-                    {paths
-                      .filter(
-                        (p) =>
-                          destinations[p][0] === group &&
-                          (p !== "settings/history" || rows.length > 0),
-                      )
-                      .map((p) => link(p))}
-                  </div>
-                ))}
-            </nav>
+            {panel === "outline" ? (
+              outline
+            ) : (
+              <>
+                {account}
+                <nav className="ec-outline" aria-label="Settings sections">
+                  {paths
+                    .filter(
+                      (p) =>
+                        destinations[p][0] === "Settings" &&
+                        p !== "settings" &&
+                        (p !== "settings/history" || rows.length > 0),
+                    )
+                    .map((p) => link(p))}
+                </nav>
+              </>
+            )}
           </Dialog>
         )}
         <Consent device={d} />

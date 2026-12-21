@@ -1,4 +1,5 @@
-import type { Team, Scope } from "../../Explorer";
+import type { Team, Scope } from "../selection/state";
+import { orderedTeams, type Ready } from "../services/preparation";
 import {
   historical,
   sourceId,
@@ -15,7 +16,32 @@ export type GameRow = {
   layoutRevision?: string;
   score?: string;
   names?: string[];
+  participantIds?: string[];
+  scores?: (number | null)[];
 };
+export function resultRow(map: GameRow, seriesNames?: string[]) {
+  const names = map.names ?? seriesNames ?? [];
+  // Versions before the paired projection supplied an ordered score string.
+  const legacy = /^(\d+)\s*–\s*(\d+)$/.exec(map.score ?? "");
+  const scores = map.scores ?? legacy?.slice(1).map(Number);
+  const ids = map.participantIds;
+  const paired =
+    (!ids || (ids.length === 2 && ids.every(Boolean) && ids[0] !== ids[1])) &&
+    names.length === 2 &&
+    names.every(Boolean) &&
+    scores?.length === 2 &&
+    scores.every((n) => n !== null && Number.isSafeInteger(n) && n >= 0);
+  const score = paired ? scores!.join(" – ") : "";
+  const title = map.name?.trim().replace(/^./, (c) => c.toUpperCase());
+  return {
+    names,
+    score,
+    title,
+    label: [title, names.join(score ? " " + score + " " : " vs ")]
+      .filter(Boolean)
+      .join(" · "),
+  };
+}
 export type Row = {
   id: string;
   date: string;
@@ -85,7 +111,7 @@ export function sorted(teams: Team[], search: string) {
   const needle = search.normalize("NFKC").trim().toLowerCase();
   return teams
     .filter((t) =>
-      [t.name, t.source, t.id].some((s) =>
+      [t.name, t.source, t.region ?? "", ...(t.aliases ?? [])].some((s) =>
         s.normalize("NFKC").toLowerCase().includes(needle),
       ),
     )
@@ -103,7 +129,9 @@ export function localRows(d: Directory, id: string): Row[] {
     start: s.date,
     date: new Date(s.date).toISOString().slice(0, 10),
     event: s.event,
-    participants: Object.keys(s.maps[0].sides).map((k) => "device:" + k),
+    participants: (
+      s.maps[0].participantIds ?? Object.keys(s.maps[0].sides)
+    ).map((k) => "device:" + k),
     names:
       s.maps[0].names ??
       Object.keys(s.maps[0].sides).map(
@@ -118,6 +146,8 @@ export function localRows(d: Directory, id: string): Row[] {
       score: m.score,
       patch: m.patch,
       names: m.names,
+      scores: m.scores,
+      participantIds: m.participantIds,
     })),
   }));
 }
@@ -194,9 +224,12 @@ export function query(d: Draft, local: boolean): Query | undefined {
     focus: d.focus,
   };
 }
-export function restored(scope?: Scope, q?: Query) {
+export function restored(scope?: Scope, q?: Query, roles?: Ready["roles"]) {
   const d = blank();
-  const all = [...(scope?.request.teams ?? []), ...(q?.teams ?? [])];
+  const all = orderedTeams(
+    [...(scope?.request.teams ?? []), ...(q?.teams ?? [])],
+    roles,
+  );
   d.opponent = all.at(-1) ?? "";
   d.own = all.length === 2 ? all[0] : "";
   for (const key of all) {

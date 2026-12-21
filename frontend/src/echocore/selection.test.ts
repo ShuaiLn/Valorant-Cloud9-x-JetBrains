@@ -1,15 +1,83 @@
 import { test, expect } from "vitest";
-import { resolve, type Directory } from "../device-scope";
+import {
+  resolve,
+  localBrands,
+  type Directory,
+  type Series,
+} from "../device-scope";
 import {
   blank,
   query,
   fresh,
   sorted,
+  resultRow,
   toggle,
   restored,
   focuses,
 } from "./selection/model";
 import { asset } from "./selection/Assets";
+
+test("public branding needs a unique dated roster and expires without modifying private data", () => {
+  const day = "2026-12-21",
+    now = Date.parse(day),
+    players = ["a", "b", "c", "d", "e"];
+  const game = (id: string) =>
+    ({
+      date: day,
+      maps: [
+        {
+          sides: { [id]: "Red" },
+          participants: players.map((name) => ({
+            teamId: id,
+            team: "Example",
+            name,
+          })),
+        },
+      ],
+    }) as Series;
+  const row = {
+    name: "Example",
+    players,
+    day,
+    until: now + 1,
+    confidence: "verified" as const,
+    aliases: ["Former"],
+    region: "East",
+  };
+  const local = game("one");
+  const before = JSON.stringify(local);
+  expect(localBrands([local], [row], now).one.aliases).toEqual(["Former"]);
+  expect(localBrands([local], [row, row], now)).toEqual({});
+  expect(localBrands([local, game("two")], [row], now)).toEqual({});
+  expect(
+    localBrands([local], [{ ...row, players: players.slice(0, 4) }], now),
+  ).toEqual({});
+  expect(localBrands([local], [{ ...row, day: "2026-12-20" }], now)).toEqual(
+    {},
+  );
+  expect(localBrands([local], [row], now + 1)).toEqual({});
+  expect(JSON.stringify(local)).toBe(before);
+});
+
+test("dated source order survives roster reversal, missing and zero scores", () => {
+  const game = {
+    id: "one",
+    name: "lotus",
+    names: ["Former", "Away"],
+    participantIds: ["9", "1"],
+    scores: [0, 13],
+  };
+  expect(resultRow(game, ["Away", "Current"]).label).toBe(
+    "Lotus · Former 0 – 13 Away",
+  );
+  expect(
+    resultRow({ ...game, scores: [null, 13], score: "10 – 13" }).score,
+  ).toBe("");
+  expect(resultRow({ ...game, participantIds: ["1", "1"] }).score).toBe("");
+  expect(
+    resultRow({ ...game, name: "", scores: undefined, score: "13 – 0" }).label,
+  ).toBe("Former 13 – 0 Away");
+});
 import { selectionRead } from "./services/transport";
 
 const dir: Directory = {
@@ -152,7 +220,28 @@ test("same names stay separate and unavailable branding never crosses a layout o
     until: 10,
   };
   expect(asset(x, [pin], 9).file).toBe(pin);
+  const stored = {
+    ...pin,
+    kind: "team" as const,
+    path: "/api/v1/selection/assets/" + "a".repeat(64) + ".png",
+  };
+  expect(asset(stored, [stored], 9).file).toBe(stored);
+  const restricted = { ...stored, source: "GRID Starter · on device" };
+  expect(asset(restricted, [restricted], 9).file).toBeUndefined();
+  expect(asset(x, [{ ...pin, path: stored.path }], 9).file).toBeUndefined();
   expect(asset(x, [pin], 10).reason).toBe("Expired");
+  expect(asset(x, [{ ...pin, until: NaN }], 9).file).toBeUndefined();
+  expect(asset(x, [{ ...pin, width: 0 }], 9).file).toBeUndefined();
+  expect(
+    asset(x, [{ ...pin, path: "https://untrusted.invalid/test.png" }], 9).file,
+  ).toBeUndefined();
+  expect(
+    asset(
+      { ...x, asOf: "2026-01-01" },
+      [{ ...pin, validFrom: "2026-01-02" }],
+      9,
+    ).file,
+  ).toBeUndefined();
   expect(asset(x, [{ ...pin, authorized: false }], 9).reason).toBe(
     "Permission denied",
   );

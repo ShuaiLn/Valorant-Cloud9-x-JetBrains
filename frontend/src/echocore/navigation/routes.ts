@@ -6,7 +6,7 @@ export const destinations = {
   "selection/maps": ["Selection", "Map Selection"],
   "selection/filters": ["Selection", "Advanced Filters"],
   "selection/focus": ["Selection", "Analysis Focus"],
-  overview: ["Analysis", "Match Overview"],
+  overview: ["Analysis", "Analysis"],
   match: ["Analysis", "Match history"],
   "match/match-replay": ["Analysis", "Interactive Replay"],
   "match/major-events": ["Analysis", "Major Events"],
@@ -42,20 +42,36 @@ export const order: Area[] = [
   "Coach Briefing",
   "Settings",
 ];
-const aliases = new Map<string, Route>([
-  ["selection", "explorer"],
-  ["briefing", "reports"],
-  ["analysis/overview", "overview"],
-  ["analysis/replay", "match/match-replay"],
-  ["settings/jobs", "analysis"],
-  ["settings/data", "data"],
-]);
+const canonical: Partial<Record<Route, string>> = {
+  explorer: "selection",
+  reports: "briefing",
+  data: "settings/data",
+  analysis: "settings/jobs",
+  overview: "analysis/overview",
+  match: "analysis/history",
+  "match/match-replay": "analysis/replay",
+  tactical: "analysis/spatial",
+  "tactical/heatmaps": "analysis/heatmap",
+};
+export function fragment(route: Route) {
+  return (
+    canonical[route] ??
+    (destinations[route][0] === "Analysis"
+      ? "analysis/" + route.split("/").at(-1)
+      : route)
+  );
+}
+const aliases = new Map(paths.map((path) => [fragment(path), path]));
 export function resolveFragment(hash: string): Route {
   const value = hash.replace(/^#/, "");
   return (
     paths.find((r) => r === value) ??
     aliases.get(value) ??
-    (value.startsWith("settings/") ? "settings" : "explorer")
+    (value.startsWith("settings/")
+      ? "settings"
+      : value.startsWith("analysis/")
+        ? "overview"
+        : "explorer")
   );
 }
 export function entry(full: boolean, series: number): Route {
@@ -91,7 +107,11 @@ export function useNavigation() {
     const change = () => {
       const path = resolveFragment(location.hash);
       if (locked.current && path !== "lab") {
-        history.replaceState(history.state, "", location.pathname + "#lab");
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + "#" + fragment("lab"),
+        );
         document.getElementById("exit-what-if")?.focus();
         return;
       }
@@ -100,7 +120,11 @@ export function useNavigation() {
         : ++next;
       known.add(id);
       if (known.size > 64) known.delete(known.values().next().value!);
-      history.replaceState({ ec: id }, "", location.pathname + "#" + path);
+      history.replaceState(
+        { ec: id },
+        "",
+        location.pathname + "#" + fragment(path),
+      );
       move({ id, path });
     };
     change();

@@ -1,0 +1,144 @@
+import { useEffect, useState } from "react";
+import { get } from "../../api";
+import { Dialog } from "../design-system/controls";
+import { Feedback } from "../design-system/Data";
+import { merge, jobStatus, type Notice, type useUpdates } from "./updates";
+import { Manager } from "./Manager";
+import type { Selection } from "../selection/state";
+import { activeJob, mergeJobs, readJob, useAction } from "./activity";
+
+export function Activity({
+  feed,
+  active,
+  selection,
+}: {
+  selection: Selection;
+  feed: ReturnType<typeof useUpdates>;
+  active: boolean;
+}) {
+  const { notes, popup, changed, dismiss, save, set } = feed;
+  const [busy, wait] = useState(false),
+    [error, fail] = useState(""),
+    [selected, select] = useState("");
+  const [older, more] = useState(true);
+  const { opened, markOpen } = feed;
+  const current = activeJob(feed.jobs, selected, selection.scope?.id);
+  const visiblePopup = popup.filter((n) => !active || n.job !== current?.id);
+  useEffect(() => {
+    if (active && current) feed.quiet(current.id);
+  }, [active, current?.id, popup]);
+  const read = useAction(String(opened));
+  async function act(fn: () => Promise<void>) {
+    wait(true);
+    fail("");
+    try {
+      await fn();
+    } catch {
+      fail("Could not update notifications. Try again.");
+    } finally {
+      wait(false);
+    }
+  }
+  function openJob(id: string) {
+    read.start("Opening analysis", async (signal) => {
+      const detail = await readJob(
+        id,
+        signal,
+        feed.jobs.find((j) => j.id === id),
+      );
+      return () => {
+        if (!opened) return;
+        set((old) => mergeJobs(old, [detail]));
+        select(id);
+        location.hash = "settings/jobs";
+        markOpen(false);
+      };
+    });
+  }
+  return (
+    <section
+      className={active ? "activity ec-manager" : "activity idle"}
+      aria-label="Advanced analysis"
+    >
+      {active && <Manager {...{ feed, selection, selected, select }} />}
+      {opened && (
+        <Dialog title="Notifications" close={() => markOpen(false)}>
+          {!notes.length && <Feedback>No notifications yet.</Feedback>}
+          {error && <Feedback error>{error}</Feedback>}
+          {read.status}
+          {notes.map((n) => (
+            <div className="notice-row" key={n.id}>
+              <div>
+                <strong>Analysis · {jobStatus(n.state)}</strong>
+                <p>
+                  {n.seen ? "Read" : "Unread"} ·{" "}
+                  {new Date(n.created)
+                    .toISOString()
+                    .slice(0, 16)
+                    .replace("T", " ")}{" "}
+                  UTC
+                </p>
+              </div>
+              <div className="toggle">
+                <button disabled={busy} onClick={() => openJob(n.job)}>
+                  View job
+                </button>
+                <button
+                  disabled={busy || n.seen}
+                  onClick={() =>
+                    act(async () => {
+                      await get("/notifications/read", undefined, {
+                        ids: [n.id],
+                      });
+                      await changed();
+                    })
+                  }
+                >
+                  {n.seen ? "Read" : "Mark read"}
+                </button>
+              </div>
+            </div>
+          ))}
+          {older && notes.length >= 50 && (
+            <button
+              disabled={busy}
+              onClick={() =>
+                act(async () => {
+                  const page = await get<{
+                    notifications: Notice[];
+                    next: number | null;
+                  }>("/notifications?before=" + notes.at(-1)!.issued);
+                  save((old) =>
+                    merge(old, page.notifications).sort(
+                      (a, b) => b.issued - a.issued,
+                    ),
+                  );
+                  more(page.next !== null);
+                })
+              }
+            >
+              Older notifications
+            </button>
+          )}
+        </Dialog>
+      )}
+      <div role="status" aria-live="polite">
+        {visiblePopup.length > 0 && (
+          <aside className="toast" data-glass="control">
+            <div>
+              {visiblePopup.slice(0, 3).map((n) => (
+                <div key={n.id}>Analysis · {jobStatus(n.state)}</div>
+              ))}
+              {visiblePopup.length > 3 && (
+                <small>
+                  And {visiblePopup.length - 3} more in notification history
+                </small>
+              )}
+            </div>
+            <button onClick={dismiss}>Dismiss</button>
+          </aside>
+        )}
+      </div>
+    </section>
+  );
+}

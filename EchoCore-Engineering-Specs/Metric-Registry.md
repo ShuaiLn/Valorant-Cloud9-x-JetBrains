@@ -1,6 +1,12 @@
-# EchoCore | Analytical metric registry · Revision 3.2
+# EchoCore | Analytical metric registry · Revision 3.3
 
-Revision 3.2 is a compatibility registry. Reuse the producer named in plan §3 for every matching method. A catalog row supplies a definition and a test, never an instruction to implement the method again. A distinct proposed variant is conditional on a documented gap. Apply §1.3 to user projections and §9.2 to the separate Simulation Details view. Private audit fields remain internal.
+## Presentation contract · Revision 3.3
+
+Keep all 46 analytical definitions, method versions, gates and wire null reasons. Use §§1.3–1.4 and 4.2 of the plan for every consumer. Preserve measured zeros and valid denominators. Omit absent fields, scores, controls and empty sections. Internal reasons never become routine placeholder text. Keep material uncertainty adjacent and consolidate relevant limits. Order map participants by the event record and preserve team-score pairs. Team branding never changes analytical joins.
+
+Replay interpolation, decorative relief, automatic approximate registration, clipping, smoothing and hover are display operations only. Test equality of raw support, units, distinct observable rounds, exclusions, rates, links and ranking across styles and modes. No inferred distances, physical paths, floor, occupancy, trade, landing or causality from visual proximity. A progress percentage measures committed work under Endpoint-Matrix.md. It has no analytical interpretation.
+
+Revision 3.3 is a compatibility registry. Reuse the producer named in plan §3 for every matching method. A catalog row supplies a definition and a test, never an instruction to implement the method again. A distinct proposed variant is conditional on a documented gap. Apply §1.3 to user projections and §9.2 to the separate Simulation Details view. Private audit fields remain internal.
 
 **Shared rules inherited by every row**
 
@@ -155,7 +161,8 @@ Define identity as a canonical tuple of rule family and version, subject, compat
 
 **Inputs** — raw cell matrix, connected mask, bandwidth in cell units  
 **Calculation** — Proposed display kernel exp(−d²/(2h²)) within 3h using supported walkable distance. Normalize weights per source cell then accumulate. Preserve raw matrix separately.  
-**Eligibility** — h>0, same floor, verified geometry. Otherwise use permitted raw or approximate view.  
+**Eligibility** — h>0, same floor, verified geometry. Otherwise withhold this measurement and follow the §6.1 artwork priority independently.
+
 **Acceptance** — No mass through walls. Sum preserved. Raw evidence remains unchanged.  
 **Absolute / relative tolerance** — 1e-06 / 1e-08
 

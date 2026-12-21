@@ -1,5 +1,5 @@
 import type { Participant } from "./economy";
-import type { Link } from "./Death";
+import type { Link } from "./echocore/replay/identity";
 import type { Decision } from "./matching";
 type Event = Record<string, any>;
 export type Cast = {

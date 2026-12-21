@@ -1,5 +1,6 @@
 import { Dialog } from "../design-system/controls";
-import { DeviceTerms, type Workspace } from "../../Device";
+import { DeviceTerms } from "./Grant";
+import type { Workspace } from "../services/device";
 export function Consent({ device }: { device: Workspace }) {
   if (!device.prompt) return null;
   return (

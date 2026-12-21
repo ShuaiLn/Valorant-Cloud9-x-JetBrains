@@ -27,9 +27,11 @@ def directory_index():
 def choices(q: DirectoryRequest, owner: Owner = None):
     items = candidates(Selection(teams=[q.team]), q.team)
     if q.limit:
+        from .team_catalog import historical
+
         rows, cursor, revision = page(items, owner, q.team, q.cursor, q.limit)
         return {
-            "matches": [
+            "matches": historical([
                 {
                     **label(row),
                     "maps": maps_for(row),
@@ -39,7 +41,7 @@ def choices(q: DirectoryRequest, owner: Owner = None):
                     else row.get("teamIds", ["vct:" + n for n in row["names"]]),
                 }
                 for row in rows
-            ],
+            ], owner),
             "nextCursor": cursor,
             "revision": revision,
             "players": [],

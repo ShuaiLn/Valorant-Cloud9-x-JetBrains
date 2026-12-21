@@ -1,3 +1,4 @@
+import { Choice } from "./controls";
 import { useEffect, useState } from "react";
 import { terms } from "./content";
 
@@ -32,12 +33,13 @@ export function Appearance() {
     };
   }, []);
   return (
-    <label className="appearance">
+    <div className="appearance">
       {terms.appearance}
-      <select
+      <Choice<Mode>
+        label={terms.appearance}
+        options={{ dark: "Dark", light: "Light", system: "System" }}
         value={mode}
-        onChange={(e) => {
-          const choice = e.currentTarget.value;
+        select={(choice) => {
           if (!valid(choice)) return;
           document.documentElement.dataset.mode = choice;
           window.dispatchEvent(new Event("appearance-changed"));
@@ -47,14 +49,8 @@ export function Appearance() {
             /* Retain the in-memory choice. */
           }
         }}
-      >
-        {modes.map((value) => (
-          <option key={value} value={value}>
-            {value[0].toUpperCase() + value.slice(1)}
-          </option>
-        ))}
-      </select>
-    </label>
+      />
+    </div>
   );
 }
 export function Brand({ size = 32 }: { size?: 32 | 48 | 64 }) {

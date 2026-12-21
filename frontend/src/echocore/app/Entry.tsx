@@ -2,6 +2,7 @@ import { lazy, Suspense, useRef } from "react";
 import { SignIn } from "../authentication/SignIn";
 import { useIdentity } from "../state/session";
 import { reduced } from "../design-system/motion";
+import "./shell.css";
 import { Brand, Appearance } from "../design-system/appearance";
 
 const Participant = lazy(() => import("./Participant"));
@@ -46,11 +47,23 @@ export function Entry() {
     );
   if (!user) return <SignIn auth={auth} origin={origin} />;
   const header = (
+    <div ref={place} className="identity">
+      <Brand />
+    </div>
+  );
+  const account = (
     <>
-      <div ref={place} className="identity">
-        <Brand />
-      </div>
       <Appearance />
+      <label>
+        <input
+          type="checkbox"
+          defaultChecked={document.documentElement.dataset.reduce === "true"}
+          onChange={(e) => {
+            document.documentElement.dataset.reduce = String(e.target.checked);
+          }}
+        />{" "}
+        Reduce motion
+      </label>
       <button className="exit" onClick={auth.logout}>
         Sign out
       </button>
@@ -61,9 +74,9 @@ export function Entry() {
       {auth.message && <p role="alert">{auth.message}</p>}
       <Suspense fallback={<p role="status">Opening EchoCore…</p>}>
         {user.role === "administrator" ? (
-          <Management header={header} />
+          <Management header={header} account={account} />
         ) : (
-          <Participant user={user} header={header} />
+          <Participant user={user} header={header} account={account} />
         )}
       </Suspense>
     </main>

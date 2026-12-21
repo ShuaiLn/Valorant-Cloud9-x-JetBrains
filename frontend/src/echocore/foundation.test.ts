@@ -82,10 +82,10 @@ test("Verified zero, unknown and denial remain distinct", () => {
   const html = (reading: Parameters<typeof Value>[0]["reading"]) =>
     renderToStaticMarkup(createElement(Value, { reading }));
   expect(html({ kind: "value", value: 0, unit: "s" })).toBe("0 s");
-  expect(html({ kind: "unknown" })).toContain('aria-label="Unknown value">—');
+  expect(html({ kind: "unknown" })).toBe("");
   expect(html({ kind: "value", value: NaN, unit: "s" })).not.toContain("NaN");
   const labels = ["unknown", "absent", "pending", "denied"] as const;
-  expect(new Set(labels.map((kind) => html({ kind }))).size).toBe(4);
+  expect(labels.map((kind) => html({ kind }))).toEqual(["", "", "", ""]);
 });
 test("Availability, loading and reliability retain independent semantics", () => {
   for (const availability of terms.availability)

@@ -12,8 +12,9 @@ export function usePin(
     const stage = el.querySelector<HTMLElement>(".ec-plane");
     const column = el.querySelector<HTMLElement>(".ec-columns");
     const pinned = el.querySelector<HTMLElement>(".ec-pinned");
-    const barNode = document.querySelector(".ec-bar");
+    const barNode = document.querySelector(".ec-score");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let lastY = scrollY;
     function measure() {
       raf = 0;
       if (
@@ -26,35 +27,48 @@ export function usePin(
       const bar = barNode?.getBoundingClientRect().bottom ?? 0;
       const top = Math.max(0, bar) + 8;
       const height = innerHeight - top;
-      const fits = !reduce.matches && height >= 800 && el.clientWidth >= 1080;
+      const timeline = el.querySelector<HTMLElement>(".ec-timeline");
+      const overhead = (pinned?.offsetHeight ?? 0) - (stage?.offsetHeight ?? 0);
+      const available = Math.floor(height - overhead - 12);
+      const fits =
+        !!stage &&
+        !!column &&
+        !!timeline &&
+        !reduce.matches &&
+        available >= 320 &&
+        el.clientWidth >= 1040;
       const pin = fits && !held && el.dataset.expanded !== "true";
       el.dataset.fits = String(fits);
-      const available = Math.max(310, height - 390);
-      el.style.setProperty("--fit", available + "px");
-      const offset =
-        column && stage ? (column.clientWidth - stage.clientWidth) / 2 : 0;
-      el.style.setProperty("--center", offset + "px");
       el.dataset.pin = String(pin);
-      const range = height * 0.85;
-      const p = Math.min(
-        1,
-        Math.max(0, (top - el.getBoundingClientRect().top) / range),
+      el.style.setProperty("--fit", Math.max(320, available) + "px");
+      const offset =
+        stage && column ? (column.clientWidth - stage.clientWidth) / 2 : 0;
+      el.style.setProperty("--center", offset + "px");
+      const range = Math.round(
+        Math.min(height, (pinned?.offsetHeight ?? height) * 0.85),
+      );
+      // Sticky belongs to the map section alone. Let the final quarter of travel
+      // move both rows through normal flow without a second axis or a fade.
+      const p = Math.max(
+        0,
+        Math.min(
+          1,
+          (top - el.getBoundingClientRect().top) / Math.max(1, range),
+        ),
       );
       const reveal = (start: number, end: number) =>
-        pin
-          ? Math.max(
-              0,
-              Math.min(1, (p - start) / (end - start), (1 - p) / 0.25),
-            )
-          : 1;
-      el.style.setProperty("--top", top + "px");
-      el.style.setProperty(
-        "--shrink",
-        String(pin ? Math.max(0, (p - 0.75) * 0.4) : 0),
-      );
+        pin ? Math.max(0, Math.min(1, (p - start) / (end - start))) : 1;
+      const bottom = innerHeight - (pinned?.offsetHeight ?? 0) - 8;
+      if (scrollY !== lastY)
+        el.dataset.direction = scrollY < lastY ? "up" : "down";
+      lastY = scrollY;
+      el.style.setProperty("--top", Math.max(top, bottom) + "px");
       el.style.setProperty("--height", (pinned?.offsetHeight ?? 0) + "px");
       el.dataset.cued = String(pin && p < 0.25);
-      el.style.setProperty("--travel", pin ? range + "px" : "0px");
+      el.style.setProperty(
+        "--travel",
+        pin ? Math.round(range * 0.75) + "px" : "0px",
+      );
       el.style.setProperty("--side", String(reveal(0, 0.25)));
       el.style.setProperty("--rail", String(reveal(0.25, 0.45)));
     }
@@ -62,10 +76,18 @@ export function usePin(
       if (!raf) raf = requestAnimationFrame(measure);
     };
     const down = (e: PointerEvent) => {
-      const element = (e.target as Element).closest("input,svg,dialog");
-      if (element) gesture = { element, id: e.pointerId };
+      const element = (e.target as Element).closest(
+        "input,svg,dialog,canvas,button,.ec-rail",
+      );
+      if (element && !gesture) gesture = { element, id: e.pointerId };
     };
-    const release = () => {
+    const release = (event?: Event) => {
+      if (
+        event instanceof PointerEvent &&
+        gesture &&
+        gesture.id !== event.pointerId
+      )
+        return;
       if (gesture?.element.hasPointerCapture(gesture.id))
         gesture.element.releasePointerCapture(gesture.id);
       gesture = undefined;
@@ -80,6 +102,7 @@ export function usePin(
     if (barNode) watch.observe(barNode);
     const overlays = new MutationObserver(schedule);
     overlays.observe(document.body, {
+      childList: true,
       attributes: true,
       attributeFilter: ["open"],
       subtree: true,

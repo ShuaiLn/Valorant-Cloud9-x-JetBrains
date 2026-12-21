@@ -1,13 +1,15 @@
-# EchoCore | Delivery and acceptance · Revision 3.2
+# EchoCore | Delivery and acceptance · Revision 3.3
 
-Follow the rows in order. The numbers after EC are stable package IDs. The sequence follows data and interaction dependencies. Require all earlier stages plus each package’s listed prerequisites. Test a later integration partner when both sides exist. Keep the detailed cards in Delivery-and-Acceptance.md and the same sequence in Delivery-Graph.json. Re-estimate the full reconstruction, migration, cleanup and required service changes from the EC-01 designs and EC-04 audit.
+Follow this execution order and the hard edges and stage barriers in Delivery-Graph.json. Stable EC numbers identify original obligations. The correction gate adds no EC credit. Preserve approved 3.2 records. Review scope, grants and migration evidence at each transition. The detailed package cards and tests in Delivery-and-Acceptance.md apply together with the correction plan.
+
+Implement by dependency batch. Resolve shared work once. Reuse compatible services, datasets, normalized events, analytical calculations, caches, team metadata, tests, benchmarks and recovery evidence. Run lightweight checks on changed behavior during C0–C7. Consolidate evidence by reference. Avoid repeated audits, environment checks, full regressions and duplicate reporting. C8 is the integrated correction review. Later packages verify their changes and EC-12 checks final integration.
 
 | Stage | Functional sequence | Exit condition |
 |---|---|---|
 | 0 | EC-00 | The four development checks pass. Production verification remains separate. |
 | 1 | EC-01 → EC-02 → EC-04 | Approve complete compositions and frontend architecture before feature work. Then verify entry, grants and a typed result. |
 | 2 | EC-03 → EC-06 | Select a real match, inspect an event and return to the same frame. |
-| 3 | EC-07 → EC-05 → EC-08 → EC-09 | Inspect a cell, open a finding, follow evidence and test a single change. |
+| 3 | EC-07 → C0–C8 → EC-05 → EC-08 → EC-09 | Accept corrections before findings. Verify cell, finding, return and one edit. |
 | 4 | EC-10 | Edit the briefing and preview permitted sections. |
 | 5 | EC-11 → EC-12 | Verify management, all responsive layouts, reconstruction, cleanup, recovery and regression. |
 
@@ -20,20 +22,25 @@ Follow the rows in order. The numbers after EC are stable package IDs. The seque
 | 4 | EC-03 | [Team selection and match context](#step-4) | EC-02, EC-04 |
 | 5 | EC-06 | [Replay, timeline and event inspection](#step-5) | EC-03, EC-04 |
 | 6 | EC-07 | [Image-based 2.5D map, heatmap and routes](#step-6) | EC-06 |
-| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04 |
+| Gate | C0–C8 | [Correction plan](EchoCore-Pre-EC-05-Correction-Plan.md) | EC-00, steps 1–6 and owner authorization |
+| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04, EC-07, C8 accepted and owner resumption |
 | 8 | EC-08 | [Finding detail and linked intelligence](#step-8) | EC-05, EC-06 |
-| 9 | EC-09 | [Economy, What-If and similar rounds](#step-9) | EC-06, EC-04 |
+| 9 | EC-09 | [Economy, What-If and similar rounds](#step-9) | EC-06, EC-04, EC-08 |
 | 10 | EC-10 | [Coach Briefing, reports and export](#step-10) | EC-08, EC-09, EC-07 |
-| 11 | EC-11 | [Settings, notifications and administration](#step-11) | EC-02, EC-04 |
+| 11 | EC-11 | [Settings, notifications and administration](#step-11) | EC-02, EC-04, EC-10 |
 | 12 | EC-12 | [Integrated acceptance and recovery](#step-12) | EC-10, EC-11 |
 
 ## Development gate
 
-**EC-00 · REQ-VISION-45-000 · ADR-EC-00 · VERIFY-EC-00 · E2E-EC-00 ·  NOT_RUN**
+**EC-00 · REQ-VISION-45-000 · ADR-EC-00 · VERIFY-EC-00 · E2E-EC-00 · COMPLETED under 3.2**
+
+C0 checks changed inputs and the existing schema 017 recovery point. Preview and Production may continue sharing Supabase. Preserve current access boundaries, roles, data and client behavior. No additional database, project, bucket separation or environment is required. Reuse unchanged configuration evidence.
+
+Once correction implementation is authorized, C2 has standing authorization to create and apply necessary compatible migrations, including 018 and successors as needed, update the shared schema and Storage policies and resources, import metadata and upload licensed logos automatically. Reuse existing tables and buckets first. Shared effects are permitted within that scope. No per-change confirmation. Follow Evidence-and-Storage.md for proportional validation and recovery. This amendment starts no implementation and grants no Git or application release authority.
 
 ### 0.1 Branch strategy
 
-Use `ShuaiLn/Valorant-Cloud9-x-JetBrains`. Production follows `main`. The one development and Preview branch is the **existing** `celeste-eureka`. At the original planning snapshot only local main and origin/main appeared in the local refs inspected. That does not establish remote absence. At authorized execution verify repository identity without exposing remote credentials, inventory tracked, untracked and ignored inputs by safe counts, record local HEAD and preserve the owner's edits in a private byte-verified copy. Fetch the two named remote heads and inspect merge base, left/right counts, changed paths and overlapping edits. If the exact branch cannot be verified, stop here. Never create a substitute remote branch.
+Use `ShuaiLn/Valorant-Cloud9-x-JetBrains`. Production follows `main`. The one development and Preview branch is the **existing** `celeste-eureka`. The current review observed celeste-eureka locally. Retain the following original setup procedure for changed or missing baseline evidence only. At authorized execution verify repository identity without exposing remote credentials, inventory tracked, untracked and ignored inputs by safe counts, record local HEAD and preserve the owner's edits in a private byte-verified copy. Fetch the two named remote heads and inspect merge base, left/right counts, changed paths and overlapping edits. If the exact branch cannot be verified, stop here. Never create a substitute remote branch.
 
 Use an existing local checkout or track the verified remote head in a separate clean worktree under the same branch name. Keep unrelated dirty work untouched. Reconcile both local and remote development tips without rewriting history. Review and integrate the latest main locally by fast-forward where possible, otherwise prepare a local integration for explicit owner review. Never merge automatically or change main. Keep both sides of conflicts until resolved and tested. Preserve these planning inputs byte-for-byte. Check ancestry, diff, working inventory, baseline validator, build, tests and rollback point. Abort an unsafe integration in the isolated worktree and preserve the original tips. No reset, force update or automatic discard.
 
@@ -41,13 +48,13 @@ Use an existing local checkout or track the verified remote head in a separate c
 
 The owner identifies `main` as the Production branch of the existing Vercel Git integration. Verify this binding **read-only**. Inspect the linked project and repository, branch, build root, ignore rules, deployment eligibility, automatic routing, protection, aliases and recoverable predecessor. Record a redacted snapshot. Preserve Production configuration, credentials and deployment identity. Report a mismatch to the owner. Never change Production, create a project, buy a domain or reroute shared infrastructure for a test.
 
-Verify that `celeste-eureka` builds in Preview and that its persistent protected URL resolves to the latest successful build for that branch. Record the sanitized alias and matched deployment and commit. Failed or unrelated builds must leave the last working alias intact. Limit any separately authorized correction to Preview.
+For separately authorized hosted checks use the protected alias https://valorant-cloud9-x-jet-brains-git-celeste-eureka-ning17.vercel.app/. Verify that `celeste-eureka` builds in Preview and that its persistent protected URL resolves to the latest successful build for that branch. Record the sanitized alias and matched deployment and commit. Failed or unrelated builds must leave the last working alias intact. Limit any separately authorized correction to Preview.
 
-Check variable **presence and scope only**, Preview origin, callback allowlist where used, API base, session and origin isolation, dispatch route, deployment protection and database separation. Use synthetic fixtures in Preview or an isolated harness to prove denials across environments for reads and writes. Never send a test write to Production. Verify that server-only settings stay out of frontend artifacts. Never print values or inspect secrets. Preserve the working setup if a correction needs a separate grant.
+Check variable **presence and scope only**, Preview origin, callback allowlist where used, API base, session and origin isolation, dispatch route, deployment protection and existing database access controls. Reuse matching denial evidence. Test changed permissions with scoped synthetic reads and rollback-only fixtures. Never send a test write to Production. Verify that server-only settings stay out of frontend artifacts. Never print values or inspect secrets. Preserve the working setup if a correction needs a separate grant.
 
 ### 0.3 Implementation and push restrictions
 
-After Phase 0 passes, perform all implementation phases locally on celeste-eureka. Carry out in-scope local implementation, testing and authorized configuration autonomously. **Never execute `git push` to any branch.** Never create remote commits, merge a pull request, promote a deployment to Production, change remote history or perform a release. Only the repository owner pushes to `celeste-eureka` and creates and merges its release PR into `main`. Automation must never push, merge, promote or manually deploy. The existing Vercel Git integration handles deployments triggered by those owner actions. At each phase boundary report local changes, evidence, failed or blocked checks, rollback point and readiness for a manual owner push.
+After owner authorization for the applicable work, implement locally on celeste-eureka. EC-00 alone grants no authority. Carry out in-scope local implementation, testing and authorized configuration autonomously. **Never execute `git push` to any branch.** Never create remote commits, merge a pull request, promote a deployment to Production, change remote history or perform a release. Only the repository owner pushes to `celeste-eureka` and creates and merges its release PR into `main`. Automation must never push, merge, promote or manually deploy. The existing Vercel Git integration handles deployments triggered by those owner actions. At each phase boundary report local changes, evidence, failed or blocked checks, rollback point and readiness for a manual owner push.
 
 ### 0.4 Development and Preview exit gate
 
@@ -57,7 +64,7 @@ EC-00 covers development and Preview readiness. Record each required check as PA
 |---|---|
 | DEV | Verified repository, preserved work and branch tips, clean isolated `celeste-eureka` worktree, baseline validation, build, tests and local rollback point |
 | CONFIG | Read-only confirmation of the existing Production binding to `main` and the expected Git integration, with protected Preview routing reviewed |
-| ISOLATION | Scoped environment variables, origin and session guards, isolated database and successful denial tests from §0.2 |
+| ISOLATION | Scoped variables, origin and session guards and existing logical access denials under §0.2. Shared infrastructure is permitted. |
 | PREVIEW | Owner push to `celeste-eureka` triggers a successful automatic Preview build. Match the project, branch SHA, environment and persistent protected URL. Test login, one permitted read and one denied action. Verify Production identity is unchanged. |
 
 Accept prior Preview evidence only if the checked commit, project, routing, protections and relevant configuration still match. A settings screenshot alone cannot establish a successful Preview. If Preview evidence is missing, record the specific owner action needed. On failure retain the last good protected alias and restore only affected authorized non-production configuration. Record dependency proof, sanitized configuration diff and owner handoff. Estimate 1–2 engineering days excluding owner actions and external waits.
@@ -72,7 +79,7 @@ After the actual owner-authorized release, record a separate **VERIFY-RELEASE** 
 
 ## Mandatory reconstruction gates
 
-**Reuse prevents duplicate development. The full Revision 3.2 specification determines the required depth of every feature.**
+**Reuse prevents duplicate development. The full Revision 3.3 specification determines the required depth of every feature.**
 
 Define the complete user outcome and acceptance criteria before evaluating existing code. Reuse each validated part that meets those criteria. When a capability covers only part of the requirement, keep the valid parts and implement the rest, including new analytical methods, data models, processing, services, rendering and interactions as needed. The current API, data shape, screen or test suite sets no ceiling on the new experience. Never simplify a workflow, reduce analytical granularity, omit evidence or drop interactions to fit an existing implementation.
 
@@ -82,24 +89,46 @@ For EC-01 through EC-12, verify preserved behavior and the complete new outcome 
 
 EC-01 must pass before feature implementation. Attach a composition and state inventory for all workspaces, an architecture decision, responsive flows and a design system. For each later package attach before-and-after capability mappings, protected rollback evidence, functional comparisons and visual review. Apply the removal check only after successful integration and validation. Remove obsolete code, check references and rerun affected consumers. EC-12 requires all twelve records and all §12.6 decisions.
 
-**Responsive behavior is mandatory.** The four desktop and laptop pairs above retain the complete workflow matrix. Also compose and implement tablet and mobile layouts for every workspace. Test at least one representative tablet and one mobile viewport, recording the exact CSS dimensions, input method and orientation. For each, check both orientations, keyboard and touch equivalents, primary and secondary actions, contextual transitions and the states in strategy §2. Additional resolution-specific optimization can follow later.
+**Responsive behavior is mandatory.** Support the complete workflow at all four desktop and laptop sizes, plus tablet and mobile in both orientations. Cover layout, input, reflow and state continuity using representative browser journeys and automated checks under §12.3. Record dimensions, orientation and input used. Distribute interactions across the sample.
 
 | Layout | Composition and interaction |
 |---|---|
 | Tablet | Collapse navigation to an accessible outline. Stack the inspector below the map when the side column cannot fit. Keep the event rail and active time aligned, and compare charts on common axes. |
-| Mobile | Use one reading column, a compact match context and an in-flow inspector. Offer explicit controls instead of hover-only actions. Keep the map, timeline and branch independently operable. Stack comparisons, preserve table alternatives and offer keyboard reordering in the briefing. |
+| Mobile | Full-width map, compact centered matchup, accessible navigation and inspector sheets, horizontally navigable timeline, one reading column, tap alternatives, direct transitions and stacked comparisons, table alternatives and keyboard briefing reorder. Preserve essential actions and state across both orientations. |
 
-Use the wide layout measurements below only where both columns fit. At smaller sizes release pinning when needed, keep the active selector within its section, and preserve selection, frame, draft, focus and scroll context on rotation. No inaccessible action, unintended page-wide horizontal scrolling, hidden evidence or touch-only dependency may pass. Local numeric table scrolling and deliberate pan or zoom stay available.
+Use the wide layout measurements in plan §1.1 only where both columns fit. At smaller sizes release pinning when needed, keep the active selector within its section, and preserve selection, frame, draft, focus and scroll context on rotation. No inaccessible action, unintended page-wide horizontal scrolling, hidden evidence or touch-only dependency may pass. Local numeric table scrolling and deliberate pan or zoom stay available.
+
+## Mandatory pre-EC-05 gate
+
+Apply the [correction cards and E2E matrix](EchoCore-Pre-EC-05-Correction-Plan.md) and [identity release protocol](Evidence-and-Storage.md) as binding acceptance criteria. EC-00 and EC-01, 02, 04, 03, 06 and 07 retain historical acceptance only. Each C task needs its listed predecessors, renewed checks and a dated decision. Require C8 before EC-05. No package credit or release permission from this gate.
+
+| Task | Outcome | Direct dependency | Required evidence |
+|---|---|---|---|
+| C0 | Baseline and change control | Owner approval and EC-00 through EC-07 in execution order | E2E-C0 |
+| C1 | Composition, independent frontend and interaction primitives | C0 | E2E-C1 |
+| C2 | Dated identity, licensed assets and synchronization | C0 | E2E-C2 |
+| C3 | Selected-scope preparation and atomic state | C0 | E2E-C3 |
+| C4 | Automatic registration display and shared camera | C1, C3 | E2E-C4 |
+| C5 | Shell, selection and match switching | C1, C2, C3 | E2E-C5 |
+| C6 | Unified map, replay and timeline | C4, C5 | E2E-C6 |
+| C7 | Contextual spatial and heat inspection | C4, C5 | E2E-C7 |
+| C8 | Integrated correction acceptance and recovery | C6, C7 | E2E-C8 |
+
+### Correction acceptance scope
+
+During C0–C7 share inputs and evidence across compatible tasks and run focused checks. At C8 combine visual, replay, map, responsive, metadata, integrity, security and recovery checks in one integrated review. Use §§12.3–12.5 for representative coverage and performance evidence. Neither separate Supabase infrastructure nor extra physical devices are prerequisites. Preserve actual authorization denials and record limitations. No correction execution starts under this planning amendment.
 
 ## Package cards
 
-Use positive, negative, partial, denied and recovery cases for each affected surface. Reuse existing checks against matching inputs. Each step number points to the corresponding plan chapter. Browser paths are relative to `frontend/src` unless qualified.
+Use positive, negative, partial, denied and recovery cases for each affected surface. Reuse existing checks against matching inputs. Each step number points to the corresponding plan chapter. Browser paths are relative to `frontend/src` unless qualified. Listed legacy files identify functionality to migrate, never reusable presentation.
 
 <a id="step-0"></a>
 
 ### 0. Development and Preview readiness · EC-00
 
 **Stage 0** · REQ-VISION-45-000 · ADR-EC-00 · VERIFY-EC-00 · E2E-EC-00
+
+**Revision 3.3** · Reuse shared Supabase and existing roles. Check changed inputs and recovery without additional environment prerequisites. Require C0, C2, C8.
 
 - **Dependencies** — None. Integration with Owner-controlled Preview push or current matching Preview evidence.
 - **Files** — Git worktree and linked Vercel project
@@ -113,6 +142,8 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 ### 1. Workspace compositions, design system and frontend architecture · EC-01
 
 **Stage 1** · REQ-VISION-45-001 · ADR-EC-01 · VERIFY-EC-01 · E2E-EC-01
+
+**Revision 3.3** · Approve centered responsive compositions, glass interactions, popup stack, motion, capability projection and independent presentation graph. Require C1, C8.
 
 - **Dependencies** — EC-00. Integration with EC-02 session fixtures.
 - **Files** — theme.css, index.html, Access.tsx, Chart.tsx, echocore/design-system
@@ -131,14 +162,16 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 | Reuse or extend | Use the existing bootstrap behavior and asset checks. Derive semantic tokens from §1 and the new compositions. |
 | New frontend | Define shell boundaries, route ownership, state lifetimes, render layers, type scale, responsive rules and interaction primitives. |
 | Migration and regression | Map every surface in strategy §3 to a composition. Trace entry, recovery and return. Check appearance with invalid or blocked storage. |
-| Visual and interaction acceptance | Cover every workspace and state in strategy §2 across all device classes. Require zero unmapped surfaces or unresolved transitions before component work. |
-| Removal after validation | Keep legacy styles until the last consuming workspace passes migration. Remove unused rules only after checking both themes and first paint. |
+| Visual and interaction acceptance | Map every workspace and state to the supported device classes before component work. Require zero unresolved compositions or transitions. Use representative browser and automated checks under §12.3. |
+| Removal after validation | Keep legacy CSS outside the active import graph. Remove superseded rules after consumer migration, theme, first paint and restore checks. |
 
 <a id="step-2"></a>
 
 ### 2. Sign-in, permissions and navigation · EC-02
 
 **Stage 1** · REQ-VISION-45-002 · ADR-EC-02 · VERIFY-EC-02 · E2E-EC-02
+
+**Revision 3.3** · Use floating controls and progressive Outline. Preserve isolated consent, Settings, notifications, sign-out and management. Require C1, C5, C8.
 
 - **Dependencies** — EC-01. Integration with EC-11 management controls.
 - **Files** — main.tsx, Access.tsx, Shell.tsx, Activity.tsx, api.ts, Device.tsx, echocore/app, echocore/state
@@ -166,22 +199,24 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 1** · REQ-VISION-45-004 · ADR-EC-04 · VERIFY-EC-04 · E2E-EC-04
 
+**Revision 3.3** · Integrate automatic readiness, authorized identity catalog, device joins, licensed asset resolution and atomic evidence return. Once correction implementation is authorized, automatically apply necessary compatible shared database and Storage changes, imports and licensed uploads. Keep existing clients and records intact. Require C2, C3, C5, C6, C8.
+
 - **Dependencies** — EC-02. Integration with Authenticated session and an existing authorized scope fixture.
 - **Files** — api.ts, device-worker.ts, echocore/services, echocore/navigation
 - **Interface** — Create new progress, recovery and evidence navigation views. Bind typed API and Worker responses, cancellation, revision checks and Return independently of old screens.
 - **Reuse and gaps** — Inventory handlers, tests, grants and missing capabilities. Reuse jobs, updates, scopes and schema 017. Deliver any required service, Worker or model extension through its authorized change path.
-- **Exit check** — Compare retained readers with existing results. Exercise denial, expiry, stale replies, exact return and job recovery. Rehearse migration only if an approved change requires one.
+- **Exit check** — Compare retained readers with existing results. Exercise denial, expiry, stale replies, exact return and job recovery. Validate changed catalog objects, policies and prior readers with the C2 journal.
 - **Recovery** — Disable the affected adapter, fence unfinished writes and retain compatible readers and authorized committed results.
 
 #### Reconstruction record · REQ-VISION-45-349 · E2E-EC-04-R
 
 | Required field | EC-04 commitment |
 |---|---|
-| New composition | Keep the active workspace visible during an authorized read. Place progress, retry and cancellation at the action that initiated it. |
+| New composition | Keep current content during reads. Start Analysis uses only measured progress and percentage in normal operation. Keep recovery and cancellation accessible through Analysis Manager. |
 | Presentation to replace | Page-specific loading overlays, job widgets, error panels and duplicated return state. |
 | Validated functionality | Session isolation, scope revisions, job checkpoints, cancellation, retry, expiry and committed results. |
 | Reuse or extend | Reuse API clients, device messages, updates and jobs. Extend missing view contracts without duplicating workers or polling. |
-| New frontend | Build typed view adapters, a shared activity controller, evidence navigation, a return stack and accessible status announcements. |
+| New frontend | Share typed preparation, metadata and asset adapters, one activity feed, evidence history and accessible announcements. |
 | Migration and regression | Replay out-of-order responses, expiry, partial completion and interruption. Compare committed results, permissions and return anchors. |
 | Visual and interaction acceptance | Announce each transition once. A stale completion must never replace the visible selection or steal focus. |
 | Removal after validation | Remove local job widgets only after all consumers use the shared controller and interrupted work resumes from the same checkpoint. |
@@ -191,6 +226,8 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 ### 4. Team selection and match context · EC-03
 
 **Stage 2** · REQ-VISION-45-003 · ADR-EC-03 · VERIFY-EC-03 · E2E-EC-03
+
+**Revision 3.3** · Use regional dialogs, dated identities, common result rows, integrated scoreboard selection and a single preparation action. Require C2, C3, C5, C8.
 
 - **Dependencies** — EC-02, EC-04. Integration with EC-06 replay and EC-08 destinations.
 - **Files** — Explorer.tsx, device-scope.ts, device-index.ts, echocore/selection
@@ -203,7 +240,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 | Required field | EC-03 commitment |
 |---|---|
-| New composition | Pair team targets with a searchable directory, match list, map choices and one filter dialog. Keep the selected relationship visible. |
+| New composition | Pair team targets with regional search, graded asset fallbacks, glass match filters and one analysis action. Express relationships through team tabs and a direct encounter action. |
 | Presentation to replace | Explorer forms, old filter arrangement, match tiles and context header. |
 | Validated functionality | Team Explorer selection ownership, Latest Actual, frozen cohorts, roster filters and separate encounter histories. |
 | Reuse or extend | Use scopes and directory producers. Deliver complete preview, paging and membership behavior across supported selection modes. |
@@ -218,9 +255,11 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 2** · REQ-VISION-45-006 · ADR-EC-06 · VERIFY-EC-06 · E2E-EC-06
 
+**Revision 3.3** · Enter Analysis map-first. Verify smooth supported movement, one clock, concise selectors, downward flow and upward section stickiness. Require C3, C4, C5, C6, C7, C8.
+
 - **Dependencies** — EC-03, EC-04. Integration with EC-07 overlays and EC-08 detail links.
 - **Files** — Replay.tsx, ReplayBoard.tsx, Video.tsx, Death.tsx, moments.ts, echocore/replay
-- **Interface** — Construct a new replay stage, scoreboard, controls, event rail, player selection, trade drawer and verified video transitions around one paused frame.
+- **Interface** — Deliver a single Analysis workspace, integrated scoreboard, tactical stage, playback controls, event rail, inspection, trade drawer and verified video transitions around one paused frame.
 - **Reuse and gaps** — Use observations, tracks, deaths, video and Worker open/view. Group existing events for display. Extend event projections and navigation to preserve every supported evidence link.
 - **Exit check** — Test 4999/5000/5001 ms trades, simultaneous events, death, revival and gap on fixtures plus authorized real kill and response. Verify three-series switching, short-screen grouping and no scroll seeks. Keep video unlinked without publisher evidence.
 - **Recovery** — Revert to original window reader. Retain a paused authorized frame and clear stale clocks.
@@ -229,7 +268,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 | Required field | EC-06 commitment |
 |---|---|
-| New composition | Center the map with a contextual panel, full-width timeline, aligned event lanes, inspection dialog and one trade drawer. |
+| New composition | Lead Analysis with one map, contextual panel and in-flow timeline, aligned event lanes, inspection dialog and one trade drawer. |
 | Presentation to replace | ReplayBoard layout, old playback controls, event list, death modal and video page composition. |
 | Validated functionality | Window paging, source clock, player states, trade rules, linked event snapshots and publisher offsets. |
 | Reuse or extend | Use the existing replay, death and VOD producers. Extend missing event bindings without guessing offsets. |
@@ -244,25 +283,27 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 3** · REQ-VISION-45-007 · ADR-EC-07 · VERIFY-EC-07 · E2E-EC-07
 
+**Revision 3.3** · Apply the five §6.1 display states across map consumers. Preserve reference artwork without unsupported overlays, tilted relief, picking and right-panel controls. Require C4, C6, C7, C8.
+
 - **Dependencies** — EC-06. Integration with EC-05 spatial detector inputs.
 - **Files** — spatial.ts, heat-plane.ts, Heatmap.tsx, ReplayBoard.tsx, device-tactics.ts, echocore/spatial
-- **Interface** — Build restrained image relief, shared camera and inverse hit testing. Open a flat cell branch with frequency, actors, timing and replay links.
+- **Interface** — Deliver automatic historical projection, unmistakably tilted image relief, a shared camera, inverse hit testing and a contextual cell branch.
 - **Reuse and gaps** — Use validated calibration, movement.density, heat-plane.ts and device-tactics.ts results. Extract any required cell semantics from Heatmap.tsx independently of its presentation. Supply missing distinct-round frequency when supported. Geometry remains optional.
-- **Exit check** — Compare players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch, estimated mode and renderer loss.
-- **Recovery** — Drop decorative depth first. Retain the permitted 2D basis, raw XY or the non-spatial view with its selection.
+- **Exit check** — Exercise all five §6.1 states, including reference art without hits, sparse ticks and recovery from depth loss. Compare projected players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch and estimated mode.
+- **Recovery** — Drop depth first. Preserve authorized artwork in 2D, suppress unsupported placement and retain selection. Raw XY requires genuine absence of renderable art and supported coordinates.
 
 #### Reconstruction record · REQ-VISION-45-352 · E2E-EC-07-R
 
 | Required field | EC-07 commitment |
 |---|---|
-| New composition | Place image relief beneath a shared data plane, with aligned comparison views, a flat legend and a pinned cell branch. |
+| New composition | Use a visibly tilted fitted image with raised sides beneath one projected data plane. Share the right panel, aligned comparisons, flat legends and pinned cell evidence. |
 | Presentation to replace | Heatmap canvas composition, map toolbar, marker presentation and detached spatial panels. |
 | Validated functionality | Source coordinates, life gaps, grid values, independent denominators, calibrated transforms and art permissions. |
 | Reuse or extend | Extract compatible heat-plane and device calculations. Add a supported distinct-round aggregate only where missing. |
 | New frontend | Build layered rendering, camera and inverse picking, comparison controls, cell branch and equivalent evidence table. |
 | Migration and regression | Compare raw cells, actors, shares, duration, frequencies and replay anchors before and after mode changes, zoom and renderer loss. |
-| Visual and interaction acceptance | Require identical values and selection within one CSS pixel of projected anchors. No glass, covered marker or selectable halo without evidence. |
-| Removal after validation | Remove obsolete drawing layers after all map consumers pass picking and 2D recovery. Keep approved art checks and raw-coordinate fallback. |
+| Visual and interaction acceptance | Verify all five display states, recognizable relief, glass controls and flat data. Require unchanged values and ≤1 CSS px error on projected anchors. No covered marker, unsupported hit or selectable halo. |
+| Removal after validation | Retire obsolete drawing layers after picking, reference-only display and 2D recovery pass. Retain asset authorization checks. |
 
 <a id="step-7"></a>
 
@@ -270,7 +311,9 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 3** · REQ-VISION-45-005 · ADR-EC-05 · VERIFY-EC-05 · E2E-EC-05
 
-- **Dependencies** — EC-03, EC-04. Integration with EC-07 spatial evidence when available.
+**Revision 3.3** · After C8 and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut. Inherit C8.
+
+- **Dependencies** — EC-03, EC-04, EC-07, C8 and owner resumption. Integration with Eligible spatial evidence only where supported.
 - **Files** — scouting.ts, deaths.ts, matching.ts, device-worker.ts, echocore/findings
 - **Interface** — Build a new findings list from validated observations. Show only finding text and reference score. Keep every supported family reachable.
 - **Reuse and gaps** — Use historical classifiers and eligible rates. Add the missing cross-family merge and reference-v2 ordering once per permitted runtime. Cache contributions independently of focus.
@@ -287,7 +330,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 | Reuse or extend | Merge validated outputs across families. Add reference-v2 ordering only in the authorized analytical runtime. |
 | New frontend | Build a list controller, stable row links, reference score column and focus-aware ordering state. |
 | Migration and regression | Compare repeat orders, missing dimensions, single events, ties and rich samples. Retain unscored observations and verify no re-extraction on focus change. |
-| Visual and interaction acceptance | Each row contains exactly one sentence and one score or dash. Hover and focus open no detail. View all exposes every eligible family. |
+| Visual and interaction acceptance | Each row contains exactly one sentence and a score only when eligible. Hover and focus open no detail. View all exposes every eligible family. |
 | Removal after validation | Retire summary components after all families and score states are reachable and detail links pass integration. Retain detector versions and legacy readers. |
 
 <a id="step-8"></a>
@@ -295,6 +338,8 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 ### 8. Finding detail and linked intelligence · EC-08
 
 **Stage 3** · REQ-VISION-45-008 · ADR-EC-08 · VERIFY-EC-08 · E2E-EC-08
+
+**Revision 3.3** · Use scoped detail returns, common identities, glass controls, flat charts and section-bound navigation. Inherit C8.
 
 - **Dependencies** — EC-05, EC-06. Integration with EC-07 map overlays, EC-09 basket links.
 - **Files** — Dashboard.tsx, ScoutingRoom.tsx, Profiles.tsx, Lifecycle.tsx, Chart.tsx, echocore/intelligence
@@ -307,7 +352,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 | Required field | EC-08 commitment |
 |---|---|
-| New composition | Use a dedicated detail page leading into a player strip, local sticky selector, linked charts, tables and evidence branches. |
+| New composition | Use a contextual detail view leading into a player strip, local sticky selector, linked charts, tables and evidence branches. |
 | Presentation to replace | Dashboard grids, profile cards, old chart wrappers, intelligence tabs and inline finding expansion. |
 | Validated functionality | Team, opponent, player, lineup, utility, Operator and Spike measures, historical comparisons and evidence bindings. |
 | Reuse or extend | Use validated dashboard and profile results, ECharts and source links. Extend missing associations within permission. |
@@ -322,7 +367,9 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 3** · REQ-VISION-45-009 · ADR-EC-09 · VERIFY-EC-09 · E2E-EC-09
 
-- **Dependencies** — EC-06, EC-04. Integration with EC-07 verified edits, EC-08 linked economy.
+**Revision 3.3** · Share the paused map, replace contextual controls, isolate one edit, suppress the timeline and preserve historical identity. Inherit C8.
+
+- **Dependencies** — EC-06, EC-04, EC-08. Integration with EC-07 verified edits where supported.
 - **Files** — Lab.tsx, PracticePanel.tsx, RoundEconomy.tsx, economy.ts, purchases.ts, phase7.ts, echocore/simulation
 - **Interface** — Build a new economy inspector, comparison and contextual editor around validated prices, baskets, retrieval and timing. Replace standalone management with one transient edit, manual unknowns, explicit run, reset and exit. Use the seven controls in §9.2. Nest Economy Simulation under Scenario Comparison. Place Utility Coordination third and link to Settings → Simulation Details.
 - **Reuse and gaps** — Use tactics.search, lab, simulation, purchases.ts and authorized device results. Extend baseline handling, basket analysis and historical retrieval to support the complete edit and comparison workflow. Preserve budget and model restrictions.
@@ -348,6 +395,8 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 4** · REQ-VISION-45-010 · ADR-EC-10 · VERIFY-EC-10 · E2E-EC-10
 
+**Revision 3.3** · Use licensed dated identity, glass editing tools and flat printable content with eligible references only. Inherit C8.
+
 - **Dependencies** — EC-08, EC-09, EC-07. Integration with EC-11 user controls.
 - **Files** — Reports.tsx, echocore/briefing, echocore/workspace
 - **Interface** — Compose a new flat document editor and reporting surfaces with reference rows, explicit detail links, outline, notes, bookmarks and approved preview actions.
@@ -365,7 +414,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 | Reuse or extend | Reuse assembly, printing and permission checks. Extend ordered projections only if needed. |
 | New frontend | Build the document editor, session draft controller, outline, accessible reorder controls, flat AI report and print review. |
 | Migration and regression | Compare ordering, manual edits, tombstones, duplicate prevention, print parity, expiry and revoked downloads. |
-| Visual and interaction acceptance | Preserve focus and reading order across reorder and detail return. No glass on reports or briefing. No private content in print. |
+| Visual and interaction acceptance | Preserve focus and reading order across reorder and detail return. Flat report and briefing content with glass editing controls. No private content in print. |
 | Removal after validation | Retire old report views only after eligible HTML and PDF paths and all denial cases pass. Keep historical report and receipt readers. |
 
 <a id="step-11"></a>
@@ -374,7 +423,9 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 5** · REQ-VISION-45-011 · ADR-EC-11 · VERIFY-EC-11 · E2E-EC-11
 
-- **Dependencies** — EC-02, EC-04. Integration with EC-10 export controls.
+**Revision 3.3** · Extend floating panels and Settings. Preserve roles, confirmation, appearance, motion, session isolation and activity history. Inherit C8.
+
+- **Dependencies** — EC-02, EC-04, EC-10. Integration with EC-10 export controls.
 - **Files** — Access.tsx, AISettings.tsx, Resources.tsx, Activity.tsx, DataCenter.tsx, echocore/administration
 - **Interface** — Design independent administration and participant views using the existing authorized feed. Rebuild settings, scoped deletion, source notices, job recovery, toast history and the content allowlist. Include initial role and text guards in EC-02 and EC-04. Integrate Simulation Details and a separate read-only Administrator Diagnostics view for model internals, logs, performance and validation records.
 - **Reuse and gaps** — Use auth, resources, updates and AI settings with existing grants and holds. Project only permitted redacted management summaries. Recheck permissions on cached reads.
@@ -400,9 +451,11 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 5** · REQ-VISION-45-012 · ADR-EC-12 · VERIFY-EC-12 · E2E-EC-12
 
+**Revision 3.3** · Verify final integration using compatible C8 evidence and targeted checks of changed paths. Require rendered quality, recovery and closure of all package records. Inherit C8.
+
 - **Dependencies** — EC-10, EC-11. Integration with Owner-triggered Preview evidence.
 - **Files** — frontend/e2e, frontend/src/*.test.ts, tests, scripts/package.py, .vercelignore, frontend/vite.config.ts
-- **Interface** — Inspect the complete reconstructed application against EC-01. Verify all twelve migration records, every workspace and fallback, all device classes and the removal of obsolete presentation.
+- **Interface** — Reconcile C8 and all twelve package records. Verify the final integrated build, reusing compatible evidence and covering changed paths, new features, permissions and recovery. EC-12 cannot absorb unresolved correction work.
 - **Reuse and gaps** — Compare the retained API, Worker and any approved additions. Check schema 017 readers, jobs, budgets, eviction and numerical parity on compatible inputs.
 - **Exit check** — Pass every §12.6 reconstruction dimension, applicable §12 budgets, permitted journeys, rollback and denials. Keep Preview and owner release evidence separate.
 - **Recovery** — Restore the previous approved frontend and compatible readers. Recheck grants, surviving jobs, appearance and access. Leave release blocked on any required gap.
@@ -411,7 +464,7 @@ The EC-12 record follows in the integrated acceptance chapter.
 
 ## 12. Integrated acceptance and recovery · EC-12
 
-**Build** — Inspect the complete reconstructed application against EC-01. Verify all twelve migration records, every workspace and fallback, all device classes and the removal of obsolete presentation.
+**Build** — Reconcile C8 and all twelve package records. Verify the final integrated build, reusing compatible evidence and covering changed paths, new features, permissions and recovery. EC-12 cannot absorb unresolved correction work.
 
 **Reuse** — Compare the retained API, Worker and any approved additions. Check schema 017 readers, jobs, budgets, eviction and numerical parity on compatible inputs.
 
@@ -446,7 +499,7 @@ Include the twelve E2E-EC-xx-R migration and interaction checks from the package
 | E2E-EC-09-B | Uniform window 3–10 s with deadline 7 s. Then run a synthetic paired fixture with 100 completed pairs, 60 baseline successes and 80 edited successes. | Uniform shows 57.1% with its assumption and no draws or interval. Paired shows 60% → 80%, +20 pp. Details show 100 simulations, baseline 50.2–69.1% and edited 71.1–86.7% at 95% Wilson confidence. No win claim. |
 | E2E-EC-09-C | Remove baseline bounds, invalidate charges, change the edit, cancel and deliver a late result. | No invented interval, stale count or incompatible comparison. Preserve inputs for a valid retry. |
 | E2E-EC-11-A | Open all four diagnostics areas as an authorized administrator. Then try navigation, direct retrieval and cached reads as Participant and after revocation. | Only authorized redacted summaries render. Denied requests return no content from those records. No leakage through DOM, assistive text, logs, exports or notifications. |
-| E2E-EC-12-A | Exercise map, tables, radar, heatmap, AI report and briefing at every target size and theme. Inspect inherited backgrounds, overlays and focused controls. | No glass in the six flat areas, no lost data, clipping or inaccessible actions. |
+| E2E-EC-12-A | Inspect the map, tables, radar, heatmap, AI report and briefing in real browsers across representative layouts and themes. Open associated controls and overlays. | All six content surfaces stay flat. Interactive layers show recognizable frost or justified accessible fallback. No lost data, clipping or inaccessible actions. |
 | VERIFY-RELEASE | Inspect only after the owner's actual merge. | Match the resulting main SHA, environment, live domain and protection. Record failed checks and owner recovery separately from EC-00. |
 
 ### Multi-series acceptance
@@ -463,7 +516,7 @@ Review the following decision points in each composition.
 
 | Workspace | First impression and main action | Progressive state and return |
 |---|---|---|
-| Sign-in and selection | Quiet identity, code entry or isolated administration, then two team targets around VS | Consent appears only when required. Region picker replaces its trigger visually. A chosen series exposes maps, optional filters and one start action. |
+| Sign-in and selection | Quiet identity, code entry or isolated administration, then two team targets around VS | Consent appears only when required. Region filtering stays directly below team search. A chosen series exposes maps, optional filters and one start action. |
 | Replay | Active real participants, centered map and clear playback target | Expand into the full rail and contextual panel. Match non-spatial fallback height to the usable information. Keep the first finding accessible without a scroll gesture. |
 | Event investigation | Triggering portrait, participants, outcome and measured change | Close to a paused event. Trace one response, select a contribution, open a contrary example and return without losing the original death. |
 | Detailed Analysis | Linked player strip and single local selector | Open Finding Detail without seeking. Open Analysis moves deliberately. Keep the surrounding page stable. |
@@ -473,25 +526,27 @@ Review the following decision points in each composition.
 
 ### 12.3 Visual acceptance
 
-Complete three distinct review passes using actual browser rendering.
+Apply the C8 browser, interaction, data and recovery criteria once after C6 and C7 integrate. At EC-12 verify the integrated product including subsequent features. Carry forward matching results and exercise changes and their consumers. Rendered quality and actual motion require browser observation.
+
+Assess these three dimensions together in the same representative browser journeys.
 
 1. **Composition review** — Assess hierarchy, information density, alignment, whitespace, and page-specific layouts.
 2. **Interaction review** — Inspect motion, contextual expansion, map continuity, selection behavior, and loading stability.
 3. **Final product review** — Verify brand consistency, responsive behavior, accessibility, and removal of unnecessary visual elements.
 
-Exercise 1920×1080, 1440×900, 1366×768 and 1280×720 in both themes, System and reduced motion. At each size check sign-in, selection, summary-only and full replay, dense cell and player branches, collapsed findings, Finding Detail, charts, What-If, briefing, print preview, settings, administration, loading, empty, partial, denied and failed states. Record one outcome for each workflow and viewport. Check no blocked controls, clipped data, lost focus or unexpected seek.
+Cover the four §1.1 sizes and widths 360, 768, 1024, 1280, 1440 and 1920 CSS px efficiently with automated layout and interaction checks. Sample desktop, laptop, tablet and phone, including orientation changes. Distribute Light, Dark, System, reduced motion, keyboard, touch, sign-in, selection, replay, dense events, analysis, reporting, settings and exceptional states across applicable cases. Check clipping, focus, controls and unintended seeks. No exhaustive manual cross-product.
 
-Use sanitized application screenshots and independent visual review. Keep private historical information and credentials out of captured evidence.
+Retain a small set of meaningful, sanitized private screenshots and only relevant, permitted IDE evidence from normal work. Reuse prior evidence. No capture campaigns or runs solely to gather evidence.
 
 #### Mandatory Browser-Based Design Review
 
 Do not consider successful compilation, passing unit tests, or functional implementation sufficient evidence of design quality.
 
-After implementation, open the actual application in a browser and capture rendered screenshots of all major workspaces.
+Inspect the actual application in a browser. Prioritize changed surfaces, risky transitions and representative workflows.
 
-Use the full desktop and laptop matrix and the tablet and mobile checks in §1.1 for every review pass.
+Use automation to cover additional sizes and states. Expand the sample when a regression or material variation warrants it.
 
-Review the following in each rendered state.
+Evaluate the following across the sample.
 
 - Overall composition.
 - Visual hierarchy.
@@ -499,7 +554,7 @@ Review the following in each rendered state.
 - Typography.
 - Alignment.
 - Spacing.
-- Flat analytical content and permitted navigation glass only.
+- Recognizable interactive frost and distinct flat analytical content.
 - Background readability.
 - Contrast.
 - Navigation behavior.
@@ -513,7 +568,7 @@ Review the following in each rendered state.
 - Cross-component consistency.
 - Responsive behavior.
 
-Capture and review important intermediate interaction states, not only the default page appearance.
+Observe important intermediate states during normal interaction.
 
 Inspect scrolling transitions, expanded workspaces, opened modal dialogs, selected events, active analysis categories, floating details, collapsed states, and loading states.
 
@@ -531,7 +586,7 @@ Conduct a dedicated visual and interaction design review separately from code re
 - Avoids generic AI-generated dashboard aesthetics.
 - Communicates clear visual priorities.
 - Maintains consistent but non-template-based layouts.
-- Retains the six opaque analytical surfaces even under overlays.
+- Keeps six analytical content surfaces flat with readable glass interactions.
 - Preserves spatial continuity.
 - Provides meaningful micro-interactions.
 - Feels responsive and fluid.
@@ -544,20 +599,7 @@ Do not dismiss design problems merely because the implementation is technically 
 
 #### Iterative Visual Optimization
 
-Perform multiple rounds of design improvement based on actual browser-rendered results.
-
-1. Establish the overall workspace design.
-2. Establish and apply the shared design system.
-3. Implement the functional interface.
-4. Render and inspect the application in a browser.
-5. Capture screenshots and inspect important interaction states.
-6. Independently evaluate visual and interaction quality.
-7. Identify and correct design weaknesses.
-8. Re-render and compare the improved results.
-9. Inspect animation performance and layout stability.
-10. Repeat the evaluation and optimization process until the interface meets the required standard.
-
-Do not stop after the first visually acceptable implementation.
+Fix observed design and interaction defects. Recheck affected states and downstream behavior, including motion and layout stability. Stop when criteria are met. No minimum number of passes or captures.
 
 Do not treat the absence of errors as evidence of good design.
 
@@ -583,7 +625,7 @@ Maintain regression coverage for the original backend and analytical implementat
 
 ### 12.5 Performance and release gates
 
-Proposed budgets below require verification on identified hardware. Record CPU, GPU, RAM, browser, display refresh rate, OS, power mode, viewport, workload size and thermal throttling. Test at least one standard 60 Hz desktop and one lower-power laptop at a target viewport. Use both a single authorized map and a large authorized multi-series selection, plus a synthetic stress set with dense markers. Separate cold load from warm cache. Run five 60-second traces after warmup and at least 100 seek and interaction trials per device class.
+Reuse measured benchmarks where execution path, workload, device profile and assumptions still match. Measure changed rendering and interactions in the browser, separating cold and warm results. Sample typical replay, multi-series switching and dense events as relevant. Record browser, viewport, hardware, power, workload, duration, sample count and limits when known. Prefer standard and lower-power devices when available. Otherwise use representative browser profiles and controlled throttling where useful. Label emulation and unmeasured physical behavior. Missing additional hardware alone does not block C8 or unrelated work. Preserve budgets below and investigate regressions.
 
 | Measure | Proposed acceptance |
 |---|---|
@@ -596,7 +638,7 @@ Proposed budgets below require verification on identified hardware. Record CPU, 
 | Lifecycle | After 20 open/close cycles no leaked animation loops, old workers or orphaned requests. Stay within existing memory, storage and concurrency budgets. |
 | Scroll, resize and seek | No unintended changes to clock, team or round. No layout overlap or content under the sticky selector. |
 
-Use Phase 0 routing and owner-only pushes. Rehearse any approved additive migration, previous-client reads and a reversible frontend switch locally. Verify the protected Preview build for implementation. Record Production verification separately after the actual owner-authorized release under §0.5. Keep the last compatible frontend, schema journal and checkpoint reader. Exercise rollback during work, invalidate stale projections and isolate mixed versions. Record measured results in the EchoCore ledger and handoff. Never edit the archived master plan or trigger a deployment here.
+Use §0 routing and owner-controlled pushes. Verify changed schema and Storage paths proportionately under Evidence-and-Storage.md. Reuse matching migration and access evidence. Verify the protected Preview application when an owner-triggered build is available. Keep the compatible frontend, schema journal and checkpoint reader. Check rollback, stale projections and mixed readers on affected paths. Record Production release verification only after the owner release under §0.5.
 
 ### 12.6 Final completion criteria
 
@@ -606,14 +648,14 @@ EC-12 owns the final decision. Require 12/12 package records with the eight fiel
 
 | Dimension | Pass condition |
 |---|---|
-| Visual consistency | Check every workspace in Light, Dark and System against EC-01 tokens. Zero glass violations across the six flat areas, including overlays. |
+| Visual consistency | Check both roles and all three appearance modes against §1.2. Require flat analytical content and recognizable glass interaction surfaces, including overlays. |
 | Composition and architecture | Compare every workspace and transition with its EC-01 design and route, component and state boundaries. Record zero unresolved deviations and zero embedded dashboard views. |
 | Functional completeness | Reconcile 100% of inventoried capabilities to tested destinations or explicit plan citations for retirement. Require zero unexplained losses. Verify every new requirement against its own acceptance criteria. Zero scope reductions justified by legacy limitations or reuse convenience. |
 | Analytical accuracy and evidence integrity | Compare equivalent authorized inputs with validated results and independent references. Enforce registered tolerances, exact discrete values and reachable authorized anchors. Zero stale or mixed frames. |
 | Interaction quality | Complete primary and secondary flows, branch inspection, deliberate seeks and return. Zero unexpected navigation, seeks, generation, billing or lost drafts. |
-| Responsive behavior | Pass the four full desktop and laptop matrices plus tablet and mobile checks in §1.1. Record layouts, controls, orientations and state continuity. |
+| Responsive behavior | Support §1.1 layouts. Verify controls, reflow, orientation and state continuity through representative browser and automated coverage under §12.3. |
 | Accessibility | Complete each workflow by keyboard. Verify focus, contrast, labels, text alternatives, zoom and reduced motion. Zero unreachable required actions. |
-| Performance | Measure and meet each applicable §12.5 budget on the identified target hardware. No extra analysis or downloads from theme changes. |
+| Performance | Meet applicable §12.5 budgets with matching benchmarks or measured browser results. Record device limitations. No extra analysis or downloads from theme changes. |
 | Security and authorization | Test both roles, cross-code access, expiry, revocation and restricted projections, including cache hits. Zero unauthorized reads, writes, exports or disclosures. |
 | Regression and recovery | Require passing evidence for all required package tests, consumer checks, previous-client compatibility and rollback. Repeat affected checks after removal. |
 | Obsolete presentation removal | Check source imports, routes, CSS, tokens, dependency inventory and active and lazy bundles. Zero obsolete presentation consumers or redundant compatibility layers. Record every required retained adapter and its consumer. |
@@ -637,7 +679,7 @@ Implementation acceptance remains separate from Production release authorization
 
 ### Handoff and progress
 
-Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Start with EC-00 NOT_RUN and all implementation packages PLANNED. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
+Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Continue from HANDOFF-EC-07-001. Track C0–C8 independently. Require C8 acceptance and owner resumption before EC-05. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
 
 At interruption save the bounded checkpoint, outstanding holds, generation, next unprocessed step and versioned references privately. Record a sanitized handoff in English with start/stop time, branch, code digest, changed and untracked inputs, API, migration, policy, test commands, results, visuals, limitations, recovery path and next executable step. Review all six existing management files for impact and retain historical bytes. Record decisions in this revision's change ledger and update EchoCore progress last. On resume compare pins, grants and unfinished work before continuing. Repeat only affected checks and mandatory acceptance boundaries. At each phase end include manual push readiness and verification outstanding after an owner action.
 

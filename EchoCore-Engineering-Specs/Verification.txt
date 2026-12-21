@@ -1,3 +1,25 @@
+EchoCore Revision 3.3 | Targeted amendments | HANDOFF-EC-PLAN-0033-A | 21 December 2026
+
+Documentation only. Current root and both active copies SHA-256 4bdae7e85dd89b18cae8889dffcb63d73036bb19a7aa2402290e28572ca752af
+Targeted checks cover matching plan copies, package cards and hard edges, unchanged C0–C8 dependencies, C8 prerequisite, 167 unique trace rows through REQ-VISION-45-400, local links, table structure and the specification manifest. Original checks below describe the earlier planning snapshot. No implementation, data change, browser or hardware result is claimed.
+
+EchoCore Revision 3.3 | HANDOFF-EC-PLAN-0033 | 21 December 2026
+
+Offline document review on celeste-eureka at 341f1d0. Approved Python 3.12.8 with -B.
+PASS | python -B -m scripts.validate checked 78 packages and the archived projection
+PASS | scripts.revision.inventory and independent ordered dependency and uniqueness checks, phase sizes 5/6/6/5/12/9/6/16/7/6, 72 completed
+PASS | Three identical 3.3 plan copies, root SHA-256 33e61b9f9af5e6e176987cd7bf5b22c47508223f1b98afd66e8cdb46440cadf9
+PASS | Archived 3.2 plan SHA-256 matches the predecessor manifest
+PASS | 13 stable EC identities, separate readiness, 12 records with eight fields, 11 review dimensions
+PASS | Nine ordered correction tasks, eight transitive predecessors of C8, EC-05 requires C8
+PASS | 164 unique trace IDs including 358–397, screenshots 1–13 and C0–C8 referenced
+PASS | Current Markdown local targets, fragment anchors, fence balance, adjacent table column counts and superseded wording checks
+
+Reproduce the document checks with standard-library UTF-8 reads. Compare the root plan bytes with both active copies. Traverse packages by sequence, requiring unique IDs and hard parents already visited. Match their reconstruction fields to both plan and delivery tables. Traverse correctionGate.tasks independently and union predecessor sets for each vertex. Compare requiresGate against correctionGate.exit. Count unique first-column requirement IDs and screen indices in the owner section. Resolve Markdown targets relative to each current file. Check SHA256SUMS.txt against the specification directory, excluding the manifest itself. Verify the working diff separately.
+
+NOT_RUN | Application, browser, hosted, database, object, provider, visual, analytical, performance and recovery execution for 3.3. No implementation claim.
+The following reports apply only to their original versions. Use each verifier solely on its matching restored input.
+
 EchoCore Revision 3.2 | Reuse and feature depth | 20 December 2026
 
 Offline documentation, graph and synthetic contract checks only. The heatmap case is a specified future application test. No application or deployment test ran.

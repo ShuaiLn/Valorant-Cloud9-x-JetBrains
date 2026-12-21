@@ -1,0 +1,241 @@
+/* Compatibility inputs for the existing chart and canvas calculations. */
+:root {
+  --color-page: var(--ec-page);
+  --color-surface: var(--ec-raised);
+  --color-accent: var(--ec-red);
+  --color-text-primary: var(--ec-ink);
+  --color-text-secondary: var(--ec-secondary);
+  --color-border: var(--ec-rule);
+  --series-one: var(--ec-series-one);
+  --series-two: var(--ec-series-two);
+  --on-accent: var(--ec-on-red);
+  --line: var(--ec-rule);
+  --focus: var(--ec-focus);
+  --status: var(--ec-warning);
+  --interaction: var(--ec-secondary);
+  --muted: var(--ec-secondary);
+  --base: var(--ec-raised);
+  --radius: var(--ec-radius);
+  --space: var(--ec-sm);
+  --motion: var(--ec-press);
+  --body: var(--ec-face);
+  background: var(--ec-page);
+  color: var(--ec-ink);
+}
+body {
+  margin: 0;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.ec :is(header, .record, .stats, .rounds, .toggle, .heat-tools, .page-title) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ec-md);
+}
+.ec :is(header, .page-title) {
+  justify-content: space-between;
+}
+.ec :is(.record, .stats, .rounds, .toggle, .heat-tools) {
+  margin-block: var(--ec-md);
+}
+.ec :is(.fields, .heat-controls, .board-controls, .options, .pair, .directory) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: var(--ec-lg);
+}
+.ec :is(.pair, .directory) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+}
+.ec :is(.fields, .heat-controls, .board-controls, .options) label {
+  display: grid;
+  gap: var(--ec-xs);
+}
+.ec
+  :is(.fields, .options, .heat-controls, .board-controls)
+  :is(select, textarea, input:not([type="checkbox"], [type="radio"])) {
+  width: 100%;
+}
+.ec :is(.scroll, .table-wrap) {
+  overflow: auto;
+  max-width: 100%;
+}
+.ec table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.ec :is(th, td) {
+  text-align: right;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--ec-rule);
+}
+.ec :is(th, td):first-child {
+  text-align: left;
+}
+.ec :is(th, .note, time, footer) {
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+}
+.ec :is(.review, .full) {
+  grid-column: 1 / -1;
+}
+.ec :is(.coach, .practical) article {
+  margin-top: var(--ec-xl);
+  padding-block: var(--ec-md);
+  border-top: 1px solid var(--ec-rule);
+}
+.ec :is(.formcard, .practical) strong {
+  font-variant-numeric: tabular-nums;
+}
+.ec button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.ec fieldset {
+  min-inline-size: 0;
+  border: 1px solid var(--ec-rule);
+}
+.ec video,
+.ec canvas {
+  max-width: 100%;
+}
+.ec [role="progressbar"],
+.ec progress {
+  max-width: 9rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}
+
+.ec-table {
+  overflow: auto;
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+.ec-table table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.ec-table :is(th, td) {
+  padding: 0.65rem 0.45rem;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+}
+.ec-table th {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-block-end: 1px solid var(--line);
+}
+
+.ec .ec-picker-field {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+}
+.ec .ec-picker-field button.ec-choice {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.ec :is(.ec-plot, .ec-section) {
+  min-width: 0;
+  padding-block: var(--ec-md);
+  border-top: 1px solid var(--ec-rule);
+}
+.ec .ec-coverage {
+  min-width: 0;
+}
+.ec .ec-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--ec-lg);
+}
+.ec .ec-form dl {
+  display: flex;
+  gap: var(--ec-lg);
+  flex-wrap: wrap;
+}
+.ec .ec-form dd {
+  font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.ec .ec-score-list h3 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: pre-wrap;
+}
+
+.ec .dash {
+  display: grid;
+  gap: var(--ec-lg);
+  margin-block: var(--ec-xl);
+}
+.ec .dash article {
+  padding-top: var(--ec-md);
+  border-top: 1px solid var(--ec-rule);
+  --team: var(--ec-series-one);
+}
+.ec .dash article:nth-child(2) {
+  --team: var(--ec-series-two);
+}
+.ec .dash article > small {
+  color: var(--team);
+  font-weight: 600;
+}
+.ec .dash article h3 {
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  margin-block: 3px;
+}
+.ec .dash dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ec-sm);
+  margin-bottom: 0;
+}
+.ec .dash dt {
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+}
+.ec .dash dd {
+  color: var(--team);
+}
+.ec .charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(23rem, 100%), 1fr));
+  align-items: center;
+  gap: var(--ec-lg);
+  margin-block: var(--ec-md);
+}
+.ec .plot {
+  height: 260px;
+  width: 100%;
+}
+.ec .ec-table {
+  max-width: 100%;
+  overflow: auto;
+}
+.ec .dash .charts th:nth-child(2) {
+  color: var(--ec-series-one);
+}
+.ec .dash .charts th:nth-child(3) {
+  color: var(--ec-series-two);
+}

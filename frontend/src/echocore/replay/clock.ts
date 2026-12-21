@@ -1,12 +1,12 @@
-import { compact } from "../spatial/samples";
+import { prepareAxis, stagedAxis } from "./prepareAxis";
 import { useState, useMemo, useRef, useEffect, useLayoutEffect } from "react";
 import { change, trailTail } from "../../spatial";
-import { scale, validatePage, type Mark } from "./index";
+import { scale, validatePage } from "./index";
 import type { Page, Props, ReplayRead } from "./model";
 import type { Position } from "../state/replay";
 
 export function useClock(
-  { scopeId, filters, mapId, round, initial }: Props,
+  { scopeId, filters, mapId, round, initial, staged }: Props,
   read: ReplayRead,
   saved?: Position,
 ) {
@@ -14,9 +14,22 @@ export function useClock(
     [speed, rate] = useState(saved?.speed ?? 1);
   const [version, retry] = useState(0),
     [failure, fail] = useState(false);
-  const [base, open] = useState<Page>(),
-    [axis, publish] = useState<ReturnType<typeof scale>>();
-  const [pages, cache] = useState<Page[]>([]);
+  const [seed] = useState(() =>
+    staged &&
+    !saved &&
+    !initial &&
+    staged.scopeId === scopeId &&
+    staged.matchId === filters.matchId &&
+    staged.mapId === mapId &&
+    staged.roundId === round &&
+    staged.start === 0 &&
+    stagedAxis(staged)
+      ? staged
+      : undefined,
+  );
+  const [base, open] = useState<Page | undefined>(seed),
+    [axis, publish] = useState(() => seed && stagedAxis(seed));
+  const [pages, cache] = useState<Page[]>(seed ? [seed] : []);
   const [wanted, request] = useState(saved?.index ?? initial?.index ?? 0);
   const [index, commit] = useState(wanted);
   const page = pages.find((p) => contains(p, index));
@@ -71,6 +84,7 @@ export function useClock(
   useEffect(() => {
     const ac = new AbortController(),
       signal = ac.signal;
+    if (seed && version === 0) return;
     const load = async () => {
       const resume = retryPoint.current;
       const start = resume?.index ?? saved?.index ?? initial?.index ?? 0;
@@ -100,48 +114,14 @@ export function useClock(
       wantedRef.current = start;
       request(start);
       if (!p.total) return;
-      const list: Mark[] =
-        start === 0
-          ? p.events.map(({ lanes, ...mark }) => ({
-              ...mark,
-              samples: compact(lanes),
-              positions: Object.keys(lanes).filter(
-                (id) => lanes[id].position?.[2] === "Exact",
-              ),
-            }))
-          : [];
-      let cursor = start === 0 ? p.nextCursor : null;
-      while (list.length < p.total) {
-        const next = validatePage(
-          await read<Page<Mark>>(
-            path +
-              "&timeline=true&spatial=true" +
-              (cursor
-                ? "&cursor=" + encodeURIComponent(cursor)
-                : "&start=" + list.length),
-            signal,
-          ),
-          list.length,
-          identity,
-          p,
-        );
-        if (signal.aborted) return;
-        list.push(...next.events);
-        cursor = next.nextCursor;
-      }
+      const timeline = await prepareAxis(p, path, read, signal);
+      if (signal.aborted) return;
       if (
-        new Set(list.map((x) => x.eventId)).size !== p.total ||
-        p.events.some((v, i) => v.eventId !== list[i + start].eventId) ||
-        p.kills?.some(
-          (k) =>
-            list[k.index]?.eventId !== k.eventId ||
-            list[k.index].role !== "Elimination",
-        ) ||
-        (saved?.anchor &&
-          list[saved.anchor.index]?.eventId !== saved.anchor.eventId)
+        saved?.anchor &&
+        timeline.ticks[saved.anchor.index]?.eventId !== saved.anchor.eventId
       )
-        throw Error();
-      publish(scale(list));
+        throw Error("Replay changed");
+      publish(timeline);
     };
     void load().catch((error) => {
       if (!signal.aborted) stop(error);
@@ -248,7 +228,11 @@ export function useClock(
   useEffect(() => {
     const pause = () => play(false);
     document.addEventListener("visibilitychange", pause);
-    return () => document.removeEventListener("visibilitychange", pause);
+    document.addEventListener("echocore-pause", pause);
+    return () => {
+      document.removeEventListener("visibilitychange", pause);
+      document.removeEventListener("echocore-pause", pause);
+    };
   }, []);
   return {
     wanted,

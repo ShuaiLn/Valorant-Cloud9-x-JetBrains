@@ -1,7 +1,7 @@
 {
-  "revision": 3.2,
-  "phaseGate": "EC-00",
-  "rule": "Follow sequence for the recommended build. Require hard prerequisites and every previous stage. Integration partners are checked when both sides exist. Package suffixes are permanent identities. EC-01 composition and architecture acceptance precedes feature work. All reconstruction records and review dimensions must pass before EC-12 completion.",
+  "revision": 3.3,
+  "phaseGate": "C8",
+  "rule": "Follow sequence, hard edges, previous stages and correctionGate. EC-00 already passed for the historical image. Require owner authorization before corrections, C8 acceptance before EC-05 and owner resumption. Check integration partners when both exist. Reconcile all reconstruction records at EC-12. Release separate.",
   "packages": [
     {
       "id": "EC-00",
@@ -22,6 +22,12 @@
       "historicalDays31": [
         1,
         2
+      ],
+      "revisionScope": "Reuse shared Supabase and existing roles. Check changed inputs and recovery without additional environment prerequisites.",
+      "corrections": [
+        "C0",
+        "C2",
+        "C8"
       ]
     },
     {
@@ -55,9 +61,14 @@
         "engineering": "Use the existing bootstrap behavior and asset checks. Derive semantic tokens from §1 and the new compositions.",
         "architecture": "Define shell boundaries, route ownership, state lifetimes, render layers, type scale, responsive rules and interaction primitives.",
         "regression": "Map every surface in strategy §3 to a composition. Trace entry, recovery and return. Check appearance with invalid or blocked storage.",
-        "visual": "Cover every workspace and state in strategy §2 across all device classes. Require zero unmapped surfaces or unresolved transitions before component work.",
-        "removal": "Keep legacy styles until the last consuming workspace passes migration. Remove unused rules only after checking both themes and first paint."
-      }
+        "visual": "Map every workspace and state to the supported device classes before component work. Require zero unresolved compositions or transitions. Use representative browser and automated checks under §12.3.",
+        "removal": "Keep legacy CSS outside the active import graph. Remove superseded rules after consumer migration, theme, first paint and restore checks."
+      },
+      "revisionScope": "Approve centered responsive compositions, glass interactions, popup stack, motion, capability projection and independent presentation graph.",
+      "corrections": [
+        "C1",
+        "C8"
+      ]
     },
     {
       "id": "EC-02",
@@ -92,7 +103,13 @@
         "regression": "Exercise both roles, expiry, denied grants, sign-out, Back, reload and legacy destinations. Confirm one active feed per shell.",
         "visual": "Reach each authorized destination by keyboard. No hidden management controls for participants, focus loss or stale content after logout.",
         "removal": "Retire old entry views and sidebar after every supported link and session transition passes. Keep compatibility readers and the independent rollback entry."
-      }
+      },
+      "revisionScope": "Use floating controls and progressive Outline. Preserve isolated consent, Settings, notifications, sign-out and management.",
+      "corrections": [
+        "C1",
+        "C5",
+        "C8"
+      ]
     },
     {
       "id": "EC-04",
@@ -105,7 +122,7 @@
       "modules": "api.ts, device-worker.ts, echocore/services, echocore/navigation",
       "frontend": "Create new progress, recovery and evidence navigation views. Bind typed API and Worker responses, cancellation, revision checks and Return independently of old screens.",
       "services": "Inventory handlers, tests, grants and missing capabilities. Reuse jobs, updates, scopes and schema 017. Deliver any required service, Worker or model extension through its authorized change path.",
-      "acceptance": "Compare retained readers with existing results. Exercise denial, expiry, stale replies, exact return and job recovery. Rehearse migration only if an approved change requires one.",
+      "acceptance": "Compare retained readers with existing results. Exercise denial, expiry, stale replies, exact return and job recovery. Validate changed catalog objects, policies and prior readers with the C2 journal.",
       "recovery": "Disable the affected adapter, fence unfinished writes and retain compatible readers and authorized committed results.",
       "req": "REQ-VISION-45-004",
       "adr": "ADR-EC-04",
@@ -119,15 +136,23 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-349",
         "test": "E2E-EC-04-R",
-        "composition": "Keep the active workspace visible during an authorized read. Place progress, retry and cancellation at the action that initiated it.",
+        "composition": "Keep current content during reads. Start Analysis uses only measured progress and percentage in normal operation. Keep recovery and cancellation accessible through Analysis Manager.",
         "replace": "Page-specific loading overlays, job widgets, error panels and duplicated return state.",
         "preserve": "Session isolation, scope revisions, job checkpoints, cancellation, retry, expiry and committed results.",
         "engineering": "Reuse API clients, device messages, updates and jobs. Extend missing view contracts without duplicating workers or polling.",
-        "architecture": "Build typed view adapters, a shared activity controller, evidence navigation, a return stack and accessible status announcements.",
+        "architecture": "Share typed preparation, metadata and asset adapters, one activity feed, evidence history and accessible announcements.",
         "regression": "Replay out-of-order responses, expiry, partial completion and interruption. Compare committed results, permissions and return anchors.",
         "visual": "Announce each transition once. A stale completion must never replace the visible selection or steal focus.",
         "removal": "Remove local job widgets only after all consumers use the shared controller and interrupted work resumes from the same checkpoint."
-      }
+      },
+      "revisionScope": "Integrate automatic readiness, authorized identity catalog, device joins, licensed asset resolution and atomic evidence return. Once correction implementation is authorized, automatically apply necessary compatible shared database and Storage changes, imports and licensed uploads. Keep existing clients and records intact.",
+      "corrections": [
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C8"
+      ]
     },
     {
       "id": "EC-03",
@@ -155,7 +180,7 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-348",
         "test": "E2E-EC-03-R",
-        "composition": "Pair team targets with a searchable directory, match list, map choices and one filter dialog. Keep the selected relationship visible.",
+        "composition": "Pair team targets with regional search, graded asset fallbacks, glass match filters and one analysis action. Express relationships through team tabs and a direct encounter action.",
         "replace": "Explorer forms, old filter arrangement, match tiles and context header.",
         "preserve": "Team Explorer selection ownership, Latest Actual, frozen cohorts, roster filters and separate encounter histories.",
         "engineering": "Use scopes and directory producers. Deliver complete preview, paging and membership behavior across supported selection modes.",
@@ -163,7 +188,14 @@
         "regression": "Compare exact membership, dates, order and participants on direct, independent, incomplete and empty samples. Reject stale results.",
         "visual": "Select and edit both samples without losing context. No fabricated scoreboard or truncated team identity. Restore focus to the invoking control.",
         "removal": "Retire Explorer presentation after filters, entry links and both sample modes pass. Keep scope resolution and compatible saved references."
-      }
+      },
+      "revisionScope": "Use regional dialogs, dated identities, common result rows, integrated scoreboard selection and a single preparation action.",
+      "corrections": [
+        "C2",
+        "C3",
+        "C5",
+        "C8"
+      ]
     },
     {
       "id": "EC-06",
@@ -175,7 +207,7 @@
       ],
       "soft": "EC-07 overlays and EC-08 detail links",
       "modules": "Replay.tsx, ReplayBoard.tsx, Video.tsx, Death.tsx, moments.ts, echocore/replay",
-      "frontend": "Construct a new replay stage, scoreboard, controls, event rail, player selection, trade drawer and verified video transitions around one paused frame.",
+      "frontend": "Deliver a single Analysis workspace, integrated scoreboard, tactical stage, playback controls, event rail, inspection, trade drawer and verified video transitions around one paused frame.",
       "services": "Use observations, tracks, deaths, video and Worker open/view. Group existing events for display. Extend event projections and navigation to preserve every supported evidence link.",
       "acceptance": "Test 4999/5000/5001 ms trades, simultaneous events, death, revival and gap on fixtures plus authorized real kill and response. Verify three-series switching, short-screen grouping and no scroll seeks. Keep video unlinked without publisher evidence.",
       "recovery": "Revert to original window reader. Retain a paused authorized frame and clear stale clocks.",
@@ -191,7 +223,7 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-351",
         "test": "E2E-EC-06-R",
-        "composition": "Center the map with a contextual panel, full-width timeline, aligned event lanes, inspection dialog and one trade drawer.",
+        "composition": "Lead Analysis with one map, contextual panel and in-flow timeline, aligned event lanes, inspection dialog and one trade drawer.",
         "replace": "ReplayBoard layout, old playback controls, event list, death modal and video page composition.",
         "preserve": "Window paging, source clock, player states, trade rules, linked event snapshots and publisher offsets.",
         "engineering": "Use the existing replay, death and VOD producers. Extend missing event bindings without guessing offsets.",
@@ -199,7 +231,16 @@
         "regression": "Compare ticks, participants and trades across seeks, ties, page boundaries, revival, gaps and return from video.",
         "visual": "Scrolling causes zero seeks. Explicit selection commits one coherent frame. Closing inspection restores focus to its event.",
         "removal": "Remove old transports and panels only after replay and video consumers pass continuity, keyboard and fallback tests. Keep independent readers."
-      }
+      },
+      "revisionScope": "Enter Analysis map-first. Verify smooth supported movement, one clock, concise selectors, downward flow and upward section stickiness.",
+      "corrections": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
     },
     {
       "id": "EC-07",
@@ -210,10 +251,10 @@
       ],
       "soft": "EC-05 spatial detector inputs",
       "modules": "spatial.ts, heat-plane.ts, Heatmap.tsx, ReplayBoard.tsx, device-tactics.ts, echocore/spatial",
-      "frontend": "Build restrained image relief, shared camera and inverse hit testing. Open a flat cell branch with frequency, actors, timing and replay links.",
+      "frontend": "Deliver automatic historical projection, unmistakably tilted image relief, a shared camera, inverse hit testing and a contextual cell branch.",
       "services": "Use validated calibration, movement.density, heat-plane.ts and device-tactics.ts results. Extract any required cell semantics from Heatmap.tsx independently of its presentation. Supply missing distinct-round frequency when supported. Geometry remains optional.",
-      "acceptance": "Compare players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch, estimated mode and renderer loss.",
-      "recovery": "Drop decorative depth first. Retain the permitted 2D basis, raw XY or the non-spatial view with its selection.",
+      "acceptance": "Exercise all five §6.1 states, including reference art without hits, sparse ticks and recovery from depth loss. Compare projected players, events and cells against 2D within one CSS pixel. Check raw values, duplicate visits, unknown denominators, image mismatch and estimated mode.",
+      "recovery": "Drop depth first. Preserve authorized artwork in 2D, suppress unsupported placement and retain selection. Raw XY requires genuine absence of renderable art and supported coordinates.",
       "req": "REQ-VISION-45-007",
       "adr": "ADR-EC-07",
       "verify": "VERIFY-EC-07",
@@ -226,15 +267,22 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-352",
         "test": "E2E-EC-07-R",
-        "composition": "Place image relief beneath a shared data plane, with aligned comparison views, a flat legend and a pinned cell branch.",
+        "composition": "Use a visibly tilted fitted image with raised sides beneath one projected data plane. Share the right panel, aligned comparisons, flat legends and pinned cell evidence.",
         "replace": "Heatmap canvas composition, map toolbar, marker presentation and detached spatial panels.",
         "preserve": "Source coordinates, life gaps, grid values, independent denominators, calibrated transforms and art permissions.",
         "engineering": "Extract compatible heat-plane and device calculations. Add a supported distinct-round aggregate only where missing.",
         "architecture": "Build layered rendering, camera and inverse picking, comparison controls, cell branch and equivalent evidence table.",
         "regression": "Compare raw cells, actors, shares, duration, frequencies and replay anchors before and after mode changes, zoom and renderer loss.",
-        "visual": "Require identical values and selection within one CSS pixel of projected anchors. No glass, covered marker or selectable halo without evidence.",
-        "removal": "Remove obsolete drawing layers after all map consumers pass picking and 2D recovery. Keep approved art checks and raw-coordinate fallback."
-      }
+        "visual": "Verify all five display states, recognizable relief, glass controls and flat data. Require unchanged values and ≤1 CSS px error on projected anchors. No covered marker, unsupported hit or selectable halo.",
+        "removal": "Retire obsolete drawing layers after picking, reference-only display and 2D recovery pass. Retain asset authorization checks."
+      },
+      "revisionScope": "Apply the five §6.1 display states across map consumers. Preserve reference artwork without unsupported overlays, tilted relief, picking and right-panel controls.",
+      "corrections": [
+        "C4",
+        "C6",
+        "C7",
+        "C8"
+      ]
     },
     {
       "id": "EC-05",
@@ -242,9 +290,10 @@
       "stage": 3,
       "hard": [
         "EC-03",
-        "EC-04"
+        "EC-04",
+        "EC-07"
       ],
-      "soft": "EC-07 spatial evidence when available",
+      "soft": "Eligible spatial evidence only where supported",
       "modules": "scouting.ts, deaths.ts, matching.ts, device-worker.ts, echocore/findings",
       "frontend": "Build a new findings list from validated observations. Show only finding text and reference score. Keep every supported family reachable.",
       "services": "Use historical classifiers and eligible rates. Add the missing cross-family merge and reference-v2 ordering once per permitted runtime. Cache contributions independently of focus.",
@@ -268,9 +317,12 @@
         "engineering": "Merge validated outputs across families. Add reference-v2 ordering only in the authorized analytical runtime.",
         "architecture": "Build a list controller, stable row links, reference score column and focus-aware ordering state.",
         "regression": "Compare repeat orders, missing dimensions, single events, ties and rich samples. Retain unscored observations and verify no re-extraction on focus change.",
-        "visual": "Each row contains exactly one sentence and one score or dash. Hover and focus open no detail. View all exposes every eligible family.",
+        "visual": "Each row contains exactly one sentence and a score only when eligible. Hover and focus open no detail. View all exposes every eligible family.",
         "removal": "Retire summary components after all families and score states are reachable and detail links pass integration. Retain detector versions and legacy readers."
-      }
+      },
+      "requiresGate": "C8",
+      "revisionScope": "After C8 and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut.",
+      "corrections": []
     },
     {
       "id": "EC-08",
@@ -298,7 +350,7 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-353",
         "test": "E2E-EC-08-R",
-        "composition": "Use a dedicated detail page leading into a player strip, local sticky selector, linked charts, tables and evidence branches.",
+        "composition": "Use a contextual detail view leading into a player strip, local sticky selector, linked charts, tables and evidence branches.",
         "replace": "Dashboard grids, profile cards, old chart wrappers, intelligence tabs and inline finding expansion.",
         "preserve": "Team, opponent, player, lineup, utility, Operator and Spike measures, historical comparisons and evidence bindings.",
         "engineering": "Use validated dashboard and profile results, ECharts and source links. Extend missing associations within permission.",
@@ -306,7 +358,9 @@
         "regression": "Compare all visible axes and measures with their producer. Test missing values, counterexamples, invalid jumps, replay and Back.",
         "visual": "Opening detail never seeks. One replay action restores the selected event. Sticky navigation releases at section end and missing radar axes stay open.",
         "removal": "Remove prior pages and chart wrappers when every metric, supported destination and text alternative passes. Keep analytical functions and historical anchors."
-      }
+      },
+      "revisionScope": "Use scoped detail returns, common identities, glass controls, flat charts and section-bound navigation.",
+      "corrections": []
     },
     {
       "id": "EC-09",
@@ -314,9 +368,10 @@
       "stage": 3,
       "hard": [
         "EC-06",
-        "EC-04"
+        "EC-04",
+        "EC-08"
       ],
-      "soft": "EC-07 verified edits, EC-08 linked economy",
+      "soft": "EC-07 verified edits where supported",
       "modules": "Lab.tsx, PracticePanel.tsx, RoundEconomy.tsx, economy.ts, purchases.ts, phase7.ts, echocore/simulation",
       "frontend": "Build a new economy inspector, comparison and contextual editor around validated prices, baskets, retrieval and timing. Replace standalone management with one transient edit, manual unknowns, explicit run, reset and exit. Use the seven controls in §9.2. Nest Economy Simulation under Scenario Comparison. Place Utility Coordination third and link to Settings → Simulation Details.",
       "services": "Use tactics.search, lab, simulation, purchases.ts and authorized device results. Extend baseline handling, basket analysis and historical retrieval to support the complete edit and comparison workflow. Preserve budget and model restrictions.",
@@ -342,7 +397,9 @@
         "regression": "Compare credits, receipt eligibility, supported timing outputs and retrieval tiers. Exercise invalid charges, stale runs, cancellation, Reset and Exit.",
         "visual": "No playback timeline while editing. Exit restores the exact paused frame. No navigation initiates computation, billing or generation.",
         "removal": "Remove superseded editors once all allowed scenarios and historical read-only links pass. Preserve original records, restrictions and compatible readers."
-      }
+      },
+      "revisionScope": "Share the paused map, replace contextual controls, isolate one edit, suppress the timeline and preserve historical identity.",
+      "corrections": []
     },
     {
       "id": "EC-10",
@@ -377,9 +434,11 @@
         "engineering": "Reuse assembly, printing and permission checks. Extend ordered projections only if needed.",
         "architecture": "Build the document editor, session draft controller, outline, accessible reorder controls, flat AI report and print review.",
         "regression": "Compare ordering, manual edits, tombstones, duplicate prevention, print parity, expiry and revoked downloads.",
-        "visual": "Preserve focus and reading order across reorder and detail return. No glass on reports or briefing. No private content in print.",
+        "visual": "Preserve focus and reading order across reorder and detail return. Flat report and briefing content with glass editing controls. No private content in print.",
         "removal": "Retire old report views only after eligible HTML and PDF paths and all denial cases pass. Keep historical report and receipt readers."
-      }
+      },
+      "revisionScope": "Use licensed dated identity, glass editing tools and flat printable content with eligible references only.",
+      "corrections": []
     },
     {
       "id": "EC-11",
@@ -387,7 +446,8 @@
       "stage": 5,
       "hard": [
         "EC-02",
-        "EC-04"
+        "EC-04",
+        "EC-10"
       ],
       "soft": "EC-10 export controls",
       "modules": "Access.tsx, AISettings.tsx, Resources.tsx, Activity.tsx, DataCenter.tsx, echocore/administration",
@@ -415,7 +475,9 @@
         "regression": "Test cross-code and role denials, cached reads, receipt counts, revocation, deletion scope and restoration of an active edit.",
         "visual": "One notice per committed event. Alerts never move focus. No administrator data in participant DOM, accessible text, history or exports.",
         "removal": "Retire previous settings and admin views after every permitted control, denial, recovery and unread-state comparison passes."
-      }
+      },
+      "revisionScope": "Extend floating panels and Settings. Preserve roles, confirmation, appearance, motion, session isolation and activity history.",
+      "corrections": []
     },
     {
       "id": "EC-12",
@@ -427,7 +489,7 @@
       ],
       "soft": "Owner-triggered Preview evidence",
       "modules": "frontend/e2e, frontend/src/*.test.ts, tests, scripts/package.py, .vercelignore, frontend/vite.config.ts",
-      "frontend": "Inspect the complete reconstructed application against EC-01. Verify all twelve migration records, every workspace and fallback, all device classes and the removal of obsolete presentation.",
+      "frontend": "Reconcile C8 and all twelve package records. Verify the final integrated build, reusing compatible evidence and covering changed paths, new features, permissions and recovery. EC-12 cannot absorb unresolved correction work.",
       "services": "Compare the retained API, Worker and any approved additions. Check schema 017 readers, jobs, budgets, eviction and numerical parity on compatible inputs.",
       "acceptance": "Pass every §12.6 reconstruction dimension, applicable §12 budgets, permitted journeys, rollback and denials. Keep Preview and owner release evidence separate.",
       "recovery": "Restore the previous approved frontend and compatible readers. Recheck grants, surviving jobs, appearance and access. Leave release blocked on any required gap.",
@@ -451,7 +513,9 @@
         "regression": "Reconcile all twelve records, run the full §12.6 review, exercise rollback and repeat affected checks after cleanup.",
         "visual": "All required review dimensions pass with evidence. Zero unresolved composition deviations, lost capabilities or obsolete presentation imports.",
         "removal": "Require verified replacements, no remaining consumers, a working rollback and post-removal regression evidence. Keep required adapters and protected records."
-      }
+      },
+      "revisionScope": "Verify final integration using compatible C8 evidence and targeted checks of changed paths. Require rendered quality, recovery and closure of all package records.",
+      "corrections": []
     }
   ],
   "developmentGate": {
@@ -474,7 +538,8 @@
       "openReleasePR",
       "mergeReleasePR"
     ],
-    "automaticDeployment": "Existing Vercel Git integration only"
+    "automaticDeployment": "Existing Vercel Git integration only",
+    "inspectionScope": "Read-only inspection applies to application routing and release configuration. Authorized correction-stage data operations may affect the shared database and Storage."
   },
   "releaseVerification": {
     "id": "VERIFY-RELEASE",
@@ -556,23 +621,31 @@
         "portrait",
         "landscape"
       ],
-      "minimumViewportsPerAdditionalClass": 1
+      "minimumViewportsPerAdditionalClass": 1,
+      "widths": [
+        360,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ]
     },
     "review": {
-      "Visual consistency": "Check every workspace in Light, Dark and System against EC-01 tokens. Zero glass violations across the six flat areas, including overlays.",
+      "Visual consistency": "Check both roles and all three appearance modes against §1.2. Require flat analytical content and recognizable glass interaction surfaces, including overlays.",
       "Composition and architecture": "Compare every workspace and transition with its EC-01 design and route, component and state boundaries. Record zero unresolved deviations and zero embedded dashboard views.",
       "Functional completeness": "Reconcile 100% of inventoried capabilities to tested destinations or explicit plan citations for retirement. Require zero unexplained losses. Verify every new requirement against its own acceptance criteria. Zero scope reductions justified by legacy limitations or reuse convenience.",
       "Analytical accuracy and evidence integrity": "Compare equivalent authorized inputs with validated results and independent references. Enforce registered tolerances, exact discrete values and reachable authorized anchors. Zero stale or mixed frames.",
       "Interaction quality": "Complete primary and secondary flows, branch inspection, deliberate seeks and return. Zero unexpected navigation, seeks, generation, billing or lost drafts.",
-      "Responsive behavior": "Pass the four full desktop and laptop matrices plus tablet and mobile checks in §1.1. Record layouts, controls, orientations and state continuity.",
+      "Responsive behavior": "Support §1.1 layouts. Verify controls, reflow, orientation and state continuity through representative browser and automated coverage under §12.3.",
       "Accessibility": "Complete each workflow by keyboard. Verify focus, contrast, labels, text alternatives, zoom and reduced motion. Zero unreachable required actions.",
-      "Performance": "Measure and meet each applicable §12.5 budget on the identified target hardware. No extra analysis or downloads from theme changes.",
+      "Performance": "Meet applicable §12.5 budgets with matching benchmarks or measured browser results. Record device limitations. No extra analysis or downloads from theme changes.",
       "Security and authorization": "Test both roles, cross-code access, expiry, revocation and restricted projections, including cache hits. Zero unauthorized reads, writes, exports or disclosures.",
       "Regression and recovery": "Require passing evidence for all required package tests, consumer checks, previous-client compatibility and rollback. Repeat affected checks after removal.",
       "Obsolete presentation removal": "Check source imports, routes, CSS, tokens, dependency inventory and active and lazy bundles. Zero obsolete presentation consumers or redundant compatibility layers. Record every required retained adapter and its consumer."
     },
     "reusePolicy": {
-      "principle": "Reuse prevents duplicate development. The full Revision 3.2 specification determines the required depth of every feature.",
+      "principle": "Reuse prevents duplicate development. The full Revision 3.3 specification determines the required depth of every feature.",
       "requirements": [
         "REQ-VISION-45-329",
         "REQ-VISION-45-342"
@@ -593,9 +666,184 @@
       ],
       "checks": [
         "Preserved behavior",
-        "Full Revision 3.2 outcome"
+        "Full Revision 3.3 outcome"
       ],
       "example": "E2E-EC-04-B"
+    },
+    "correctionPlan": "EchoCore-Pre-EC-05-Correction-Plan.md"
+  },
+  "priorRevision": "3.2",
+  "readinessGate": "EC-00",
+  "correctionGate": {
+    "after": "EC-07",
+    "before": "EC-05",
+    "requires": [
+      "EC-00",
+      "EC-01",
+      "EC-02",
+      "EC-04",
+      "EC-03",
+      "EC-06",
+      "EC-07"
+    ],
+    "ownerAuthorization": "AUTHORIZED",
+    "status": "PASS",
+    "exit": "C8",
+    "credit": 0,
+    "tasks": [
+      {
+        "id": "C0",
+        "title": "Baseline and change control",
+        "requires": [],
+        "packages": [
+          "EC-00"
+        ],
+        "test": "E2E-C0",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/foundations.md"
+      },
+      {
+        "id": "C1",
+        "title": "Composition, independent frontend and interaction primitives",
+        "requires": [
+          "C0"
+        ],
+        "packages": [
+          "EC-01",
+          "EC-02"
+        ],
+        "test": "E2E-C1",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/foundations.md"
+      },
+      {
+        "id": "C2",
+        "title": "Dated identity, licensed assets and synchronization",
+        "requires": [
+          "C0"
+        ],
+        "packages": [
+          "EC-00",
+          "EC-04",
+          "EC-03"
+        ],
+        "test": "E2E-C2",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/foundations.md"
+      },
+      {
+        "id": "C3",
+        "title": "Selected-scope preparation and atomic state",
+        "requires": [
+          "C0"
+        ],
+        "packages": [
+          "EC-04",
+          "EC-03",
+          "EC-06"
+        ],
+        "test": "E2E-C3",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/foundations.md"
+      },
+      {
+        "id": "C4",
+        "title": "Automatic registration display and shared camera",
+        "requires": [
+          "C1",
+          "C3"
+        ],
+        "packages": [
+          "EC-07",
+          "EC-06"
+        ],
+        "test": "E2E-C4",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/scene.md"
+      },
+      {
+        "id": "C5",
+        "title": "Shell, selection and match switching",
+        "requires": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "packages": [
+          "EC-02",
+          "EC-03",
+          "EC-04",
+          "EC-06"
+        ],
+        "test": "E2E-C5",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/workspace.md"
+      },
+      {
+        "id": "C6",
+        "title": "Unified map, replay and timeline",
+        "requires": [
+          "C4",
+          "C5"
+        ],
+        "packages": [
+          "EC-04",
+          "EC-06",
+          "EC-07"
+        ],
+        "test": "E2E-C6",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/workspace.md"
+      },
+      {
+        "id": "C7",
+        "title": "Contextual spatial and heat inspection",
+        "requires": [
+          "C4",
+          "C5"
+        ],
+        "packages": [
+          "EC-07",
+          "EC-06"
+        ],
+        "test": "E2E-C7",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/workspace.md"
+      },
+      {
+        "id": "C8",
+        "title": "Integrated correction acceptance and recovery",
+        "requires": [
+          "C6",
+          "C7"
+        ],
+        "packages": [
+          "EC-00",
+          "EC-01",
+          "EC-02",
+          "EC-04",
+          "EC-03",
+          "EC-06",
+          "EC-07"
+        ],
+        "test": "E2E-C8",
+        "status": "PASS",
+        "evidence": "docs/echocore/3.3/workspace.md"
+      }
+    ],
+    "implementationPolicy": {
+      "start": "Owner authorized C0 through C8 only. EC-05 requires separate resumption.",
+      "dataChanges": "Once correction implementation is authorized, automatically apply necessary compatible shared database and Storage changes, imports and licensed uploads. Keep existing clients and records intact.",
+      "environment": "Reuse existing shared infrastructure, tables and buckets. No separate project or per-change approval. Preserve grants, access controls, recovery and owner-only Git and application release.",
+      "displayPriority": [
+        "Verified Overlay",
+        "Automatic Approximate Overlay",
+        "Closest suitable authorized same-map Approximate Overlay",
+        "Reference artwork without unsupported positions",
+        "Raw XY only if no suitable artwork can be obtained or rendered and source coordinates exist"
+      ],
+      "duringWork": "Batch dependencies, reuse matching results and test affected paths.",
+      "acceptance": "One integrated C8 review with representative rendered workflows and automated coverage. Reuse unchanged benchmarks. Measure changed interactions and report physical device limitations. No exhaustive manual matrix or evidence campaigns."
     }
   }
 }

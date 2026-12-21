@@ -1,5 +1,5 @@
 import { useRef, useState, useLayoutEffect } from "react";
-import { loginError } from "../../Access";
+import { loginError } from "./errors";
 import { Brand, Appearance } from "../design-system/appearance";
 import { terms } from "../design-system/content";
 import type { useIdentity } from "../state/session";

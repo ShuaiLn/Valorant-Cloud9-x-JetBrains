@@ -1,10 +1,12 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { csv } from "../src/device-index";
 export async function deviceJourney(
   context: BrowserContext,
   page: Page,
   baseURL: string | undefined,
   count: number,
+  mixed = false,
 ) {
   const pair = count > 1;
   expect(baseURL).toBe("http://127.0.0.1:5173");
@@ -45,10 +47,22 @@ export async function deviceJourney(
     const req = route.request(),
       url = new URL(req.url());
     if (url.origin === baseURL) {
+      const shared =
+        mixed &&
+        req.method() === "POST" &&
+        [
+          "/api/v1/scouting/matches",
+          "/api/v1/selection/preview",
+          "/api/v1/scopes/resolve",
+        ].includes(url.pathname);
+      const payload = shared ? (req.postData() ?? "") : "";
       if (
-        ids.some((id) => url.href.includes(id)) ||
+        ids.some((id) => url.href.includes(id) || payload.includes(id)) ||
+        payload.includes("device:") ||
         url.href.includes("device%3A") ||
-        (req.method() !== "GET" && url.pathname !== "/api/v1/auth/access-code")
+        (!shared &&
+          req.method() !== "GET" &&
+          url.pathname !== "/api/v1/auth/access-code")
       ) {
         violations++;
         return route.abort();
@@ -107,24 +121,64 @@ export async function deviceJourney(
   await page.getByLabel("Access code").fill(process.env.EVIDENCE_SESSION!);
   await page.getByLabel("Access code").press("Enter");
   await page.getByText("Accept terms and load directory").press("Enter");
+  const readRows = (file: string) =>
+    csv(readFileSync(home + "metadata/" + manifest[file].sha + ".csv"));
+  const rosters = readRows("meta/rosters.csv");
+  const games = readRows("meta/games.csv").filter((g) =>
+    ids.includes(g.series_id),
+  );
+  // Independently assemble source order without importing the application presenter.
+  const labels = games.map((g) =>
+    [
+      g.team1_name + " vs " + g.team2_name,
+      g.team1_score !== "" && g.team2_score !== ""
+        ? Number(g.team1_score) + " – " + Number(g.team2_score)
+        : "",
+      g.map.slice(0, 1).toUpperCase() + g.map.slice(1),
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  );
+  const series = readRows("val/series.csv");
+  const name = rosters.find(
+    (row) => row.team_id === team && row.series_id === sid,
+  )!.team_name;
+  await page.locator(".directory-status").waitFor();
+  if (mixed) await page.getByText(/Use sample · LOUD/).click();
   await page.locator(".ec-target.opponent").click();
-  await page.getByLabel("Search teams").fill("device:" + team);
+  await page.getByLabel("Search teams").fill(name);
   await page
-    .locator('[data-team="device:' + team + '"]')
+    .locator(".ec-teamrow")
+    .filter({ hasText: name })
+    .first()
     .click({ timeout: 15000 });
   await page.locator("#maps").click();
+  if (mixed) await expect(page.getByRole("switch")).toBeDisabled();
   for (const id of ids) {
-    await page.getByLabel("Search matches").fill(String(id));
-    await page.locator('[data-series="' + id + '"]').click();
+    const date = new Date(
+      series.find((row) => row.series_id === id)!.scheduled_start,
+    )
+      .toISOString()
+      .slice(0, 10);
+    await page.getByLabel("Search matches").fill(date);
+    const row = page.locator(".ec-history-row > button");
+    await expect(row).toHaveCount(1);
+    await row.click();
   }
   await page.getByRole("button", { name: "Done", exact: true }).click();
   await page.getByText("Start Analysis", { exact: true }).click();
-  await expect(page.getByRole("region", { name: "GRID sample" })).toContainText(
-    count + " of " + count,
-  );
+  await expect(page.locator(".ec-replay")).toBeVisible();
 
   return {
     ids,
+    async paired() {
+      const label = await page
+        .locator(".ec-match-open")
+        .getAttribute("aria-label");
+      return labels.some(
+        (value) => label === "Active historical match and map · " + value,
+      );
+    },
     get events() {
       return events;
     },

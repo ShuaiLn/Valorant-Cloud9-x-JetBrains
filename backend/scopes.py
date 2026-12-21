@@ -723,14 +723,41 @@ def preview_selection(q: Selection, owner: Owner):
 
 
 @router.get("/selection/directory")
-def directory_page(owner: Owner, cursor: str | None = None, limit: int = Query(25, ge=1, le=100)):
+def directory_page(owner: Owner, cursor: str | None = None, limit: int = Query(25, ge=1, le=100),
+                   known: str | None = None):
+    from .team_catalog import directory, public_rosters
+
     result = options(owner)
     ordered = sorted(
-        result["teams"],
+        directory(result["teams"], owner),
         key=lambda t: (t.get("region", ""), -t.get("count", 0), norm(t["name"]), t["id"]),
     )
-    items, next_cursor, revision = selection.page(ordered, owner, "teams", cursor, limit)
-    return {**result, "teams": items, "nextCursor": next_cursor, "revision": revision}
+    rosters = public_rosters(owner)
+    items, next_cursor, revision = selection.page(ordered, owner, ["teams",rosters], cursor, limit)
+    if not cursor and known == revision:
+        return {"revision":revision, "unchanged":True}
+    page = {**result, "teams": items, "nextCursor": next_cursor, "revision": revision}
+    if cursor is None:
+        if rosters:
+            import orjson
+
+            if len(orjson.dumps(page)) + len(orjson.dumps(rosters)) + 32 <= 524288:
+                page["rosters"] = rosters
+    return page
+
+
+@router.get("/selection/assets/{handle}")
+def directory_image(handle: str, owner: Owner):
+    import re
+    from fastapi import Response
+    from .team_catalog import asset_bytes
+
+    result = asset_bytes(owner, handle) if re.fullmatch(r"[0-9a-f]{64}\.(png|webp)", handle) else None
+    if not result:
+        raise HTTPException(404)
+    data, media = result
+    return Response(content=data, media_type=media,
+                    headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/scopes/{sid}/members")

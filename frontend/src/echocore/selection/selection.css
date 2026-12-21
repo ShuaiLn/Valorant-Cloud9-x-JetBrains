@@ -104,7 +104,7 @@
 .ec-selection-line.ec-selection-action {
   padding: 26px 0;
 }
-.ec-selection-action label {
+.ec-selection-action > div {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -271,6 +271,9 @@
 .ec-participants b {
   color: var(--ec-ink);
 }
+.ec-participants > span:last-of-type {
+  grid-column: 3;
+}
 .ec-board .ec-emblem.team {
   width: 32px;
   height: 32px;
@@ -325,9 +328,6 @@
   .ec-board small {
     font-size: 0.75rem;
   }
-  .ec .match-context {
-    gap: 0;
-  }
   .ec .ec-selection-action > * {
     width: 100%;
   }
@@ -343,19 +343,11 @@
   }
 }
 @media (max-height: 560px) {
-  .ec .ec-bar:has(.ec-board) {
-    position: sticky;
-    flex-wrap: nowrap;
-  }
   .ec-window {
     max-height: 58dvh;
   }
   .ec-board small {
     font-size: 0.75rem;
-  }
-  .ec .ec-bar:has(.ec-board) .match-context {
-    flex-basis: auto;
-    order: 0;
   }
 }
 

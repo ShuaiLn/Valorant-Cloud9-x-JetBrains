@@ -191,3 +191,25 @@ test("full-map transition counts deduplicate supporting rounds and split at lost
   b.valid = false;
   expect(compare([a, b]).count).toBe(0);
 });
+
+test("tilted surface fits its depth and picks source cells across resizes and zoom", () => {
+  const pick = indexCells([
+    { l: 400, t: 500, w: 100, h: 100, x: 1, y: 1, s: 1, kind: 0 },
+  ]);
+  for (const z of [1, 1.7, 8]) {
+    const view = bound({ z, x: 52, y: -33 });
+    for (const size of [320, 633, 1024, 1440]) {
+      const [x, y] = forward(view, [437, 560], true);
+      const px = size / 1000;
+      const [a, b] = inverse(view, [(x * px) / px, (y * px) / px], true);
+      expect(Math.hypot(a - 437, b - 560) * px).toBeLessThan(1);
+      expect(pick(view, [x, y], true)).toBe(0);
+      expect(pick(view, forward(view, [550, 540], true), true)).toBe(-1);
+    }
+  }
+  for (const x of [0, 1000])
+    for (const y of [0, 1000]) {
+      const [a, b] = forward({ z: 1, x: 0, y: 0 }, [x, y], true);
+      expect(Math.min(a, b, 1000 - a, 1000 - b - 54)).toBeGreaterThan(25);
+    }
+});

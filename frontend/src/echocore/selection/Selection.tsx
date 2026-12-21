@@ -1,17 +1,23 @@
+import { Samples } from "./Coverage";
 import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import { Plus, SlidersHorizontal, CalendarDays } from "lucide-react";
 import {
-  Example,
-  Samples,
   entries,
   type Selection,
   type Scope,
-} from "../../Explorer";
-import { Device, DeviceSummary } from "../../Device";
-import { catalog as agentCatalog } from "../../Heatmap";
+  type Team,
+} from "../selection/state";
+import { Device, DeviceSummary } from "../workspace/DeviceEvidence";
+import { catalog as agentCatalog } from "../../heat-plane";
 import { resolve, type Query } from "../../device-scope";
 import { get } from "../../api";
-import { Dialog } from "../design-system/controls";
+import { Choice, Dialog } from "../design-system/controls";
+import {
+  Preparation,
+  stageServer,
+  teamRoles,
+  type Ready,
+} from "../services/preparation";
 import {
   historyRows,
   selectionRead,
@@ -19,7 +25,14 @@ import {
 } from "../services/transport";
 import { Matches, Teams } from "./Directory";
 import { Filters } from "./Filters";
-import { asset, logo, thumbnail, Mark, clearAssets } from "./Assets";
+import {
+  asset,
+  logo,
+  thumbnail,
+  Mark,
+  clearAssets,
+  retainDirectory,
+} from "./Assets";
 import {
   blank,
   device,
@@ -29,7 +42,6 @@ import {
   localRows,
   present,
   query,
-  relationship,
   restored,
   sourceId,
   type Draft,
@@ -64,9 +76,14 @@ export function SelectionWorkspace({
   const [retry, reload] = useState(0);
   const [proposal, propose] = useState<Proposal>();
   const [busy, wait] = useState("");
+  const [progress, updateProgress] = useState(0);
+  const preparation = useRef(new Preparation<Ready>());
   const [players, roster] = useState<string[]>([]);
   const attempt = useRef({ draft: d, id: crypto.randomUUID() });
-  const teams = useMemo(
+  const committed = useRef<
+    { key: string; id: string; focus: string } | undefined
+  >(undefined);
+  const teams = useMemo<Team[]>(
     () => [...w.options, ...(catalog?.teams ?? [])],
     [catalog, w.options],
   );
@@ -102,7 +119,7 @@ export function SelectionWorkspace({
           attempt.current.id === w.query?.search_id
         )
           return old;
-        return restored(scope, w.query);
+        return restored(scope, w.query, x.roles);
       });
   }, [scope, w.query]);
   useLayoutEffect(() => {
@@ -132,7 +149,7 @@ export function SelectionWorkspace({
   }, [w.list]);
   useEffect(() => () => clearAssets(), []);
   useEffect(() => {
-    teams.forEach((t) => asset(logo(t)));
+    retainDirectory(teams);
     for (const series of w.list?.series ?? [])
       for (const game of series.maps)
         asset(
@@ -241,11 +258,7 @@ export function SelectionWorkspace({
                 );
               const label = selected(team)?.name + " · " + name;
               dates.push(
-                label +
-                  " · " +
-                  group.selected
-                    .map((r) => r.date + " (" + r.id + ")")
-                    .join(", "),
+                label + " · " + group.selected.map((r) => r.date).join(", "),
               );
               if (group.selected.length < group.requested)
                 warnings.push(label + " · Fewer matches than requested.");
@@ -304,13 +317,7 @@ export function SelectionWorkspace({
                 label +
                   " · " +
                   unique
-                    .map(
-                      (id) =>
-                        history[team].find((r) => r.id === id)?.date +
-                        " (" +
-                        id +
-                        ")",
-                    )
+                    .map((id) => history[team].find((r) => r.id === id)?.date)
                     .join(", "),
               );
               if (
@@ -345,13 +352,48 @@ export function SelectionWorkspace({
     };
   }, [d, history, catalog, w.reports, retry, selectionPath || !!panel]);
   const ready = proposal?.draft === d ? proposal : undefined;
+  function cancelSearch() {
+    x.cancelRead();
+    if (busy && ready?.server) {
+      // The server retains a cancellation tombstone for this search ID.
+      attempt.current = { draft: d, id: crypto.randomUUID() };
+      wait("");
+      void get("/scopes/" + busy + "/cancel", undefined, {}).catch(() =>
+        fail("Cancellation unavailable."),
+      );
+    }
+  }
   useLayoutEffect(() => {
     x.cancelRead();
+    preparation.current.purge();
     wait("");
+    return () => preparation.current.purge();
   }, [d, path]);
   async function start() {
     if (!ready || busy || ready.empty) return;
     const { server, local } = ready;
+    const key = JSON.stringify({
+      ...d,
+      focus: undefined,
+      revision: server?.revision,
+    });
+    const previous = committed.current;
+    if (
+      previous?.key === key &&
+      previous.focus !== d.focus &&
+      (!server || previous.id === scope?.id) &&
+      (!local || (previous.id === w.query?.search_id && w.authorized()))
+    ) {
+      x.setFocus(d.focus);
+      previous.focus = d.focus;
+      close();
+      if (selectionPath)
+        location.hash =
+          x.activeMatch?.round || w.map
+            ? "analysis/replay"
+            : "analysis/overview";
+      return;
+    }
     if (
       panel !== "review" &&
       (server?.mode === "Latest Complete" || local?.mode === "Latest Complete")
@@ -363,6 +405,18 @@ export function SelectionWorkspace({
     if (attempt.current.draft !== d)
       attempt.current = { draft: d, id: crypto.randomUUID() };
     const id = attempt.current.id;
+    const run = preparation.current.begin(
+      id,
+      () => !signal.aborted,
+      updateProgress,
+    );
+    signal.addEventListener(
+      "abort",
+      () => {
+        if (!run.signal.aborted) preparation.current.cancel();
+      },
+      { once: true },
+    );
     wait(id);
     fail("");
     try {
@@ -370,10 +424,41 @@ export function SelectionWorkspace({
         ? await selectionRead("resolve", { ...server, search_id: id }, signal)
         : undefined;
       signal.throwIfAborted();
-      if (next && !entries(next).length) throw Error();
-      x.setScope(next, local && { ...local, search_id: id });
+      const serverIds = next
+        ? entries(next).map((entry) => "server/" + entry.id)
+        : [];
+      if (server && (!next || !serverIds.length || next.id !== id))
+        throw Error();
+      const request = local && { ...local, search_id: id };
+      const frame = request
+        ? await w.prepare(request, serverIds, run)
+        : undefined;
+      if (!request) {
+        run.resolve([...serverIds, "projection"]);
+        serverIds.forEach(run.record);
+      }
+      const target = next
+        ? await stageServer(next, run.signal, !frame)
+        : undefined;
+      if (!request) run.record("projection");
+      else if (next) run.record("serverProjection");
+      signal.throwIfAborted();
+      if (request && !w.authorized()) throw Error();
+      const prepared = {
+        server: next,
+        local: request,
+        roles: teamRoles(d.own, d.opponent),
+        frame,
+        target,
+      };
+      run.commit(prepared);
+      committed.current = { key, id, focus: d.focus };
+      x.setScope(next, request, prepared);
+      preparation.current.purge();
       close();
-      if (selectionPath) location.hash = "overview";
+      if (selectionPath)
+        location.hash =
+          frame || target ? "analysis/replay" : "analysis/overview";
     } catch {
       if (!signal.aborted)
         fail(
@@ -411,11 +496,20 @@ export function SelectionWorkspace({
       disabled={!!busy || !ready || ready.empty || !!w.busy}
       onClick={start}
     >
-      {busy
-        ? "Checking selection…"
-        : panel === "review"
-          ? "Apply Latest Complete"
-          : "Start Analysis"}
+      {busy ? (
+        <>
+          <progress
+            aria-label="Preparing analysis"
+            max={100}
+            value={progress}
+          />{" "}
+          {progress}%
+        </>
+      ) : panel === "review" ? (
+        "Apply Latest Complete"
+      ) : (
+        "Start Analysis"
+      )}
     </button>
   );
   if (!catalog)
@@ -449,6 +543,7 @@ export function SelectionWorkspace({
             return (
               <button
                 key={key}
+                data-glass="control"
                 className={"ec-target " + key}
                 aria-haspopup="dialog"
                 onClick={() => show(key)}
@@ -461,7 +556,7 @@ export function SelectionWorkspace({
                       : "Opponent · Required"}
                   </small>
                   {t?.name ?? "Select team"}
-                  {t && <small>{t.source}</small>}
+                  {t?.region && <small>{t.region}</small>}
                 </span>
               </button>
             );
@@ -471,7 +566,6 @@ export function SelectionWorkspace({
         <section className="ec-history">
           <div className="ec-selection-line">
             <h2>Match history</h2>
-            {d.opponent && <span>{relationship(d)}</span>}
             <button id="filters" onClick={() => open(active, "filters")}>
               <SlidersHorizontal size={17} /> Advanced Filters
             </button>
@@ -514,10 +608,7 @@ export function SelectionWorkspace({
                       <br />
                       {r.event || r.source}
                     </small>
-                    <span>
-                      {r.names.join(" vs ")}
-                      <small>{r.id}</small>
-                    </span>
+                    <span>{r.names.join(" vs ")}</span>
                     <span>
                       {r.maps
                         .filter(
@@ -532,7 +623,6 @@ export function SelectionWorkspace({
                             name={g.name}
                           />
                         ))}
-                      {!r.maps.length && "Maps unresolved"}
                     </span>
                   </button>
                 ))}
@@ -555,40 +645,46 @@ export function SelectionWorkspace({
           {alert}
         </section>
         <div className="ec-selection-line ec-selection-action">
-          <label>
+          <div>
             Analysis Focus
-            <select
+            <Choice<Draft["focus"]>
+              label="Analysis Focus"
               id="focus"
               value={d.focus}
-              onChange={(e) => {
-                const focus = e.target.value as Draft["focus"];
+              options={focuses}
+              select={(focus) => {
                 set({ ...d, focus });
                 x.setFocus(focus);
               }}
-            >
-              {Object.entries(focuses).map(([id, v]) => (
-                <option key={id} value={id}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
+            />
+          </div>
           {panel !== "review" && action}
         </div>
-        {!!busy && (
-          <button
-            onClick={() => {
-              x.cancelRead();
-              if (ready?.server)
-                void get("/scopes/" + busy + "/cancel", undefined, {}).catch(
-                  () => fail("Cancellation unavailable."),
-                );
-            }}
-          >
-            Cancel search
-          </button>
-        )}
-        {!scope && !w.query && !ids.length && <Example selection={x} />}
+        {!!busy && <button onClick={cancelSearch}>Cancel search</button>}
+        {!scope &&
+          !w.query &&
+          !ids.length &&
+          ["vct:LOUD", "vct:Team Vitality"].every((key) => selected(key)) && (
+            <button
+              onClick={() => {
+                const own = "vct:LOUD",
+                  opponent = "vct:Team Vitality";
+                set({
+                  ...d,
+                  own,
+                  opponent,
+                  direct: false,
+                  cohorts: {
+                    [own]: { ...fresh(), recent: 5 },
+                    [opponent]: { ...fresh(), recent: 5 },
+                  },
+                });
+                point(own);
+              }}
+            >
+              Use sample · LOUD and Team Vitality · Latest five
+            </button>
+          )}
         {selectionPath && w.list && (
           <>
             <DeviceSummary d={w} />
@@ -598,7 +694,7 @@ export function SelectionWorkspace({
         {scope && (
           <details>
             <summary>Frozen samples</summary>
-            <a href="#overview">View Overview</a>
+            <a href="#analysis/overview">View Overview</a>
             {Object.values(scope.teams).some((t) =>
               Object.values(t.modules).some((m) => m.canExpand),
             ) && (
@@ -631,7 +727,10 @@ export function SelectionWorkspace({
       {panel && (
         <Dialog
           title={title}
-          close={close}
+          close={() => {
+            if (busy && panel === "review") cancelSearch();
+            close();
+          }}
           closeLabel={
             panel === "matches" || panel === "filters" ? "Done" : "Close"
           }

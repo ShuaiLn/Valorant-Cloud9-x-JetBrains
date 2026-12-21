@@ -1,9 +1,10 @@
+import { fragment } from "./routes";
 import { Dialog } from "../design-system/controls";
 import { routeRequest, type Reader } from "../services/transport";
 import type { Position } from "../state/replay";
 import { createPortal } from "react-dom";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Link } from "../../Death";
+import type { Link } from "../replay/identity";
 import type { Assignment, Game } from "../../device-scope";
 import { useAction } from "../services/activity";
 import { resolveFragment, destinations } from "./routes";
@@ -272,7 +273,7 @@ export function useEvidence(
         changeVisit((n) => n + 1);
         if (frame.server) frame.server.apply(checked);
         else pick(checked);
-        location.hash = replay;
+        location.hash = fragment(replay);
       };
     });
   };

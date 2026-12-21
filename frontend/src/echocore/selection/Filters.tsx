@@ -1,6 +1,7 @@
-import type { Directory } from "../../Explorer";
+import type { Directory } from "../selection/state";
 import type { Sample, Draft, Row } from "./model";
 import { Dates, MatchRows } from "./Directory";
+import { Choice } from "../design-system/controls";
 const labels = {
   player: "Player",
   agent: "Agent",
@@ -95,18 +96,18 @@ export function Filters({
       </details>
       <details>
         <summary>Available Data and Analysis Features</summary>
-        <label>
+        <div>
           Sample policy
-          <select
+          <Choice<Sample["policy"]>
+            label="Sample policy"
             value={s.policy}
-            onChange={(e) =>
-              change({ ...s, policy: e.target.value as Sample["policy"] })
-            }
-          >
-            <option>Latest Actual</option>
-            <option>Latest Complete</option>
-          </select>
-        </label>
+            options={{
+              "Latest Actual": "Latest Actual",
+              "Latest Complete": "Latest Complete",
+            }}
+            select={(policy) => change({ ...s, policy })}
+          />
+        </div>
         <p>
           Latest Actual retains incomplete series. Latest Complete may change
           dates. Unresolved evidence requires verification.
@@ -173,22 +174,21 @@ export function Filters({
         <summary>Patch, Side, Competition, Player and Equipment</summary>
         <div className="ec-form">
           {input("patch")}
-          <label>
+          <div>
             Starting side
-            <select
+            <Choice<string>
+              label="Starting side"
               value={s.filters.side ?? ""}
-              onChange={(e) =>
-                change({
-                  ...s,
-                  filters: { ...s.filters, side: e.target.value },
-                })
+              options={{
+                "": "Either side",
+                attack: "Attack",
+                defense: "Defense",
+              }}
+              select={(side) =>
+                change({ ...s, filters: { ...s.filters, side } })
               }
-            >
-              <option value="">Either side</option>
-              <option value="attack">Attack</option>
-              <option value="defense">Defense</option>
-            </select>
-          </label>
+            />
+          </div>
           {input("tournament")}
           {input("region")}
           {input("season")}

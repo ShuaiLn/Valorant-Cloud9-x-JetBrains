@@ -1,7 +1,7 @@
 import { get } from "../../api";
-import type { Job } from "../../Activity";
-import type { Scope } from "../../Explorer";
-import type { Link } from "../../Death";
+import type { Job } from "../services/updates";
+import type { Scope } from "../selection/state";
+import type { Link } from "../replay/identity";
 import type { Page, HeatFilter } from "../../device-tactics";
 import type { Observations } from "../../phase7";
 

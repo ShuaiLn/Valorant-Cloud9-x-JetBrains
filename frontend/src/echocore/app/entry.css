@@ -54,82 +54,15 @@ main.ec {
   color: var(--ec-secondary);
   font-size: var(--ec-label);
 }
-.ec-bar {
-  min-height: 72px;
-  gap: 6px;
-  justify-content: flex-start;
-  padding: 10px var(--edge);
-  background: var(--ec-page);
-  border-bottom: 1px solid var(--ec-rule);
-  position: sticky;
-  top: 0;
-  z-index: var(--ec-global);
-}
-.ec-bar .identity {
-  display: flex;
-  transform-origin: 0 0;
-  margin-right: 16px;
-  z-index: 1;
-}
-.ec-bar :is(button, select) {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8px;
-  min-width: 44px;
-}
-.ec-bar svg,
-.workflow svg {
-  color: inherit;
-  width: 20px;
-  height: 20px;
-}
-.ec-bar .appearance {
-  order: 4;
-}
-.ec-bar .exit {
-  order: 5;
-}
-.ec-bar.management .appearance {
-  margin-left: auto;
-}
-.match-context {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 1;
-  justify-content: center;
-  text-align: center;
-}
-.match-context strong {
-  max-width: min(44vw, 38rem);
-  font-weight: 500;
-}
 .surface {
   width: min(calc(100% - 2 * var(--edge)), 1440px);
   margin: auto;
   padding-bottom: 56px;
 }
-.surface.expanded {
-  width: calc(100% - 32px);
-}
-.workflow {
-  gap: 24px;
-  min-height: 64px;
-  border-bottom: 1px solid var(--ec-rule);
-  margin-bottom: 32px;
-}
-.workflow button {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  padding: 8px;
-}
 .ec a {
   color: var(--ec-series-two);
   text-underline-offset: 4px;
 }
-.workflow a,
 .ec-outline a {
   color: var(--ec-secondary);
   text-decoration: none;
@@ -138,9 +71,6 @@ main.ec {
   min-height: 44px;
   font-weight: 600;
 }
-.workflow a[aria-current],
-.ec-outline a[aria-current],
-.workflow a:hover,
 .ec-outline a:hover {
   color: var(--ec-ink);
   text-decoration: underline;
@@ -250,53 +180,7 @@ main.ec {
 .ec .scroll:focus-visible {
   outline-offset: -3px;
 }
-@media (max-width: 1000px) {
-  .ec-bar {
-    padding-inline: 16px;
-  }
-  .ec-bar .appearance {
-    font-size: 0;
-    gap: 0;
-  }
-  .ec-bar .appearance select {
-    font-size: var(--ec-label);
-  }
-  .ec-bar .identity {
-    margin-right: 0;
-  }
-}
 @media (max-width: 780px) {
-  .ec-bar {
-    gap: 0;
-    padding: 6px 12px;
-  }
-  .ec-bar .identity {
-    margin-right: auto;
-  }
-  .match-context {
-    order: 6;
-    flex-basis: 100%;
-    justify-content: space-between;
-    border-top: 1px solid var(--ec-rule);
-    margin-top: 4px;
-  }
-  .match-context strong {
-    max-width: 70vw;
-    font-size: var(--ec-label);
-  }
-  .ec-bar .appearance select {
-    padding: 2px;
-    width: 76px;
-  }
-  .ec-bar button.exit {
-    padding-inline: 4px;
-  }
-  .workflow {
-    gap: 12px;
-    font-size: var(--ec-label);
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
   .ec .page-title {
     gap: 8px;
   }
@@ -305,13 +189,6 @@ main.ec {
   }
 }
 @media (max-width: 510px) {
-  .ec-bar .ec-mark {
-    font-size: 0;
-    gap: 0;
-  }
-  .ec-bar .identity {
-    margin-right: auto;
-  }
   .ec-outline:has(div + div) {
     grid-template-columns: 1fr;
   }
@@ -320,9 +197,6 @@ main.ec {
   }
 }
 @media (max-height: 560px) {
-  .ec-bar {
-    position: static;
-  }
   .entrance h1 {
     margin-bottom: 0;
   }
@@ -387,33 +261,7 @@ main.ec {
 .ec .editor button.primary {
   margin-top: 16px;
 }
-.ec .ec-bar button:disabled {
-  background: transparent;
-  opacity: 0.65;
-}
-@media (max-width: 1000px) {
-  .ec .ec-bar label.appearance {
-    font-size: 0;
-  }
-  .ec .ec-bar .appearance select {
-    font-size: var(--ec-label);
-  }
-}
 
-.ec .workflow button[aria-pressed="true"] {
-  background: var(--ec-raised);
-  color: var(--ec-selected);
-}
-.ec .workflow button {
-  min-width: 44px;
-  justify-content: center;
-}
-.ec .ec-bar .appearance select {
-  min-width: 76px;
-}
-.ec .ec-bar .identity {
-  flex-shrink: 0;
-}
 .ec .live-status {
   color: var(--ec-secondary);
 }
@@ -440,14 +288,7 @@ main.ec {
   border-top: 1px solid var(--ec-rule);
   border-radius: 0;
 }
-.ec .ec-bar.management .identity .ec-mark {
-  font-size: 1.25rem;
-  gap: 8px;
-}
 @media (max-width: 460px) {
-  .ec .workflow {
-    gap: 10px;
-  }
   .ec .ec-outline:has(div + div) {
     display: block;
   }
@@ -563,11 +404,11 @@ main.ec {
 .ec-manager dialog h2 {
   font-size: var(--ec-workspace);
 }
-.ec-columns {
+.ec-manager .ec-columns {
   font-size: var(--ec-label);
   color: var(--ec-secondary);
 }
-.ec-columns,
+.ec-manager .ec-columns,
 .ec-result {
   display: grid;
   grid-template-columns: 1.25fr 1.4fr 1fr 11rem;
@@ -593,7 +434,7 @@ main.ec {
   max-width: 14rem;
 }
 @media (max-width: 68rem) {
-  .ec-columns {
+  .ec-manager .ec-columns {
     display: none;
   }
   .ec-result {
@@ -605,7 +446,7 @@ main.ec {
     grid-template-columns: 1fr;
     gap: 0.6rem;
   }
-  .ec-line {
+  .ec-manager .ec-line {
     align-items: start;
     flex-direction: column;
   }

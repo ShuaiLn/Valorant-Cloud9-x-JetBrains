@@ -1,6 +1,6 @@
 import { separation } from "../../device-tactics";
 import { useEffect, useState } from "react";
-import { Patterns, type Case, type Link } from "../../Death";
+import { Patterns, type Case, type Link } from "../replay/Deaths";
 import {
   type ReplayRead,
   type Page,
@@ -9,7 +9,7 @@ import {
   type Frame,
   value,
 } from "./model";
-import { AgentIcon } from "../../ReplayBoard";
+import { AgentIcon } from "../replay/Board";
 import { norm } from "../../device-scope";
 import type { Position } from "../state/replay";
 export type People = Page["participants"];
@@ -361,9 +361,9 @@ export function Trade({
           <details>
             <summary>Observation window · ±{seconds} s</summary>
             <p>
-              {s.lowerMs} to {s.upperMs} ms · {s.eventId}. A missing response
-              does not establish a missed opportunity. Positioning and
-              visibility need calibrated evidence.
+              {s.lowerMs} to {s.upperMs} ms. A missing response does not
+              establish a missed opportunity. Positioning and visibility need
+              calibrated evidence.
             </p>
             <button disabled={seconds <= 5} onClick={() => set(seconds - 5)}>
               Narrow by 5 s

@@ -98,7 +98,7 @@
       "mapUrl": "/Game/Maps/Rook/Rook",
       "transform": [0.00007, -0.00007, 0.526158, 0.5],
       "geometry": "1c9aa15e334d889e673765fcd9446dc306459f3d0a54c61fe798e2b65df15bc0",
-      "sha256": "",
+      "sha256": "6761ae83259f4092bc64641159479a21dfb44a41b730f2a56412432685f98f2f",
       "patches": [],
       "conflicts": ["11.00"]
     },
@@ -191,6 +191,7 @@
     },
     {
       "name": "lotus",
+      "localTransitions": [{ "from": "11.00", "change": "12.05" }],
       "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
       "mapUrl": "/Game/Maps/Jam/Jam",
       "transform": [0.000072, -0.000072, 0.454789, 0.917752],
@@ -217,7 +218,7 @@
       "mapUrl": "/Game/Maps/Pitt/Pitt",
       "transform": [0.000078, -0.000078, 0.480469, 0.916016],
       "geometry": "acf777b54c5af3560edf011afcc26888196ba61d91b8268423f2e03d4c91641b",
-      "sha256": "",
+      "sha256": "5e0e7d4a80d830d9b8bb0f265cb14245be583bce87a69d3f53a07e9083ca810c",
       "patches": [],
       "conflicts": [
         "11.09",
@@ -287,7 +288,7 @@
       "mapUrl": "/Game/Maps/Juliett/Juliett",
       "transform": [0.000078, -0.000078, 0.5, 0.515625],
       "geometry": "9c0da6fb77734af05524d72735db0009e3de55224521c6dc366033ddc16e6ed6",
-      "sha256": "",
+      "sha256": "1188642e2f94f4fbb17d6c61feb9071d349dec21c9749349db710afbc1bbb228",
       "patches": [],
       "conflicts": [
         "10.08",

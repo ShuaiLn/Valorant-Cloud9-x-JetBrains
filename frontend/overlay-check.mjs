@@ -9,20 +9,33 @@ const { outputFiles } = await build({
   stdin: {
     resolveDir: dir,
     contents: `
-      import { catalog, referenceFor, overlayArt, deviceMap } from "./src/heat-plane";
+      import { catalog, referenceFor, overlayArt, deviceMap, canPlace } from "./src/heat-plane";
       import pins from "./src/overlay-catalog.json";
       window.check = async () => {
         const current = await catalog();
         const maps = [];
         for (const pin of pins.maps) {
-          if (!pin.patches.length) continue;
+          if (pin.name==="lotus") {
+            const old = referenceFor(deviceMap({name:"Lotus",patch:"11.00",quality:{patchVerified:true}}),current);
+            if (!old.approximate?.closest || !(await canPlace(old)) || old.basis) throw Error("Local transition");
+          }
+          if (!pin.patches.length) {
+            const ref = referenceFor(deviceMap({name:pin.name,patch:pin.conflicts[0],quality:{patchVerified:true}}), current);
+            if (await canPlace(ref)) throw Error("Conflicting axes");
+            const image = await overlayArt(ref);
+            if (image.width!==1024 || image.height!==1024) throw Error("Reference size");
+            image.close();
+            maps.push(pin.name);
+            continue;
+          }
           for (const patch of pin.patches) {
             const game = deviceMap({ name:pin.name, patch, quality:{patchVerified:true} });
             const ref = referenceFor(game, current);
             if (!ref.approximate || ref.basis || ref.state === "Verified")
               throw Error(pin.name + " " + patch + ": " + ref.reason);
             if (patch !== pin.patches[0]) continue;
-            const bitmap = await overlayArt(ref, true).catch(() => {throw Error("Image or geometry mismatch for " + pin.name)});
+            if (!(await canPlace(ref))) throw Error("Geometry mismatch for "+pin.name);
+            const bitmap = await overlayArt(ref).catch(() => {throw Error("Image mismatch for " + pin.name)});
             if (bitmap.width !== 1024 || bitmap.height !== 1024) throw Error(pin.name);
             bitmap.close();
             maps.push(pin.name);

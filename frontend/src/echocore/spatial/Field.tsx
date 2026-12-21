@@ -1,3 +1,6 @@
+import { Picker } from "../design-system/Picker";
+import { Inspector } from "../replay/Inspector";
+import { Relief } from "./Relief";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   aggregate,
@@ -10,7 +13,7 @@ import {
   type Page as Data,
   type Metric,
 } from "../../device-tactics";
-import { Density, drawField, Reference, type usePlane } from "../../Heatmap";
+import { Density, drawField, Reference, type usePlane } from "../spatial/Atlas";
 import {
   appearance,
   gridCheck,
@@ -20,7 +23,7 @@ import {
 import { routeRequest, type Reader } from "../services/transport";
 import type { Page, ReplayRead } from "../replay/model";
 import type { Tick } from "../replay";
-import type { Link } from "../../Death";
+import type { Link } from "../replay/identity";
 import { additional, tracks, type State } from "./analysis";
 import type { Point } from "../../spatial";
 
@@ -37,8 +40,6 @@ type Input = {
   path: string;
   rounds: number[];
   jump: (r: Link) => void;
-  raw: boolean;
-  toggleRaw: () => void;
   depth: boolean;
   setDepth: (v: boolean) => void;
 };
@@ -88,8 +89,6 @@ export function Field({
   jump,
   depth,
   setDepth,
-  raw,
-  toggleRaw,
 }: Input) {
   const { filter: f, more, cell, group, page: offset } = s,
     metric = f.metric!,
@@ -103,7 +102,10 @@ export function Field({
     ...new Map(
       people
         .filter((p) => p.teamId)
-        .map((p) => [p.teamId!, p.team || p.teamId!]),
+        .map((p) => [
+          p.teamId!,
+          p.team || (p.teamId === people[0]?.teamId ? "Team 1" : "Team 2"),
+        ]),
     ).entries(),
   ];
   const name = (id: string) =>
@@ -209,7 +211,7 @@ export function Field({
       ),
     );
     const check = checks.find((v) => v.reason) ?? checks[0];
-    const art = raw || check.reason ? undefined : layer.art;
+    const art = !layer.aligned || check.reason ? undefined : layer.art;
     const planes = data.groups.map((g) =>
       layout(g, data.groups, size, art ? info?.atlas : undefined, true),
     );
@@ -226,7 +228,7 @@ export function Field({
       rawPeak: Math.max(...grid.map((v) => v.maximum)),
       peak: Math.max(...panels.map((v) => v.maximum)),
     };
-  }, [data, info, layer.art, size, style, raw]);
+  }, [data, info, layer.art, layer.aligned, size, style]);
   const chosen = useMemo(
     () =>
       data?.groups.map((g) =>
@@ -320,217 +322,6 @@ export function Field({
         }
       }}
     >
-      <div className="ec-field-tools">
-        {info?.basis && (
-          <button aria-pressed={raw} onClick={toggleRaw}>
-            Raw XY
-          </button>
-        )}
-        <select
-          aria-label="Heatmap metric"
-          value={metric}
-          onChange={(e) => change({ metric: e.target.value as Metric })}
-        >
-          {Object.entries(metrics).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Heatmap team"
-          value={f.team}
-          onChange={(e) =>
-            change({ team: e.target.value, pid: "", compare: "" })
-          }
-        >
-          <option value="">Both teams</option>
-          {teams.map(([id, n]) => (
-            <option key={id} value={id}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Heatmap player"
-          value={f.pid}
-          onChange={(e) => change({ pid: e.target.value, compare: "" })}
-        >
-          <option value="">All players</option>
-          {people
-            .filter((p) => !f.team || f.team === p.teamId)
-            .map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-        </select>
-        {teams.length === 2 && (
-          <button
-            aria-pressed={!!f.compare}
-            onClick={() =>
-              change({
-                team: f.compare ? "" : teams[0][0],
-                compare: f.compare ? "" : teams[1][0],
-                pid: "",
-              })
-            }
-          >
-            Compare teams
-          </button>
-        )}
-        <button
-          aria-pressed={s.smooth}
-          onClick={() => set({ smooth: !s.smooth })}
-        >
-          {s.smooth ? "Smoothed" : "Raw grid"}
-        </button>
-        <button
-          aria-pressed={more}
-          onClick={() => set({ more: !more, cell: null, page: 0 })}
-        >
-          {more ? "Return to interval" : "More · full map"}
-        </button>
-      </div>
-      <details className="ec-field-options">
-        <summary>
-          Filters &amp; layers · {f.side || "Both sides"} ·{" "}
-          {f.phase || (f.includeBuy ? "Including buy" : "Live round")}
-        </summary>
-        <div className="ec-field-tools">
-          <label>
-            Side
-            <select
-              value={f.side}
-              onChange={(e) => change({ side: e.target.value })}
-            >
-              {options(["attacker", "defender"], "Either")}
-            </select>
-          </label>
-          <label>
-            Phase
-            <select
-              value={f.phase}
-              onChange={(e) =>
-                change({
-                  phase: e.target.value,
-                  includeBuy: e.target.value === "Buy",
-                })
-              }
-            >
-              {options(["Buy", "Pre-plant", "Post-plant"], "All")}
-            </select>
-          </label>
-          {!f.phase && (
-            <label>
-              <input
-                type="checkbox"
-                checked={!!f.includeBuy}
-                onChange={() => change({ includeBuy: !f.includeBuy })}
-              />{" "}
-              Include buy
-            </label>
-          )}
-          <label>
-            Agent
-            <select
-              value={f.agent}
-              onChange={(e) => change({ agent: e.target.value })}
-            >
-              {options(
-                people.map((p) => p.agent || ""),
-                "All",
-              )}
-            </select>
-          </label>
-          <label>
-            Ability
-            <select
-              value={f.ability}
-              onChange={(e) => change({ ability: e.target.value })}
-            >
-              {options(data?.ability ?? [f.ability], "All")}
-            </select>
-          </label>
-          <label>
-            Item
-            <select
-              value={f.item}
-              onChange={(e) => change({ item: e.target.value })}
-            >
-              {options(data?.item ?? [f.item], "All")}
-            </select>
-          </label>
-          <label>
-            Cell width
-            <select
-              value={size}
-              onChange={(e) => change({ cell: +e.target.value })}
-            >
-              {resolutions.map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
-          </label>
-          {sampled(metric) && (
-            <label>
-              Interval (ms)
-              <select
-                value={f.step}
-                onChange={(e) => change({ step: +e.target.value })}
-              >
-                {intervals.map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {(sampled(metric) || metric === "visits") && (
-            <label>
-              <input
-                type="checkbox"
-                checked={f.layer === "exact"}
-                onChange={() =>
-                  change({ layer: f.layer === "exact" ? "living" : "exact" })
-                }
-              />{" "}
-              Exact life only
-            </label>
-          )}
-          <label>
-            Scale
-            <select
-              value={s.scale}
-              onChange={(e) => set({ scale: e.target.value as State["scale"] })}
-            >
-              {["Auto", "Linear", "Square root", "Logarithmic"].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={s.markers}
-              onChange={() => set({ markers: !s.markers })}
-            />{" "}
-            Evidence points
-          </label>
-        </div>
-        {map &&
-          info &&
-          charts &&
-          (raw ? (
-            <p>Raw XY · X right, Y up</p>
-          ) : (
-            <Reference
-              info={info}
-              map={map}
-              layer={layer}
-              check={charts.check}
-            />
-          ))}
-      </details>
       <div className="ec-columns">
         <div>
           <div className="ec-field-maps">
@@ -543,7 +334,11 @@ export function Field({
                       ? info?.basis
                         ? "Verified Overlay"
                         : "Approximate"
-                      : "Raw XY"}
+                      : layer.art
+                        ? "Reference"
+                        : layer.pending
+                          ? "Loading map"
+                          : "Raw XY"}
                   </strong>
                   <Density
                     {...{ style, depth, setDepth }}
@@ -553,42 +348,259 @@ export function Field({
                     move={(view) => set({ view })}
                     label={name(g.team) + " density"}
                     tone={charts.tone}
-                    art={charts.art}
+                    art={layer.art}
+                    referenceOnly={
+                      layer.pending || (!!layer.art && !charts.art)
+                    }
                     peak={s.smooth ? charts.peak : charts.rawPeak}
                     smoothPeak={charts.peak}
                     selected={chosen?.[i] ?? -1}
                     inspect={(j) => pin(i, g.density[j][0], g.density[j][1])}
                   />
-                  <small>
-                    {g.count} contributions · {g.rounds} eligible rounds{" "}
-                    {sampled(metric) && (
-                      <>
-                        {" "}
-                        · {g.observed.toFixed(2)} / {g.requested.toFixed(2)} s
-                        supported · {g.emptyRuns} empty runs
-                      </>
-                    )}{" "}
-                    · {g.excluded} exclusions
-                    {g.cellCount > g.density.length &&
-                      " · Only the strongest 4,096 cells are plotted"}
-                  </small>
+                  {g.cellCount > g.density.length && (
+                    <small>Showing the strongest 4,096 cells.</small>
+                  )}
                 </div>
               ))
             ) : (
-              <p role="status">
-                {broken
-                  ? "Evidence unavailable. Narrow the scope or renew access."
-                  : "Reading permitted observations…"}
-              </p>
+              <>
+                {layer.art && (
+                  <div className="ec-density-plane">
+                    <Relief
+                      art={layer.art}
+                      raised={depth}
+                      lose={() => setDepth(false)}
+                    />
+                  </div>
+                )}
+                <p role="status">
+                  {broken
+                    ? "Evidence unavailable. Narrow the scope or renew access."
+                    : "Reading permitted observations…"}
+                </p>
+              </>
             )}
           </div>
-          <a href="#limits">Limitations</a>
+          <a href="#analysis/limits">Limitations</a>
         </div>
-        <aside
-          className="ec-lanes ec-cell"
-          ref={branch}
-          tabIndex={-1}
-          aria-label="Cell inspection"
+        <Inspector
+          label="Cell inspection"
+          branch={branch}
+          tools={
+            <>
+              <div className="ec-field-tools">
+                <Picker
+                  aria-label="Heatmap metric"
+                  value={metric}
+                  choose={(picked, position) =>
+                    change({ metric: picked as Metric })
+                  }
+                >
+                  {Object.entries(metrics).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </Picker>
+                <Picker
+                  aria-label="Heatmap team"
+                  value={f.team}
+                  choose={(picked, position) =>
+                    change({ team: picked, pid: "", compare: "" })
+                  }
+                >
+                  <option value="">Both teams</option>
+                  {teams.map(([id, n]) => (
+                    <option key={id} value={id}>
+                      {n}
+                    </option>
+                  ))}
+                </Picker>
+                <Picker
+                  aria-label="Heatmap player"
+                  value={f.pid}
+                  choose={(picked, position) =>
+                    change({ pid: picked, compare: "" })
+                  }
+                >
+                  <option value="">All players</option>
+                  {people
+                    .filter((p) => !f.team || f.team === p.teamId)
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                </Picker>
+                {teams.length === 2 && (
+                  <button
+                    aria-pressed={!!f.compare}
+                    onClick={() =>
+                      change({
+                        team: f.compare ? "" : teams[0][0],
+                        compare: f.compare ? "" : teams[1][0],
+                        pid: "",
+                      })
+                    }
+                  >
+                    Compare teams
+                  </button>
+                )}
+                <button
+                  aria-pressed={s.smooth}
+                  onClick={() => set({ smooth: !s.smooth })}
+                >
+                  {s.smooth ? "Smoothed" : "Raw grid"}
+                </button>
+                <button
+                  aria-pressed={more}
+                  onClick={() => set({ more: !more, cell: null, page: 0 })}
+                >
+                  {more ? "Return to interval" : "More · full map"}
+                </button>
+              </div>
+              <details className="ec-field-options">
+                <summary>
+                  Filters &amp; layers · {f.side || "Both sides"} ·{" "}
+                  {f.phase || (f.includeBuy ? "Including buy" : "Live round")}
+                </summary>
+                <div className="ec-field-tools">
+                  <label>
+                    Side
+                    <Picker
+                      value={f.side}
+                      choose={(picked, position) => change({ side: picked })}
+                    >
+                      {options(["attacker", "defender"], "Either")}
+                    </Picker>
+                  </label>
+                  <label>
+                    Phase
+                    <Picker
+                      value={f.phase}
+                      choose={(picked, position) =>
+                        change({
+                          phase: picked,
+                          includeBuy: picked === "Buy",
+                        })
+                      }
+                    >
+                      {options(["Buy", "Pre-plant", "Post-plant"], "All")}
+                    </Picker>
+                  </label>
+                  {!f.phase && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!f.includeBuy}
+                        onChange={() => change({ includeBuy: !f.includeBuy })}
+                      />{" "}
+                      Include buy
+                    </label>
+                  )}
+                  <label>
+                    Agent
+                    <Picker
+                      value={f.agent}
+                      choose={(picked, position) => change({ agent: picked })}
+                    >
+                      {options(
+                        people.map((p) => p.agent || ""),
+                        "All",
+                      )}
+                    </Picker>
+                  </label>
+                  <label>
+                    Ability
+                    <Picker
+                      value={f.ability}
+                      choose={(picked, position) => change({ ability: picked })}
+                    >
+                      {options(data?.ability ?? [f.ability], "All")}
+                    </Picker>
+                  </label>
+                  <label>
+                    Item
+                    <Picker
+                      value={f.item}
+                      choose={(picked, position) => change({ item: picked })}
+                    >
+                      {options(data?.item ?? [f.item], "All")}
+                    </Picker>
+                  </label>
+                  <label>
+                    Cell width
+                    <Picker
+                      value={size}
+                      choose={(picked, position) => change({ cell: +picked })}
+                    >
+                      {resolutions.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </Picker>
+                  </label>
+                  {sampled(metric) && (
+                    <label>
+                      Interval (ms)
+                      <Picker
+                        value={f.step}
+                        choose={(picked, position) => change({ step: +picked })}
+                      >
+                        {intervals.map((n) => (
+                          <option key={n}>{n}</option>
+                        ))}
+                      </Picker>
+                    </label>
+                  )}
+                  {(sampled(metric) || metric === "visits") && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={f.layer === "exact"}
+                        onChange={() =>
+                          change({
+                            layer: f.layer === "exact" ? "living" : "exact",
+                          })
+                        }
+                      />{" "}
+                      Exact life only
+                    </label>
+                  )}
+                  <label>
+                    Scale
+                    <Picker
+                      value={s.scale}
+                      choose={(picked, position) =>
+                        set({ scale: picked as State["scale"] })
+                      }
+                    >
+                      {["Auto", "Linear", "Square root", "Logarithmic"].map(
+                        (v) => (
+                          <option key={v}>{v}</option>
+                        ),
+                      )}
+                    </Picker>
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={s.markers}
+                      onChange={() => set({ markers: !s.markers })}
+                    />{" "}
+                    Evidence points
+                  </label>
+                </div>
+                {map && info && charts && (
+                  <Reference
+                    info={info}
+                    map={map}
+                    layer={layer}
+                    check={charts.check}
+                  />
+                )}
+              </details>
+            </>
+          }
         >
           <div className="ec-line">
             <h3>{cell ? "Cell " + cell.join(", ") : "Spatial evidence"}</h3>
@@ -755,7 +767,7 @@ export function Field({
               <button onClick={() => turn(table + 20)}>More cells</button>
             )}
           </details>
-        </aside>
+        </Inspector>
       </div>
     </div>
   );

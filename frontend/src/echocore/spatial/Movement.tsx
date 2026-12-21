@@ -1,15 +1,17 @@
+import { Inspector } from "../replay/Inspector";
+import { Picker } from "../design-system/Picker";
 import { routeRequest, type Reader } from "../services/transport";
 import type { ReplayRead } from "../replay/model";
-import type { Link } from "../../Death";
+import type { Link } from "../replay/identity";
 import { routeHistory } from "../../device-tactics";
 import { tracks, additional, initialFilter } from "./analysis";
 import { useState, useEffect, useMemo } from "react";
 import { formation, routes, type State } from "./analysis";
 import type { Tick } from "../replay";
-import { ReplayBoard, type Camera } from "../../ReplayBoard";
+import { ReplayBoard, type Camera } from "../replay/Board";
 import type { Page } from "../replay/model";
 import type { SpatialMap } from "../../heat-plane";
-import type { usePlane } from "../../Heatmap";
+import type { usePlane } from "../spatial/Atlas";
 import { lifeLabel } from "../../device-tactics";
 import { change as boundary, type Point } from "../../spatial";
 
@@ -197,72 +199,76 @@ export function Movement({
         />
         <small>
           Round {page.roundId} · #{index + 1} · {t.time} · {r.cuts} support
-          breaks. Dots show observations only. <a href="#limits">Limitations</a>
+          breaks. Dots show observations only.{" "}
+          <a href="#analysis/limits">Limitations</a>
         </small>
       </div>
-      <aside className="ec-lanes ec-cell">
-        <div className="ec-line">
-          {["Historical Routes", "Formation"].map((label, i) => (
-            <button
-              aria-pressed={s.formation === !!i}
-              key={label}
-              onClick={() => change({ formation: !!i })}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <select
-          aria-label="Movement team"
-          value={team}
-          onChange={(e) => change({ team: e.target.value, pids: [] })}
-        >
-          {!s.formation && <option value="">Both teams</option>}
-          {teams.map(([id, n]) => (
-            <option key={id} value={id}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <label>
-          <input
-            type="checkbox"
-            checked={s.exact}
-            onChange={() => change({ exact: !s.exact })}
-          />{" "}
-          Exact life only
-        </label>
-        {!s.formation && (
-          <details>
-            <summary>
-              {s.pids.length ? s.pids.length + " selected" : "Compare players"}
-            </summary>
-            {people
-              .filter((p) => !team || p.teamId === team)
-              .map((p) => (
-                <label key={p.id}>
-                  <input
-                    type="checkbox"
-                    checked={s.pids.includes(p.id)}
-                    onChange={() =>
-                      change({
-                        pids: s.pids.includes(p.id)
-                          ? s.pids.filter((id) => id !== p.id)
-                          : [...s.pids, p.id],
-                      })
-                    }
-                  />
-                  {p.name} · {p.agent}
-                </label>
+      <Inspector
+        label="Movement evidence"
+        tools={
+          <>
+            <div className="ec-line">
+              {["Historical Routes", "Formation"].map((label, i) => (
+                <button
+                  aria-pressed={s.formation === !!i}
+                  key={label}
+                  onClick={() => change({ formation: !!i })}
+                >
+                  {label}
+                </button>
               ))}
-          </details>
-        )}
-        <p>
-          {r.points.length} supported positions ·{" "}
-          {s.exact
-            ? "Exact living states"
-            : "Includes reconstructed life (open dots)"}
-        </p>
+            </div>
+            <Picker
+              aria-label="Movement team"
+              value={team}
+              choose={(picked, position) => change({ team: picked, pids: [] })}
+            >
+              {!s.formation && <option value="">Both teams</option>}
+              {teams.map(([id, n]) => (
+                <option key={id} value={id}>
+                  {n}
+                </option>
+              ))}
+            </Picker>
+            <label>
+              <input
+                type="checkbox"
+                checked={s.exact}
+                onChange={() => change({ exact: !s.exact })}
+              />{" "}
+              Exact life only
+            </label>
+            {!s.formation && (
+              <details>
+                <summary>
+                  {s.pids.length
+                    ? s.pids.length + " selected"
+                    : "Compare players"}
+                </summary>
+                {people
+                  .filter((p) => !team || p.teamId === team)
+                  .map((p) => (
+                    <label key={p.id}>
+                      <input
+                        type="checkbox"
+                        checked={s.pids.includes(p.id)}
+                        onChange={() =>
+                          change({
+                            pids: s.pids.includes(p.id)
+                              ? s.pids.filter((id) => id !== p.id)
+                              : [...s.pids, p.id],
+                          })
+                        }
+                      />
+                      {p.name} · {p.agent}
+                    </label>
+                  ))}
+              </details>
+            )}
+          </>
+        }
+      >
+        {!s.exact && <small>Open dots use reconstructed life.</small>}
         {s.formation ? (
           <>
             <h3>Recorded spacing</h3>
@@ -471,12 +477,12 @@ export function Movement({
                 {index + 1}
               </button>
             ))}
-          <select
+          <Picker
             aria-label="Recorded position"
             value=""
-            onChange={(e) => {
-              if (!e.target.value) return;
-              const p = where[+e.target.value];
+            choose={(picked, position) => {
+              if (!picked) return;
+              const p = where[+picked];
               if (p) inspectPoint(p.i, p.pid);
             }}
           >
@@ -487,9 +493,9 @@ export function Movement({
                 {p.xy.join(", ")}
               </option>
             ))}
-          </select>
+          </Picker>
         </details>
-      </aside>
+      </Inspector>
     </div>
   );
 }

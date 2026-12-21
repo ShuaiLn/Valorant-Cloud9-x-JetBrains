@@ -1,0 +1,245 @@
+import { expect, test } from "vitest";
+import {
+  Preparation,
+  stageDevice,
+  teamRoles,
+  orderedTeams,
+  type Ready,
+} from "./preparation";
+import type { Reader } from "./transport";
+import { prepareAxis } from "../replay/prepareAxis";
+import type { Page } from "../replay/model";
+
+test("the first rail rejects a changed cursor page and reuses its successful compact axis", async () => {
+  const page = {
+    scopeId: "device",
+    matchId: "one",
+    mapId: "map",
+    roundId: 1,
+    mask: "a",
+    start: 0,
+    total: 2,
+    nextCursor: "next",
+    events: [
+      { eventId: "a", lanes: {}, action: {}, tickNs: "3", type: "start" },
+    ],
+  } as Page;
+  let calls = 0;
+  async function read<T>(path: string) {
+    expect(path).toContain("cursor=next");
+    return {
+      ...page,
+      start: 1,
+      nextCursor: null,
+      mask: ++calls === 1 ? "stale" : "a",
+      events: [{ eventId: "b", action: {}, tickNs: "3", type: "end" }],
+    } as T;
+  }
+  const load = () =>
+    prepareAxis(page, "/window?round=1", read, new AbortController().signal);
+  await expect(load()).rejects.toThrow("Replay changed");
+  expect((await load()).ticks.map((t) => t.eventId)).toEqual(["a", "b"]);
+  await load();
+  expect(calls).toBe(2);
+});
+
+test("count shared work once and preserve committed work on retry", () => {
+  const state = new Preparation<string>();
+  const progress: number[] = [];
+  const begin = () =>
+    state.begin(
+      "a",
+      () => true,
+      (n) => progress.push(n),
+    );
+  const first = begin();
+  first.resolve(["m", "m", "base"]);
+  first.record("m");
+  first.record("m");
+  expect(() => first.commit("partial")).toThrow();
+  state.cancel();
+  const retry = begin();
+  retry.resolve(["m", "base"]);
+  retry.record("base");
+  retry.commit("ready");
+  expect(progress).toEqual([0, 25, 50, 0, 50, 75, 100]);
+  expect(state.displayed).toBe("ready");
+});
+
+test("split providers preserve own and opponent roles without sending private IDs", () => {
+  const roles = teamRoles("device:1", "vct:2");
+  expect(orderedTeams(["vct:2", "device:1"], roles)).toEqual([
+    "device:1",
+    "vct:2",
+  ]);
+  expect(teamRoles("", "vct:2")).toEqual({ "vct:2": "opponent" });
+  expect(() => teamRoles("same", "same")).toThrow();
+});
+
+test("resolve pending coverage once, use earliest round and reject a foreign page", async () => {
+  const state = new Preparation<Ready>();
+  const calls: string[] = [];
+  let foreign = false;
+  const reader: Reader = {
+    async call<T>(cmd: string, value: unknown) {
+      calls.push(cmd);
+      if (cmd === "view") {
+        expect(String(value)).toContain("roundId=2");
+        return {
+          scopeId: "device",
+          matchId: foreign ? "other" : "s",
+          mapId: "m",
+          roundId: 2,
+          start: 0,
+          mask: "one",
+          total: 1,
+          events: [
+            {
+              eventId: "recorded",
+              action: {},
+              tickNs: "1",
+              lanes: {},
+              type: "round-started",
+            },
+          ],
+        } as T;
+      }
+      return {
+        index: {
+          sid: "s",
+          maps: [{ mapId: "m", rounds: [4, 2], participants: Array(10) }],
+        },
+      } as T;
+    },
+  };
+  const prepare = async () => {
+    const run = state.begin(
+      "a",
+      () => true,
+      () => {},
+    );
+    const reports = new Map();
+    const sample = () => [
+      {
+        sid: "s",
+        mapId: "m",
+        team: "t",
+        module: "Results",
+        pending: !reports.has("s"),
+      },
+    ];
+    return stageDevice(reader, run.signal, sample, reports, [], run);
+  };
+  expect((await prepare())?.page.roundId).toBe(2);
+  expect(calls).toEqual(["scope", "open", "scope", "view"]);
+  foreign = true;
+  await expect(prepare()).rejects.toThrow("Replay changed");
+});
+
+test("A to B to C to A rejects stale work even at identical keys", () => {
+  const state = new Preparation<string>();
+  let allowed = true;
+  const begin = (key: string) => {
+    const run = state.begin(
+      key,
+      () => allowed,
+      () => {},
+    );
+    run.resolve(["m"]);
+    run.record("m");
+    return run;
+  };
+  begin("a").commit("first");
+  const b = begin("b"),
+    c = begin("c"),
+    a = begin("a");
+  expect(() => b.commit("stale")).toThrow();
+  expect(() => c.record("m")).toThrow();
+  expect(state.displayed).toBe("first");
+  allowed = false;
+  expect(() => a.commit("expired")).toThrow();
+  expect(state.displayed).toBeUndefined();
+});
+
+test("compact dispositions precede the first full round, retries keep only committed products", async () => {
+  const state = new Preparation<Ready>(),
+    calls: string[] = [],
+    reports = new Map();
+  const selected = ["one", "two", "three"].map((sid) => ({
+    sid,
+    mapId: "map",
+    module: "Economy",
+    team: "team",
+    pending: false,
+  }));
+  let interrupt = true;
+  const reader: Reader = {
+    async call<T>(cmd: string, value: unknown) {
+      if (cmd === "scope") return [] as T;
+      if (cmd === "view")
+        return {
+          scopeId: "device",
+          matchId: "one",
+          mapId: "map",
+          roundId: 2,
+          start: 0,
+          mask: "mask",
+          total: 1,
+          events: [
+            {
+              eventId: "late",
+              action: {},
+              tickNs: "200",
+              lanes: {},
+              type: "round-started",
+            },
+          ],
+        } as T;
+      const { sid, compact } = value as { sid: string; compact: boolean };
+      calls.push(sid);
+      if (sid === "three" && interrupt) throw Error("Interrupted");
+      return {
+        compact,
+        index: {
+          sid,
+          maps: [
+            {
+              mapId: "map",
+              rounds: sid === "one" ? [2] : [],
+              participants: Array(10),
+            },
+          ],
+        },
+      } as T;
+    },
+  };
+  const prepare = async () => {
+    const run = state.begin(
+      "scope",
+      () => true,
+      () => {},
+    );
+    return stageDevice(reader, run.signal, () => selected, reports, [], run);
+  };
+  await expect(prepare()).rejects.toThrow("Interrupted");
+  expect(state.displayed).toBeUndefined();
+  interrupt = false;
+  expect((await prepare())?.page.roundId).toBe(2);
+  expect(calls).toEqual(["two", "three", "three", "one"]);
+  const run = state.begin(
+    "summary",
+    () => true,
+    () => {},
+  );
+  expect(
+    await stageDevice(
+      reader,
+      run.signal,
+      () => selected.slice(1),
+      reports,
+      [],
+      run,
+    ),
+  ).toBeUndefined();
+  expect(calls).toHaveLength(4);
+});
