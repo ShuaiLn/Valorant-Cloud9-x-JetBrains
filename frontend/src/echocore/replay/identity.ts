@@ -5,6 +5,17 @@ export type Person = {
   teamId?: string;
   agent?: string;
 };
+export function playerTip(person?: Person, nameVisible = false) {
+  const fields = [nameVisible ? undefined : person?.name, person?.agent];
+  return fields
+    .map((field) => field?.trim())
+    .filter(
+      (field) =>
+        field && !/^(unknown|unverified)( player| agent)?$/i.test(field),
+    )
+    .join(" \u00b7 ");
+}
+
 export const initialCamera = {
   depth: true,
   raw: false,

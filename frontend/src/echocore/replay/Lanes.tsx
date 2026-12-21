@@ -1,7 +1,7 @@
 import { describe } from "./Rail";
 import { Inspector } from "./Inspector";
 import { useState } from "react";
-import { lifeLabel, separation, teamSpread } from "../../device-tactics";
+import { lifeLabel, teamSpread } from "../../device-tactics";
 import {
   Face,
   victimSeparation,
@@ -10,8 +10,21 @@ import {
   type Portraits,
 } from "./Inspection";
 import { type Frame, type ReplayRead, value } from "./model";
+import { playerTip } from "./identity";
 import { Detail } from "./Detail";
 import { label, type Tick } from "./index";
+
+const stats = [
+  ["HP", "currentHealth"],
+  ["Armor", "currentArmor"],
+  ["Loadout", "loadoutValue"],
+] as const;
+
+function stat(lane: Frame["lanes"][string] | undefined, key: string) {
+  const n = lane?.[key]?.[0];
+  return typeof n === "number" && Number.isFinite(n) ? n : null;
+}
+
 export function contributions(player: string, evidence: Evidence) {
   const d = evidence.data;
   const sample = evidence.sample;
@@ -106,6 +119,9 @@ export function Lanes({
   jump: (index: number) => void;
 }) {
   const [tip, hint] = useState("");
+  const columns = stats.filter(([, key]) =>
+    people.some((p) => stat(row.lanes[p.id], key) != null),
+  );
   const groups = [...new Set(people.map((p) => p.teamId || p.team))];
   const lane = row.lanes[player] ?? {};
   const person = people.find((p) => p.id === player);
@@ -170,18 +186,6 @@ export function Lanes({
       )}
       {groups.map((team, i) => {
         const members = people.filter((p) => (p.teamId || p.team) === team);
-        const columns = ["HP", "Armor", "Loadout"]
-          .map((name, i) => ({ name, i }))
-          .filter(({ i }) =>
-            members.some((p) => {
-              const l = row.lanes[p.id];
-              return !![
-                l?.currentHealth,
-                l?.currentArmor,
-                l?.loadoutValue ?? l?.possession,
-              ][i];
-            }),
-          );
         const side = members
           .map((p) => row.lanes[p.id]?.side)
           .find((x) => x?.[2] === "Exact");
@@ -199,18 +203,20 @@ export function Lanes({
               </strong>
               {side && <small>{value(side)}</small>}
             </div>
-            <table>
+            <table className="ec-player-stats">
               <thead>
                 <tr>
                   <th>Player</th>
-                  {columns.map((c) => (
-                    <th key={c.name}>{c.name}</th>
+                  {columns.map(([name]) => (
+                    <th key={name}>{name}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {members.map((p) => {
                   const l = row.lanes[p.id] ?? {};
+                  const tooltip = tip === p.id && playerTip(p, true);
+                  const alive = l.alive?.[0];
                   const selectTip = () => hint(p.id);
                   return (
                     <tr
@@ -226,46 +232,25 @@ export function Lanes({
                           onBlur={() => hint("")}
                           onPointerLeave={() => hint("")}
                           onClick={() => select(player === p.id ? "" : p.id)}
-                          aria-describedby={
-                            tip === p.id ? "moment-tip" : undefined
-                          }
+                          aria-describedby={tooltip ? "moment-tip" : undefined}
                         >
                           <Face person={p} icons={icons} />
                           <span>
                             {p.name}
-                            <small>{l.alive && value(l.alive)}</small>
+                            {typeof alive === "boolean" && (
+                              <small>{alive ? "Alive" : "Out"}</small>
+                            )}
                           </span>
                         </button>
-                        {tip === p.id && (
+                        {tooltip && (
                           <span role="tooltip" id="moment-tip">
-                            {p.agent} · {value(l.side)} · XY {value(l.position)}{" "}
-                            · {lifeLabel(row.lifeSupport?.[p.id]?.[0] ?? 0)} ·{" "}
-                            {row.time}
-                            {person && (
-                              <>
-                                {" "}
-                                · Separation{" "}
-                                {row.paused || row.order === "Conflicting"
-                                  ? "unknown"
-                                  : (separation(lane, l)?.toFixed(1) ??
-                                    "unknown")}{" "}
-                                source units
-                              </>
-                            )}
+                            {tooltip}
                           </span>
                         )}
                       </td>
-                      {[
-                        l.currentHealth,
-                        l.currentArmor,
-                        l.loadoutValue ?? l.possession,
-                      ]
-                        .filter((_, i) => columns.some((c) => c.i === i))
-                        .map((v, j) => (
-                          <td key={j} title={value(v)}>
-                            {v ? value(v) : <span aria-label="Unknown">—</span>}
-                          </td>
-                        ))}
+                      {columns.map(([, key]) => (
+                        <td key={key}>{stat(l, key)}</td>
+                      ))}
                     </tr>
                   );
                 })}

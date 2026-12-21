@@ -2,7 +2,7 @@ import { Inspector } from "../replay/Inspector";
 import { Picker } from "../design-system/Picker";
 import { routeRequest, type Reader } from "../services/transport";
 import type { ReplayRead } from "../replay/model";
-import type { Link } from "../replay/identity";
+import { playerTip, type Link } from "../replay/identity";
 import { routeHistory } from "../../device-tactics";
 import { tracks, additional, initialFilter } from "./analysis";
 import { useState, useEffect, useMemo } from "react";
@@ -156,14 +156,9 @@ export function Movement({
         .map((p) => ({
           ...p,
           active: active ? landmarks.has(p) : p.i === index || p.pid === player,
-          label: [
-            who(p.pid),
-            ticks[p.i].time,
-            p.xy.join(", "),
-            lifeLabel(p.state),
-          ].join(" · "),
+          label: playerTip(people.find((person) => person.id === p.pid)),
         })),
-    [r, index, player, active, s.formation],
+    [r, index, player, active, s.formation, people],
   );
   const inspectPoint = (i: number, id: string) => {
     set({ event: i });

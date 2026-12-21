@@ -543,7 +543,7 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   expect(scroll.out[3][2]).toBeLessThanOrEqual(1080);
   expect(scroll.out.every((x) => x[1] === 0)).toBeTruthy();
   expect(scroll.out.slice(2, 7).every((x) => x[0] === 1)).toBeTruthy();
-  if (scroll.range > 0) await button("Show players & timeline").click();
+  await replay.locator(".ec-timeline").scrollIntoViewIfNeeded();
   await button("Next event").click();
   await at(1);
   await button("Previous event").click();

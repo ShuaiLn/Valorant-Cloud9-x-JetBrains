@@ -205,13 +205,8 @@ export function Workspace(props: Props) {
   const entry = useRef(0);
   const mappedIndex = useRef<number | undefined>(undefined);
   const videoButton = useRef<HTMLButtonElement>(null);
-  const [full, expand] = useState(saved?.expanded ?? false);
   const pin = useRef<HTMLDivElement>(null);
-  usePin(
-    pin,
-    !!axis,
-    !!player || drawer || mode !== "Replay" || full || !!video,
-  );
+  usePin(pin, !!axis, !!player || drawer || mode !== "Replay" || !!video);
   useLayoutEffect(() => {
     if (
       !saved &&
@@ -243,7 +238,6 @@ export function Workspace(props: Props) {
         ranges,
         filter,
         selected: selection,
-        expanded: full,
       };
   }, [
     key,
@@ -262,7 +256,6 @@ export function Workspace(props: Props) {
     ranges,
     filter,
     selection,
-    full,
   ]);
   useLayoutEffect(() => {
     if (player && pin.current) {
@@ -392,7 +385,7 @@ export function Workspace(props: Props) {
         e.preventDefault();
       }}
     >
-      <div className="ec-pin" ref={pin} data-expanded={full}>
+      <div className="ec-pin" ref={pin}>
         <div className="ec-pinned">
           {video ? (
             <header className="ec-line">
@@ -430,30 +423,6 @@ export function Workspace(props: Props) {
                   <ChevronRight />
                 </button>
               </div>
-              <button
-                className="ec-expand"
-                aria-pressed={full}
-                onClick={() => expand(!full)}
-              >
-                {full ? "Center map" : "Show players & timeline"}
-              </button>
-              {mode === "Replay" && (
-                <button
-                  onClick={() => {
-                    seek(index);
-                    set({
-                      filter: { ...analysis.filter, metric: "deaths" },
-                      page: 0,
-                      more: false,
-                      cell: null,
-                      group: 0,
-                    });
-                    selectMode("Heatmap");
-                  }}
-                >
-                  Death Heatmap
-                </button>
-              )}
               <Switch
                 items={modes}
                 selected={mode}

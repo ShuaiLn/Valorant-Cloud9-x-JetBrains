@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog } from "../design-system/controls";
 import { useLayoutEffect, useState, useRef } from "react";
 import type { Selection, Team } from "../selection/state";
@@ -258,7 +258,6 @@ export function MatchContext({
           {score && <b>{score}</b>}
         </span>
         {title && <small>{title}</small>}
-        <ChevronsUpDown size={15} />
       </button>
       {second && (
         <button

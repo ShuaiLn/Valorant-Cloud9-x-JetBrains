@@ -239,10 +239,7 @@ try {
     await expect(badge).toHaveCount(10);
     await expect(relief).toHaveAttribute("data-depth", "2.5D");
     if (process.argv.includes("--review33")) {
-      const expand = viewer.getByRole("button", {
-        name: "Show players & timeline",
-      });
-      if (await expand.isVisible()) await expand.click();
+      await viewer.locator(".ec-timeline").scrollIntoViewIfNeeded();
       await viewer.screenshot({
         path: "D:/ValorantIntelligenceData/cache/review33-expanded.png",
       });

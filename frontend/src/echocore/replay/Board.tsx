@@ -12,6 +12,7 @@ import {
 } from "../../heat-plane";
 import { norm } from "../../device-scope";
 import { lifeLabel } from "../../device-tactics";
+import { playerTip } from "./identity";
 import {
   exactXY,
   frameCamera,
@@ -469,7 +470,7 @@ export function ReplayBoard({
                 opacity={p.active ? 1 : 0.54}
                 onClick={() => inspectPoint?.(p.i, p.pid)}
               >
-                <title>{p.label}</title>
+                {p.label && <title>{p.label}</title>}
               </circle>
             );
           })}
@@ -477,6 +478,7 @@ export function ReplayBoard({
             paths
               .find((v) => v.id === p.id)
               ?.samples.map(({ xy, age, state }, i) => {
+                const tooltip = playerTip(p);
                 const pt = visible(xy);
                 if (!pt) return null;
                 return (
@@ -491,15 +493,7 @@ export function ReplayBoard({
                     strokeWidth={2}
                     fill={state === 2 ? p.ink : "var(--color-surface)"}
                   >
-                    <title>
-                      {p.name ||
-                        "Player " +
-                          (participants.findIndex(
-                            (person) => person.id === p.id,
-                          ) +
-                            1)}{" "}
-                      · −{age} s · {xy.join(", ")} · {lifeLabel(state)}
-                    </title>
+                    {tooltip && <title>{tooltip}</title>}
                   </circle>
                 );
               }),
@@ -557,6 +551,7 @@ export function ReplayBoard({
                         ? "Victim"
                         : ""
                     : "";
+              const tooltip = playerTip(p);
               const description = [
                 label,
                 agent || "",
@@ -591,7 +586,7 @@ export function ReplayBoard({
                     }
                   }}
                 >
-                  <title>{description}</title>
+                  {tooltip && <title>{tooltip}</title>}
                   <rect
                     className="badge-shell"
                     x={-width / 2}

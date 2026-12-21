@@ -102,11 +102,6 @@
   --side: 1 !important;
   --rail: 1 !important;
 }
-.ec-pin[data-expanded="true"] {
-  --side: 1 !important;
-  --rail: 1 !important;
-  height: auto;
-}
 .ec-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max(27%, 320px);
@@ -132,12 +127,6 @@
   opacity: var(--rail);
   padding: 12px 0;
   border-block: 1px solid var(--ec-rule);
-}
-.ec .ec-expand {
-  display: none;
-}
-.ec [data-fits="true"] .ec-expand {
-  display: inline-block;
 }
 .ec [data-pin="true"] {
   --stage: var(--fit);
@@ -229,6 +218,10 @@
   border: 0;
   border-bottom: 1px solid var(--ec-rule);
 }
+.ec .ec-player-stats :is(th, td) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 .ec .ec-lanes :is(th, td):first-child {
   width: 48%;
   text-align: left;
@@ -241,6 +234,11 @@
   padding: 2px;
   width: 100%;
   font-weight: 600;
+}
+.ec .ec-player-stats td button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ec .ec-lanes td small {
   display: block;
@@ -257,7 +255,9 @@
   z-index: 3;
   padding: 8px;
   background: var(--ec-raised);
-  width: min(290px, 88%);
+  width: max-content;
+  max-width: 88%;
+  white-space: normal;
   box-shadow: 0 4px 22px #0003;
   pointer-events: none;
 }

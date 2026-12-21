@@ -896,7 +896,7 @@ Load manifest entries for all eligible items. Decode visible images first, prefe
 
 Fix a single glass scoreboard geometrically at the viewport center along the top during relevant Analysis and match-linked briefing work. Anchor at 50% independently of unequal side controls. Reserve its measured height and adapt to narrow screens. Keep one active real matchup. For independent histories provide a compact secondary team mark switching to its actual match. Compress names to marks on downward scroll or after five seconds. Keep the score and useful map name. Never show internal identifiers or policy names.
 
-The scoreboard opens a glass popover grouped by real series with logos, names, active selection and per-map scores. Add date or competition only for disambiguation. Preserve previous and next actions. No adjacent select. Prepare the requested instance under the frozen scope and swap the entire frame atomically without a workspace reload. Retain the previous authorized display on failure.
+Center the map name beneath the score with no stacked chevron or reserved icon space. Clicking the scoreboard opens a glass popover grouped by real series with logos, names, active selection and per-map scores. Add date or competition only for disambiguation. Preserve previous and next arrows. No adjacent select. Prepare the requested instance under the frozen scope and swap the entire frame atomically without a workspace reload. Retain the previous authorized display on failure.
 
 **Universal result row** · Use `{Map Name} · {Team 1} {Score 1} – {Score 2} {Team 2}` in history, selection, scoreboard choices, evidence, reports and future equivalents. Resolve names and scores by actual ordered map participant IDs at event time, even when a series alias differs. Use map display names dynamically, consistent spacing, alignment and tabular numerals. Never sort by winner or team role. Omit patch and winner labels.
 
@@ -960,7 +960,7 @@ Limitations
 
 The right panel contains historical player states, selected evidence details and What-If controls. It never owns the global ranking. Keep Key Tactical Findings immediately after the timeline. The event-specific Trade Analysis expands inside the Timeline & Highlights region as an event detail drawer. Leave it collapsed until a supported event is selected. Do not insert a second permanent module between the timeline and findings.
 
-Start with the centered fitted map. Put Replay, Spatial and Heatmap in a compact mode switch. Reveal the right contextual panel for supported player states, health, armor and equipment by real side, evidence, filters or editing. Fit 70–75% map and 25–30% inspector with a 320 px practical minimum when possible. Give Timeline & Highlights and findings independent rows spanning both columns. Refit the default camera smoothly as the panel opens, closes or resizes. Keep the timeline, selected point and manual camera intent stable. Offer keyboard and touch actions without requiring scroll gestures.
+Start with the centered fitted map. Keep only Replay, Spatial and Heatmap in the header mode switch. Keep Death Heatmap inside Heatmap. Automatically reveal the player panel and Timeline & Highlights with the scroll behavior below, without a header toggle. Use the right contextual panel for supported player states, health, armor and equipment by real side, evidence, filters or editing. Fit 70–75% map and 25–30% inspector with a 320 px practical minimum when possible. Give Timeline & Highlights and findings independent rows spanning both columns. Refit the default camera smoothly as the panel opens, closes or resizes. Keep the timeline, selected point and manual camera intent stable. Offer keyboard and touch actions without requiring scroll gestures.
 
 Use one native scroll controller with measured geometry and a single scheduled frame. No added motion dependency is required. Use a single scroll progress value over the measured pin range. The following stops are initial tuning values. Measure available height after the scoreboard, safe areas and controls. On short screens switch to the direct expanded layout.
 
@@ -1019,7 +1019,9 @@ Use transport controls and timeline for playback state. Remove the gap button an
 - Playback buffering across paginated event windows.
 - Synchronization with the scoreboard, timeline, evidence, and analytical sections.
 
-Display agent portraits as the primary map markers. Reveal names and supplementary information through interaction.
+Display agent portraits as the primary map markers. Across Replay, Spatial and future equivalents, show only available player and agent names or supported stats on hover and focus. Omit placeholders, coordinates, timestamps, offsets and verification text. Skip tooltips that add nothing.
+
+Keep player rows compact and aligned. Show only Alive or Out beneath names when supported. Use single-line numbers for HP, Armor and Loadout. Preserve zero and leave missing cells blank. Keep freshness, coordinates, timing and verification logic intact.
 
 Selecting a player opens contextual branches for available equipment, recent actions, abilities, positioning, and related analytical findings.
 

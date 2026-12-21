@@ -12,7 +12,6 @@ export type Position = {
   speed: number;
   anchor?: { index: number; eventId: string };
   selected?: number;
-  expanded?: boolean;
   mask?: string;
   mode?: "Replay" | "Heatmap" | "Spatial";
   ranges?: Partial<Record<"Heatmap" | "Spatial", [number, number]>>;

@@ -37,8 +37,7 @@ export function usePin(
         !reduce.matches &&
         available >= 320 &&
         el.clientWidth >= 1040;
-      const pin = fits && !held && el.dataset.expanded !== "true";
-      el.dataset.fits = String(fits);
+      const pin = fits && !held;
       el.dataset.pin = String(pin);
       el.style.setProperty("--fit", Math.max(320, available) + "px");
       const panel = column?.querySelector<HTMLElement>(

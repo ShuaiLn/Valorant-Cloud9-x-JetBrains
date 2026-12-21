@@ -186,3 +186,15 @@ Next, owner Preview review of live selection, cancellation and retry, playback a
 Owner-requested local change on 913331b. The protected branch alias matched the build. Preview session logs showed the deployment hostname. Failed POST headers were unavailable. Reproduced the single-origin 403 locally. Backend configuration and auth now accept exact Vercel branch and deployment origins for celeste-eureka Preview and require matching Host. Worker and sync origins, API, schema and hosted settings unchanged.
 
 Six local cases passed with SDK 3.12.8 using tests/test_production_auth.py (test_preview_sign_in, test_production_admin_session, test_existing_code_permissions[participant]) and tests/test_access.py::test_admin. Owner deployment and live verification of both roles remain pending. No package or release change. EC-05 remains paused.
+
+### Protected Preview authentication verification · 2026-12-21 13:47–13:51 Pacific
+
+Owner-authorized targeted diagnosis. Vercel resolved the branch alias to 49297d8. Preview APP_BASE_URL for this branch matched the alias. Session logs at 13:45:19 and 13:46:34 still targeted 913331b. Direct hosted POSTs and Edge form submissions with synthetic invalid inputs reproduced both roles' 403 on the older deployment URL. Its backend.auth.origin requires the canonical alias. On 49297d8 both roles reached 401 at the alias and deployment URL (direct), also 401 in Edge at the alias. Cross-origin POSTs from the old origin to the alias remained 403. Use the branch alias for review.
+
+Original failed POST headers and runtime forwarded headers unavailable. Valid credential sessions untested. No application, configuration, schema or release change. EC-05 paused.
+
+### Replay presentation cleanup | 2026-12-21 14:02-14:06 Pacific
+
+Owner-requested local UIUX update on 49297d8 after Post-C8. Aligned numeric player rows, simplified Replay and Spatial hover text and removed the two header shortcuts. Automatic reveal and the Heatmap death filter remain. Targeted rendered row and tooltip checks, changed-module TypeScript diagnostics, mode source checks and whitespace checks passed. Browser behavior untested. No data, API, schema, release or package changes. Owner Preview review pending. EC-05 remains paused.
+
+Owner-requested scoreboard cleanup | 2026-12-21 14:06-14:07 Pacific | 49297d8 local. Updated UIUX and removed the stacked icon and grid column. Targeted syntax, trigger, navigation, layout source and whitespace checks passed. Browser review pending. EC-05 remains paused.
