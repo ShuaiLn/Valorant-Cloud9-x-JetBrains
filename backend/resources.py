@@ -36,8 +36,7 @@ def estimate(restricted, steps):
     return (6.0 if restricted else 0.20) * max(1, steps)
 
 
-def snapshot(db, period=None):
-    period = period or month()
+def _lock_month(db, period):
     db.execute(
         "INSERT INTO private.resource_month(period) VALUES (%s) ON CONFLICT DO NOTHING", (period,)
     )
@@ -48,6 +47,12 @@ def snapshot(db, period=None):
         """DELETE FROM private.reservations WHERE expires<=now() OR period<%s""", (period,)
     ).rowcount:
         resume(db)
+    return row
+
+
+def snapshot(db, period=None):
+    period = period or month()
+    row = _lock_month(db, period)
     holds = db.execute(
         """SELECT coalesce(sum(cpu),0) cpu, coalesce(sum(calls),0) calls,count(*) n
      FROM private.reservations WHERE period=%s""",
@@ -137,7 +142,9 @@ def resume(db):
 def reconcile(db, job, value, m):
     import orjson
 
-    row = snapshot(db)
+    # Settle under the same lock. Only the subsequent reservation needs the
+    # storage reading and hold totals, after the counters have been charged.
+    row = _lock_month(db, month())
     counts = (value or {}).get("cache", {})
     db.execute(
         """UPDATE private.resource_month SET cpu=cpu+%s,elapsed=elapsed+%s,

@@ -195,7 +195,7 @@ try {
   });
   await page.goto(origin + "/#match/match-replay");
   await page.getByLabel("Access code").fill(code);
-  await page.getByRole("button", { name: "Enter Match Room" }).press("Enter");
+  await page.getByRole("button", { name: "Enter EchoCore" }).press("Enter");
   const panel = page.getByRole("region", { name: "On-device replay" });
   const viewer = panel.getByRole("region", { name: "Historical replay" });
   const lanes = viewer.getByRole("region", { name: "Replay participants" });

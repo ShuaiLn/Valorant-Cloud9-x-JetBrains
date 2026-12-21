@@ -1,3 +1,4 @@
+import { interpretation, sources } from "./echocore/design-system/content";
 import { useEffect, useRef, useState } from "react";
 import { get } from "./api";
 import type { Scope } from "./Explorer";
@@ -82,7 +83,7 @@ function Finding({ s, r, open }: { s: Section; r: Report; open?: () => void }) {
         {s.metric} · {s.value}
       </p>
       <p>
-        {s.category} · {s.period} · {s.source}
+        {s.category} · {s.period} · {sources.get(s.source) ?? s.source}
       </p>
       <p>
         <strong>Trigger</strong> · {s.trigger}
@@ -97,7 +98,7 @@ function Finding({ s, r, open }: { s: Section; r: Report; open?: () => void }) {
         <strong>Risk</strong> · {s.risk}
       </p>
       <p>{s.limitation}</p>
-      {s.interpretation && (
+      {interpretation(s.interpretation) && (
         <p className="evidence">
           Cached AI interpretation · {s.model} · {s.interpretation}
         </p>
@@ -616,7 +617,7 @@ export function Reports({
                       {work?.id && job?.state === "COMPLETED" && (
                         <a
                           href={"/api/v1/exports/" + work.id}
-                          download="coach.pdf"
+                          download="EchoCore-coach.pdf"
                           onClick={() =>
                             setTimeout(() => track(undefined), 250)
                           }

@@ -1,0 +1,236 @@
+{
+  "handoff": "HANDOFF-EC-04-001",
+  "status": "COMPLETED",
+  "branch": "celeste-eureka",
+  "prior": "HANDOFF-EC-02-001",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "stage": 1,
+  "revision": "3.2",
+  "start": "2026-12-20T15:55:05-08:00",
+  "review": "2026-12-20T16:41:32-08:00",
+  "requirements": [
+    "REQ-VISION-45-004",
+    "REQ-VISION-45-318",
+    "REQ-VISION-45-322",
+    "REQ-VISION-45-324",
+    "REQ-VISION-45-326",
+    "REQ-VISION-45-329",
+    "REQ-VISION-45-349"
+  ],
+  "deploymentSha256": "7dea8305ff3fe30eefea738e49951f26078c037243cbf7b7aa75ebca9de105ce",
+  "outputs": {
+    "assets/Chart-BvEHZhyW.js": "d0f1c63de7b4bd17646f081392f10cc6108423bc9ca823fcef363129048246ac",
+    "assets/CreditOptions-g2Y6oxwU.js": "167f0716c499f553722f64b46e060e243121213d4981ef2104caf1797fb0213c",
+    "assets/DataCenter-BLdX_djD.js": "1a822b136fb75bbd3dcdef8555258e0c58ba8c27c1817eb93d638f78a1ce5364",
+    "assets/device-worker-B75bZUEy.js": "ee2e03e3e1fd519dea02392eb13bf26b1187aa659b0c2597f02dfd5488402680",
+    "assets/Findings-BkIPANov.js": "c6b1121f8d2db978baf470c0975576b397f93e60c981687a1feeb93f8ab70e1e",
+    "assets/History-B1bShMOo.js": "f61c91fcff101e16dd191b23fcfad1024408cb259d191577f198ff3224147166",
+    "assets/index-BY00L0fi.js": "fef15f0a20e40ef7b4a19887b60efd9fc546dd27d164167328301d8477227df6",
+    "assets/index-TMTiqhUT.css": "7fea8debc4cae3bcc1be2f9d2997a9c07e51fa78727b6ec179405a648445d337",
+    "assets/Integrations-BlW0BOpt.js": "090eadd1e77fa052d52d3b473cb4933d2d69e98d571619ce4e38c5ac781ddf33",
+    "assets/Management-Eto1hSY0.js": "66dd9518d85456564e2a5f6d31ad8b1c35fc5582a02b68bcc28d8bf6d11f9353",
+    "assets/Participant-C_BXJ91h.js": "a4a5b95562dd0e046679022748e5df4e9459d3d0b177cd2db87a9967169a4df0",
+    "assets/Participant-jTxZ_sbr.css": "fab6e3008b6fa65b290dd69f268f6b1b1d08bfab85d453dc2c5602ae7b51e64a",
+    "assets/Quality-DBje2x_R.js": "711065ceb6bcea746435dc6189151b57781b9755a31fb45173f16c411f9be0ab",
+    "assets/Rehearsal-BCz006Lm.js": "74dcdbd5c912d2fd482b1281df742ce4ab78685b9255bd40d9f7aff6b77b88c1",
+    "assets/Reports-tvDpXWS8.js": "aca748b97de9c672afa3484750b88b6dfbf12b4570f82f9d46c4b46830e8f7de",
+    "assets/Video-D4d54FLT.js": "5b22288d30a342f75234fedd9b722cad81bc6e7a080c855d2a4ddfc9e7cdffad",
+    "assets/Views-ShI6BcWc.js": "0cfc4d71b77a2abe5d91577c7d039732a959cc35b8a843ed896012a30b598d8b",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141",
+    "index.html": "1bcb714122312f896a2a4a61875303ab5628ab72f3c572bfd2e94a8f7d639ba1"
+  },
+  "checks": {
+    "unit": "PASS",
+    "integration": "PASS",
+    "e2e": "PASS",
+    "realData": "PASS",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN"
+  },
+  "device": {
+    "events": 1,
+    "violations": 0,
+    "exceptions": 0,
+    "known": false,
+    "nestedReturn": true,
+    "withdrawn": true
+  },
+  "eviction": {
+    "events": 2,
+    "violations": 0,
+    "exceptions": 0,
+    "equal": true,
+    "withdrawn": true
+  },
+  "activity": {
+    "steps": 6,
+    "feedbackP95": 48.4,
+    "reads": 24,
+    "expired": true,
+    "staleScopeDiscarded": true,
+    "paused": true,
+    "framesMs": {
+      "n": 152,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "timingsMs": {
+      "n": 24,
+      "median": 57.0,
+      "p95": 123,
+      "max": 171
+    },
+    "feedbackMs": {
+      "n": 24,
+      "median": 14.45,
+      "p95": 48.4,
+      "max": 50.4
+    }
+  },
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "rotation": false,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "rotation": false,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "rotation": false,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "touch": false,
+      "rotation": false,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "touch": true,
+      "rotation": true,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "touch": true,
+      "rotation": true,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "rotation": true,
+      "keyboard": true,
+      "outcome": "PASS"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "rotation": true,
+      "keyboard": true,
+      "outcome": "PASS"
+    }
+  ],
+  "themes": [
+    "Light",
+    "Dark",
+    "System"
+  ],
+  "reducedMotion": "System",
+  "browser": "Edge loopback",
+  "startup": {
+    "wall": 2.1770561000012094,
+    "body_bytes": 1311,
+    "api": {
+      "cpu": 1.609375,
+      "peak_sum_bytes": 116891648,
+      "rss_bytes": 116891648
+    },
+    "vite": {
+      "cpu": 5.03125,
+      "peak_sum_bytes": 388018176,
+      "rss_bytes": 377151488
+    },
+    "dist_bytes": 1277265,
+    "runtime_packages": 26,
+    "npm_packages": 112
+  },
+  "tests": {
+    "pytest": 407,
+    "affectedPythonRetest": 32,
+    "vitest": 83,
+    "relay": 4,
+    "edgeDistinct": 9,
+    "e2eCases": [
+      "E2E-EC-04-A",
+      "E2E-EC-04-B",
+      "E2E-EC-04-R"
+    ]
+  },
+  "transitions": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "IN_REVIEW",
+    "COMPLETED"
+  ],
+  "count": 3,
+  "release": false,
+  "blockers": [],
+  "health": {
+    "localTested": "HEALTHY",
+    "hosted": "UNKNOWN",
+    "release": "BLOCKED"
+  },
+  "recovery": "EchoCore-EC04-20261220-1555",
+  "archive": "handoff001.zip",
+  "inventory": 650,
+  "priorArchiveSha256": "57243a3c25ec8ced906acee68d3a5b5713be31778a101ba511b4e6abf92b5757",
+  "schema": "017",
+  "api": "v1",
+  "paid": false,
+  "automaticSync": false,
+  "newInputs": {
+    "docs/echocore/3.2/HANDOFF-EC-04-001.md": "d6cfc3a3476ae406638351dc05a58b2f7b45dd285c29ba56c61ea46e6ce1c343",
+    "docs/echocore/3.2/changes-004.json": "497fe0e1ccc6ec637f3cd67f158eb5b6660f76c6b906a7f01be7926d54383edb",
+    "frontend/e2e/activity32.spec.ts": "cecdde0c8571157097dac6e22022d83b4309786cc8eace60152eccfc83e80035",
+    "frontend/e2e/evidence32.spec.ts": "0eb5a6ce66cea73286171216eadb4f920471ed054a773358ede65911cde8b9db",
+    "frontend/src/echocore/activity.test.ts": "5c959dc451e6507a4e2413e75b1433daa3b965439f8d5106377b041aca9196b4",
+    "frontend/src/echocore/navigation/Evidence.tsx": "5568cf6126e2bd135f1862d9c41c410ca64f7a4d0f63121d616a522636d08a34",
+    "frontend/src/echocore/services/Manager.tsx": "21365544bfac8650f31d648972b38f60ceff2ab169ac627be2913c3e413ed52c",
+    "frontend/src/echocore/services/activity.tsx": "42e149c3ce8ec9b6e9e58971eb30cc9f216609bbae40b787cf6e4aa638953c6b",
+    "frontend/src/echocore/services/transport.ts": "da173f4e9927cfa94c9caadd53375aee1630afc5d87a89ad39c16375574dc9b6",
+    "scripts/echocore_activity.py": "f5e70c518f9d9809d0a15b9d3ac23bd7d904c4693297ec5568d518de78977810",
+    "scripts/echocore_pins.py": "55e101552294bd967e419d2d4f2ba2e6433c0494192ab87c8fca80c35f81c1b2",
+    "tests/test_echocore_activity.py": "366c91e3421a124e5486c632cbe9d2e0dede6f4899af9936da439e746be0b7fa"
+  },
+  "stop": "2026-12-20T16:42:06-08:00"
+}

@@ -1,0 +1,456 @@
+{
+  "status": "COMPLETED",
+  "handoff": "HANDOFF-EC-01-001",
+  "revision": "3.2",
+  "checkpoint": "EchoCore-EC01-20261220-1301",
+  "start": "2026-12-20T13:01:32-08:00",
+  "at": "2026-12-20T13:48:42-08:00",
+  "prior": "HANDOFF-EC-00-003",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "branch": "celeste-eureka",
+  "scope": "local only",
+  "release": false,
+  "hosted": "NOT_RUN",
+  "grants": "unchanged",
+  "schema": "017",
+  "api": "v1",
+  "engine": "159.0.4402.72",
+  "deploymentSha256": "3c554a049859db3d0e00b53dab09e6ed015e690f4c364331431752a593e71f90",
+  "outputs": {
+    "index.html": "c1357d9d2994854a3b127f478217c12a9542757280f17cbf4d0673497d6d5491",
+    "assets/Chart-z2bnXNg4.js": "38a495f8eca27131035e66d0ce008dc02ef6f294f3be8c2912358ef577d96460",
+    "assets/CreditOptions-BRHmlBMQ.js": "848807578ac5fcff1164c5d621d992d64c0465a79b4918e8bb8259851d418d30",
+    "assets/device-worker-AMIU6C7G.js": "8d8585c4c31c1b740f8a32c2d3483e54783ffe2acb9fef362ee1d35aae6f51ce",
+    "assets/index-C2kS8Fob.js": "04148b54ad179d7a67ece0e9fb873d26dc01919656d2cf722f58a97b670205ee",
+    "assets/index-KfoF1uxz.css": "a04971c729818e4c5fb9903291af7832df793ea44cadfa4d87c236e5d317d3a2",
+    "assets/Lab-BV7m5JG3.js": "eb462d0d6782cd54c6128098adc973016958f94cf0e1335f8d999043e5b2bf5a",
+    "assets/Lab-C5ir0-y-.css": "0c47e2e966239afec671ca6edfb555522b2f0e792a206754350d19050c39adad",
+    "assets/PracticePanel-DvCKdL6q.js": "1714d9c7920f3f90ed624142bb3aa94f0f79330020efeb69d40786c3b7137e09",
+    "assets/Reports-G1OYD0rc.js": "d087da10dbecf23857cf32dc5ce21ff9bd9e6a297dd3800ba0840cc5fd3a6901",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+  },
+  "filesAdded": {
+    "docs/echocore/3.2/EC-01.md": "a0c27d56fa800b13da1f029068e6b27eca00f8ea78b28752fe4fcd5b238faf73",
+    "docs/echocore/3.2/HANDOFF-EC-01-001.md": "d063f96e92bea1c6e5b35fba5a1e4a9d3164ba897ab0046742ac7130eccfc012",
+    "docs/echocore/3.2/changes-001.json": "aefc0ddb4e4d81677b228440a271bc5187249c9489daae0d2acc37ba3936f21a",
+    "frontend/brand.ts": "f47fb3148c7b636e16a6f8fda9f08211a02b9cff0c2f155cc44d7f6375786a26",
+    "frontend/review.config.ts": "3464cd7d164d2ad065b62d35a086ad4a8b8501ec75f89bbf17564b8b9bda3c14",
+    "frontend/review/appearance.mjs": "0bc268b5cb8d5b8e97478a80bd93d0400f46bc32766d7a1f5df7bccb387f78a0",
+    "frontend/review/book.ts": "eadda9b68f3e9b6734f38997f0a0d7b5f526cb21a3b677e4f7dac4b9fbbb1b2c",
+    "frontend/review/browser.mjs": "9e8cb383ea0d264b0c284498fb5ed578d043365d6f1a9f1c17136b79958a35ea",
+    "frontend/review/index.html": "1d096b2ece8dee74adbce8813384ee7788c5b3eaeb5b6518722e75962138e6a3",
+    "frontend/review/index.tsx": "af9f580a8f0373943ae9a99d0203aa9e73b48dd6590e88abbf89c6ab8a1bf5e3",
+    "frontend/review/matrix.mjs": "deeddaed0cfd853210e49e3b6e8934d83e799f8aa82822995f3c3db3d073da08",
+    "frontend/review/memory.ts": "0d75b083996054372e1a76b5391ec3532972dbac75187b4f464b4a385f678ce6",
+    "frontend/review/plane.tsx": "0ab965b05c2f7fd61cf033a3e718e450518df2fa976a51ca913476d68ab9d78d",
+    "frontend/review/review.css": "7c78648bd7d4c08872cbd3fc8f5a1ba3e233e4fff70e9d8f2a19a2a5b8dac0bd",
+    "frontend/review/sheets.tsx": "85c457d84879e95531739813bb122787de3c89d4f0c3e2bb2a7947b71ac89624",
+    "frontend/review/tsconfig.json": "b152db99a30e0b78298ea163afc45722e93ec211d17cc39a142f3f19bc81e719",
+    "frontend/src/echocore/design-system/appearance.tsx": "50f88daaa4dd09976ba3d576a9a29aa16be5d138cc0b7c7038bdd6b72423c510",
+    "frontend/src/echocore/design-system/content.ts": "3b38df042e0a86ed4f317670ab55984dc70acf760dba5ddacd59000dfb244b64",
+    "frontend/src/echocore/design-system/controls.tsx": "2ed2abc1a20705db26ae5653eacd1e2f824a8abb8c702a2406bd59825f9e4755",
+    "frontend/src/echocore/design-system/motion.ts": "7df7f12aeb075622d51bb30f3d309b4383ca578d1b1d2f741153edcf6fa87bc5",
+    "frontend/src/echocore/design-system/tokens.css": "35180e685bf1f6a17de7b616983d0f17597709988d09bb0f55be6a48431eea99",
+    "frontend/src/echocore/foundation.test.ts": "7e761f4824c353ed5da054579a0e8521a92acc12ab5f450d7a47e90ae3620235",
+    "logo.png": "e106ac8ba2b06bbf155dd1689cd367d3131754dc5f7b3e9a6097dbd5322bf4ee",
+    "scripts/echocore_checkpoint.py": "9fbafdb7cca99474ffaf1114a14e6f03ffcfdeea3a94e357df249dc109b3b502",
+    "scripts/echocore_pins.py": "074021faa1a21501a0ba7e7aab25cb6630e5db35023954a819b8b2311b20ea0a",
+    "tests/test_echocore_design.py": "6ab32236415621e71a2925b51c3a60bd6d8e6ff66b8e5cf1640c1c817b7d39a1"
+  },
+  "existingFileChanges": "changes-001.json",
+  "viewport": {
+    "1920x1080": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and pointer",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 6.7
+    },
+    "1440x900": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and pointer",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 6.7
+    },
+    "1366x768": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and pointer",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 7.5
+    },
+    "1280x720": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and pointer",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 7.2
+    },
+    "820x1180": {
+      "outcome": "PASS",
+      "orientation": "portrait",
+      "input": "keyboard and touch",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 7
+    },
+    "1180x820": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and touch",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 7.9
+    },
+    "390x844": {
+      "outcome": "PASS",
+      "orientation": "portrait",
+      "input": "keyboard and touch",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 7.2
+    },
+    "844x390": {
+      "outcome": "PASS",
+      "orientation": "landscape",
+      "input": "keyboard and touch",
+      "light": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "systemReduced": {
+        "ready": 58,
+        "primary": 58,
+        "secondary": 58,
+        "loading": 58,
+        "empty": 58,
+        "partial": 58,
+        "error": 58,
+        "denied": 58,
+        "interactive": 58
+      },
+      "recheck": {
+        "ready": 12
+      },
+      "themeRequests": 0,
+      "scrollP95ms": 6.5
+    }
+  },
+  "evidence": {
+    "screens/composition": {
+      "images": 128,
+      "report": "a4eb443f60037ccec22f0922b190a6e42cfec70d3c1a84d0ed463d3563ce9af5"
+    },
+    "screens/interaction": {
+      "images": 200,
+      "report": "7ec6a21f7d7a4ecea3b6b3808bff22d9d31c25667284b611485af68e56219aa3"
+    },
+    "screens-002/interaction": {
+      "images": 200,
+      "report": "7cecf8a7b77157d3b83affc94239e8b5647a66e571822f4dc32bcdc3c3d629d3"
+    },
+    "screens-002/final": {
+      "images": 242,
+      "report": "4136e387e6b63d2555451c5ec6018b0d0332b33242d94cdc8e15890f3a66793f"
+    },
+    "screens-002/recheck": {
+      "images": 104,
+      "report": "89abaf54fee2c0a3da49185c85c9e2c6746f0161a9cab66abf4ab81e2c1791eb"
+    },
+    "screens/appearance.json": "17c2e58cc1434f809082c9be245fca70298727a7c0aa25425fd969878a4b6249",
+    "screens/application-entry.png": "d33966bdcea50c3a4787c5db27bc96c4e4ad112bacb9f5b8d864eb33a1de0cbc",
+    "docs/jetbrains-evidence/screenshots/EC-01-PyCharm.png": "8d25d0ac08a12d50153dc624926a9cd5364bf176dfb552b4aa27e1cf6b7a21c0"
+  },
+  "appearance": [
+    {
+      "stored": "absent",
+      "first": [
+        "dark",
+        "dark",
+        0
+      ],
+      "requests": 0
+    },
+    {
+      "stored": "invalid",
+      "first": [
+        "dark",
+        "dark",
+        0
+      ],
+      "requests": 0
+    },
+    {
+      "stored": "blocked",
+      "first": [
+        "dark",
+        "dark",
+        0
+      ],
+      "requests": 0
+    },
+    {
+      "stored": "dark",
+      "first": [
+        "dark",
+        "dark",
+        0
+      ],
+      "requests": 0
+    },
+    {
+      "stored": "light",
+      "first": [
+        "light",
+        "light",
+        0
+      ],
+      "requests": 0
+    },
+    {
+      "stored": "system",
+      "first": [
+        "system",
+        "light",
+        0
+      ],
+      "requests": 0
+    }
+  ],
+  "required": {
+    "unit": "PASS",
+    "jobs": "PASS",
+    "cleanBuild": "PASS",
+    "composition": "PASS",
+    "interactions": "PASS",
+    "final": "PASS",
+    "localIntegration": "PASS",
+    "sourceRecovery": "PASS"
+  },
+  "blockers": [],
+  "preservedAttempts": [
+    "One initial contrast test error from three-digit CSS values. All five passed after normalization.",
+    "22 modal overlay checks failed on first interaction pass. Corrected and replayed.",
+    "394 passed and one worker deadline miss in the full Python run. Eight passed and one miss in isolation. 76 passed after correction.",
+    "Playwright returned a passed last run but the first Python reporter failed on GBK output."
+  ],
+  "regression": {
+    "pythonInitial": {
+      "passed": 394,
+      "failed": 1,
+      "warnings": 3
+    },
+    "pythonAffectedRetest": {
+      "passed": 76,
+      "failed": 0,
+      "warnings": 3
+    },
+    "vitest": 75,
+    "relay": 4,
+    "edgeLocal": 5,
+    "realData": "NOT_APPLICABLE",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN"
+  },
+  "startup": {
+    "wall": 11.517751499999576,
+    "body_bytes": 1311,
+    "api": {
+      "cpu": 5.640625,
+      "peak_sum_bytes": 116359168,
+      "rss_bytes": 116359168
+    },
+    "vite": {
+      "cpu": 10.578125,
+      "peak_sum_bytes": 278872064,
+      "rss_bytes": 277123072
+    },
+    "dist_bytes": 1258305,
+    "runtime_packages": 26,
+    "npm_packages": 112
+  },
+  "stop": "2026-12-20T13:49:13-08:00",
+  "health": {
+    "local": "HEALTHY",
+    "EC-01 hosted": "UNKNOWN",
+    "release": "BLOCKED"
+  }
+}

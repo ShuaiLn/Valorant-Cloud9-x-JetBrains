@@ -1,0 +1,89 @@
+{
+  "handoff": "HANDOFF-EC-00-002",
+  "requirement": [
+    "REQ-VISION-45-000",
+    "REQ-VISION-45-301"
+  ],
+  "verification": "VERIFY-EC-00",
+  "prior": "HANDOFF-EC-00-001",
+  "started": "2026-12-20T12:24:15-08:00",
+  "observed": "2026-12-20T12:34:52-08:00",
+  "planSha256": "35d1bd19f2f573de02b99ede2287b62ce432cc440ea7171723d9f5d2093ca20b",
+  "main": "f3bf2ed9ec706d19c5b4a0c7bb416da6b8afa58b",
+  "development": "1cb6d2f4a2025c95f3cf36237afa5397c27bec9b",
+  "checkout": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "project": "valorant-cloud9-x-jet-brains",
+  "status": {
+    "DEV": "PASS",
+    "CONFIG": "PASS",
+    "ISOLATION": "FAIL",
+    "PREVIEW": "FAIL"
+  },
+  "DEV": {
+    "repository": "PASS",
+    "preservation": "PASS",
+    "isolatedWorktree": "PASS",
+    "integration": "PASS",
+    "validator": "PASS",
+    "build": "PASS",
+    "tests": "PASS",
+    "rollback": "PASS"
+  },
+  "CONFIG": {
+    "gitIntegration": "PASS",
+    "productionBinding": "PASS",
+    "buildRules": "PASS",
+    "previewRouting": "PASS",
+    "predecessor": "PASS",
+    "production": "dpl_CFKRHiuZS7Bx4cxqJ9FsJ7g9vxgN",
+    "previous": "dpl_BaqmNXQC455uw1a8WJUaSRQVwg8j"
+  },
+  "ISOLATION": {
+    "variableScopes": "PASS",
+    "origins": "FAIL",
+    "sessions": "BLOCKED",
+    "database": "PASS",
+    "dispatch": "PASS",
+    "crossReadDenied": "PASS",
+    "crossWriteDenied": "PASS",
+    "frontendClean": "PASS",
+    "denialHarness": "017 rollback-only loopback PostgreSQL",
+    "route": "Existing signed Preview route and healthy fixed target. No dispatch sent."
+  },
+  "PREVIEW": {
+    "project": "valorant-cloud9-x-jet-brains",
+    "environment": "preview",
+    "sha": "1cb6d2f4a2025c95f3cf36237afa5397c27bec9b",
+    "branch": "celeste-eureka",
+    "build": "dpl_FgtFHYjK1W1K43zAtQJjJ9sV8uZk",
+    "aliasBuild": "dpl_FgtFHYjK1W1K43zAtQJjJ9sV8uZk",
+    "alias": "https://valorant-cloud9-x-jet-brains-git-celeste-eureka-ning17.vercel.app",
+    "ownerGitBuild": "PASS",
+    "protected": "PASS",
+    "persistentAlias": "PASS",
+    "login": "BLOCKED",
+    "allowedRead": "BLOCKED",
+    "deniedAction": "BLOCKED",
+    "productionUnchanged": "PASS",
+    "healthHTTP": 200,
+    "sessionHTTP": 401,
+    "sameOriginHTTP": 403,
+    "foreignOriginHTTP": 403,
+    "anonymousRootHTTP": 302,
+    "rootHTTP": 200
+  },
+  "correction": {
+    "key": "APP_BASE_URL",
+    "scope": "preview",
+    "branch": "celeste-eureka",
+    "oldEntriesUnchanged": 24,
+    "added": 1,
+    "effective": "future deployments only"
+  },
+  "inputs": {
+    "manifestSha256": "71058a8fa06b9698b7358ff3827e43035a54eab3777e961420498274f944c1a1",
+    "allowlistSha256": "fa681a92a76866a55cb1fb8b50f01e584d9129f24d9b7318fee64f02b2a78fa2",
+    "reviewInventorySha256": "64cb139d21655c458230bc995a1ab3200c0126236765bfe9046ddb1de79f1953",
+    "checkoutTree": "e701d9689419b1288ad11b9ad180a1b60e7b8030"
+  }
+}

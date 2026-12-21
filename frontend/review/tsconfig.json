@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "../src/echocore/**/*.ts",
+    "../src/echocore/**/*.tsx",
+    "../review.config.ts",
+    "*.tsx",
+    "*.ts"
+  ]
+}

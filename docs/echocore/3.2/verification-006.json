@@ -1,0 +1,448 @@
+{
+  "branch": "celeste-eureka",
+  "prior": "HANDOFF-EC-03-001",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "handoff": "HANDOFF-EC-06-001",
+  "start": "2026-12-20T18:27:25-08:00",
+  "review": "2026-12-20T20:26:58-08:00",
+  "stage": 2,
+  "requirements": [
+    "REQ-VISION-45-006",
+    "REQ-VISION-45-111",
+    "REQ-VISION-45-113",
+    "REQ-VISION-45-114",
+    "REQ-VISION-45-119",
+    "REQ-VISION-45-120",
+    "REQ-VISION-45-123",
+    "REQ-VISION-45-124",
+    "REQ-VISION-45-125",
+    "REQ-VISION-45-127",
+    "REQ-VISION-45-132",
+    "REQ-VISION-45-306",
+    "REQ-VISION-45-307",
+    "REQ-VISION-45-309",
+    "REQ-VISION-45-311",
+    "REQ-VISION-45-316",
+    "REQ-VISION-45-319",
+    "REQ-VISION-45-351"
+  ],
+  "status": "COMPLETED",
+  "transitions": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "IN_REVIEW",
+    "COMPLETED"
+  ],
+  "count": 5,
+  "release": false,
+  "blockers": [],
+  "tests": {
+    "pytest": 430,
+    "vitest": 100,
+    "relay": 4,
+    "edge": 11
+  },
+  "attempts": {
+    "pytest2": {
+      "passed": 428,
+      "failed": 2,
+      "exit": "0xC0000142"
+    },
+    "pytest3": {
+      "passed": 21,
+      "includesRetests": 2
+    }
+  },
+  "checks": {
+    "build": "PASS",
+    "recoveryReview": "PASS",
+    "publisherFixture": "PASS",
+    "unit": "PASS",
+    "integration": "PASS",
+    "e2e": "PASS",
+    "realData": "PASS",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN",
+    "livePublisher": "PARTIAL",
+    "hosted": "NOT_RUN",
+    "deviceClasses": "NOT_RUN"
+  },
+  "nestedReturn": true,
+  "device": {
+    "metrics": {
+      "controls": 100,
+      "controlP95": 18.100000001490116,
+      "trials": 100,
+      "seekP95": 17.900000002235174,
+      "frameP95": 16.799999999999272,
+      "median": 16.699999999999818
+    },
+    "opened": 5169.028099999996,
+    "before": {
+      "Documents": 6,
+      "Nodes": 5593,
+      "TaskDuration": 0.744511,
+      "JSHeapUsedSize": 14544152
+    },
+    "preCycles": {
+      "Documents": 2,
+      "Nodes": 4553,
+      "TaskDuration": 4.4353,
+      "JSHeapUsedSize": 24343248
+    },
+    "postCycles": {
+      "Documents": 2,
+      "Nodes": 7212,
+      "TaskDuration": 5.120762,
+      "JSHeapUsedSize": 52240228
+    },
+    "after": {
+      "Documents": 2,
+      "Nodes": 4011,
+      "TaskDuration": 15.062192,
+      "JSHeapUsedSize": 16534832
+    },
+    "device": {
+      "cores": 20,
+      "agent": "Edg/159.0.0.0",
+      "dpr": 1
+    },
+    "openWorkers": 1,
+    "report": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 759.59375,
+        "rail": 711.59375
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 759.59375,
+        "rail": 711.59375
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 759.59375,
+        "rail": 711.59375
+      }
+    ],
+    "events": 3,
+    "exceptions": 0,
+    "violations": 0,
+    "trade": true
+  },
+  "eviction": {
+    "events": 2,
+    "violations": 0,
+    "exceptions": 0,
+    "equal": true,
+    "withdrawn": true
+  },
+  "feedbackP95": 46.80000000074506,
+  "traceHost": {
+    "system": "Windows 11 build 26300",
+    "cpu": "Intel Core i7-13700H",
+    "ramMiB": 16108,
+    "graphics": [
+      "Iris Xe",
+      "RTX 4060 Laptop GPU"
+    ],
+    "power": "Balanced",
+    "display": "Edge headless, GPU disabled, nominal 60 Hz callback cadence. Physical refresh and throttling unmeasured.",
+    "viewport": [
+      1366,
+      768
+    ],
+    "scope": "One local host. One historical round within a three-series selection. Interruptions require explicit steps. No physical device class certification."
+  },
+  "traces": [
+    {
+      "frames": 3599,
+      "steps": 89,
+      "gaps": 15,
+      "ms": 60014.234000000004,
+      "p95": 16.799999999995634,
+      "medianFps": 59.880239520968516
+    },
+    {
+      "frames": 3601,
+      "steps": 90,
+      "gaps": 17,
+      "ms": 60014.20000000001,
+      "p95": 16.70000000001164,
+      "medianFps": 59.880239520968516
+    },
+    {
+      "frames": 3601,
+      "steps": 89,
+      "gaps": 16,
+      "ms": 60014.30000000002,
+      "p95": 16.79999999998836,
+      "medianFps": 59.8802395210207
+    },
+    {
+      "frames": 3601,
+      "steps": 90,
+      "gaps": 16,
+      "ms": 60014.234,
+      "p95": 16.70000000001164,
+      "medianFps": 59.8802395210207
+    },
+    {
+      "frames": 3601,
+      "steps": 93,
+      "gaps": 16,
+      "ms": 60014.20000000001,
+      "p95": 16.70000000001164,
+      "medianFps": 59.8802395210207
+    }
+  ],
+  "deploymentSha256": "72022550abb99b9c75ca82e3fa4d64dec72d12705bc291fdf20667d7d89f472b",
+  "outputs": {
+    "assets/Chart-B-emSXOd.js": "6ce07acddd666098307b827a1786e046f420478046a4e7f7830700fb22761aa7",
+    "assets/CreditOptions-D3Yl9r9m.js": "80131d3ce479cbe6819bce29c9d556754577008583cf0f9f1661abfd0b974b27",
+    "assets/DataCenter-B8IpCuDF.js": "1e415b1639d3c50883ab3e30216fb8dd5b61b8c3dec077ce9fb845b075ff4156",
+    "assets/device-worker-BfPppn_v.js": "064427a15a2871cab6805d218d335e82a7d8da6f9c3ce39e96bffc7b1d3d67e5",
+    "assets/Findings-cJdIDu7B.js": "d6f8dbd91378cfd899b340a03759b960bf7d0796eed3c16303f6d364615f9c4f",
+    "assets/History-Dye_Rw19.js": "aa817c564289d98209e1781b24a3529f9fa273a9b390838605cf286c7b864a66",
+    "assets/index-DB7GgXas.js": "40db4f3dd26fdd5359aae9cd95624519b735bb7a7a0ce448ed338a41eb583eed",
+    "assets/index-TMTiqhUT.css": "7fea8debc4cae3bcc1be2f9d2997a9c07e51fa78727b6ec179405a648445d337",
+    "assets/Integrations-C774ZS1O.js": "a1dd255f1f7cb0ef0889241c0ad8a4710cb38405a9c14916b2e41e530c0a4ddd",
+    "assets/Management-B98_ZLFo.js": "f02f79cbbc4d2a71f9dd107760f8c76a44735885db6cc5158cedf1a63d9d0c82",
+    "assets/Participant-BOq6KY-O.css": "590e936a52cfcff6182e3277a5a065e6623bdadd63d50d8b326e513158f31daa",
+    "assets/Participant-Dws6UgWw.js": "72d342578afc9e5487627269f597c54f78915c5a9b859c9c408915c673e9ffec",
+    "assets/Quality-kuKvszZ3.js": "39ab3695a7677bfb7d0e9b20324282458f809d4d45cdd160e3ec0b843a4cec2a",
+    "assets/Rehearsal-DoCiJk7R.js": "9f5258e6bdd7da67cfff680baaad8a1b8b16aed2889dd941f3bd0a1bd3527415",
+    "assets/Reports-C2f9sfy8.js": "bcb42c8b72cb4f809d4a22fdb982d824d54feb13212f667cc07f889aa519afb2",
+    "assets/Views-BS73-ms1.js": "ea156ad5151abc203d1bc470e7c0803cc5a4d51ce984bb428528994d31116b10",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141",
+    "index.html": "6e2b0f164ad05d6d6af0db92abfb3afd2dc9ccba4d7c34e4e6198601603fc1c1"
+  },
+  "newInputs": {
+    "docs/echocore/3.2/HANDOFF-EC-06-001.md": "e413d7f9728ffc129a34ec19c0fa6d1e3705ded61bbe8c0f964a2d26542b5ada",
+    "docs/echocore/3.2/changes-006.json": "2f468fa1a5a608c6b988172c94c8ebe2d4066dd496621fbc0fe7d477205aa2cf",
+    "frontend/e2e/deviceJourney.ts": "e95916a03423d095cd6402b6bb63f552f86c28df07f4fb9ea93bfbfe70b7fe06",
+    "frontend/e2e/replay32.spec.ts": "c1f96bd6ab6d7364df1ad36f6f1e151479b8c562dd27acc230c41a86a4ceab7e",
+    "frontend/src/echocore/replay.test.ts": "80cf23dfec86b25d7460432780772e6750fde5f2da0bc53380f416904a22fd86",
+    "frontend/src/echocore/replay/Detail.tsx": "7fa69c02a6fca3fbe7ddf5c77c92b79396bcb8e0f44a7587f4e5c796eca81f1c",
+    "frontend/src/echocore/replay/Inspection.tsx": "e5db20f058d2ec3ce2d24a55be5a2ba35b83008fce5048a6fcc9b3144ce79898",
+    "frontend/src/echocore/replay/Lanes.tsx": "ac9c64b0e4a6f3f8574e8f8e0ef37a8fedf4bb88d4b185e2494529fbeda0b847",
+    "frontend/src/echocore/replay/Rail.tsx": "f3abf842f61da67cc6e0d6857bfd328ca3d91e61d49e3369ed97aeaba34706bb",
+    "frontend/src/echocore/replay/Workspace.tsx": "663769d669e9a75bc2a0104a95564a198ebd218e19757d924e6a8a421757e353",
+    "frontend/src/echocore/replay/clock.ts": "988bd99fa6df5471a4ad426e03c4c97c13e466bcade002e3f9da417bcfc21950",
+    "frontend/src/echocore/replay/index.ts": "fb539e562cc73b3b43d6c24f21d62ce1e2e0072e947237f24ac1d3da055de8c1",
+    "frontend/src/echocore/replay/model.ts": "a6407ca46ba46646745cbf0fddc785a8b065572239017adf5ced9c1efee880c9",
+    "frontend/src/echocore/replay/pin.ts": "fd7c8f90a462d7e9c732eecc01f1fa0aac58cf5f0ca20bfa1419ead313dfcbfe",
+    "frontend/src/echocore/replay/publisher.ts": "fa40ea31e4d24d1b5924ce267b5c41db723eec44f9d3b273d2cfc9237c9a5032",
+    "frontend/src/echocore/replay/workspace.css": "672e84dbd1c3ba849583b03311c0cbd4508b323bcc69e47f52d68a5710ff1d37",
+    "scripts/echocore_pins.py": "6d4249a37a0aa558ef826c0d5f54687c5817bcd7a6e2f10a037dcfb0f8d99c83",
+    "scripts/echocore_replay.py": "be640fae3a6c0cdbd01ee4efe25cb0b8d7a38aa31c2c1ffa0e98dede1f9668de"
+  },
+  "stop": "2026-12-20T20:27:14-08:00"
+}

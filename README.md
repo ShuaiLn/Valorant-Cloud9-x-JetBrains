@@ -1,8 +1,8 @@
-# Match Room
+# EchoCore
 
 Use the [schema 017 worker rollout](docs/worker-routing.md) for current Production and protected Preview routing, local sync configuration, verification and recovery. Earlier single-destination setup instructions apply to their archived builds.
 
-Match Room provides authenticated VALORANT scouting, durable analysis and notification history. Start with the [Phase 3 completion report](docs/phase-3-report.md) and [scouting, playback and recovery guide](docs/phase-3.md). Read the [Phase 2 completion report](docs/phase-2-report.md) and [verification and recovery guide](docs/phase-2.md). Read the [Phase 1 service guide](docs/phase-1.md) and [completion report](docs/phase-1-report.md). [Resume development](PROGRESS.md) or review the [plan](MASTER_PLAN.md), [verification gaps](KNOWN_ISSUES.md) and [measurements](BENCHMARKS.md). The original planning documents are preserved. Read the [current Phase 0 report](docs/phase-0-hosted.md), [original local checkpoint](docs/phase-0.md), [workload results](docs/capacity.md) and [network and storage results](docs/resources.md).
+EchoCore provides authenticated VALORANT scouting, durable analysis and notification history. Start with the [Phase 3 completion report](docs/phase-3-report.md) and [scouting, playback and recovery guide](docs/phase-3.md). Read the [Phase 2 completion report](docs/phase-2-report.md) and [verification and recovery guide](docs/phase-2.md). Read the [Phase 1 service guide](docs/phase-1.md) and [completion report](docs/phase-1-report.md). [Resume development](PROGRESS.md) or review the [plan](MASTER_PLAN.md), [verification gaps](KNOWN_ISSUES.md) and [measurements](BENCHMARKS.md). The original planning documents are preserved. Read the [current Phase 0 report](docs/phase-0-hosted.md), [original local checkpoint](docs/phase-0.md), [workload results](docs/capacity.md) and [network and storage results](docs/resources.md).
 
 ## Local Windows setup
 
@@ -39,7 +39,7 @@ npm.cmd --prefix frontend run build
 npm.cmd --prefix frontend run e2e
 ```
 
-The installer uses the [EDB Windows archive](https://www.enterprisedb.com/download-postgresql-binaries) and checks its SHA-256. Setup creates private credentials and a dedicated PostgreSQL 17.12 cluster on 127.0.0.1 port 55439. Only use this data directory for Match Room. Retain the generated private D:/ValorantIntelligenceData/.env and use .env.example solely for names and optional values. The application connects with the limited match_app role. Configuration failures stop startup. Keep third-party keys out of Vite.
+The installer uses the [EDB Windows archive](https://www.enterprisedb.com/download-postgresql-binaries) and checks its SHA-256. Setup creates private credentials and a dedicated PostgreSQL 17.12 cluster on 127.0.0.1 port 55439. Only use this data directory for EchoCore. Retain the generated private D:/ValorantIntelligenceData/.env and use .env.example solely for names and optional values. The application connects with the limited match_app role. Configuration failures stop startup. Keep third-party keys out of Vite.
 
 Run `& $py -B main.py` and `npm.cmd --prefix frontend run dev` in separate terminals with the settings above. Open http://127.0.0.1:5173 in Edge. Sign in privately using the seven-day code in `D:\ValorantIntelligenceData\developer.private`. Keep the contents out of chat, console logs and the repository. If expired, issue a fresh code with `& $py -B -m scripts.code newlabel`. The Vite proxy forwards /api/v1/health to FastAPI on 8042. Stop each terminal with Ctrl+C and run `& $py -B -m scripts.local stop`. The setup command restarts the database. Use `scripts.local up` to apply pending migrations. `scripts.local down` removes the latest migration and its data, so use an empty test database or back up the dedicated cluster first.
 

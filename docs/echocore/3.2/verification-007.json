@@ -1,0 +1,845 @@
+{
+  "branch": "celeste-eureka",
+  "prior": "HANDOFF-EC-06-001",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "handoff": "HANDOFF-EC-07-001",
+  "start": "2026-12-20T21:07:58-08:00",
+  "stage": 3,
+  "requirements": [
+    "REQ-VISION-45-007",
+    "REQ-VISION-45-112",
+    "REQ-VISION-45-122",
+    "REQ-VISION-45-126",
+    "REQ-VISION-45-128",
+    "REQ-VISION-45-129",
+    "REQ-VISION-45-130",
+    "REQ-VISION-45-131",
+    "REQ-VISION-45-159",
+    "REQ-VISION-45-160",
+    "REQ-VISION-45-330",
+    "REQ-VISION-45-331",
+    "REQ-VISION-45-335",
+    "REQ-VISION-45-352"
+  ],
+  "status": "COMPLETED",
+  "transitions": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "IN_REVIEW",
+    "COMPLETED"
+  ],
+  "count": 6,
+  "release": false,
+  "blockers": [],
+  "checks": {
+    "unit": "PASS",
+    "realData": "PASS",
+    "build": "PASS",
+    "projection": "PASS",
+    "integration": "PASS",
+    "e2e": "PASS",
+    "recoveryReview": "PASS",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN",
+    "hosted": "NOT_RUN",
+    "deviceClasses": "NOT_RUN"
+  },
+  "deploymentSha256": "6ef4d465515f7d70d91dc8766079787956d2c1c6ae90611066b9bcfcf8698f59",
+  "outputs": {
+    "assets/Chart-DmZHjmEw.js": "a4639611202efdcccb205aaad92ba545f78843e5304517a89d86d528672b4737",
+    "assets/CreditOptions-BhM_Cg2Y.js": "62817c01c0aa25343e8f4a02fd5fad1f7318d6565aabe656345452e6cae95ff4",
+    "assets/DataCenter-L5DuoDes.js": "37bd3677f9a8227147be93f49c4569cf3e83a5a8cae5094b74dd5a7912db786f",
+    "assets/device-worker-CSGQbbMN.js": "9dbca743de8b00d6aaee72a9649b4ad4529f2e4ef33fb29b0f5f44efd9c8e7e5",
+    "assets/Findings-BLLKw9Q4.js": "4a37e3b017395459ed6a36f299500afb4ef1ce6199855b03f2fbecccfc7d288b",
+    "assets/History-B7GcAo8j.js": "502afb356751f24f3b474eaf423dd41d0507cb70ce4f80edafe8e73647295b62",
+    "assets/index-CGgfK6C2.js": "84e316dc039f83a2a989dc990f227f82978777d62a313570932717307f1e9574",
+    "assets/index-TMTiqhUT.css": "7fea8debc4cae3bcc1be2f9d2997a9c07e51fa78727b6ec179405a648445d337",
+    "assets/Integrations-CQlOpzKL.js": "185738754d435041e78dab2c6d1f8aa9a90e2571b8ec4b80ac0b65ee119bb3a3",
+    "assets/Management-B5Bp-I6n.js": "5b2af16a0f261bb9d501d7d8cae976365d7da2ebf2d528a9379c21c40efc95e8",
+    "assets/Participant-BU8wiqWq.css": "550b59b1a1fdabe7f7031eb677384e611509e1f6661c94ed60d0a20b96ea8709",
+    "assets/Participant-DtwR4IJR.js": "f82ef12aa42104eae56c988676b75fe42b56ce41397beb06b0936efbff7d59d4",
+    "assets/Quality-BI57EGdz.js": "bf16e26e671f63ff7f45f00e530d4858f2970d475993693e8611de4386bc4167",
+    "assets/Rehearsal-DIaY0C5J.js": "f7b46c86b64ec8cb14244e79968788f7e9af2920b1821afd98a2f6a88aa88bb4",
+    "assets/Reports-DyUwJeZv.js": "96e6feaafe3dfd07fdbb9ff04ce4eac4c12276f7628204892519e99754307c19",
+    "assets/Views-C1Hs4BFt.js": "8c9be6ce70f1170adeee9113adf73ce58df2cc65196f3649aa7329e47d6b346d",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141",
+    "index.html": "4e9ff1322d93678eae0f6db027506ad25c8868ee5490165c8192bd25750f124e"
+  },
+  "review": "2026-12-20T21:49:21-08:00",
+  "tests": {
+    "pytest": 431,
+    "vitest": 106,
+    "relay": 4,
+    "edge": 12
+  },
+  "maxCssError": 3.841145843352933e-05,
+  "spatial": {
+    "before": {
+      "Documents": 6,
+      "Nodes": 5325,
+      "TaskDuration": 1.801927,
+      "JSHeapUsedSize": 13649292
+    },
+    "after": {
+      "Documents": 2,
+      "Nodes": 7981,
+      "TaskDuration": 17.669957,
+      "JSHeapUsedSize": 37418888
+    },
+    "opened": 19296.367599999998,
+    "metrics": {
+      "inputP95": 58.60000000009313,
+      "frames": 180,
+      "p95": 16.700000000004366,
+      "fps": 59.880239520968516
+    },
+    "links": 8,
+    "report": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Spatial",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Heatmap",
+        "theme": "dark",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Spatial",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Heatmap",
+        "theme": "light",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Spatial",
+        "theme": "system",
+        "overflow": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "Heatmap",
+        "theme": "system",
+        "overflow": 0
+      }
+    ],
+    "events": 1,
+    "violations": 0,
+    "exceptions": 0
+  },
+  "attempts": {
+    "pytest": {
+      "pass": 421,
+      "failed": 10,
+      "retestsPassed": 10
+    },
+    "firstEdge": {
+      "p95": 134.1,
+      "jump": "FAIL"
+    },
+    "secondEdge": {
+      "p95": 47.9,
+      "jump": "PASS"
+    },
+    "initialEvidence": {
+      "cellBundle": "FAIL",
+      "exactReturn": "FAIL",
+      "retestPassed": 3
+    },
+    "resumeDatabase": "Loopback unavailable before restart",
+    "serverFocus": {
+      "exactReturn": "FAIL",
+      "deadlineMs": 5000,
+      "observation": "Evidence link was present late and inactive",
+      "retest": "PASS"
+    }
+  },
+  "traceHost": {
+    "system": "Windows 11 build 26300",
+    "cpu": "Intel Core i7-13700H",
+    "ramMiB": 16108,
+    "graphics": [
+      "Iris Xe",
+      "RTX 4060 Laptop GPU"
+    ],
+    "power": "Balanced",
+    "display": "Edge headless, GPU disabled, nominal 60 Hz callback cadence. Physical refresh and throttling unmeasured.",
+    "viewport": [
+      1366,
+      768
+    ],
+    "scope": "One local host. One historical round within a three-series selection. Interruptions require explicit steps. No physical device class certification."
+  },
+  "newInputs": {
+    "docs/echocore/3.2/HANDOFF-EC-07-001.md": "eb21a585ee972ef99c6fa14c749600558a7eea0111654c3e09e029d0f3239701",
+    "docs/echocore/3.2/changes-007.json": "944ca56a714d8a98d73d274596c7840701d70e5d00ab14dcec0c9f0feb14edbe",
+    "frontend/e2e/spatial32.spec.ts": "da036d5b584d0ff5c0d70e7265a0bfd715c542ef03a723421ff6894d80657292",
+    "frontend/src/echocore/spatial.test.ts": "b617c837551f25e200f719a2c46f784bb01f594018dd47732898c47610d6d51f",
+    "frontend/src/echocore/spatial/Field.tsx": "8c72f4e9a995882959824d7884fbd000243f0b30562e5055fd1250a43999de2b",
+    "frontend/src/echocore/spatial/Movement.tsx": "a2e209dd9cc15278434e05adbf636079440cb743c7f6a5eabbe3974d1faff8e8",
+    "frontend/src/echocore/spatial/Relief.tsx": "f1401d80982e337d9776a40b29958e6074959bbf36993a1a21008f8e064480f1",
+    "frontend/src/echocore/spatial/analysis.ts": "b6b340c3b4c5633a09dd5bc330f3431c5cc7ae7a3c1ae0517aac6d6d874db8e1",
+    "frontend/src/echocore/spatial/projection.ts": "be127856411f83260d32fbc2f376c2cd045793f5b2277faa2c5a8d3d30c97b4e",
+    "frontend/src/echocore/spatial/samples.ts": "4395435fdba23ded019da0d608eb9213f0a713d820c3d2c5cb6d0b304ffc8bbf",
+    "frontend/src/echocore/spatial/spatial.css": "f80cf2379fd43cb8c8335175d6e79a79b86da3ecf47fef16771b8502d0d2fdf0",
+    "scripts/echocore_pins.py": "47cac399577287eef55ac125f47fb9ac6b8ea45a3fbe67303552452d5fb81e3b",
+    "scripts/echocore_spatial.py": "3d7319541f094795672495b6299f142d9271ee1d5c952efea5426b5ed6675067",
+    "tests/test_echocore_spatial.py": "8b83ca94fc69ce4ae77b7b1617ab0de596df65e4c9c395f6ace5e0b2fd244b21"
+  },
+  "eviction": {
+    "events": 2,
+    "violations": 0,
+    "exceptions": 0,
+    "equal": true,
+    "withdrawn": true
+  },
+  "nestedReturn": true,
+  "projectionErrors": {
+    "actor": 2.644856772349158e-05,
+    "cell": 6.103515659106051e-06,
+    "event": 3.841145843352933e-05
+  },
+  "device": {
+    "metrics": {
+      "controls": 100,
+      "controlP95": 17.699999999953434,
+      "trials": 100,
+      "seekP95": 18.5,
+      "frameP95": 16.700000000000728,
+      "median": 16.69999999999891
+    },
+    "opened": 12390.7009,
+    "before": {
+      "Documents": 6,
+      "Nodes": 5666,
+      "TaskDuration": 1.859965,
+      "JSHeapUsedSize": 18768444
+    },
+    "preCycles": {
+      "Documents": 2,
+      "Nodes": 4213,
+      "TaskDuration": 10.507854,
+      "JSHeapUsedSize": 16252612
+    },
+    "postCycles": {
+      "Documents": 2,
+      "Nodes": 6996,
+      "TaskDuration": 12.653149,
+      "JSHeapUsedSize": 49128612
+    },
+    "after": {
+      "Documents": 2,
+      "Nodes": 4014,
+      "TaskDuration": 31.706943,
+      "JSHeapUsedSize": 18805488
+    },
+    "device": {
+      "cores": 20,
+      "agent": "Edg/159.0.0.0",
+      "dpr": 1
+    },
+    "openWorkers": 1,
+    "report": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 1031.203125,
+        "rail": 1392
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 926.09375,
+        "rail": 1248
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 877.46875,
+        "rail": 1181.390625
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "system",
+        "keyboard": true,
+        "touch": false,
+        "stage": 812,
+        "rail": 1104
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 820,
+        "height": 1180,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 738,
+        "rail": 690
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 1180,
+        "height": 820,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 722,
+        "rail": 1014
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 351,
+        "rail": 303
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "light",
+        "keyboard": true,
+        "touch": false,
+        "stage": 759.59375,
+        "rail": 711.59375
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "dark",
+        "keyboard": true,
+        "touch": false,
+        "stage": 759.59375,
+        "rail": 711.59375
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "theme": "system",
+        "keyboard": true,
+        "touch": true,
+        "stage": 759.59375,
+        "rail": 711.59375
+      }
+    ],
+    "events": 3,
+    "exceptions": 0,
+    "violations": 0,
+    "trade": true
+  },
+  "traces": [
+    {
+      "frames": 3597,
+      "steps": 89,
+      "gaps": 15,
+      "ms": 60014.168000000005,
+      "p95": 16.70000000001164,
+      "medianFps": 59.880239520968516
+    },
+    {
+      "frames": 3599,
+      "steps": 90,
+      "gaps": 17,
+      "ms": 60014.30000000002,
+      "p95": 16.79999999998836,
+      "medianFps": 59.880239520968516
+    },
+    {
+      "frames": 3601,
+      "steps": 89,
+      "gaps": 16,
+      "ms": 60014.168000000005,
+      "p95": 16.70000000001164,
+      "medianFps": 59.8802395210207
+    },
+    {
+      "frames": 3597,
+      "steps": 90,
+      "gaps": 16,
+      "ms": 60014.19999999998,
+      "p95": 16.70000000001164,
+      "medianFps": 59.8802395210207
+    },
+    {
+      "frames": 3600,
+      "steps": 93,
+      "gaps": 16,
+      "ms": 60014.26800000004,
+      "p95": 16.70000000001164,
+      "medianFps": 59.88023952091634
+    }
+  ],
+  "feedbackP95": 40.800000000046566,
+  "projectionBrowser": "Microsoft Edge 159.0.4402.72",
+  "edgeSuites": {
+    "activity32": 1,
+    "selection32": 1,
+    "integration": 1,
+    "isolation": 2,
+    "coach": 2,
+    "evidence32": 3,
+    "spatial32": 1,
+    "replay32": 1
+  },
+  "evidence": {
+    "observationDots": 39,
+    "sourceCellRows": 17,
+    "evidenceJump": "PASS",
+    "withdrawal": true,
+    "observedFrequency": false,
+    "projectionFixture": "Isolated synthetic image and transform",
+    "deviceDisplay": "Raw XY",
+    "authorizedHistory": "Local only"
+  },
+  "stop": "2026-12-20T22:33:19-08:00"
+}

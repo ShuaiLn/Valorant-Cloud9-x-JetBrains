@@ -1,0 +1,466 @@
+{
+  "version": "3.2.0",
+  "common": "Revision 3.2 is a compatibility registry. Reuse the producer named in plan §3 for every matching method. A catalog row supplies a definition and a test, never an instruction to implement the method again. A distinct proposed variant is conditional on a documented gap. Apply §1.3 to user projections and §9.2 to the separate Simulation Details view. Private audit fields remain internal.\n\n**Shared rules inherited by every row**\n\n- Version analytics independently of the HTTP schema. A change to inputs, units, thresholds, tie-breaks, exclusions, denominator, uncertainty, features, seed or training cutoff creates a new method revision. Canonical identity includes source, series, map instance, round, participant identity where applicable, and method revision. Return eligible and excluded counts by reason and the actual supporting anchors.\n- Validate identity, scope, permissions, units, monotone clocks, side, map revision and method support before aggregation. Distinct IDs count once per opportunity. Unknown, unavailable, invalid, withheld and insufficient values are null with separate reason codes. Never treat a missing field as a negative observation. Preserve independently observed zero. A zero denominator yields null. Unless stricter gates apply, one complete opportunity supports a descriptive value only.\n- Preserve provider ticks as exact integer nanoseconds internally, serialized as decimal strings when needed. Compare tick differences before converting to milliseconds. Order ties by source sequence, ordinal and stable ID. Unresolved simultaneous causality stays unknown. Time spans are [start,end) except explicitly inclusive response windows. Do not join across round, life, pause, session, feed or identity boundaries. Never feed display interpolation to analytics.\n- Aggregate binary rates as 100 × true / known. No averaging of percentages across unequal denominators. Show counts. Descriptive rates have no inferential claim. For uncertainty on clustered rates use the registered series bootstrap when eligible. Only a recurrence claim requires three distinct qualifying occurrences in at least two independent series plus its original method gates. A single observation can enter the list. Apply finding.impact separately. Label signed differences in percentage points.\n- Preserve exact integers and rational contributions through ordering. For new cross-runtime score inputs supplied as decimals, serialize decimal ratios canonically before comparison. Use float64 for continuous transforms. Round half-even only at display, one decimal for percentages, two for distances. Reject NaN and infinity. Numeric equality requires absolute error ≤ absTol + relTol × max(abs(reference), abs(actual)). Exact discrete fields include masks, occurrence IDs, tiers, order, chosen events and exclusions. Compare matrix shape and every cell.\n- New paired reference runs use a shared frozen draw-index stream. Generate from an unsigned nonzero 32-bit seed using xorshift32 shifts left 13, right 17, left 5, XOR and mask to 32 bits after each step. Use logical right shift. Reject words above the largest multiple of n in the nonzero generator range, index (word−1) mod n. Iterate in stable series and connection ID order. Reuse indices in both arms. Preserve existing versioned RNGs for previously computed results. Other rows use no randomness unless they inherit a sampled result.\n- Model qualification is per artifact, domain and output. Require its digest, feature names and units, transformations, training cut, calibration, test split, label direction and inference precision. No surrogate weights, silent fills or fallback predictions. Block release for unverifiable model bindings.",
+  "methods": [
+    {
+      "id": "event.order",
+      "version": "1.0-proposed",
+      "inputs": "tickNs, sequence, ordinal, ID",
+      "calculationAndUnit": "Sort exact tick then source order and ID. Emit ordered IDs.",
+      "eligibility": "Deduplicate stable source identity. Flag conflicts.",
+      "acceptance": "Tied events survive pagination exactly once.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "event.state",
+      "version": "1.0-proposed",
+      "inputs": "ordered lanes, event anchor",
+      "calculationAndUnit": "Last strictly earlier valid observation and first supported post-event state, with offsets in ms.",
+      "eligibility": "Per-field source freshness. Preserve missing actors.",
+      "acceptance": "No stale HP or equipment treated as exact.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "timeline.importance",
+      "version": "1.0-proposed",
+      "inputs": "Selected anchor, type, source order, viewport",
+      "calculationAndUnit": "Selected and linked response, objective, elimination, contextual, minor. Within tier order by tick, ordinal then ID.",
+      "eligibility": "Display grouping only, one default lane.",
+      "acceptance": "Tied times remain individually accessible with unchanged ticks.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "trade.outcome",
+      "version": "1.0-proposed",
+      "inputs": "opposing death, actor, victim team, later stream",
+      "calculationAndUnit": "First later teammate elimination of original killer in (0,5000] ms. Return category and delay in ms.",
+      "eligibility": "Split gaps over 3000 ms and breaks. Unresolved ties or incomplete follow-up without conversion stay unknown. Damage alone is an attempt.",
+      "acceptance": "Test unrelated target and 4999/5000/5001 ms with continuous feed.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "trade.rate",
+      "version": "1.0-proposed",
+      "inputs": "resolved opposing deaths",
+      "calculationAndUnit": "100 × actual trades / classifiable opposing deaths, percent.",
+      "eligibility": "Exclude unknown and non-opposing deaths.",
+      "acceptance": "Two trades among four classifiable deaths yield 50%. ",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "death.firstRound",
+      "version": "1.0-proposed",
+      "inputs": "Player, series, map instance, round, ordered deaths",
+      "calculationAndUnit": "First death for a player per round. Preserve historical first-death-1 grouping.",
+      "eligibility": "Existing observation, side, agent and winner gates.",
+      "acceptance": "Revival changes only the new per-life method.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "video.mapping",
+      "version": "1.0-proposed",
+      "inputs": "Publisher segment and associated source event",
+      "calculationAndUnit": "Use publisher time in ms. Resolve only in a verified half-open segment.",
+      "eligibility": "Current publisher offset and event identity required.",
+      "acceptance": "Outside segment no historical seek.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "prediction.round",
+      "version": "1.0-proposed",
+      "inputs": "signed prior margin, living and loadout differences, update flag and validated artifact",
+      "calculationAndUnit": "Use artifact transform and signed slot-one logistic output 100/(1+exp(−linear predictor)). Paired swing is post%−pre% in pp.",
+      "eligibility": "Exact paired event, valid clock, nonterminal, qualified domain only. Edited predictions require independent qualification. No placeholder coefficients.",
+      "acceptance": "Historical output matches frozen artifact within tolerance. Missing artifact or unsupported edits suppress output.",
+      "absTol": 1e-07,
+      "relTol": 1e-06
+    },
+    {
+      "id": "geometry.transform",
+      "version": "1.0-proposed",
+      "inputs": "source x,y and affine coefficients",
+      "calculationAndUnit": "u=ax+by+c, v=dx+ey+f. Invert the 2×2 linear part after subtracting translation. Output registered coordinates.",
+      "eligibility": "Require approved frame, floor and nonsingular transform.",
+      "acceptance": "Identity and rotated round trip meet numerical tolerance.",
+      "absTol": 1e-06,
+      "relTol": 1e-08
+    },
+    {
+      "id": "geometry.error",
+      "version": "1.0-proposed",
+      "inputs": "independent holdout pairs in metres",
+      "calculationAndUnit": "Euclidean residuals, median and maximum as % of diagonal and in metres.",
+      "eligibility": "No fit anchors in holdouts. Apply the optional registration checks in Evidence-and-Storage.md.",
+      "acceptance": "Any wrong-side or wrong-floor probe blocks acceptance.",
+      "absTol": 1e-06,
+      "relTol": 1e-08
+    },
+    {
+      "id": "motion.display",
+      "version": "1.0-proposed",
+      "inputs": "positions, verified error m, speed m/s, elapsed ms",
+      "calculationAndUnit": "Linear p(t)=p0+(p1−p0)×(t−t0)/(t1−t0) for accepted segments.",
+      "eligibility": "Apply the optional movement rules in Evidence-and-Storage.md including gap, speed, swept clearance, state and floor predicates. Visual only.",
+      "acceptance": "500 ms may pass. 501 ms fails. Never changes counts.",
+      "absTol": 1e-06,
+      "relTol": 1e-08
+    },
+    {
+      "id": "heatmap.exposure",
+      "version": "1.0-proposed",
+      "inputs": "validated observed position-duration contributions in ms per cell",
+      "calculationAndUnit": "100 × eligible player-ms in cell / all eligible player-ms in frame. Preserve source denominator including separately tracked overflow.",
+      "eligibility": "No unsupported gaps. Default sample interval 500 ms, trim final intervals. Respect life boundaries.",
+      "acceptance": "Cells plus overflow sum to 100% for positive exposure.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "heatmap.events",
+      "version": "1.0-proposed",
+      "inputs": "distinct attributed events and source cells",
+      "calculationAndUnit": "Count by cell, preserve off-image events separately and use a common comparison maximum.",
+      "eligibility": "Use event location type, no casting-to-landing substitution.",
+      "acceptance": "Zero events with complete coverage remains zero.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "heatmap.roundFrequency",
+      "version": "1.0-proposed",
+      "inputs": "Filtered raw cell, distinct series/map instance/round units, observable windows and qualifying appearances.",
+      "calculationAndUnit": "100 × distinct qualifying observable rounds / distinct comparable observable rounds. Return numerator, denominator and percent. Use counts before pagination. Repeated visits by selected teammates in one round count once.",
+      "eligibility": "Use existing equivalent measurements first. Require complete opportunity evidence for each included unit. Missing denominator or no observable round gives null. Keep event count and player-time share separate.",
+      "acceptance": "Seven entries across four of ten observable rounds give 4/10 and 40%. Adding an unobservable round leaves that rate unchanged. Zero of ten gives 0%.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "heatmap.masked",
+      "version": "1.0-proposed",
+      "inputs": "raw cell matrix, connected mask, bandwidth in cell units",
+      "calculationAndUnit": "Proposed display kernel exp(−d²/(2h²)) within 3h using supported walkable distance. Normalize weights per source cell then accumulate. Preserve raw matrix separately.",
+      "eligibility": "h>0, same floor, verified geometry. Otherwise use permitted raw or approximate view.",
+      "acceptance": "No mass through walls. Sum preserved. Raw evidence remains unchanged.",
+      "absTol": 1e-06,
+      "relTol": 1e-08
+    },
+    {
+      "id": "route.edge",
+      "version": "1.0-proposed",
+      "inputs": "source x,y, segment, tick",
+      "calculationAndUnit": "Cell=(floor(x/1000),floor(y/1000)). Emit adjacent distinct directed cells and observed entry time differences in ms.",
+      "eligibility": "Continuous valid source frame only. No path completion.",
+      "acceptance": "A→A→B yields one A→B. Negative coordinates use floor.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "formation.spacing",
+      "version": "1.0-proposed",
+      "inputs": "synchronous valid ground-plane points in m",
+      "calculationAndUnit": "Centroid is coordinate mean. Mean spacing is sum of unordered pair distances ×2/[n(n−1)] in m.",
+      "eligibility": "At least two supported actors on one floor. Label subsets and omit incomplete full-team metrics.",
+      "acceptance": "Points (0,0),(3,4) yield 5 m.",
+      "absTol": 1e-06,
+      "relTol": 1e-08
+    },
+    {
+      "id": "death.recurring",
+      "version": "1.0-proposed",
+      "inputs": "life ID, death, side, phase, rule, zone if needed",
+      "calculationAndUnit": "Group canonical keys in the opportunity table. Count distinct opposing deaths and series.",
+      "eligibility": "One opposing death per supported life. Preserve legacy first-death-per-round separately. Three occurrences across two series. Exclude unknown defining fields.",
+      "acceptance": "Duplicating an event leaves totals unchanged.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "tactic.intervals",
+      "version": "1.0-proposed",
+      "inputs": "time-stamped cells, roles, plant and end",
+      "calculationAndUnit": "Hold requires ≥2000 ms in cell. Rotation proxy requires three successive distinct entries. Convergence requires two teammates entering same cell ≤2000 ms apart. Plant is recorded.",
+      "eligibility": "Separate tag intervals. Gaps censor open tags. Need qualifying observations.",
+      "acceptance": "Overlapping tags survive. Unverified intent never becomes a tag.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "tactic.transition",
+      "version": "1.0-proposed",
+      "inputs": "completed ordered intervals per team-round",
+      "calculationAndUnit": "100 × count of adjacent A→B / known eligible successors of A. Collapse repeated A before counting.",
+      "eligibility": "Omit unresolved simultaneous, overlapping or censored transitions and terminal A without successor.",
+      "acceptance": "Only one A→B plus one A→C yields 50% each.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.impact",
+      "version": "1.0-proposed",
+      "inputs": "matched disjoint binary cohorts",
+      "calculationAndUnit": "Signed pp=100 × (rateA−rateB) with rates as fractions. Score magnitude is absolute pp.",
+      "eligibility": "20 opportunities and five series per arm, ≥80% coverage, match balance and registered stability controls.",
+      "acceptance": "60% vs 40% yields +20 pp, reversed yields −20 pp and same score.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.evidence",
+      "version": "1.0-proposed",
+      "inputs": "positive distinct series counts n",
+      "calculationAndUnit": "Neff=(sum n)²/sum(n²). E=100×Neff/(Neff+5).",
+      "eligibility": "Deduplicate overlaps first. No positive support means unavailable.",
+      "acceptance": "Five equal series yield 50.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.frequency",
+      "version": "1.0-proposed",
+      "inputs": "eligible opportunity IDs and positive subset",
+      "calculationAndUnit": "100 × distinct positives / distinct eligible opportunities.",
+      "eligibility": "Pre-register unit from the opportunity table. Empty denominator gives null.",
+      "acceptance": "Repeated casts within one opportunity count once.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.relevance",
+      "version": "1.0-proposed",
+      "inputs": "focus, verified tag set and relation table",
+      "calculationAndUnit": "General=50. Otherwise maximum supported relation 100 direct, 50 contextual, 0 confirmed unrelated.",
+      "eligibility": "Unresolved classification or missing matrix row yields null.",
+      "acceptance": "Changing focus preserves evidence digest.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "finding.quality",
+      "version": "1.0-proposed",
+      "inputs": "required validated coverage fractions",
+      "calculationAndUnit": "Q=100 × minimum applicable fraction.",
+      "eligibility": "Missing quantitative coverage leaves Quality null. Never waive a defining field, eligibility condition or evidence check. Omit inapplicable measures.",
+      "acceptance": "0.8 and 1 yield 80. Unknown required coverage blocks entry.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.rank",
+      "version": "reference-v2",
+      "inputs": "I,E,F,R,Q on 0–100 and gates",
+      "calculationAndUnit": "Fixed assigned weights 30/20/20/15/15 percent. L = sum(assigned weight × normalized score / 100) over present dimensions. U = L + missing weight in points. Rank on exact L, completeness, effective support, frequency presence/value, then ASCII ID. Never redistribute.",
+      "eligibility": "One permitted, anchored finding with known positive support. Require Evidence and either Frequency with known comparable opportunities or qualified Impact. Relevance and measured Quality may be missing. Keep all five records. Recurrence and independent coach ratings are unnecessary. Otherwise retain the fact with null score and rank.",
+      "acceptance": "Full score 65 and missing Impact total 59. Evidence 50 and Frequency 40 alone yield 18. Equal inputs give equal order. A known rate increase raises the score with other components fixed.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.finalize",
+      "version": "reference-v2",
+      "inputs": "All cohort-bound contributions and method revisions",
+      "calculationAndUnit": "Deduplicate by opportunity within membership, merge all candidates, normalize once then sort before pagination.",
+      "eligibility": "Use the entire permitted scope for final order. Keep single-series observations, sort scored findings first and merge unscored records by stable identity in chronological order.",
+      "acceptance": "Batch and incremental order equal including a candidate outside every local top three.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "finding.bootstrap",
+      "version": "1.0-proposed",
+      "inputs": "series-grouped matched contrasts",
+      "calculationAndUnit": "Proposed diagnostic uses 2000 whole-series resamples with replacement within each arm. Recompute contrast. Use nearest-rank 2.5th and 97.5th percentiles.",
+      "eligibility": "Preserve matching strata. Where pairing requires it resample matched clusters together. Suppress invalid runs and withhold unstable Impact under existing gates.",
+      "acceptance": "Seed and index stream reproduce the same candidate IDs and bounds.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "team.style",
+      "version": "1.0-proposed",
+      "inputs": "clean cast counts per team-round",
+      "calculationAndUnit": "p is the distribution of zero, one and multiple casts. Diversity = −sum(p ln p)/ln(3), top share=max(p), unit fractions. Ignore zero terms.",
+      "eligibility": "Clean known counts, positive denominator.",
+      "acceptance": "Equal bins yield diversity 1, a single bin gives 0.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "team.firstCast",
+      "version": "1.0-proposed",
+      "inputs": "first observed cast ms",
+      "calculationAndUnit": "Median known first cast time /1000 in seconds. For even n average the central pair.",
+      "eligibility": "One timed cast minimum. Preserve timed-round denominator.",
+      "acceptance": "1000 and 3000 ms yield 2 s.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "team.winRate",
+      "version": "1.0-proposed",
+      "inputs": "known round outcomes or complete map outcomes",
+      "calculationAndUnit": "Binary rate grouped by team, patch, side and selected unit. Keep map and round denominators separate.",
+      "eligibility": "Comparable cohort only. Show counts per time bin.",
+      "acceptance": "Splitting by side reconciles to eligible totals where side is known.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "player.percentile",
+      "version": "1.0-proposed",
+      "inputs": "role, map, patch, person-level comparable value",
+      "calculationAndUnit": "100 × (strictly worse + 0.5 × tied) / eligible peers. Orient per metric.",
+      "eligibility": "Proposed floor 30 unique comparable peers or stricter existing policy. Exclude subject.",
+      "acceptance": "All tied peers yield 50. Insufficient group stays unranked.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "composition.alternative",
+      "version": "1.0-proposed",
+      "inputs": "complete unordered lineup, roster, map, patch, outcome",
+      "calculationAndUnit": "Canonicalize sorted multiset. Report team-map count and binary win rate per alternative.",
+      "eligibility": "Separate mirrors and unknown rosters. No substitution claims.",
+      "acceptance": "A permuted lineup has one identity.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "utility.sequence",
+      "version": "1.0-proposed",
+      "inputs": "sorted clean casts with actor, phase, ID and ms",
+      "calculationAndUnit": "New motif key uses ordered abilities, roles and gap bands (0,1000], (1000,3000] ms. At least two actors. Total ≤10000 ms.",
+      "eligibility": "Same phase and continuous segment. Ambiguous ties excluded. Preserve older descriptive sequence methods separately.",
+      "acceptance": "Gaps of 3001 ms split motifs. Actor-specific keys remain distinct.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "utility.followup",
+      "version": "1.0-proposed",
+      "inputs": "eligible casts and linked outcomes",
+      "calculationAndUnit": "Count casts followed by the specified event in (0,w] divided by complete cast windows ×100 for w=3,5,10 seconds.",
+      "eligibility": "Complete window and defined event type. No causal interpretation.",
+      "acceptance": "A 4 s response counts only at 5 and 10 s.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "utility.location",
+      "version": "1.0-proposed",
+      "inputs": "source event, explicit point, attributed activation and uncertainty",
+      "calculationAndUnit": "Prefer explicit landing, then independently validated estimate plus region, then cast-only, then unknown.",
+      "eligibility": "Only explicitly authorized validated evidence. No inferred landing under current grants. Caster coordinates cannot establish a target.",
+      "acceptance": "Caster-only fixture produces no target.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "economy.value",
+      "version": "1.0-proposed",
+      "inputs": "inventory at fixed tick, verified versioned table",
+      "calculationAndUnit": "Sum unit reference credits × quantity across known slots. Compare both sides at same snapshot.",
+      "eligibility": "Mark incomplete inventory. Keep inferred and reconstructed amounts distinct.",
+      "acceptance": "A pickup changes inventory and leaves verified spending unchanged.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "economy.spend",
+      "version": "1.0-proposed",
+      "inputs": "verified payer transactions, refunds",
+      "calculationAndUnit": "Sum actual debits less confirmed linked refunds in credits per payer and eligible round.",
+      "eligibility": "Require complete payment history. No imputation from balance deltas.",
+      "acceptance": "Unknown receipts produce null. Confirmed zero spending stays zero.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "economy.efficiency",
+      "version": "1.0-proposed",
+      "inputs": "verified spend or eligible loadout value, attributed kills",
+      "calculationAndUnit": "Two distinct ratios. Sum spend / summed kills in credits per kill. 1000 × summed kills / summed loadout value in kills per 1000 credits.",
+      "eligibility": "Use common eligible paired rows within each metric. Exclude zero denominators.",
+      "acceptance": "Pickup alters loadout ratio only. No infinity.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "economy.basket",
+      "version": "1.0-proposed",
+      "inputs": "retained slots, balances, patch prices, payer, recipient",
+      "calculationAndUnit": "Subtract item price × quantity from payer and apply legal inventory to recipient. Validate team cap and every payer. Return eligibility and credits.",
+      "eligibility": "Verified rules and buy phase for actual recommendations. In-round changes hypothetical only.",
+      "acceptance": "Team surplus cannot mask one payer deficit.",
+      "absTol": 0,
+      "relTol": 0
+    },
+    {
+      "id": "timing.uniform",
+      "version": "1.0-proposed",
+      "inputs": "earliest a, latest b, deadline d in ms",
+      "calculationAndUnit": "100 × clamp((d−a)/(b−a),0,1). If a=b use 100 × indicator(d≥a).",
+      "eligibility": "a≤b. Uniform hypothetical assumption only. No draws.",
+      "acceptance": "3000,10000,7000 yields 400/7 percent.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "timing.paired",
+      "version": "1.0-proposed",
+      "inputs": "interval lists per connection, cue, manual delay ms, seed, N",
+      "calculationAndUnit": "Proposed readiness uses max connection arrival ≤ cue. Apply delay to edited arrival using same draws. Synchrony also requires max−min ≤1000 ms. Return success percentages and paired difference pp.",
+      "eligibility": "At least two eligible intervals per connection, valid charges, N=1…256 for local paired exercise. Keep legacy engines separate.",
+      "acceptance": "Identical scenarios yield zero paired change. No fabricated sample count.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "timing.uncertainty",
+      "version": "1.0-proposed",
+      "inputs": "success count k, actual draws n",
+      "calculationAndUnit": "For each independent Bernoulli arm let p=k/n, z=1.95996398454. Wilson bounds in % =100×(p+z²/(2n) ± z×sqrt(p(1−p)/n+z²/(4n²)))/(1+z²/n).",
+      "eligibility": "Positive n and independent draws within arm. Never subtract marginal intervals for a paired contrast. Sampling uncertainty only.",
+      "acceptance": "At k=0 lower bound is zero within tolerance. At k=n upper is 100.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "timing.sensitivity",
+      "version": "1.0-proposed",
+      "inputs": "explicit sorted delays and deadlines ms",
+      "calculationAndUnit": "Evaluate the versioned timing function on each point with identical supported draws. Output ordered grid of percentages.",
+      "eligibility": "Only compare compatible baselines. No extrapolation.",
+      "acceptance": "Increasing a deadline alone cannot reduce readiness with fixed draws.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "finding.similarity",
+      "version": "1.0-proposed",
+      "inputs": "map, patch, margin, alive delta, value delta, first roster, agents",
+      "calculationAndUnit": "Sum weights 20/15/15/20/15/10/5 × similarities. Categorical equality, continuous max(0,1−absolute difference/cap) with caps 13/8/30000, multiset Jaccard for identities.",
+      "eligibility": "Same map, earlier completed series, exclude query series, observed weight ≥70. Missing blocks add no points. Preserve earlier first-elimination prefix domain.",
+      "acceptance": "No self or future records. Two per series and five per tier maximum. Unsupported anchor withheld.",
+      "absTol": 1e-09,
+      "relTol": 1e-09
+    },
+    {
+      "id": "briefing.initial",
+      "version": "reference-v2",
+      "inputs": "Final ranking revision, eligible ordered IDs",
+      "calculationAndUnit": "Take the first min(5, eligible scored count) from the final revision once. The scored prefix matches the Key Tactical Findings list. Unscored additions are manual.",
+      "eligibility": "No automatic items from a preliminary ranking.",
+      "acceptance": "0,1,2,3,4,5,10,100 map to 0,1,2,3,4,5,5,5.",
+      "absTol": 0,
+      "relTol": 0
+    }
+  ]
+}

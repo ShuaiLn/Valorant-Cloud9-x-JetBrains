@@ -211,7 +211,7 @@ try {
   });
   await page.goto(origin + "/#explorer");
   await page.getByLabel("Access code").fill(judge);
-  await page.getByRole("button", { name: "Enter Match Room" }).press("Enter");
+  await page.getByRole("button", { name: "Enter EchoCore" }).press("Enter");
   const access = page.getByRole("region", { name: "GRID access" });
   const panel = page.getByRole("region", { name: "GRID device workspace" });
   const own = page.getByRole("combobox", { name: "Own team", exact: true });

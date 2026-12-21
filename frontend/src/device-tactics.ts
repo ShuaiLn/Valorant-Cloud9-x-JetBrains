@@ -189,7 +189,7 @@ export type TacticalPage = ReturnType<Profile["page"]>;
 
 // Only the heatmap projection uses reconstructed health evidence. The original
 // replay field stamps and the frozen Profile above are independent of it.
-import { norm, type Game } from "./device-scope";
+import { norm } from "./device-scope";
 export const CELL = 200;
 export const STEP = 500;
 export const resolutions = [50, 100, 200, 300, 400, 500];
@@ -261,6 +261,10 @@ const labels = [
 ];
 export const lifeLabel = (n: number) => (n < 0 ? "Dead" : labels[n]);
 type Point = {
+  // Only explicit entry evidence at this raw grid resolution qualifies.
+  // A position or a change of sampled cell is insufficient.
+  entryCellSize?: number;
+  eventId?: string;
   t: number;
   index: number;
   xy: [number, number] | null;
@@ -313,9 +317,15 @@ export type HeatFilter = Slice & {
   cell?: number;
   step?: number;
   includeBuy?: boolean;
+  range?: [number, number];
+  detail?: boolean;
+  transitions?: string[];
 };
 export function buildTrack(
-  map: Game,
+  map: {
+    mapId: string;
+    participants: { id: string; teamId?: string; agent?: string }[];
+  },
   round: number,
   rows: Row[],
   gear?: Map<string, Record<string, string[]>>,
@@ -376,7 +386,14 @@ export function buildTrack(
           : null;
       const actor = e.action.actor === p.id,
         target = e.action.target === p.id;
-      const point: Point = { t, index, xy, state: 0, time: e.time };
+      const point: Point = {
+        t,
+        index,
+        xy,
+        state: 0,
+        time: e.time,
+        ...(e.samples && { eventId: e.eventId }),
+      };
       if (actor && e.role === "Cast")
         point.ability = e.action.ability || "Unverified";
       if (actor && e.role) point.role = e.role;
@@ -439,14 +456,28 @@ export function buildTrack(
         point.until = life.at + 3e9;
         point.source = life.index;
       }
+      // Replay pages carry the validated life ledger, including explicit breaks.
+      if (e.lifeSupport) {
+        const [state, source] = e.lifeSupport[p.id] ?? [0, null];
+        point.state = state;
+        if (state > 0 && source != null && rows[source] && source <= index) {
+          point.source = source;
+          point.until = relative(rows[source]) + 3e9;
+          if (!life || life.index !== source)
+            point.from = relative(rows[source]);
+        } else if (state > 0) {
+          point.from = t;
+          point.until = t;
+        }
+      }
       return point;
     });
     return {
       sid: "",
       mapId: map.mapId,
-      team: p.teamId,
+      team: p.teamId ?? "",
       pid: p.id,
-      agent: p.agent,
+      agent: p.agent ?? "",
       round,
       side: freeze[0]?.lanes[p.id]?.side?.[0] ?? "",
       duration,
@@ -458,6 +489,7 @@ export function buildTrack(
   });
 }
 type Evidence = {
+  eventId?: string;
   sid: string;
   mapId: string;
   pid: string;
@@ -472,6 +504,7 @@ type Sample = Evidence & {
   source?: number;
 };
 type Bin = Evidence & {
+  entries?: number;
   x: number;
   y: number;
   seconds: number;
@@ -494,7 +527,27 @@ function windows(r: Track, q: HeatFilter): Window[] {
   }
   return parts;
 }
-export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
+// Round presence v1. Only fully supported player-time windows establish
+// negative evidence. A partial round still contributes to measured share.
+export type Presence = {
+  hits: number;
+  total: number;
+  percent: number;
+  links: Evidence[];
+  more: boolean;
+};
+type Budget = { remaining: number };
+function charge(b: Budget, n: number) {
+  b.remaining -= n;
+  if (b.remaining < 0) throw Error("storage");
+}
+const allowance = () => ({ remaining: 8 * 1024 * 1024 });
+export function summarize(
+  rows: Track[],
+  q: HeatFilter,
+  step = q.step ?? STEP,
+  budget = allowance(),
+) {
   const size = q.cell ?? CELL;
   if (!intervals.includes(step) || !resolutions.includes(size))
     throw Error("invalid");
@@ -502,6 +555,19 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
     q.metric ?? (q.layer === "observations" ? "observations" : "exposure");
   const timed = sampled(metric),
     living = usesLife(metric);
+  const incomplete = new Set<string>();
+  const visits = new Map<string, Map<string, Evidence>>();
+  const details = new Map<
+    string,
+    (Evidence & {
+      state: number;
+      seconds: number;
+      agent: string;
+      side: string;
+      role: string;
+      xy: [number, number];
+    })[]
+  >();
   const grid = new Map<string, Bin>(),
     samples: Sample[] = [],
     marks: (Evidence & { xy: string; label: string })[] = [];
@@ -544,6 +610,8 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
       (q.round && r.round !== q.round)
     )
       continue;
+    const rid = JSON.stringify([r.sid, r.mapId, r.round]);
+    if (q.side && !r.side) incomplete.add(rid);
     if (q.side && !r.side) {
       excluded++;
       continue;
@@ -551,16 +619,48 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
     if (q.side && r.side !== q.side) continue;
     if (q.includeBuy && (!q.phase || q.phase === "Buy") && r.buy == null)
       missingBuy++;
-    const parts = windows(r, q);
+    let parts = windows(r, q);
+    if (q.range) {
+      const [lo, hi] = q.range,
+        start = r.events[lo]?.t,
+        end = r.events[hi]?.t;
+      if (
+        !Number.isInteger(lo) ||
+        !Number.isInteger(hi) ||
+        lo < 0 ||
+        hi < lo ||
+        end == null ||
+        start == null
+      )
+        throw Error("invalid");
+      // A selected event is inclusive. Never charge time beyond the end tick.
+      parts = parts
+        .map(([a, b]): Window => [
+          Math.max(start, a),
+          Math.min(end + (timed ? 0 : 1), b),
+        ])
+        .filter(([a, b]) => a < b);
+    }
+    if (
+      !parts.length ||
+      !timed ||
+      !Number.isSafeInteger(r.round) ||
+      r.round < 1 ||
+      !r.sid ||
+      !r.mapId ||
+      (q.includeBuy && !q.phase && r.buy == null)
+    )
+      incomplete.add(rid);
     if (!parts.length) {
       if (!r.valid || (q.phase === "Buy" ? r.buy == null : r.plant == null))
         excluded++;
       continue;
     }
-    rounds.add([r.sid, r.mapId, r.round].join("/"));
+    rounds.add(rid);
     const anchor = (p: Point) => ({
       sid: r.sid,
       mapId: r.mapId,
+      ...(p.eventId ? { eventId: p.eventId } : {}),
       round: r.round,
       pid: r.pid,
       index: p.index,
@@ -592,6 +692,7 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
         stops: number[] = [];
       let last: number | undefined;
       for (const p of r.events) {
+        if (q.range && (p.index < q.range[0] || p.index > q.range[1])) continue;
         if (p.t < begin || p.t >= finish) continue;
         if (last !== undefined && p.t - last > 3e9) gaps++;
         last = p.t;
@@ -633,7 +734,43 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
         const key = x + "," + y;
         if (metric === "visits" && visited.has(key)) return;
         if (metric === "visits") visited.add(key);
-        const cell = grid.get(key) ?? {
+        if (q.detail) {
+          const records = details.get(key) ?? [];
+          charge(budget, 320);
+          records.push({
+            ...anchor(p),
+            state: p.state,
+            seconds,
+            agent: r.agent,
+            side: r.side,
+            xy: p.xy!,
+            role: p.death
+              ? "Victim"
+              : p.kill
+                ? "Killer"
+                : p.ability
+                  ? "Cast · " + p.ability
+                  : p.damage
+                    ? "Damage dealt"
+                    : p.plant
+                      ? "Plant"
+                      : p.role || "Position",
+          });
+          details.set(key, records);
+        }
+        if (!grid.has(key)) charge(budget, 384);
+        if (timed) {
+          let refs = visits.get(key);
+          if (!refs) visits.set(key, (refs = new Map()));
+          if (!refs.has(rid)) {
+            charge(
+              budget,
+              256 + 2 * (rid.length + r.pid.length + p.time.length),
+            );
+            refs.set(rid, anchor(p));
+          }
+        }
+        const cell: Bin = grid.get(key) ?? {
           ...anchor(p),
           x,
           y,
@@ -645,6 +782,7 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
           cell.reconstructed++;
           reconstructed++;
         }
+        if (p.entryCellSize === size) cell.entries = (cell.entries ?? 0) + 1;
         cell.seconds += seconds;
         cell.count++;
         count++;
@@ -675,6 +813,7 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
         const opposed =
           positive >= 0 &&
           group.some((p, i) => p.state < 0 || (i > positive && p.state === 0));
+        if (conflict || opposed) incomplete.add(rid);
         if (conflict || opposed) conflicts++;
         if (conflict || (opposed && living)) continue;
         // Event metrics use the named actor/target on the event itself. Several
@@ -734,17 +873,38 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
             empty: Math.ceil((end - cursor) / span),
           });
       };
+      let supported = 0;
       for (const [base, p] of bins) {
         const seconds = weight(base, p);
         if (seconds > 0) {
           gapUntil(base);
           cursor = Math.min(base + span, finish);
+          supported += Math.round(seconds * 1e9);
           contribute(p, seconds);
         }
       }
+      if (finish <= begin || supported !== finish - begin) incomplete.add(rid);
       gapUntil(finish);
     }
   }
+  const total = [...rounds].filter((id) => !incomplete.has(id)).length;
+  const presence = (c: Bin, from: number): Presence | null => {
+    if (!total) return null;
+    const links: Evidence[] = [];
+    let hits = 0;
+    for (const [id, ref] of visits.get(c.x + "," + c.y) ?? []) {
+      if (incomplete.has(id)) continue;
+      if (hits >= from && links.length < 20) links.push(ref);
+      hits++;
+    }
+    return {
+      hits,
+      total,
+      percent: (100 * hits) / total,
+      links,
+      more: from + links.length < hits,
+    };
+  };
   const cells = [...grid.values()]
     .map((c) => ({
       ...c,
@@ -760,11 +920,25 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
       reconstructed === 0 ? 0 : reconstructed === count ? 2 : 1,
     ]);
   const landmarks = [...context.values()].slice(0, 512);
-  return (offset: number) => ({
+  return (offset: number, selected = -1, from = 0) => ({
     density,
+    observable: total,
+    ...(q.detail && selected >= 0 && cells[selected]
+      ? (() => {
+          const c = cells[selected],
+            rows = details.get(c.x + "," + c.y) ?? [];
+          return {
+            moments: rows.slice(from, from + 20),
+            momentCount: rows.length,
+          };
+        })()
+      : {}),
     landmarks,
     contextCount: context.size,
-    cells: cells.slice(offset, offset + 20),
+    cells: cells.slice(offset, offset + 20).map((cell, i) => ({
+      ...cell,
+      presence: presence(cell, offset + i === selected ? from : 0),
+    })),
     samples: samples.slice(offset, offset + 20),
     marks: marks.slice(offset, offset + 20),
     cellCount: cells.length,
@@ -795,6 +969,96 @@ export function summarize(rows: Track[], q: HeatFilter, step = q.step ?? STEP) {
     team: q.team,
   });
 }
+// Distinct rounds and recorded changes of cell are different units. No missing
+// interval, life reset or ambiguous same-tick position can supply a transition.
+export function routeHistory(rows: Track[], ids: string[], exactOnly: boolean) {
+  const edges = new Map<
+    string,
+    {
+      count: number;
+      rounds: Set<string>;
+      examples: (Evidence & { start: number; ms: number; side: string })[];
+    }
+  >();
+  let count = 0;
+  const budget = allowance();
+  for (const r of rows) {
+    if (!r.valid || !ids.includes(r.pid)) continue;
+    let prev: Point | undefined;
+    for (let i = 0; i < r.events.length;) {
+      const first = r.events[i++];
+      let p = first,
+        unclear = p.state <= 0;
+      while (i < r.events.length && r.events[i].t === first.t) {
+        const q = r.events[i++];
+        if (
+          q.state <= 0 ||
+          (p.xy && q.xy && (p.xy[0] !== q.xy[0] || p.xy[1] !== q.xy[1]))
+        )
+          unclear = true;
+        if (q.xy && (!p.xy || q.state === 2)) p = q;
+      }
+      if (unclear || first.t < 0 || first.t >= r.duration) {
+        prev = undefined;
+        continue;
+      }
+      if (!p.xy || (exactOnly && p.state !== 2)) continue;
+      const a = prev;
+      prev = p;
+      if (
+        !a?.xy ||
+        p.t - a.t > 3e9 ||
+        p.t <= a.t ||
+        p.from == null ||
+        p.from > a.t
+      )
+        continue;
+      const source = a.xy.map(origin).join(", "),
+        target = p.xy.map(origin).join(", ");
+      if (source === target) continue;
+      const key = source + " → " + target;
+      if (!edges.has(key)) {
+        charge(budget, 512);
+        edges.set(key, { count: 0, rounds: new Set(), examples: [] });
+      }
+      const edge = edges.get(key)!;
+      edge.count++;
+      count++;
+      const id = JSON.stringify([r.sid, r.mapId, r.round]);
+      if (edge.rounds.has(id)) continue;
+      charge(budget, 384);
+      edge.rounds.add(id);
+      edge.examples.push({
+        sid: r.sid,
+        mapId: r.mapId,
+        round: r.round,
+        pid: r.pid,
+        side: r.side,
+        index: p.index,
+        eventId: p.eventId,
+        time: p.time,
+        start: a.index,
+        ms: (p.t - a.t) / 1e6,
+      });
+    }
+  }
+  const ranked = [...edges.entries()].sort(
+    (a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]),
+  );
+  return (offset: number) => ({
+    count,
+    distinct: ranked.length,
+    items: ranked
+      .slice(offset, offset + 12)
+      .map(([key, edge]) => ({
+        key,
+        count: edge.count,
+        rounds: edge.rounds.size,
+        examples: edge.examples,
+      })),
+  });
+}
+
 export function aggregate(
   rows: Track[],
   q: HeatFilter,
@@ -813,21 +1077,42 @@ export function aggregate(
     }
   const subset = (f?: Focus) =>
     f ? rows.filter((r) => r.sid === f.sid && r.mapId === f.mapId) : rows;
-  const left = summarize(subset(q.all ? undefined : focus), q);
+  const budget = allowance();
+  const history =
+    q.transitions && focus && !q.all
+      ? routeHistory(subset(focus), q.transitions, q.layer === "exact")
+      : undefined;
+  const left = summarize(
+    history ? [] : subset(q.all ? undefined : focus),
+    q,
+    q.step,
+    budget,
+  );
   const right = q.compare
-    ? summarize(subset(q.against?.focus ?? (q.all ? undefined : focus)), {
-        ...q,
-        team: q.compare,
-        pid: "",
-        ...q.against,
-      })
+    ? summarize(
+        subset(q.against?.focus ?? (q.all ? undefined : focus)),
+        {
+          ...q,
+          team: q.compare,
+          pid: "",
+          ...q.against,
+        },
+        q.step,
+        budget,
+      )
     : undefined;
-  return (offset: number) => ({
+  return (offset: number, branch?: number[]) => ({
     sources,
+    history: history?.(offset),
     teams,
     ability: [...ability].sort(),
     item: [...item].sort(),
-    groups: [left(offset), ...(right ? [right(offset)] : [])],
+    groups: [
+      left(offset, branch?.[0] === 0 ? branch[1] : -1, branch?.[2]),
+      ...(right
+        ? [right(offset, branch?.[0] === 1 ? branch[1] : -1, branch?.[2])]
+        : []),
+    ],
   });
 }
 export type Page = ReturnType<ReturnType<typeof aggregate>>;

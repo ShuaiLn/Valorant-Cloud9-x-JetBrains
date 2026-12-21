@@ -17,6 +17,7 @@ export type Game = {
   sides: Record<string, string>;
   winner: string;
   score: string;
+  names?: string[];
   quality?: Quality;
 };
 export type Series = {
@@ -51,10 +52,21 @@ export type Quality = {
   features: Record<string, string>;
   patchVerified: boolean;
 };
+export type Criteria = {
+  recent?: number;
+  startAt?: string;
+  endAt?: string;
+  policy: "Latest Actual" | "Latest Complete";
+  seriesIds?: string[];
+  instances: Record<string, string[]>;
+  modules?: string[];
+  filters: Record<string, string>;
+};
 export type Query = Scope["request"] & {
   custom: string[];
   exact?: string;
   game?: string;
+  instances?: Record<string, string[]>;
   chosen?: Record<string, string[]>;
   search_id?: string;
   start?: string;
@@ -94,7 +106,13 @@ export const deviceId = (id: string) => "device:" + id;
 export const sourceId = (id: string) => id.replace(/^device:/, "");
 
 export function sampleSize(q: Query | undefined, id = "") {
-  return q?.chosen?.[deviceId(sourceId(id))]?.length || q?.n || 10;
+  return (
+    q?.cohorts?.[deviceId(sourceId(id))]?.seriesIds?.length ||
+    q?.cohorts?.[deviceId(sourceId(id))]?.recent ||
+    q?.chosen?.[deviceId(sourceId(id))]?.length ||
+    q?.n ||
+    10
+  );
 }
 
 // Completed reports survive eviction of full replay and compact history.
@@ -141,6 +159,7 @@ export function directoryMaps(games: RecordRow[], roster: RecordRow[]) {
       rounds: [],
       sides: { [g.team1_id]: g.team1_side, [g.team2_id]: g.team2_side },
       winner: g.winner_team_id,
+      names: [g.team1_name, g.team2_name],
       score:
         g.team1_score && g.team2_score
           ? g.team1_score + " – " + g.team2_score
@@ -152,14 +171,23 @@ export function directoryMaps(games: RecordRow[], roster: RecordRow[]) {
 }
 export function teamOptions(d: Directory) {
   const unique = new Map<string, string>();
+  const counts = new Map<string, Set<string>>();
   for (const s of d.series)
     for (const m of s.maps)
       for (const p of m.participants)
         if (p.teamId && p.team && !unique.has(p.teamId))
           unique.set(p.teamId, p.team);
+  for (const s of d.series)
+    for (const m of s.maps)
+      for (const id of Object.keys(m.sides)) {
+        const ids = counts.get(id) ?? new Set<string>();
+        ids.add(s.id);
+        counts.set(id, ids);
+      }
   return [...unique]
     .map(([id, name]) => ({
       id: deviceId(id),
+      count: counts.get(id)?.size ?? 0,
       name,
       source: "GRID Starter · on device",
     }))
@@ -281,6 +309,90 @@ export function resolve(
   roles: Record<string, string> = {},
   cached: ReadonlySet<string> = new Set(reports.keys()),
 ): LocalScope {
+  if (q.cohorts) {
+    const direct = q.relationship === "direct";
+    const groups = q.teams.map((key) => {
+      const c = q.cohorts![key];
+      const ids = c.seriesIds ?? Object.keys(c.instances);
+      const rows = historical(d, key)
+        .filter(
+          (s) =>
+            (!c.startAt || Date.parse(s.date) >= Date.parse(c.startAt)) &&
+            (!c.endAt || Date.parse(s.date) < Date.parse(c.endAt)),
+        )
+        .sort(
+          (a, b) =>
+            Date.parse(b.date) - Date.parse(a.date) || b.id.localeCompare(a.id),
+        );
+      const index = new Map(rows.map((s) => [s.id, s]));
+      const ordered = ids.length ? ids.map((id) => index.get(id)!) : rows;
+      if (
+        ordered.some(
+          (s) =>
+            !s ||
+            c.instances[s.id]?.some(
+              (id) => !s.maps.some((m) => m.mapId === id),
+            ),
+        )
+      )
+        throw Error("Exact membership unavailable");
+      const query: Query = {
+        ...q,
+        cohorts: undefined,
+        teams: [key],
+        modules: c.modules ?? q.modules,
+        mode: c.policy,
+        ...c.filters,
+        n: direct ? 500 : sampleSize(q, key),
+      };
+      const source = { ...d, series: ordered };
+      return resolve(
+        source,
+        { ...query, cohorts: undefined, instances: c.instances },
+        presets,
+        reports,
+        limit,
+        roles,
+        cached,
+      );
+    });
+    let joined = groups.flatMap((g) => g.samples);
+    if (direct) {
+      const bindings = new Map<string, Assignment[]>();
+      for (const a of joined) {
+        const key = JSON.stringify([a.module, a.sid, a.mapId]);
+        const list = bindings.get(key) ?? [];
+        list.push(a);
+        bindings.set(key, list);
+      }
+      const used = new Map<string, Set<string>>();
+      joined = [];
+      for (const list of bindings.values()) {
+        if (list.length !== 2) continue;
+        const a = list[0],
+          ids = used.get(a.module) ?? new Set<string>();
+        if (!ids.has(a.sid) && ids.size >= sampleSize(q, q.teams[0])) continue;
+        ids.add(a.sid);
+        used.set(a.module, ids);
+        joined.push(
+          ...list.map((x) => ({ ...x, pending: list.some((y) => y.pending) })),
+        );
+      }
+    }
+    return {
+      query: q,
+      id: q.search_id ?? "",
+      samples: joined,
+      checked: groups.reduce((n, g) => n + g.checked, 0),
+      excluded: groups.reduce((n, g) => n + g.excluded, 0),
+      more: groups.some((g) => g.more),
+      unverified: new Set(
+        joined
+          .filter((a) => a.pending)
+          .map((a) => [a.team, a.module, a.sid].join("/")),
+      ).size,
+    };
+  }
   const samples: Assignment[] = [];
   const unchecked = new Set<string>(),
     checked = new Set<string>(),
@@ -313,8 +425,10 @@ export function resolve(
       for (const s of candidates) {
         if (taken >= sampleSize(q, key)) break;
         const known = reports.get(s.id);
-        const maps = (known ?? s.maps).filter((m) =>
-          eligibleMap(m, team, q, roles),
+        const maps = (known ?? s.maps).filter(
+          (m) =>
+            (!q.instances?.[s.id] || q.instances[s.id].includes(m.mapId)) &&
+            eligibleMap(m, team, q, roles),
         );
         if (!maps.length) continue;
         const needsEvidence = !!(

@@ -1,0 +1,80 @@
+{
+  "handoff": "HANDOFF-EC-00-001",
+  "requirement": [
+    "REQ-VISION-45-000",
+    "REQ-VISION-45-301"
+  ],
+  "verification": "VERIFY-EC-00",
+  "started": "2026-12-20T01:45:27-08:00",
+  "planSha256": "35d1bd19f2f573de02b99ede2287b62ce432cc440ea7171723d9f5d2093ca20b",
+  "main": "f3bf2ed9ec706d19c5b4a0c7bb416da6b8afa58b",
+  "development": "318498849cf3f388a541e80bcf0a34e6c6ba1c51",
+  "checkout": "318498849cf3f388a541e80bcf0a34e6c6ba1c51",
+  "base": "bfd1268bd94a5d0b122433dde2eb1d16b1306303",
+  "project": "valorant-cloud9-x-jet-brains",
+  "DEV": {
+    "repository": "PASS",
+    "preservation": "PASS",
+    "isolatedWorktree": "PASS",
+    "integration": "BLOCKED",
+    "validator": "FAIL",
+    "build": "PASS",
+    "tests": "BLOCKED",
+    "rollback": "PASS"
+  },
+  "CONFIG": {
+    "gitIntegration": "PASS",
+    "productionBinding": "PASS",
+    "buildRules": "PASS",
+    "previewRouting": "PASS",
+    "predecessor": "PASS",
+    "production": "dpl_CFKRHiuZS7Bx4cxqJ9FsJ7g9vxgN",
+    "previous": "dpl_BaqmNXQC455uw1a8WJUaSRQVwg8j"
+  },
+  "ISOLATION": {
+    "variableScopes": "PASS",
+    "origins": "BLOCKED",
+    "sessions": "BLOCKED",
+    "database": "FAIL",
+    "dispatch": "BLOCKED",
+    "crossReadDenied": "BLOCKED",
+    "crossWriteDenied": "BLOCKED",
+    "frontendClean": "PASS"
+  },
+  "PREVIEW": {
+    "project": "valorant-cloud9-x-jet-brains",
+    "environment": "preview",
+    "sha": "318498849cf3f388a541e80bcf0a34e6c6ba1c51",
+    "branch": "celeste-eureka",
+    "build": "dpl_AUt5f9c5mFjNFGc1dqY4Bk6qyT5y",
+    "aliasBuild": "dpl_AUt5f9c5mFjNFGc1dqY4Bk6qyT5y",
+    "alias": "https://valorant-cloud9-x-jet-brains-git-celeste-eureka-ning17.vercel.app",
+    "ownerGitBuild": "PASS",
+    "protected": "PASS",
+    "persistentAlias": "PASS",
+    "login": "BLOCKED",
+    "allowedRead": "BLOCKED",
+    "deniedAction": "BLOCKED",
+    "productionUnchanged": "PASS",
+    "healthHTTP": 500,
+    "sessionHTTP": 500,
+    "rootHTTP": 200,
+    "anonymousRootHTTP": 302
+  },
+  "observed": "2026-12-20T02:01:22-08:00",
+  "status": {
+    "DEV": "FAIL",
+    "CONFIG": "PASS",
+    "ISOLATION": "FAIL",
+    "PREVIEW": "FAIL"
+  },
+  "inputs": {
+    "developmentTree": "457c478eb5b9bba990f4f7e7cb4dc49ec3b1bf41",
+    "mainTree": "200533b4e2f989f8ce0f6b82b29494869bdedcb6",
+    "manifestSha256": "71058a8fa06b9698b7358ff3827e43035a54eab3777e961420498274f944c1a1",
+    "developmentAllowlistSha256": "6af81327a49533b0ce44518ba06f852cdd777c03e212c6cbc50d1d69638a616f",
+    "reviewAllowlistSha256": "fa681a92a76866a55cb1fb8b50f01e584d9129f24d9b7318fee64f02b2a78fa2",
+    "reviewPatchSha256": "edd799ba4085ed7fd2d8c2708ccf9883fd8146405049fefa0d28d7a2b8727ab5",
+    "reviewInventorySha256": "64cb139d21655c458230bc995a1ab3200c0126236765bfe9046ddb1de79f1953"
+  }
+}

@@ -3,7 +3,8 @@
 from fastapi import APIRouter
 from pydantic import BaseModel, ConfigDict, Field
 
-from .scopes import Selection, candidates, label
+from .scopes import Owner, Selection, candidates, label
+from .selection import maps_for, page
 
 router = APIRouter()
 
@@ -11,12 +12,38 @@ router = APIRouter()
 class DirectoryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     team: str = Field(min_length=1, max_length=120)
+    limit: int | None = Field(None, ge=1, le=100)
+    cursor: str | None = None
     series: str | None = Field(None, max_length=100)
 
 
+def directory_index():
+    from .history import directory
+
+    return directory()
+
+
 @router.post("/scouting/matches")
-def choices(q: DirectoryRequest):
+def choices(q: DirectoryRequest, owner: Owner = None):
     items = candidates(Selection(teams=[q.team]), q.team)
+    if q.limit:
+        rows, cursor, revision = page(items, owner, q.team, q.cursor, q.limit)
+        return {
+            "matches": [
+                {
+                    **label(row),
+                    "maps": maps_for(row),
+                    "coverage": row.get("coverage"),
+                    "participants": [t["id"] for t in directory_index().record(row["id"])["teams"]]
+                    if row["source"] == "GRID Starter"
+                    else row.get("teamIds", ["vct:" + n for n in row["names"]]),
+                }
+                for row in rows
+            ],
+            "nextCursor": cursor,
+            "revision": revision,
+            "players": [],
+        }
     matches = []
     players = []
     for row in items:

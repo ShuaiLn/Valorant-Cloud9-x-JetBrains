@@ -6,10 +6,11 @@ from functools import lru_cache
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from . import selection
 from .auth import transaction, visitor
 from .config import require_starter, settings
 from .fusion import digest, instant, norm
@@ -72,6 +73,12 @@ class Selection(BaseModel):
     equipment: str | None = None
     composition: str | None = None
     search_id: UUID | None = None
+    cohorts: dict[str, selection.Criteria] | None = None
+    relationship: Literal["opponent", "direct", "independent"] | None = None
+    revision: str | None = None
+    focus: Literal["general", "attack", "defense", "operator", "utility", "economy", "composition"] = (
+        "general"
+    )
 
     @model_validator(mode="after")
     def valid(self):
@@ -86,6 +93,40 @@ class Selection(BaseModel):
             or any(not t or len(t) > 120 for t in self.teams)
         ):
             raise ValueError("Invalid scope")
+        if self.cohorts is not None:
+            if (
+                self.cohorts.keys() != set(self.teams)
+                or not self.relationship
+                or (self.relationship == "opponent") != (len(self.teams) == 1)
+                or self.exact
+                or self.game
+                or any(t.startswith("device:") for t in self.teams)
+            ):
+                raise ValueError("Invalid cohorts")
+            if {m for c in self.cohorts.values() for m in (c.modules or self.modules)} != set(
+                self.modules
+            ):
+                raise ValueError("Unbound module")
+            for c in self.cohorts.values():
+                Selection.model_validate(
+                    {
+                        **self.model_dump(exclude={"cohorts", "relationship", "revision"}),
+                        "modules": c.modules or self.modules,
+                        **c.filters,
+                    }
+                )
+            if self.relationship == "direct":
+                a, b = (self.cohorts[t] for t in self.teams)
+                if (a.policy, a.recent, a.seriesIds, a.instances, a.modules) != (
+                    b.policy,
+                    b.recent,
+                    b.seriesIds,
+                    b.instances,
+                    b.modules,
+                ):
+                    raise ValueError("Direct samples must match")
+        elif self.relationship or self.revision:
+            raise ValueError("Missing cohorts")
         return self
 
     def features(self, module):
@@ -188,6 +229,21 @@ def reference_rosters(source):
     return supplied
 
 
+def round_scores(rounds):
+    """Count only an uninterrupted map with a recorded decision."""
+    groups = {}
+    for game, _, number, winner, *_ in rounds:
+        groups.setdefault(str(game), []).append((number, winner))
+    scores = {}
+    for game, rows in groups.items():
+        if sorted(n for n, _ in rows) != list(range(1, len(rows) + 1)):
+            continue
+        a, b = (sum(w == i for _, w in rows) for i in (0, 1))
+        if a + b == len(rows) and max(a, b) >= 13 and abs(a - b) >= 2:
+            scores[game] = f"{a} – {b}"
+    return scores
+
+
 def vct_rows():
     from .cache import permitted
 
@@ -205,6 +261,7 @@ def vct_rows():
             "version": source["revision"],
             "start": datetime.fromtimestamp(x["ms"] / 1000, UTC).isoformat(),
             "names": x["teams"],
+            "scores": round_scores(x["rounds"]),
             "firstSides": {str(r[0]): [r[1], r[3], r[4]] for r in x["rounds"] if r[2] == 1},
             "mapNames": list({str(r[0]): r[1] for r in x["rounds"]}.values()),
             "orderedMapIds": list(dict.fromkeys(str(r[0]) for r in x["rounds"])),
@@ -243,6 +300,9 @@ def current_rows():
                 "teamIds": [sid.split("-")[0] + ":" + str(t["id"]) for t in teams],
                 "currentVerified": bool(r["official"] and data["fresh"]),
                 "event": r["event"],
+                "score": " – ".join(str(t["score"]) for t in teams)
+                if all(t.get("score") is not None for t in teams)
+                else "",
                 "mapNames": [g["map"] for g in r["games"] if isinstance(g.get("map"), str)],
                 "coverage": describe(
                     {
@@ -268,14 +328,27 @@ def current_rows():
 
 
 def directory_entries():
-    labels = {name for r in vct_rows() for name in r["names"]}
+    vct = vct_rows()
+    labels = {name for r in vct for name in r["names"]}
     teams = {
-        "vct:" + name: {"id": "vct:" + name, "name": name, "source": "VCT Reference", "historical": True}
+        "vct:" + name: {
+            "id": "vct:" + name,
+            "name": name,
+            "count": sum(name in r["names"] for r in vct),
+            "source": "VCT Reference",
+            "historical": True,
+        }
         for name in labels
     }
     for r in current_rows():
         for tid, name in zip(r["teamIds"], r["names"], strict=True):
-            teams[tid] = {"id": tid, "name": name, "source": r["source"], "historical": False}
+            teams[tid] = {
+                "id": tid,
+                "name": name,
+                "count": teams.get(tid, {}).get("count", 0) + 1,
+                "source": r["source"],
+                "historical": False,
+            }
     return sorted(teams.values(), key=lambda t: t["name"])
 
 
@@ -293,7 +366,18 @@ def options(owner: Owner, presets: bool = False):
         from .history import teams
 
         try:
-            rows.extend({**t, "source": "GRID Starter", "historical": True} for t in teams())
+            from .history import directory
+
+            idx = directory()
+            rows.extend(
+                {
+                    **t,
+                    "source": "GRID Starter",
+                    "historical": True,
+                    "count": len(idx.candidates(t["id"])),
+                }
+                for t in teams()
+            )
         except PermissionError:
             pass
     return {"teams": rows, "presets": PRESETS, "features": FEATURES}
@@ -389,6 +473,9 @@ def label(row):
             "rosters",
             "orderedMapIds",
             "event",
+            "maps",
+            "score",
+            "participants",
             "teamIds",
         )
         if k in row
@@ -434,7 +521,7 @@ class Budget:
 
 def select(q, module, rows, prior, probe, cancelled=lambda: False):
     n = 1 if q.exact else q.n
-    budget = Budget(n, cancelled)
+    budget = Budget(min(n, 100), cancelled)
     requested = q.features(module)
     selected = list(prior.get("selected", []))
     excluded = list(prior.get("exclusions", []))
@@ -467,7 +554,7 @@ def select(q, module, rows, prior, probe, cancelled=lambda: False):
                 budget.used["candidates"] += 1
                 cov = probe(row, budget, False)
                 charged = True
-            if needs_video and not cov.get("filterMiss"):
+            if needs_video and not row.get("indexed") and not cov.get("filterMiss"):
                 from .video import video_coverage
 
                 cov = video_coverage(row["id"], cov, budget, charged)
@@ -518,6 +605,20 @@ def resolve(q, owner, previous=None):
     sid = q.search_id or uuid4()
     data = {}
     cursors = {}
+    groups, revision = selection.prepare(q) if q.cohorts else ({}, None)
+    if q.cohorts:
+        if q.revision != revision:
+            raise HTTPException(409, "Preview required")
+        with transaction(owner) as db:
+            hit = db.execute(
+                "SELECT id,snapshot,request,positions FROM private.analysis_scopes JOIN private.search_cursors USING(id,owner) WHERE id=%s AND owner=%s",
+                (sid, owner),
+            ).fetchone()
+        if hit:
+            selection.check_binding(hit)
+            if hit["request"] != q.model_dump(mode="json"):
+                raise HTTPException(409, "Key already used")
+            return hit["snapshot"]
 
     def cancelled():
         with transaction(owner) as db:
@@ -525,7 +626,7 @@ def resolve(q, owner, previous=None):
 
     for team in q.teams:
         try:
-            rows = candidates(q, team)
+            sub, rows = groups[team] if groups else (q, candidates(q, team))
         except PermissionError:
             raise HTTPException(403, "Source unavailable") from None
         version = digest([[x["id"], x["version"], x.get("games"), x.get("mapIds")] for x in rows])
@@ -539,12 +640,22 @@ def resolve(q, owner, previous=None):
             return inspect_match(row, budget, cached)
 
         modules = {}
-        for name in q.modules:
-            if q.shared and modules:
+        for name in sub.modules:
+            if sub.shared and modules:
                 modules[name] = next(iter(modules.values()))
             else:
-                modules[name] = select(q, name, rows, prior.get(name, {}), probe, cancelled)
+                modules[name] = select(sub, name, rows, prior.get(name, {}), probe, cancelled)
+        if groups:
+            for name in q.modules:
+                if name not in modules:
+                    empty = select(sub.model_copy(update={"modules": [name]}), name, [], {}, probe)
+                    empty.update(
+                        reason="Not requested for this team", requested=0, summary="Not requested"
+                    )
+                    modules[name] = empty
         cursors[team] = {"version": version, "offsets": {m: s["cursor"] for m, s in modules.items()}}
+        if groups:
+            cursors[team]["binding"] = selection.binding(sid)
         data[team] = {
             "newestKnown": label(rows[0]) if rows else None,
             "candidateCount": len(rows),
@@ -553,6 +664,9 @@ def resolve(q, owner, previous=None):
         }
     parent = previous["id"] if previous else None
     request = q.model_dump(mode="json")
+    if not q.cohorts:
+        for field in ("cohorts", "revision", "relationship", "focus"):
+            request.pop(field)
     snapshot = {
         "id": str(sid),
         "parent": str(parent) if parent else None,
@@ -566,6 +680,14 @@ def resolve(q, owner, previous=None):
            VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",
             (sid, owner, parent, Jsonb(request), Jsonb(snapshot)),
         ).rowcount:
+            if groups:
+                prior = db.execute(
+                    "SELECT id,snapshot,request,positions FROM private.analysis_scopes JOIN private.search_cursors USING(id,owner) WHERE id=%s AND owner=%s",
+                    (sid, owner),
+                ).fetchone()
+                if prior and prior["request"] == request:
+                    selection.check_binding(prior)
+                    return prior["snapshot"]
             raise HTTPException(409, "Scope already exists")
         db.execute("INSERT INTO private.search_cursors VALUES (%s,%s,%s)", (sid, owner, Jsonb(cursors)))
     return snapshot
@@ -587,7 +709,43 @@ def load_scope(sid, owner):
             raise HTTPException(403)
     if any(not t.startswith(("vct:", "grid:", "cito:")) for t in row["request"]["teams"]):
         require_starter()
+    if row["request"].get("cohorts"):
+        selection.check_binding(row)
+        selection.prepare(Selection.model_validate(row["request"]))
     return row
+
+
+@router.post("/selection/preview")
+def preview_selection(q: Selection, owner: Owner):
+    if not q.cohorts:
+        raise HTTPException(422)
+    return selection.preview(q)
+
+
+@router.get("/selection/directory")
+def directory_page(owner: Owner, cursor: str | None = None, limit: int = Query(25, ge=1, le=100)):
+    result = options(owner)
+    ordered = sorted(
+        result["teams"],
+        key=lambda t: (t.get("region", ""), -t.get("count", 0), norm(t["name"]), t["id"]),
+    )
+    items, next_cursor, revision = selection.page(ordered, owner, "teams", cursor, limit)
+    return {**result, "teams": items, "nextCursor": next_cursor, "revision": revision}
+
+
+@router.get("/scopes/{sid}/members")
+def members(
+    sid: UUID,
+    owner: Owner,
+    revision: str,
+    team: str | None = None,
+    cursor: str | None = None,
+    limit: int = Query(25, ge=1, le=100),
+):
+    scope = frozen(sid, owner)
+    if revision != scope["request"].get("revision"):
+        raise HTTPException(409)
+    return selection.membership(scope, owner, cursor, limit, team)
 
 
 @router.post("/scopes/resolve")

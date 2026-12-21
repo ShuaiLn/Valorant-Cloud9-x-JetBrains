@@ -16,11 +16,15 @@ type Result = {
     map: string;
     rounds: number;
     wins?: number[];
+    roundWinsByTeam?: Record<string, number>;
     observations?: Record<string, number>;
   }[];
   scores?: (number | null)[];
 };
-type Match = {
+export type Match = {
+  version: string;
+  mapIds?: string[];
+  samples: Record<string, string[]>;
   id: string;
   game?: string;
   source: string;
@@ -33,6 +37,8 @@ type Match = {
   step: number;
 };
 export type Job = {
+  revision?: number;
+  changed?: string;
   id: string;
   state: string;
   label: string;
@@ -57,10 +63,26 @@ type Notice = {
   job: string;
   issued: number;
   seen: boolean;
-  message: string;
+  state: string;
   announced: boolean;
   created: string;
 };
+const states = new Map([
+  ["QUEUED", "Waiting for a worker"],
+  ["FETCHING", "Fetching inputs"],
+  ["VERIFYING", "Verifying inputs"],
+  ["PROCESSING", "Processing"],
+  ["ANALYZING", "Analyzing"],
+  ["WAITING_RETRY", "Waiting to retry"],
+  ["PAUSED_BUDGET", "Paused to protect capacity"],
+  ["COMPLETED", "Completed"],
+  ["PARTIALLY_COMPLETED", "Partially completed"],
+  ["CANCELLED", "Cancelled"],
+  ["FAILED", "Failed"],
+]);
+export function jobStatus(state: string) {
+  return states.get(state) ?? "Status unavailable";
+}
 type Feed = {
   jobs: Job[];
   notifications: Notice[];
@@ -68,7 +90,14 @@ type Feed = {
   unread: number;
   more: boolean;
 };
-import type { Selection, Scope } from "./Explorer";
+import type { Selection } from "./Explorer";
+import { Manager } from "./echocore/services/Manager";
+import {
+  activeJob,
+  mergeJobs,
+  readJob,
+  useAction,
+} from "./echocore/services/activity";
 
 export function delay(jobs: Job[], hidden: boolean, now = Date.now()) {
   const active = jobs.filter(
@@ -84,10 +113,9 @@ function merge<T extends { id: string }>(current: T[], delta: T[]) {
   const changed = new Map(delta.map((r) => [r.id, r]));
   return [...changed.values(), ...current.filter((r) => !changed.has(r.id))];
 }
-function sortJobs(rows: Job[]) {
-  return rows.sort((a, b) => b.created.localeCompare(a.created));
-}
 export function useUpdates() {
+  const [loaded, ready] = useState(false);
+  const [opened, markOpen] = useState(false);
   const [jobs, set] = useState<Job[]>([]),
     [notes, save] = useState<Notice[]>([]),
     [unread, count] = useState(0),
@@ -96,6 +124,9 @@ export function useUpdates() {
   const cursor = useRef(""),
     inflight = useRef<Promise<void> | null>(null),
     queued = useRef(false);
+  const submission = useRef<{ scope: string; key: string } | undefined>(
+    undefined,
+  );
   const channel = useRef<BroadcastChannel | null>(null);
   const refresh = useCallback((again = false) => {
     if (inflight.current) {
@@ -108,7 +139,8 @@ export function useUpdates() {
         const data = await get<Feed>(
           "/jobs/updates" + (cursor.current ? "?since=" + cursor.current : ""),
         );
-        if (data.jobs.length) set((old) => sortJobs(merge(old, data.jobs)));
+        ready(true);
+        if (data.jobs.length) set((old) => mergeJobs(old, data.jobs));
         if (data.notifications.length)
           save((old) =>
             merge(old, data.notifications).sort((a, b) => b.issued - a.issued),
@@ -194,6 +226,8 @@ export function useUpdates() {
     };
   }, [jobs, refresh, offline]);
   return {
+    submission,
+    loaded,
     jobs,
     notes,
     unread,
@@ -201,95 +235,23 @@ export function useUpdates() {
     offline,
     refresh,
     changed,
+    opened,
+    markOpen,
+    open: () => {
+      markOpen(true);
+      announce([]);
+      void refresh();
+    },
+    quiet: (id: string) => {
+      if (popup.some((n) => n.job === id))
+        announce((old) => old.filter((n) => n.job !== id));
+    },
     dismiss: () => announce([]),
     save,
     set,
   };
 }
 
-function DataRows({ job }: { job: Job }) {
-  return (
-    <div
-      className="scroll"
-      tabIndex={0}
-      role="region"
-      aria-label="Match progress"
-    >
-      <table>
-        <thead>
-          <tr>
-            <th>Match / source</th>
-            <th>Date · UTC</th>
-            <th>Progress</th>
-            <th>Map · rounds · wins</th>
-            <th>Cache reuse</th>
-            <th>Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          {job.matches?.map((m) => (
-            <tr key={m.step}>
-              <td>
-                {m.names.join(" vs ")}
-                <small>{m.source}</small>
-              </td>
-              <td>{m.date}</td>
-              <td>
-                {m.state.replaceAll("_", " ")}
-                {Object.entries(m.missing).map(([k, v]) => (
-                  <small key={k}>
-                    {k} · {v}
-                  </small>
-                ))}
-              </td>
-              <td>
-                {m.result?.maps?.map((g, i) => (
-                  <div key={i}>
-                    {g.map} · {g.rounds} ·{" "}
-                    {g.wins?.join(" / ") ?? "See evidence"}
-                    {g.observations && (
-                      <small>
-                        {Object.entries(g.observations)
-                          .map(([k, n]) => k + " " + n)
-                          .join(" · ")}
-                      </small>
-                    )}
-                  </div>
-                )) ??
-                  m.result?.scores?.map((v) => v ?? "Unknown").join(" / ") ??
-                  "Unavailable"}
-              </td>
-              <td>
-                {m.result?.cache
-                  ? m.result.cache.reused +
-                    " reused · " +
-                    m.result.cache.processed +
-                    " processed"
-                  : "Unknown"}
-                {Object.entries(m.result?.dependencies || {}).map(
-                  ([name, d]) => (
-                    <small key={name}>
-                      {name} ·{" "}
-                      {d.missing.length
-                        ? "Missing " + d.missing.join(", ")
-                        : "Complete"}
-                    </small>
-                  ),
-                )}
-              </td>
-              <td>
-                <a href={m.evidence} target="_blank" rel="noreferrer">
-                  Source record
-                  <span className="sr"> for {m.names.join(" and ")}</span>
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 export function Activity({
   feed,
   active,
@@ -299,256 +261,61 @@ export function Activity({
   feed: ReturnType<typeof useUpdates>;
   active: boolean;
 }) {
-  const {
-    jobs,
-    notes,
-    unread,
-    popup,
-    offline,
-    refresh,
-    changed,
-    dismiss,
-    save,
-    set,
-  } = feed;
+  const { notes, popup, changed, dismiss, save, set } = feed;
   const [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [selected, select] = useState("");
   const [older, more] = useState(true);
-  const [opened, markOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null),
-    trigger = useRef<HTMLButtonElement>(null);
-  const job =
-    jobs.find((j) => j.id === selected) ??
-    jobs.find((j) => j.scope_id) ??
-    jobs[0];
-
+  const { opened, markOpen } = feed;
+  const current = activeJob(feed.jobs, selected, selection.scope?.id);
+  const visiblePopup = popup.filter((n) => !active || n.job !== current?.id);
+  useEffect(() => {
+    if (active && current) feed.quiet(current.id);
+  }, [active, current?.id, popup]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (opened) dialog.current?.showModal();
+  }, [opened]);
+  const read = useAction(String(opened));
   async function act(fn: () => Promise<void>) {
     wait(true);
     fail("");
     try {
       await fn();
     } catch {
-      fail(
-        "Could not complete this action. Check the available sources and try again.",
-      );
+      fail("Could not update notifications. Try again.");
     } finally {
       wait(false);
     }
   }
-  const submission = useRef<{ scope: string; key: string } | undefined>(
-    undefined,
-  );
-  const scope = selection.scope;
-  async function launch(id: string) {
-    if (submission.current?.scope !== id)
-      submission.current = { scope: id, key: crypto.randomUUID() };
-    const result = await get<Job>("/jobs", undefined, {
-      scope_id: id,
-      request_key: submission.current.key,
+  function openJob(id: string) {
+    read.start("Opening analysis", async (signal) => {
+      const detail = await readJob(
+        id,
+        signal,
+        feed.jobs.find((j) => j.id === id),
+      );
+      return () => {
+        if (!dialog.current?.open) return;
+        set((old) => mergeJobs(old, [detail]));
+        select(id);
+        location.hash = "analysis";
+        dialog.current?.close();
+      };
     });
-    submission.current = undefined;
-    select(result.id);
-    await changed();
-  }
-  async function openJob(id: string) {
-    if (!jobs.some((j) => j.id === id)) {
-      const detail = await get<Job>("/jobs/" + id);
-      set((old) => sortJobs(merge(old, [detail])));
-    }
-    select(id);
-    location.hash = "analysis";
-    dialog.current?.close();
   }
   return (
     <section
-      className={active ? "panel activity" : "activity idle"}
+      className={active ? "activity ec-manager" : "activity idle"}
       aria-label="Advanced analysis"
     >
-      <div hidden={!active}>
-        <header>
-          <div>
-            <small className="eyebrow">Background jobs</small>
-            <h2>Advanced analysis</h2>
-          </div>
-          <button
-            id="notice-trigger"
-            ref={trigger}
-            aria-haspopup="dialog"
-            onClick={() => {
-              markOpen(true);
-              dialog.current?.showModal();
-              dismiss();
-              void refresh();
-            }}
-          >
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path d="M5 10a7 7 0 1 1 14 0v5l2 3H3l2-3zm5 11h4" />
-            </svg>{" "}
-            Notifications · {unread}
-          </button>
-        </header>
-        {scope ? (
-          <div className="record">
-            <div>
-              <strong>Selected scope · {scope.id.slice(0, 8)}</strong>
-              <p>{scope.request.modules.join(" · ")}</p>
-              <a href="#data">Review coverage</a>
-            </div>
-            <button
-              className="primary"
-              disabled={
-                busy ||
-                !Object.values(scope.teams).some((t) =>
-                  Object.values(t.modules).some((m) => m.selected.length),
-                )
-              }
-              onClick={() => act(() => launch(scope.id))}
-            >
-              Run Advanced Analysis
-            </button>
-          </div>
-        ) : (
-          <p>
-            Server jobs use eligible server sources from{" "}
-            <a href="#explorer">Team Explorer</a>. Private GRID jobs run in this
-            browser.
-          </p>
-        )}
-        <p className="caption">
-          Saved steps describe processing progress. Review source coverage in{" "}
-          <a href="#data">Data Center</a>.
-        </p>
-        {(offline || error) && (
-          <Feedback error>
-            {offline ? "Updates interrupted. Reconnecting…" : error}{" "}
-            <button
-              onClick={() => {
-                fail("");
-                void refresh();
-              }}
-            >
-              Refresh
-            </button>
-          </Feedback>
-        )}
-        {job ? (
-          <>
-            <label>
-              Analysis history
-              <select value={job.id} onChange={(e) => select(e.target.value)}>
-                {jobs.map((j) => (
-                  <option key={j.id} value={j.id}>
-                    {j.scope_id ? "Analysis" : "Reference"} {j.id.slice(0, 8)} ·{" "}
-                    {j.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="record">
-              <div>
-                <strong aria-live="polite">
-                  {job.label}
-                  {job.total
-                    ? " · " +
-                      job.completed +
-                      " of " +
-                      job.total +
-                      " steps saved"
-                    : ""}
-                </strong>
-                {job.scope_id && (
-                  <small> · Frozen scope {job.scope_id.slice(0, 8)}</small>
-                )}
-              </div>
-              {job.actions.map((action) => (
-                <button
-                  key={action}
-                  disabled={busy}
-                  onClick={() =>
-                    act(async () => {
-                      await get(
-                        "/jobs/" + job.id + "/" + action,
-                        undefined,
-                        {},
-                      );
-                      await changed();
-                    })
-                  }
-                >
-                  {action === "cancel" ? "Cancel job" : "Retry unfinished work"}
-                </button>
-              ))}
-            </div>
-            {job.total != null && (
-              <progress
-                aria-label="Saved steps"
-                value={job.completed || 0}
-                max={job.total}
-              />
-            )}
-            {job.state === "PAUSED_BUDGET" && (
-              <Feedback>
-                Budget pause · Saved results remain accessible. Processing
-                resumes when capacity returns.{" "}
-                <button onClick={() => refresh(true)}>Check progress</button>
-              </Feedback>
-            )}
-            {job.scope_id && job.scope_id !== scope?.id && (
-              <p>
-                This job keeps its original scope.{" "}
-                <button
-                  disabled={busy}
-                  onClick={() =>
-                    act(async () => {
-                      selection.setScope(
-                        await get<Scope>("/scopes/" + job.scope_id),
-                      );
-                    })
-                  }
-                >
-                  Restore job selection
-                </button>
-              </p>
-            )}
-            {job.samples?.length ? (
-              <ul className="samples">
-                {job.samples.map((s) => (
-                  <li key={s.team + "/" + s.module}>
-                    <strong>
-                      {selection.catalog?.teams.find((t) => t.id === s.team)
-                        ?.name || s.team}
-                    </strong>{" "}
-                    · {s.module} · {s.eligible}/{s.requested} eligible
-                    {s.eligible < s.requested
-                      ? " · " + s.selected + " selected · " + s.reason
-                      : ""}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {job.matches && <DataRows job={job} />}
-          </>
-        ) : (
-          <Feedback>No analysis history yet.</Feedback>
-        )}
-      </div>
+      {active && <Manager {...{ feed, selection, selected, select }} />}
       <dialog
         ref={dialog}
         aria-label="Notification center"
         onClose={() => {
           markOpen(false);
-          if (active) trigger.current?.focus();
-          else
-            document.querySelector<HTMLButtonElement>("#areas button")?.focus();
+          document.getElementById("history-button")?.focus();
         }}
       >
         <header>
@@ -558,10 +325,11 @@ export function Activity({
         </header>
         {!notes.length && <Feedback>No notifications yet.</Feedback>}
         {error && <Feedback error>{error}</Feedback>}
+        {read.status}
         {notes.map((n) => (
           <div className="record" key={n.id}>
             <div>
-              <strong>{n.message}</strong>
+              <strong>Analysis · {jobStatus(n.state)}</strong>
               <p>
                 {n.seen ? "Read" : "Unread"} ·{" "}
                 {new Date(n.created)
@@ -572,7 +340,7 @@ export function Activity({
               </p>
             </div>
             <div className="toggle">
-              <button disabled={busy} onClick={() => act(() => openJob(n.job))}>
+              <button disabled={busy} onClick={() => openJob(n.job)}>
                 View job
               </button>
               <button
@@ -614,15 +382,15 @@ export function Activity({
         )}
       </dialog>
       <div role="status" aria-live="polite">
-        {popup.length > 0 && (
+        {visiblePopup.length > 0 && (
           <aside className="toast">
             <div>
-              {popup.slice(0, 3).map((n) => (
-                <div key={n.id}>{n.message}</div>
+              {visiblePopup.slice(0, 3).map((n) => (
+                <div key={n.id}>Analysis · {jobStatus(n.state)}</div>
               ))}
-              {popup.length > 3 && (
+              {visiblePopup.length > 3 && (
                 <small>
-                  And {popup.length - 3} more in notification history
+                  And {visiblePopup.length - 3} more in notification history
                 </small>
               )}
             </div>

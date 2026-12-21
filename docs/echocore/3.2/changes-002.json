@@ -1,0 +1,82 @@
+{
+  ".vercelignore": {
+    "prior": "9606065e39d135743b13c94367f36bc11cd75546fc38bb44811b0495a0b00a20",
+    "current": "44ab99a31360c7ad3988032e4e2f0b2fbf054f027b67b9c3160391b0f1930380"
+  },
+  "backend/app.py": {
+    "prior": "837393572c04a9010c295787cbecd3e2213e743cbfd847f99b939a76defda0b4",
+    "current": "0721747bf50e82a66f5d385e02fa654ae1375f63c10070c3f24ab870031dae11"
+  },
+  "backend/auth.py": {
+    "prior": "9685966e70a7f2deb1775c729835f882368469bf0b2104abd1fd44776d288cb2",
+    "current": "659f1231b34b822bc78785b9af85541ff55672345586f93174c8ab30594c415e"
+  },
+  "benchmarks/integration.py": {
+    "prior": "844f1e9942a83c5df5c7fee8c6ababbc53cc186e55b6a927308cd313c0653032",
+    "current": "3484e888d4cb660a9df195cf6b89e5cb3238e6d8b14c85edc4798bb6e591bbd7"
+  },
+  "frontend/e2e/coach.spec.ts": {
+    "prior": "5ba30e1319113cde0c89b9698979cf8a3f83a4c9d5d0e3691da35b60d0f664cc",
+    "current": "26237e0394751b3f08b3914f1f799d68627d08eb576620d2e4de445d85aedb97"
+  },
+  "frontend/e2e/integration.spec.ts": {
+    "prior": "143d5e151836b08eeafd76af1560f0fff7118c80fc2b06d4f8112ca68f613d98",
+    "current": "73c3f9de0f630d6ddef461e0892ed1569af8f99b9a052431c2f989756ec8f7ca"
+  },
+  "frontend/e2e/isolation.spec.ts": {
+    "prior": "490e198e523571cb09a9b074369183e4f6bcdaf86ef8f31bef746ef9f051c9e9",
+    "current": "273bd4416461f935f21d2de48324458759404c87bc29baad42d60b692cf10fa8"
+  },
+  "frontend/e2e/journey.ts": {
+    "prior": "c6d489a93778d576e7314d09a99c60a7388b2cdf0b0d7aca478cc7aa7a09f984",
+    "current": "4db6bfa5df5bebbac58f31ec1cc68a320f82accb07de508d3590f8349c55b089"
+  },
+  "frontend/src/Access.tsx": {
+    "prior": "3579f33d7d3d1aa5e0f8d59ed9d62d0a0e45414e3a883d5e40caae89ef3c576b",
+    "current": "8289742ff544ce3f79e9dd5c502111e8ee3219b13210a618aca8c215e2b882e0"
+  },
+  "frontend/src/Activity.tsx": {
+    "prior": "085da820dc1597f83b303c815d520fa66dd3ae5a26262208c73359f684617c4f",
+    "current": "4065e06ee723d964e3f179132cf9be32823fe39168143460f62d8849cee2699c"
+  },
+  "frontend/src/Device.tsx": {
+    "prior": "7153dcda3bf0e6df5149c7fa7aa99debdfc059e26d76de9b8a8fb53eb7925a42",
+    "current": "a78eb4e889d8c14f2b140cb39d6703b66fbfc90c8c3006121d36992149bd09e2"
+  },
+  "frontend/src/Explorer.tsx": {
+    "prior": "9ce6ffadccf57958d8a6235ef6f569486093f915f57c466f2400c7158945c17a",
+    "current": "f6d0be3a1df49c3d7087769b9b67c1467953f88dd06a16d8a29a10696bbbbad8"
+  },
+  "frontend/src/Lab.tsx": {
+    "prior": "58c6e555071f458ea72398d1a2ae120e37477b7bee62a30631b2f5966537a40d",
+    "current": "441dd164725bda9c23cf2c0745657968da3ae764cdb4e21e90d03cae23ea1474"
+  },
+  "frontend/src/Replay.tsx": {
+    "prior": "244aab2604497ba378d6b8be5d498bb19ef5e094321513ecd687108191884297",
+    "current": "ccc847051228766c65a97ab83ffa9e9431ed58eaf5c2fc0b9c78ecbd1d1bbcce"
+  },
+  "frontend/src/Shell.tsx": {
+    "prior": "4f9d25edb61a78a321b11030bef231bb83316662d1e0ef581fc0616d672c7431",
+    "current": "5f46ca99f9b9923332934908fe03f2a6cb34e2bcdc50621f8f33b6fa3b10398e"
+  },
+  "frontend/src/api.ts": {
+    "prior": "545ba97da4508dcf1f145a8ea4fdc6529b205a85999868f50f7f23c4278e98d4",
+    "current": "15bc2c71604023c6ab199d43fd4d8d7e13b2c2631d6e02f765106d9f38012e11"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "f15eb9609a345a8ecc820aad853943a863e0071bbcec9e0bcfe762f6812ea2b6",
+    "current": "8ea49bb065eb180dfca24fb4613d4b234e0114b5dc07fb4ca7f81ec790606b90"
+  },
+  "frontend/src/main.tsx": {
+    "prior": "5a7cce9cc024745ccb7989e665e7b022220db79b9590544c11b3796b38f18a88",
+    "current": "6cedc243373a5007b0aefdf71a0886aca8c975c87104beca009a3a0ead7abcab"
+  },
+  "frontend/src/room.css": {
+    "prior": "aadeb4762540721a1af4098ee73ebc08fd26e44682410e9528bded5722665c83",
+    "current": "8c1a0ccc9b17327c689ed1820a78ec4bcce7caf70377028b1f5675e12b3aef98"
+  },
+  "scripts/package.py": {
+    "prior": "05b8ecdc2718ead829db147e3ab9532f6326e94a4aa72176dce1f4501a13deaa",
+    "current": "f51e936dd6a15d591f5c1b08bd5ff7217e39469b510b034d5f46fe1df0104a61"
+  }
+}

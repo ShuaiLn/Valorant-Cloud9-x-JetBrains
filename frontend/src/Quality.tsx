@@ -72,12 +72,27 @@ type Links = {
 const show = (v: number | null) =>
   v == null ? "Unknown" : v.toLocaleString("en-US");
 
+import type { Link } from "./Death";
+import type { Page } from "./echocore/replay/model";
+type Active = {
+  initial?: Link;
+  apply: (link: Link) => void;
+  restore: () => void;
+  team: string;
+  module: string;
+  entry: import("./Explorer").Entry;
+  mapId?: string;
+  round?: number;
+  choose: (map: string, n?: number) => void;
+};
 export function Quality({
+  active,
   workspace,
   scope,
   completed,
   topic,
 }: {
+  active?: Active;
   workspace?: Workspace;
   topic?: string;
   scope: Scope;
@@ -86,6 +101,27 @@ export function Quality({
   const [team, setTeam] = useState(scope.request.teams[0]),
     [module, setModule] = useState(scope.request.modules[0]),
     [index, setIndex] = useState(0);
+  if (active)
+    return (
+      <section aria-label="Telemetry quality">
+        <Inspect
+          workspace={workspace}
+          active={active}
+          scopeId={scope.id}
+          filters={{
+            team: active.team,
+            module: active.module,
+            matchId: active.entry.id,
+          }}
+          completed={completed}
+          topic={topic}
+        />
+        <small>
+          {active.entry.source} · {active.entry.names.join(" vs ")} ·{" "}
+          {active.entry.date}
+        </small>
+      </section>
+    );
   const group = scope.teams[team].modules[module];
   const entry = group.selected[index];
   return (
@@ -161,12 +197,14 @@ export function Quality({
 }
 
 function Inspect({
+  active,
   workspace,
   scopeId,
   filters,
   completed,
   topic,
 }: {
+  active?: Active;
   workspace?: Workspace;
   topic?: string;
   scopeId: string;
@@ -235,11 +273,101 @@ function Inspect({
     return () => ac.abort();
   }, [report, inspect, params, scopeId]);
   const choices = base?.maps.find((m) => m.mapId === detail.mapId);
-  const map = report?.maps[0];
+  const map = active?.mapId
+    ? report?.maps.find((m) => m.mapId === active.mapId)
+    : report?.maps[0];
   const spatial =
     map && report
       ? localMap(workspace, filters.matchId, map, report.sourceVersions)
       : undefined;
+  if (active && report && !error) {
+    if (!map)
+      return <p>{report.reason || "No recorded map in this selection."}</p>;
+    if (active.round != null && !map.rounds.includes(active.round))
+      return <p role="alert">The selected round is unavailable for this map.</p>;
+    const round = active.round ?? map.rounds[0];
+    const visit =
+      workspace &&
+      ((link: Link) => {
+        const check = async (signal: AbortSignal) => {
+          const params = new URLSearchParams({
+            scopeId,
+            team: active.team,
+            module: active.module,
+            mapId: link.mapId,
+            roundId: String(link.round),
+            limit: "1",
+            start: String(link.index ?? 0),
+          });
+          const p = await get<Page>(
+            "/matches/" +
+              encodeURIComponent(link.sid) +
+              "/replay/windows?" +
+              params,
+            signal,
+          );
+          if (
+            p.scopeId !== scopeId ||
+            p.matchId !== link.sid ||
+            p.mapId !== link.mapId ||
+            p.roundId !== link.round ||
+            p.start !== (link.index ?? 0) ||
+            !p.events.length ||
+            (link.eventId && p.events[0].eventId !== link.eventId)
+          )
+            throw Error("409");
+          return link;
+        };
+        workspace.evidence.visitServer(link, {
+          check,
+          map: "Historical round",
+          apply: active.apply,
+          restore: active.restore,
+        });
+      });
+    return (
+      <>
+        {round != null ? (
+          <Replay
+            initial={active.initial}
+            visit={visit}
+            game={spatial}
+            filters={filters}
+            scopeId={scopeId}
+            mapId={map.mapId}
+            round={round}
+            rounds={map.rounds}
+            choose={(n) => active.choose(map.mapId, n)}
+          />
+        ) : (
+          <p>{report.reason || "No recorded rounds."}</p>
+        )}
+        <details>
+          <summary>
+            Coverage · {map.name} · {report.state}
+          </summary>
+          {!active.entry.maps?.length && (
+            <select
+              aria-label="Map instance"
+              value={map.mapId}
+              onChange={(e) => active.choose(e.target.value)}
+            >
+              {report.maps.map((m) => (
+                <option key={m.mapId} value={m.mapId}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          )}
+          <p>
+            {report.reason} {report.limitations}
+          </p>
+          <a href="#limits">Inspect field evidence</a>
+          <button onClick={() => reload((x) => x + 1)}>Refresh coverage</button>
+        </details>
+      </>
+    );
+  }
   return (
     <>
       <div className="record">

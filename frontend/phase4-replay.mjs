@@ -49,7 +49,7 @@ try {
   page.on("pageerror", () => errors++);
   await page.goto(origin);
   await page.getByLabel("Access code").fill(code);
-  await page.getByRole("button", { name: "Enter Match Room" }).press("Enter");
+  await page.getByRole("button", { name: "Enter EchoCore" }).press("Enter");
   stage = "scope";
   await page.getByText("Compare latest five").press("Enter");
   await expect(page.locator(".scopebar")).toContainText("3/5", {

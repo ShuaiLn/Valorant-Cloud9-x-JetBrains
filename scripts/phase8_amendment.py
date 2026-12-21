@@ -72,7 +72,10 @@ def matrix(entries):
 
 def apply(base, record):
     """Return the effective package register. Retain all three blocked attempts."""
-    from scripts.revision import ASSURANCE, PLAN_SHA, digest, sha
+    from scripts.echocore_pins import checked_predecessor
+    from scripts.revision import ASSURANCE, PLAN_SHA, digest
+
+    sha = checked_predecessor()
 
     require(sha(ASSURANCE) == BASE_HASH, "Initial W8 evidence drift")
     require(

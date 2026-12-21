@@ -1,3 +1,5 @@
+import { Relief, lightDevice } from "./echocore/spatial/Relief";
+import { useCallback } from "react";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { type usePlane, Reference, Fullscreen } from "./Heatmap";
 import { portrait, project, replayCheck, type SpatialMap } from "./heat-plane";
@@ -23,6 +25,8 @@ export type Person = {
   agent?: string;
 };
 export const initialCamera = {
+  depth: true,
+  raw: false,
   zoom: 1,
   panX: 0,
   panY: 0,
@@ -34,7 +38,7 @@ export const initialCamera = {
 };
 export type Camera = typeof initialCamera;
 
-function AgentIcon({ name, url }: { name: string; url?: string }) {
+export function AgentIcon({ name, url }: { name: string; url?: string }) {
   const [image, set] = useState<{ url: string; src: string }>();
   useEffect(() => {
     if (!url) return;
@@ -86,6 +90,9 @@ export function ReplayBoard({
   update,
   select,
   selected,
+  trailPoints,
+  inspectPoint,
+  branches = [],
   legacy = false,
   scope = "Round",
 }: {
@@ -100,12 +107,19 @@ export function ReplayBoard({
   update: (c: Camera) => void;
   select: (id: string) => void;
   selected: string;
+  trailPoints?: (import("./echocore/spatial/analysis").Observation & {
+    label: string;
+    active: boolean;
+  })[];
+  inspectPoint?: (i: number, pid: string) => void;
+  branches?: string[];
   legacy?: boolean;
   scope?: string;
 }) {
   const { info, layer: overlay, data } = reference;
   const { art } = overlay;
-  const backdrop = useRef<HTMLCanvasElement>(null);
+  const [weak, drop] = useState(lightDevice);
+  const lose = useCallback(() => drop(true), []);
   const drag = useRef<Point | null>(null);
   const { layer, seconds, follow, names, zoom, full } = camera;
   const set = (patch: Partial<Camera>) => update({ ...camera, ...patch });
@@ -142,7 +156,7 @@ export function ReplayBoard({
     frame,
     players.map((p) => p.xy),
   );
-  const plane = !check.reason && art ? atlas : undefined;
+  const plane = !camera.raw && !check.reason && art ? atlas : undefined;
   const box = (!full && frame?.outside ? frame.fit : fullBounds) ?? [
     [0, 0],
     [1, 1],
@@ -185,13 +199,38 @@ export function ReplayBoard({
     const anchor = visible(p.xy);
     return anchor ? [{ ...p, anchor }] : [];
   });
+  const trailDots = useMemo(() => {
+    if (!trailPoints) return [];
+    const seen = new Map<string, (typeof trailPoints)[number]>();
+    for (const p of trailPoints) {
+      const key = p.pid + "|" + p.xy.join(",");
+      if (p.active || !seen.get(key)?.active) seen.set(key, p);
+    }
+    return [...seen.values()].sort(
+      (a, b) => Number(a.active) - Number(b.active),
+    );
+  }, [trailPoints]);
+  const canvas = useRef<SVGSVGElement>(null);
+  const [size, resize] = useState(600);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) =>
+      resize(Math.min(entry.contentRect.height, entry.contentRect.width)),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [!!players.length]);
+  const ratio =
+    names || legacy ? 1 : Math.min(2.2, Math.max(1, 460 / Math.max(1, size)));
   const width = names ? 140 : 44,
     height = 44;
   const labels = placeLabels(
     plotted.map((p) => p.anchor),
-    width,
-    height,
+    width * ratio,
+    height * ratio,
   );
+  const selectedLabel = labels[plotted.findIndex((p) => p.id === selected)];
   const paths = useMemo(
     () =>
       participants.map((p) => ({
@@ -200,13 +239,6 @@ export function ReplayBoard({
       })),
     [participants, history, seconds, layer, legacy],
   );
-  useEffect(() => {
-    if (plane && art) {
-      const ctx = backdrop.current?.getContext("2d");
-      ctx?.clearRect(0, 0, 1024, 1024);
-      ctx?.drawImage(art, 0, 0, 1024, 1024);
-    }
-  }, [plane, art, !!players.length]);
   const reset = () =>
     set({ zoom: 1, follow: "", full: false, panX: 0, panY: 0 });
   const magnify = (factor: number) => {
@@ -219,91 +251,124 @@ export function ReplayBoard({
   };
   return (
     <div className="spatial-board">
-      <h4>
-        {plane
-          ? info?.basis
-            ? "Historical tactical map"
-            : "2D map reference"
-          : "Observed XY · source units"}
-      </h4>
-      {map && info ? (
-        <Reference info={info} map={map} layer={overlay} check={check} />
-      ) : (
-        <p>Raw XY · Map identity unavailable.</p>
-      )}
-      <div className="board-controls">
-        {row.lifeSupport && (
-          <label>
-            Replay position layer
-            <select
-              value={layer}
-              onChange={(e) => set({ layer: e.target.value })}
-            >
-              <option value="all">Reported XY · all states</option>
-              <option value="living">Exact + reconstructed alive</option>
-              <option value="exact">Exact alive only</option>
-            </select>
-          </label>
-        )}
-        {!legacy && (
-          <label>
-            Observation trails
-            <select
-              value={seconds}
-              onChange={(e) => set({ seconds: +e.target.value })}
-            >
-              {[0, 1, 3, 5, 10].map((n) => (
-                <option key={n} value={n}>
-                  {n ? n + " s" : "Off"}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <label>
-          Follow player
-          <select
-            value={follow}
-            onChange={(e) =>
-              set({
-                follow: e.target.value,
-                panX: 0,
-                panY: 0,
-                zoom: e.target.value ? Math.max(2, zoom) : 1,
-              })
-            }
-          >
-            <option value="">Overview</option>
-            {participants.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name || p.id} · {p.agent || "Unknown"}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <div className="record">
-        <button disabled={zoom >= 8} onClick={() => magnify(2)}>
-          Zoom in
-        </button>
-        <button disabled={zoom <= 1} onClick={() => magnify(0.5)}>
-          Zoom out
-        </button>
-        <button onClick={reset}>Fit view</button>
-        <Fullscreen />
-        {!plane && (
+      <div className="ec-map-tools">
+        <span>
+          {plane
+            ? info?.basis
+              ? "Verified Overlay"
+              : "Approximate"
+            : "Raw XY"}
+        </span>
+        {plane && (
           <button
-            aria-pressed={full}
-            onClick={() =>
-              set({ full: !full, zoom: 1, follow: "", panX: 0, panY: 0 })
-            }
+            disabled={weak}
+            aria-label="Toggle map depth"
+            aria-pressed={!weak && camera.depth}
+            onClick={() => set({ depth: !camera.depth })}
           >
-            Full XY extent
+            {weak || !camera.depth ? "2D" : "2.5D"}
           </button>
         )}
-        <button aria-pressed={names} onClick={() => set({ names: !names })}>
-          Names
+        {info?.basis && (
+          <button
+            aria-pressed={camera.raw}
+            onClick={() => set({ raw: !camera.raw })}
+          >
+            Raw XY
+          </button>
+        )}
+        <button
+          aria-label="Zoom in"
+          disabled={zoom >= 8}
+          onClick={() => magnify(1.5)}
+        >
+          +
         </button>
+        <button
+          aria-label="Zoom out"
+          disabled={zoom <= 1}
+          onClick={() => magnify(1 / 1.5)}
+        >
+          −
+        </button>
+        <button onClick={reset}>Fit</button>
+        <Fullscreen />
+        <details>
+          <summary>Camera &amp; layers</summary>
+          {camera.raw ? (
+            <p>Raw XY · X right, Y up</p>
+          ) : map && info ? (
+            <Reference info={info} map={map} layer={overlay} check={check} />
+          ) : (
+            <p>Raw XY · Map identity unavailable.</p>
+          )}
+          <div className="board-controls">
+            {row.lifeSupport && !trailPoints && (
+              <label>
+                Replay position layer
+                <select
+                  value={layer}
+                  onChange={(e) => set({ layer: e.target.value })}
+                >
+                  <option value="all">Reported XY · all states</option>
+                  <option value="living">Exact + reconstructed alive</option>
+                  <option value="exact">Exact alive only</option>
+                </select>
+              </label>
+            )}
+            {!legacy && !trailPoints && (
+              <label>
+                Observation trails
+                <select
+                  value={seconds}
+                  onChange={(e) => set({ seconds: +e.target.value })}
+                >
+                  {[0, 1, 3, 5, 10].map((n) => (
+                    <option key={n} value={n}>
+                      {n ? n + " s" : "Off"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              Follow player
+              <select
+                value={follow}
+                onChange={(e) =>
+                  set({
+                    follow: e.target.value,
+                    panX: 0,
+                    panY: 0,
+                    zoom: e.target.value ? Math.max(2, zoom) : 1,
+                  })
+                }
+              >
+                <option value="">Overview</option>
+                {participants.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name || p.id} · {p.agent || "Unknown"}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="record">
+            {!plane && (
+              <button
+                aria-pressed={full}
+                onClick={() =>
+                  set({ full: !full, zoom: 1, follow: "", panX: 0, panY: 0 })
+                }
+              >
+                Full XY extent
+              </button>
+            )}
+            <button aria-pressed={names} onClick={() => set({ names: !names })}>
+              Names
+            </button>
+          </div>
+        </details>
       </div>
       <div className="board-legend">
         {teams.map(([key, name], i) => (
@@ -346,8 +411,9 @@ export function ReplayBoard({
           to inspect.
         </p>
       )}
-      {players.length ? (
+      {players.length || trailDots.length ? (
         <svg
+          ref={canvas}
           viewBox="0 0 600 600"
           tabIndex={0}
           style={{
@@ -395,7 +461,7 @@ export function ReplayBoard({
               !e.currentTarget.hasPointerCapture(e.pointerId)
             )
               return;
-            const scale = 600 / e.currentTarget.getBoundingClientRect().width;
+            const scale = 1 / (e.currentTarget.getScreenCTM()?.a || 1);
             set({
               panX: clamp(panX + scale * (e.clientX - drag.current[0])),
               panY: clamp(panY + scale * (e.clientY - drag.current[1])),
@@ -417,12 +483,7 @@ export function ReplayBoard({
               width={600 * zoom}
               height={600 * zoom}
             >
-              <canvas
-                ref={backdrop}
-                width={1024}
-                height={1024}
-                style={{ width: "100%", height: "100%" }}
-              />
+              <Relief art={art!} raised={!weak && camera.depth} lose={lose} />
             </foreignObject>
           ) : (
             Array.from({ length: 11 }, (_, i) => (
@@ -434,6 +495,33 @@ export function ReplayBoard({
               />
             ))
           )}
+          {trailDots.map((p, i) => {
+            const pos = visible(p.xy);
+            if (!pos) return null;
+            const ink = color(
+              teams.findIndex(([id]) =>
+                participants.some(
+                  (person) => person.id === p.pid && person.teamId === id,
+                ),
+              ),
+            );
+            return (
+              <circle
+                className="ec-observation"
+                key={i}
+                cx={pos[0]}
+                cy={pos[1]}
+                r={p.active ? 9 : 5}
+                stroke={ink}
+                strokeWidth={p.active ? 4 : 2}
+                fill={p.state === 2 ? ink : "var(--ec-page)"}
+                opacity={p.active ? 1 : 0.54}
+                onClick={() => inspectPoint?.(p.i, p.pid)}
+              >
+                <title>{p.label}</title>
+              </circle>
+            );
+          })}
           {plotted.map((p) =>
             paths
               .find((v) => v.id === p.id)
@@ -471,90 +559,118 @@ export function ReplayBoard({
               strokeWidth={2}
             />
           ))}
-          {plotted.map((p, i) => {
-            const [x, y] = labels[i],
-              life = state(p.id),
-              active = selected === p.id || follow === p.id;
-            const label = p.name || p.id,
-              agent = p.agent || "";
-            const role =
-              row.role === "Elimination"
-                ? row.action.actor === p.id
-                  ? "Killer"
-                  : row.action.target === p.id
-                    ? "Victim"
-                    : ""
-                : "";
-            const description = [
-              label,
-              agent || "Unknown agent",
-              p.team,
-              role,
-              p.xy.join(", "),
-              lifeLabel(life),
-            ]
-              .filter(Boolean)
-              .join(" · ");
-            return (
-              <g
-                key={p.id}
-                transform={"translate(" + x + " " + y + ")"}
-                role="button"
-                tabIndex={0}
-                aria-label={description}
-                aria-pressed={selected === p.id}
-                className="player-badge"
-                onClick={() => select(p.id)}
-                onKeyDown={(e) => {
-                  if (["Enter", " "].includes(e.key)) {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    select(p.id);
-                  }
-                }}
-              >
-                <title>{description}</title>
-                <rect
-                  className="badge-shell"
-                  x={-width / 2}
-                  y={-height / 2}
-                  width={width}
-                  height={height}
-                  rx={p.teamIndex === 0 ? 18 : 5}
-                  fill="var(--color-surface)"
-                  stroke={p.ink}
-                  strokeWidth={active ? 5 : 3}
-                  strokeDasharray={life > 0 && life !== 2 ? "6 4" : undefined}
-                />
+          {selectedLabel && branches.length > 0 && (
+            <path
+              pointerEvents="none"
+              className="ec-leader"
+              d={"M" + selectedLabel[0] + " " + selectedLabel[1] + " H 600"}
+              stroke="var(--ec-selected)"
+              strokeWidth={2}
+              strokeDasharray="6 6"
+              fill="none"
+            />
+          )}
+          {plotted
+            .map((p, i) => ({ p, i }))
+            .sort(
+              (a, b) =>
+                Number(a.p.id === selected) - Number(b.p.id === selected),
+            )
+            .map(({ p, i }) => {
+              const [x, y] = labels[i],
+                life = state(p.id),
+                active = selected === p.id || follow === p.id;
+              const label = p.name || p.id,
+                agent = p.agent || "";
+              const role =
+                row.role !== "Elimination" && row.action.actor === p.id
+                  ? String(
+                      row.action.ability ||
+                        row.action.objective ||
+                        row.role ||
+                        "",
+                    )
+                  : row.role === "Elimination"
+                    ? row.action.actor === p.id
+                      ? "Killer"
+                      : row.action.target === p.id
+                        ? "Victim"
+                        : ""
+                    : "";
+              const description = [
+                label,
+                agent || "Unknown agent",
+                p.team,
+                role,
+                p.xy.join(", "),
+                lifeLabel(life),
+              ]
+                .filter(Boolean)
+                .join(" · ");
+              return (
                 <g
-                  transform={"translate(" + (names ? -46 : 0) + " 0)"}
-                  opacity={row.lifeSupport && life <= 0 ? 0.5 : 1}
+                  data-anchor={p.anchor.join(",")}
+                  key={p.id}
+                  transform={
+                    "translate(" + x + " " + y + ") scale(" + ratio + ")"
+                  }
+                  role="button"
+                  tabIndex={0}
+                  aria-label={description}
+                  aria-pressed={selected === p.id}
+                  className="player-badge"
+                  data-player={p.id}
+                  onClick={() => select(p.id === selected ? "" : p.id)}
+                  onKeyDown={(e) => {
+                    if (["Enter", " "].includes(e.key)) {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      select(p.id === selected ? "" : p.id);
+                    }
+                  }}
                 >
-                  <AgentIcon
-                    name={agent}
-                    url={data?.portraits?.[norm(agent)]}
+                  <title>{description}</title>
+                  <rect
+                    className="badge-shell"
+                    x={-width / 2}
+                    y={-height / 2}
+                    width={width}
+                    height={height}
+                    rx={p.teamIndex === 0 ? 18 : 5}
+                    fill="var(--color-surface)"
+                    stroke={p.ink}
+                    strokeWidth={active ? 5 : 3}
+                    strokeDasharray={life > 0 && life !== 2 ? "6 4" : undefined}
                   />
-                </g>
-                {names && (
                   <g
-                    fill="var(--color-text-primary)"
-                    fontWeight={700}
-                    fontSize={17}
+                    transform={"translate(" + (names ? -46 : 0) + " 0)"}
+                    opacity={row.lifeSupport && life <= 0 ? 0.5 : 1}
                   >
-                    <text x={-23} y={-1}>
-                      {Array.from(label).length > 8
-                        ? Array.from(label).slice(0, 7).join("") + "…"
-                        : label}
-                    </text>
-                    <text x={-23} y={16} fontSize={14} fill={p.ink}>
-                      {role ||
-                        (life < 0 ? "Out" : agent.slice(0, 10) || "Unknown")}
-                    </text>
+                    <AgentIcon
+                      name={agent}
+                      url={data?.portraits?.[norm(agent)]}
+                    />
                   </g>
-                )}
-              </g>
-            );
-          })}
+                  {names && (
+                    <g
+                      fill="var(--color-text-primary)"
+                      fontWeight={700}
+                      fontSize={17}
+                    >
+                      <text x={-23} y={-1}>
+                        {Array.from(label).length > 8
+                          ? Array.from(label).slice(0, 7).join("") + "…"
+                          : label}
+                      </text>
+                      <text x={-23} y={16} fontSize={14} fill={p.ink}>
+                        {role ||
+                          (life < 0 ? "Out" : agent.slice(0, 10) || "Unknown")}
+                      </text>
+                    </g>
+                  )}
+                </g>
+              );
+            })}
           {plotted.map(({ id, anchor: [x, y], ink, teamIndex }) => (
             <g
               key={id}
@@ -577,16 +693,36 @@ export function ReplayBoard({
           No exact coordinates for the selected layer at this event.
         </p>
       )}
-      <small>
-        Zoom in and drag or focus the map and use arrow keys to pan in Overview.{" "}
-        Dots and squares mark reported XY. Lines point to movable labels.{" "}
-        {row.lifeSupport &&
-          "Dashed borders indicate reconstructed life. Faded icons indicate dead or unknown state. "}
-        {!legacy &&
-          seconds > 0 &&
-          "Fading trails show up to 40 earlier observations per player within the available window. Gaps interrupt trails. "}
-        No interpolation. Different levels may overlap.
-      </small>
+      {selectedLabel && branches.length > 0 && (
+        <div
+          className="ec-map-branch"
+          key={selected}
+          style={{
+            top: Math.max(22, Math.min(68, selectedLabel[1] / 6)) + "%",
+          }}
+        >
+          <strong>{participants.find((p) => p.id === selected)?.name}</strong>
+          <span>{branches[0]}</span>
+          {branches.length > 1 && (
+            <small>{branches.length - 1} more in player details</small>
+          )}
+        </div>
+      )}
+      <details>
+        <summary>Position key</summary>
+        <small>
+          Zoom in and drag or focus the map and use arrow keys to pan in
+          Overview. Dots and squares mark reported XY. Lines point to movable
+          labels.{" "}
+          {row.lifeSupport &&
+            "Dashed borders indicate reconstructed life. Faded icons indicate dead or unknown state. "}
+          {!legacy &&
+            !trailPoints &&
+            seconds > 0 &&
+            "Fading trails show up to 40 earlier observations per player within the available window. Gaps interrupt trails. "}
+          No interpolation. Different levels may overlap.
+        </small>
+      </details>
     </div>
   );
 }

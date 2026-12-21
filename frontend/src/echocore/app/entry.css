@@ -1,0 +1,646 @@
+main.ec {
+  width: 100%;
+  padding: 0;
+  min-height: 100dvh;
+  --edge: clamp(16px, 5vw, 80px);
+}
+.ec [hidden] {
+  display: none !important;
+}
+.ec.entrance {
+  display: grid;
+  place-items: center;
+  padding: 72px var(--edge);
+  position: relative;
+}
+.entry-mode {
+  position: absolute;
+  right: var(--edge);
+  top: 16px;
+}
+.entrance form {
+  display: grid;
+  width: min(100%, 24rem);
+  gap: 16px;
+}
+.entrance .ec-mark {
+  font-size: 2.6rem;
+  gap: 14px;
+}
+.entrance h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.entrance label {
+  color: var(--ec-ink);
+  font-size: var(--ec-body);
+  font-weight: 500;
+}
+.entrance input {
+  height: 52px;
+  letter-spacing: 0.12em;
+}
+.entrance button.primary {
+  height: 50px;
+}
+.ec [role="alert"] {
+  color: var(--ec-error);
+}
+.entrance #entry-help:empty {
+  display: none;
+}
+.ec button.alternate,
+.ec button.exit {
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+}
+.ec-bar {
+  min-height: 72px;
+  gap: 6px;
+  justify-content: flex-start;
+  padding: 10px var(--edge);
+  background: var(--ec-page);
+  border-bottom: 1px solid var(--ec-rule);
+  position: sticky;
+  top: 0;
+  z-index: var(--ec-global);
+}
+.ec-bar .identity {
+  display: flex;
+  transform-origin: 0 0;
+  margin-right: 16px;
+  z-index: 1;
+}
+.ec-bar :is(button, select) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  min-width: 44px;
+}
+.ec-bar svg,
+.workflow svg {
+  color: inherit;
+  width: 20px;
+  height: 20px;
+}
+.ec-bar .appearance {
+  order: 4;
+}
+.ec-bar .exit {
+  order: 5;
+}
+.ec-bar.management .appearance {
+  margin-left: auto;
+}
+.match-context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+.match-context strong {
+  max-width: min(44vw, 38rem);
+  font-weight: 500;
+}
+.surface {
+  width: min(calc(100% - 2 * var(--edge)), 1440px);
+  margin: auto;
+  padding-bottom: 56px;
+}
+.surface.expanded {
+  width: calc(100% - 32px);
+}
+.workflow {
+  gap: 24px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--ec-rule);
+  margin-bottom: 32px;
+}
+.workflow button {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+.ec a {
+  color: var(--ec-series-two);
+  text-underline-offset: 4px;
+}
+.workflow a,
+.ec-outline a {
+  color: var(--ec-secondary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.workflow a[aria-current],
+.ec-outline a[aria-current],
+.workflow a:hover,
+.ec-outline a:hover {
+  color: var(--ec-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ec-red);
+  text-underline-offset: 9px;
+  text-decoration-thickness: 3px;
+}
+.ec .page-title {
+  margin: 0 0 24px;
+}
+.ec .page-title a,
+.directory-status {
+  font-size: var(--ec-label);
+}
+.ec .page-title h1 {
+  font-weight: 600;
+  animation: ec-open var(--ec-selection-time) var(--ec-ease);
+}
+.ec .page-title h1:focus {
+  outline-offset: 5px;
+}
+.directory-status,
+.device-line,
+.quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.directory-status {
+  color: var(--ec-secondary);
+}
+.device-line {
+  justify-content: space-between;
+}
+.terms,
+.ec-outline {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+}
+.terms {
+  max-width: 68ch;
+}
+.ec .terms button.primary {
+  padding: 12px 16px;
+}
+.ec dialog:has(.ec-outline) {
+  width: min(46rem, 94vw);
+}
+
+.ec-outline:has(div + div) div:nth-child(2) {
+  grid-row: span 2;
+}
+.ec-outline h3 {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ec-rule);
+}
+.ec .surface .panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 0;
+  margin: 0;
+  border-top: 1px solid var(--ec-rule);
+}
+.ec .surface :is(p, h2, h3) {
+  margin-block: 12px;
+}
+.ec .surface :is(input, select, textarea) {
+  background-color: var(--ec-raised);
+  color: var(--ec-ink);
+}
+.ec .surface input:is([type="checkbox"], [type="radio"]) {
+  min-height: auto;
+}
+.ec .surface :is(details, fieldset) {
+  min-width: 0;
+}
+.ec .surface .editor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.ec .surface .editor legend {
+  font-size: var(--ec-section);
+  margin: 0 0 12px;
+  padding: 0;
+}
+.ec .editor summary {
+  border-top: 1px solid var(--ec-rule);
+  padding: 12px 0;
+}
+.ec :is(a, button, select, input, summary) {
+  scroll-margin-block: 150px 28px;
+}
+.management-body {
+  padding-top: 36px;
+}
+.ec .management-body h1 {
+  margin-bottom: 24px;
+}
+.ec .management-body code {
+  overflow-wrap: anywhere;
+}
+.ec .scroll:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 1000px) {
+  .ec-bar {
+    padding-inline: 16px;
+  }
+  .ec-bar .appearance {
+    font-size: 0;
+    gap: 0;
+  }
+  .ec-bar .appearance select {
+    font-size: var(--ec-label);
+  }
+  .ec-bar .identity {
+    margin-right: 0;
+  }
+}
+@media (max-width: 780px) {
+  .ec-bar {
+    gap: 0;
+    padding: 6px 12px;
+  }
+  .ec-bar .identity {
+    margin-right: auto;
+  }
+  .match-context {
+    order: 6;
+    flex-basis: 100%;
+    justify-content: space-between;
+    border-top: 1px solid var(--ec-rule);
+    margin-top: 4px;
+  }
+  .match-context strong {
+    max-width: 70vw;
+    font-size: var(--ec-label);
+  }
+  .ec-bar .appearance select {
+    padding: 2px;
+    width: 76px;
+  }
+  .ec-bar button.exit {
+    padding-inline: 4px;
+  }
+  .workflow {
+    gap: 12px;
+    font-size: var(--ec-label);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .ec .page-title {
+    gap: 8px;
+  }
+  .ec .surface .pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 510px) {
+  .ec-bar .ec-mark {
+    font-size: 0;
+    gap: 0;
+  }
+  .ec-bar .identity {
+    margin-right: auto;
+  }
+  .ec-outline:has(div + div) {
+    grid-template-columns: 1fr;
+  }
+  .ec .surface .fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 560px) {
+  .ec-bar {
+    position: static;
+  }
+  .entrance h1 {
+    margin-bottom: 0;
+  }
+  .entrance form {
+    gap: 8px;
+  }
+  .ec.entrance {
+    padding-block: 60px 12px;
+  }
+}
+@media print {
+  body:has(.live) main {
+    display: none;
+  }
+  body:has(.live)::before {
+    content: "Use the authorized print view in Coach Briefing.";
+  }
+}
+
+.ec label {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--ec-label);
+  font-weight: 500;
+}
+.ec :is(form, .appearance) :is(input, select) {
+  font-size: var(--ec-body);
+}
+.ec .ec-outline {
+  align-items: start;
+  grid-template-columns: 1fr;
+}
+.ec .ec-outline:has(div + div) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.ec .ec-outline a {
+  padding-inline: 4px;
+}
+.ec .ec-outline a:hover {
+  background: var(--ec-page);
+}
+.ec .ec-outline h3 {
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+.ec .ec-outline div:first-child {
+  align-self: start;
+}
+.ec .ec-outline div:last-child {
+  align-self: start;
+}
+.ec dialog:has(.ec-outline) > button:last-child {
+  background: var(--ec-raised);
+  border: 1px solid var(--ec-secondary);
+  margin-top: 12px;
+}
+.ec .editor details {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.ec .editor button.primary {
+  margin-top: 16px;
+}
+.ec .ec-bar button:disabled {
+  background: transparent;
+  opacity: 0.65;
+}
+@media (max-width: 1000px) {
+  .ec .ec-bar label.appearance {
+    font-size: 0;
+  }
+  .ec .ec-bar .appearance select {
+    font-size: var(--ec-label);
+  }
+}
+
+.ec .workflow button[aria-pressed="true"] {
+  background: var(--ec-raised);
+  color: var(--ec-selected);
+}
+.ec .workflow button {
+  min-width: 44px;
+  justify-content: center;
+}
+.ec .ec-bar .appearance select {
+  min-width: 76px;
+}
+.ec .ec-bar .identity {
+  flex-shrink: 0;
+}
+.ec .live-status {
+  color: var(--ec-secondary);
+}
+.ec .ec-outline:has(div + div) {
+  grid-template-rows: auto 1fr;
+}
+.ec .management-body .inline label {
+  flex: 1 1 185px;
+}
+.ec .management-body .inline :is(select, input) {
+  width: 100%;
+}
+.ec .surface .editor .pair label {
+  margin-bottom: 10px;
+}
+.ec .surface .editor .pair input {
+  margin-top: 8px;
+}
+.ec .surface .editor details {
+  border: 0;
+}
+.ec .surface .editor details summary {
+  border: 0;
+  border-top: 1px solid var(--ec-rule);
+  border-radius: 0;
+}
+.ec .ec-bar.management .identity .ec-mark {
+  font-size: 1.25rem;
+  gap: 8px;
+}
+@media (max-width: 460px) {
+  .ec .workflow {
+    gap: 10px;
+  }
+  .ec .ec-outline:has(div + div) {
+    display: block;
+  }
+  .ec .ec-outline div + div {
+    margin-top: 16px;
+  }
+}
+
+.ec dialog[open]:has(.consent-copy) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(40rem, 94vw);
+  max-height: 92dvh;
+}
+.ec dialog:has(.consent-copy) > button:last-child {
+  display: none;
+}
+.ec dialog .consent-copy {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px 6px 2px 0;
+  margin-block: 16px;
+  gap: 12px;
+}
+.ec .consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ec-rule);
+}
+.ec .consent-actions button {
+  flex: 1 1 210px;
+  font-size: var(--ec-label);
+}
+@media (max-height: 520px) {
+  .ec dialog[open]:has(.consent-copy) {
+    padding: 14px;
+  }
+  .ec dialog .consent-copy {
+    margin-block: 8px;
+  }
+}
+
+.ec .ec-manager {
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  margin-block: 1.5rem;
+  min-width: 0;
+  color: var(--ec-ink);
+}
+.ec-manager :is(h2, h3, p) {
+  margin-block: 0.5rem;
+}
+.ec-line,
+.ec-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+.ec-line {
+  border-top: 1px solid var(--ec-rule);
+}
+.ec-line > :first-child {
+  margin-inline-end: auto;
+}
+.ec-line label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.ec-line select {
+  min-width: 0;
+  width: 100%;
+}
+.ec-progress progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--ec-success);
+}
+.ec-ledger {
+  margin-top: 1rem;
+}
+.ec-caution {
+  color: var(--ec-warning);
+}
+.ec .ec-manager details {
+  margin: 0;
+  padding-block: 0.75rem;
+}
+.ec-manager dialog[open] {
+  animation-name: ec-evidence-open;
+  background: var(--ec-raised);
+  padding: clamp(16px, 3vw, 32px);
+  width: min(30rem, 92vw);
+  overflow-wrap: anywhere;
+}
+@keyframes ec-evidence-open {
+  from {
+    transform: translateY(var(--ec-sm));
+  }
+}
+.ec-manager dialog > button:last-child,
+.ec-manager .ec-result button[aria-haspopup] {
+  color: var(--ec-focus);
+  border: 1px solid var(--ec-rule);
+}
+.ec-manager dialog h2 {
+  font-size: var(--ec-workspace);
+}
+.ec-columns {
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+}
+.ec-columns,
+.ec-result {
+  display: grid;
+  grid-template-columns: 1.25fr 1.4fr 1fr 11rem;
+  align-items: center;
+  gap: 1.25rem;
+  border-top: 1px solid var(--ec-rule);
+  padding-block: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.ec-result small,
+.ec-manager dialog small {
+  display: block;
+  color: var(--ec-secondary);
+  margin-top: 0.25rem;
+}
+.ec-result > div:nth-child(3)::first-letter {
+  text-transform: uppercase;
+}
+.ec-result:focus-within {
+  border-color: var(--ec-focus);
+}
+.ec-result .ec-action {
+  max-width: 14rem;
+}
+@media (max-width: 68rem) {
+  .ec-columns {
+    display: none;
+  }
+  .ec-result {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 40rem) {
+  .ec-result {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .ec-line {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+.ec .ec-frequency {
+  background: transparent;
+  border: 0;
+  border-block: 1px solid var(--ec-rule);
+  border-radius: 0;
+  overflow: visible;
+  margin-block: 1rem;
+  align-items: start;
+}
+.ec-frequency > div:first-child {
+  flex: 1 1 22rem;
+}
+.ec-frequency p {
+  color: var(--ec-secondary);
+  max-width: 60ch;
+}
+.ec-frequency strong {
+  display: block;
+  margin-block: 0.5rem;
+}
+.ec-frequency button {
+  color: var(--ec-focus);
+}
+.ec-result > div:last-of-type {
+  justify-self: start;
+}
+.ec-result button[aria-haspopup] {
+  scroll-margin-block: 8rem;
+}
+.ec-action {
+  color: var(--ec-secondary);
+  font-size: var(--ec-body);
+}

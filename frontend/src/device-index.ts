@@ -72,6 +72,7 @@ const baseFields = [
   "side",
   "money",
   "orientation",
+  "loadoutValue",
 ];
 const extra = [
   "name",

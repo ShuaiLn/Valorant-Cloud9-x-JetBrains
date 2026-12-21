@@ -1,0 +1,753 @@
+body {
+  --floor: #303743;
+  --edge: clamp(1rem, 5vw, 5rem);
+}
+[data-theme="light"] body {
+  --floor: #d7dee6;
+}
+.ec header,
+.line,
+.ec button,
+.ec nav,
+figcaption,
+.ec .actions,
+.ec label {
+  display: flex;
+  align-items: center;
+  gap: var(--ec-md);
+  flex-wrap: wrap;
+}
+.ec header,
+.line {
+  justify-content: space-between;
+}
+.ec header {
+  min-height: 72px;
+  padding: 8px var(--edge);
+  border-bottom: 1px solid var(--ec-rule);
+  background: var(--ec-page);
+  position: relative;
+  z-index: var(--ec-global);
+}
+.ec button {
+  justify-content: center;
+}
+.ec button svg {
+  flex-shrink: 0;
+  max-width: 20px;
+}
+.ec .tools,
+.ec .context,
+.ec .lockup,
+.ec .move {
+  gap: 0;
+}
+.ec header button,
+.ec .move button,
+.timeline .line > div button {
+  padding: 8px;
+  width: 44px;
+}
+.ec footer {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--ec-rule);
+  margin-top: 48px;
+  padding: 16px;
+}
+.ec footer button {
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+}
+.ec main {
+  width: min(calc(100% - 2 * var(--edge)), 1540px);
+  margin: auto;
+  min-height: calc(100dvh - 205px);
+}
+.ec main[data-sheet="signIn"],
+.ec main[data-sheet="adminEntry"],
+.ec main[data-sheet="consent"] {
+  display: grid;
+  align-items: center;
+}
+.ec .stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ec-xl);
+}
+.ec .entry {
+  max-width: 26rem;
+  width: 100%;
+  margin: 10vh auto;
+  gap: 32px;
+}
+.ec .entry h1:before,
+.ec .paper h2:before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  background: var(--ec-red);
+  margin-bottom: 24px;
+}
+.ec .entry label input,
+.ec .entry .primary,
+.ec textarea {
+  width: 100%;
+}
+.ec .entry .actions {
+  display: grid;
+  justify-content: stretch;
+}
+.ec .crumb {
+  padding-block: 8px;
+  color: var(--ec-secondary);
+}
+.ec .crumb button {
+  padding-left: 0;
+  font-size: var(--ec-label);
+}
+.ec [tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+.ec .measure {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+}
+.ec .targets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 4vw, 64px);
+  padding-block: clamp(12px, 4vh, 48px);
+}
+.ec .targets button {
+  display: grid;
+  gap: 8px;
+  width: min(40%, 290px);
+  border-bottom: 2px solid var(--ec-team-a);
+  padding: 24px 4px;
+  border-radius: 0;
+}
+.ec .targets button:last-child {
+  border-bottom: 2px dashed var(--ec-team-b);
+}
+.ec .targets strong {
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+}
+.ec .targets > b,
+.ec .score i,
+.ec .rail button[aria-pressed="true"] {
+  color: var(--ec-selected);
+}
+.ec .empty {
+  padding: 6vh 0;
+  color: var(--ec-secondary);
+  text-align: center;
+}
+.ec .notice {
+  border-inline-start: 3px solid var(--ec-warning);
+  padding-inline: 12px;
+}
+.ec .scroll {
+  overflow: auto;
+  padding: 6px;
+}
+.ec table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+}
+.ec td,
+.ec th {
+  border-bottom: 1px solid var(--ec-rule);
+  padding: 4px 16px;
+  height: 48px;
+}
+.ec caption,
+.ec figcaption {
+  color: var(--ec-secondary);
+  padding: 8px 0;
+  text-align: left;
+}
+.ec th {
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+  font-weight: 500;
+}
+.ec tr:hover {
+  background: var(--ec-raised);
+}
+.ec .row {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-bottom: 1px solid var(--ec-rule);
+  border-radius: 0;
+  padding: 16px 4px;
+  font-weight: 400;
+  flex-wrap: nowrap;
+}
+.ec .row b {
+  font-weight: 600;
+  color: var(--ec-selected);
+  font-size: var(--ec-section);
+  min-width: 2em;
+  text-align: center;
+}
+.ec .actions {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.ec .primary {
+  padding-inline: 24px;
+}
+.ec .secondary {
+  justify-content: flex-start;
+}
+.ec .score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  z-index: var(--ec-section-nav);
+  background: var(--ec-page);
+  padding: 6px 0;
+  transition: padding var(--ec-compress);
+}
+.ec .score span {
+  font-size: var(--ec-workspace);
+  font-weight: 600;
+}
+.ec .score span:first-child {
+  border-bottom: 2px solid var(--ec-team-a);
+}
+.ec .score span:last-child {
+  border-bottom: 2px dashed var(--ec-team-b);
+}
+.ec .score h1 {
+  font-size: var(--ec-score);
+}
+.ec .mode {
+  margin-block: -16px;
+  gap: 0;
+}
+.ec .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(320px, 27%);
+  gap: var(--ec-lg);
+  align-items: center;
+}
+.ec .stage[data-expanding="true"] {
+  position: sticky;
+  top: 76px;
+}
+.ec .pin:has([data-expanding="true"]) {
+  min-height: calc(55vh + 116px);
+}
+.ec .media {
+  transform: translateX(calc(var(--shift) * max(320px, 27vw)));
+  z-index: 1;
+}
+.ec .stage[data-open="true"] .media,
+.ec .stage:focus-within .media {
+  transform: none;
+}
+.ec .stage[data-open="true"] .roster,
+.ec .stage:focus-within .roster {
+  opacity: 1;
+}
+.ec .field,
+.ec .video {
+  display: grid;
+  place-items: center;
+  height: clamp(310px, 52vh, 660px);
+}
+.ec .field svg {
+  width: 100%;
+  height: 100%;
+  max-height: inherit;
+  min-height: 0;
+}
+.ec .actor {
+  cursor: pointer;
+}
+.ec .actor:hover circle {
+  stroke: var(--ec-selected);
+}
+.ec .roster {
+  opacity: var(--show);
+  max-height: max(360px, 55vh);
+  overflow: auto;
+  padding: 6px 8px;
+}
+.ec .editing .roster {
+  animation: ec-open var(--ec-edit) var(--ec-ease);
+}
+.ec .squad small {
+  display: block;
+  padding: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ec .squad button {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto auto;
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--ec-rule);
+  border-radius: 0;
+}
+.ec .squad b {
+  color: var(--ec-team-a);
+}
+.ec .squad + .squad b {
+  color: var(--ec-team-b);
+}
+.ec .squad button span {
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+}
+.ec .squad button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--ec-red);
+  background: var(--ec-raised);
+  text-decoration: none;
+}
+.ec .legend {
+  justify-content: center;
+}
+.ec .legend i {
+  width: 32%;
+  height: 10px;
+  background: linear-gradient(to right, var(--ec-density));
+  border: 1px solid var(--ec-secondary);
+}
+.ec .togglePanel {
+  display: none;
+}
+.ec .rail {
+  position: relative;
+  padding-bottom: 40px;
+}
+.ec .rail input {
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: no-repeat center/100% 4px;
+  padding: 0;
+}
+.ec .rail input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--ec-red);
+  border: 2px solid var(--ec-page);
+  border-radius: 4px;
+}
+.ec .rail button {
+  position: absolute;
+  top: 32px;
+  width: 44px;
+  transform: translateX(-50%);
+}
+.ec .rail button[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.ec .timeline .line > div,
+.ec .move {
+  display: flex;
+}
+.ec .timeline {
+  border-block: 1px solid var(--ec-rule);
+  padding-block: 12px;
+}
+.ec .detail > .switch {
+  position: sticky;
+  top: 0;
+  background: var(--ec-page);
+  z-index: var(--ec-section-nav);
+  margin-bottom: 16px;
+}
+.ec .split,
+.ec .withList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ec-xxl);
+  margin-top: 24px;
+}
+.ec .split figure svg {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  fill: var(--ec-ink);
+  font-size: 13px;
+}
+.ec .withList {
+  grid-template-columns: clamp(240px, 22vw, 320px) minmax(0, 54rem);
+  gap: var(--ec-space);
+}
+.ec nav {
+  align-self: start;
+  gap: 4px;
+  align-items: stretch;
+  flex-direction: column;
+}
+.ec nav button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.ec .paper {
+  max-width: 52rem;
+}
+.ec .paper .row {
+  flex: 1;
+}
+.ec .paper .line {
+  flex-wrap: nowrap;
+}
+.ec .paper textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+.ec dialog .stack {
+  margin-block: 24px;
+}
+.ec dialog nav {
+  margin-block: 16px;
+}
+.ec fieldset {
+  border: 0;
+  padding: 0;
+}
+.ec input[type="checkbox"],
+.ec input[type="radio"] {
+  min-width: 20px;
+}
+@media (max-height: 800px) {
+  .ec .score {
+    position: relative;
+  }
+  .ec .mode {
+    margin-block: -8px;
+  }
+  .ec .stage,
+  .ec .detail {
+    margin: 0;
+  }
+  .ec .stack {
+    gap: 16px;
+  }
+}
+@media (max-width: 1300px) {
+  .ec .togglePanel {
+    display: flex;
+  }
+  .ec .stage:not(.editing)[data-open="false"] {
+    grid-template-columns: 1fr;
+  }
+  .ec .stage:not(.editing)[data-open="false"] .roster {
+    display: none;
+  }
+  .ec .withList,
+  .ec .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ec .withList nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 6px;
+  }
+  .ec .withList nav button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 1200px) {
+  .ec .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ec .roster {
+    max-height: none;
+  }
+  .ec .field,
+  .ec .video {
+    height: auto;
+    aspect-ratio: 800/420;
+  }
+  .ec .context {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) {
+  body {
+    --edge: 16px;
+  }
+  .ec .score {
+    position: relative;
+    gap: 14px;
+  }
+  .ec .score span {
+    font-size: 1rem;
+  }
+  .ec .appearance {
+    display: grid;
+    gap: 0;
+  }
+  .ec .tools {
+    flex: auto;
+    justify-content: space-between;
+  }
+  .ec .tools label {
+    display: flex;
+  }
+  .ec .score h1 {
+    font-size: 2rem;
+  }
+  .ec .mode {
+    margin: 0;
+  }
+  .ec .crumb {
+    gap: 0;
+  }
+  .ec .paper .line {
+    flex-wrap: wrap;
+  }
+  .ec .paper .row {
+    flex-basis: 100%;
+  }
+  .ec .entry {
+    margin: 32px 0;
+  }
+  .ec .line {
+    row-gap: 4px;
+  }
+  .ec .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .ec .roster {
+    padding: 6px;
+  }
+  .ec .squad button {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .ec .stack {
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec .media {
+    transform: none;
+  }
+  .ec .roster {
+    opacity: 1;
+  }
+}
+
+.ec
+  .stage[data-folded="true"]:not([data-open="true"]):not(:focus-within)
+  .roster {
+  visibility: hidden;
+}
+.ec .transport {
+  justify-content: flex-start;
+}
+.ec .transport button:last-child {
+  margin-inline-start: auto;
+}
+.ec .compactMenu {
+  display: none;
+}
+.ec .paper .row {
+  min-width: 0;
+}
+.ec .paper .move {
+  flex-shrink: 0;
+}
+.ec .paper .line {
+  align-items: center;
+}
+.ec .line .cue {
+  max-width: 100%;
+}
+.ec .crumb {
+  font-size: var(--ec-label);
+}
+.ec .score {
+  gap: clamp(8px, 2vw, 24px);
+}
+.ec header .context {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+}
+.ec .mode .switch {
+  max-width: 100%;
+}
+.ec .stack > button:only-child {
+  justify-self: start;
+}
+.ec .stage[data-open="true"] .roster {
+  visibility: visible;
+}
+.ec main {
+  animation: ec-arrive var(--ec-change) var(--ec-ease);
+}
+@keyframes ec-arrive {
+  from {
+    transform: translateY(6px);
+    opacity: 0.6;
+  }
+}
+@media (max-width: 1300px) {
+  .ec .withList nav {
+    display: none;
+  }
+  .ec .compactMenu {
+    display: flex;
+  }
+}
+@media (max-width: 1020px) {
+  .ec header .context {
+    position: static;
+    transform: none;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .ec header {
+    gap: 0;
+  }
+}
+@media (max-width: 680px) {
+  .ec .tools {
+    flex: none;
+  }
+  .ec .tools label {
+    font-size: 0;
+    gap: 0;
+  }
+  .ec .tools select {
+    font-size: var(--ec-label);
+    padding: 4px;
+  }
+  .ec .tools button,
+  .ec header button {
+    width: 44px;
+  }
+  .ec .lockup .ec-mark {
+    font-size: 1rem;
+  }
+  .ec .crumb small {
+    max-width: 65%;
+    text-align: right;
+  }
+  .ec .line.crumb {
+    padding: 0;
+  }
+  .ec .transport button {
+    padding-inline: 6px;
+  }
+  .ec .paper .line {
+    flex-wrap: nowrap;
+  }
+  .ec .paper .row {
+    flex-basis: 0;
+  }
+  .ec .move {
+    flex-direction: column;
+  }
+  .ec .score {
+    padding-block: 0;
+  }
+  .ec .stage {
+    gap: 8px;
+  }
+  .ec .roster {
+    max-width: 100%;
+  }
+}
+
+.ec dialog [role="tooltip"] {
+  position: static;
+  display: block;
+  margin-top: 4px;
+}
+.ec .field,
+.ec .media,
+.ec .roster {
+  min-width: 0;
+}
+.ec .cue button {
+  min-width: 44px;
+}
+.ec .squad button:focus-visible {
+  outline-offset: -3px;
+}
+.ec .squad button span {
+  white-space: nowrap;
+}
+.ec .roster:has(.squad) {
+  max-height: none;
+}
+.ec main[data-sheet="detail"] > .stack,
+.ec main[data-sheet="counter"] > .stack {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.ec main[data-sheet="detail"] .measure,
+.ec main[data-sheet="counter"] .measure {
+  margin-top: var(--ec-sm);
+}
+.ec .measure > button {
+  justify-self: start;
+}
+
+.ec .logout {
+  justify-self: start;
+}
+.ec .paper .move button {
+  height: 44px;
+}
+.ec .crumb small {
+  line-height: 1.4;
+}
+.ec .squad {
+  scroll-margin-block: 16px;
+}
+.ec .score h1 {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .ec .transport {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .ec .transport button:last-child {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .ec .score {
+    flex-wrap: wrap;
+  }
+  .ec .tools select {
+    max-width: 24vw;
+  }
+  .ec .line .switch {
+    width: 100%;
+  }
+}

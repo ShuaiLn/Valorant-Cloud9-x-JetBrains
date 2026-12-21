@@ -66,7 +66,7 @@ test("coach report, citations, briefing and authorized copies", async ({
   await page.getByText("Coach Briefing Mode").press("Enter");
   await reflow(page);
   for (const mode of ["light", "dark"]) {
-    await page.locator(".brand select").selectOption(mode);
+    await page.locator(".ec-bar .appearance select").selectOption(mode);
     const evidence = page.getByRole("button", { name: /Evidence ·/ }).first();
     await evidence.press("Enter");
     await expect(page.locator(".coach .evidence").first()).toBeFocused();
@@ -127,7 +127,7 @@ test("administrator has policy, no provider credential field", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByText("Administrator sign-in").press("Enter");
+  await page.getByText("Administrator Login").press("Enter");
   await page
     .getByLabel("Administrator password")
     .fill(process.env.COACH_ADMIN!);

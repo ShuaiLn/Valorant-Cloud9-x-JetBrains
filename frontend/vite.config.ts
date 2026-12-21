@@ -1,3 +1,4 @@
+import { brand } from "./brand";
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
 
@@ -10,6 +11,7 @@ export default defineConfig(() => {
     throw new Error("Private settings cannot be public");
   }
   return {
+    plugins: [brand()],
     envDir: false as const,
     optimizeDeps: { include: ["fzstd"] },
     cacheDir:

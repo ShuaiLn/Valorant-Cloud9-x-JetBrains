@@ -390,30 +390,46 @@ def listing(owner: Owner):
     return updates(owner)["jobs"]
 
 
+ExpectedRevision = Annotated[int | None, Query(ge=0, le=2**63 - 1)]
+
+
+def check_revision(row, expected):
+    if expected is not None and row["revision"] != expected:
+        raise HTTPException(409)
+
+
 @router.get("/jobs/{jid}")
-def detail(jid: uuid.UUID, owner: Owner):
+def detail(jid: uuid.UUID, owner: Owner, revision: ExpectedRevision = None):
     with transaction(owner) as db:
         row = db.execute(
-            """SELECT j.id,j.created,j.changed,j.state,j.scope_id,j.restricted,j.retries,j.source_version,
+            """SELECT j.id,j.created,j.changed,j.revision,j.state,j.scope_id,j.restricted,
+            j.retries,j.source_version,
             j.failure,j.attempts,j.step,r.payload AS result FROM private.jobs j
-            LEFT JOIN private.results r ON r.digest=j.result WHERE j.id=%s AND j.owner=%s""",
+            LEFT JOIN private.results r ON r.digest=j.result WHERE j.id=%s AND j.owner=%s
+            FOR SHARE OF j""",
             (jid, owner),
         ).fetchone()
         if not row:
             raise HTTPException(404)
+        check_revision(row, revision)
+        if revision is None:
+            row.pop("revision")
         return advanced.display(db, row)
 
 
-def transition(jid, owner, action):
+def transition(jid, owner, action, revision=None):
     with transaction(owner) as db:
         row = db.execute(
             "SELECT * FROM private.jobs WHERE id=%s AND owner=%s FOR UPDATE", (jid, owner)
         ).fetchone()
         if not row:
             raise HTTPException(404)
+        check_revision(row, revision)
         if action not in advanced.actions(row["state"]):
             raise HTTPException(409)
-        if action=="retry" and row["source_version"] in ("coach-ai-1","coach-pdf-1"):
+        if action == "retry" and row["restricted"]:
+            advanced.require_starter()
+        if action == "retry" and row["source_version"] in ("coach-ai-1", "coach-pdf-1"):
             raise HTTPException(409)
         step = row["step"]
         if action == "cancel":
@@ -453,10 +469,10 @@ def transition(jid, owner, action):
 
 
 @router.post("/jobs/{jid}/cancel")
-def cancel(jid: uuid.UUID, owner: Owner):
-    return transition(jid, owner, "cancel")
+def cancel(jid: uuid.UUID, owner: Owner, revision: ExpectedRevision = None):
+    return transition(jid, owner, "cancel", revision)
 
 
 @router.post("/jobs/{jid}/retry")
-def retry(jid: uuid.UUID, owner: Owner):
-    return transition(jid, owner, "retry")
+def retry(jid: uuid.UUID, owner: Owner, revision: ExpectedRevision = None):
+    return transition(jid, owner, "retry", revision)

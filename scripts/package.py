@@ -1,5 +1,6 @@
 """Build a local allowlisted ZIP and measure unpacked Linux wheels without installing them."""
 
+import hashlib
 import json
 import os
 import re
@@ -15,6 +16,68 @@ from scripts.validate import LEAK
 
 ROOT = Path("D:/ValorantIntelligenceData/cache")
 WHEELS = ROOT / "wheels"
+BRAND = "e106ac8ba2b06bbf155dd1689cd367d3131754dc5f7b3e9a6097dbd5322bf4ee"
+DESIGN = {
+    Path("frontend/src/echocore/design-system") / name
+    for name in ("appearance.tsx", "content.ts", "controls.tsx", "tokens.css", "motion.ts")
+}
+
+
+DESIGN.update(
+    {
+        Path("frontend/src/echocore/spatial/Field.tsx"),
+        Path("frontend/src/echocore/spatial/Movement.tsx"),
+        Path("frontend/src/echocore/spatial/Relief.tsx"),
+        Path("frontend/src/echocore/spatial/analysis.ts"),
+        Path("frontend/src/echocore/spatial/projection.ts"),
+        Path("frontend/src/echocore/spatial/samples.ts"),
+        Path("frontend/src/echocore/spatial/spatial.css"),
+        Path("frontend/src/echocore/replay/Detail.tsx"),
+        Path("frontend/src/echocore/replay/Inspection.tsx"),
+        Path("frontend/src/echocore/replay/Lanes.tsx"),
+        Path("frontend/src/echocore/replay/Rail.tsx"),
+        Path("frontend/src/echocore/replay/Workspace.tsx"),
+        Path("frontend/src/echocore/replay/clock.ts"),
+        Path("frontend/src/echocore/replay/index.ts"),
+        Path("frontend/src/echocore/replay/model.ts"),
+        Path("frontend/src/echocore/replay/pin.ts"),
+        Path("frontend/src/echocore/replay/publisher.ts"),
+        Path("frontend/src/echocore/replay/workspace.css"),
+        Path("frontend/src/echocore/selection/model.ts"),
+        Path("frontend/src/echocore/selection/Selection.tsx"),
+        Path("frontend/src/echocore/selection/Assets.tsx"),
+        Path("frontend/src/echocore/selection/Filters.tsx"),
+        Path("frontend/src/echocore/selection/Context.tsx"),
+        Path("frontend/src/echocore/selection/Directory.tsx"),
+        Path("frontend/src/echocore/selection/selection.css"),
+        Path("frontend/src/echocore/workspace/Rehearsal.tsx"),
+        Path("frontend/src/echocore/administration/Management.tsx"),
+        Path("frontend/src/echocore/app/Entry.tsx"),
+        Path("frontend/src/echocore/app/Participant.tsx"),
+        Path("frontend/src/echocore/app/entry.css"),
+        Path("frontend/src/echocore/authentication/Consent.tsx"),
+        Path("frontend/src/echocore/authentication/SignIn.tsx"),
+        Path("frontend/src/echocore/navigation/routes.ts"),
+        Path("frontend/src/echocore/state/session.ts"),
+        Path("frontend/src/echocore/state/replay.tsx"),
+        Path("frontend/src/echocore/workspace/Findings.tsx"),
+        Path("frontend/src/echocore/workspace/History.tsx"),
+        Path("frontend/src/echocore/services/transport.ts"),
+        Path("frontend/src/echocore/services/activity.tsx"),
+        Path("frontend/src/echocore/services/Manager.tsx"),
+        Path("frontend/src/echocore/navigation/Evidence.tsx"),
+        Path("frontend/src/echocore/workspace/Views.tsx"),
+    }
+)
+
+
+def check_mark(path):
+    """Only the owner's reviewed temporary mark, never an arbitrary PNG."""
+    assert path == Path("logo.png") and not path.is_symlink() and path.stat().st_size == 1636512
+    data = path.read_bytes()
+    assert data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+    assert data[16:26] == bytes.fromhex("000004e6000004e60806")
+    assert hashlib.sha256(data).hexdigest() == BRAND
 
 
 def sources():
@@ -27,8 +90,15 @@ def sources():
         for f in Path().glob(pattern[1:])
         if f.is_file()
     ]
+    assert len(files) == len(set(files))
+    assert {p for p in files if "echocore" in p.parts} == DESIGN
+    assert {Path("logo.png"), Path("frontend/brand.ts")} <= set(files)
+    assert not any("review" in p.parts or ".test" in p.suffixes for p in files)
     for f in files:
         assert not f.is_symlink() and f.resolve().is_relative_to(Path.cwd())
+        if f == Path("logo.png"):
+            check_mark(f)
+            continue
         assert (
             f.suffix in {".py", ".tsx", ".ts", ".css", ".html", ".json", ".txt"}
             or f.name == ".python-version"
@@ -118,7 +188,9 @@ def build():
         "wheels": len(libs),
     }
     print(info)
-    (ROOT.parent / "benchmarks/phase2-package.json").write_text(json.dumps({**info, "dependencies": libs}))
+    (ROOT.parent / "benchmarks/phase2-package.json").write_text(
+        json.dumps({**info, "dependencies": libs})
+    )
 
 
 if __name__ == "__main__":

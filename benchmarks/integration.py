@@ -85,7 +85,7 @@ def run(files):
             env = {k: v for k, v in os.environ.items() if k.upper() in allowed}
             for key in ("STUDY", "LAB", "COACH", "INTEGRATION"):
                 env[key + "_SESSION"] = stack.enter_context(
-                    temporary("participant" if key in ("INTEGRATION", "STUDY") else "visitor")
+                    temporary("project" if key in ("INTEGRATION", "STUDY") else "summary")
                 )
             env["COACH_ADMIN"] = password
             if files == ["device"]:
@@ -94,7 +94,7 @@ def run(files):
                 from benchmarks.phase8_preview import device
                 from scripts.local import ROOT
 
-                result = device(stack.enter_context(temporary("judge")), hosted=False)
+                result = device(stack.enter_context(temporary("evaluation")), hosted=False)
                 path = ROOT / "benchmarks" / f"local-phase8-device-{time.time_ns()}.json"
                 with path.open("x") as stream:
                     json.dump(result, stream)
@@ -104,9 +104,33 @@ def run(files):
             if not files or "isolation" in files:
                 env["ISOLATION_ADMIN"] = password
                 for mode in ("DARK", "LIGHT"):
-                    uid, code = stack.enter_context(temporary("visitor", with_id=True))
+                    uid, code = stack.enter_context(temporary("summary", with_id=True))
                     env["ISOLATION_" + mode] = code
                     env["ISOLATION_" + mode + "_ID"] = str(uid)
+            if {"activity32", "evidence32", "selection32", "replay32","spatial32"}.intersection(files):
+                from pathlib import Path
+
+                out = Path(os.environ["ACTIVITY_RESULTS"]).resolve()
+                assert out.is_relative_to(Path("D:/ValorantIntelligenceData/checkpoints"))
+                out.mkdir()
+                env["ACTIVITY_RESULTS"] = str(out)
+                if "replay32" in files and os.getenv("REPLAY_TRACE") == "1":
+                    env["REPLAY_TRACE"] = "1"
+                if os.getenv("ACTIVITY_CAPTURE") == "1":
+                    env["ACTIVITY_CAPTURE"] = "1"
+                choices.update({"activity32", "evidence32", "selection32", "replay32","spatial32"})
+                if {"evidence32", "replay32","spatial32"}.intersection(files):
+                    env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
+            if files == ["entry"]:
+                from pathlib import Path
+
+                out = Path(os.environ["ENTRY_RESULTS"]).resolve()
+                assert out.is_relative_to(Path("D:/ValorantIntelligenceData/checkpoints"))
+                out.mkdir()
+                env["ENTRY_RESULTS"] = str(out)
+                env["ENTRY_SESSION"] = stack.enter_context(temporary("evaluation"))
+                env["ENTRY_MODE"] = os.getenv("ENTRY_MODE", "full")
+                choices.add("entry")
             if not set(files) <= choices:
                 raise ValueError("Unsupported suite")
             process = subprocess.run(
@@ -132,6 +156,11 @@ def run(files):
                 if any(
                     token in line
                     for token in (
+                        "EC07 ",
+                        "EC02 ",
+                        "EC04 ",
+                        "EC06 ",
+                        "EC03 ",
                         " passed",
                         " failed",
                         "Error:",

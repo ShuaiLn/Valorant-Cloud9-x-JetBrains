@@ -1,0 +1,311 @@
+{
+  "handoff": "HANDOFF-EC-02-001",
+  "status": "COMPLETED",
+  "branch": "celeste-eureka",
+  "prior": "HANDOFF-EC-01-001",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "revision": "3.2",
+  "start": "2026-12-20T14:44:15-08:00",
+  "scope": "Local only",
+  "schema": "017",
+  "api": "v1",
+  "grants": "unchanged",
+  "hosted": "NOT_RUN",
+  "release": false,
+  "checkpoint": "EchoCore-EC02-20261220-1444",
+  "requirements": [
+    "REQ-VISION-45-002",
+    "REQ-VISION-45-102",
+    "REQ-VISION-45-104",
+    "REQ-VISION-45-151",
+    "REQ-VISION-45-156",
+    "REQ-VISION-45-303",
+    "REQ-VISION-45-347"
+  ],
+  "checks": {
+    "unit": "PASS",
+    "integration": "PASS",
+    "e2e": "PASS",
+    "realData": "PASS",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN"
+  },
+  "blockers": [],
+  "newInputs": {
+    "docs/echocore/3.2/HANDOFF-EC-02-001.md": "df7256587ad364bc58d6ca9299dd86071d58837156e7d0f0353170b4dc3d1b60",
+    "docs/echocore/3.2/changes-002.json": "dc6a19eab0990a862a74ce1fe0203126427a9f9681de08570bd6aa6537668cf8",
+    "frontend/e2e/entry.spec.ts": "4504d9dfbd4bd6fe0f826b73f1e406975719dc068b45efbe2e489898db13483e",
+    "frontend/src/echocore/administration/Management.tsx": "8cd7a2edb87284aa780caee6f3cf70d351cf04c958be5cf5c9df84e0359270a8",
+    "frontend/src/echocore/app/Entry.tsx": "bf94bc4a15783e7d2d5162b74b4c4e7e6c3157459a216748cf3903b1046f3a26",
+    "frontend/src/echocore/app/Participant.tsx": "939c0631747f20b5fc6fdff75d44b7a7be740e7ec5f0cc921cfda83921c5a257",
+    "frontend/src/echocore/app/entry.css": "f5a4fc30595626207bee093eba111b87d3b5c4f6ad05fdb695efb29df41aa62f",
+    "frontend/src/echocore/authentication/Consent.tsx": "a6ff56062d295c8243034cf562a3d00a3547f5a86394d58b89652cbf6770aedd",
+    "frontend/src/echocore/authentication/SignIn.tsx": "0041950a7567e765e3330be8fa85ed186142b80f22315f03ff8556eb3792d4a8",
+    "frontend/src/echocore/entry.test.ts": "3e24a42698056e0fa14dff295cf1691f013e1984abf7f82ea20fa6e731c17a91",
+    "frontend/src/echocore/navigation/routes.ts": "551c33424aa82fccdca86b41ba26a455c7d944ad1f570710ee226874cf1ccf6f",
+    "frontend/src/echocore/state/replay.tsx": "aa437ac0b9ff755852febad9693636f987f4a57891284203453aee57cd845704",
+    "frontend/src/echocore/state/session.ts": "ce8d1ca5db9e973f7843443c2a8677b034c1b12f302cd0446feb1894c84e10df",
+    "frontend/src/echocore/workspace/Findings.tsx": "425812aa6bce1e57b9875da12ebd2fcf2b04b0125206abb4d63507d025256c0f",
+    "frontend/src/echocore/workspace/History.tsx": "0d9ff28f6fbcdcfeedf4e0982046ebb3813be241e94607be6f4f036ddf58b5c6",
+    "frontend/src/echocore/workspace/Rehearsal.tsx": "ab1482465b5695238f3e58944305ca56a67eb99509df11ec86fcc8acbe89197e",
+    "frontend/src/echocore/workspace/Views.tsx": "bdecdef50aaeb79aa91e9ee38539dad819f860cc8da97a90d4e965caae0b05b8",
+    "scripts/echocore_entry.py": "f78a560f08875936429da645ab449dade3a3a44dc901ab942530d2379d893d30",
+    "scripts/echocore_pins.py": "d72f7e2a375a1a337bf1c76b2b58e62c960b8d0982fd355731bab3bb20f983c3",
+    "tests/test_echocore_entry.py": "d8fa2191596da2e70c16f92a2ec12ab463aaaa65c2531aff42dc98146f220f9b"
+  },
+  "outputs": {
+    "assets/Chart-BN0vdFoV.js": "7885f6a6075c7ac5b703387a08805d94aa646620de2b13f18f1b05283169c6e7",
+    "assets/CreditOptions-BkKm2p-u.js": "dfc7c280f43a675ff6a961ca50973b8ccf8a09ebf01970231096b80894dc1659",
+    "assets/DataCenter-D0sUQYFx.js": "823d84fbdc21df3616c6c78b1860ea488978eb08a98b9a1de0975eb9dd8663d3",
+    "assets/device-worker-gUzhTaCC.js": "2cadb6ba1f72c2abf7686ea6a45d675753672995b65796e64852f68ef4857084",
+    "assets/Findings-DV8-c-Br.js": "a8761af0262fa14640a3618cb90c10cebad5c64bb7b664da24b0f9676a2b2723",
+    "assets/History-C2rGhOXE.js": "00fc23e1c3b3e1fa53381fd76d694f0136c04fe583e384831837f0925bfe35eb",
+    "assets/index-Csz_ru0A.css": "c6106ad90f563fef3ebb8043412a40ac7e934101daa4906c98bcfb6d15f18765",
+    "assets/index-DqjEJuuy.js": "05a22364a7621b56cec51687b0a0da670b69a947fbfdca739ae2dceab9a94e04",
+    "assets/Integrations-DaabqXwo.js": "b8ceb91d60bc0a9d37d24a4e53b10bc8dbff91544e546d5c81f4f9a7f262278c",
+    "assets/Management-CPF6SedX.js": "526d0b0a83100e1ed9bece1c1f8d0252708f14a58641d2e8763874378257996e",
+    "assets/Participant-BS5qDXeh.js": "bc6b29cb7edcf9b48f61f46d0666285911d5088d43c2b0b3787fa0e6e6230a33",
+    "assets/Participant-jTxZ_sbr.css": "fab6e3008b6fa65b290dd69f268f6b1b1d08bfab85d453dc2c5602ae7b51e64a",
+    "assets/Quality-uHFdiWVA.js": "f8c70d1cea8feef29b7bdde3e8fd8415aa942c6033daca15c57a5d392235b9be",
+    "assets/Rehearsal-DDAxygPo.js": "5ded071a3659f93e98eaf87ce6358eca337c6fb383b0af468391cb553d0a66dc",
+    "assets/Reports-BgVi_QiH.js": "70a8313eed6253d2979d7c2d1f2ed60581572117172f49471709ec25be85fabc",
+    "assets/Video-B_7luivi.js": "599ab05ae7c7ebb35732e737f446d2d59e87d1bbb82bf32c795ff4cd1d88bbe6",
+    "assets/Views-B1g9rWMV.js": "746b0b091559cdf15f52796a95ff1092f44ed2376aa8d9c08e61e0332a880a55",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141",
+    "index.html": "bed20b1f1e4dffb5819d74255ea0686e9f8fd1e1928faa6520b77f69c9012293"
+  },
+  "deploymentSha256": "1451f6de99d466a6a082239787b3c8754df5cffba8defbd6ab39b72d04796565",
+  "updated": "2026-12-20T15:26:13-08:00",
+  "engine": "Edge 159.0.4402.72",
+  "startup": {
+    "wall": 6.1701107999997475,
+    "body_bytes": 1311,
+    "api": {
+      "cpu": 5.15625,
+      "peak_sum_bytes": 116805632,
+      "rss_bytes": 116805632
+    },
+    "vite": {
+      "cpu": 9.40625,
+      "peak_sum_bytes": 270249984,
+      "rss_bytes": 258277376
+    },
+    "dist_bytes": 1257260,
+    "runtime_packages": 26,
+    "npm_packages": 112
+  },
+  "directory": {
+    "count": 817,
+    "files": 5,
+    "accessChecks": 4,
+    "withdrawn": true,
+    "errors": []
+  },
+  "routes": [
+    "#explorer",
+    "#selection/matches",
+    "#selection/maps",
+    "#selection/filters",
+    "#selection/focus",
+    "#overview",
+    "#match",
+    "#match/match-replay",
+    "#match/major-events",
+    "#match/kill-moments",
+    "#match/death-analysis",
+    "#tactical",
+    "#tactical/heatmaps",
+    "#tactical/utility-analysis",
+    "#tactical/operator-profiler",
+    "#findings",
+    "#team",
+    "#opponent",
+    "#player",
+    "#agents",
+    "#economy",
+    "#vod",
+    "#lab",
+    "#limits",
+    "#reports",
+    "#settings",
+    "#settings/reports",
+    "#analysis",
+    "#data",
+    "#settings/legal"
+  ],
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "input": "keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "orientation": "landscape",
+      "input": "keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "orientation": "landscape",
+      "input": "keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "orientation": "landscape",
+      "input": "keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "orientation": "portrait",
+      "input": "touch and keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "orientation": "landscape",
+      "input": "touch and keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "orientation": "portrait",
+      "input": "touch and keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "orientation": "landscape",
+      "input": "touch and keyboard",
+      "outcome": "PASS",
+      "captures": 15,
+      "overflow": 0,
+      "privateRequestsWithoutConsent": 0
+    }
+  ],
+  "browser": {
+    "entry": 12,
+    "compatibility": 5,
+    "matrix": "matrix",
+    "emptyAndPartial": "routes2",
+    "captures": 120,
+    "order": "matrix.txt then compat3.txt then retest.txt then routes.txt and routes2.txt",
+    "publicVideo": "Offline fallback verified with the exact player script intercepted and aborted."
+  },
+  "tests": {
+    "backendTargeted": 38,
+    "pytest": {
+      "passedFirstRun": 394,
+      "failedFirstRun": 12,
+      "seconds": 431.37,
+      "warnings": 3,
+      "retestPassed": 69,
+      "retestFailed": 0,
+      "retestSeconds": 52.63,
+      "uniqueCovered": 406,
+      "retestSuites": [
+        "tests/test_package.py",
+        "tests/test_phase8.py",
+        "tests/test_phase8_amendment.py",
+        "tests/test_replay.py",
+        "tests/test_revision.py",
+        "tests/test_echocore_entry.py",
+        "tests/test_echocore_design.py",
+        "tests/test_echocore_origin.py"
+      ]
+    },
+    "vitest": 78,
+    "relay": 4,
+    "build": "PASS",
+    "validate": "PASS",
+    "deploymentInputs": 125,
+    "specificationFiles": 30,
+    "sourceFiles": 638
+  },
+  "measurements": {
+    "compat3": {
+      "acknowledgmentMs": 2454,
+      "tenLaneWorstHoverMs": {
+        "light": 27.1,
+        "dark": 26.0
+      },
+      "printPreviewBytes": {
+        "A4": 69269,
+        "Letter": 69228
+      }
+    },
+    "compat2": {
+      "acknowledgmentMs": 234
+    }
+  },
+  "limitations": [
+    "Offline pinned data only",
+    "Model Validation is outside entry scope",
+    "Coach Evaluation and hosted checks not run",
+    "Release blocked by ISSUE-008 and VERIFY-037"
+  ],
+  "health": {
+    "local": "HEALTHY",
+    "hosted": "UNKNOWN",
+    "release": "BLOCKED"
+  },
+  "issues": [
+    "compat1 self-invalidation and console encoding resolved in compat2 and compat3",
+    "check1 ambiguous locators corrected and retested",
+    "pytest transient input drift resolved on frozen inputs in retest",
+    "matrix route count corrected to an exact ordered comparison",
+    "routes public player fallback explicitly exercised in routes2"
+  ],
+  "recovery": {
+    "source": "handoff001.zip",
+    "checksums": [
+      "handoff001.sha256",
+      "handoff001.zip.sha256"
+    ],
+    "restore": "restore-001",
+    "predecessor": "EchoCore-EC01-20261220-1301",
+    "privateEvidence": "evidence001.sha256"
+  },
+  "at": "2026-12-20T15:25:31-08:00",
+  "stop": "2026-12-20T15:26:12-08:00",
+  "packagesCompleted": 2,
+  "implementationPackages": 12
+}

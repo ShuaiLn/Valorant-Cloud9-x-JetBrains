@@ -1,0 +1,82 @@
+{
+  ".vercelignore": {
+    "current": "a6ca02b0f2c6d6b85fa983a30095c6afd4bbf29bf66fca4a7e647f4c427d2732",
+    "prior": "9b3c81a4e4b52258eef81fbe82a0c1e54c0a75ba17aa4bc9f4de9eb28637bbdc"
+  },
+  "backend/auth.py": {
+    "current": "57e442cb9778961df26d97e4461ff218a592620933c3220f1d26068de3badd05",
+    "prior": "659f1231b34b822bc78785b9af85541ff55672345586f93174c8ab30594c415e"
+  },
+  "backend/scopes.py": {
+    "current": "fb68adf0d2e9057f1a93dd099c07eb6b0802a6f763c7b2fca5ea137672ab7b3a",
+    "prior": "0521a09d735c32c46c2e7b35aed6f9f644cd0d84fa1574403079a36d4a1a6d9e"
+  },
+  "backend/scouting.py": {
+    "current": "e7698a35aa460a7136df84e94120e86af2e5c13a6ea6818947fb2248341bfd1c",
+    "prior": "4e606927386ea438f764e35aa4d361a3ae5240ae76a81c9e6d309ae4487b5953"
+  },
+  "benchmarks/integration.py": {
+    "current": "20a8f79bf308374ea7f82a4856db5666b83e66851d66a50953a01c3f9d2a0c21",
+    "prior": "c92f22f5cce23ac2c5a8b84edbeecda65ffd37e1a83afb86feadb85d39e55b85"
+  },
+  "frontend/e2e/activity32.spec.ts": {
+    "current": "3002d7b2d9ce7593cea5a91db0ed02f362655c1131a48f503c6bf4971cda11c2",
+    "prior": "cecdde0c8571157097dac6e22022d83b4309786cc8eace60152eccfc83e80035"
+  },
+  "frontend/e2e/coach.spec.ts": {
+    "current": "596d397ad2109c4efed0733631300f0b1036e8018dafeee7d6410187040de8c2",
+    "prior": "26237e0394751b3f08b3914f1f799d68627d08eb576620d2e4de445d85aedb97"
+  },
+  "frontend/e2e/entry.spec.ts": {
+    "current": "73fbd3141254b98a10ebf15a9d97c91176e1687ee54f04d0b2cc3ced46afd861",
+    "prior": "4504d9dfbd4bd6fe0f826b73f1e406975719dc068b45efbe2e489898db13483e"
+  },
+  "frontend/e2e/evidence32.spec.ts": {
+    "current": "1a3b0d1a5b3724e72c0d704a48bb405f7733ec1af363d8d4b1ee503959a41f4b",
+    "prior": "0eb5a6ce66cea73286171216eadb4f920471ed054a773358ede65911cde8b9db"
+  },
+  "frontend/e2e/integration.spec.ts": {
+    "current": "cbdd05cc9de8b4d3bc465e50f911962a45566df79dc6c39188ab9349734ae28d",
+    "prior": "73c3f9de0f630d6ddef461e0892ed1569af8f99b9a052431c2f989756ec8f7ca"
+  },
+  "frontend/e2e/journey.ts": {
+    "current": "04f4d21287ee5cbbc4b639d5fd5a1df3f72b651bc717f7648d2b6df3ba50f087",
+    "prior": "4db6bfa5df5bebbac58f31ec1cc68a320f82accb07de508d3590f8349c55b089"
+  },
+  "frontend/src/Device.tsx": {
+    "current": "d94b0e51f8dce889bf9c4b030765576824ff1aecd45db2867f3bc50fda52d259",
+    "prior": "fec1429e656493dd7d77b1fddfd575cafca3ddcd43b617fb0721c431eb1c81ed"
+  },
+  "frontend/src/Explorer.tsx": {
+    "current": "913f62d5929a850f6736e5e748756358ca30839188f82c60a67bc068e8d2b6b2",
+    "prior": "2dcb3af3d33f4f6959ab99d3c813ade531579e0f65bcda85c21b0b69c57385ab"
+  },
+  "frontend/src/device-scope.ts": {
+    "current": "f128a6e282a70aef71b05ded27e7fbb076e36f924de169cbf3b17d78838b6440",
+    "prior": "f7ab8c0393c450be81c3b29e4c3dd9814672f1bc42af49c8b6eff75cd49e1ad9"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "current": "0bfc751046c4f06c52efb95534c5e3795aabab5532bd0942ff4ac4cab49a6df8",
+    "prior": "e728541dfe8ff45ecab23fb71a68ec723428e72258c17b12b60c9a80584266d4"
+  },
+  "frontend/src/echocore/navigation/Evidence.tsx": {
+    "current": "2e68179eea48c42f4d07dd41801d34bbd949c3a5775ffe9401d29bee30468cfc",
+    "prior": "5568cf6126e2bd135f1862d9c41c410ca64f7a4d0f63121d616a522636d08a34"
+  },
+  "frontend/src/echocore/navigation/routes.ts": {
+    "current": "cff136df4d9cc5473cae4b4f7b69c303d42b5f49581de50a0534403cd8c8d574",
+    "prior": "551c33424aa82fccdca86b41ba26a455c7d944ad1f570710ee226874cf1ccf6f"
+  },
+  "frontend/src/echocore/services/transport.ts": {
+    "current": "44cb52cacd551fa4de9cf22165d615c0ebda066607a7f4cf953c844f830db42f",
+    "prior": "da173f4e9927cfa94c9caadd53375aee1630afc5d87a89ad39c16375574dc9b6"
+  },
+  "frontend/src/echocore/workspace/Rehearsal.tsx": {
+    "current": "9cc7777d28035be2db252d253ab4f60572fea8069210e44075054e9d7b4e0543",
+    "prior": "e7d1a90872b0e97ad946e95c459320c8201b88bd3d438d0ffe44bc9890722522"
+  },
+  "scripts/package.py": {
+    "current": "a5a85d4093d1457c5c3577b3ddc6823904d302524a0cd498f7295b2f3c3b90cf",
+    "prior": "3668f73f290fa6d0b38e3ccfe5b21c4ea38a5d94c979ae28b35cca1e153d3678"
+  }
+}

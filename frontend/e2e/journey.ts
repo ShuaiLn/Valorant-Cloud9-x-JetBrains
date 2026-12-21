@@ -13,7 +13,7 @@ export async function reflow(page: Page) {
   for (const width of [1366, 360]) {
     await page.setViewportSize({ width, height: 840 });
     for (const mode of ["light", "dark"]) {
-      const picker = page.locator(".brand select");
+      const picker = page.locator(".ec-bar .appearance select");
       await picker.focus();
       await picker.selectOption(mode);
       await expect(picker).toBeFocused();

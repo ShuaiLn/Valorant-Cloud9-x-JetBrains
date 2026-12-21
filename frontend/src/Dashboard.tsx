@@ -1,4 +1,5 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useReading } from "./echocore/services/activity";
+import { useState, lazy, Suspense } from "react";
 import { ChevronRight, Users, ArrowUpRight } from "lucide-react";
 import { Feedback } from "./Access";
 import { get } from "./api";
@@ -53,36 +54,50 @@ export function Dashboard({
   detail: boolean;
 }) {
   const { scope, catalog } = selection;
-  const [data, save] = useState<Report>(),
-    [error, fail] = useState(false),
-    [tick, retry] = useState(0);
   const [index, select] = useState(0);
   const module = scope?.request.modules[index] ?? scope?.request.modules[0];
   const id = scope?.id;
-  useEffect(() => {
-    if (!id || !module) return;
-    const ac = new AbortController();
-    fail(false);
-    get<Report>(
-      "/analysis/" + id + "/overview?module=" + encodeURIComponent(module),
-      ac.signal,
-    )
-      .then(save)
-      .catch(() => {
-        if (!ac.signal.aborted) fail(true);
-      });
-    return () => ac.abort();
-  }, [id, module, tick]);
+  const { data, status } = useReading(
+    id && module ? JSON.stringify([id, module]) : null,
+    "Loading verified outcomes…",
+    async (signal) => {
+      const row = await get<Report>(
+        "/analysis/" + id + "/overview?module=" + encodeURIComponent(module!),
+        signal,
+      );
+      if (row.id !== id || row.module !== module) throw Error("409");
+      return row;
+    },
+  );
   if (!scope) return <Start />;
-  if (error)
+  const controls = (
+    <div className="record">
+      <h2>Recent form</h2>
+      {scope.request.modules.length > 1 && (
+        <label>
+          Sample preset
+          <select
+            value={module}
+            onChange={(e) => select(e.target.selectedIndex)}
+          >
+            {scope.request.modules.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <a href={detail ? "#overview" : "#team"}>
+        {detail ? "Overview" : "Team Intelligence"} <ArrowUpRight />
+      </a>
+    </div>
+  );
+  if (!data)
     return (
-      <Feedback error>
-        Scope unavailable.{" "}
-        <button onClick={() => retry((x) => x + 1)}>Retry</button>
-      </Feedback>
+      <div className="dash">
+        {controls}
+        {status}
+      </div>
     );
-  if (!data || data.id !== scope.id || data.module !== module)
-    return <Feedback>Loading verified outcomes…</Feedback>;
   const names = data.teams.map(
     (t) => catalog?.teams.find((x) => x.id === t.team)?.name ?? t.team,
   );
@@ -102,25 +117,7 @@ export function Dashboard({
   );
   return (
     <div className="dash">
-      <div className="record">
-        <h2>Recent form</h2>
-        {scope.request.modules.length > 1 && (
-          <label>
-            Sample preset
-            <select
-              value={module}
-              onChange={(e) => select(e.target.selectedIndex)}
-            >
-              {scope.request.modules.map((m) => (
-                <option key={m}>{m}</option>
-              ))}
-            </select>
-          </label>
-        )}
-        <a href={detail ? "#overview" : "#team"}>
-          {detail ? "Overview" : "Team Intelligence"} <ArrowUpRight />
-        </a>
-      </div>
+      {controls}
       <div className="pair">
         {data.teams.map((t, i) => (
           <section key={t.team} className="panel formcard">

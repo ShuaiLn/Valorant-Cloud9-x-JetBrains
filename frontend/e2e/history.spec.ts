@@ -17,7 +17,7 @@ test("historical selection to verified evidence", async ({ page }) => {
         "utf8",
       ).trim(),
     );
-  await page.getByRole("button", { name: "Enter Match Room" }).click();
+  await page.getByRole("button", { name: "Enter EchoCore" }).click();
   const team = page.getByRole("combobox", { name: "Team", exact: true });
   const series = page.getByRole("combobox", { name: "Historical match" });
   await team.selectOption({ label: "Cloud9 GC" });
@@ -82,7 +82,7 @@ test("closing the page leaves the reference worker running", async ({
         "utf8",
       ).trim(),
     );
-  await page.getByRole("button", { name: "Enter Match Room" }).click();
+  await page.getByRole("button", { name: "Enter EchoCore" }).click();
   const response = page.waitForResponse(
     (r) => r.url().endsWith("/jobs") && r.status() === 202,
   );

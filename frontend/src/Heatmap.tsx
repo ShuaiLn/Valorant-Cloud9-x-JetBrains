@@ -1,3 +1,4 @@
+import { routeRequest } from "./echocore/services/transport";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   CELL,
@@ -43,24 +44,15 @@ const shareLabel = (v: number) =>
   (v > 0 && v < 0.0001 ? "<0.01" : fmt(v * 100)) + "%";
 const pct = (n: number, total: number) =>
   total ? fmt((n * 100) / total) + "%" : "Unavailable";
-type View = { z: number; x: number; y: number };
-const initial = { z: 1, x: 0, y: 0 };
-function bound(view: View) {
-  const z = Math.min(8, Math.max(1, view.z));
-  const limit = 500 * (z - 1) + 160;
-  const clamp = (v: number) => Math.min(limit, Math.max(-limit, v));
-  return { z, x: clamp(view.x), y: clamp(view.y) };
-}
-function zoom(view: View, factor: number, x = 0, y = 0) {
-  const z = Math.min(8, Math.max(1, view.z * factor));
-  return z === 1
-    ? initial
-    : bound({
-        z,
-        x: x - ((x - view.x) * z) / view.z,
-        y: y - ((y - view.y) * z) / view.z,
-      });
-}
+import {
+  indexCells,
+  zoom,
+  bound,
+  home as initial,
+  type View,
+} from "./echocore/spatial/projection";
+import { Relief, lightDevice } from "./echocore/spatial/Relief";
+import { useCallback, useLayoutEffect } from "react";
 export function Fullscreen() {
   const button = useRef<HTMLButtonElement>(null);
   const [active, set] = useState(false);
@@ -108,14 +100,11 @@ type Style = {
   markers: boolean;
 };
 const palette = [
-  [44, 63, 158],
-  [31, 115, 224],
-  [0, 198, 221],
-  [36, 221, 162],
-  [245, 225, 85],
-  [255, 141, 46],
-  [250, 67, 45],
-  [233, 22, 65],
+  [99, 16, 34],
+  [191, 22, 46],
+  [248, 80, 22],
+  [255, 142, 40],
+  [255, 231, 75],
 ];
 const ramp = Array.from({ length: 256 }, (_, i) => {
   const t = (i * (palette.length - 1)) / 255,
@@ -129,7 +118,7 @@ type Tone = ReturnType<typeof appearance>;
 type Plane = ReturnType<typeof layout> & {
   field?: ReturnType<typeof gaussian>;
 };
-function drawField(plane: Plane, style: Style, tone: Tone) {
+export function drawField(plane: Plane, style: Style, tone: Tone) {
   const field = style.smooth
     ? gaussian(
         plane.boxes,
@@ -145,7 +134,7 @@ function drawField(plane: Plane, style: Style, tone: Tone) {
   };
 }
 type Paint = (ctx: CanvasRenderingContext2D, zoom: number) => void;
-function Density({
+export function Density({
   plan,
   style,
   peak,
@@ -158,7 +147,15 @@ function Density({
   label,
   paintExtra,
   hideDensity,
+  smooth = true,
+  smoothPeak,
+  depth,
+  setDepth,
 }: {
+  depth?: boolean;
+  smooth?: boolean;
+  smoothPeak?: number;
+  setDepth?: (v: boolean) => void;
   plan: Plane;
   tone: Tone;
   label: string;
@@ -175,7 +172,40 @@ function Density({
   const { boxes, symbols, field } = plan;
   const canvas = useRef<HTMLCanvasElement>(null),
     drag = useRef<{ x: number; y: number; view: View } | null>(null);
+  const [weak, drop] = useState(lightDevice),
+    [localDepth, toggle] = useState(true);
+  const lose = useCallback(() => drop(true), []);
+  const raised = !weak && (depth ?? localDepth);
+  const pick = useMemo(() => indexCells(boxes), [boxes]);
+  const [cursor, point] = useState(-1);
+  const [generation, reset] = useState(0);
+  useLayoutEffect(() => {
+    const el = canvas.current;
+    const lost = (e: Event) => {
+      e.preventDefault();
+      lose();
+      reset((i) => i + 1);
+    };
+    el?.addEventListener("contextlost", lost);
+    return () => el?.removeEventListener("contextlost", lost);
+  }, [generation, !!boxes.length, lose]);
   const [hover, hint] = useState("");
+  useLayoutEffect(() => {
+    point(-1);
+    hint("");
+  }, [boxes]);
+  useEffect(() => {
+    if (
+      !canvas.current ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const anim = canvas.current.animate([{ opacity: 0.7 }, { opacity: 1 }], {
+      duration: 120,
+      easing: "ease-out",
+    });
+    return () => anim.cancel();
+  }, [smooth, boxes]);
   const opacity = (style.opacity || tone.opacity) / 100;
   const scale = (v: number) => intensity(v, peak, style.scale, tone.contrast);
   const midpoint =
@@ -185,7 +215,8 @@ function Density({
         ? 0.25
         : 1 /
           (1 + Math.sqrt(1 + (style.scale === "Auto" ? tone.contrast : 99)));
-  const image = useMemo(() => {
+  const rasterPeak = smoothPeak ?? peak;
+  const texture = useMemo(() => {
     if (!field) return;
     const off = document.createElement("canvas");
     off.width = off.height = raster;
@@ -194,14 +225,15 @@ function Density({
     const frame = ctx.createImageData(raster, raster);
     field.pixels.forEach((v, i) => {
       if (!v) return;
-      const f = scale(v);
+      const f = intensity(v, rasterPeak, style.scale, tone.contrast);
       frame.data.set(ramp[Math.round(f * 255)], i * 4);
       frame.data[4 * i + 3] = 255 * (1 - (1 - f) ** 2.2);
     });
     ctx.putImageData(frame, 0, 0);
     return off;
-  }, [field, peak, style.scale, tone.contrast]);
-  useEffect(() => {
+  }, [field, rasterPeak, style.scale, tone.contrast]);
+  const image = smooth ? texture : undefined;
+  useLayoutEffect(() => {
     const el = canvas.current,
       ctx = el?.getContext("2d");
     if (!el || !ctx) return;
@@ -220,20 +252,21 @@ function Density({
         500 * (1 - view.z) + view.y,
       );
       ctx.globalAlpha = 1;
-      if (art) ctx.drawImage(art, 0, 0, 1000, 1000);
+
       ctx.globalAlpha = opacity;
       ctx.beginPath();
       ctx.rect(0, 0, 1000, 1000);
       ctx.clip();
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
+      ctx.imageSmoothingQuality = "medium";
       if (image && !hideDensity) ctx.drawImage(image, 0, 0, 1000, 1000);
       if ((!image || style.markers) && !hideDensity)
         for (const { l, t, w, h, s, kind, hidden } of boxes) {
           if (hidden || ![l, t, w, h].every(Number.isFinite)) continue;
           if (!image) {
             const f = scale(s);
-            ctx.fillStyle = color(Math.round(f * 10) / 10);
+            ctx.fillStyle = color(f);
+            ctx.globalAlpha = opacity * (0.25 + 0.75 * f);
             ctx.fillRect(
               l,
               t,
@@ -290,7 +323,7 @@ function Density({
           } else if (kind === "defender") ctx.rect(x - r, y - r, 2 * r, 2 * r);
           ctx.stroke();
         }
-      const box = boxes[selected];
+      const box = boxes[cursor >= 0 ? cursor : selected];
       if (box && !box.hidden) {
         ctx.lineWidth = 3 / view.z;
         ctx.strokeStyle = ink;
@@ -307,6 +340,8 @@ function Density({
     return () => observer.disconnect();
   }, [
     plan,
+    generation,
+    cursor,
     image,
     style,
     peak,
@@ -343,21 +378,14 @@ function Density({
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
-  }, [view, move, boxes.length]);
+  }, [view, move, boxes.length, generation]);
   if (!boxes.length) return <p>No supported density for these filters.</p>;
   function cellAt(e: React.PointerEvent<HTMLCanvasElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x =
-      (((e.clientX - rect.left) * 1000) / rect.width - 500 - view.x) / view.z +
-      500;
-    const y =
-      (((e.clientY - rect.top) * 1000) / rect.height - 500 - view.y) / view.z +
-      500;
-    if (x < 0 || x > 1000 || y < 0 || y > 1000) return -1;
-    return boxes.findIndex(
-      (b) =>
-        !b.hidden && x >= b.l && x < b.l + b.w && y >= b.t && y < b.t + b.h,
-    );
+    return pick(view, [
+      (1000 * (e.clientX - rect.left)) / rect.width,
+      (1000 * (e.clientY - rect.top)) / rect.height,
+    ]);
   }
   const describe = (i: number) => {
     const b = boxes[i];
@@ -385,6 +413,16 @@ function Density({
           Zoom out
         </button>
         <button onClick={() => move(initial)}>Reset view</button>
+        {art && (
+          <button
+            disabled={weak}
+            aria-label="Toggle map depth"
+            aria-pressed={raised}
+            onClick={() => (setDepth ?? toggle)(!raised)}
+          >
+            {raised ? "2.5D" : "2D"}
+          </button>
+        )}
         <Fullscreen />
         <small>{view.z.toFixed(1)}×</small>
       </div>
@@ -398,71 +436,118 @@ function Density({
           totals include every displayed and off-screen cell.
         </p>
       )}
-      <canvas
-        ref={canvas}
-        width="1000"
-        height="1000"
-        role="img"
-        tabIndex={0}
-        aria-label={
-          (image ? "Gaussian estimate" : "Raw grid") +
-          " with underlying cells. Arrow keys pan, plus and minus zoom, Home resets. Inspect cells below."
-        }
-        onKeyDown={(e) => {
-          if (["+", "=", "-", "Home"].includes(e.key)) {
+      <div className="ec-density-plane" data-field={smooth ? "smooth" : "raw"}>
+        {art && (
+          <div
+            className="ec-underlay"
+            style={{
+              transform:
+                "translate(" +
+                view.x / 10 +
+                "%," +
+                view.y / 10 +
+                "%) scale(" +
+                view.z +
+                ")",
+            }}
+          >
+            <Relief {...{ art, raised, lose }} />
+          </div>
+        )}
+        <canvas
+          key={generation}
+          ref={canvas}
+          width="1000"
+          height="1000"
+          role="group"
+          onFocus={(e) => {
+            if (e.target.matches(":focus-visible"))
+              point(selected < 0 ? 0 : selected);
+          }}
+          onBlur={() => point(-1)}
+          tabIndex={0}
+          aria-label={
+            (image ? "Gaussian estimate" : "Raw grid") +
+            " with underlying cells. Arrows browse cells, Shift and arrows pan. Enter pins. Plus and minus zoom, Home resets."
+          }
+          onKeyDown={(e) => {
+            if (["Enter", " "].includes(e.key)) {
+              e.preventDefault();
+              if (boxes[cursor]) inspect(cursor);
+              return;
+            }
+            if (e.key.startsWith("Arrow") && !e.shiftKey) {
+              e.preventDefault();
+              const i =
+                (Math.max(0, cursor) +
+                  boxes.length +
+                  (["ArrowUp", "ArrowLeft"].includes(e.key) ? -1 : 1)) %
+                boxes.length;
+              point(i);
+              hint("");
+              return;
+            }
+            if (["+", "=", "-", "Home"].includes(e.key)) {
+              e.preventDefault();
+              move(
+                e.key === "Home"
+                  ? initial
+                  : zoom(view, e.key === "-" ? 1 / 1.5 : 1.5),
+              );
+              return;
+            }
+            if (!e.key.startsWith("Arrow")) return;
             e.preventDefault();
             move(
-              e.key === "Home"
-                ? initial
-                : zoom(view, e.key === "-" ? 1 / 1.5 : 1.5),
+              bound({
+                ...view,
+                x:
+                  view.x +
+                  (e.key === "ArrowLeft"
+                    ? 50
+                    : e.key === "ArrowRight"
+                      ? -50
+                      : 0),
+                y:
+                  view.y +
+                  (e.key === "ArrowUp" ? 50 : e.key === "ArrowDown" ? -50 : 0),
+              }),
             );
-            return;
-          }
-          if (!e.key.startsWith("Arrow")) return;
-          e.preventDefault();
-          move(
-            bound({
-              ...view,
-              x:
-                view.x +
-                (e.key === "ArrowLeft" ? 50 : e.key === "ArrowRight" ? -50 : 0),
-              y:
-                view.y +
-                (e.key === "ArrowUp" ? 50 : e.key === "ArrowDown" ? -50 : 0),
-            }),
-          );
-        }}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          drag.current = { x: e.clientX, y: e.clientY, view };
-        }}
-        onPointerCancel={() => (drag.current = null)}
-        onPointerLeave={() => hint("")}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d) {
-            hint(describe(cellAt(e)));
-            return;
-          }
-          const rect = e.currentTarget.getBoundingClientRect();
-          move(
-            bound({
-              ...d.view,
-              x: d.view.x + (1000 * (e.clientX - d.x)) / rect.width,
-              y: d.view.y + (1000 * (e.clientY - d.y)) / rect.height,
-            }),
-          );
-        }}
-        onPointerUp={(e) => {
-          const d = drag.current;
-          drag.current = null;
-          if (!d || Math.hypot(d.x - e.clientX, d.y - e.clientY) > 5) return;
-          const i = cellAt(e);
-          if (i >= 0) inspect(i);
-        }}
-      />
-      <figcaption>
-        {hover ||
+          }}
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            drag.current = { x: e.clientX, y: e.clientY, view };
+          }}
+          onPointerCancel={() => (drag.current = null)}
+          onPointerLeave={() => hint("")}
+          onPointerMove={(e) => {
+            point(-1);
+            const d = drag.current;
+            if (!d) {
+              hint(describe(cellAt(e)));
+              return;
+            }
+            const rect = e.currentTarget.getBoundingClientRect();
+            move(
+              bound({
+                ...d.view,
+                x: d.view.x + (1000 * (e.clientX - d.x)) / rect.width,
+                y: d.view.y + (1000 * (e.clientY - d.y)) / rect.height,
+              }),
+            );
+          }}
+          onPointerUp={(e) => {
+            const d = drag.current;
+            drag.current = null;
+            if (!d || Math.hypot(d.x - e.clientX, d.y - e.clientY) > 5) return;
+            const i = cellAt(e);
+            if (i >= 0) inspect(i);
+          }}
+        />
+      </div>
+      <figcaption aria-live="polite">
+        {describe(cursor) ||
+          hover ||
           describe(selected) ||
           "Drag or use arrows to pan. Focus to zoom with the wheel or + and −. Select a cell for evidence."}
       </figcaption>
@@ -479,23 +564,7 @@ function Density({
           <div
             className="scale"
             style={{
-              background:
-                "linear-gradient(to right," +
-                Array.from({ length: 11 }, (_, i) =>
-                  image
-                    ? "rgba(" +
-                      ramp[Math.round(i * 25.5)].join(",") +
-                      "," +
-                      opacity * (1 - (1 - i / 10) ** 2.2) +
-                      ")"
-                    : color(i / 10) +
-                      " " +
-                      (i ? 10 * i - 5 : 0) +
-                      "% " +
-                      (i === 10 ? 100 : 10 * i + 5) +
-                      "%",
-                ).join(",") +
-                ")",
+              background: "linear-gradient(to right,var(--ec-density))",
             }}
           />
           <div className="density-ticks">
@@ -503,7 +572,7 @@ function Density({
             <span>{shareLabel(peak * midpoint)}</span>
             <span>Peak · {shareLabel(peak)}</span>
           </div>
-          {field && (
+          {field && smooth && (
             <small>
               {style.radius ? "Manual" : "Auto"} smoothing · σ{" "}
               {fmt(field.radius / 30)}% of view width. Shading can cross walls
@@ -523,13 +592,19 @@ function Density({
 
 // Keep the opt-in local to this view and reviewed map/patch. It never
 // changes the analytical query or survives withdrawal of the reference.
-function useOverlay(info?: MapReference, patch?: string) {
+function useOverlay(info?: MapReference, patch?: string, restored?: string) {
   const [choice, select] = useState("");
   const key = info?.approximate
     ? [info.icon, info.version, patch, info.approximate.sha256].join("|")
     : "";
+  const resume = useRef(restored);
   useEffect(() => {
-    select("");
+    if (!key) {
+      select("");
+      return;
+    }
+    select(key === resume.current ? key : "");
+    resume.current = undefined;
   }, [key]);
   const opted = !!key && key === choice;
   const ref = info?.basis || opted ? info : undefined;
@@ -574,6 +649,7 @@ function useOverlay(info?: MapReference, patch?: string) {
   }, [ref, opted]);
   const result = loaded?.ref === ref ? loaded : undefined;
   return {
+    selection: opted ? key : undefined,
     art: result?.bitmap,
     error: result?.error,
     opted,
@@ -596,7 +672,7 @@ export function useCatalog(enabled = true) {
   }, [enabled]);
   return data;
 }
-export function usePlane(map?: SpatialMap) {
+export function usePlane(map?: SpatialMap, restored?: string) {
   const data = useCatalog(Boolean(map));
   const info = useMemo(
     () => map && referenceFor(map, data),
@@ -609,7 +685,7 @@ export function usePlane(map?: SpatialMap) {
       data,
     ],
   );
-  const layer = useOverlay(info, map?.patch);
+  const layer = useOverlay(info, map?.patch, restored);
   return { info, layer, data };
 }
 
@@ -713,7 +789,7 @@ function CatalogMap({ info }: { info: ReturnType<typeof referenceFor> }) {
 function Attribution() {
   return (
     <small>
-      Match Room uses Riot Games assets via Valorant-API under Riot’s{" "}
+      EchoCore uses Riot Games assets via Valorant-API under Riot’s{" "}
       <a
         href="https://www.riotgames.com/en/legal"
         target="_blank"
@@ -788,7 +864,7 @@ export function Reference({
               Round starts favor the catalog axes and scale. Valorant-API{" "}
               {info.version} artwork may differ from patch {map.patch}.
               Alignment error and floors are unknown. Visual context only.
-              Excluded from precise analysis, floor analysis and prediction.
+              <a href="#limits">Limitations</a>
             </small>
             {active && !!(check.clipped || check.omitted) && (
               <small role="status">
@@ -1104,29 +1180,50 @@ export function Heatmap({
   player?: string;
   round: number;
 }) {
-  const [filter, set] = useState<HeatFilter>({
-    team,
-    compare: "",
-    pid: player ?? "",
-    agent: d.filters?.agent ?? "",
-    side: "",
-    phase: "",
-    round: 0,
-    ability: d.filters?.ability ?? "",
-    item: d.filters?.equipment ?? "",
-    all: false,
-    layer: "living",
-    metric: "exposure",
-    cell: CELL,
-    step: STEP,
-    includeBuy: false,
-  });
-  const [offset, page] = useState(0),
-    [selected, select] = useState([-1, -1]),
+  const key = JSON.stringify([location.hash, sid, map.mapId, team, player]);
+  const prior = d.evidence.views.get(key) as
+    | {
+        filter: HeatFilter;
+        offset: number;
+        selected: number[];
+        view: typeof initial;
+        style: typeof defaults;
+        linkPage: number;
+      }
+    | undefined;
+  const [filter, set] = useState<HeatFilter>(
+    prior?.filter ?? {
+      team,
+      compare: "",
+      pid: player ?? "",
+      agent: d.filters?.agent ?? "",
+      side: "",
+      phase: "",
+      round: 0,
+      ability: d.filters?.ability ?? "",
+      item: d.filters?.equipment ?? "",
+      all: false,
+      layer: "living",
+      metric: "exposure",
+      cell: CELL,
+      step: STEP,
+      includeBuy: false,
+    },
+  );
+  const [attempt, retry] = useState(0);
+  const [reading, request] = useState<AbortController>();
+  const [linkPage, links] = useState(prior?.linkPage ?? 0);
+  const [offset, page] = useState(prior?.offset ?? 0),
+    [selected, select] = useState(prior?.selected ?? [-1, -1]),
     [data, save] = useState<Page>(),
     [message, tell] = useState(""),
-    [view, move] = useState(initial),
-    [style, update] = useState(defaults);
+    [view, move] = useState(prior?.view ?? initial),
+    [style, update] = useState(prior?.style ?? defaults);
+  useEffect(() => {
+    const memory = d.evidence.views;
+    memory.set(key, { filter, offset, selected, view, style, linkPage });
+    if (memory.size > 16) memory.delete(memory.keys().next().value!);
+  }, [key, d.evidence.views, filter, offset, selected, view, style, linkPage]);
   const [enabled, enable] = useState(false);
   const reference = useCatalog(enabled);
   const root = useRef<HTMLElement>(null);
@@ -1143,13 +1240,23 @@ export function Heatmap({
   useEffect(() => {
     if (!enabled || !d.client) return;
     const ac = new AbortController();
+    request(ac);
     tell("Reading indexed observations…");
-    d.client
-      .call<Page>(
-        "tactics",
-        { sid, mapId: map.mapId, filter, offset },
-        ac.signal,
-      )
+    routeRequest(
+      {
+        origin: "device",
+        client: d.client,
+        command: "tactics",
+        input: {
+          sid,
+          mapId: map.mapId,
+          filter,
+          offset,
+          branch: linkPage ? [...selected, linkPage] : undefined,
+        },
+      },
+      ac.signal,
+    )
       .then((r) => {
         if (!ac.signal.aborted) {
           save(r);
@@ -1163,12 +1270,26 @@ export function Heatmap({
             "Evidence unavailable. Narrow the sample or renew device access.",
           );
         }
+      })
+      .finally(() => {
+        if (!ac.signal.aborted) request(undefined);
       });
     return () => ac.abort();
-  }, [filter, offset, enabled, d.client, sid, map.mapId, d.assignments]);
+  }, [
+    filter,
+    offset,
+    enabled,
+    d.client,
+    sid,
+    map.mapId,
+    d.assignments,
+    attempt,
+    linkPage,
+  ]);
   const change = (p: Partial<HeatFilter>) => {
     set({ ...filter, ...p });
     page(0);
+    links(0);
     select([-1, -1]);
     save(undefined);
     move(initial);
@@ -1366,8 +1487,9 @@ export function Heatmap({
     );
   }
   const jump = (r: Link) => (
-    <button onClick={() => d.visit(r)}>
-      {r.sid} · Round {r.round} · event {(r.index ?? 0) + 1}
+    <button onClick={() => d.visit(r)} aria-haspopup="dialog">
+      {d.list?.series.find((s) => s.id === r.sid)?.date.slice(0, 10)} · Round{" "}
+      {r.round} · event {(r.index ?? 0) + 1}
     </button>
   );
   const pages = Math.max(
@@ -1639,6 +1761,19 @@ export function Heatmap({
         </p>
       )}
       <p role="status">{message}</p>
+      {reading ? (
+        <button
+          onClick={() => {
+            reading.abort();
+            request(undefined);
+            tell("Read cancelled.");
+          }}
+        >
+          Cancel read
+        </button>
+      ) : (
+        message && <button onClick={() => retry((n) => n + 1)}>Retry</button>
+      )}
       {peer && !comparison && (
         <p>Comparison no longer indexed. Choose a retained series.</p>
       )}
@@ -1710,6 +1845,7 @@ export function Heatmap({
                     art={chart.art}
                     selected={pos}
                     inspect={(j) => {
+                      links(0);
                       select([i, j]);
                       page(20 * Math.floor(j / 20));
                     }}
@@ -1794,6 +1930,15 @@ export function Heatmap({
                       </Table>
                     </details>
                   )}
+                  {g.cells[pos - offset] && (
+                    <RoundEvidence
+                      metric={metric}
+                      cell={g.cells[pos - offset]}
+                      start={linkPage}
+                      page={links}
+                      jump={jump}
+                    />
+                  )}
                   <Table
                     label="Cell evidence"
                     columns={[
@@ -1801,21 +1946,28 @@ export function Heatmap({
                       "Contributions",
                       "Reconstructed alive",
                       "Seconds",
-                      "Share",
+                      metric === "exposure"
+                        ? "Player-time share"
+                        : "Contribution share",
                       "First source",
                     ]}
                   >
                     {g.cells.map((r, j) => (
                       <tr key={j} aria-selected={offset + j === pos}>
                         <td>
-                          <button onClick={() => select([i, offset + j])}>
+                          <button
+                            onClick={() => {
+                              links(0);
+                              select([i, offset + j]);
+                            }}
+                          >
                             {r.x}, {r.y}
                           </button>
                         </td>
                         <td>{r.count}</td>
                         <td>{usesLife(metric) ? r.reconstructed : "—"}</td>
                         <td>{sampled(metric) ? fmt(r.seconds) : "—"}</td>
-                        <td>{fmt(100 * r.share)}%</td>
+                        <td>{shareLabel(r.share)}</td>
                         <td>{jump(r)}</td>
                       </tr>
                     ))}
@@ -1876,19 +2028,85 @@ export function Heatmap({
             })}
           </div>
           <div className="record">
-            <button disabled={!offset} onClick={() => page(offset - 20)}>
+            <button
+              disabled={!offset}
+              onClick={() => {
+                links(0);
+                page(offset - 20);
+              }}
+            >
               Previous evidence
             </button>{" "}
             Page {1 + offset / 20} of {pages}
             <button
               disabled={1 + offset / 20 >= pages}
-              onClick={() => page(offset + 20)}
+              onClick={() => {
+                links(0);
+                page(offset + 20);
+              }}
             >
               Next evidence
             </button>
           </div>
         </>
       )}
+    </section>
+  );
+}
+
+export function RoundEvidence({
+  metric,
+  cell,
+  start,
+  page,
+  jump,
+}: {
+  metric: Metric;
+  cell: Page["groups"][number]["cells"][number];
+  start: number;
+  page: (n: number) => void;
+  jump: (r: Link) => React.ReactNode;
+}) {
+  const p = cell.presence;
+  return (
+    <section className="ec-line ec-frequency" aria-label="Round frequency">
+      <div>
+        <h3>
+          Cell {cell.x}, {cell.y}
+        </h3>
+        {p ? (
+          <>
+            <strong>
+              Present in {p.hits} of {p.total} observable rounds (
+              {fmt(p.percent)}%)
+            </strong>
+            <p>
+              Only rounds with complete sampled time for the selected players
+              count. Repeated appearances count once.
+            </p>
+            {p.links.map((r) => (
+              <div key={JSON.stringify([r.sid, r.mapId, r.round])}>
+                {jump(r)} · {r.time}
+              </div>
+            ))}
+            {start > 0 && (
+              <button onClick={() => page(start - 20)}>Previous moments</button>
+            )}
+            {p.more && (
+              <button onClick={() => page(start + 20)}>More moments</button>
+            )}
+          </>
+        ) : (
+          <p>
+            Round frequency unavailable without complete player-time coverage.
+          </p>
+        )}
+      </div>
+      <div>
+        {cell.count} contributions · {shareLabel(cell.share)}{" "}
+        {metric === "exposure" ? "of player-time" : "of contributions"}
+        {cell.seconds > 0 && " · " + fmt(cell.seconds) + " s observed"}
+      </div>
     </section>
   );
 }

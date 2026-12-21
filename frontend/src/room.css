@@ -13,8 +13,6 @@
 .coach .evidence {border-inline-start:3px solid var(--series-two);padding-inline:14px;margin-block:14px}
 .coach button[aria-pressed=true] {border-color:var(--series-two);text-decoration:underline;text-underline-offset:4px}
 @media print {
-  body:has(.workspace) main {display:none}
-  body:has(.workspace)::before {content:"Use the authorized print view in AI Reports."}
 }
 body {
   margin: 0;
@@ -25,7 +23,6 @@ main {
   padding: 22px 0 38px;
 }
 header,
-.brand div,
 .big,
 .stats,
 nav,
@@ -39,16 +36,6 @@ header,
 .big {
   justify-content: space-between;
   flex-wrap: wrap;
-}
-.brand {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 22px;
-}
-.brand div {
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 1px;
 }
 svg,
 em,
@@ -311,9 +298,6 @@ footer {
   .rounds button {
     min-width: 29px;
   }
-  .brand small {
-    font-size: 12px;
-  }
   .big i {
     display: none;
   }
@@ -376,13 +360,6 @@ button[aria-pressed="true"] {
 .rounds button[aria-pressed="true"] {
   background: var(--c);
 }
-.login {
-  display: grid;
-  min-height: 65vh;
-  align-items: center;
-  justify-items: center;
-}
-.login form,
 .panel {
   background: var(--base);
   border: 1px solid var(--line);
@@ -390,18 +367,10 @@ button[aria-pressed="true"] {
   padding: clamp(18px, 4vw, 36px);
   margin: 16px 0;
 }
-.login form {
-  width: min(100%, 420px);
-  border-top: 4px solid var(--color-accent);
-  min-width: 0;
-}
 .eyebrow {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-}
-.login h1 {
-  margin: var(--space) 0 28px;
 }
 .appearance {
   display: flex;
@@ -421,16 +390,6 @@ form input {
   background: var(--color-page);
   padding: 13px;
   color: var(--color-text-primary);
-}
-.login button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 12px;
-}
-.login .link {
-  border: none;
-  color: var(--muted);
-  margin-top: 8px;
 }
 .link:hover {
   text-decoration: underline;
@@ -471,13 +430,6 @@ section:focus-within {
   padding: 5px;
 }
 @media (max-width: 470px) {
-  .brand aside {
-    justify-content: space-between;
-    width: 100%;
-  }
-  .brand button {
-    padding: 8px;
-  }
   .big {
     overflow-wrap: anywhere;
   }
@@ -629,42 +581,6 @@ dialog::backdrop {
   flex-wrap: wrap;
 }
 
-.workspace {
-  display: grid;
-  grid-template-columns: 212px minmax(0, 1fr);
-  gap: clamp(18px, 3vw, 44px);
-}
-main:has(.workspace) {
-  width: min(1512px, 95%);
-}
-.content,
-.content > * {
-  min-width: 0;
-}
-.rail {
-  border-right: 1px solid var(--line);
-  padding-right: 16px;
-}
-.rail nav {
-  display: block;
-  position: sticky;
-  top: 10px;
-  max-height: calc(100vh - 20px);
-  overflow: auto;
-  padding: 5px;
-}
-.rail small {
-  display: block;
-  margin: 12px 8px 8px;
-  font-size: 11px;
-  letter-spacing: 1.6px;
-}
-.rail nav > div + div {
-  margin-top: 22px;
-}
-.rail a,
-.rail button,
-.action,
 .topics a {
   display: flex;
   align-items: center;
@@ -678,31 +594,10 @@ main:has(.workspace) {
   border: none;
   background: transparent;
 }
-.rail button {
-  width: 100%;
-}
-.rail a:hover,
-.rail button:hover,
 .topics a:hover {
   background: var(--base);
   text-decoration: underline;
 }
-.rail a[aria-current] {
-  box-shadow: inset 3px 0 var(--color-accent);
-  background: var(--base);
-  font-weight: 700;
-}
-.workspace svg.lucide {
-  width: 18px;
-  height: 18px;
-  color: var(--muted);
-  flex-shrink: 0;
-}
-.rail a[aria-current] svg,
-.rail strong {
-  color: var(--series-one);
-}
-.rail .menu,
 .idle > div[hidden] {
   display: none;
 }
@@ -734,50 +629,11 @@ main:has(.workspace) {
 .activity > div > header {
   padding: 0 0 16px;
 }
-.workspace .panel {
-  padding: clamp(16px, 2vw, 26px);
-}
 td[data-time]:is(:hover, :focus)::after {
   content: attr(data-time);
   display: block;
   font-size: 13px;
   color: var(--muted);
-}
-.page-title h1:focus {
-  outline: none;
-}
-.workspace .scroll:focus-visible {
-  outline-offset: -3px;
-}
-@media (max-width: 960px) {
-  .workspace {
-    display: block;
-  }
-  .rail {
-    border: none;
-    padding: 0;
-  }
-  .rail .menu {
-    display: flex;
-    width: auto;
-    border: 1px solid var(--interaction);
-  }
-  .rail nav {
-    display: none;
-    position: static;
-    max-height: none;
-  }
-  .rail nav.expanded {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
-    align-items: start;
-  }
-  .rail nav > div + div {
-    margin-top: 0;
-  }
-  .page-title {
-    margin-top: 18px;
-  }
 }
 
 .pair,

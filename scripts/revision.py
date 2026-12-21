@@ -247,6 +247,11 @@ def check_record(p, detail, state, refs, progress, historical=sha):
 
 
 def current(docs):
+    # Project the independently pinned EC-01 delta onto the historical checks only.
+    from scripts.echocore_pins import checked_predecessor
+
+    sha = checked_predecessor()
+
     routing = json.loads(Path("docs/worker-routing.json").read_bytes())
     require(ROUTING_CHANGES <= routing.keys(), "Incomplete worker inputs")
     require(sha("docs/phase-7.json") == LAB_SHA, "Phase 7 register drift")

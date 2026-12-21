@@ -33,10 +33,10 @@ for (const mode of ["light", "dark"] as const) {
         await page.getByLabel("Appearance").selectOption(mode);
         await page.getByLabel("Access code").fill(key);
         await page.getByLabel("Access code").press("Enter");
-        await page.locator('#areas a[href="#explorer"]').press("Enter");
+        await page.locator('nav.workflow a[href="#explorer"]').press("Enter");
         await page.getByText("Compare latest five").press("Enter");
         await expect(page.locator(".scopebar")).toContainText("3/5");
-        await page.locator('#areas a[href="#overview"]').press("Enter");
+        await page.locator('nav.workflow a[href="#overview"]').press("Enter");
         await expect(
           page.getByRole("region", { name: "Win rates", exact: true }),
         ).toContainText("LOUD");
@@ -48,7 +48,7 @@ for (const mode of ["light", "dark"] as const) {
         );
         await page.reload();
         await expect(page.getByLabel("Access code")).toBeVisible();
-        await expect(page.locator(".workspace")).toHaveCount(0);
+        await expect(page.locator(".surface")).toHaveCount(0);
         await expect(page.locator("body")).not.toContainText("LOUD");
         await expect(page.locator("html")).toHaveAttribute("data-theme", mode);
         expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({

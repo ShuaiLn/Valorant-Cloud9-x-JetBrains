@@ -43,6 +43,20 @@ def test_replay_cursor_and_exact_observations():
             assert len(body["participants"]) == 10
             cursor = body["nextCursor"]
             assert cursor
+            projected = client.get(path, params={**q, "cursor": cursor, "timeline": True})
+            detailed = client.get(path, params={**q, "cursor": cursor})
+            assert projected.status_code == detailed.status_code == 200
+            assert projected.json()["start"] == detailed.json()["start"] == 5
+            assert len(projected.content) < len(detailed.content) <= 524288
+            for mark, event in zip(projected.json()["events"], detailed.json()["events"], strict=True):
+                assert "lanes" not in mark
+                assert {"eventId", "tickNs", "ordinal", "action", "type"} <= mark.keys()
+                assert mark.pop("positions") == [
+                    pid
+                    for pid, lane in event["lanes"].items()
+                    if lane.get("position") and lane["position"][2] == "Exact"
+                ]
+                assert all(event[key] == value for key, value in mark.items())
             for override in ({"limit": 4}, {"cursor": cursor + "x"}):
                 assert client.get(path, params={**q, "cursor": cursor, **override}).status_code == 400
             assert client.get(path, params={**q, "cursor": cursor, "start": 5}).status_code == 422
@@ -145,3 +159,30 @@ def test_preview_frontend_imports_are_in_the_allowlist():
             assert component in files or any(
                 component.with_suffix(ext) in files for ext in (".ts", ".tsx")
             ), component
+
+
+def test_replay_projection_requires_identical_membership_and_binding(monkeypatch):
+    from analytics import replay
+
+    active = ({"m": {"1": [1]}}, {}, ())
+    cache = {"value": active, "size": 0, "expires": float("inf")}
+    calls = []
+    monkeypatch.setattr(replay, "_cache", cache)
+
+    def build(rows, facts, *, framing):
+        assert framing
+        calls.append(1)
+        return {"events": [len(calls)]}
+
+    monkeypatch.setattr(replay, "build", build)
+    same = ("scope", "team", "Results", "mask")
+    first = replay.project_round(active, "m", "1", same)
+    assert replay.project_round(active, "m", "1", same) is first
+    assert replay.project_round(active, "m", "1", (*same, "change")) is not first
+    cache["expires"] = 0
+    assert replay.project_round(active, "m", "1", (*same, "change"))["events"] == [3]
+    cache["expires"] = float("inf")
+    assert replay.project_round((*active,), "m", "1", (*same, "change"))["events"] == [4]
+    cache["size"] = replay.LIMIT
+    replay.project_round(active, "m", "1", same)
+    assert "projection" not in cache

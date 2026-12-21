@@ -1,57 +1,8 @@
 import { useState, useEffect, type ReactNode } from "react";
+
 import { get } from "./api";
 
-export type Session = {
-  role: "administrator" | "visitor";
-  local: boolean;
-  idle: number;
-};
-type Mode = "dark" | "light" | "system";
-export function resolve(mode: Mode, light = false) {
-  return mode === "system" ? (light ? "light" : "dark") : mode;
-}
-export function Appearance() {
-  const [choice, choose] = useState<Mode>(
-    document.documentElement.dataset.mode as Mode,
-  );
-  useEffect(() => {
-    const media = window.matchMedia?.("(prefers-color-scheme: light)");
-    const apply = () => {
-      document.documentElement.dataset.theme = resolve(choice, media?.matches);
-    };
-    apply();
-    const sync = () => choose(document.documentElement.dataset.mode as Mode);
-    media?.addEventListener?.("change", apply);
-    window.addEventListener("appearance-changed", sync);
-    return () => {
-      media?.removeEventListener?.("change", apply);
-      window.removeEventListener("appearance-changed", sync);
-    };
-  }, [choice]);
-  return (
-    <label className="appearance">
-      Appearance
-      <select
-        value={choice}
-        onChange={(e) => {
-          const mode = e.currentTarget.value as Mode;
-          choose(mode);
-          document.documentElement.dataset.mode = mode;
-          window.dispatchEvent(new Event("appearance-changed"));
-          try {
-            localStorage.setItem("appearance", mode);
-          } catch {
-            /* Use memory only. */
-          }
-        }}
-      >
-        <option value="dark">Dark</option>
-        <option value="light">Light</option>
-        <option value="system">System</option>
-      </select>
-    </label>
-  );
-}
+export { Appearance, resolve } from "./echocore/design-system/appearance";
 
 export function Feedback({
   children,
@@ -90,85 +41,10 @@ export function loginError(error: unknown, admin: boolean) {
     : "Unable to sign in. Check your access code and its expiry.";
 }
 
-export function Login({
-  signed,
-  expired,
-  initialAdmin,
-}: {
-  signed: (s: Session) => void;
-  expired: boolean;
-  initialAdmin: boolean;
-}) {
-  const [admin, toggle] = useState(initialAdmin),
-    [error, show] = useState(""),
-    [pending, wait] = useState(false);
-  return (
-    <div className="login">
-      <form
-        key={String(admin)}
-        onSubmit={async (e) => {
-          e.preventDefault();
-          const input = new FormData(e.currentTarget).get("entry");
-          wait(true);
-          show("");
-          try {
-            signed(
-              await get<Session>(
-                admin ? "/auth/admin" : "/auth/access-code",
-                undefined,
-                admin ? { password: input } : { code: input },
-              ),
-            );
-          } catch (err) {
-            show(loginError(err, admin));
-          } finally {
-            wait(false);
-          }
-        }}
-      >
-        <small className="eyebrow">
-          {admin
-            ? "Workspace administration"
-            : "VALORANT  /  Historical scouting"}
-        </small>
-        <h1>{admin ? "Administrator" : "Match review"}</h1>
-        {expired && !error && (
-          <Feedback error>Your session ended. Sign in again.</Feedback>
-        )}
-        <Field
-          label={admin ? "Administrator password" : "Access code"}
-          name="entry"
-          type="password"
-          autoComplete={admin ? "current-password" : "off"}
-          maxLength={admin ? 256 : 128}
-        />
-        {error && <Feedback error>{error}</Feedback>}
-        <button className="primary" disabled={pending}>
-          {pending
-            ? "Checking access…"
-            : admin
-              ? "Sign in as administrator"
-              : "Enter Match Room"}
-        </button>
-        <button
-          className="link"
-          type="button"
-          disabled={pending}
-          onClick={() => {
-            toggle(!admin);
-            show("");
-          }}
-        >
-          {admin ? "Use an access code" : "Administrator sign-in"}
-        </button>
-      </form>
-    </div>
-  );
-}
 type Code = {
   id: string;
   label: string;
-  audience: "visitor" | "participant" | "judge";
+  purpose: "summary" | "evaluation" | "project" | "retired";
   expires: string;
   revoked: boolean;
   expired: boolean;
@@ -208,15 +84,23 @@ export function Codes() {
   }
   return (
     <section className="panel">
-      <h1>Access codes</h1>
+      <h2>Participant access</h2>
       <form
         className="inline"
         onSubmit={(e) => {
           e.preventDefault();
           const fields = new FormData(e.currentTarget);
+          if (
+            fields.get("replaces") &&
+            !window.confirm(
+              "Revoke the selected code and all of its sessions? Existing work stays with the original identity.",
+            )
+          )
+            return;
           void change("", {
             label: fields.get("label"),
-            audience: fields.get("audience"),
+            purpose: fields.get("purpose"),
+            replaces: fields.get("replaces") || undefined,
             days: Number(fields.get("days")),
           });
           e.currentTarget.reset();
@@ -224,11 +108,25 @@ export function Codes() {
       >
         <Field label="Label" name="label" maxLength={60} />
         <label>
-          Access scope
-          <select name="audience" defaultValue="visitor">
-            <option value="visitor">Visitor · no GRID workspace</option>
-            <option value="judge">Authorized judge · evaluation only</option>
-            <option value="participant">Eligible project participant</option>
+          Authorized purpose
+          <select name="purpose" defaultValue="summary">
+            <option value="summary">Research without private sources</option>
+            <option value="evaluation">Evaluation on this device</option>
+            <option value="project">Authorized project research</option>
+          </select>
+        </label>
+        <label>
+          Replace and revoke
+          <select name="replaces" defaultValue="">
+            <option value="">Issue a new code</option>
+            {list
+              ?.filter((item) => !item.revoked)
+              .map((item, i) => (
+                <option value={item.id} key={item.id}>
+                  {i + 1}. {item.label} · {item.purpose} ·{" "}
+                  {item.expires.slice(0, 10)}
+                </option>
+              ))}
           </select>
         </label>
         <Field
@@ -259,7 +157,7 @@ export function Codes() {
       {list?.map((item) => (
         <div key={item.id} className="record">
           <div>
-            <strong>{item.label}</strong> · {item.audience}
+            <strong>{item.label}</strong> · {item.purpose}
             <p>
               {item.revoked ? "Revoked" : item.expired ? "Expired" : "Expires"}{" "}
               ·{" "}
@@ -280,11 +178,24 @@ export function Codes() {
             <div className="toggle">
               <button
                 disabled={busy}
-                onClick={() => change("/" + item.id, { days: 0 })}
+                onClick={() => {
+                  if (
+                    window.confirm("Expire this code and end its sessions now?")
+                  )
+                    void change("/" + item.id, { days: 0 });
+                }}
               >
                 Expire now
               </button>
-              <button disabled={busy} onClick={() => change("/" + item.id)}>
+              <button
+                disabled={busy}
+                onClick={() => {
+                  if (
+                    window.confirm("Revoke this code and end its sessions now?")
+                  )
+                    void change("/" + item.id);
+                }}
+              >
                 Revoke
               </button>
             </div>

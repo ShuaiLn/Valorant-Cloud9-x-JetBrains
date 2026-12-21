@@ -1,3 +1,4 @@
+import { watchPalette } from "./echocore/design-system/appearance";
 import { useEffect, useRef } from "react";
 import { init, use } from "echarts/core";
 import { BarChart, RadarChart } from "echarts/charts";
@@ -87,16 +88,12 @@ export default function Chart({ labels, series, radar }: Props) {
         );
     };
     draw();
-    const observer = new MutationObserver(draw);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
+    const stop = watchPalette(draw);
     const resize = new ResizeObserver(() => chart.resize());
     resize.observe(el.current);
     return () => {
       resize.disconnect();
-      observer.disconnect();
+      stop();
       chart.dispose();
     };
   }, [signature, ready]);

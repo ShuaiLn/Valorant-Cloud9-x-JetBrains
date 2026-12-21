@@ -1,5 +1,6 @@
 import { sampleSize } from "./device-scope";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useAction } from "./echocore/services/activity";
 import { Table } from "./Shell";
 import { defaults, type Filter, type Report } from "./scouting";
 import type { Participant } from "./economy";
@@ -849,6 +850,12 @@ const tabs = [
   "Compositions",
   "Coach briefing",
 ];
+export type NotebookState = {
+  q: Filter;
+  other: Filter;
+  page: number;
+  tab: number;
+};
 export function ScoutingRoom({
   teams,
   initial,
@@ -856,6 +863,7 @@ export function ScoutingRoom({
   route,
   people,
   load,
+  memory,
   visit,
 }: {
   teams: string[];
@@ -863,11 +871,13 @@ export function ScoutingRoom({
   player?: string;
   route: string;
   people: Participant[];
+  memory?: { prior?: NotebookState; remember: (value: NotebookState) => void };
   load: (
     q: Filter,
     other: Filter,
     page: number,
     coaching: boolean,
+    signal: AbortSignal,
   ) => Promise<Report>;
   visit: Visit;
 }) {
@@ -883,40 +893,49 @@ export function ScoutingRoom({
       )?.agent ?? "",
     player: player ?? "",
   };
-  const [q, set] = useState({ ...preset, team: ids[0] }),
-    [other, opp] = useState({
-      ...defaults,
-      n: Math.min(sampleSize(initial, ids[1]), 10),
-      team: ids[1],
-    });
+  const [q, set] = useState(memory?.prior?.q ?? { ...preset, team: ids[0] }),
+    [other, opp] = useState(
+      memory?.prior?.other ?? {
+        ...defaults,
+        n: Math.min(sampleSize(initial, ids[1]), 10),
+        team: ids[1],
+      },
+    );
   const [r, save] = useState<Report>(),
     [last, keep] = useState<[Filter, Filter]>(),
     [tab, choose] = useState(
-      route === "reports"
-        ? 6
-        : route === "agents"
-          ? 5
-          : route === "player"
-            ? 3
-            : route === "tactical/utility-analysis"
-              ? 1
-              : 0,
+      memory?.prior?.tab ??
+        (route === "reports"
+          ? 6
+          : route === "agents"
+            ? 5
+            : route === "player"
+              ? 3
+              : route === "tactical/utility-analysis"
+                ? 1
+                : 0),
     ),
-    [page, move] = useState(0);
-  const [message, tell] = useState(""),
-    busy = message === "Reading device evidence…";
-  async function run(n: number, next = tab) {
-    if (busy) return;
-    tell("Reading device evidence…");
-    try {
-      save(await load(q, other, n, next === 6));
-      move(n);
-      keep([q, other]);
-      tell("");
-    } catch {
-      tell("Unable to read this scope. Reduce the sample or renew access.");
-    }
+    [page, move] = useState(memory?.prior?.page ?? 0);
+  const action = useAction(JSON.stringify([q, other]));
+  const busy = action.busy;
+  function run(n: number, next = tab) {
+    action.start("Reading device evidence…", async (signal) => {
+      const data = await load(q, other, n, next === 6, signal);
+      return () => {
+        save(data);
+        move(n);
+        keep([q, other]);
+        memory?.remember({ q, other, page: n, tab: next });
+      };
+    });
   }
+  useEffect(() => {
+    if (memory?.prior) run(page);
+  }, []);
+  useEffect(() => {
+    if (r && last?.[0] === q && last?.[1] === other)
+      memory?.remember({ q, other, page, tab });
+  }, [tab]);
   const stale = last?.[0] !== q || last?.[1] !== other;
   const name = (id: string) => r?.scopes.find((t) => t.id === id)?.name;
   const pages = tab === 1 ? r?.abilityCount : tab === 2 ? r?.patternCount : 0;
@@ -956,12 +975,12 @@ export function ScoutingRoom({
       >
         Analyze opened series
       </button>
-      <p role="status">
-        {message ||
-          (r && stale
-            ? "Apply the changed samples to compare two different teams."
-            : "")}
-      </p>
+      {action.status ??
+        (r && stale && (
+          <p role="status">
+            Apply the changed samples to compare two different teams.
+          </p>
+        ))}
       {r && !stale && (
         <>
           <div className="record">

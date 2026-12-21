@@ -61,7 +61,7 @@ def projection(report, ids, paper):
             ("Fallback", s["contingency"]),
             ("Risk", s["risk"]),
             ("Limits", s["limitation"]),
-            ("Source", s["source"] + " / " + s["pin"][:12]),
+            ("Source", s["source"].replace("Match Room", "EchoCore") + " / " + s["pin"][:12]),
         ]
         if example:
             rows[:0] = [
@@ -135,9 +135,9 @@ def html(view):
         blocks.append(
             f"<section><h2>{escape(b['title'])}</h2>{chart}<table><thead><tr><th>Review</th><th>Coaching notes</th></tr></thead><tbody>{rows}</tbody></table></section>"
         )
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>{view["title"]}</title>
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>EchoCore / {view["title"]}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>@page{{size:{view["paper"]};margin:18mm;@top-left{{content:"Match Room / Coach preparation"}}@bottom-right{{content:counter(page)}}}}
+    <style>@page{{size:{view["paper"]};margin:18mm;@top-left{{content:"EchoCore / Coach preparation"}}@bottom-right{{content:counter(page)}}}}
     body{{color:#111;background:#fff;max-width:47rem;margin:auto;padding:1rem;font:11pt/1.45 sans-serif;overflow-wrap:anywhere}}
     h1,h2{{break-after:avoid}}table{{width:100%;border-collapse:collapse}} th,td{{border-bottom:1px solid #555;text-align:left;padding:.4rem;vertical-align:top}}
     thead{{display:table-header-group}}section,tr{{break-inside:avoid}}@media print{{body{{padding:0}}}}</style>
@@ -257,7 +257,7 @@ def download(receipt: UUID, owner: Owner):
         data,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": 'attachment; filename="coach.pdf"',
+            "Content-Disposition": 'attachment; filename="EchoCore-coach.pdf"',
             "Cache-Control": "private, no-store",
             "Referrer-Policy": "no-referrer",
         },

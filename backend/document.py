@@ -109,7 +109,7 @@ def pdf(view):
         kids.append(f"{pid} 0 R")
         refs = []
         drawing = [
-            f"/Artifact BMC BT /F 9 Tf 46 {height - 33} Td (MATCH ROOM   /   COACH PREPARATION) Tj ET 46 {height - 40} {width - 92} 1 re f EMC"
+            f"/Artifact BMC BT /F 9 Tf 46 {height - 33} Td (EchoCore   /   COACH PREPARATION) Tj ET 46 {height - 40} {width - 92} 1 re f EMC"
         ]
         for tag, cmd in commands:
             if not tag:
@@ -132,7 +132,7 @@ def pdf(view):
         "<< /Type /Catalog /Pages 2 0 R /Lang (en) /MarkInfo << /Marked true >> /StructTreeRoot 3 0 R /ViewerPreferences << /DisplayDocTitle true >> >>",
         f"<< /Type /Pages /Count {len(kids)} /Kids [{' '.join(kids)}] >>",
         f"<< /Type /StructTreeRoot /K [{' '.join(elements)}] /ParentTree << /Nums [{' '.join(parents)}] >> >>",
-        "<< /Title (Match Room - Coach preparation) >>",
+        "<< /Title (EchoCore - Coach preparation) >>",
     ]
     out = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n")
     offsets = []

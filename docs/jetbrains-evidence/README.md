@@ -1,5 +1,9 @@
 # JetBrains development record
 
+## EC-01 · December 20, 2026
+
+[PyCharm editor capture](screenshots/EC-01-PyCharm.png) shows the deployment inventory test and the same-size PNG substitution test in [test_echocore_design.py](../../tests/test_echocore_design.py). The capture is limited to the editor and gutter. The IDE file inspection returned no reported problems. The [handoff](../echocore/3.2/HANDOFF-EC-01-001.md) records the separate command-line test outcomes. Keep the capture local and outside Git, deployments and source recovery.
+
 ## 4H · December 13, 2026
 
 PyCharm's project module lookup identified the Valorant Python module. IDE inspections of the recovery checker, health evaluator, validator and tests are recorded in [the sanitized response](4H.json). Only diagnostic locations, severity and descriptions are retained. Run Code → Inspect Code on the files in that report, using the project profile. The inferred mixed value types in the verdict dictionary made the in-place boolean operator ambiguous. An explicit boolean expression now combines package completion with the scope verdict. The CLI result no longer shadows the local report. Four IDE findings in health.py dropped to two weak optional-value warnings. Independent CLI tests cover failure, stale history and successful retests. See BM-4H-001. No performance effect claimed.

@@ -1,0 +1,40 @@
+# EchoCore | Revision 3 change report
+
+**19 December 2026 · Planning and specification only**
+
+The controlling document is the repository's UIUX plan.md. Both plan copies in this bundle match its delivered bytes. The original project remains at its historical Phase 8 decision. The review used the local f3bf2ed9ec70 source plus the supplied untracked plan and engineering directory. The owner request supersedes conflicting visual and presentation rules. No operational authorization was inferred from a source document.
+
+## Changes visible in the proposed product
+
+- Compose a complete selection, analysis and coaching journey before building components. Apply glass to floating and navigation surfaces with a measured opaque fallback. Keep charts legible, motion continuous and optional, and full keyboard access without a custom shortcut vocabulary.
+- Retain exactly Administrator and Participant. Participant has the full product feature set. Administrator maintains the isolated management plane. Retire old role options without upgrading old credentials or widening data rights.
+- Migrate the initial picker to implicit Latest Actual. Offer explicit Latest Complete in advanced filters. Preserve the real participants of each independent match. Cold links recover safely. Authorised existing scenarios are read-only compatibility material only.
+- Use a single full-width phased rail with sparse importance-ranked markers. Link one trade drawer to the original death. Restore independent publisher highlights, comparison examples, linked analysis destinations, contextual chart inspection and exact return.
+- Separate single-match findings, recurrent events, eligible priorities and unranked observations. A single match supports a useful manual brief. The fixed weights and global ordering remain unchanged. Restore the precise first-five rule, user removals and version-bound projection.
+- Keep the one-edit experiment, current evidence limits and no timelines in What-If. Suppress debug text, API details, confidence intervals, effective sample counts and exclusions even inside settings or accessible equivalents. Preserve meaningful actions and measured values.
+
+## Engineering decisions
+
+1. Thirteen proposed business operations and one compatible job-detail representation share the existing service. The matrix covers current handler names, adapter needs, locations, failures, tests and reversal. A new shape never changes the default legacy response.
+2. Separate cohort relationship, sample policy, map definition, revision and played instance. Use half-open UTC instants with calendar-safe legacy conversion and version-bound membership pages. A larger requested count confers no additional workload budget.
+3. Keep one encrypted replay, an authorized compact working set and a bounded in-memory evidence index. Recover one frame atomically. Finalize from all contributions. No averaging or local top-list shortcut. Revocation fences late results and removes dependent content.
+4. Keep five assigned weights, gate missing values and intervals explicitly, distinguish old first death from new per-life recurrence and keep paired timing separate from legacy exercises. The server and private device contracts have independent transport boundaries.
+5. Phase 0 verifies owner-controlled routing. Five gated stages retain the twelve original milestone identities. Effort estimates are planning assumptions. No remote writes, deployment or environment change occurred. Local refs inspected did not establish that celeste-eureka was available. Verify the existing remote branch during Phase 0.
+
+## Source reconciliation and limits
+
+All 257 nonempty Spark paragraph/drawing positions were indexed. The eight drawings guide relative layout only. Adopt the mode switch, right-panel hierarchy, heatmap ramp, trend points, economy chart, settings grouping, assigned weights and compact priority order. Ignore example probabilities, mock outcomes and unsupported purchase categories. The final single-edit and accuracy rules replace earlier blanket hiding or relaxed accuracy. The brief's later permission and UI instructions govern older examples. Keep lasting consent distinct from source retention. Keep unsupported HUD diagnostics out of all product surfaces.
+
+The standalone earlier reconstruction plan named by brief A was not present in the supplied inputs. The matching Downloads plan is Revision 2. The trace resolves all described earlier deltas against Revision 2 and Spark. Unseen historical wording cannot be independently certified. No additional source permissions, permanent GRID access, historical external AI, unlimited spend, recruiting or predictive release follow from this revision. Actual geometry registration, video offsets, independent human evaluation, authorized historical parity, workload budgets, migration rehearsal, owner-triggered deployment and account-free release access still require their own evidence.
+
+## Review inputs
+
+The digests below identify planning sources only. Original media, private settings and historical datasets are absent from this bundle.
+
+| Source | SHA-256 |
+|---|---|
+| Revision 2 | ca60e8cff20ad3c40ff6edb3acfa344244d282a54d83baa7d62477e8fcd2bc40 |
+| Brief A · reconciliation | 57a36b7f9c25fbb9b973474641007303800f003c888940047c3f8f0b35613219 |
+| Brief B · residency | 36f878d2edeabb3427ab112893ee049d8d4996ea5139d0d6561e62c1e3b42940 |
+| Brief C · compatibility | 01b138b4bdecd8d23165c882f21aa1513eccf39a087c38e6e4abe81e9824fe7b |
+| Spark (6) | da2c361d317a988b8b7e6f3986fbf234ec34c782fa92ed4d62ec643d32ab5dfc |

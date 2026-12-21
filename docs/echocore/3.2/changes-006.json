@@ -1,0 +1,98 @@
+{
+  ".vercelignore": {
+    "current": "523460e58b6af4bc89418833bc73ec248fb8ffaecceb6c542c52a17f4ba818f5",
+    "prior": "a6ca02b0f2c6d6b85fa983a30095c6afd4bbf29bf66fca4a7e647f4c427d2732"
+  },
+  "analytics/replay.py": {
+    "current": "b368910bf445cdb25fd6ae8506478b809631ca44bed12dc66879ea1048ec8ed1",
+    "prior": "fbe4d3b8021a04d4e8d886e4682697a7eec6b008fe04c225e5eea4d89305e313"
+  },
+  "backend/observations.py": {
+    "current": "30cfea9af4a45cf447387ae94a1fc5692818d10e46fde7799d92c61d937e380e",
+    "prior": "de98fe5fbff541273b65bcedeacb4ea440ccd14b9824c33a232d4be1430816ea"
+  },
+  "benchmarks/integration.py": {
+    "current": "78006ac35dec69e5194ea80992883098935361663eb882c98468c9e51338ae01",
+    "prior": "20a8f79bf308374ea7f82a4856db5666b83e66851d66a50953a01c3f9d2a0c21"
+  },
+  "frontend/e2e/evidence32.spec.ts": {
+    "current": "422024320a611846f560e6b3eb4ac44e24b1648391106f56e1c17e3b2b0c5ffc",
+    "prior": "1a3b0d1a5b3724e72c0d704a48bb405f7733ec1af363d8d4b1ee503959a41f4b"
+  },
+  "frontend/e2e/integration.spec.ts": {
+    "current": "05b52b53d4f836fa6c18b74a8385ae35da0124dc54d4b68ff245a66d35d99508",
+    "prior": "cbdd05cc9de8b4d3bc465e50f911962a45566df79dc6c39188ab9349734ae28d"
+  },
+  "frontend/src/Death.tsx": {
+    "current": "2cc0f620ded18a7810530251f7fabd621aa1f51a9e102e745afe02877d89ebdf",
+    "prior": "2db27d6ddc139611cb59f36227624c5ca458faba1f7bbfa483eb1b7962d0fa02"
+  },
+  "frontend/src/Device.tsx": {
+    "current": "c3fa33f007ed3df844b4eab0a2d23ef91629335c9f67d4e9ba507033a57d2546",
+    "prior": "d94b0e51f8dce889bf9c4b030765576824ff1aecd45db2867f3bc50fda52d259"
+  },
+  "frontend/src/Explorer.tsx": {
+    "current": "0b2cd6629ffeb9779a20285c7b96487c8b4e285030ff17d60deadf7b18c6c059",
+    "prior": "913f62d5929a850f6736e5e748756358ca30839188f82c60a67bc068e8d2b6b2"
+  },
+  "frontend/src/Quality.tsx": {
+    "current": "44606e0400569e09679b50ad2a24e8e65f894e9944219aed5c20aa9a437069dd",
+    "prior": "76b5723b063ea56c81bb8b38a9ae0f81a83662286f81c20928591192422b4d2d"
+  },
+  "frontend/src/Replay.tsx": {
+    "current": "2c25335a7e9c43cb0cccc99d10762afcb3b2af9c2cc71b4e13be019acf421f7d",
+    "prior": "3e7dbb00ae1772d86af9e94dac4cdf331a8e064cbb85449ac44600c2656550b6"
+  },
+  "frontend/src/ReplayBoard.tsx": {
+    "current": "b344c1386a76ceda38d6e5ec70f12fc1695fbb7fc75f3176245b750688251272",
+    "prior": "986d56d0f763ed6cace367a62687ffcc04ce72552d77381d2cf74fb49de98e4d"
+  },
+  "frontend/src/Video.tsx": {
+    "current": "682ae2e8886d6a300370ab939733bb4192d0406b88c41654442dba3a25de2896",
+    "prior": "35c61c0b6ad0bd8dc4417aeccc5fecd848ca69c05946017eb0a0b58095f45905"
+  },
+  "frontend/src/device-index.ts": {
+    "current": "3d54dcf7c827b65e9beb67a958a1b9f51bb82a466c5e28a84dc9531f0e78194a",
+    "prior": "089dc5ef95715ccf07361e670fb9060df2520d5a4cac6a9a87bef9422103faa0"
+  },
+  "frontend/src/device-worker.ts": {
+    "current": "c8ebe61bf2d8666b0bf54d08fc25562561860665774825db441310a40b1af588",
+    "prior": "f37a3384912727c156cf185933a58e2e03131721a361287a408991df08609787"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "current": "ab3ff89cf5cb0e169aa0094be4313cafd46bd0837582bc3a8044c76f542a84c9",
+    "prior": "0bfc751046c4f06c52efb95534c5e3795aabab5532bd0942ff4ac4cab49a6df8"
+  },
+  "frontend/src/echocore/navigation/Evidence.tsx": {
+    "current": "fd167387c3c46d69685ed206e6615e419d699572e7006e6d2bebe8963108496f",
+    "prior": "2e68179eea48c42f4d07dd41801d34bbd949c3a5775ffe9401d29bee30468cfc"
+  },
+  "frontend/src/echocore/selection/Context.tsx": {
+    "current": "09d7cc31c8c009486522e9eeca9185e0ac910a7712916500cc7ff1ef07882fbb",
+    "prior": "6d32a92370e7c4254d59cafd6dcf503d8235a2997098895c9d55215f46da4c5b"
+  },
+  "frontend/src/echocore/state/replay.tsx": {
+    "current": "1da51f01750f5ec974e6f0cb526040f615f199307f318875dc7b52dfaa0f542f",
+    "prior": "f805a6ab47c2a4470f225a333538083a7881ede1cf81679ec1f2324c03b6288b"
+  },
+  "frontend/src/echocore/workspace/Views.tsx": {
+    "current": "79d64539b5707b5c9c596da5cf56682c18d16e08fa2dfc3a52a5c0657c5fa150",
+    "prior": "bdecdef50aaeb79aa91e9ee38539dad819f860cc8da97a90d4e965caae0b05b8"
+  },
+  "frontend/src/moments.ts": {
+    "current": "f317f3fc7af9685bb7d0ccf06511eb586a410bc9c46cca72630370cc46678bb6",
+    "prior": "eddf800fdbadf554429f031970f402b175ee73dd8b63cc9fbe62c636f457dab5"
+  },
+  "frontend/src/replay.css": {
+    "current": "cccb5f193c4f2d2ce82c55ed4eccaf840dd9a54deaf7a859f24b0695e7ed6eaf",
+    "prior": "5e32b528743f9d2c3178a2852d746af8c3ed567decc85d6b0880d3d5ebd40115"
+  },
+  "scripts/package.py": {
+    "current": "7b11b940c9566390871613135f0a5eeea3cd9f8008979d08810c15c62ca2c3b4",
+    "prior": "a5a85d4093d1457c5c3577b3ddc6823904d302524a0cd498f7295b2f3c3b90cf"
+  },
+  "tests/test_replay.py": {
+    "current": "bed621f23470f456145f16de76e95aff610478b8fb896338eba4dc92d1c6e364",
+    "prior": "61181a00fc35fa61fbf4bd63ffa375c8ea4898206395d4a2f393068f7ad60a07"
+  }
+}

@@ -220,12 +220,41 @@ def observations(match_id: str, owner: Owner, q: Annotated[Window, Query()]):
 
 
 class Replay(Selection):
+    timeline: bool = False
+    spatial: bool = False
     mapId: str
     roundId: int = Field(ge=1, le=1000)
     limit: int = Field(100, ge=1, le=100)
     cursor: str | None = None
     start: int = Field(0, ge=0, le=2**31 - 1)
     eventId: str | None = None
+
+
+# Use the same ordered partition and scoped cursor for the lightweight rail.
+TIMELINE_FIELDS = frozenset(
+    [
+        "eventId",
+        "tickNs",
+        "time",
+        "ordinal",
+        "sequence",
+        "session",
+        "type",
+        "role",
+        "action",
+        "order",
+        "break",
+        "paused",
+        "elapsedMs",
+    ]
+)
+
+
+def projection(active, q, report):
+    from analytics import replay
+
+    binding = (str(q.scopeId), q.module, q.team, report["maskDigest"])
+    return replay.project_round(active, q.mapId, str(q.roundId), binding)
 
 
 def replay_page(result, data, q, key):
@@ -249,6 +278,33 @@ def replay_page(result, data, q, key):
     result.update(start=start, total=len(events), bounds=data["bounds"], hasFacts=data["hasFacts"])
     available = MAX_PAGE - len(orjson.dumps(result)) - 256
     for row in events[start : start + q.limit]:
+        if getattr(q, "timeline", False):
+            row = {
+                **{k: v for k, v in row.items() if k in TIMELINE_FIELDS},
+                **(
+                    {
+                        "samples": {
+                            pid: {
+                                k: v
+                                for k, v in lane.items()
+                                if k in ("position", "alive", "currentHealth", "possession", "side")
+                                and v
+                                and (k == "side" or v[2] == "Exact")
+                            }
+                            for pid, lane in row["lanes"].items()
+                        },
+                        "lifeSupport": row["lifeSupport"],
+                        "objectiveConflict": row["objectiveConflict"],
+                    }
+                    if getattr(q, "spatial", False)
+                    else {}
+                ),
+                "positions": [
+                    pid
+                    for pid, lane in row["lanes"].items()
+                    if lane.get("position") and lane["position"][2] == "Exact"
+                ],
+            }
         available -= len(orjson.dumps(row)) + 1
         if available < 0:
             break
@@ -298,8 +354,8 @@ def replay_windows(match_id: str, owner: Owner, q: Annotated[Replay, Query()]):
         active = replay.load(idx, owner, match_id, report["sourceVersions"][1])
         result["reason"] = "Missing or conflicting replay partition. Refresh Advanced Analysis."
         n = str(q.roundId)
-        if active and (rows := active[0].get(q.mapId, {}).get(n)):
-            data = replay.build(rows, active[1].get(q.mapId, {}).get(n), framing=True)
+        if active and active[0].get(q.mapId, {}).get(n):
+            data = projection(active, q, report)
             people = replay.roster(idx, match_id, q.mapId)
             result.update(
                 state="Partial",
@@ -312,7 +368,7 @@ def replay_windows(match_id: str, owner: Owner, q: Annotated[Replay, Query()]):
                     "replay",
                     str(owner),
                     match_id,
-                    q.model_dump(mode="json", exclude={"cursor", "start", "eventId"}),
+                    q.model_dump(mode="json", exclude={"cursor", "start", "eventId", "timeline", "spatial"}),
                     report["maskDigest"],
                     replay.VERSION,
                     active[2],
@@ -347,10 +403,10 @@ def moment_data(q, owner):
     idx = directory()
     active = replay.load(idx, owner, q.matchId, report["sourceVersions"][1])
     number = str(q.roundId)
-    if not active or not (rows := active[0].get(q.mapId, {}).get(number)):
+    if not active or not active[0].get(q.mapId, {}).get(number):
         raise HTTPException(404)
     return (
-        replay.build(rows, active[1].get(q.mapId, {}).get(number))["events"],
+        projection(active, q, report)["events"],
         replay.roster(idx, q.matchId, q.mapId),
         report,
     )
@@ -374,6 +430,7 @@ def moment(rows, event_id, seconds):
             a["session"] == b["session"]
             and not (a["paused"] or b["paused"] or b["break"])
             and "Conflicting" not in (a["order"], b["order"])
+            and 0 <= int(b["tickNs"]) - int(a["tickNs"]) <= 3_000_000_000
             and max(abs(diff(a)), abs(diff(b))) <= seconds * 1000
         )
 

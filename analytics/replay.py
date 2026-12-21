@@ -60,9 +60,27 @@ def load(idx, owner, match, source):
             return None
         valid = bool(actions) and not INVALID.intersection(actions["meta"]["anomalies"])
         value = native["data"], actions["data"] if valid else {}, fingerprint
-        if sum(len(orjson.dumps(rows)) for groups in value[:2] for rows in groups.values()) <= LIMIT:
-            _cache.update(key=key, value=value, expires=monotonic() + 60)
+        size = sum(len(orjson.dumps(rows)) for groups in value[:2] for rows in groups.values())
+        if size <= LIMIT:
+            _cache.update(key=key, value=value, expires=monotonic() + 60, size=size)
         return value
+
+
+def project_round(active, map_id, number, binding):
+    """Reuse one ordered projection only after load has rechecked the content and owner."""
+    with _lock:
+        key = (map_id, number, binding, VERSION)
+        current = _cache.get("value") is active and monotonic() < _cache["expires"]
+        if current and _cache.get("projection_key") == key:
+            return _cache["projection"]
+        if current:
+            _cache.pop("projection", None)
+            _cache.pop("projection_key", None)
+        rows = active[0][map_id][number]
+        data = build(rows, active[1].get(map_id, {}).get(number), framing=True)
+        if current and _cache["size"] + len(orjson.dumps(data)) <= LIMIT:
+            _cache.update(projection_key=key, projection=data)
+        return data
 
 
 def measured(pair, at, rows):
@@ -149,6 +167,7 @@ def build(rows, actions, *, framing=False):
         lanes = {}
         for pid, lane in state.items():
             fields = {name: measured(lane.get(name), at, rows) for name in FIELDS}
+            fields["loadoutValue"] = measured(lane.get("loadoutValue"), at, rows)
             fields["possession"] = marker(lane, at, rows)
             position = fields["position"]
             if position and position[2] == "Exact":

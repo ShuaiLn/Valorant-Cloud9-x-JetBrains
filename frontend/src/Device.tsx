@@ -1,3 +1,8 @@
+import {
+  sameRun,
+  type Stamp,
+  type Command,
+} from "./echocore/services/transport";
 import { useEffect, useState, useRef } from "react";
 import { useMemo, useLayoutEffect } from "react";
 import {
@@ -13,6 +18,7 @@ import {
   type Game,
 } from "./device-scope";
 import type { Scope } from "./Explorer";
+import { useEvidence } from "./echocore/navigation/Evidence";
 import { Heatmap, catalog } from "./Heatmap";
 import type { Link } from "./Death";
 import { get } from "./api";
@@ -24,11 +30,29 @@ import { ScoutingRoom } from "./ScoutingRoom";
 
 type Grant = {
   enabled: boolean;
+  revision: string;
+  material: string | null;
+  cutoff: number;
   until: number;
   cacheUntil: number;
   namespace: string;
   audience: string;
 };
+export function validGrant(g: Grant, now = Date.now() / 1000) {
+  return (
+    g.enabled === true &&
+    ["evaluation", "project"].includes(g.audience) &&
+    g.revision === "af2355877299e99b27e247951415e6fb5a40fc82" &&
+    /^[a-f0-9]{64}$/.test(g.namespace) &&
+    !!g.material &&
+    /^[a-f0-9]{64}$/.test(g.material) &&
+    g.until > now &&
+    g.until <= now + 301 &&
+    g.until <= g.cacheUntil &&
+    g.cacheUntil <= g.cutoff &&
+    g.cutoff <= 1801695600
+  );
+}
 type Summary = {
   sid: string;
   version: string;
@@ -48,8 +72,6 @@ type Open = {
   reused: boolean;
 };
 const reasons: Record<string, string> = {
-  visitor:
-    "This code has no GRID access. An authorized judge or project participant code is required.",
   expired:
     "Authorization expired or disabled. Close this workspace and check access.",
   integrity:
@@ -69,53 +91,125 @@ class Client {
     type: "module",
   });
   private next = 0;
+  private generation = 0;
+  private revision = "";
+  private membership = "";
+  private scopeRevision: string | null = null;
+  private closed = false;
   private pending = new Map<
     number,
-    { yes: (v: any) => void; no: (e: Error) => void }
+    {
+      stamp: Stamp;
+      cmd: Command;
+      yes: (v: any) => void;
+      no: (e: Error) => void;
+    }
   >();
   constructor(progress: (p: number) => void) {
     this.worker.onmessage = (e) => {
-      const { id, error, data, pct, cacheDeadline } = e.data;
-      if (Number.isFinite(cacheDeadline))
-        this.cacheDeadline = Math.min(this.cacheDeadline, cacheDeadline);
+      const { id, error, data, pct, cacheDeadline, stamp, until } = e.data;
+      const item = this.pending.get(id);
+      if (!item) return;
+      if (
+        !sameRun(item.stamp, stamp) ||
+        item.stamp.generation !== this.generation
+      ) {
+        this.pending.delete(id);
+        item.no(Error("cancelled"));
+        return;
+      }
       if (pct !== undefined) {
         progress(pct);
         return;
       }
-      const item = this.pending.get(id);
       this.pending.delete(id);
-      if (error) item?.no(Error(error));
-      else item?.yes(data);
+      if (error) return item.no(Error(error));
+      if (Number.isFinite(cacheDeadline))
+        this.cacheDeadline = Math.min(this.cacheDeadline, cacheDeadline);
+      if (
+        item.cmd !== "clear" &&
+        (!Number.isFinite(until) ||
+          Date.now() >= 1000 * Math.min(this.cacheDeadline, until))
+      )
+        return item.no(Error("expired"));
+      item.yes(data);
     };
     this.worker.onerror = (e) => {
       e.preventDefault();
       this.close();
     };
   }
+  private abort(id: number) {
+    const item = this.pending.get(id);
+    if (!item) return;
+    this.pending.delete(id);
+    this.worker.postMessage({
+      cmd: "cancelRun",
+      stamp: item.stamp,
+      payload: { targetRun: item.stamp.runId },
+    });
+    item.no(Error("cancelled"));
+  }
   cancel() {
-    this.worker.postMessage({ cmd: "cancel" });
+    for (const [id, item] of this.pending)
+      if (["open", "connect", "directory", "renew"].includes(item.cmd))
+        this.abort(id);
+  }
+  invalidate() {
+    for (const id of this.pending.keys()) this.abort(id);
+    this.membership = "";
+    this.scopeRevision = null;
+    this.generation++;
+    this.worker.postMessage({
+      cmd: "invalidate",
+      generation: this.generation,
+      payload: { reason: "stale" },
+    });
   }
   close() {
+    this.closed = true;
     this.worker.terminate();
     for (const p of this.pending.values()) p.no(Error("cancelled"));
     this.pending.clear();
   }
-  call<T>(cmd: string, value: unknown, signal?: AbortSignal) {
-    const id = ++this.next;
-    return new Promise<T>((yes, no) => {
-      if (signal?.aborted) {
-        no(Error("cancelled"));
-        return;
+  call<T>(cmd: Command, value: unknown, signal?: AbortSignal) {
+    if (this.closed || signal?.aborted)
+      return Promise.reject<T>(Error("cancelled"));
+    if (cmd === "connect" || cmd === "clear")
+      this.revision = (value as Grant).revision;
+    if (cmd === "scope") {
+      const next = JSON.stringify(value);
+      if (next !== this.membership) {
+        this.generation++;
+        this.membership = next;
+        this.scopeRevision = crypto.randomUUID();
       }
-      this.pending.set(id, { yes, no });
-      signal?.addEventListener(
-        "abort",
-        () => {
-          if (this.pending.delete(id)) no(Error("cancelled"));
+    }
+    const id = ++this.next;
+    const stamp: Stamp = {
+      origin: "device",
+      runId: crypto.randomUUID(),
+      generation: this.generation,
+      policyRevision: this.revision,
+      scopeRevision: this.scopeRevision,
+    };
+    return new Promise<T>((yes, no) => {
+      const abort = () => this.abort(id);
+      const detach = () => signal?.removeEventListener("abort", abort);
+      this.pending.set(id, {
+        cmd,
+        stamp,
+        yes: (v) => {
+          detach();
+          yes(v);
         },
-        { once: true },
-      );
-      this.worker.postMessage({ cmd, value, id });
+        no: (e) => {
+          detach();
+          no(e);
+        },
+      });
+      signal?.addEventListener("abort", abort, { once: true });
+      this.worker.postMessage({ cmd, value, id, stamp });
     });
   }
   read: ReplayRead = <T,>(path: string, signal: AbortSignal) =>
@@ -126,9 +220,15 @@ export function useDevice(
   scope: Scope | undefined,
   presets: Record<string, string[]> | undefined,
   route: string,
+  activeMatch?: string,
 ) {
-  const [active, show] = useState(false),
-    [confirmed, allow] = useState(false),
+  const approved = useRef<Grant | null>(null);
+  const withdrawal = useRef<BroadcastChannel | null>(null);
+  const [reference, pause] = useState<Link>();
+  const [renewed, renew] = useState(false);
+  const [eligible, enable] = useState(false),
+    [prompt, ask] = useState(false);
+  const [confirmed, allow] = useState(false),
     [list, setList] = useState<Directory>(),
     [query, commit] = useState<Query>(),
     [result, save] = useState<Open>(),
@@ -146,6 +246,11 @@ export function useDevice(
     running = useRef(false),
     cancelled = useRef(false);
   const reset = () => {
+    approved.current = null;
+    pause(undefined);
+    renew(false);
+    ask(false);
+    cancelled.current = true;
     client.current?.close();
     client.current = null;
     expires.current = 0;
@@ -171,10 +276,16 @@ export function useDevice(
     let mounted = true;
     get<Grant>("/device/access")
       .then((g) => {
-        if (mounted)
-          status(g.enabled ? "Consent required" : "Permission restricted");
+        if (!mounted) return;
+        const allowed = validGrant(g);
+        enable(allowed);
+        ask(allowed);
+        if (allowed) approved.current = { ...g, material: null };
+        status(allowed ? "Consent required" : "Permission restricted");
       })
-      .catch(() => {});
+      .catch(() => {
+        if (mounted) status("Access unavailable");
+      });
     const check = () => {
       if (
         expires.current &&
@@ -184,12 +295,33 @@ export function useDevice(
       ) {
         reset();
         status("Authorization expired");
+      } else if (
+        expires.current &&
+        !document.hidden &&
+        !running.current &&
+        client.current &&
+        expires.current * 1000 - Date.now() <= 30000 &&
+        approved.current &&
+        approved.current.cutoff > expires.current
+      ) {
+        void command("renew");
       }
     };
+    const bus =
+      typeof BroadcastChannel === "undefined"
+        ? null
+        : new BroadcastChannel("echocore-device");
+    withdrawal.current = bus;
+    if (bus)
+      bus.onmessage = () => {
+        if (approved.current) stop();
+      };
     const timer = setInterval(check, 1000);
     window.addEventListener("pagehide", stop);
     document.addEventListener("visibilitychange", check);
     return () => {
+      bus?.close();
+      withdrawal.current = null;
       mounted = false;
       clearInterval(timer);
       window.removeEventListener("pagehide", stop);
@@ -224,7 +356,7 @@ export function useDevice(
     );
     if (
       route === "match/match-replay" &&
-      target.index != null &&
+      target.round != null &&
       !module.some((a) => a.sid === target.sid && a.mapId === target.mapId)
     )
       return [
@@ -255,13 +387,16 @@ export function useDevice(
         target.sid === sid && target.mapId === map.mapId && n === target.round,
     ) ?? map?.rounds[0];
   const apply = (q?: Query) => {
+    if (route === "lab" && reference) return;
+    if (list) client.current?.invalidate();
+    pause(undefined);
     cached.current = new Set(reports.keys());
     if (list?.cached) cached.current.add(list.cached);
     commit(q);
     bound((q?.n ?? 0) * 2);
     focus({});
     tell("");
-    if (q?.role)
+    if (q?.role || Object.values(q?.cohorts ?? {}).some((c) => c.filters.role))
       void catalog()
         .then((c) => setRoles(c.roles))
         .catch(() =>
@@ -269,24 +404,51 @@ export function useDevice(
         );
   };
   const pick = (value: Partial<Link>) => {
+    if (
+      route === "lab" &&
+      reference &&
+      (value.sid !== reference.sid ||
+        value.mapId !== reference.mapId ||
+        value.round !== reference.round)
+    )
+      return;
+    pause(undefined);
     focus(value);
     tell("");
   };
-  const visit = (link: Link) => {
-    pick(link);
-    location.hash = "match/match-replay";
-  };
+  const evidence = useEvidence(
+    route,
+    JSON.stringify([scope?.id, query]),
+    client.current,
+    samples,
+    reports,
+    target,
+    pick,
+    reference,
+    pause,
+    activeMatch,
+  );
+  const visit = evidence.visit;
   const fullReplay = route.startsWith("match/") || route === "economy";
   const command = async (
-    cmd: "connect" | "clear" | "open" | "batch" | "search",
+    cmd: "connect" | "renew" | "clear" | "open" | "batch" | "search",
     file?: File,
+    destination?: Partial<Link>,
   ) => {
-    if (running.current || (!confirmed && cmd !== "clear")) return;
+    if (
+      route === "lab" &&
+      reference &&
+      ["open", "search", "batch"].includes(cmd)
+    )
+      return;
+    if (running.current || (!approved.current && cmd !== "clear")) return;
     running.current = true;
     cancelled.current = false;
-    working(cmd);
-    setPercent(0);
-    tell("");
+    if (cmd !== "renew") {
+      working(cmd);
+      setPercent(0);
+      tell("");
+    } else renew(false);
     let current: Client | undefined;
     try {
       if (
@@ -303,14 +465,23 @@ export function useDevice(
       const grant = await get<Grant>("/device/access");
       if (client.current !== current) return;
       if (cmd === "clear") {
+        withdrawal.current?.postMessage("withdraw");
         await current.call("clear", grant);
         reset();
         status(grant.enabled ? "Consent required" : "Permission restricted");
         tell("Device cache deleted for this access code.");
         return;
       }
-      if (grant.audience === "visitor") throw Error("visitor");
-      if (!grant.enabled) throw Error("expired");
+      const consent = approved.current;
+      if (
+        !consent ||
+        !validGrant(grant) ||
+        grant.namespace !== consent.namespace ||
+        grant.revision !== consent.revision ||
+        grant.audience !== consent.audience ||
+        grant.cutoff !== consent.cutoff
+      )
+        throw Error("expired");
       expires.current = Math.min(grant.until, grant.cacheUntil);
       if (cancelled.current) throw Error("cancelled");
       if (cmd === "connect") {
@@ -331,6 +502,10 @@ export function useDevice(
         return;
       }
       await current.call("renew", grant);
+      if (cmd === "renew") {
+        if (client.current === current) renew(true);
+        return;
+      }
       const data = new Map(reports);
       let next = assignments,
         used = 0,
@@ -338,7 +513,7 @@ export function useDevice(
       while (!cancelled.current) {
         const id =
           cmd === "open"
-            ? sid
+            ? (destination?.sid ?? sid)
             : nextInput(next, data, list?.cached, cmd === "search");
         if (!id) break;
         if (used++ >= 10) {
@@ -350,7 +525,7 @@ export function useDevice(
         if (current !== client.current) return;
         working(id);
         setPercent(0);
-        save(undefined);
+        if (!destination) save(undefined);
         await current.call("scope", next);
         if (cancelled.current) throw Error("cancelled");
         const opened = await current.call<Open>("open", {
@@ -359,6 +534,13 @@ export function useDevice(
           compact: cmd === "open" && !fullReplay,
         });
         if (current !== client.current) return;
+        if (cancelled.current) throw Error("cancelled");
+        if (opened.index.sid !== id) throw Error("invalid");
+        if (destination) {
+          if (!opened.index.maps.some((m) => m.mapId === destination.mapId))
+            throw Error("invalid");
+          pick(destination);
+        }
         data.set(id, opened.index.maps);
         record(new Map(data));
         if (!opened.compact)
@@ -378,7 +560,7 @@ export function useDevice(
     } catch (e) {
       if (current && client.current !== current) return;
       const code = e instanceof Error ? e.message : "";
-      if (["visitor", "expired", "401", "rights"].includes(code)) {
+      if (cmd === "renew" || ["expired", "401", "rights"].includes(code)) {
         reset();
         status("Permission restricted");
       }
@@ -414,8 +596,8 @@ export function useDevice(
   useLayoutEffect(() => {
     if (!list || busy || !client.current) return;
     const c = client.current;
-    void c.call("scope", assignments).catch(() => {
-      if (c === client.current) stop();
+    void c.call("scope", assignments).catch((e) => {
+      if (e.message !== "cancelled" && c === client.current) stop();
     });
     if (notice) return;
     if (assignments.some((a) => a.pending)) void command("search");
@@ -437,10 +619,49 @@ export function useDevice(
     fullReplay,
   ]);
   return {
-    active,
-    show,
+    eligible,
+    prompt,
     confirmed,
-    allow,
+    reference,
+    renewed,
+    exitRehearsal: () => pause(undefined),
+    rehearse: (link: Link) => {
+      pick(link);
+      pause(link);
+      location.hash = "lab";
+    },
+    decline: () => {
+      ask(false);
+      approved.current = null;
+      status("Consent declined");
+    },
+    review: async () => {
+      if (running.current) return;
+      try {
+        const g = await get<Grant>("/device/access");
+        if (!validGrant(g)) throw Error();
+        enable(true);
+        approved.current = { ...g, material: null };
+        ask(true);
+        tell("");
+      } catch {
+        status("Access unavailable");
+        enable(false);
+      }
+    },
+    accept: () => {
+      if (!approved.current) return;
+      ask(false);
+      allow(true);
+      status("Checking authorization");
+      void command("connect");
+    },
+    withdraw: () => {
+      withdrawal.current?.postMessage("withdraw");
+      reset();
+      status("Consent withdrawn");
+      void command("clear");
+    },
     state,
     list,
     options,
@@ -453,8 +674,14 @@ export function useDevice(
     ids,
     ready,
     apply,
-    pick,
+    pick: (v: Partial<Link>) => {
+      if (route === "lab" && reference) return;
+      if (v.sid !== sid || v.mapId !== map?.mapId || v.round !== round)
+        evidence.memory.position = undefined;
+      pick(v);
+    },
     visit,
+    evidence,
     sid,
     maps,
     map,
@@ -478,103 +705,100 @@ export function useDevice(
   };
 }
 export type Workspace = ReturnType<typeof useDevice>;
-export function DeviceAccess({ d }: { d: Workspace }) {
-  const {
-    active,
-    show,
-    confirmed,
-    allow,
-    list,
-    busy,
-    notice,
-    command,
-    stop,
-    reset,
-  } = d;
+export function DeviceTerms() {
   return (
-    <section className="panel" aria-label="GRID access">
-      <h2>GRID Starter · on device</h2>
+    <>
       <p>
-        {d.state} ·{" "}
-        {list
-          ? list.series.length + " historical series in Team Explorer"
-          : "Device data stays in this browser."}
+        Participants with an evaluation grant can download the original GRID
+        files directly for project evaluation and use the full replay and
+        tactical analysis here. Eligible participants may use them for this
+        project only. No public sharing, redistribution or commercial use. Stop
+        on withdrawal, disqualification, revocation, termination or February 3,
+        2027 at 3 PM Pacific, whichever comes first.
       </p>
-      <button
-        aria-expanded={active}
-        onClick={() => {
-          if (active) stop();
-          show(!active);
-        }}
-      >
-        {active ? "Close device workspace" : "Open device workspace"}
-      </button>
-      {active && (
-        <>
-          <p>
-            Authorized judges can download the original GRID files directly for
-            project evaluation and use the full replay and tactical analysis
-            here. Eligible participants may use them for this project only. No
-            public sharing, redistribution or commercial use. Stop on
-            withdrawal, disqualification, revocation or February 3, 2027 at 3 PM
-            Pacific, whichever comes first.
+      <p>
+        GRID eSports GmbH and Riot Games, Inc. own event files. Other data ©
+        2026 Cloud9 Esports, Inc. All rights reserved.{" "}
+        <a
+          href="https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/af2355877299e99b27e247951415e6fb5a40fc82/LICENSE.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Read the GRID Starter license
+        </a>
+        .
+      </p>
+      <p>
+        Private device only. GitHub receives requests for the pinned directory
+        and selected files. Tactical references use the public Valorant-API
+        catalog and artwork without sending match records. One encrypted series
+        is retained for up to 24 hours of use, with a 96 MiB limit. Switching
+        series replaces the previous index. Up to ten series of compact
+        comparison rows remain in worker memory until close. Five-minute access
+        renews while active. Consent lasts only in this tab until you withdraw
+        it, sign out or reload.
+      </p>
+    </>
+  );
+}
+export function DeviceAccess({ d }: { d: Workspace }) {
+  return (
+    <section className="device-line" aria-label="GRID access">
+      <div>
+        <strong>GRID Starter</strong> · {d.state}
+        {d.list && (
+          <span>
+            {" "}
+            · {d.list.series.length} historical series on this device
+          </span>
+        )}
+        {d.renewed && <p role="status">Device access renewed.</p>}
+        {d.busy && (
+          <p role="status">
+            {d.busy === "renew"
+              ? "Renewing access…"
+              : "Reading verified source · " + d.percent + "%"}
           </p>
-          <p>
-            GRID eSports GmbH and Riot Games, Inc. own event files. Other data ©
-            2026 Cloud9 Esports, Inc. All rights reserved.{" "}
-            <a
-              href="https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/af2355877299e99b27e247951415e6fb5a40fc82/LICENSE.md"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read the GRID Starter license
-            </a>
-            .
-          </p>
-          <p>
-            Private device only. GitHub receives requests for the pinned
-            directory and selected files. Tactical references use the public
-            Valorant-API catalog and artwork without sending match records. One
-            encrypted series is retained for up to 24 hours of use, with a 96
-            MiB limit. Switching series replaces the previous index. Up to ten
-            series of compact comparison rows remain in worker memory until
-            close. This workspace closes after five minutes without renewing
-            access.
-          </p>
-          <label>
-            <input
-              type="checkbox"
-              checked={confirmed}
-              onChange={(e) => {
-                if (!e.target.checked) reset();
-                allow(e.target.checked);
-              }}
-            />{" "}
-            I am an authorized judge or eligible project participant and accept
-            these terms.
-          </label>
-
-          <div className="record">
-            {!list && (
-              <button
-                disabled={!confirmed || !!busy}
-                onClick={() => command("connect")}
-              >
-                Load GRID directory
+        )}
+        {d.notice && <Feedback>{d.notice}</Feedback>}
+      </div>
+      <div className="toggle">
+        {d.confirmed ? (
+          <>
+            {d.list && (
+              <button disabled={!!d.busy} onClick={() => d.command("renew")}>
+                Renew access
               </button>
             )}
-            {busy ? (
-              <button onClick={d.cancel}>Cancel processing</button>
-            ) : (
-              <button onClick={() => command("clear")}>
-                Delete device cache
+            {!d.list && !d.busy && (
+              <button onClick={() => d.command("connect")}>
+                Retry directory
               </button>
             )}
-          </div>
-          {notice && <Feedback>{notice}</Feedback>}
-          {busy && <p role="status">Reading verified source · {d.percent}%</p>}
-        </>
-      )}
+            <button onClick={d.withdraw}>Withdraw consent</button>
+          </>
+        ) : (
+          <button disabled={!!d.busy} onClick={d.review}>
+            {d.eligible ? "Review terms" : "Check access"}
+          </button>
+        )}
+        {d.busy ? (
+          <button onClick={d.cancel}>Cancel processing</button>
+        ) : (
+          <button
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Delete the encrypted GRID cache for this code on this device?",
+                )
+              )
+                void d.command("clear");
+            }}
+          >
+            Delete device cache
+          </button>
+        )}
+      </div>
     </section>
   );
 }
@@ -598,7 +822,7 @@ export function DeviceSummary({ d }: { d: Workspace }) {
       )}
       {query?.teams.map((t) => (
         <div key={t}>
-          {query.modules.map((k) => {
+          {(query.cohorts?.[t]?.modules ?? query.modules).map((k) => {
             const a = d.samples.filter(
               (x) => x.team === sourceId(t) && x.module === k && !x.pending,
             );
@@ -606,7 +830,10 @@ export function DeviceSummary({ d }: { d: Workspace }) {
               <small key={k}>
                 {d.options.find((o) => o.id === t)?.name} · {k} ·{" "}
                 {new Set(a.map((x) => x.sid)).size} of{" "}
-                {query.chosen?.[t]?.length || query.n} series · {a.length} maps
+                {query.cohorts?.[t]?.seriesIds?.length ??
+                  query.cohorts?.[t]?.recent ??
+                  (query.chosen?.[t]?.length || query.n)}{" "}
+                series · {a.length} maps
               </small>
             );
           })}
@@ -673,6 +900,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
   const quality = route === "data",
     analysis = route === "analysis",
     overview = ["overview", "match", "explorer"].includes(route);
+  const notebook = JSON.stringify(["notebook", sid, map?.mapId, route]);
   const shown = !!map && !!result && !!client;
   const processed = d.ids.filter((id) => d.reports.has(id)).length;
   const available = d.ids.filter((id) => d.retained.includes(id)).length;
@@ -685,11 +913,69 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
     d.target.round === round
       ? (d.target as Link)
       : undefined;
+  const renderReplay = () =>
+    shown &&
+    map &&
+    client && (
+      <Replay
+        game={map}
+        participant={query?.player ? player?.id : undefined}
+        key={[
+          sid,
+          map.mapId,
+          round,
+          initial?.index,
+          d.evidence.visitNumber,
+        ].join("-")}
+        filters={{
+          matchId: sid,
+          module: "device",
+          team: "device",
+        }}
+        mapId={map.mapId}
+        scopeId="device"
+        round={round}
+        rounds={map.rounds}
+        choose={(r) => d.pick({ sid, mapId: map.mapId, round: r })}
+        reader={client}
+        read={client.read}
+        visit={visit}
+        rehearse={d.rehearse}
+        initial={initial}
+      />
+    );
+  if (
+    (route.startsWith("match/") || route === "tactical") &&
+    shown &&
+    !busy &&
+    !result.compact
+  )
+    return (
+      <section aria-label="GRID device workspace">
+        {renderReplay()}
+        <details>
+          <summary>Series and storage</summary>
+          <label>
+            Selected series
+            <select
+              aria-label="Selected series"
+              value={sid}
+              onChange={(ev) => d.pick({ sid: ev.target.value })}
+            >
+              {d.ids.map((id) => (
+                <option key={id} value={id}>
+                  {list.series.find((s) => s.id === id)?.teams} · {id}
+                </option>
+              ))}
+            </select>
+          </label>
+          <a href="#analysis">Manage device storage</a>
+        </details>
+      </section>
+    );
   return (
     <section className="panel" aria-label="GRID device workspace">
-      <small className="eyebrow">
-        GRID Starter · private device · af235587
-      </small>
+      <small className="eyebrow">GRID Starter · private device</small>
       <h2>
         {analysis
           ? "Selected analysis"
@@ -816,7 +1102,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
           {(analysis || quality) && <QualityDevice d={d} />}
           {busy ? (
             <div role="status">
-              Processing {busy} · {d.percent}%{" "}
+              Processing selected history · {d.percent}%{" "}
               <progress max="100" value={d.percent} />
               <button onClick={d.cancel}>Cancel processing</button>
             </div>
@@ -864,6 +1150,9 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
           )}
           {shown && !busy && (
             <>
+              {route === "tactical/heatmaps" &&
+                !result.compact &&
+                renderReplay()}
               <p role="status">
                 {result.compact
                   ? "Indexed observations reused"
@@ -882,7 +1171,9 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                 <>
                   {route !== "reports" && (
                     <details open={heat}>
-                      <summary>Heatmap and round evidence</summary>
+                      <summary>
+                        Compare indexed maps and inspect round evidence
+                      </summary>
                       <Heatmap
                         key={sid + map.mapId}
                         sid={sid}
@@ -942,8 +1233,22 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                     player={query?.player ? player?.id : ""}
                     route={route}
                     visit={visit}
-                    load={(q, other, page, coaching) =>
-                      client.call("scout", { sid, q, other, page, coaching })
+                    memory={{
+                      prior: d.evidence.views.get(notebook) as
+                        import("./ScoutingRoom").NotebookState | undefined,
+                      remember: (value) => {
+                        const views = d.evidence.views;
+                        views.set(notebook, value);
+                        if (views.size > 16)
+                          views.delete(views.keys().next().value!);
+                      },
+                    }}
+                    load={(q, other, page, coaching, signal) =>
+                      client.call(
+                        "scout",
+                        { sid, q, other, page, coaching },
+                        signal,
+                      )
                     }
                   />
                   {route === "reports" ? (
@@ -972,26 +1277,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                           client.call("economy", { sid, mapId: map.mapId })
                         }
                       />
-                      <Replay
-                        game={map}
-                        participant={query?.player ? player?.id : undefined}
-                        key={[sid, map.mapId, round, initial?.index].join("-")}
-                        filters={{
-                          matchId: sid,
-                          module: "device",
-                          team: "device",
-                        }}
-                        mapId={map.mapId}
-                        scopeId="device"
-                        round={round}
-                        rounds={map.rounds}
-                        choose={(r) =>
-                          d.pick({ sid, mapId: map.mapId, round: r })
-                        }
-                        read={client.read}
-                        visit={visit}
-                        initial={initial}
-                      />
+                      {route !== "tactical/heatmaps" && renderReplay()}
                     </>
                   )}
                 </>

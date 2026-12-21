@@ -1,0 +1,477 @@
+.ec-selection {
+  max-width: 1160px;
+  margin: auto;
+}
+.ec-selection small,
+.ec-picker small,
+.ec-board small {
+  display: block;
+  color: var(--ec-secondary);
+  font: 400 var(--ec-label)/1.5 var(--ec-face);
+  overflow-wrap: anywhere;
+}
+.ec-duel,
+.ec-participants {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  text-align: center;
+  gap: clamp(8px, 3vw, 48px);
+}
+.ec-duel {
+  padding-block: clamp(28px, 5vh, 64px);
+}
+.ec-duel > strong,
+.ec-participants b {
+  grid-area: 1/2;
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+}
+.ec .ec-target {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  font-size: var(--ec-workspace);
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 16px;
+}
+.ec-target.own {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.ec-target > svg,
+.ec-emblem.team {
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--ec-raised);
+  color: var(--ec-team-a);
+  font-weight: 600;
+}
+.ec-target > svg {
+  padding: 14px;
+}
+.opponent :is(svg, .ec-emblem.team) {
+  color: var(--ec-team-b);
+}
+.ec-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ec-emblem.map {
+  display: inline-grid;
+  place-items: center;
+  min-height: 40px;
+  min-width: 76px;
+  background: var(--ec-raised);
+  padding: 5px 9px;
+  margin: 2px;
+  border-radius: var(--ec-radius);
+  font-size: var(--ec-label);
+}
+.ec-history {
+  border-block: 1px solid var(--ec-rule);
+  padding: 18px 0;
+}
+.ec-selection-line,
+.ec-pick-head,
+.ec-choices,
+.ec-dates {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ec-selection-line h2 {
+  margin: 0;
+}
+.ec-selection-line > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.ec-selection-line > :last-child {
+  margin-left: auto;
+}
+.ec-selection-line.ec-selection-action {
+  padding: 26px 0;
+}
+.ec-selection-action label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ec-ink);
+  flex-wrap: wrap;
+}
+.ec-selection-action .primary {
+  min-width: 176px;
+  min-height: 48px;
+}
+.ec-selection button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.ec .ec-start {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+  width: 100%;
+  padding: 44px 10px;
+  color: var(--ec-secondary);
+  font-weight: 400;
+}
+.ec .ec-series {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid var(--ec-rule);
+  border-radius: 0;
+  animation: ec-open var(--ec-selection-time) var(--ec-ease);
+}
+.ec-series > span:last-child {
+  text-align: right;
+}
+.ec .ec-warning summary {
+  color: var(--ec-warning);
+}
+.ec dialog:has(.ec-picker, .ec-filters) {
+  width: min(850px, 94vw);
+  max-height: 93dvh;
+  overscroll-behavior: contain;
+}
+.ec dialog:has(.ec-picker, .ec-filters) > button:last-child {
+  position: sticky;
+  bottom: -1px;
+  background: var(--ec-page);
+  float: right;
+  min-width: 90px;
+}
+.ec-picker input[type="search"] {
+  width: 100%;
+}
+.ec-picker label,
+.ec-filters label {
+  color: var(--ec-ink);
+}
+.ec-picker,
+.ec-filters {
+  display: grid;
+  gap: 12px;
+  clear: both;
+}
+.ec-picker > * {
+  min-width: 0;
+}
+.ec-window {
+  max-height: min(43dvh, 490px);
+  overflow: auto;
+  overflow-anchor: none;
+  padding: 6px;
+  scrollbar-gutter: stable;
+}
+.ec-window [data-row] {
+  border-top: 1px solid var(--ec-rule);
+  padding: 4px 0;
+}
+.ec .ec-teamrow {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.ec .ec-teamrow:hover,
+.ec .ec-history-row button:hover {
+  background: var(--ec-page);
+}
+.ec-teamrow > small {
+  margin-left: auto;
+}
+.ec-teamrow .ec-emblem.team {
+  background: var(--ec-page);
+  width: 42px;
+  height: 42px;
+}
+.ec-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+}
+.ec-history-row > button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ec-history-row > div {
+  text-align: right;
+}
+.ec-history-row .ec-emblem.map {
+  background: var(--ec-page);
+}
+.ec .ec-history-row [aria-pressed="true"] {
+  border-color: var(--ec-selected);
+  text-decoration: none;
+}
+.ec-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(212px, 100%), 1fr));
+  gap: 10px;
+}
+.ec-form input:not([type="checkbox"]),
+.ec-form select {
+  width: 100%;
+}
+.ec-filters summary {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ec-rule);
+}
+.ec-filters label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.ec-pick-head {
+  justify-content: space-between;
+}
+.ec-pick-head strong {
+  display: block;
+  text-align: center;
+}
+.ec-pick-head input[type="number"] {
+  width: 110px;
+}
+.ec-board {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  justify-content: center;
+}
+.ec .ec-board > button:first-child {
+  display: block;
+  min-width: 0;
+  text-align: center;
+}
+.ec-board .ec-participants {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.ec-participants b {
+  color: var(--ec-ink);
+}
+.ec-board .ec-emblem.team {
+  width: 32px;
+  height: 32px;
+  font-size: var(--ec-label);
+}
+.ec .ec-board select {
+  width: 44px;
+  flex: none;
+  appearance: auto;
+  padding: 2px;
+  font-size: 0;
+  border-color: var(--ec-rule);
+}
+.ec-board select option {
+  font-size: var(--ec-body);
+}
+.ec-board.compact .ec-participants {
+  animation: ec-open var(--ec-selection-time) var(--ec-ease);
+}
+@media (max-width: 780px) {
+  .ec .ec-target,
+  .ec .ec-target.own {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    font-size: var(--ec-section);
+    padding: 4px;
+  }
+  .ec-duel {
+    padding-block: 16px 28px;
+  }
+  .ec .ec-series,
+  .ec-history-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ec-series > span:last-child,
+  .ec-history-row > div {
+    text-align: left;
+  }
+  .ec .ec-series {
+    gap: 4px;
+  }
+  .ec-board {
+    flex-wrap: wrap;
+  }
+  .ec-board > button:first-child {
+    flex: 1;
+  }
+  .ec .ec-board > button {
+    padding: 3px;
+  }
+  .ec-board small {
+    font-size: 0.75rem;
+  }
+  .ec .match-context {
+    gap: 0;
+  }
+  .ec .ec-selection-action > * {
+    width: 100%;
+  }
+  .ec .ec-selection-action select {
+    flex: 1;
+    min-width: 165px;
+  }
+  .ec dialog:has(.ec-picker, .ec-filters) {
+    padding: 14px;
+  }
+  .ec-window {
+    max-height: 44dvh;
+  }
+}
+@media (max-height: 560px) {
+  .ec .ec-bar:has(.ec-board) {
+    position: sticky;
+    flex-wrap: nowrap;
+  }
+  .ec-window {
+    max-height: 58dvh;
+  }
+  .ec-board small {
+    font-size: 0.75rem;
+  }
+  .ec .ec-bar:has(.ec-board) .match-context {
+    flex-basis: auto;
+    order: 0;
+  }
+}
+
+.ec .ec-history {
+  background: transparent;
+  border-inline: none;
+  border-radius: 0;
+  overflow: visible;
+}
+.ec .ec-selection .ec-duel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.ec .ec-duel .own {
+  justify-content: flex-start;
+}
+.ec :is(.ec-picker, .ec-choices, .ec-filters) button[aria-pressed="true"] {
+  background: var(--ec-page);
+  color: var(--ec-selected);
+}
+.ec .ec-picker .switch {
+  max-width: 100%;
+}
+.ec .ec-picker .switch button {
+  padding: 8px;
+}
+.ec .ec-dates label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ec .ec-picker .ec-choices {
+  gap: 8px;
+}
+.ec dialog:has(.ec-picker) h2 {
+  margin: 0 0 12px;
+}
+.ec .ec-selection-line .primary:disabled {
+  opacity: 1;
+  background: var(--ec-raised);
+  color: var(--ec-secondary);
+}
+.ec .ec-history .ec-selection-line {
+  padding-block: 4px;
+}
+.ec .ec-selection .ec-history {
+  margin: 0;
+}
+@media (max-height: 800px) {
+  .ec .ec-duel {
+    padding-block: 16px;
+  }
+  .ec .ec-history {
+    padding-block: 10px;
+  }
+  .ec .ec-start {
+    padding: 22px;
+  }
+  .ec .ec-selection-action {
+    padding-block: 18px;
+  }
+}
+@media (max-width: 780px) {
+  .ec .ec-duel .own {
+    justify-content: center;
+  }
+  .ec .ec-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .ec .ec-dates input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    padding: 4px;
+  }
+  .ec .ec-pick-head > div:has([role="switch"]) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.ec dialog:has(.ec-picker, .ec-filters) > button:last-child {
+  position: static;
+  float: none;
+  display: block;
+  margin: 10px 0 0 auto;
+}
+.ec .ec-dates input {
+  width: 146px;
+}
+.ec .ec-window {
+  max-height: clamp(180px, calc(86dvh - 355px), 460px);
+}
+.ec dialog:has(.ec-teamrow) .ec-window {
+  max-height: 52dvh;
+}
+.ec .ec-selection hr {
+  border: none;
+  border-top: 1px solid var(--ec-rule);
+}
+.ec .ec-selection-line > button {
+  overflow-wrap: anywhere;
+}
+.ec .ec-picker .switch button {
+  min-width: 44px;
+}
+@media (max-width: 510px) {
+  .ec .ec-window {
+    max-height: clamp(190px, calc(82dvh - 418px), 390px);
+  }
+  .ec .ec-pick-head {
+    gap: 4px;
+  }
+  .ec .ec-picker .switch button {
+    padding: 6px;
+  }
+}

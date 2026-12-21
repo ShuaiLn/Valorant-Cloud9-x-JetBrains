@@ -1,3 +1,5 @@
+import { compact } from "./echocore/spatial/samples";
+import { validReference, type Stamp } from "./echocore/services/transport";
 import { observations as phase7Observations } from "./phase7";
 import {
   buildTrack,
@@ -29,7 +31,11 @@ const algorithm = "device-1";
 const cap = 96 * 1024 * 1024;
 const bytes = new TextEncoder();
 const now = () => Math.floor(Date.now() / 1000);
-const post = (data: unknown) => self.postMessage(data);
+let executing: Stamp | undefined, requestId: number | undefined;
+const post = (data: object) =>
+  self.postMessage(
+    executing ? { id: requestId, stamp: executing, ...data } : data,
+  );
 type Grant = {
   enabled: boolean;
   revision: string;
@@ -67,11 +73,18 @@ const hex = (b: ArrayBuffer) =>
     "",
   );
 function ensure() {
-  if (cancelled) throw Error("cancelled");
+  if (
+    cancelled ||
+    (executing &&
+      (stopped.has(executing.runId) || executing.generation !== generation))
+  )
+    throw Error("cancelled");
   if (
     !grant?.enabled ||
     grant.revision !== rev ||
-    !["judge", "participant"].includes(grant.audience) ||
+    !["evaluation", "project", "judge", "participant"].includes(
+      grant.audience,
+    ) ||
     !grant.material ||
     now() >= grant.until ||
     now() >= grant.cacheUntil ||
@@ -88,7 +101,13 @@ function request<T>(r: IDBRequest<T>) {
 }
 async function connect(g: Grant, deleting = false) {
   if (!/^[0-9a-f]{64}$/.test(g.namespace)) throw Error();
-  if (db && grant.namespace !== g.namespace) throw Error("expired");
+  if (
+    db &&
+    (grant.namespace !== g.namespace ||
+      (!deleting &&
+        (g.revision !== grant.revision || g.audience !== grant.audience)))
+  )
+    throw Error("expired");
   grant = g;
   if (!deleting) ensure();
   if (!db) {
@@ -323,7 +342,9 @@ async function openSeries(sid: string, file?: File) {
   // The existing encrypted index remains authoritative for replay ownership.
   const existing = await read("index");
   current = undefined;
-  clearResults();
+  // Replacing full replay alone does not invalidate immutable compact evidence.
+  memo.clear();
+  loaded = undefined;
   active = undefined;
   if (existing && !file) {
     const index: Summary = json(existing);
@@ -575,6 +596,8 @@ function clearResults() {
   loaded = undefined;
 }
 function rememberTracks(index: Summary, data: Uint8Array) {
+  if (trackCache.get(index.sid)?.index.version !== index.version)
+    clearResults();
   trackCache.delete(index.sid);
   trackCache.set(index.sid, { index, data });
   while (
@@ -582,6 +605,7 @@ function rememberTracks(index: Summary, data: Uint8Array) {
     [...trackCache.values()].reduce((a, b) => a + b.data.length, 0) > cap / 3
   ) {
     const first = trackCache.keys().next().value!;
+    clearResults();
     trackCache.delete(first);
     scouting.delete(first);
     histories.delete(first);
@@ -607,6 +631,7 @@ async function tactics(v: {
   sid: string;
   mapId: string;
   filter: HeatFilter;
+  branch?: number[];
   offset: number;
 }) {
   ensure();
@@ -671,7 +696,14 @@ async function tactics(v: {
       data: aggregate(rows, v.filter, sources, { sid: v.sid, mapId: v.mapId }),
     };
   }
-  const data = result.data(v.offset);
+  if (
+    v.branch &&
+    (!Array.isArray(v.branch) ||
+      v.branch.length !== 3 ||
+      v.branch.some((n) => !Number.isSafeInteger(n) || n < 0))
+  )
+    throw Error("invalid");
+  const data = result.data(v.offset, v.branch);
   if (bytes.encode(JSON.stringify(data)).length > 524288)
     throw Error("invalid");
   return data;
@@ -798,7 +830,41 @@ async function view(path: string) {
     reason: "Observed event states. Map alignment is checked separately.",
   };
   let left = 524288 - bytes.encode(JSON.stringify(page)).length - 256;
-  for (const event of rows.slice(start, start + 100)) {
+  const timeline = q.get("timeline") === "true";
+  for (const frame of rows.slice(start, start + 100)) {
+    const event = timeline
+      ? {
+          ...(q.get("spatial") === "true"
+            ? {
+                samples: compact(frame.lanes),
+                lifeSupport: frame.lifeSupport,
+                full: frame.full,
+                lifeBreaks: frame.lifeBreaks,
+                objectiveConflict: frame.objectiveConflict,
+              }
+            : {}),
+          positions: Object.keys(frame.lanes).filter(
+            (pid) => frame.lanes[pid]?.position?.[2] === "Exact",
+          ),
+          ...Object.fromEntries(
+            [
+              "eventId",
+              "tickNs",
+              "time",
+              "ordinal",
+              "sequence",
+              "session",
+              "type",
+              "role",
+              "action",
+              "order",
+              "break",
+              "paused",
+              "elapsedMs",
+            ].map((k) => [k, frame[k]]),
+          ),
+        }
+      : frame;
     left -= bytes.encode(JSON.stringify(event)).length + 1;
     if (left < 0) break;
     page.events.push(event);
@@ -863,10 +929,13 @@ async function run(cmd: string, value: any) {
   }
   if (cmd === "phase7") {
     ensure();
-    const rows=[...scouting.values()].flat().filter(r=>allowed(r.sid,r.mapId,r.team))
-    const result=phase7Observations(rows)
-    if(bytes.encode(JSON.stringify(result)).length>524288)throw Error("invalid")
-    return result
+    const rows = [...scouting.values()]
+      .flat()
+      .filter((r) => allowed(r.sid, r.mapId, r.team));
+    const result = phase7Observations(rows);
+    if (bytes.encode(JSON.stringify(result)).length > 524288)
+      throw Error("invalid");
+    return result;
   }
   if (cmd === "scout") {
     ensure();
@@ -904,7 +973,7 @@ async function run(cmd: string, value: any) {
       value.q,
       value.other,
       value.page,
-      value.coaching===true,
+      value.coaching === true,
     );
     if (bytes.encode(JSON.stringify(data)).length > 524288)
       throw Error("invalid");
@@ -926,13 +995,91 @@ async function run(cmd: string, value: any) {
     if (owner !== active || raw.length > 524288) throw Error("invalid");
     return json(raw);
   }
+  if (cmd === "moment") {
+    ensure();
+    const { sid, mapId, round, index, eventId } = value;
+    const summary =
+      trackCache.get(sid)?.index ?? (active?.sid === sid ? active : undefined);
+    const stats = summary?.stats.find(
+      (r) => r.mapId === mapId && Number(r.round) === round,
+    );
+    if (
+      !allowed(sid, mapId) ||
+      !summary ||
+      !stats ||
+      files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha !==
+        summary.version ||
+      !validReference(
+        { ...value, eventId: undefined },
+        undefined,
+        Number(stats.events),
+      )
+    )
+      throw Error("invalid");
+    // A position need not appear in combat history. Bind it to the same
+    // authorized ordered frame used by replay before preview and launch.
+    if (!validReference(value, histories.get(sid), Number(stats.events))) {
+      if (!eventId || index == null || active?.sid !== sid)
+        throw Error("invalid");
+      const r = await loadRound(mapId, round);
+      ensure();
+      if (
+        active !== summary ||
+        !allowed(sid, mapId) ||
+        (replayIndexes.get(r)?.rows ?? ordered(r))[index]?.eventId !== eventId
+      )
+        throw Error("invalid");
+    }
+    return { sid, mapId, round, index, eventId };
+  }
   if (cmd === "tactics") return tactics(value);
   if (cmd === "view") return view(value);
   throw Error("invalid");
 }
 let queue = Promise.resolve();
 let cancelled = false;
+let generation = 0,
+  scopeRevision: string | null = null,
+  versioned = false;
+const pending = new Set<string>(),
+  stopped = new Set<string>();
+
 self.onmessage = (e) => {
+  const stamp: Stamp | undefined = e.data.stamp;
+  if (e.data.cmd === "cancelRun") {
+    const target = e.data.payload?.targetRun;
+    const acknowledged = stamp?.runId === target && pending.has(target);
+    if (acknowledged) stopped.add(target);
+    self.postMessage({
+      command: "cancelRun",
+      stamp,
+      payload: { acknowledged },
+    });
+    return;
+  }
+  if (e.data.cmd === "invalidate") {
+    if (
+      Number.isSafeInteger(e.data.generation) &&
+      e.data.generation > generation
+    ) {
+      generation = e.data.generation;
+      scopeRevision = null;
+      scope = [];
+      clearResults();
+      self.postMessage({
+        command: "invalidate",
+        generation,
+        payload: { purged: true },
+      });
+    }
+    return;
+  }
+  if (stamp) {
+    versioned = true;
+    if (e.data.cmd === "scope" && stamp.generation > generation)
+      generation = stamp.generation;
+    pending.add(stamp.runId);
+  }
   if (e.data.cmd === "cancel") {
     cancelled = true;
     return;
@@ -940,22 +1087,41 @@ self.onmessage = (e) => {
   queue = queue.then(async () => {
     const { id, cmd, value } = e.data;
     try {
+      executing = stamp;
+      requestId = id;
+      if (
+        versioned &&
+        (!stamp ||
+          stamp.origin !== "device" ||
+          stamp.generation !== generation ||
+          stopped.has(stamp.runId) ||
+          (cmd !== "clear" && stamp.policyRevision !== rev) ||
+          (cmd !== "scope" && scopeRevision !== stamp.scopeRevision))
+      )
+        throw Error("cancelled");
+      if (stamp && cmd === "scope") {
+        ensure();
+        if (!stamp.scopeRevision) throw Error("invalid");
+        if (scopeRevision !== stamp.scopeRevision) clearResults();
+        scopeRevision = stamp.scopeRevision;
+      }
+      if (!["connect", "clear", "renew"].includes(cmd)) ensure();
       const cacheable = ["scout", "economy"].includes(cmd);
       const key = JSON.stringify([cmd, value]);
       const data =
         cacheable && memo.has(key) ? memo.get(key) : await run(cmd, value);
+      if (cmd !== "clear") ensure();
       if (cacheable) {
         if (memo.size >= 6) memo.delete(memo.keys().next().value!);
         memo.set(key, data);
       }
-      if (cmd !== "clear") ensure();
       if (
         data &&
         typeof data === "object" &&
         bytes.encode(JSON.stringify(data)).length > 524288
       )
         throw Error("invalid");
-      post({ id, data, cacheDeadline });
+      post({ id, data, cacheDeadline, until: grant.until });
     } catch (err) {
       const error = err instanceof Error ? err.message : "";
       post({
@@ -975,6 +1141,12 @@ self.onmessage = (e) => {
           : "unavailable",
       });
     } finally {
+      if (stamp) {
+        stopped.delete(stamp.runId);
+        pending.delete(stamp.runId);
+      }
+      executing = undefined;
+      requestId = undefined;
       cancelled = false;
     }
   });

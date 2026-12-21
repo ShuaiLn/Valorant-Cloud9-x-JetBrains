@@ -1,10 +1,18 @@
-import { useState, useEffect } from "react";
-import { useDevice, DeviceAccess, DeviceSummary, Device } from "./Device";
-import { historical, sourceId, type Query } from "./device-scope";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useDevice } from "./Device";
+import { type Criteria, type Query } from "./device-scope";
 import { get } from "./api";
 import { Feedback } from "./Access";
-export type Team = { id: string; name: string; source: string };
-type Directory = {
+export type Team = {
+  id: string;
+  name: string;
+  source: string;
+  count?: number;
+  region?: string;
+  brandingRevision?: string;
+};
+export type Directory = {
+  nextCursor?: string | null;
   teams: Team[];
   presets: Record<string, string[]>;
   features: string[];
@@ -34,9 +42,17 @@ export type Entry = {
     vodIndex: string;
     conflicts?: string[];
   };
-  maps?: { id: string; name: string; patch?: string }[];
+  score?: string;
+  participants?: string[];
+  maps?: {
+    score?: string;
+    names?: string[];
+    id: string;
+    name: string;
+    patch?: string;
+  }[];
 };
-type History = {
+export type History = {
   matches: Entry[];
   players: { game: string; name: string; agent?: string; status: string }[];
 };
@@ -61,6 +77,10 @@ export type Scope = {
     n: number;
     mode: string;
     shared: boolean;
+    cohorts?: Record<string, Criteria>;
+    relationship?: "opponent" | "direct" | "independent";
+    focus?: string;
+    revision?: string;
   };
   teams: Record<
     string,
@@ -74,6 +94,8 @@ export type Scope = {
 export function useSelection(route: string) {
   const [catalog, save] = useState<Directory>(),
     [scope, setScope] = useState<Scope>(),
+    [editor, edit] = useState<string>(),
+    [focus, setFocus] = useState("general"),
     [failed, fail] = useState(false),
     [attempt, retry] = useState(0);
   useEffect(() => {
@@ -84,7 +106,22 @@ export function useSelection(route: string) {
         .then((d) => save((old) => old ?? d))
         .catch(() => {});
     }, 1200);
-    get<Directory>("/scopes/teams", ac.signal)
+    async function directory() {
+      const d = await get<Directory>(
+        "/selection/directory?limit=100",
+        ac.signal,
+      );
+      while (d.nextCursor) {
+        const page = await get<Directory>(
+          "/selection/directory?limit=100&cursor=" + d.nextCursor,
+          ac.signal,
+        );
+        d.teams.push(...page.teams);
+        d.nextCursor = page.nextCursor;
+      }
+      return d;
+    }
+    directory()
       .then((d) => {
         clearTimeout(timer);
         d.teams.sort(
@@ -102,13 +139,50 @@ export function useSelection(route: string) {
       ac.abort();
     };
   }, [attempt]);
-  const device = useDevice(scope, catalog?.presets, route);
+  const [activeMatch, activate] = useState<{
+    team: string;
+    sid: string;
+    mapId?: string;
+    round?: number;
+    eventId?: string;
+    index?: number;
+  }>();
+  const device = useDevice(
+    scope,
+    catalog?.presets,
+    route,
+    JSON.stringify(activeMatch),
+  );
+  // A later restore, withdrawal or navigation supersedes any pending selection.
+  const pending = useRef<AbortController | null>(null);
+  const cancelRead = () => {
+    pending.current?.abort();
+    pending.current = null;
+  };
+  useLayoutEffect(() => cancelRead, [route, device.list != null]);
+  const beginRead = () => {
+    cancelRead();
+    pending.current = new AbortController();
+    return pending.current.signal;
+  };
   return {
+    activeMatch,
+    activate,
+    editor,
+    edit,
+    focus,
+    setFocus,
+    beginRead,
+    cancelRead,
     device,
     catalog,
     scope,
     setScope: (s: Scope | undefined, q?: Query) => {
+      if (route === "lab" && device.reference) return;
+      cancelRead();
       device.apply(q);
+      setFocus(q?.focus ?? s?.request.focus ?? "general");
+      activate(undefined);
       setScope(s);
     },
     failed,
@@ -127,21 +201,6 @@ export function entries(scope: Scope) {
     ).values(),
   );
 }
-const filters = [
-  ["start", "From", "date"],
-  ["end", "Through", "date"],
-  ["season", "Season", "number"],
-  ["tournament", "Tournament"],
-  ["region", "Region"],
-  ["patch", "Patch"],
-  ["map_name", "Map"],
-  ["player", "Player"],
-  ["agent", "Agent"],
-  ["role", "Agent role"],
-  ["ability", "Observed ability"],
-  ["equipment", "Observed equipment"],
-  ["composition", "Composition · comma separated"],
-];
 const name = (catalog: Directory | undefined, id: string) =>
   catalog?.teams.find((t) => t.id === id)?.name || id;
 export function Context({ selection }: { selection: Selection }) {
@@ -152,11 +211,20 @@ export function Context({ selection }: { selection: Selection }) {
       <div className="pair">
         {scope.request.teams.map((id, i) => {
           const t = scope.teams[id],
-            s = t.modules[scope.request.modules[0]];
+            s =
+              t.modules[
+                scope.request.cohorts?.[id].modules?.[0] ??
+                  scope.request.modules[0]
+              ];
           return (
             <div key={id}>
               <small>
-                {i ? "Opponent" : "Own team"} · {scope.request.modules[0]}
+                {i || scope.request.teams.length === 1
+                  ? "Opponent"
+                  : "Own team"}{" "}
+                ·{" "}
+                {scope.request.cohorts?.[id].modules?.[0] ??
+                  scope.request.modules[0]}
               </small>
               <strong>{name(catalog, id)}</strong> {s.summary} eligible ·{" "}
               {s.selected.length} selected
@@ -172,23 +240,19 @@ export function Context({ selection }: { selection: Selection }) {
       <details>
         <summary>
           {scope.request.mode} ·{" "}
-          {scope.request.shared ? "Shared" : "Independent"} · Scope{" "}
-          {scope.id.slice(0, 8)}
+          {scope.request.shared ? "Shared" : "Independent"}
         </summary>
-        <p>Scope {scope.id}</p>
         <p>
-          {Object.entries(scope.request)
-            .filter(
-              ([k, v]) =>
-                !["search_id", "teams", "mode", "shared"].includes(k) &&
-                v != null &&
-                String(v),
-            )
+          Frozen sample ·{" "}
+          {scope.request.teams
             .map(
-              ([k, v]) =>
-                (k === "n" ? "Series" : k.replaceAll("_", " ")) + " · " + v,
+              (k) =>
+                scope.request.cohorts?.[k].seriesIds?.length ??
+                scope.request.cohorts?.[k].recent ??
+                scope.request.n,
             )
-            .join(" / ")}
+            .join(" / ")}{" "}
+          requested · {scope.request.modules.join(", ")}
         </p>
       </details>
     </div>
@@ -213,7 +277,7 @@ export function Samples({ selection }: { selection: Selection }) {
                 ? t.newestKnown.source + " · newest known " + t.newestKnown.date
                 : "No known matches for these filters"}
             </p>
-            {scope.request.modules.map((key) => {
+            {Object.keys(t.modules).map((key) => {
               const s = t.modules[key];
               return (
                 <article key={key} className="sample">
@@ -268,225 +332,6 @@ export function Samples({ selection }: { selection: Selection }) {
     </div>
   );
 }
-function Picker({
-  title,
-  team,
-  update,
-  teams,
-}: {
-  title: string;
-  team: string;
-  update: (s: string) => void;
-  teams: Team[];
-}) {
-  const [q, search] = useState("");
-  return (
-    <div>
-      <label>
-        Find {title}
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-          placeholder="Team or provider"
-        />
-      </label>
-      <label>
-        {title}
-        <select value={team} onChange={(e) => update(e.target.value)}>
-          <option value="">Choose team</option>
-          {teams
-            .filter(
-              (t) =>
-                t.id === team ||
-                (t.name + " " + t.source)
-                  .toLowerCase()
-                  .includes(q.toLowerCase()),
-            )
-            .map((t) => (
-              <option value={t.id} key={t.id}>
-                {t.name} · {t.source}
-              </option>
-            ))}
-        </select>
-      </label>
-    </div>
-  );
-}
-function Roster({
-  device,
-  chosen,
-  toggle,
-  team,
-  choose,
-  exact,
-}: {
-  team: string;
-  chosen: string[];
-  toggle: (ids: string[]) => void;
-  device: Selection["device"];
-  choose: (x: string) => void;
-  exact: string;
-}) {
-  const [data, set] = useState<History>(),
-    [series, view] = useState(""),
-    [error, fail] = useState(false);
-  useEffect(() => {
-    if (!team) return;
-    if (team.startsWith("device:")) {
-      if (!device.list) {
-        set(undefined);
-        return;
-      }
-      const rows = historical(device.list, team);
-      const matches = rows.map((s) => ({
-        id: s.id,
-        date: s.date.slice(0, 10),
-        names: [s.teams],
-        maps: s.maps.map((m) => ({
-          id: m.mapId,
-          name: m.name,
-          patch: m.patch,
-        })),
-      })) as Entry[];
-      const players =
-        rows
-          .find((s) => s.id === series)
-          ?.maps.flatMap((m) =>
-            m.participants
-              .filter((p) => p.teamId === sourceId(team))
-              .map((p) => ({
-                game: m.mapId,
-                name: p.name,
-                agent: p.agent,
-                status: "active",
-              })),
-          ) ?? [];
-      set({ matches, players });
-      return;
-    }
-    const ac = new AbortController();
-    fail(false);
-    get<History>("/scouting/matches", ac.signal, {
-      team,
-      series: series || null,
-    })
-      .then(set)
-      .catch(() => {
-        if (!ac.signal.aborted) fail(true);
-      });
-    return () => ac.abort();
-  }, [team, series, device.list]);
-  if (!team) return null;
-  if (error) return <Feedback error>Match directory unavailable.</Feedback>;
-  if (!data) return <Feedback>Loading series…</Feedback>;
-  return (
-    <div>
-      <label>
-        Series to inspect
-        <select
-          value={series}
-          onChange={(e) => {
-            view(e.target.value);
-            choose("");
-            set(undefined);
-          }}
-        >
-          <option value="">Select a dated roster</option>
-          {data.matches.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.date} · {m.names.join(" vs ")}
-            </option>
-          ))}
-        </select>
-      </label>
-      {team.startsWith("device:") && chosen.length > 0 && (
-        <p>
-          Explicit series · {chosen.join(", ")}{" "}
-          <button type="button" onClick={() => toggle([])}>
-            Clear list
-          </button>
-        </p>
-      )}
-      {series && (
-        <>
-          {team.startsWith("device:") && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={chosen.includes(series)}
-                disabled={chosen.length >= 10 && !chosen.includes(series)}
-                onChange={(e) => {
-                  choose("");
-                  toggle(
-                    e.target.checked
-                      ? [...chosen, series]
-                      : chosen.filter((id) => id !== series),
-                  );
-                }}
-              />
-              Include inspected series in this team sample
-            </label>
-          )}
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={exact === series}
-              onChange={(e) => choose(e.target.checked ? series : "")}
-            />
-            Only this series
-          </label>
-          {data.matches
-            .find((m) => m.id === series)
-            ?.maps?.map((m) => (
-              <div className="lineup" key={m.id}>
-                <strong>
-                  {m.name} {m.patch}
-                </strong>
-                <p>
-                  {data.players
-                    .filter((p) => p.game === m.id)
-                    .map(
-                      (p) =>
-                        p.name +
-                        " · " +
-                        (p.agent || "Unknown") +
-                        " (" +
-                        p.status +
-                        ")",
-                    )
-                    .join(", ")}
-                </p>
-              </div>
-            ))}
-          {data.players
-            .filter((p) => !p.game)
-            .map((p, i) => (
-              <span key={i}>{p.name} </span>
-            ))}
-          {!data.players.length && (
-            <small>Roster unavailable in this source.</small>
-          )}
-          {exact === series && (
-            <label>
-              Exact map
-              <select name="game">
-                <option value="">All recorded maps</option>
-                {data.matches
-                  .find((m) => m.id === series)
-                  ?.maps?.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name} · {m.id}
-                    </option>
-                  ))}
-              </select>
-            </label>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
 export function Example({ selection }: { selection: Selection }) {
   const [busy, wait] = useState(false),
     [error, fail] = useState(false);
@@ -506,16 +351,17 @@ export function Example({ selection }: { selection: Selection }) {
             className="primary"
             onClick={async () => {
               wait(true);
+              const signal = selection.beginRead();
               try {
                 selection.setScope(
-                  await get<Scope>("/scopes/resolve", undefined, {
+                  await get<Scope>("/scopes/resolve", signal, {
                     teams,
                     n: 5,
                     modules: ["Results"],
                   }),
                 );
               } catch {
-                fail(true);
+                if (!signal.aborted) fail(true);
               } finally {
                 wait(false);
               }
@@ -527,299 +373,6 @@ export function Example({ selection }: { selection: Selection }) {
       )}
       {error && (
         <Feedback error>Sample unavailable. Select a different team.</Feedback>
-      )}
-    </>
-  );
-}
-export function Explorer({ selection }: { selection: Selection }) {
-  const { scope, catalog, setScope } = selection;
-  const [first, a] = useState(""),
-    [second, b] = useState(""),
-    [exact, pick] = useState(""),
-    [busy, wait] = useState(""),
-    [error, fail] = useState(""),
-    [n, size] = useState("3");
-  const d = selection.device;
-  const [chosen, mark] = useState<Record<string, string[]>>({});
-  useEffect(() => {
-    if (!d.list) {
-      mark({});
-      if (first.startsWith("device:")) a("");
-      if (second.startsWith("device:")) b("");
-      if (first.startsWith("device:") || second.startsWith("device:")) pick("");
-    }
-  }, [d.list]);
-  async function run(form?: FormData) {
-    const id = crypto.randomUUID();
-    wait(id);
-    fail("");
-    try {
-      let local: Query | undefined = d.query;
-      let url = "/scopes/" + scope?.id + "/expand?search_id=" + id,
-        body: object = {};
-      if (form) {
-        if (!first || first === second) {
-          fail(
-            "Choose an own team and a different opponent, or leave the opponent empty.",
-          );
-          return;
-        }
-        const modules = form.getAll("modules");
-        const custom = form.getAll("custom");
-        if (custom.length) modules.push("Custom");
-        body = {
-          ...Object.fromEntries([...form.entries()].filter(([, v]) => v)),
-          mode: form.get("mode"),
-          n: exact ? 1 : Number(n || form.get("n")),
-          exact: exact || null,
-          teams: [first, second].filter(Boolean),
-          shared: form.has("shared"),
-          modules: modules.length
-            ? modules
-            : [form.get("mode") === "Latest Complete" ? "Default" : "Results"],
-          custom,
-          search_id: id,
-        };
-        const q = body as Query;
-        const devices = q.teams.filter((t) => t.startsWith("device:"));
-        const remote = q.teams.filter((t) => !t.startsWith("device:"));
-        local = undefined;
-        if (devices.length) {
-          if (
-            !d.list ||
-            devices.some((t) => !d.options.some((o) => o.id === t)) ||
-            (q.start && q.end && q.start > q.end)
-          )
-            throw Error("invalid");
-          local = { ...q, teams: devices, chosen: q.exact ? {} : chosen };
-          if (!remote.length) {
-            setScope(undefined, local);
-            return;
-          }
-          if (
-            Object.keys(q).some(
-              (k) =>
-                ![
-                  "n",
-                  "mode",
-                  "teams",
-                  "exact",
-                  "shared",
-                  "modules",
-                  "custom",
-                  "search_id",
-                ].includes(k),
-            ) ||
-            q.exact
-          ) {
-            fail(
-              "Source-specific filters cannot be sent with a mixed private selection. Use independent module filters or choose teams from the same source.",
-            );
-            return;
-          }
-          body = {
-            n: q.n,
-            teams: remote,
-            mode: q.mode,
-            shared: q.shared,
-            modules: q.modules,
-            custom: q.custom,
-            search_id: id,
-          };
-        }
-        url = "/scopes/resolve";
-      }
-      const next = await get<Scope>(url, undefined, body);
-      setScope(next, local);
-    } catch (e) {
-      fail(
-        String(e).endsWith("409")
-          ? "Directory or role catalog changed. Apply the selection again."
-          : "Could not resolve this sample. Check dates, sources and filters.",
-      );
-    } finally {
-      wait("");
-    }
-  }
-  if (!catalog)
-    return (
-      <>
-        <DeviceAccess d={d} />
-        {selection.failed ? (
-          <Feedback error>
-            Server directory unavailable.{" "}
-            <button onClick={selection.reload}>Retry</button>
-          </Feedback>
-        ) : (
-          <Feedback>Loading teams…</Feedback>
-        )}
-      </>
-    );
-  return (
-    <>
-      <DeviceAccess d={d} />
-      {selection.failed && (
-        <Feedback error>
-          Server directory unavailable.{" "}
-          <button onClick={selection.reload}>Retry</button>
-        </Feedback>
-      )}
-      <form
-        className="panel editor"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void run(new FormData(e.currentTarget));
-        }}
-      >
-        <fieldset disabled={!!busy || !!d.busy}>
-          <legend>Teams</legend>
-          <div className="pair">
-            {[first, second].map((team, i) => (
-              <div key={i}>
-                <Picker
-                  title={i ? "Opponent" : "Own team"}
-                  team={team}
-                  teams={[...d.options, ...catalog.teams]}
-                  update={(v) => {
-                    mark((old) => ({ ...old, [team]: [] }));
-                    (i ? b : a)(v);
-                    pick("");
-                  }}
-                />
-                <Roster
-                  device={d}
-                  key={team}
-                  team={team}
-                  choose={(v) => {
-                    pick(v);
-                    if (v) mark({});
-                  }}
-                  exact={exact}
-                  chosen={chosen[team] ?? []}
-                  toggle={(ids) => mark((old) => ({ ...old, [team]: ids }))}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="fields">
-            <label>
-              Selection mode
-              <select name="mode">
-                <option>Latest Actual</option>
-                <option>Latest Complete</option>
-              </select>
-            </label>
-            <label>
-              Series per team
-              <select
-                disabled={!!exact}
-                value={exact ? "1" : n}
-                onChange={(e) => size(e.target.value)}
-              >
-                {[1, 3, 5, 10].map((k) => (
-                  <option key={k}>{k}</option>
-                ))}
-                <option value="">Custom</option>
-              </select>
-            </label>
-            {!n && !exact && (
-              <label>
-                Custom series count
-                <input required type="number" name="n" min="1" max="100" />
-              </label>
-            )}
-          </div>
-          <details>
-            <summary>Global filters</summary>
-            <p className="caption">
-              Filters select series and maps. Use exact source labels. Region
-              uses event labels. Roles use the current agent catalog. An absent
-              observation cannot qualify a map.
-            </p>
-            <div className="fields">
-              {filters.map(([key, label, type]) => (
-                <label key={key}>
-                  {label}
-                  <input name={key} type={type || "text"} maxLength={160} />
-                </label>
-              ))}
-              <label>
-                Starting side
-                <select name="side">
-                  <option value="">Either</option>
-                  <option value="attack">Attack</option>
-                  <option value="defense">Defense</option>
-                </select>
-              </label>
-            </div>
-          </details>
-          <details>
-            <summary>Coverage presets</summary>
-            <p className="caption">
-              With no preset chosen, Latest Actual checks results. Latest
-              Complete requires results, players, rounds, kills and economy.
-            </p>
-            <div className="fields">
-              {Object.keys(catalog.presets).map((k) => (
-                <label key={k} className="check">
-                  <input name="modules" type="checkbox" value={k} />
-                  {k}
-                </label>
-              ))}
-            </div>
-            <h3>Custom feature preset</h3>
-            <div className="fields">
-              {catalog.features.map((k) => (
-                <label key={k} className="check">
-                  <input name="custom" type="checkbox" value={k} />
-                  {k}
-                </label>
-              ))}
-            </div>
-            <label className="check">
-              <input name="shared" type="checkbox" />
-              Shared feature intersection
-            </label>
-          </details>
-          <button className="primary">Apply selection</button>
-        </fieldset>
-      </form>
-      {!d.busy && !busy && !scope && !d.query && <Example selection={selection} />}
-      {error && <Feedback error>{error}</Feedback>}
-      {d.list && (
-        <>
-          <DeviceSummary d={d} />
-          {!!d.ids.length && <Device d={d} route="explorer" />}
-        </>
-      )}
-      {busy && (
-        <Feedback>
-          Checking coverage…{" "}
-          <button
-            onClick={() =>
-              get("/scopes/" + busy + "/cancel", undefined, {}).catch(() =>
-                fail("Cancellation unavailable."),
-              )
-            }
-          >
-            Cancel search
-          </button>
-        </Feedback>
-      )}
-      {scope && (
-        <>
-          <div className="record">
-            <a href="#overview">View Overview</a>
-            {Object.values(scope.teams).some((t) =>
-              Object.values(t.modules).some((s) => s.canExpand),
-            ) && (
-              <button disabled={!!busy} onClick={() => run()}>
-                Expand Search
-              </button>
-            )}
-          </div>
-          <Samples selection={selection} />
-        </>
       )}
     </>
   );

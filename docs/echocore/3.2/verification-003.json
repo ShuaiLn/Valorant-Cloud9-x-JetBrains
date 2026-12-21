@@ -1,0 +1,191 @@
+{
+  "branch": "celeste-eureka",
+  "prior": "HANDOFF-EC-04-001",
+  "priorTip": "4bd51beae4b36b1f97ed4ef8f20f6349519353de",
+  "handoff": "HANDOFF-EC-03-001",
+  "start": "2026-12-20T17:34:10-08:00",
+  "stage": 2,
+  "requirements": [
+    "REQ-VISION-45-003",
+    "REQ-VISION-45-105",
+    "REQ-VISION-45-106",
+    "REQ-VISION-45-107",
+    "REQ-VISION-45-108",
+    "REQ-VISION-45-109",
+    "REQ-VISION-45-110",
+    "REQ-VISION-45-149",
+    "REQ-VISION-45-165",
+    "REQ-VISION-45-323",
+    "REQ-VISION-45-328",
+    "REQ-VISION-45-348"
+  ],
+  "status": "COMPLETED",
+  "transitions": [
+    "PLANNED",
+    "IN_PROGRESS",
+    "IN_REVIEW",
+    "COMPLETED"
+  ],
+  "count": 4,
+  "release": false,
+  "blockers": [],
+  "tests": {
+    "pytest": 429,
+    "vitest": 90,
+    "relay": 4,
+    "edge": 10,
+    "routeSupplement": 2
+  },
+  "checks": {
+    "unit": "PASS",
+    "integration": "PASS",
+    "e2e": "PASS",
+    "realData": "PASS",
+    "model": "NOT_APPLICABLE",
+    "coach": "NOT_RUN",
+    "legacyBoundaries": [
+      1,
+      100,
+      101,
+      500
+    ],
+    "legacyMaximum": 100
+  },
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": true
+    },
+    {
+      "width": 1180,
+      "height": 820,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "keyboard": true,
+      "touch": true,
+      "outcome": "PASS",
+      "rotation": true
+    }
+  ],
+  "selection": {
+    "requests": 49,
+    "errors": [],
+    "readOnlyPreview": true,
+    "resolutions": 1,
+    "assets": "No eligible branding or layout thumbnail bytes in the reviewed manifest",
+    "region": "Unknown where unverified",
+    "maximumRealTeamHistory": 46
+  },
+  "device": {
+    "events": 1,
+    "violations": 0,
+    "exceptions": 0,
+    "known": false,
+    "nestedReturn": true,
+    "withdrawn": true
+  },
+  "eviction": {
+    "events": 2,
+    "violations": 0,
+    "exceptions": 0,
+    "equal": true,
+    "withdrawn": true
+  },
+  "deploymentSha256": "6208ebd283de0e9ef8c7e603177e718d51962f6ff2fcf30e5b96187a20459e19",
+  "outputs": {
+    "assets/Chart-Dn3blgJj.js": "e1544be921179fd6fc5913e1ce2b2404d07c7362997f41e9347b461236d50d2f",
+    "assets/CreditOptions-CUeKkAEe.js": "246c5fae3704e1614e8d116f0ab87a8c9bcdd03bfd7a2fd7e248470714ac9d0d",
+    "assets/DataCenter-DIJI9tLx.js": "73f547fb6518b1c93dcc94a1d8677a80c4ae54cb3ca54614a879626a4d1839ba",
+    "assets/device-worker-DEZPYkHR.js": "be431f989230669e3f8cc51109c9be3fa0963054a3bce986fe557a7e18f4a0f5",
+    "assets/Findings-DJ5GjTDs.js": "dfadf5ba17ee9d94731afff27ca1aed72c97786a94898e9e8760bb78b28d872b",
+    "assets/History-DM-wgLtf.js": "35d47f52bbeaca3eebdd0021f1d1772303cf2f997a01de4b3c0378a115e691f7",
+    "assets/index-C1yrLA_W.js": "b85613ab30bdf5452b13cd3459c1a4b035bb9891cfb099f47ccb00d2cfb8d731",
+    "assets/index-TMTiqhUT.css": "7fea8debc4cae3bcc1be2f9d2997a9c07e51fa78727b6ec179405a648445d337",
+    "assets/Integrations-Bvyq85Ce.js": "faacaf124d8a1cd71fed3789dd94970f01ada7c485029b9a73cff9cf2ca8707d",
+    "assets/Management-DQDrWHkL.js": "e49151a0b69ccf9df6fd79eed9a89b1301ec156643f816c74eec6ce84c3313ab",
+    "assets/Participant-BNjydXsv.css": "2b9fa1269d4fe12258b28e2a8b8b6fe1df92f69b5361c516b3a6598952e27542",
+    "assets/Participant-CaI2K3zA.js": "7e2166997573a123e2c2a8c71f2da8ad61f09fdfabc450f79bbf522830297679",
+    "assets/Quality-CTydlL2h.js": "83313631153254547f3b2f8e53df454a9e7c0497a713c19943d79b2b8c304f78",
+    "assets/Rehearsal-CWD9BUDK.js": "f35b4a21d4ed853543cc6b5e78d6cf376d3c0d9161a8efcadbe2a4a7d85e3674",
+    "assets/Reports-Bted_Inx.js": "fd19d99367beb4d4bf9d014b1db8f80b46c8f16df55bea390bc459b1bc960754",
+    "assets/Video-DEihilNV.js": "cc7cfaf089724f37e11e69c856950510ec4ffe425a3b60409cc85d499eb5c444",
+    "assets/Views-CGf8Rn8K.js": "4cea34bce668c5cc4105db2a3424bbff0123d5e12de0b80c27282908ac46e0c7",
+    "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141",
+    "index.html": "e233e9b5bf0b39600d9f842756a2405707d73e3c455dcb6b7ba922ed80e1718b"
+  },
+  "review": "2026-12-20T18:20:07-08:00",
+  "newInputs": {
+    "backend/selection.py": "86994e7d267890a9ceb4caa9314ab313168923308073550da57afd90544414ca",
+    "docs/echocore/3.2/HANDOFF-EC-03-001.md": "b621bc9d63b54a8215b44aba6b2fcb4ed21f0a8cb3b98afb5846aca6d7de27cc",
+    "docs/echocore/3.2/changes-003.json": "c5e36425c29782416914e069ecb5ca35478f2b85100dc90ac2e99c25683c9db5",
+    "frontend/e2e/selection32.spec.ts": "a25b8b9c3233d75d93fd8885b6930b25da54a026c91c0e4b29b0458b8175439a",
+    "frontend/src/echocore/selection.test.ts": "3771497948dde31d50d01e52038d03704491034befcea0df04d349cde1d2d793",
+    "frontend/src/echocore/selection/Assets.tsx": "9925e44bee8b14019095aae591d5bd15a093c5d65bcc6ef77a55ba8fd599a552",
+    "frontend/src/echocore/selection/Context.tsx": "6d32a92370e7c4254d59cafd6dcf503d8235a2997098895c9d55215f46da4c5b",
+    "frontend/src/echocore/selection/Directory.tsx": "7377f75a01e5f721b132c797637a360fb29f304cac570bac76604bb3b0c427fc",
+    "frontend/src/echocore/selection/Filters.tsx": "031e34dfbba9075b9bed5d3d88ea8c929e58ab63c7ff458356c4dfbb1eece245",
+    "frontend/src/echocore/selection/Selection.tsx": "8952fd8dec8284e61e2cd0c00326802103fbfb32d4de9a147bea12b3e5ac84fa",
+    "frontend/src/echocore/selection/model.ts": "0fbaf54ff074e4bb014398201d8afba7216b2c37d80b79897af2cd17c4f9bb56",
+    "frontend/src/echocore/selection/selection.css": "75987f65c8425eed23fc445e9715ddbd4267364acada63ac2d937ccc65d1e448",
+    "scripts/echocore_pins.py": "c28246322a942bdbd6b5498093b966e669a7fe8d0ec549b5d0c517ad70e68657",
+    "scripts/echocore_selection.py": "8455e9a5cd0c69e78fa16d60dc81ccd357fb8ea91c0746bbd0a96e92de716ab6",
+    "tests/test_echocore_selection.py": "b087c555a49d8e12b3f68e4fad3a4899737c9f9398ee3798eb5d15d82ead3540"
+  },
+  "stop": "2026-12-20T18:20:45-08:00"
+}

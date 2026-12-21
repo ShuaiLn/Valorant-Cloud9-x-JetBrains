@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { get } from "./api";
 import { Feedback } from "./Access";
 import { entries, type Scope } from "./Explorer";
-type Chapter = { map: string; round: number; kill?: string; seconds: number };
-export type Video = {
-  id: string;
-  map: string | null;
-  number: number;
-  embed: boolean | null;
-  chapters: Chapter[];
-};
+import {
+  highlights,
+  kind,
+  type Video,
+  type Chapter,
+} from "./echocore/replay/publisher";
+import { useReplayMemory } from "./echocore/state/replay";
+export type { Video } from "./echocore/replay/publisher";
 type Result = {
   status: string;
   index: string;
@@ -27,6 +27,7 @@ function label(v: Video) {
 type Player = {
   destroy: () => void;
   seekTo: (seconds: number, allow: boolean) => void;
+  getCurrentTime?: () => number;
 };
 type YT = {
   Player: new (
@@ -60,15 +61,38 @@ function api() {
     document.head.append(script);
   }));
 }
-function Frame({ video, seek }: { video: Video; seek?: Chapter }) {
+export function Frame({
+  video,
+  seek,
+  onSeek,
+  onError,
+  onTime,
+}: {
+  onTime?: (seconds: number) => void;
+  video: Video;
+  seek?: Chapter;
+  onSeek?: (c: Chapter) => void;
+  onError?: () => void;
+}) {
   const box = useRef<HTMLDivElement>(null),
     player = useRef<Player | null>(null);
   const [status, update] = useState("Loading YouTube player…");
   const [ready, markReady] = useState(false);
+  const failedPlayer = useRef(false);
+  const [running, run] = useState(false);
+  const applied = useRef<Chapter | undefined>(undefined);
+
   useEffect(() => {
     let live = true;
-    const failed = () =>
-      live && update("Embedded playback unavailable. Try the YouTube link.");
+    const failed = () => {
+      if (!live) return;
+      live = false;
+      failedPlayer.current = true;
+      clearTimeout(timer);
+      onError?.();
+      markReady(false);
+      update("Embedded playback unavailable. Try the YouTube link.");
+    };
     const timer = setTimeout(failed, 20000);
     api()
       .then((yt) => {
@@ -96,6 +120,7 @@ function Frame({ video, seek }: { video: Video; seek?: Chapter }) {
             },
             onError: failed,
             onStateChange({ data }) {
+              if (live) run(data === 1);
               if (live && [1, 2, 0].includes(data))
                 update(
                   data === 1 ? "Playing" : data === 2 ? "Paused" : "Ended",
@@ -114,12 +139,40 @@ function Frame({ video, seek }: { video: Video; seek?: Chapter }) {
     };
   }, [video.id]);
   useEffect(() => {
-    if (seek && ready) player.current?.seekTo(seek.seconds, true);
+    if (!ready || !running || !onTime) return;
+    const id = setInterval(() => {
+      const seconds = player.current?.getCurrentTime?.();
+      if (seconds != null && Number.isFinite(seconds)) onTime(seconds);
+    }, 400);
+    return () => clearInterval(id);
+  }, [ready, running, onTime]);
+  useEffect(() => {
+    if (
+      seek &&
+      ready &&
+      player.current &&
+      applied.current !== seek &&
+      !failedPlayer.current
+    ) {
+      applied.current = seek;
+      try {
+        player.current.seekTo(seek.seconds, true);
+        if (!failedPlayer.current) {
+          onTime?.(seek.seconds);
+          onSeek?.(seek);
+        }
+      } catch {
+        onError?.();
+        update("Embedded playback unavailable. Try the YouTube link.");
+      }
+    }
   }, [seek, ready]);
   return (
     <>
-      <div ref={box} className="frame" />
-      <p role="status">{status}</p>
+      <div className="ec-player">
+        <div ref={box} className="frame" />
+        <p role="status">{status}</p>
+      </div>
     </>
   );
 }
@@ -132,6 +185,7 @@ export function VideoRoom({
   bookmarks: Record<string, Video[]>;
   onSave: (sid: string, items: Video[]) => void;
 }) {
+  const memory = useReplayMemory();
   const matches = scope ? entries(scope) : [];
   const [sid, choose] = useState(matches[0]?.id || FINAL);
   const [result, set] = useState<Result>(),
@@ -140,21 +194,28 @@ export function VideoRoom({
     [seek, jump] = useState<Chapter>(),
     [link, correct] = useState(""),
     [query, search] = useState("");
+  const [time, track] = useState<number>();
   const saved = bookmarks[sid] ?? [];
   const save = (items: Video[]) => onSave(sid, items);
   useEffect(() => {
     const ac = new AbortController();
+    if (memory) memory.footage = undefined;
     set(undefined);
     fail("");
     pick(0);
     jump(undefined);
+    track(undefined);
     get<Result>(
       "/matches/" + sid + "/vods/discover",
       ac.signal,
       query ? { link: query } : {},
     )
       .then((data) => {
-        if (!ac.signal.aborted) set(data);
+        if (!ac.signal.aborted) {
+          if (memory && scope)
+            memory.footage = { scope: scope.id, sid, videos: data.videos };
+          set(data);
+        }
       })
       .catch(() => {
         if (!ac.signal.aborted)
@@ -208,13 +269,13 @@ export function VideoRoom({
         <Feedback>Checking official recordings…</Feedback>
       ) : (
         <>
-          <div className="pair">
+          <div className="ec-video-source">
             <div>
               <small>Video</small>
               <h2>{result.status}</h2>
             </div>
             <div>
-              <small>Round and kill index</small>
+              <small>Publisher index</small>
               <h2>{result.index}</h2>
             </div>
           </div>
@@ -230,6 +291,7 @@ export function VideoRoom({
                   onClick={() => {
                     pick(i);
                     jump(undefined);
+                    track(undefined);
                   }}
                 >
                   {label(v)}
@@ -247,7 +309,12 @@ export function VideoRoom({
               {video.embed === false ? (
                 <Feedback>Embedding disabled by the publisher.</Feedback>
               ) : (
-                <Frame key={video.id} video={video} seek={seek} />
+                <Frame
+                  key={video.id}
+                  video={video}
+                  seek={seek}
+                  onTime={track}
+                />
               )}
               <button
                 onClick={() =>
@@ -262,32 +329,16 @@ export function VideoRoom({
                   ? "Remove from highlights"
                   : "Add to highlights"}
               </button>
-              <h3>Verified chapters</h3>
-              {video.chapters.length ? (
-                video.chapters.map((c) => (
-                  <div className="record" key={c.seconds}>
-                    <button
-                      disabled={video.embed === false}
-                      onClick={() => jump({ ...c })}
-                    >
-                      {c.map} · Round {c.round}
-                      {c.kill && " · Kill " + c.kill}
-                    </button>
-                    <a
-                      target="_blank"
-                      rel="noreferrer"
-                      href={watch(video, c.seconds)}
-                    >
-                      Open at {c.seconds} s
-                    </a>
-                  </div>
-                ))
-              ) : (
-                <Feedback>
-                  No verified timing for this video. Game clocks cannot
-                  establish video positions.
-                </Feedback>
-              )}
+              <details className="ec-footage-list" open={innerWidth > 1280}>
+                <summary>Browse highlights</summary>
+                <Highlights
+                  key={video.id}
+                  time={time}
+                  video={video}
+                  seek={seek}
+                  jump={jump}
+                />
+              </details>
             </>
           )}
         </>
@@ -332,6 +383,95 @@ export function VideoRoom({
           Automatic discovery
         </button>
       </form>
+    </section>
+  );
+}
+
+export function Highlights({
+  video,
+  seek,
+  jump,
+  time,
+}: {
+  time?: number;
+  video: Video;
+  seek?: Chapter;
+  jump: (v: Chapter) => void;
+}) {
+  const [filter, set] = useState("");
+  const rows = highlights(video, filter);
+  const current =
+    time == null
+      ? seek
+      : highlights(video, "")
+          .filter((c) => c.seconds <= time)
+          .at(-1);
+  const i = rows.findIndex(
+    (c) =>
+      c.seconds === current?.seconds && c.highlightId === current?.highlightId,
+  );
+  const enabled = video.embed !== false;
+  return (
+    <section className="ec-highlights">
+      <h3>Video Highlights</h3>
+      {time != null && (
+        <p>
+          Publisher time · {Math.floor(time / 60)}:
+          {String(Math.floor(time % 60)).padStart(2, "0")}
+        </p>
+      )}
+      {video.chapters.length ? (
+        <>
+          <div className="ec-line">
+            <select
+              aria-label="Highlight kind"
+              value={filter}
+              onChange={(e) => set(e.target.value)}
+            >
+              <option value="">All chapters</option>
+              {[...new Set(video.chapters.map(kind))].map((k) => (
+                <option key={k}>{k}</option>
+              ))}
+            </select>
+            <button
+              disabled={!enabled || i <= 0}
+              onClick={() => jump({ ...rows[i - 1] })}
+            >
+              Previous highlight
+            </button>
+            <button
+              disabled={!enabled || i + 1 >= rows.length}
+              onClick={() => jump({ ...rows[i + 1] })}
+            >
+              Next highlight
+            </button>
+          </div>
+          {rows.map((c, j) => (
+            <div className="ec-line" key={j}>
+              <button
+                aria-current={j === i ? "true" : undefined}
+                disabled={!enabled}
+                onClick={() => jump({ ...c })}
+              >
+                {c.map} · Round {c.round}
+                {c.kill && " · Kill " + c.kill}
+              </button>
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href={watch(video, c.seconds)}
+              >
+                Open at {c.seconds} s
+              </a>
+            </div>
+          ))}
+        </>
+      ) : (
+        <Feedback>
+          No verified timing for this video. Game clocks cannot establish video
+          positions.
+        </Feedback>
+      )}
     </section>
   );
 }

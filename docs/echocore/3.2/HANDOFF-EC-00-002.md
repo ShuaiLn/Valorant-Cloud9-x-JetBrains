@@ -1,0 +1,36 @@
+# HANDOFF-EC-00-002
+
+20 December 2026 Pacific · REQ-VISION-45-000 and REQ-VISION-45-301 · ADR-EC-00 · VERIFY-EC-00
+
+[Progress](Progress.md) · [Dated observation](readiness-002.json) · [First attempt](HANDOFF-EC-00-001.md) · [Authority](../../../UIUX%20plan.md#step-0)
+
+## Decision
+
+Ready for an owner push of `4bd51beae4b36b1f97ed4ef8f20f6349519353de` to celeste-eureka. EC-00 remains blocked on the authenticated Preview journey. EC-01 is gated. No Production, database, API, schema, grant, signed routing or deployment change. The single Preview correction is below.
+
+| Check | Scope and result |
+|---|---|
+| DEV · PASS | Owner merge 1cb6d2f4a202 has both 318498849cf3 and f3bf2ed9ec70 as parents. The isolated checkout advanced by fast-forward. All 483 earlier checkpoint files matched beforehand. No reconciliation patch applied. The merged master plan included 42 extra draft lines. Archived the merged file separately and restored the pinned main copy. The complete original draft remains byte-identical in MASTER_PLAN (1).md. All 581 review inputs now match, including the three demos and the three current plans. |
+| CONFIG · PASS | Repository link, latest automatic Git deployment, SHA, protected branch alias and Production identity rechecked. Effective Production target unchanged. Same root, ignore rules and 105 deployment inputs. |
+| ISOLATION · FAIL on serving build | Scoped Preview role and 017 route checks passed. The deployed app denies its own browser origin. The local 017 harness rejects cross-environment reads, cancellation, stale commits and misdirected relay traffic. Authenticated hosted session verification awaits the corrected build. |
+| PREVIEW · FAIL on serving build | Anonymous platform request redirected (302). Protected health returned 200 and ready, signed-out session 401 with no-store. An empty-session logout with the exact branch Origin returned 403, as did an unrelated Origin. The shared guard runs before credential evaluation. No login credentials submitted to this failing build. |
+
+## Diagnosis and correction
+
+The previous Git Preview still returned HTTP 500 on a bounded health check. The scoped Vercel Runtime Logs search matched the restricted-login exception during import in backend/config.py at lines 71 and 59. The old username check accepted only the retired parent login format. No direct database variable was present. The integrated code accepts the environment-specific role, as confirmed by the branch build and synthetic startup checks. Both affected endpoints now reach FastAPI. No raw logs, provider values or credentials were retained.
+
+Supabase read-only metadata confirmed 17 migrations through 017, 47 RLS tables, 67 policies and 18 restrictive policies. All five routed tables have a non-null environment column. The worker environment function is invoker-scoped and checks session identity. The Preview login has one inherited parent, a six-connection limit, the expected timeouts and search path, health access and job permissions. One pooled connection was visible. No Production membership, superuser, replication, role creation, database creation, RLS bypass, private schema creation, Vault usage or access to dispatch tickets and route tables. Parent NOLOGIN remains. The existing Preview route is enabled with its own fixed, healthy worker target. Production and Preview have distinct routes. No direct connection with stale local tooling and no shared database writes.
+
+The remaining 403 is independent. The Preview browser must use a branch-specific origin. No branch override existed. Created one encrypted APP_BASE_URL entry for Preview on celeste-eureka only. Readback found exactly one scoped override. All 24 previous entry identities, timestamps and scopes matched. No decryption, changes to shared settings, project protection, database roles, secrets, signing or callback behavior. The fixed worker is a separate deployment. Never redirect it to the browser alias. The alias and deployments remained unchanged after the correction.
+
+## Regression and recovery
+
+- Approved Python 3.12.8, Node 22.12.0, npm 10.9.0. The 78-package validator and independent graph passed, with 72 historical completions. Reviewed all six root management files against main. All are byte-identical to their accepted main versions. Retain prior release, licensing and forecast holds.
+- 158 pytest checks passed in 64.39 seconds with two warnings. Reran both new origin tests successfully after isolating client shutdown from application background startup. Ruff passed. The new tests reproduce the 403, require valid scoped role and TLS, and check login, session, administrator denial, foreign logout denial and logout. The checker now rejects mismatched branch aliases, missing HTTP proof, stale checkout and unexpected responses, including the observed 403. E2E-EC-00-A/B decision tests are distinct from hosted approval.
+- 70 Vitest checks, four relay tests and TypeScript/Vite build passed. Two ignored Lucide directives. Ten assets, 1,144,377 bytes. No source map, restricted path, key pattern or server setting match in the corresponding scans. Startup took 2.060 s with 972 response bytes. API including launcher children used 1.609 CPU seconds and 116,236,288 peak bytes. Vite used 6.188 CPU seconds and 407,371,776 peak bytes. Three Edge integration and isolation checks passed in 25.4 s, including revocation in both themes. Earlier candidate evidence applies to the unchanged presentation. No EC-01 visuals generated.
+- Reproduce from the development worktree with the approved SDK and local 017 cluster. Use scripts.validate, pytest -q for test_echocore_readiness, test_echocore_origin, test_worker_routing, test_production_auth, test_isolation, test_package, test_revision, test_phase5_supplement, test_foundation, test_sync, test_jobs, test_dispatch_sql, test_updates, test_resource_budget and test_phase8 under tests. Run npm.cmd --prefix frontend test and run build, node --experimental-strip-types --test tests/worker_relay.mjs, scripts.startup on free ports, then python -B -m benchmarks.integration isolation integration. The verified price seed remains ignored. Local PostgreSQL was returned to its previous stopped state.
+- Private checkpoint EchoCore-EC00-20261220-1224 retains the owner merge plan and the handoff source-only ZIP with SHA-256, inventory and byte-verified restore. Original checkout and old archives remain intact. Roll back locally by restoring the owner merge in a separate checkout. To undo the Preview correction, remove only the new branch-scoped override after confirming its scope. Preserve all existing entries and fixed routing. Do not overwrite branch history.
+
+## Resume at the deployment boundary
+
+After owner confirmation, compare the exact pushed SHA, alias, Git deployment, protection and Production identity again. Require ready health, anonymous session denial, browser-origin acceptance, foreign-origin denial, real code login, a permitted read and a rejected admin request. Use temporary Preview-only access through the existing protected mechanism and revoke it. Confirm unchanged 017 permissions and isolated access. Append a new dated check and run the readiness checker against that record. This pre-push observation must stay failed. Proceed directly to EC-01 only after the gate passes.

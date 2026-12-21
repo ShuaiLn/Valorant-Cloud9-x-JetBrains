@@ -51,6 +51,8 @@ export function snapshot(
       !b.break &&
       a.order !== "Conflicting" &&
       b.order !== "Conflicting" &&
+      BigInt(b.tickNs) >= BigInt(a.tickNs) &&
+      BigInt(b.tickNs) - BigInt(a.tickNs) <= 3000000000n &&
       Math.abs(diff(a)) <= seconds * 1000 &&
       Math.abs(diff(b)) <= seconds * 1000
     );

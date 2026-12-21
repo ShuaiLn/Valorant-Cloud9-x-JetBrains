@@ -6,7 +6,8 @@ import os
 import secrets
 import time
 from contextlib import contextmanager
-from typing import Literal
+from contextvars import ContextVar
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -16,9 +17,29 @@ from pydantic import BaseModel, ConfigDict, Field
 from .config import GRID_END, GRID_REVISION, POLICY, engine, grid_active, settings, starter_until
 
 router = APIRouter()
+selection_session = ContextVar("selection_session", default=None)
 COOKIE = "match_room"
 Audience = Literal["visitor", "participant", "judge"]
-GRID_AUDIENCES = ("participant", "judge")
+# Only the compatibility adapter accepts historical audience names.
+LEGACY = {"visitor": "summary", "judge": "evaluation", "participant": "project"}
+TAGS = {"summary": "ec2-summary", "evaluation": "ec2-evaluation", "project": "grid1-participant"}
+Purpose = Literal["summary", "evaluation", "project"]
+MEDIA = "application/vnd.echocore.v3+json"
+
+
+def current(request: Request):
+    return request.headers.get("accept") == MEDIA
+
+
+def bind(request: Request, token: str):
+    # An opaque continuity marker cannot authenticate a request on its own.
+    marker = digest("ec2/continuity/" + token)
+    expected = request.headers.get("x-ec-session")
+    if expected is not None and expected != marker:
+        raise HTTPException(401)
+    if request.cookies.get(ADMIN) and request.cookies.get(COOKIE):
+        raise HTTPException(401)
+    return marker
 
 
 def digest(value, key="SESSION_SECRET"):
@@ -39,7 +60,12 @@ def transaction(owner=None):
             """SELECT set_config('match.environment',%s,true),
                       set_config('match.sync_destination',%s,true),
                       set_config('match.internal',%s,true),set_config('match.owner',%s,true)""",
-            (settings.environment, settings.sync_destination, "on" if owner is None else "off", str(owner or "")),
+            (
+                settings.environment,
+                settings.sync_destination,
+                "on" if owner is None else "off",
+                str(owner or ""),
+            ),
         )
         yield db
 
@@ -57,46 +83,59 @@ def checked_session(request: Request):
     token = request.cookies.get(COOKIE)
     if not token:
         raise HTTPException(401)
+    marker = bind(request, token)
     with transaction() as db:
         row = db.execute(
             """UPDATE private.sessions s SET touched=now() FROM private.codes c
             WHERE s.digest=%s AND c.id=s.owner AND NOT c.revoked AND c.expires>now()
+            AND split_part(c.digest, ':', 1)=ANY(%s)
             AND s.issued>now()-interval '8 hours' AND s.touched>now()-interval '30 minutes'
             RETURNING s.owner, split_part(c.digest, ':', 1) AS tag,
             floor(extract(epoch FROM c.expires))::bigint AS code_end,
             floor(extract(epoch FROM s.issued + interval '8 hours'))::bigint AS session_end""",
-            (digest(token),),
+            (digest(token), list(TAGS.values())),
         ).fetchone()
     if not row:
         raise HTTPException(401)
+    row["binding"] = marker
+    row["purpose"] = next(p for p, tag in TAGS.items() if tag == row["tag"])
     return row
 
 
-async def access_session(session: dict = Depends(checked_session)):
+async def access_session(session: Annotated[dict, Depends(checked_session)]):
     # FastAPI copies this task's context into synchronous route handlers.
     # A browser judge grant authorizes device processing only.
     until = 0
     if settings.local and session["tag"] == "grid1-participant":
         until = min(session["code_end"], session["session_end"], GRID_END)
     token = starter_until.set(until)
+    continuity = selection_session.set(session["binding"])
     try:
         yield session
     finally:
+        selection_session.reset(continuity)
         starter_until.reset(token)
 
 
-def visitor(session: dict = Depends(access_session)):
+def visitor(session: Annotated[dict, Depends(access_session)]):
     return session["owner"]
 
 
-def code_digest(code: str, audience: Audience):
-    # A versioned, purpose-bound digest keeps migration 015 and legacy visitor codes compatible.
-    if audience == "visitor":
-        return digest(code, "ACCESS_CODE_PEPPER")
-    if audience not in GRID_AUDIENCES:
-        raise ValueError("Unknown access audience")
-    prefix = f"grid1-{audience}:"
+def code_digest(code: str, audience: str):
+    purpose = LEGACY.get(audience, audience)
+    if purpose not in TAGS:
+        raise ValueError("Unknown purpose")
+    prefix = TAGS[purpose] + ":"
     return prefix + digest(prefix + code, "ACCESS_CODE_PEPPER")
+
+
+def candidates(code):
+    # Include retired digests in the collision check, never in the allowlist.
+    old = "grid1-judge:"
+    return [code_digest(code, p) for p in TAGS] + [
+        digest(code, "ACCESS_CODE_PEPPER"),
+        old + digest(old + code, "ACCESS_CODE_PEPPER"),
+    ]
 
 
 class Login(BaseModel):
@@ -122,14 +161,17 @@ def administrator(request: Request):
     if not token or not generation:
         raise HTTPException(401)
     with transaction() as db:
-        if not db.execute(
+        marker = bind(request, token)
+        row = db.execute(
             """UPDATE private.admin_sessions SET touched=now()
             WHERE digest=%s AND generation=%s AND touched>now()-interval '15 minutes'
-            AND issued>now()-interval '1 hour' RETURNING issued""",
+            AND issued>now()-interval '1 hour' RETURNING
+            floor(extract(epoch FROM issued + interval '1 hour'))::bigint AS session_end""",
             (digest(token), digest(generation)),
-        ).fetchone():
+        ).fetchone()
+        if not row:
             raise HTTPException(401)
-    return True
+    return {"binding": marker, **row}
 
 
 class Password(BaseModel):
@@ -183,8 +225,9 @@ def authenticate(data, request, response):
         else:
             code = db.execute(
                 """UPDATE private.codes SET last_used=now(),sign_ins=sign_ins+1
-                WHERE digest=ANY(%s) AND NOT revoked AND expires>now() RETURNING id""",
-                ([code_digest(data.code, a) for a in ("visitor", *GRID_AUDIENCES)],),
+                WHERE digest=ANY(%s) AND NOT revoked AND expires>now()
+                AND (SELECT count(*) FROM private.codes WHERE digest=ANY(%s))=1 RETURNING id""",
+                ([code_digest(data.code, p) for p in TAGS], candidates(data.code)),
             ).fetchone()
             valid = bool(code)
         if valid:
@@ -211,6 +254,8 @@ def authenticate(data, request, response):
             )
     if not valid:
         raise HTTPException(401)
+    if current(request):
+        return {"authenticated": True}
     return describe(admin)
 
 
@@ -226,24 +271,39 @@ def admin_login(data: Password, request: Request, response: Response):
 
 @router.get("/auth/session")
 def session(request: Request):
-    if request.cookies.get(ADMIN):
-        administrator(request)
-        return describe(True)
-    checked_session(request)
-    return describe(False)
+    admin = bool(request.cookies.get(ADMIN))
+    row = administrator(request) if admin else checked_session(request)
+    if not current(request):
+        return describe(admin)
+    return {
+        **describe(admin),
+        "role": "administrator" if admin else "participant",
+        "purpose": row.get("purpose", "management"),
+        "binding": row["binding"],
+        "expires": min(row["session_end"], row.get("code_end", row["session_end"])),
+    }
 
 
 @router.post("/auth/logout")
 def logout(request: Request, response: Response):
     origin(request)
+    if request.headers.get("x-ec-session"):
+        bind(request, request.cookies.get(ADMIN) or request.cookies.get(COOKIE, ""))
     with transaction() as db:
         clear(db, request, response)
     return {"authenticated": False}
 
 
-def issue(days=7, label="Access code", audience: Audience = "visitor"):
+def issue(days=7, label="Access code", audience: Purpose | Audience = "summary", replaces=None):
     code = secrets.token_urlsafe(24)
     with transaction() as db:
+        if replaces:
+            if not db.execute(
+                "UPDATE private.codes SET revoked=true WHERE id=%s AND NOT revoked RETURNING id",
+                (replaces,),
+            ).fetchone():
+                raise HTTPException(409)
+            db.execute("DELETE FROM private.sessions WHERE owner=%s", (replaces,))
         row = db.execute(
             """INSERT INTO private.codes(digest,expires,label)
             VALUES (%s,now()+%s*interval '1 day',%s) RETURNING id""",
@@ -255,7 +315,9 @@ def issue(days=7, label="Access code", audience: Audience = "visitor"):
 class CodeOptions(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     label: str = Field(min_length=1, max_length=60)
-    audience: Audience = "visitor"
+    purpose: Purpose | None = None
+    audience: Audience | None = None
+    replaces: UUID | None = None
     days: int = Field(ge=1, le=365, default=7)
 
 
@@ -266,18 +328,31 @@ class Change(BaseModel):
 
 
 @router.get("/admin/access-codes", dependencies=[Depends(administrator)])
-def codes():
+def codes(request: Request):
     with transaction() as db:
-        return db.execute("""SELECT id,label,created,expires,revoked,expires<=now() AS expired,
+        rows = db.execute("""SELECT id,label,created,expires,revoked,expires<=now() AS expired,
              last_used,sign_ins,CASE split_part(digest, ':', 1)
-               WHEN 'grid1-judge' THEN 'judge' WHEN 'grid1-participant' THEN 'participant'
-               ELSE 'visitor' END AS audience
+               WHEN 'ec2-evaluation' THEN 'evaluation' WHEN 'grid1-participant' THEN 'project'
+               WHEN 'ec2-summary' THEN 'summary' ELSE 'retired' END AS purpose
              FROM private.codes ORDER BY created DESC NULLS LAST,id""").fetchall()
+    if not current(request):
+        aliases = {v: k for k, v in LEGACY.items()}
+        for row in rows:
+            row["audience"] = aliases.get(row.pop("purpose"), "visitor")
+    return rows
 
 
 @router.post("/admin/access-codes", dependencies=[Depends(administrator)], status_code=201)
-def create(data: CodeOptions):
-    key, code = issue(data.days, data.label, data.audience)
+def create(data: CodeOptions, request: Request):
+    if current(request):
+        if not data.purpose or "audience" in data.model_fields_set:
+            raise HTTPException(422)
+        purpose = data.purpose
+    else:
+        if data.purpose or data.replaces:
+            raise HTTPException(422)
+        purpose = LEGACY[data.audience or "visitor"]
+    key, code = issue(data.days, data.label, purpose, data.replaces)
     return {"id": key, "code": code}
 
 
@@ -314,20 +389,21 @@ def device_access(request: Request, response: Response):
     """Authorize the private browser workspace without accepting any match identifier."""
     session = checked_session(request)
     owner = session["owner"]
-    audience = next((a for a in GRID_AUDIENCES if session["tag"] == "grid1-" + a), "visitor")
+    purpose = session["purpose"]
     stop = min(GRID_END, session["code_end"])
     now = int(time.time())
     enabled = (
-        audience in GRID_AUDIENCES
+        purpose in ("project", "evaluation")
         and POLICY["starter"][0]
-        and (audience != "judge" or POLICY["starter"][3])
+        and (purpose != "evaluation" or POLICY["starter"][3])
         and grid_active(now)
         and now < stop
     )
     response.headers["Cache-Control"] = "private, no-store"
     return {
         "enabled": enabled,
-        "audience": audience,
+        **({"cutoff": stop} if current(request) else {}),
+        "audience": purpose if current(request) else next(a for a, p in LEGACY.items() if p == purpose),
         "revision": GRID_REVISION,
         "until": min(stop, session["session_end"], now + 300),
         "cacheUntil": min(stop, now + 86400),

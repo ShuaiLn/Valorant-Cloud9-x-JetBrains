@@ -1,0 +1,50 @@
+# HANDOFF-EC-06-001 | EchoCore 3.2
+
+2026-12-20T18:27:25-08:00 | PLANNED to IN_PROGRESS. Authorized local replay reconstruction on celeste-eureka at 4bd51beae4b36b1f97ed4ef8f20f6349519353de. EC-03 and EC-04 accepted. All 665 EC-03 sources including the 3.2 specifications matched. Predecessor archive a89ef3600acc30bdddeb43407f81636566d087f7de433e7a621af5f6c04b21ef. Use the 017 readers and existing grants. No external service changes or EC-07.
+
+## ADR-EC-06 · Commit one authorized observation
+
+The clock in [clock.ts](../../../frontend/src/echocore/replay/clock.ts) advances by ordered source ticks. Requested and committed indices are distinct while buffering. The board, lanes and timeline read one committed frame. A missing page stops advancement. Gaps, clock conflicts and feed interruptions require an explicit step. Visibility changes pause replay. A temporary read failure clears observations and retains a retry locator subject to a fresh event and mask check. Selection, scope and grant invalidation retire stale work.
+
+The authenticated v1 replay window adds an optional timeline projection. The prior reader, cursor and page bounds of 100 events and 512 KiB still apply. The private Worker projects the same fields from authorized device frames. Reuse one bounded server round projection and a small rolling set of client windows. This avoids fetching full rounds on every seek. Schema 017, accounts, provider rights, migrations, environment and hosting routes are unchanged. Keep protected device records off the server and out of the archive.
+
+### Reconstruction and trace · REQ-VISION-45-006 · REQ-VISION-45-351
+
+| E2E-EC-06-R field | Implementation and verification |
+|---|---|
+| New composition | REQ-VISION-45-111, REQ-VISION-45-113, REQ-VISION-45-114. The EC-03 score and actual opponents frame a central stage with selectable player lanes. The full-width timeline directly precedes supported findings. |
+| Presentation replaced | REQ-VISION-45-119, REQ-VISION-45-311. Replaced transport, list, board layout, death modal and video page. The responsive rail uses one measured time axis, connecting lines, grayscale death marks and an accessible list. |
+| Preserved functionality | REQ-VISION-45-120, REQ-VISION-45-316. Keep snapshots, equipment, life boundaries, damage, casts, original death, classified trade and direct return. The inspection close commits its point. The single in-flow drawer uses the existing classifier. |
+| Reuse and extension | REQ-VISION-45-309, REQ-VISION-45-319. EC-04 checks membership and event identity before preview and again at navigation. Nested return restores focus, filters, scroll, camera and paused frame. Historical pattern links remain exploratory. No strict counterexamples without comparable layout and opportunity evidence. |
+| New frontend | REQ-VISION-45-123, REQ-VISION-45-125, REQ-VISION-45-306. Phase overlays, team context, compact scrubber, precise source ordinals and collision groups keep timestamps intact. Mode switches preserve separate observation ranges. |
+| Migration and regression | REQ-VISION-45-124, REQ-VISION-45-307. Independent video transport and filtered highlights. Accept only explicit current publisher segments and matched source events. Test eligible and rejected links, chapter seeks and both exit choices with controlled metadata. VERIFY-008 stays partial. No live alignment claim. |
+| Visual and interaction checks | REQ-VISION-45-127. Check desktop pinning, short-screen reflow, keyboard and touch, rotation, fullscreen, reduced motion, grouping and no scroll seeks. Spatial and Heatmap select observation ranges. What-If hides all transports and preserves its original frame. |
+| Removal and fallback | REQ-VISION-45-132. Removed superseded presentation and kept the original observation readers, probe and permission gates. No qualified probability layer. Use native XY and initial badges when calibrated art or licensed portraits are missing. EC-05 and EC-07 work remains outside this checkpoint. |
+
+### ISSUE-EC-06 · Retained attempts
+
+The early Edge runs exposed collapsed picker and disclosure selectors. The interrupted fourth run carries no acceptance credit. Rapid Home followed by an arrow during paging exposed a stale step target. Navigation now advances from the requested point. Subsequent runs checked the correction, provider fallbacks and local evidence return. A map or round outside the active selection now fails closed. Hover and selection expose recorded fields. Pre-death XY comparisons require two exact living observations at the same earlier tick and make no visibility or support claim.
+
+The first full Python run passed 428 cases and two fresh-process startup checks exited with Windows status 0xC0000142. The affected packaging and authentication files passed all 21 checks unchanged in isolation. Preserve both runs and count each test once. The SDK and private settings are unchanged.
+
+### Reproduction and recovery · E2E-EC-06
+
+Use the approved Python 3.12.8 environment, dedicated local cluster and free loopback ports. Run pytest with bytecode disabled and the benchmarks.integration offline audit hook. Use npm.cmd --prefix frontend test -- --maxWorkers=1, npm.cmd --prefix frontend run build and node --experimental-strip-types --test tests/worker_relay.mjs. Keep pytest and Edge sequential. Set ACTIVITY_RESULTS to an unused directory under the private checkpoint root and REPLAY_TRACE=1 for sustained playback. Run python -B -m benchmarks.integration replay32 selection32 evidence32 activity32 integration isolation coach. No publisher calls, participant outreach or generation.
+
+Use python -B -m scripts.validate and python -B -m scripts.echocore_replay on the matching working image. Creation uses --create D:/ValorantIntelligenceData/checkpoints/EchoCore-EC06-20261220-1827 once. The exclusive source archive handoff001.zip and handoff001.zip.sha256 stay beside handoff001.sha256. Verify the digest, safe unique members, exact inventory and CRCs before extracting to a fresh private directory. Compare all restored hashes and bytes. The initial destination is restore-001. Keep evidence001.sha256, private configuration, data, caches, captures, keys, benchmarks and jobs separate. Restore all readers and management files together. Fence unfinished work, clear incompatible views and recheck grants, isolation and appearance before resuming. For rollback use the independently verified EC-03 predecessor and schema 017.
+
+Reviewed AGENTS.md, MASTER_PLAN.md, DECISIONS.md, KNOWN_ISSUES.md, BENCHMARKS.md and PROGRESS.md together. Their original pins remain unchanged. The versioned overlay holds this transaction. The historical graph stays at 72/78 and 278 dependency edges. No Git publication, protected Preview, Production, provider probe, training, automatic sync, paid activity or new IDE capture. Preserve ISSUE-008, VERIFY-037, the 47 prediction holds, 7P.C1 veto and capacity restrictions. Only the owner can publish.
+
+### VERIFY-EC-06 · 2026-12-20T20:26:58-08:00 · IN_PROGRESS to IN_REVIEW
+
+The local acceptance run covered 430 distinct Python cases including the two successful startup retests, 100 Vitest checks, 4 relay checks, a TypeScript and Vite build and 11 combined Edge tests. The regression includes simultaneous timestamps, the 4999/5000/5001 ms response boundary, death, revival, interruptions, incomplete observations, bounded pages, legacy reads, stale masks and dense groups of 1,500 synthetic markers. Real-data checks include the source-field comparison, three authorized series, a recorded elimination and its linked trade, response and return, round change and nested server and device evidence. Selection, activity, authorization, isolation and withdrawal regressions passed. The combined run includes coach UI tests. Coach evaluation remains NOT_RUN and model validation is NOT_APPLICABLE.
+
+Edge checked all eight viewports in Light, Dark and System. The matrix has 24 geometry and keyboard checks, with touch on tablet and phone in both orientations. Masked desktop, laptop and phone views were inspected locally. The full rail matched the workspace width and scrolling left the clock unchanged. Reopening and closing inspection 20 times restored focus and kept 1 Worker. The three-series test made 3 source reads, with zero page exceptions and zero boundary violations. The screenshot review and failed attempts remain separate from the source archive.
+
+### BM-EC-06-001 · Local measurements
+
+Edg/159.0.0.0 headless, GPU disabled, Windows 11, Core i7-13700H, 16,108 MiB RAM, balanced power. At the 95th percentile, 100 cached seeks took 17.9 ms and 100 adjacent steps took 18.1 ms to reach the verified display frame. Initial authenticated device journey to first replay took 5.17 s including selection. The shared activity feedback p95 was 46.8 ms. Five 60-second traces at 1366 × 768 on a historical round recorded median frame rates of 59.9, 59.9, 59.9, 59.9, 59.9 FPS and p95 frame intervals of 16.8, 16.7, 16.8, 16.7, 16.7 ms. The harness stepped explicitly at data gaps. Timing uses browser animation callbacks. This host cannot certify the release device matrix, physical refresh, thermal status, GPU performance or hosted results.
+
+[Verification](verification-006.json) holds the measured workload and source digests. [The predecessor delta](changes-006.json) lists the 24 modified application, packaging and test inputs. The pins and current progress are managed separately. The build scan covers 148 deployment sources and 24 outputs. The source-only recovery inventory has 683 members. Use the private pytest2, pytest3, unit2, relay, build10 and edge10 records. Tested local replay is HEALTHY. Hosted status UNKNOWN. Public release BLOCKED.
+
+**2026-12-20T20:27:14-08:00 · IN_REVIEW → COMPLETED** · EC-06 accepted locally after the dependency, source integrity, browser and regression checks. Stage 2 complete. EchoCore 5/12 (41.67%). EC-00 remains a separate gate. The EC-06 archive and restored tree are usable only with successful independent byte verification. Stop before EC-07. Manual commit and push remain with the owner.

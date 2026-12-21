@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from . import (
+    ai,
     auth,
     cache,
     dashboard,
@@ -16,8 +17,10 @@ from . import (
     jobs,
     lab,
     observations,
+    printing,
     profiles,
     providers,
+    reports,
     resources,
     scopes,
     scouting,
@@ -29,7 +32,6 @@ from . import (
 )
 from .config import StarterDenied, engine, settings, starter_until
 from .metrics import audit, measurement
-from . import ai, reports, printing
 
 
 def ready():
@@ -90,6 +92,13 @@ async def boundary(request: Request, call_next):
             f"app;dur={(perf_counter() - start) * 1000:.3f}, "
             f"process;dur={(process_time() - cpu) * 1000:.3f}, rss;desc={psutil.Process().memory_info().rss}"
         )
+    if request.url.path.startswith(("/api/v1/auth/", "/api/v1/device/", "/api/v1/admin/access-codes")):
+        response.headers.append("Vary", "Accept")
+        if (
+            request.headers.get("accept") == "application/vnd.echocore.v3+json"
+            and response.status_code < 400
+        ):
+            response.headers["Content-Type"] = "application/vnd.echocore.v3+json"
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -112,8 +121,8 @@ def health():
 
 
 if settings.local:
-    from .history import router
     from . import practice
+    from .history import router
 
     app.include_router(practice.router, prefix="/api/v1")
 

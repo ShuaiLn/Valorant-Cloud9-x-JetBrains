@@ -104,7 +104,7 @@ try {
   });
   await page.goto(origin + "/#match/match-replay");
   await page.getByLabel("Access code").fill(judge);
-  await page.getByRole("button", { name: "Enter Match Room" }).press("Enter");
+  await page.getByRole("button", { name: "Enter EchoCore" }).press("Enter");
   const panel = page.getByRole("region", { name: "On-device replay" });
   await panel.getByText("Open device workspace").press("Enter");
   await expect(panel.getByText("Load GRID directory")).toBeDisabled();

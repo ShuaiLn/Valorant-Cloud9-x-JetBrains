@@ -38,7 +38,7 @@ try {
   phase = "access";
   await page.goto(origin + "/#analysis");
   await page.getByLabel("Access code").fill(code);
-  await page.getByRole("button", { name: "Enter Match Room" }).click();
+  await page.getByRole("button", { name: "Enter EchoCore" }).click();
   const button = page.getByText("Run reference job");
   await expect(button).toBeVisible({ timeout: 30000 });
   await expect(page.locator(".directory")).toHaveCount(0);

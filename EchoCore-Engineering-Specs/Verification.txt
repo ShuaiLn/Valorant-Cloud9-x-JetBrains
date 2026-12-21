@@ -1,0 +1,80 @@
+EchoCore Revision 3.2 | Reuse and feature depth | 20 December 2026
+
+Offline documentation, graph and synthetic contract checks only. The heatmap case is a specified future application test. No application or deployment test ran.
+
+python -B EchoCore-Engineering-Specs/verify_revision32.py
+PASS | Three identical plan files
+PASS | Current Markdown tables, code fences and local links
+PASS | Readiness gate and 12 packages ordered after prerequisites and prior stages
+PASS | Plan chapters, delivery cards, graph and progress follow the same sequence
+PASS | Package scope, reuse and acceptance text
+PASS | 32 readiness combinations and separate owner release checks
+PASS | Four desktop viewport pairs
+PASS | Six flat areas and restricted glass
+PASS | Seven What-If controls, Simulation Details and administration
+PASS | 124 unique requirements including all 257 original positions
+PASS | Seven controlling requirements precede the implementation sequence
+PASS | 12 reconstruction records, 96 field mappings, package tests and transitive gates
+PASS | Responsive behavior, superseded reuse clauses and eleven EC-12 acceptance dimensions
+PASS | Reuse preserves full feature depth across all packages and tests partial matches
+PASS | 46 metric definitions and common rules
+PASS | Conditional operation matrix and shared schema definitions
+PASS | Descriptive findings, reference score, detail navigation and cell frequency
+PASS | Uniform and Wilson examples
+PASS | Complete specification inventory and SHA-256 checksums
+
+python -B EchoCore-Engineering-Specs/checks/verify.py
+PASS | OpenAPI 3.1, 13 business operations + negotiated job detail, 61 definitions, 158 response shapes, 386 required-field negatives
+PASS | 46 distinct method IDs, 14 Worker command pairs, synchronized Python and TypeScript declarations
+PASS | role enum, selection policy and relationship shapes, boundaries, missing data, briefing prefix and revision checks
+PASS | 64 score admission cases across the reference and legacy schema branches
+PASS | 2054 Python vs TypeScript score vectors, 32 masks, lower and upper endpoints, order and missingness invariants
+PASS | 12 plan sections, Phase 0 and 12 packages, DAG and phase barriers, functional order, 124 trace rows covering Spark 1–257
+Scope | Specification checks only. Application behavior, grants, deployment, independent user evaluation and actual historical validation remain untested here.
+
+python -B -m scripts.validate
+Verified 78 packages and legacy projection. **Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
+
+## Earlier reconstruction verification
+
+EchoCore Revision 3.2 | Mandatory frontend reconstruction | 20 December 2026
+
+Offline specification checks only. Approved Python 3.12.8 SDK, isolated validator dependencies and Node 22.12.0. No application or deployment check ran.
+
+python -B EchoCore-Engineering-Specs/verify_revision32.py
+PASS | Three identical plan files
+PASS | Current Markdown tables, code fences and local links
+PASS | Readiness gate and 12 packages ordered after prerequisites and prior stages
+PASS | Plan chapters, delivery cards, graph and progress follow the same sequence
+PASS | Package scope, reuse and acceptance text
+PASS | 32 readiness combinations and separate owner release checks
+PASS | Four desktop viewport pairs
+PASS | Six flat areas and restricted glass
+PASS | Seven What-If controls, Simulation Details and administration
+PASS | 124 unique requirements including all 257 original positions
+PASS | Seven controlling requirements precede the implementation sequence
+PASS | 12 reconstruction records, 96 field mappings, package tests and transitive gates
+PASS | Responsive behavior, superseded reuse clauses and eleven EC-12 acceptance dimensions
+PASS | 46 metric definitions and common rules
+PASS | Conditional operation matrix and shared schema definitions
+PASS | Descriptive findings, reference score, detail navigation and cell frequency
+PASS | Uniform and Wilson examples
+PASS | Complete specification inventory and SHA-256 checksums
+
+python -B EchoCore-Engineering-Specs/checks/verify.py
+PASS | OpenAPI 3.1, 13 business operations + negotiated job detail, 61 definitions, 158 response shapes, 386 required-field negatives
+PASS | 46 distinct method IDs, 14 Worker command pairs, synchronized Python and TypeScript declarations
+PASS | role enum, selection policy and relationship shapes, boundaries, missing data, briefing prefix and revision checks
+PASS | 64 score admission cases across the reference and legacy schema branches
+PASS | 2054 Python vs TypeScript score vectors, 32 masks, lower and upper endpoints, order and missingness invariants
+PASS | 12 plan sections, Phase 0 and 12 packages, DAG and phase barriers, functional order, 124 trace rows covering Spark 1–257
+Scope | Specification checks only. Application behavior, grants, deployment, independent user evaluation and actual historical validation remain untested here.
+
+python -B -m scripts.validate
+Verified 78 packages and legacy projection. **Revision 5.0 | Phase 6 accepted · Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**
+PASS | Separate inventory and graph review of 78 packages and ten phase counts. All 105 prior trace IDs retained.
+PASS | EC-00, dependencies, stages, rollout rules and six root management files unchanged.
+
+An intermediate delivery draft matched the EC-12 card heading when assembling the acceptance chapter. The checks detected missing card metadata and a duplicated record. The final draft separates the two headings and preserves one record per package.
+
+The tests verify documentation, graph and contract consistency only. All composition, browser, device, accessibility, performance, authorization, migration, removal, rollback and release decisions for the reconstructed application remain pending.
