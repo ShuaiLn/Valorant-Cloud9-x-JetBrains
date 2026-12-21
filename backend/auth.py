@@ -71,10 +71,14 @@ def transaction(owner=None):
 
 
 def origin(request: Request):
-    if (
-        request.method not in {"GET", "HEAD", "OPTIONS"}
-        and request.headers.get("origin") != settings.origin
-    ):
+    if request.method in {"GET", "HEAD", "OPTIONS"}:
+        return
+    origins = request.headers.getlist("origin")
+    if len(origins) != 1 or origins[0] not in settings.browser_origins:
+        raise HTTPException(403)
+    # An allowed Preview alias cannot submit to another alias. Never trust forwarded
+    # headers to add hosts or override the browser's Origin.
+    if settings.environment == "preview" and request.headers.getlist("host") != [origins[0][8:]]:
         raise HTTPException(403)
 
 

@@ -95,6 +95,17 @@ class Settings:
             or any(os.getenv(k) for k in ("DIRECT_DATABASE_URL", "DATABASE_DIRECT_URL"))
         ):
             raise RuntimeError("Use a restricted hosted login")
+        # Browser aliases never change the canonical worker or sync origin.
+        self.browser_origins = {self.origin}
+        if (
+            env == "preview"
+            and vercel == "1"
+            and os.getenv("VERCEL_GIT_COMMIT_REF") == "celeste-eureka"
+        ):
+            for key in ("VERCEL_BRANCH_URL", "VERCEL_URL"):
+                host = os.getenv(key, "").lower()
+                if host.endswith(".vercel.app") and authorized_origin("https://" + host):
+                    self.browser_origins.add("https://" + host)
         self.downloads = int(os.getenv("DOWNLOAD_CONCURRENCY", "3"))
         if not 1 <= self.downloads <= 3:
             raise RuntimeError("Use one to three downloads")

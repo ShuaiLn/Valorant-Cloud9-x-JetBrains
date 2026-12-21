@@ -180,3 +180,9 @@ Applied REQ-VISION-45-339 through REQ-VISION-45-357. Updated the design authorit
 TypeScript and 38 focused entry, selection, preparation, replay and spatial tests passed. Edge checked both sign-in roles at 1440 and 375 px in dark and light, plus outline dismissal and focus with a simulated session. Pinned Breeze and Ascent fit scales were 1.176 and 1.202. A test cell round-tripped after zoom and pan. The initial validator flagged changed C8 inputs and the instruction size limit. Added a separate pin chain and shortened current instructions. SDK 3.12.8 scripts.validate passed. No C8 rerun.
 
 Next, owner Preview review of live selection, cancellation and retry, playback and map clearance across modes, panel changes and fullscreen. These interactions were not verified end to end here. Retain C8 recovery, release holds, 72/78 and 6/12. EC-05 requires separate owner resumption.
+
+### Preview authentication correction · 2026-12-21 13:40–13:43 Pacific
+
+Owner-requested local change on 913331b. The protected branch alias matched the build. Preview session logs showed the deployment hostname. Failed POST headers were unavailable. Reproduced the single-origin 403 locally. Backend configuration and auth now accept exact Vercel branch and deployment origins for celeste-eureka Preview and require matching Host. Worker and sync origins, API, schema and hosted settings unchanged.
+
+Six local cases passed with SDK 3.12.8 using tests/test_production_auth.py (test_preview_sign_in, test_production_admin_session, test_existing_code_permissions[participant]) and tests/test_access.py::test_admin. Owner deployment and live verification of both roles remain pending. No package or release change. EC-05 remains paused.

@@ -82,6 +82,40 @@ def test_production_rejects_unsafe_settings(production, monkeypatch, key, value)
         config.Settings()
 
 
+@pytest.mark.parametrize("host", ["protected.example.org", "branch.vercel.app", "build.vercel.app"])
+def test_preview_sign_in(production, monkeypatch, host):
+    monkeypatch.setenv("APP_ENV", "preview")
+    monkeypatch.setenv("VERCEL_ENV", "preview")
+    monkeypatch.setenv("VERCEL_GIT_COMMIT_REF", "celeste-eureka")
+    monkeypatch.setenv("VERCEL_BRANCH_URL", "branch.vercel.app")
+    monkeypatch.setenv("VERCEL_URL", "build.vercel.app")
+    preview = config.Settings()
+    assert preview.origin == PREVIEW
+    monkeypatch.setattr(auth, "settings", preview)
+    password = secrets.token_urlsafe()
+    monkeypatch.setenv("ADMIN_ACCESS_HASH", auth.encode_password(password))
+    owner, code = auth.issue(audience="participant")
+    try:
+        for route, body in (("admin", {"password": password}), ("access-code", {"code": code})):
+            client = TestClient(
+                app, base_url=f"https://{host}/api/v1/", client=(secrets.token_hex(8), 5000),
+                headers={"Accept": auth.MEDIA, "X-Forwarded-Proto": "https", "X-Forwarded-Host": host},
+            )
+            path = "auth/" + route
+            for origin in (None, "null", PRODUCTION, "https://other.vercel.app"):
+                headers = {"Origin": origin} if origin else {}
+                assert client.post(path, json=body, headers=headers).status_code == 403
+            client.headers["Origin"] = "https://" + host
+            wrong = {"Host": "branch.vercel.app" if host == "build.vercel.app" else "build.vercel.app"}
+            assert client.post(path, json=body, headers=wrong).status_code == 403
+            assert client.post(path, json=body).status_code == 200
+            assert client.get("auth/session").status_code == 200
+            assert client.post("auth/logout").status_code == 200
+    finally:
+        with auth.transaction() as db:
+            db.execute("DELETE FROM private.codes WHERE id=%s", (owner,))
+
+
 def test_production_admin_session(production, monkeypatch):
     # Swap only the auth settings. The connection pool stays on loopback.
     monkeypatch.setattr(auth, "settings", production)
