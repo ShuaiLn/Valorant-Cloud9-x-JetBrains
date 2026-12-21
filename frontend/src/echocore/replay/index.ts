@@ -23,13 +23,15 @@ export type Mark = Pick<
   objectiveConflict?: boolean;
 };
 export type Tick = Mark & { index: number; fraction: number };
-export const label = (e: Mark) =>
-  String(
-    e.action.objective ||
-      e.action.ability ||
-      e.role ||
-      e.type.replaceAll("-", " "),
-  );
+export function label(e: Mark) {
+  const words = String(
+    e.action.objective || e.action.ability || e.role || e.type,
+  )
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_ ]+/g, " ")
+    .trim();
+  return words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
+}
 export const category = (e: Mark) =>
   e.type === "team-won-round"
     ? "Outcome"

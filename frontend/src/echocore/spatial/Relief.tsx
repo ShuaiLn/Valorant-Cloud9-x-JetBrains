@@ -1,6 +1,12 @@
 import { memo, useLayoutEffect, useRef, useState } from "react";
-import { depth, home, matrix } from "./projection";
+import { depth, home, matrix, reliefFit } from "./projection";
 
+const fits = new WeakMap<ImageBitmap, typeof home>();
+export function reliefBase(art?: ImageBitmap | null) {
+  if (!art?.width) return home;
+  if (!fits.has(art)) surface(art);
+  return fits.get(art) ?? home;
+}
 const surfaces = new WeakMap<ImageBitmap, HTMLCanvasElement>();
 function surface(art: ImageBitmap) {
   const cached = surfaces.get(art);
@@ -13,6 +19,25 @@ function surface(art: ImageBitmap) {
   if (!ground || !c) return;
   ground.setTransform(...matrix(home, true));
   ground.drawImage(art, 0, 0, 1000, 1000);
+  // Only the four display extents survive. Never use alpha for evidence.
+  try {
+    const rgba = ground.getImageData(0, 0, 1000, 1000).data;
+    let l = 1000,
+      t = 1000,
+      r = 0,
+      b = 0;
+    for (let y = 0; y < 1000; y++)
+      for (let x = 0; x < 1000; x++) {
+        if (!rgba[4 * (1000 * y + x) + 3]) continue;
+        l = Math.min(l, x);
+        r = Math.max(r, x + 1);
+        t = Math.min(t, y);
+        b = y + 1;
+      }
+    fits.set(art, reliefFit(l, t, r, b));
+  } catch {
+    fits.set(art, home);
+  }
   c.shadowColor = "rgba(0,9,24,.5)";
   c.shadowBlur = 18;
   c.drawImage(top, 0, depth + 3);
@@ -48,7 +73,7 @@ export const lightDevice = () =>
   ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 2;
 
 // The approved PNG alpha is a stencil for light and side faces only.
-// Do not read pixels, alter the data plane or derive a walkable mask.
+// Do not alter the data plane or derive a walkable mask.
 export const Relief = memo(function Relief({
   art,
   raised,

@@ -1,3 +1,4 @@
+import { describe } from "./Rail";
 import { Inspector } from "./Inspector";
 import { useState } from "react";
 import { lifeLabel, separation, teamSpread } from "../../device-tactics";
@@ -156,7 +157,7 @@ export function Lanes({
           </p>
           {recent.map((t) => (
             <button key={t.index} onClick={() => jump(t.index)}>
-              #{t.index + 1} · {label(t)} · {t.time}
+              {describe(t, people)}
             </button>
           ))}
           <details open={detail} onToggle={(e) => expand(e.currentTarget.open)}>

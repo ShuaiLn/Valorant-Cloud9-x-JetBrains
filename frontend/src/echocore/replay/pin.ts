@@ -41,9 +41,17 @@ export function usePin(
       el.dataset.fits = String(fits);
       el.dataset.pin = String(pin);
       el.style.setProperty("--fit", Math.max(320, available) + "px");
-      const offset =
-        stage && column ? (column.clientWidth - stage.clientWidth) / 2 : 0;
-      el.style.setProperty("--center", offset + "px");
+      const panel = column?.querySelector<HTMLElement>(
+        ":scope > .ec-inspector, :scope > .ec-lanes",
+      );
+      el.style.setProperty(
+        "--extra",
+        panel && fits
+          ? panel.offsetWidth +
+              parseFloat(getComputedStyle(column!).columnGap) +
+              "px"
+          : "0px",
+      );
       const range = Math.round(
         Math.min(height, (pinned?.offsetHeight ?? height) * 0.85),
       );

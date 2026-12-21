@@ -126,14 +126,14 @@ ADR-084 and ADR-085. Keep signed experiments participant-local. Exclude both sea
 
 ### Current authority · EchoCore Revision 3.3 amended
 
-**Authorized stage C0–C8.** Root 72/78 is historical. Override earlier workflow and UI conflicts. Preserve safeguards. Start with Progress.md for status and handoffs. Automatically consult applicable specifications before each implementation and verification step. Except for the root plan, these authorities live in EchoCore-Engineering-Specs/.
+**Post-C8 implemented locally.** Owner Preview review pending. Require separate owner resumption for EC-05. Historical 72/78 and EchoCore 6/12 unchanged. Start with [Progress.md](EchoCore-Engineering-Specs/Progress.md). These rules supersede conflicting workflow and UI guidance.
 
-- [UIUX plan](UIUX%20plan.md) governs product, UX and reconstruction throughout. Design complete responsive compositions first. Rebuild one independent frontend around validated logic and services. No legacy UI, CSS, renderers or page fallbacks. Preserve selection semantics. Use glass controls over flat content. Unify Analysis, map and timeline. Follow §6.1. Automatically approximate when defensible. Keep reference art without unsupported marks. Raw XY only if no suitable art renders.
-- EchoCore-Pre-EC-05-Correction-Plan.md defines correction scope and recovery. Delivery-and-Acceptance.md sets gates and tests. Follow Delivery-Graph.json hard edges within batches C0 → C1/C2/C3 → C4/C5 → C6/C7 → C8. Require C8 acceptance and owner resumption before EC-05, then EC-08 through EC-12.
-- Endpoint-Matrix.md governs service and Worker contracts, Metric-Registry.md calculations and eligibility, EchoCore-Requirements-Traceability.md requirement and test coverage.
-- Evidence-and-Storage.md governs evidence, rights and persistence. C2 permits necessary automatic additive migrations (018 onward), metadata imports, Storage changes and licensed logo uploads on existing shared Supabase. No separate environment or per-change confirmation. Preserve data, access controls, readers and recovery. Verify affected changes only.
-- Batch implementation and targeted checks. Reuse matching evidence and benchmarks. Run comprehensive correction acceptance once at C8 with representative browser and automated checks. Measure changed paths and disclose device limits. Avoid exhaustive manual matrices and capture campaigns. Update the EchoCore ledger last.
-- Work locally on `celeste-eureka`. Owner alone pushes and manages release PRs to `main`. Vercel Git handles deployment. Never push, merge, deploy or promote.
+- [UIUX plan](UIUX%20plan.md) governs product and reconstruction. Design responsive compositions first. Refine the independent frontend in place. Preserve logic, services, selection, glass controls, flat content and unified Analysis. Never restore retired presentation. Apply §6.1 automatic art and approximation, reference without unsupported marks, Raw XY last.
+- In EchoCore-Engineering-Specs/ retain the [Post-C8 plan](EchoCore-Engineering-Specs/Post-C8-UIUX-Correction-Plan.md), EchoCore-Pre-EC-05-Correction-Plan.md and local C0–C8 acceptance and recovery. Follow Delivery-and-Acceptance.md and Delivery-Graph.json through EC-12.
+- Endpoint-Matrix.md governs service and Worker contracts, Metric-Registry.md calculations and eligibility, EchoCore-Requirements-Traceability.md requirements and tests.
+- Evidence-and-Storage.md governs rights and persistence. C2 permits necessary automatic additive migrations (018 onward), metadata imports, Storage changes and licensed logo uploads on existing shared Supabase without separate environments or per-change approval. Preserve data, access, readers and recovery.
+- Prioritize functionality and visual quality. Batch edits, reuse matching code and evidence, verify affected paths and consumers. Expand only for risks or mandatory gates. Preserve all safeguards. No repeated C8, redundant checks, captures or reports. Summarize remaining issues. Update EchoCore ledger last.
+- Work locally on `celeste-eureka`. Owner alone pushes and manages release PRs to `main`. Vercel Git deploys. Never push, merge, deploy or promote.
 
 ### Archived Phase 8
 

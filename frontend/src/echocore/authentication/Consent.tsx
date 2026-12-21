@@ -13,7 +13,7 @@ export function Consent({ device }: { device: Workspace }) {
       >
         <p>Optional · You can continue with match summaries at any time.</p>
         <DeviceTerms />
-        <p>Withdraw consent or delete local data in Settings → Data Center.</p>
+        <p>Withdraw consent or delete local data in Settings → Data.</p>
       </div>
       <div className="consent-actions">
         <button className="primary" onClick={device.accept}>

@@ -102,6 +102,14 @@ export function Replay({
     const timer = setTimeout(() => pick(i + 1), Math.max(16, dt / speed));
     return () => clearTimeout(timer);
   }, [i, playing, speed, canPlay, dt]);
+  function toggle() {
+    if (!next) return;
+    if (canPlay) play(!playing);
+    else {
+      play(false);
+      pick(i + 1);
+    }
+  }
   const spatial = mapId && page?.map === mapId ? map : undefined;
   const reference = usePlane(spatial);
   return (
@@ -133,7 +141,25 @@ export function Replay({
       {error ? (
         <p>Replay unavailable.</p>
       ) : page && sample ? (
-        <div className="replay">
+        <div
+          className="replay"
+          tabIndex={0}
+          role="group"
+          aria-label="Observation playback"
+          aria-keyshortcuts="Space"
+          onKeyDown={(e) => {
+            if (
+              e.target === e.currentTarget &&
+              e.key === " " &&
+              !e.altKey &&
+              !e.ctrlKey &&
+              !e.metaKey
+            ) {
+              e.preventDefault();
+              if (!e.repeat) toggle();
+            }
+          }}
+        >
           <div className="record">
             <button
               disabled={!i}
@@ -144,7 +170,7 @@ export function Replay({
             >
               Previous observation
             </button>
-            <button disabled={!canPlay} onClick={() => play(!playing)}>
+            <button disabled={!next} onClick={toggle}>
               {playing ? "Pause" : "Play"}
             </button>
             <button
@@ -170,13 +196,6 @@ export function Replay({
               </Picker>
             </label>
           </div>
-          {!canPlay && (
-            <small>
-              {i + 1 === page.observations.length
-                ? "End of page"
-                : "Observation gap · step to continue"}
-            </small>
-          )}
           <input
             aria-label="Replay observation"
             type="range"

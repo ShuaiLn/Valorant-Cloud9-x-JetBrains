@@ -1,3 +1,4 @@
+import { DeviceSummary } from "./DeviceEvidence";
 import { useEffect, useState } from "react";
 import { Feedback } from "../design-system/Data";
 import { Samples } from "../selection/Coverage";
@@ -42,6 +43,7 @@ export function DataCenter({
   }, [tick, job?.id, job?.completed]);
   return (
     <>
+      <DeviceSummary d={selection.device} />
       <div className="record">
         <a href="#settings/jobs">Open Analysis Manager</a>
         <button onClick={() => retry((x) => x + 1)}>Refresh storage</button>

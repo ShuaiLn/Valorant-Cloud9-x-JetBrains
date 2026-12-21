@@ -29,6 +29,9 @@ GITIGNORE_PIN = "9492bc24a19ecdb66d1616bd65dbf8769e883b0c2f68275164c0150aebbb65d
 CORRECTION_PIN = "3e3e8174e724d2a4418fdf61b435897c4375285774e43773ab65f0fcbc22c1b3"
 
 
+POST_C8_PIN = "d01b27f923f2f8fb11ff9be06478ab6e435c72286b629f4778c37ac9366b6c55"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -51,12 +54,22 @@ def checked_predecessor():
 
     delta = Path("docs/echocore/3.3/changes-c8-001.json")
     require(sha(delta) == CORRECTION_PIN, "Correction record drift")
+    post = delta.with_name("changes-post-c8-001.json")
+    require(sha(post) == POST_C8_PIN, "Post-C8 record drift")
+    updates = json.loads(post.read_bytes())
+    for name, change in updates.items():
+        require(sha(name) == change["current"], "Post-C8 input drift " + name)
+
+    def c8(path):
+        name = Path(path).as_posix()
+        return updates[name]["prior"] if name in updates else sha(path)
+
     corrections = json.loads(delta.read_bytes())
     for name, change in corrections.items():
         if change["current"] is None:
             require(not Path(name).exists() and change["prior"], "Retired input " + name)
         else:
-            require(sha(name) == change["current"], "3.3 input drift " + name)
+            require(c8(name) == change["current"], "3.3 input drift " + name)
 
     def ec07(path):
         name = Path(path).as_posix()
@@ -64,7 +77,7 @@ def checked_predecessor():
             return corrections[name]["prior"]
         if Path(path).as_posix() == ".gitignore":
             return ignore["prior"]
-        return sha(path)
+        return c8(path)
 
     spatial = json.loads(current.read_bytes())
     for name, entry in spatial.items():

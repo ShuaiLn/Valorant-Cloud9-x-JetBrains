@@ -45,7 +45,7 @@
   align-items: center;
 }
 .ec .ec-corner .outline-open {
-  display: none;
+  margin-top: 6px;
 }
 .ec-tools svg,
 .ec-corner svg,
@@ -56,7 +56,7 @@
 .ec .ec-dock {
   margin-top: 12px;
   padding: 6px;
-  max-height: calc(100dvh - 104px);
+  max-height: calc(100dvh - 156px);
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -239,7 +239,11 @@
     --top: 12px;
   }
   .ec .ec-dock {
-    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: min(18rem, 90vw);
+    background: var(--ec-raised);
   }
   .ec-corner {
     width: auto;
@@ -248,7 +252,7 @@
     gap: 8px;
   }
   .ec .ec-corner .outline-open {
-    display: inline-flex;
+    margin-top: 0;
   }
   .ec .ec-score {
     max-width: calc(100vw - 398px);
@@ -306,4 +310,7 @@
 .ec .ec-series {
   padding-block: var(--ec-md);
   border-bottom: 1px solid var(--ec-rule);
+}
+.ec-corner:has(.ec-dock) {
+  z-index: calc(var(--ec-global) + 1);
 }

@@ -232,3 +232,23 @@ test("victim spacing needs two living players observed at the same pre-event tic
   before.event.paused = true;
   expect(distance()).toBeNull();
 });
+
+test("event choices omit order and clocks while preserving player names", async () => {
+  const { describe } = await import("./replay/Rail");
+  const t = {
+    ...event(999),
+    index: 42,
+    fraction: 0.2,
+    type: "game-setGameClock",
+  };
+  expect(describe(t, [])).toBe("Game set game clock");
+  expect(
+    describe(
+      { ...t, role: "Elimination", action: { actor: "x", target: "y" } },
+      [
+        { id: "x", name: "may2" },
+        { id: "y", name: "Bravo" },
+      ] as Parameters<typeof describe>[1],
+    ),
+  ).toBe("may2 → Bravo");
+});

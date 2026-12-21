@@ -211,7 +211,7 @@
   margin-block: 4px;
 }
 .ec .ec-replay .ec-density-plane {
-  width: min(100%, max(308px, 48vh));
+  width: min(100%, max(308px, 58dvh));
 }
 .ec .ec-replay .ec-field .density:fullscreen .ec-density-plane {
   width: min(94vw, 74vh);

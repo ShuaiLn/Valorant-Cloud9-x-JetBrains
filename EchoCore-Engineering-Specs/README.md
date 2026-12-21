@@ -4,7 +4,7 @@ Start with [the controlling plan](../UIUX%20plan.md) or the [identical 3.3 copy]
 
 ## Current decision
 
-Read the [correction plan](EchoCore-Pre-EC-05-Correction-Plan.md) and [ledger](Progress.md) first. The [implementation history](../docs/echocore/3.2/Progress.md) ends at EC-07. EC-00 passed separately, six of twelve packages are complete and zero of nine corrections are accepted. Stop for owner review. C8 blocks EC-05. The historical 72/78 and release holds remain separate.
+Read the [ledger](Progress.md) and [Post-C8 UI/UX plan](Post-C8-UIUX-Correction-Plan.md) first. EC-00 passed separately, six of twelve packages are complete and [C0–C8](EchoCore-Pre-EC-05-Correction-Plan.md) passed locally. Post-C8 implemented locally. Await owner Preview review and separate resumption before EC-05. Preserve historical 72/78 and release holds.
 
 ## Controlling frontend strategy
 
@@ -19,7 +19,7 @@ Read the [correction plan](EchoCore-Pre-EC-05-Correction-Plan.md) and [ledger](P
 | 0 | EC-00 | The four development checks pass. Production verification remains separate. |
 | 1 | EC-01 → EC-02 → EC-04 | Approve complete compositions and frontend architecture before feature work. Then verify entry, grants and a typed result. |
 | 2 | EC-03 → EC-06 | Select a real match, inspect an event and return to the same frame. |
-| 3 | EC-07 → C0–C8 → EC-05 → EC-08 → EC-09 | Inspect a cell, open a finding, follow evidence and test a single change. |
+| 3 | EC-07 → C0–C8 → Post-C8 corrections → EC-05 → EC-08 → EC-09 | Inspect a cell, open a finding, follow evidence and test a single change. |
 | 4 | EC-10 | Edit the briefing and preview permitted sections. |
 | 5 | EC-11 → EC-12 | Verify management, all responsive layouts, reconstruction, cleanup, recovery and regression. |
 
@@ -35,4 +35,4 @@ Read the [correction plan](EchoCore-Pre-EC-05-Correction-Plan.md) and [ledger](P
 
 ## Verification and compatibility
 
-Use [the 3.3 review record](Verification.txt) and SHA256SUMS.txt. The two versioned Python verifiers, historical spec CI and checkpoint pins belong to the matching earlier images. Keep the 3.2.0 wire catalog and 46 metric definitions stable. A 3.3 execution reader and revised browser assertions are subsequent C0 and C8 work. Do not run older verifiers against revised files or change archived evidence to obtain a pass.
+Use [the 3.3 review record](Verification.txt) and SHA256SUMS.txt. The two versioned Python verifiers, historical spec CI and checkpoint pins belong to the matching earlier images. Keep the 3.2.0 wire catalog and 46 metric definitions stable. The C8 checks belong to their accepted image. Do not run older verifiers against revised files or change archived evidence to obtain a pass.

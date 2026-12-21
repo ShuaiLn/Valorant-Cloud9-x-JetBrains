@@ -128,7 +128,7 @@ function Progress({
     return (
       <p role="status">
         Source permission unavailable. Review access in{" "}
-        <a href="#settings/data">Data Center</a>.
+        <a href="#settings/data">Data</a>.
       </p>
     );
   return (

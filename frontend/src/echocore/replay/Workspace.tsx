@@ -382,8 +382,9 @@ export function Workspace(props: Props) {
           )
         )
           return;
-        if (e.key === " ") toggle();
-        else if (e.key === "ArrowRight") seek(c.wanted + 1);
+        if (e.key === " ") {
+          if (!e.repeat) toggle();
+        } else if (e.key === "ArrowRight") seek(c.wanted + 1);
         else if (e.key === "ArrowLeft") seek(c.wanted - 1);
         else if (e.key === "Home") seek(0);
         else if (e.key === "End") seek(last);
@@ -698,33 +699,6 @@ export function Workspace(props: Props) {
                     </div>
                   )}
                 </header>
-                {mode === "Replay" && (
-                  <div className="ec-line ec-stamp">
-                    <span role="status">
-                      {c.busy
-                        ? "Buffering"
-                        : playing
-                          ? "Playing"
-                          : index === last
-                            ? "End of round"
-                            : "Paused"}{" "}
-                      · {row.time.slice(11, 23) || row.time} ·{" "}
-                      {describe(ticks[index], people)}
-                    </span>
-                    {row.objectiveConflict ? (
-                      <span>Spike · Conflicting</span>
-                    ) : (
-                      row.lastSpikeEvent && (
-                        <span>Spike · {row.lastSpikeEvent.action}</span>
-                      )
-                    )}
-                    {delta?.stop && index < last && (
-                      <button onClick={() => seek(index + 1)}>
-                        Continue after observation gap
-                      </button>
-                    )}
-                  </div>
-                )}
                 {mode === "Heatmap" && analysis.more ? (
                   <button
                     onClick={() => set({ more: false, page: 0, cell: null })}
@@ -809,7 +783,6 @@ export function Workspace(props: Props) {
                           <option value="">Choose an elimination</option>
                           {page.kills.map((k) => (
                             <option key={k.eventId} value={k.eventId}>
-                              {k.time.slice(11, 23) || k.time} ·{" "}
                               {describe(ticks[k.index], people)}
                             </option>
                           ))}
@@ -849,44 +822,15 @@ export function Workspace(props: Props) {
         </section>
       )}
       {!video && mode === "Replay" && (
-        <>
-          {!playing &&
-            !c.busy &&
-            rehearse &&
-            !row.paused &&
-            row.order !== "Conflicting" && (
-              <button
-                onClick={() =>
-                  rehearse({
-                    sid: filters.matchId,
-                    mapId,
-                    round,
-                    index,
-                    eventId: row.eventId,
-                  })
-                }
-              >
-                Explore timing from this observation
-              </button>
-            )}
-          <details>
-            <summary>Replay controls</summary>
-            <p>
-              Space toggles playback. Use arrows for events and Home or End for
-              round limits. Playback pauses at gaps over three seconds or feed
-              breaks. <a href="#analysis/limits">Limitations</a>
-            </p>
-            <ReplaySwing
-              device={scopeId === "device"}
-              series={filters.matchId}
-              game={mapId}
-              round={round}
-              current={row.eventId}
-              kills={page.kills}
-              jump={jump}
-            />
-          </details>
-        </>
+        <ReplaySwing
+          device={scopeId === "device"}
+          series={filters.matchId}
+          game={mapId}
+          round={round}
+          current={row.eventId}
+          kills={page.kills}
+          jump={jump}
+        />
       )}
       {preview && (
         <Dialog
@@ -899,7 +843,26 @@ export function Workspace(props: Props) {
         >
           <button className="primary" onClick={() => accept(preview)}>
             Show in replay
-          </button>
+          </button>{" "}
+          {!playing &&
+            !c.busy &&
+            rehearse &&
+            !preview.paused &&
+            preview.order !== "Conflicting" && (
+              <button
+                onClick={() =>
+                  rehearse({
+                    sid: filters.matchId,
+                    mapId,
+                    round,
+                    index: preview.index,
+                    eventId: preview.eventId,
+                  })
+                }
+              >
+                What-If timing
+              </button>
+            )}
           {preview.role === "Elimination" ? (
             <Facts
               evidence={

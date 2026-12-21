@@ -32,16 +32,17 @@ type Props = {
 const percent = (x: number) => 100 * x + "%";
 export function describe(t: Tick, people: People) {
   const name = (id: unknown) => people.find((p) => p.id === id)?.name;
-  return [label(t), name(t.action.actor), name(t.action.target)]
-    .filter(Boolean)
-    .join(" · ");
+  const actor = name(t.action.actor),
+    target = name(t.action.target);
+  if (t.role === "Elimination")
+    return (actor || "Unknown") + " → " + (target || "Unknown");
+  return [label(t), actor, target].filter(Boolean).join(" · ");
 }
 function Axis({
   axis,
   index,
   wanted,
   seek,
-  people,
   compact = false,
 }: Pick<Props, "wanted" | "axis" | "index" | "seek" | "people"> & {
   compact?: boolean;
@@ -50,17 +51,10 @@ function Axis({
   const ref = useRef<HTMLDivElement>(null);
   const [hover, at] = useState<number>();
   const current = ticks[index];
-  const preview =
-    hover == null
-      ? undefined
-      : hover === current.fraction
-        ? current
-        : ticks[nearest(ticks, hover)];
   const pointer = (x: number) => {
     const box = ref.current!.getBoundingClientRect();
     return Math.min(1, Math.max(0, (x - box.left) / box.width));
   };
-  const teams = [...new Set(people.map((p) => p.team))];
   return (
     <div className="ec-axis" ref={ref}>
       {phases.map((p, i) => {
@@ -153,25 +147,6 @@ function Axis({
         onPointerCancel={() => at(undefined)}
         onLostPointerCapture={() => at(undefined)}
       />
-      {preview && !compact && (
-        <div className="ec-phase-info" role="tooltip">
-          {teams.map((team) => {
-            const members = people.filter((p) => p.team === team);
-            const actor = members.find((p) => p.id === preview.action.actor);
-            const target = members.find((p) => p.id === preview.action.target);
-            return (
-              <div key={team}>
-                {team} ·{" "}
-                {actor
-                  ? actor.name + " · " + label(preview)
-                  : target
-                    ? target.name + " · Target"
-                    : "—"}
-              </div>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 }
@@ -345,7 +320,6 @@ export function Rail(props: Props) {
           <option value="">{items.length} observations · Choose event</option>
           {items.map((t) => (
             <option key={t.index} value={t.index}>
-              {t.index + 1} · {t.time.slice(11, 23) || t.time} ·{" "}
               {describe(t, people)}
             </option>
           ))}
@@ -361,7 +335,7 @@ export function Rail(props: Props) {
         <Dialog title="Events at this marker" close={() => open(undefined)}>
           {group.map((t) => (
             <button key={t.eventId} onClick={() => choose(t)}>
-              #{t.index + 1} · {t.time} · {describe(t, people)}
+              {describe(t, people)}
             </button>
           ))}
         </Dialog>

@@ -1,4 +1,5 @@
 import {
+  useRef,
   lazy,
   Suspense,
   useState,
@@ -53,6 +54,28 @@ export default function Participant({
   const locked = route === "lab" && !!d.reference;
   nav.locked.current = locked;
   const [panel, show] = useState<"outline" | "settings">();
+  const dock = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (panel !== "outline") return;
+    const outside = (e: Event) => {
+      if (!dock.current?.contains(e.target as Node)) show(undefined);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        show(undefined);
+        menu.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [panel]);
   const [expanded, expand] = useState<string>();
   const [bookmarks, save] = useState<Record<string, Video[]>>({});
   const [briefing, remember] = useState("");
@@ -150,18 +173,23 @@ export default function Participant({
       <PracticeProvider local={user.local && user.purpose === "project"}>
         <div className="ec-corner">
           {header}
-          <div className="ec-dock" data-glass="control">
-            {outline}
+          <div ref={dock}>
+            <button
+              data-glass="control"
+              className="outline-open"
+              aria-label="Workspace outline"
+              aria-expanded={panel === "outline"}
+              ref={menu}
+              onClick={() => show(panel === "outline" ? undefined : "outline")}
+            >
+              <Menu />
+            </button>
+            {panel === "outline" && (
+              <div className="ec-dock" data-glass="control">
+                {outline}
+              </div>
+            )}
           </div>
-          <button
-            data-glass="control"
-            className="outline-open"
-            aria-label="Workspace outline"
-            aria-expanded={panel === "outline"}
-            onClick={() => show("outline")}
-          >
-            <Menu />
-          </button>
         </div>
         {scoreboard && <MatchContext selection={selection} locked={locked} />}
         <div className="ec-tools">
@@ -224,22 +252,6 @@ export default function Participant({
             </button>
           )}
           {d.evidence.bar}
-          {route === "explorer" && (
-            <div className="directory-status">
-              {d.busy === "connect" ? (
-                <span role="status">Loading GRID directory…</span>
-              ) : d.list ? (
-                <span>
-                  {d.list.series.length} historical series on this device
-                </span>
-              ) : (
-                <span>
-                  {d.notice || d.state} · Match summaries available separately
-                </span>
-              )}
-              {link("data", "Manage sources")}
-            </div>
-          )}
           <SelectionWorkspace selection={selection} path={path} />
           {route === "data" && <AssetReport />}
           {route === "data" && <DeviceAccess d={d} />}
@@ -328,28 +340,19 @@ export default function Participant({
             </p>
           )}
         </div>
-        {panel && (
-          <Dialog
-            title={panel === "outline" ? "Workspace outline" : "Settings"}
-            close={() => show(undefined)}
-          >
-            {panel === "outline" ? (
-              outline
-            ) : (
-              <>
-                {account}
-                <nav className="ec-outline" aria-label="Settings sections">
-                  {paths
-                    .filter(
-                      (p) =>
-                        destinations[p][0] === "Settings" &&
-                        p !== "settings" &&
-                        (p !== "settings/history" || rows.length > 0),
-                    )
-                    .map((p) => link(p))}
-                </nav>
-              </>
-            )}
+        {panel === "settings" && (
+          <Dialog title="Settings" close={() => show(undefined)}>
+            {account}
+            <nav className="ec-outline" aria-label="Settings sections">
+              {paths
+                .filter(
+                  (p) =>
+                    destinations[p][0] === "Settings" &&
+                    p !== "settings" &&
+                    (p !== "settings/history" || rows.length > 0),
+                )
+                .map((p) => link(p))}
+            </nav>
           </Dialog>
         )}
         <Consent device={d} />

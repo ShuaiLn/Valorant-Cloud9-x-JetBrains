@@ -1,6 +1,6 @@
 import { Inspector } from "../replay/Inspector";
 import { Picker } from "../design-system/Picker";
-import { matrix } from "../spatial/projection";
+import { matrix, compose, home as baseView } from "./projection";
 import { routeRequest } from "../services/transport";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -54,7 +54,7 @@ import {
   home as initial,
   type View,
 } from "../spatial/projection";
-import { Relief, lightDevice } from "../spatial/Relief";
+import { reliefBase, Relief, lightDevice } from "../spatial/Relief";
 import { useCallback, useLayoutEffect } from "react";
 export function Fullscreen() {
   const button = useRef<HTMLButtonElement>(null);
@@ -181,6 +181,8 @@ export function Density({
     [localDepth, toggle] = useState(true);
   const lose = useCallback(() => drop(true), []);
   const raised = !!art && !weak && (depth ?? localDepth);
+  const base = raised ? reliefBase(art) : baseView;
+  const scene = useMemo(() => compose(view, base), [view, base]);
   const pick = useMemo(() => indexCells(boxes), [boxes]);
   const [cursor, point] = useState(-1);
   const [generation, reset] = useState(0);
@@ -252,7 +254,7 @@ export function Density({
         ctx.restore();
         return;
       }
-      ctx.setTransform(...matrix(view, raised));
+      ctx.setTransform(...matrix(scene, raised));
       ctx.globalAlpha = 1;
 
       ctx.globalAlpha = opacity;
@@ -281,14 +283,14 @@ export function Density({
           // source links of their own.
           const x = l + w / 2,
             y = t + h / 2;
-          const radius = Math.min(w / 4, h / 4, 3.5 / view.z);
+          const radius = Math.min(w / 4, h / 4, 3.5 / scene.z);
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           if (kind !== 2) {
             ctx.fillStyle = "#fff";
             ctx.fill();
           }
-          ctx.lineWidth = 1.3 / view.z;
+          ctx.lineWidth = 1.3 / scene.z;
           ctx.strokeStyle = "#111a29";
           ctx.stroke();
           if (kind !== 0) {
@@ -300,15 +302,15 @@ export function Density({
           }
         }
       ctx.globalAlpha = 1;
-      paintExtra?.(ctx, view.z);
+      paintExtra?.(ctx, scene.z);
       if (style.context)
         for (const {
           point: [x, y],
           kind,
         } of symbols) {
           if (!(x >= 0 && x <= 1000 && y >= 0 && y <= 1000)) continue;
-          const r = (kind === "Plant" ? 8 : 5) / view.z;
-          ctx.lineWidth = 2 / view.z;
+          const r = (kind === "Plant" ? 8 : 5) / scene.z;
+          ctx.lineWidth = 2 / scene.z;
           ctx.strokeStyle = ink;
           ctx.beginPath();
           if (kind === "Plant") {
@@ -327,7 +329,7 @@ export function Density({
         }
       const box = boxes[cursor >= 0 ? cursor : selected];
       if (box && !box.hidden) {
-        ctx.lineWidth = 3 / view.z;
+        ctx.lineWidth = 3 / scene.z;
         ctx.strokeStyle = ink;
         ctx.strokeRect(box.l, box.t, box.w, box.h);
       }
@@ -349,7 +351,7 @@ export function Density({
     image,
     style,
     peak,
-    view,
+    scene,
     art,
     selected,
     boxes,
@@ -389,7 +391,7 @@ export function Density({
     const rect = e.currentTarget.getBoundingClientRect();
     if (referenceOnly) return -1;
     return pick(
-      view,
+      scene,
       [
         (1000 * (e.clientX - rect.left)) / rect.width,
         (1000 * (e.clientY - rect.top)) / rect.height,
@@ -422,7 +424,7 @@ export function Density({
         >
           Zoom out
         </button>
-        <button onClick={() => move(initial)}>Reset view</button>
+        <button onClick={() => move(initial)}>Fit</button>
         {art && (
           <button
             disabled={weak}
@@ -453,11 +455,11 @@ export function Density({
             style={{
               transform:
                 "translate(" +
-                view.x / 10 +
+                scene.x / 10 +
                 "%," +
-                view.y / 10 +
+                scene.y / 10 +
                 "%) scale(" +
-                view.z +
+                scene.z +
                 ")",
             }}
           >

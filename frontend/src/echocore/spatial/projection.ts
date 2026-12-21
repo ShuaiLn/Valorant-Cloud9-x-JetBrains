@@ -94,3 +94,26 @@ export function atlasInverse(a: Atlas, [x, y]: Point): Point {
     (x - a.xScalarToAdd) / a.xMultiplier,
   ];
 }
+
+// Bounds are measured on the projected top, before decorative extrusion.
+export function reliefFit(
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): View {
+  if (!(right > left && bottom > top)) return home;
+  const z = Math.min(2.5, 910 / (right - left), 910 / (bottom - top + depth));
+  return {
+    z,
+    x: z * (500 - (left + right) / 2),
+    y: z * (500 - (top + bottom + depth) / 2),
+  };
+}
+export function compose(view: View, base: View): View {
+  return {
+    z: view.z * base.z,
+    x: view.x + view.z * base.x,
+    y: view.y + view.z * base.y,
+  };
+}

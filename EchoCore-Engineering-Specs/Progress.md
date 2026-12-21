@@ -1,12 +1,12 @@
 # EchoCore | Delivery ledger · Revision 3.3
 
-21 December 2026 · celeste-eureka · 341f1d0 · API v1 · schema 019 · correction implementation
+21 December 2026 · celeste-eureka · 06389c0 · API v1 · schema 019 · Post-C8 local implementation
 
 **EC-00 completed separately · EC-07 last accepted · 6/12 (50%) · corrections 9/9 · EC-05 NOT STARTED**
 
 [Original implementation history](../docs/echocore/3.2/Progress.md) · [Last original package handoff](../docs/echocore/3.2/HANDOFF-EC-07-001.md) · [3.3 changes](EchoCore-Revision-3.3-Change-Report.md) · [Correction plan](EchoCore-Pre-EC-05-Correction-Plan.md)
 
-**Owner authorized C0–C8.** [Foundation and catalog evidence](../docs/echocore/3.3/foundations.md). [C8 accepted locally](../docs/echocore/3.3/workspace.md). Await separate owner resumption before EC-05. Release blocked.
+**Owner Preview review pending.** [C8 accepted locally](../docs/echocore/3.3/workspace.md) · [Foundation and catalog evidence](../docs/echocore/3.3/foundations.md). The separate [Post-C8 UI/UX plan](Post-C8-UIUX-Correction-Plan.md) was implemented locally under owner authorization. EC-05 requires subsequent owner resumption. Release blocked.
 
 ## Original package decisions and current prerequisites
 
@@ -21,7 +21,7 @@ COMPLETED records the 3.2 decision on its named image only. The prerequisite col
 | EC-03 | 2 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-03-001.md) | EC-02, EC-04 | VERIFY-EC-03 |
 | EC-06 | 2 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-06-001.md) | EC-03, EC-04 | VERIFY-EC-06 |
 | EC-07 | 3 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-07-001.md) | EC-06 | VERIFY-EC-07 |
-| EC-05 | 3 | PLANNED | EC-03, EC-04, EC-07, C8 and owner resumption | VERIFY-EC-05 |
+| EC-05 | 3 | PLANNED | EC-03, EC-04, EC-07, C8, Post-C8 corrections and owner resumption | VERIFY-EC-05 |
 | EC-08 | 3 | PLANNED | EC-05, EC-06 | VERIFY-EC-08 |
 | EC-09 | 3 | PLANNED | EC-06, EC-04, EC-08 | VERIFY-EC-09 |
 | EC-10 | 4 | PLANNED | EC-08, EC-09, EC-07 | VERIFY-EC-10 |
@@ -57,8 +57,8 @@ C1 renews EC-01 compositions, states, motion and architecture. Apply the origina
 | 3 | EC-04 | REQ-VISION-45-349 | E2E-EC-04-R | PASS | PASS | PASS |
 | 4 | EC-03 | REQ-VISION-45-348 | E2E-EC-03-R | PASS | PASS | PASS |
 | 5 | EC-06 | REQ-VISION-45-351 | E2E-EC-06-R | PASS | PASS | PASS |
-| 6 | EC-07 | REQ-VISION-45-352 | E2E-EC-07-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 7 | EC-05 | REQ-VISION-45-350 | E2E-EC-05-R | PASS | PASS | PASS |
+| 6 | EC-07 | REQ-VISION-45-352 | E2E-EC-07-R | PASS | PASS | PASS |
+| 7 | EC-05 | REQ-VISION-45-350 | E2E-EC-05-R | NOT_RUN | NOT_RUN | NOT_RUN |
 | 8 | EC-08 | REQ-VISION-45-353 | E2E-EC-08-R | NOT_RUN | NOT_RUN | NOT_RUN |
 | 9 | EC-09 | REQ-VISION-45-354 | E2E-EC-09-R | NOT_RUN | NOT_RUN | NOT_RUN |
 | 10 | EC-10 | REQ-VISION-45-355 | E2E-EC-10-R | NOT_RUN | NOT_RUN | NOT_RUN |
@@ -166,3 +166,17 @@ Applied REQ-VISION-45-339 through REQ-VISION-45-357. Updated the design authorit
 ## 21 December 2026 · HANDOFF-EC-C8-001
 
 03:52–04:11 Pacific · [E2E-C8 acceptance and recovery](../docs/echocore/3.3/workspace.md) on the [3.3 delta](../docs/echocore/3.3/changes-c8-001.json). C6 and C7 integrated. Local PASS including the 736-member disk restore. The first six reconstruction rows cover this correction boundary. No additional package credit, release decision or hosted application verification. Retain EC-07 for rollback, schema 019 journal, owner-only Git workflow and all independent holds. Await explicit owner resumption before EC-05.
+
+## 21 December 2026 · Post-C8 UI/UX planning · REQ-VISION-45-401
+
+13:07–13:15 Pacific · Reviewed supplied Preview views and affected source at 06389c0. Authentication findings are source-only. Preview presentation issues remain open. Updated the [targeted plan](Post-C8-UIUX-Correction-Plan.md), governing UI requirements, workflow and sequencing. Documentation checks only. No implementation, data, API, schema, evidence, authorization or completion change. Preserve HANDOFF-EC-C8-001. Next, await owner review before work on entry and navigation, Selection, then Replay and map fit. The owner performs final visual and interactive review.
+
+13:19 Pacific · Clarified removal of the floating timeline status summary. Corrected the three transposed EC-07 and EC-05 statuses against the [C8 reconstruction review](../docs/echocore/3.3/workspace.md#reconstruction-review). It covers EC-07. EC-05 remains unstarted. No retest, new acceptance or change in totals.
+
+## 21 December 2026 · Post-C8 local implementation · REQ-VISION-45-401
+
+13:23–13:34 Pacific · Owner authorized the updated plan after HANDOFF-EC-C8-001 on celeste-eureka at 06389c0. [Frontend changes](../docs/echocore/3.3/changes-post-c8-001.json) preserve the C8 baseline. Corrected sign-in, outline, Selection, preparation and series layout. Simplified replay controls and event choices, removed floating status and fitted relief to artwork with shared picking. No API, schema, grant, environment, release or package change.
+
+TypeScript and 38 focused entry, selection, preparation, replay and spatial tests passed. Edge checked both sign-in roles at 1440 and 375 px in dark and light, plus outline dismissal and focus with a simulated session. Pinned Breeze and Ascent fit scales were 1.176 and 1.202. A test cell round-tripped after zoom and pan. The initial validator flagged changed C8 inputs and the instruction size limit. Added a separate pin chain and shortened current instructions. SDK 3.12.8 scripts.validate passed. No C8 rerun.
+
+Next, owner Preview review of live selection, cancellation and retry, playback and map clearance across modes, panel changes and fullscreen. These interactions were not verified end to end here. Retain C8 recovery, release holds, 72/78 and 6/12. EC-05 requires separate owner resumption.

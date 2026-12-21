@@ -1,7 +1,7 @@
 {
   "revision": 3.3,
   "phaseGate": "C8",
-  "rule": "Follow sequence, hard edges, previous stages and correctionGate. EC-00 already passed for the historical image. Require owner authorization before corrections, C8 acceptance before EC-05 and owner resumption. Check integration partners when both exist. Reconcile all reconstruction records at EC-12. Release separate.",
+  "rule": "Follow sequence, hard edges, previous stages and correctionGate. EC-00 already passed for the historical image. C8 passed locally. Post-C8-UIUX-Correction-Plan.md implemented locally. Owner Preview review pending. Require separate owner resumption before EC-05. Check integration partners when both exist. Reconcile all reconstruction records at EC-12. Release separate.",
   "packages": [
     {
       "id": "EC-00",
@@ -136,7 +136,7 @@
       "reconstruction": {
         "requirement": "REQ-VISION-45-349",
         "test": "E2E-EC-04-R",
-        "composition": "Keep current content during reads. Start Analysis uses only measured progress and percentage in normal operation. Keep recovery and cancellation accessible through Analysis Manager.",
+        "composition": "Keep content during ordinary reads. Start Analysis shows only full-viewport measured progress and percentage. Keep cancellation and recovery accessible through Analysis Manager.",
         "replace": "Page-specific loading overlays, job widgets, error panels and duplicated return state.",
         "preserve": "Session isolation, scope revisions, job checkpoints, cancellation, retry, expiry and committed results.",
         "engineering": "Reuse API clients, device messages, updates and jobs. Extend missing view contracts without duplicating workers or polling.",
@@ -321,7 +321,7 @@
         "removal": "Retire summary components after all families and score states are reachable and detail links pass integration. Retain detector versions and legacy readers."
       },
       "requiresGate": "C8",
-      "revisionScope": "After C8 and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut.",
+      "revisionScope": "After C8, the Post-C8 corrections and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut.",
       "corrections": []
     },
     {

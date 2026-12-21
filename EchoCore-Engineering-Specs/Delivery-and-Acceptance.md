@@ -9,7 +9,7 @@ Implement by dependency batch. Resolve shared work once. Reuse compatible servic
 | 0 | EC-00 | The four development checks pass. Production verification remains separate. |
 | 1 | EC-01 → EC-02 → EC-04 | Approve complete compositions and frontend architecture before feature work. Then verify entry, grants and a typed result. |
 | 2 | EC-03 → EC-06 | Select a real match, inspect an event and return to the same frame. |
-| 3 | EC-07 → C0–C8 → EC-05 → EC-08 → EC-09 | Accept corrections before findings. Verify cell, finding, return and one edit. |
+| 3 | EC-07 → C0–C8 → Post-C8 corrections → EC-05 → EC-08 → EC-09 | Accept corrections before findings. Verify cell, finding, return and one edit. |
 | 4 | EC-10 | Edit the briefing and preview permitted sections. |
 | 5 | EC-11 → EC-12 | Verify management, all responsive layouts, reconstruction, cleanup, recovery and regression. |
 
@@ -23,7 +23,7 @@ Implement by dependency batch. Resolve shared work once. Reuse compatible servic
 | 5 | EC-06 | [Replay, timeline and event inspection](#step-5) | EC-03, EC-04 |
 | 6 | EC-07 | [Image-based 2.5D map, heatmap and routes](#step-6) | EC-06 |
 | Gate | C0–C8 | [Correction plan](EchoCore-Pre-EC-05-Correction-Plan.md) | EC-00, steps 1–6 and owner authorization |
-| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04, EC-07, C8 accepted and owner resumption |
+| 7 | EC-05 | [Key Tactical Findings and reference scores](#step-7) | EC-03, EC-04, EC-07, accepted C8, Post-C8 corrections and explicit owner resumption |
 | 8 | EC-08 | [Finding detail and linked intelligence](#step-8) | EC-05, EC-06 |
 | 9 | EC-09 | [Economy, What-If and similar rounds](#step-9) | EC-06, EC-04, EC-08 |
 | 10 | EC-10 | [Coach Briefing, reports and export](#step-10) | EC-08, EC-09, EC-07 |
@@ -100,7 +100,7 @@ Use the wide layout measurements in plan §1.1 only where both columns fit. At s
 
 ## Mandatory pre-EC-05 gate
 
-Apply the [correction cards and E2E matrix](EchoCore-Pre-EC-05-Correction-Plan.md) and [identity release protocol](Evidence-and-Storage.md) as binding acceptance criteria. EC-00 and EC-01, 02, 04, 03, 06 and 07 retain historical acceptance only. Each C task needs its listed predecessors, renewed checks and a dated decision. Require C8 before EC-05. No package credit or release permission from this gate.
+The [C0–C8 cards](EchoCore-Pre-EC-05-Correction-Plan.md) and [identity release protocol](Evidence-and-Storage.md) retain their original scope. C8 passed locally. Preserve these decisions and evidence. Once authorized, apply the [Post-C8 corrections](Post-C8-UIUX-Correction-Plan.md) in place with focused checks and a concise issue summary for the owner's final visual and interaction review. No new stage, repeated C8 acceptance, package credit or release permission.
 
 | Task | Outcome | Direct dependency | Required evidence |
 |---|---|---|---|
@@ -212,7 +212,7 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 | Required field | EC-04 commitment |
 |---|---|
-| New composition | Keep current content during reads. Start Analysis uses only measured progress and percentage in normal operation. Keep recovery and cancellation accessible through Analysis Manager. |
+| New composition | Keep content during ordinary reads. Start Analysis shows only full-viewport measured progress and percentage. Keep cancellation and recovery accessible through Analysis Manager. |
 | Presentation to replace | Page-specific loading overlays, job widgets, error panels and duplicated return state. |
 | Validated functionality | Session isolation, scope revisions, job checkpoints, cancellation, retry, expiry and committed results. |
 | Reuse or extend | Reuse API clients, device messages, updates and jobs. Extend missing view contracts without duplicating workers or polling. |
@@ -311,9 +311,9 @@ Use positive, negative, partial, denied and recovery cases for each affected sur
 
 **Stage 3** · REQ-VISION-45-005 · ADR-EC-05 · VERIFY-EC-05 · E2E-EC-05
 
-**Revision 3.3** · After C8 and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut. Inherit C8.
+**Revision 3.3** · After C8, the Post-C8 corrections and owner resumption place Top 3 immediately under the timeline. Preserve View all, evidence and briefing without an overview shortcut. Inherit C8.
 
-- **Dependencies** — EC-03, EC-04, EC-07, C8 and owner resumption. Integration with Eligible spatial evidence only where supported.
+- **Dependencies** — EC-03, EC-04, EC-07, C8, Post-C8 corrections and owner resumption. Integration with Eligible spatial evidence only where supported.
 - **Files** — scouting.ts, deaths.ts, matching.ts, device-worker.ts, echocore/findings
 - **Interface** — Build a new findings list from validated observations. Show only finding text and reference score. Keep every supported family reachable.
 - **Reuse and gaps** — Use historical classifiers and eligible rates. Add the missing cross-family merge and reference-v2 ordering once per permitted runtime. Cache contributions independently of focus.
@@ -679,7 +679,7 @@ Implementation acceptance remains separate from Production release authorization
 
 ### Handoff and progress
 
-Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Continue from HANDOFF-EC-07-001. Track C0–C8 independently. Require C8 acceptance and owner resumption before EC-05. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
+Keep Delivery-Graph.json and Progress.md together. Log VERIFY-RELEASE separately after the owner release. Its absence cannot block implementation. Continue from HANDOFF-EC-C8-001. Track the Post-C8 corrections separately. Complete them and obtain owner resumption before EC-05. Establish exact baseline and dependency evidence before a transition. Record PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED, preserving BLOCKED and FAILED attempts with trigger, owner and affected claims. A retest appends a dated result. One completed package earns one count over twelve. Track EC-00 separately. Stage completion requires every assigned package and its integration evidence. Historical Completion, current health, available real data, model validation and release authorization are independent. Keep the earlier 72/78 denominator unchanged.
 
 At interruption save the bounded checkpoint, outstanding holds, generation, next unprocessed step and versioned references privately. Record a sanitized handoff in English with start/stop time, branch, code digest, changed and untracked inputs, API, migration, policy, test commands, results, visuals, limitations, recovery path and next executable step. Review all six existing management files for impact and retain historical bytes. Record decisions in this revision's change ledger and update EchoCore progress last. On resume compare pins, grants and unfinished work before continuing. Repeat only affected checks and mandatory acceptance boundaries. At each phase end include manual push readiness and verification outstanding after an owner action.
 

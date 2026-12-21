@@ -173,21 +173,25 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
           const series = list.series.find((row) => row.id === id);
           if (!series) return null;
           return (
-            <article key={id} className="ec-series">
+            <article key={id} className="ec-series-overview">
               <header>
                 <h3>{series.teams}</h3>
                 <time>{series.date.slice(0, 10)}</time>
               </header>
               <small>{series.event}</small>
-              {series.maps
-                .filter((m) =>
-                  d.assignments.some(
-                    (a) => a.sid === id && a.mapId === m.mapId,
-                  ),
-                )
-                .map((m) => (
-                  <p key={m.mapId}>{resultRow({ ...m, id: m.mapId }).label}</p>
-                ))}
+              <div>
+                {series.maps
+                  .filter((m) =>
+                    d.assignments.some(
+                      (a) => a.sid === id && a.mapId === m.mapId,
+                    ),
+                  )
+                  .map((m) => (
+                    <p key={m.mapId}>
+                      {resultRow({ ...m, id: m.mapId }).label}
+                    </p>
+                  ))}
+              </div>
             </article>
           );
         })}

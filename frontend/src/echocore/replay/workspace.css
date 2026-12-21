@@ -4,7 +4,7 @@
   overflow-wrap: anywhere;
   font-size: var(--ec-body);
   color: var(--ec-ink);
-  --stage: clamp(332px, 49vh, 570px);
+  --stage: clamp(332px, 57dvh, 720px);
   --side: 1;
   --rail: 1;
   font-variant-numeric: tabular-nums;
@@ -114,7 +114,8 @@
   margin-block: 12px;
 }
 .ec-plane {
-  transform: translateX(calc((1 - var(--side)) * var(--center, 0px)));
+  width: calc(100% + (1 - var(--side)) * var(--extra, 0px));
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
@@ -139,7 +140,7 @@
   display: inline-block;
 }
 .ec [data-pin="true"] {
-  --stage: min(var(--fit), 58vh);
+  --stage: var(--fit);
 }
 .ec [data-pin="true"] .ec-rail {
   margin-inline: calc(24px + (1 - var(--rail)) * 12%);
@@ -280,10 +281,6 @@
     transform: translateX(-8px);
   }
 }
-.ec-stamp {
-  margin-top: 6px;
-  font-size: var(--ec-label);
-}
 .ec-rail {
   margin: 0 24px;
   position: relative;
@@ -309,17 +306,6 @@
   white-space: nowrap;
   font-size: 12px;
   background: var(--ec-page);
-}
-.ec-phase-info {
-  position: absolute;
-  pointer-events: none;
-  background: var(--ec-raised);
-  color: var(--ec-ink);
-  padding: 8px;
-  z-index: 3;
-  top: 34px;
-  box-shadow: 0 5px 15px #0002;
-  font-size: 13px;
 }
 .ec-axis i {
   position: absolute;
@@ -646,18 +632,8 @@
 .ec .ec-replay :is(summary, button, input, select) {
   scroll-margin-top: 110px;
 }
-.ec .ec-replay .ec-stamp {
-  min-height: 24px;
-}
-.ec .ec-replay .ec-stamp span {
-  font-weight: 500;
-}
 .ec .ec-replay .ec-map-tools > span {
   font-weight: 600;
-}
-.ec .ec-replay .ec-phase-info {
-  inset-inline-start: 0;
-  max-width: 100%;
 }
 .ec .ec-replay .ec-marks button:focus-visible {
   z-index: 3;
@@ -743,9 +719,6 @@
 .ec .ec-replay .ec-map-tools {
   gap: 4px;
   flex-wrap: wrap;
-}
-.ec .ec-replay .ec-stamp {
-  min-height: 40px;
 }
 .ec .ec-replay .ec-pin[data-cued="true"] .ec-inspector:not(:focus-within) {
   pointer-events: none;
@@ -866,4 +839,21 @@
   .ec .ec-indexed-comparison > .ec-inspector {
     max-height: min(46dvh, 380px);
   }
+}
+
+.ec .ec-plane .board-legend .ec-player-options[open] {
+  bottom: 0;
+  left: 0;
+  right: auto;
+}
+.ec .ec-plane .board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.ec .ec-plane .board-controls label {
+  display: grid;
+  gap: 6px;
+  max-width: 100%;
 }

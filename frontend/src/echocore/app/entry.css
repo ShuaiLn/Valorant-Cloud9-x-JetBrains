@@ -8,6 +8,8 @@ main.ec {
   display: none !important;
 }
 .ec.entrance {
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   place-items: center;
   padding: 72px var(--edge);
@@ -484,4 +486,13 @@ main.ec {
 .ec-action {
   color: var(--ec-secondary);
   font-size: var(--ec-body);
+}
+.entrance label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.entrance input {
+  width: 100%;
+  min-width: 0;
 }

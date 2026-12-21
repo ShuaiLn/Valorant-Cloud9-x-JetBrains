@@ -1,7 +1,6 @@
-import { Dialog } from "../design-system/controls";
 import { Picker } from "../design-system/Picker";
 import { forward, home } from "../spatial/projection";
-import { Relief, lightDevice } from "../spatial/Relief";
+import { reliefBase, Relief, lightDevice } from "../spatial/Relief";
 import { useCallback } from "react";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { type usePlane, Reference, Fullscreen } from "../spatial/Atlas";
@@ -151,8 +150,9 @@ export function ReplayBoard({
   );
   const plane = overlay.aligned && !check.reason && art ? atlas : undefined;
   const raised = !!art && !weak && camera.depth;
+  const base = raised ? reliefBase(art) : home;
   const ground = (p: number[]) =>
-    forward(home, [p[0] * 1000, p[1] * 1000], raised);
+    forward(base, [p[0] * 1000, p[1] * 1000], raised);
   const loading = overlay.pending;
   const box = (!full && frame?.outside ? frame.fit : fullBounds) ?? [
     [0, 0],
@@ -217,7 +217,7 @@ export function ReplayBoard({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [!!players.length]);
+  }, [!!players.length, !!art, loading]);
   const ratio =
     names || legacy ? 1 : Math.min(2.2, Math.max(1, 460 / Math.max(1, size)));
   const width = names ? 140 : 44,
@@ -236,7 +236,6 @@ export function ReplayBoard({
       })),
     [participants, history, seconds, layer, legacy],
   );
-  const [options, settings] = useState(false);
   const reset = () =>
     set({ zoom: 1, follow: "", full: false, panX: 0, panY: 0 });
   const magnify = (factor: number) => {
@@ -287,98 +286,6 @@ export function ReplayBoard({
         </button>
         <button onClick={reset}>Fit</button>
         <Fullscreen />
-        <button
-          data-glass="control"
-          aria-haspopup="dialog"
-          aria-expanded={options}
-          onClick={() => settings(true)}
-        >
-          Map display
-        </button>
-        {options && (
-          <Dialog title="Map display" close={() => settings(false)}>
-            {map && info ? (
-              <Reference info={info} map={map} layer={overlay} check={check} />
-            ) : (
-              <p>Raw XY · Map identity unavailable.</p>
-            )}
-            <div className="board-controls">
-              {row.lifeSupport && !trailPoints && (
-                <label>
-                  Replay position layer
-                  <Picker
-                    value={layer}
-                    choose={(picked, position) => set({ layer: picked })}
-                  >
-                    <option value="all">Reported XY · all states</option>
-                    <option value="living">Exact + reconstructed alive</option>
-                    <option value="exact">Exact alive only</option>
-                  </Picker>
-                </label>
-              )}
-              {!legacy && !trailPoints && (
-                <label>
-                  Observation trails
-                  <Picker
-                    value={seconds}
-                    choose={(picked, position) => set({ seconds: +picked })}
-                  >
-                    {[0, 1, 3, 5, 10].map((n) => (
-                      <option key={n} value={n}>
-                        {n ? n + " s" : "Off"}
-                      </option>
-                    ))}
-                  </Picker>
-                </label>
-              )}
-              <label>
-                Follow player
-                <Picker
-                  value={follow}
-                  choose={(picked, position) =>
-                    set({
-                      follow: picked,
-                      panX: 0,
-                      panY: 0,
-                      zoom: picked ? Math.max(2, zoom) : 1,
-                    })
-                  }
-                >
-                  <option value="">Overview</option>
-                  {participants.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name ||
-                        "Player " +
-                          (participants.findIndex(
-                            (person) => person.id === p.id,
-                          ) +
-                            1)}
-                      {p.agent && " · " + p.agent}
-                    </option>
-                  ))}
-                </Picker>
-              </label>
-            </div>
-            <div className="record">
-              {!art && !loading && (
-                <button
-                  aria-pressed={full}
-                  onClick={() =>
-                    set({ full: !full, zoom: 1, follow: "", panX: 0, panY: 0 })
-                  }
-                >
-                  Full XY extent
-                </button>
-              )}
-              <button
-                aria-pressed={names}
-                onClick={() => set({ names: !names })}
-              >
-                Names
-              </button>
-            </div>
-          </Dialog>
-        )}
       </div>
       <div className="board-legend">
         {teams.map(([key, name], i) => (
@@ -388,6 +295,42 @@ export function ReplayBoard({
           </strong>
         ))}
         <span>{zoom}×</span>
+        <details className="ec-player-options">
+          <summary>Players</summary>
+          <div className="board-controls">
+            {" "}
+            <label>
+              Follow player
+              <Picker
+                value={follow}
+                choose={(picked, position) =>
+                  set({
+                    follow: picked,
+                    panX: 0,
+                    panY: 0,
+                    zoom: picked ? Math.max(2, zoom) : 1,
+                  })
+                }
+              >
+                <option value="">Overview</option>
+                {participants.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name ||
+                      "Player " +
+                        (participants.findIndex(
+                          (person) => person.id === p.id,
+                        ) +
+                          1)}
+                    {p.agent && " · " + p.agent}
+                  </option>
+                ))}
+              </Picker>
+            </label>{" "}
+            <button aria-pressed={names} onClick={() => set({ names: !names })}>
+              Names
+            </button>
+          </div>
+        </details>
       </div>
       {!art && !loading && (
         <small>
@@ -486,10 +429,10 @@ export function ReplayBoard({
         >
           {art ? (
             <foreignObject
-              x={transform[0]}
-              y={transform[1]}
-              width={600 * zoom}
-              height={600 * zoom}
+              x={transform[0] + 0.6 * zoom * (500 + base.x - 500 * base.z)}
+              y={transform[1] + 0.6 * zoom * (500 + base.y - 500 * base.z)}
+              width={600 * zoom * base.z}
+              height={600 * zoom * base.z}
             >
               <Relief art={art!} raised={raised} lose={lose} />
             </foreignObject>
@@ -728,6 +671,53 @@ export function ReplayBoard({
       )}
       <details>
         <summary>Position key</summary>
+        <div className="board-controls">
+          {row.lifeSupport && !trailPoints && (
+            <label>
+              Replay position layer
+              <Picker
+                value={layer}
+                choose={(picked, position) => set({ layer: picked })}
+              >
+                <option value="all">Reported XY · all states</option>
+                <option value="living">Exact + reconstructed alive</option>
+                <option value="exact">Exact alive only</option>
+              </Picker>
+            </label>
+          )}
+          {!legacy && !trailPoints && (
+            <label>
+              Observation trails
+              <Picker
+                value={seconds}
+                choose={(picked, position) => set({ seconds: +picked })}
+              >
+                {[0, 1, 3, 5, 10].map((n) => (
+                  <option key={n} value={n}>
+                    {n ? n + " s" : "Off"}
+                  </option>
+                ))}
+              </Picker>
+            </label>
+          )}{" "}
+        </div>
+        <div className="record">
+          {!art && !loading && (
+            <button
+              aria-pressed={full}
+              onClick={() =>
+                set({ full: !full, zoom: 1, follow: "", panX: 0, panY: 0 })
+              }
+            >
+              Full XY extent
+            </button>
+          )}
+        </div>{" "}
+        {map && info ? (
+          <Reference info={info} map={map} layer={overlay} check={check} />
+        ) : (
+          <p>Raw XY · Map identity unavailable.</p>
+        )}
         <small>
           Zoom in and drag or focus the map and use arrow keys to pan in
           Overview. Dots and squares mark reported XY. Lines point to movable

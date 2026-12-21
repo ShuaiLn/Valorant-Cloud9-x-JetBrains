@@ -108,10 +108,6 @@ export function Filters({
             select={(policy) => change({ ...s, policy })}
           />
         </div>
-        <p>
-          Latest Actual retains incomplete series. Latest Complete may change
-          dates. Unresolved evidence requires verification.
-        </p>
         <div className="ec-form">
           {features
             .filter(
@@ -153,7 +149,8 @@ export function Filters({
                   checked={d.custom.includes(k)}
                   onChange={() => set({ ...d, custom: check(d.custom, k) })}
                 />
-                {k} · {status(k)}
+                {k}
+                {status(k) === "Unsupported" ? " · Unsupported" : ""}
               </label>
             ))}
         </div>

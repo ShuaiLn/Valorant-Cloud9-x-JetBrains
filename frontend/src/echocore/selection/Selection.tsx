@@ -1,4 +1,3 @@
-import { Samples } from "./Coverage";
 import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import { Plus, SlidersHorizontal, CalendarDays } from "lucide-react";
 import {
@@ -7,7 +6,7 @@ import {
   type Scope,
   type Team,
 } from "../selection/state";
-import { Device, DeviceSummary } from "../workspace/DeviceEvidence";
+import { Device } from "../workspace/DeviceEvidence";
 import { catalog as agentCatalog } from "../../heat-plane";
 import { resolve, type Query } from "../../device-scope";
 import { get } from "../../api";
@@ -56,7 +55,6 @@ type Proposal = {
   local?: Query;
   dates: string[];
   preview: Record<string, Row[]>;
-  warnings: string[];
   empty: boolean;
   draft: Draft;
 };
@@ -228,8 +226,7 @@ export function SelectionWorkspace({
         const server = query(d, false),
           local = query(d, true),
           preview: Record<string, Row[]> = {},
-          dates: string[] = [],
-          warnings: string[] = [];
+          dates: string[] = [];
         let empty = false;
         if (server) {
           const response: Preview = await selectionRead(
@@ -252,24 +249,10 @@ export function SelectionWorkspace({
                     ]
                   : [];
               });
-              if (group.unresolved && !group.selected.length)
-                warnings.push(
-                  "Coverage unresolved. Try Latest Actual or change requirements.",
-                );
               const label = selected(team)?.name + " · " + name;
               dates.push(
                 label + " · " + group.selected.map((r) => r.date).join(", "),
               );
-              if (group.selected.length < group.requested)
-                warnings.push(label + " · Fewer matches than requested.");
-              if (group.selected.some((r) => Object.keys(r.missing).length))
-                warnings.push(
-                  label +
-                    " · " +
-                    (group.unresolved
-                      ? "Coverage unresolved."
-                      : "Incomplete coverage."),
-                );
               if (
                 server.cohorts?.[team].seriesIds?.length &&
                 group.selected.length !== group.requested
@@ -325,18 +308,11 @@ export function SelectionWorkspace({
                 (c.seriesIds && unique.length !== c.seriesIds.length)
               )
                 empty = true;
-              if (unique.length < (c.recent ?? c.seriesIds!.length))
-                warnings.push(label + " · Fewer matches than requested.");
-              if (members.some((a) => a.pending || !w.reports.has(a.sid)))
-                warnings.push(
-                  label +
-                    " · Event coverage unresolved until processed on this device.",
-                );
             }
           }
         }
         if (!ac.signal.aborted) {
-          propose({ server, local, preview, dates, warnings, empty, draft: d });
+          propose({ server, local, preview, dates, empty, draft: d });
           fail("");
         }
       } catch {
@@ -496,21 +472,36 @@ export function SelectionWorkspace({
       disabled={!!busy || !ready || ready.empty || !!w.busy}
       onClick={start}
     >
-      {busy ? (
-        <>
-          <progress
-            aria-label="Preparing analysis"
-            max={100}
-            value={progress}
-          />{" "}
-          {progress}%
-        </>
-      ) : panel === "review" ? (
-        "Apply Latest Complete"
-      ) : (
-        "Start Analysis"
-      )}
+      {panel === "review" ? "Apply Latest Complete" : "Start Analysis"}
     </button>
+  );
+  const modal = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const el = modal.current;
+    if (!busy || !el) return;
+    el.showModal();
+    return () => el.close();
+  }, [busy]);
+  const preparing = busy && (
+    <dialog
+      className="ec-preparing"
+      ref={modal}
+      aria-label="Preparing analysis"
+      onCancel={(e) => {
+        e.preventDefault();
+        cancelSearch();
+      }}
+    >
+      <div className="ec-meter">
+        <progress aria-label="Preparing analysis" max={100} value={progress} />
+        <output>{progress}%</output>
+        <button
+          aria-label="Cancel preparation"
+          aria-keyshortcuts="Escape"
+          onClick={cancelSearch}
+        />
+      </div>
+    </dialog>
   );
   if (!catalog)
     return (
@@ -519,6 +510,10 @@ export function SelectionWorkspace({
         {x.failed && <button onClick={x.reload}>Retry</button>}
       </p>
     );
+  const previewRows =
+    selectionPath && loaded && active
+      ? (ready?.preview[active] ?? present(rows, s))
+      : [];
   const title =
     panel === "filters"
       ? "Advanced Filters"
@@ -531,6 +526,7 @@ export function SelectionWorkspace({
             : "Opponent";
   return (
     <>
+      {preparing}
       <div hidden={!selectionPath} className="ec-selection">
         {x.failed && (
           <p role="alert">
@@ -595,37 +591,6 @@ export function SelectionWorkspace({
                 </button>
               </div>
               {!loaded && !problem && <p role="status">Loading history…</p>}
-              {(ready?.preview[active] ?? present(rows, s))
-                .slice(0, 3)
-                .map((r) => (
-                  <button
-                    className="ec-series"
-                    key={r.id}
-                    onClick={() => open(active, "matches")}
-                  >
-                    <small>
-                      {r.date}
-                      <br />
-                      {r.event || r.source}
-                    </small>
-                    <span>{r.names.join(" vs ")}</span>
-                    <span>
-                      {r.maps
-                        .filter(
-                          (m) =>
-                            !s.instances[r.id] ||
-                            s.instances[r.id].includes(m.id),
-                        )
-                        .map((g) => (
-                          <Mark
-                            key={g.id}
-                            item={thumbnail(r.source, g)}
-                            name={g.name}
-                          />
-                        ))}
-                    </span>
-                  </button>
-                ))}
             </>
           )}
           {ready?.empty && (
@@ -633,14 +598,6 @@ export function SelectionWorkspace({
               No matching sample. Adjust dates or filters, or select different
               matches.
             </p>
-          )}
-          {ready && ready.warnings.length > 0 && (
-            <details className="ec-warning">
-              <summary>{ready.warnings[0]}</summary>
-              {ready.warnings.slice(1).map((v, i) => (
-                <p key={i}>{v}</p>
-              ))}
-            </details>
           )}
           {alert}
         </section>
@@ -660,75 +617,75 @@ export function SelectionWorkspace({
           </div>
           {panel !== "review" && action}
         </div>
-        {!!busy && <button onClick={cancelSearch}>Cancel search</button>}
-        {!scope &&
-          !w.query &&
-          !ids.length &&
-          ["vct:LOUD", "vct:Team Vitality"].every((key) => selected(key)) && (
+        {previewRows.length > 0 &&
+          (!device(active) || !w.ids.length || d !== attempt.current.draft) && (
+            <section>
+              <h2>Selected Historical Series</h2>
+              {previewRows.slice(0, 3).map((r) => (
+                <button
+                  className="ec-series"
+                  key={r.id}
+                  onClick={() => open(active, "matches")}
+                >
+                  <small>
+                    {r.date}
+                    <br />
+                    {r.event || r.source}
+                  </small>
+                  <span>{r.names.join(" vs ")}</span>
+                  <span>
+                    {r.maps
+                      .filter(
+                        (m) =>
+                          !s.instances[r.id] ||
+                          s.instances[r.id].includes(m.id),
+                      )
+                      .map((g) => (
+                        <Mark
+                          key={g.id}
+                          item={thumbnail(r.source, g)}
+                          name={g.name}
+                        />
+                      ))}
+                  </span>
+                </button>
+              ))}
+            </section>
+          )}
+        {selectionPath && w.list && !!w.ids.length && (
+          <Device d={w} route="explorer" />
+        )}
+        {scope &&
+          Object.values(scope.teams).some((t) =>
+            Object.values(t.modules).some((m) => m.canExpand),
+          ) && (
             <button
-              onClick={() => {
-                const own = "vct:LOUD",
-                  opponent = "vct:Team Vitality";
-                set({
-                  ...d,
-                  own,
-                  opponent,
-                  direct: false,
-                  cohorts: {
-                    [own]: { ...fresh(), recent: 5 },
-                    [opponent]: { ...fresh(), recent: 5 },
-                  },
-                });
-                point(own);
+              onClick={async () => {
+                try {
+                  x.setScope(
+                    await get<Scope>(
+                      "/scopes/" +
+                        scope.id +
+                        "/expand?search_id=" +
+                        crypto.randomUUID(),
+                      x.beginRead(),
+                      {},
+                    ),
+                    w.query,
+                  );
+                } catch {
+                  fail("Search expansion unavailable.");
+                }
               }}
             >
-              Use sample · LOUD and Team Vitality · Latest five
+              Expand Search
             </button>
           )}
-        {selectionPath && w.list && (
-          <>
-            <DeviceSummary d={w} />
-            {!!w.ids.length && <Device d={w} route="explorer" />}
-          </>
-        )}
-        {scope && (
-          <details>
-            <summary>Frozen samples</summary>
-            <a href="#analysis/overview">View Overview</a>
-            {Object.values(scope.teams).some((t) =>
-              Object.values(t.modules).some((m) => m.canExpand),
-            ) && (
-              <button
-                onClick={async () => {
-                  try {
-                    x.setScope(
-                      await get<Scope>(
-                        "/scopes/" +
-                          scope.id +
-                          "/expand?search_id=" +
-                          crypto.randomUUID(),
-                        x.beginRead(),
-                        {},
-                      ),
-                      w.query,
-                    );
-                  } catch {
-                    fail("Search expansion unavailable.");
-                  }
-                }}
-              >
-                Expand Search
-              </button>
-            )}
-            <Samples selection={x} />
-          </details>
-        )}
       </div>
-      {panel && (
+      {panel && !busy && (
         <Dialog
           title={title}
           close={() => {
-            if (busy && panel === "review") cancelSearch();
             close();
           }}
           closeLabel={
@@ -760,10 +717,7 @@ export function SelectionWorkspace({
             />
           ) : panel === "review" ? (
             <>
-              <p>
-                Proposed dates · incomplete records can be excluded. Unresolved
-                observations remain pending.
-              </p>
+              <p>Proposed dates · incomplete records can be excluded.</p>
               {ready?.dates.map((v, i) => (
                 <p key={i}>{v}</p>
               ))}

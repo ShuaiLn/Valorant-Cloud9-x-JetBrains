@@ -213,3 +213,27 @@ test("tilted surface fits its depth and picks source cells across resizes and zo
       expect(Math.min(a, b, 1000 - a, 1000 - b - 54)).toBeGreaterThan(25);
     }
 });
+
+test("projected artwork fit includes extrusion and preserves inverse after pan and zoom", async () => {
+  const p = await import("./spatial/projection");
+  for (const [l, t, r, b] of [
+    [160, 230, 835, 680],
+    [270, 80, 710, 840],
+  ]) {
+    const base = p.reliefFit(l, t, r, b);
+    expect(base.z).toBeGreaterThan(1);
+    const scene = p.compose({ x: 36, y: -42, z: 1.8 }, base);
+    for (const point of [
+      [l, t],
+      [r, b + p.depth],
+    ]) {
+      const [x, y] = p.forward(base, [point[0], point[1]]);
+      expect(
+        Math.max(Math.abs(x - 500), Math.abs(y - 500)),
+      ).toBeLessThanOrEqual(456);
+    }
+    const xy = p.inverse(scene, p.forward(scene, [283, 751], true), true);
+    expect(xy[0]).toBeCloseTo(283);
+    expect(xy[1]).toBeCloseTo(751);
+  }
+});

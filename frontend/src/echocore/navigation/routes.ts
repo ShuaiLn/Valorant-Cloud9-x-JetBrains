@@ -29,7 +29,7 @@ export const destinations = {
   settings: ["Settings", "Appearance"],
   "settings/reports": ["Settings", "AI Intelligence & Reports"],
   analysis: ["Settings", "Analysis Manager"],
-  data: ["Settings", "Data Center"],
+  data: ["Settings", "Data"],
   "settings/history": ["Settings", "Research History"],
   "settings/legal": ["Settings", "Legal & Data Usage"],
 } as const;
