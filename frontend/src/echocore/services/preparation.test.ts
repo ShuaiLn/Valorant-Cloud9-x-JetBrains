@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   Preparation,
+  preparationFailure,
   stageDevice,
   teamRoles,
   orderedTeams,
@@ -9,6 +10,39 @@ import {
 import type { Reader } from "./transport";
 import { prepareAxis } from "../replay/prepareAxis";
 import type { Page } from "../replay/model";
+
+test("four distinct memberships count one resolution, four reads, a projection and a commit", () => {
+  const progress: number[] = [];
+  const run = new Preparation<string>().begin(
+    "selection",
+    () => true,
+    (n) => progress.push(n),
+  );
+  const units = ["a", "b", "c", "d", "projection"];
+  run.resolve([...units, "b"]);
+  units.forEach(run.record);
+  run.commit("ready");
+  expect(progress).toEqual([0, 14, 28, 42, 57, 71, 85, 100]);
+});
+
+test("preparation diagnostics expose only classified failure and HTTP status", () => {
+  expect(preparationFailure(Error("409"), "resolve").category).toBe("stale");
+  expect(preparationFailure(Error("403"), "resolve").category).toBe("access");
+  expect(preparationFailure(Error("expired"), "device.open").category).toBe(
+    "access",
+  );
+  const source = preparationFailure(
+    Object.assign(Error("source"), { status: 503 }),
+    "device.open",
+  );
+  expect(source).toMatchObject({ category: "source", status: 503 });
+  const unsafe = Object.assign(Error("private sentinel"), {
+    status: "private sentinel",
+  });
+  expect(
+    JSON.stringify(preparationFailure(unsafe, "device.open")),
+  ).not.toContain("sentinel");
+});
 
 test("the first rail rejects a changed cursor page and reuses its successful compact axis", async () => {
   const page = {

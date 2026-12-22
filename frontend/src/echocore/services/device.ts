@@ -55,6 +55,7 @@ export function validGrant(g: Grant, now = Date.now() / 1000) {
 }
 type Open = PreparedSeries;
 const reasons: Record<string, string> = {
+  timeout: "The source request timed out. Check your connection and retry.",
   expired:
     "Authorization expired or disabled. Close this workspace and check access.",
   integrity:
@@ -116,7 +117,8 @@ class Client {
         return;
       }
       this.pending.delete(id);
-      if (error) return item.no(Error(error));
+      if (error)
+        return item.no(Object.assign(Error(error), { status: e.data.status }));
       if (Number.isFinite(cacheDeadline))
         this.cacheDeadline = Math.min(this.cacheDeadline, cacheDeadline);
       if (

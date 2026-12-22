@@ -13,6 +13,9 @@ import { get } from "../../api";
 import { Choice, Dialog } from "../design-system/controls";
 import {
   Preparation,
+  preparationFailure,
+  preparationSignal,
+  type PreparationStage,
   stageServer,
   teamRoles,
   type Ready,
@@ -71,13 +74,19 @@ export function SelectionWorkspace({
   const [target, point] = useState("");
   const [history, store] = useState<Record<string, Row[]>>({});
   const [problem, fail] = useState("");
+  const [lostDevice, setLostDevice] = useState(false);
+  const [failure, setFailure] =
+    useState<ReturnType<typeof preparationFailure>>();
   const [retry, reload] = useState(0);
   const [proposal, propose] = useState<Proposal>();
   const [busy, wait] = useState("");
   const [progress, updateProgress] = useState(0);
   const preparation = useRef(new Preparation<Ready>());
   const [players, roster] = useState<string[]>([]);
-  const attempt = useRef({ draft: d, id: crypto.randomUUID() });
+  const attempt = useRef({ key: "", id: crypto.randomUUID() });
+  const activeRead = useRef<
+    { signal: AbortSignal; server: boolean } | undefined
+  >(undefined);
   const committed = useRef<
     { key: string; id: string; focus: string } | undefined
   >(undefined);
@@ -133,8 +142,12 @@ export function SelectionWorkspace({
     }
   }, [x.editor]);
   useLayoutEffect(() => {
-    if (w.list) return;
+    if (w.list) {
+      setLostDevice(false);
+      return;
+    }
     if (ids.some(device)) {
+      setLostDevice(true);
       close();
       set(blank());
       store({});
@@ -329,22 +342,31 @@ export function SelectionWorkspace({
   }, [d, history, catalog, w.reports, retry, selectionPath || !!panel]);
   const ready = proposal?.draft === d ? proposal : undefined;
   function cancelSearch() {
-    x.cancelRead();
-    if (busy && ready?.server) {
+    const read = activeRead.current;
+    if (!read) return;
+    x.cancelRead(read.signal);
+    if (busy && read.server) {
       // The server retains a cancellation tombstone for this search ID.
-      attempt.current = { draft: d, id: crypto.randomUUID() };
-      wait("");
+      attempt.current = { key: "", id: crypto.randomUUID() };
       void get("/scopes/" + busy + "/cancel", undefined, {}).catch(() =>
         fail("Cancellation unavailable."),
       );
     }
-  }
-  useLayoutEffect(() => {
-    x.cancelRead();
-    preparation.current.purge();
     wait("");
-    return () => preparation.current.purge();
-  }, [d, path]);
+  }
+  // A directory refresh or an equivalent restored draft does not supersede a run.
+  const draftKey = JSON.stringify(d);
+  const requestKey = JSON.stringify([draftKey, ready?.server?.revision]);
+  const deviceAvailable = !ids.some(device) || !!w.list;
+  useLayoutEffect(() => {
+    wait("");
+    setFailure(undefined);
+    return () => {
+      if (activeRead.current) x.cancelRead(activeRead.current.signal);
+      activeRead.current = undefined;
+      preparation.current.purge();
+    };
+  }, [draftKey, path, deviceAvailable]);
   async function start() {
     if (!ready || busy || ready.empty) return;
     const { server, local } = ready;
@@ -377,15 +399,25 @@ export function SelectionWorkspace({
       show("review");
       return;
     }
-    if(!x.replaceDraft()) return;
+    if (!x.replaceDraft()) return;
+    setFailure(undefined);
     const signal = x.beginRead();
-    if (attempt.current.draft !== d)
-      attempt.current = { draft: d, id: crypto.randomUUID() };
+    activeRead.current = { signal, server: !!server };
+    if (attempt.current.key !== requestKey)
+      attempt.current = { key: requestKey, id: crypto.randomUUID() };
     const id = attempt.current.id;
+    let stage: PreparationStage = "resolve";
+    let percent = 0;
     const run = preparation.current.begin(
       id,
       () => !signal.aborted,
-      updateProgress,
+      (n) => {
+        percent = n;
+        updateProgress(n);
+      },
+      (value) => {
+        stage = value;
+      },
     );
     signal.addEventListener(
       "abort",
@@ -398,15 +430,26 @@ export function SelectionWorkspace({
     fail("");
     try {
       const next = server
-        ? await selectionRead("resolve", { ...server, search_id: id }, signal)
+        ? await selectionRead(
+            "resolve",
+            { ...server, search_id: id },
+            preparationSignal(signal),
+          )
         : undefined;
       signal.throwIfAborted();
+      if (
+        server &&
+        (!next ||
+          next.id !== id ||
+          JSON.stringify(next.request.teams) !== JSON.stringify(server.teams))
+      )
+        throw Error("Scope changed");
       const serverIds = next
         ? entries(next).map((entry) => "server/" + entry.id)
         : [];
-      if (server && (!next || !serverIds.length || next.id !== id))
-        throw Error();
+      if (server && !serverIds.length) throw Error("No eligible membership");
       const request = local && { ...local, search_id: id };
+      if (request) run.stage("device.scope");
       const frame = request
         ? await w.prepare(request, serverIds, run)
         : undefined;
@@ -415,12 +458,13 @@ export function SelectionWorkspace({
         serverIds.forEach(run.record);
       }
       const target = next
-        ? await stageServer(next, run.signal, !frame)
+        ? await stageServer(next, run.signal, !frame, undefined, run.stage)
         : undefined;
       if (!request) run.record("projection");
       else if (next) run.record("serverProjection");
       signal.throwIfAborted();
-      if (request && !w.authorized()) throw Error();
+      run.stage("commit");
+      if (request && !w.authorized()) throw Error("expired");
       const prepared = {
         server: next,
         local: request,
@@ -436,13 +480,25 @@ export function SelectionWorkspace({
       if (selectionPath)
         location.hash =
           frame || target ? "analysis/replay" : "analysis/overview";
-    } catch {
-      if (!signal.aborted)
-        fail(
-          "The selection changed or is unavailable. Refresh before trying again.",
-        );
+    } catch (error) {
+      if (!signal.aborted && activeRead.current?.signal === signal) {
+        preparation.current.cancel();
+        const issue = preparationFailure(error, stage);
+        console.warn("EchoCore preparation failed", {
+          request: id.slice(0, 8),
+          stage,
+          category: issue.category,
+          status: issue.status,
+          percent,
+          mode: local ? (server ? "mixed" : "device") : "server",
+        });
+        setFailure(issue);
+      }
     } finally {
-      if (attempt.current.id === id) wait("");
+      if (activeRead.current?.signal === signal) {
+        activeRead.current = undefined;
+        wait("");
+      }
     }
   }
   const tabs = ids.length === 2 && !d.direct && (
@@ -528,7 +584,45 @@ export function SelectionWorkspace({
   return (
     <>
       {preparing}
+      {failure && !busy && (
+        <Dialog
+          title="Analysis couldn’t start"
+          close={() => setFailure(undefined)}
+        >
+          <p role="alert">{failure.message}</p>
+          <button onClick={() => setFailure(undefined)}>
+            Review selection
+          </button>
+          {failure.category === "stale" ? (
+            <button
+              className="primary"
+              onClick={() => {
+                setFailure(undefined);
+                attempt.current = { key: "", id: crypto.randomUUID() };
+                reload((v) => v + 1);
+              }}
+            >
+              Refresh history
+            </button>
+          ) : (
+            <button
+              className="primary"
+              disabled={!ready || ready.empty || !!w.busy}
+              onClick={start}
+            >
+              Retry
+            </button>
+          )}
+        </Dialog>
+      )}
       <div hidden={!selectionPath} className="ec-selection">
+        {lostDevice && (
+          <p role="alert">
+            Device access ended. The private selection was cleared. {w.state}.{" "}
+            <button onClick={w.review}>Review access</button>
+            <button onClick={() => setLostDevice(false)}>Dismiss</button>
+          </p>
+        )}
         {x.failed && (
           <p role="alert">
             Server teams unavailable. <button onClick={x.reload}>Retry</button>
@@ -619,7 +713,9 @@ export function SelectionWorkspace({
           {panel !== "review" && action}
         </div>
         {previewRows.length > 0 &&
-          (!device(active) || !w.ids.length || d !== attempt.current.draft) && (
+          (!device(active) ||
+            !w.ids.length ||
+            requestKey !== attempt.current.key) && (
             <section>
               <h2>Selected Historical Series</h2>
               {previewRows.slice(0, 3).map((r) => (
@@ -683,7 +779,7 @@ export function SelectionWorkspace({
             </button>
           )}
       </div>
-      {panel && !busy && (
+      {panel && !busy && !failure && (
         <Dialog
           title={title}
           close={() => {

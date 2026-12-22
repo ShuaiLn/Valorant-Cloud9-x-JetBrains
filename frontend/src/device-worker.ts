@@ -218,7 +218,49 @@ async function read(key: string) {
     throw Error("corrupt");
   }
 }
+let transfer: AbortController | undefined;
+class SourceFailure extends Error {
+  constructor(readonly status: number) {
+    super(status === 429 || status === 403 ? "quota" : "source");
+  }
+}
 async function remote(url: string, max: number) {
+  const controller = new AbortController();
+  transfer = controller;
+  const signal = AbortSignal.any([
+    controller.signal,
+    AbortSignal.timeout(45000),
+  ]);
+  try {
+    try {
+      return await download(url, max, signal);
+    } catch (error) {
+      // One transient retry for an immutable event read, inside the original
+      // deadline and cumulative request/byte budgets. Never retry a denial.
+      if (
+        executing &&
+        url.endsWith(".zst") &&
+        !signal.aborted &&
+        (error instanceof TypeError ||
+          (error instanceof SourceFailure &&
+            [502, 503, 504].includes(error.status)))
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        signal.throwIfAborted();
+        return await download(url, max, signal);
+      }
+      throw error;
+    }
+  } catch (error) {
+    ensure();
+    if (signal.aborted) throw Error("timeout");
+    if (error instanceof TypeError) throw Error("source");
+    throw error;
+  } finally {
+    transfer = undefined;
+  }
+}
+async function download(url: string, max: number, signal: AbortSignal) {
   ensure();
   if (received + max > 32 * 1024 * 1024) throw Error("quota");
   if (++attempts > 18) throw Error("quota");
@@ -228,12 +270,12 @@ async function remote(url: string, max: number) {
     credentials: "omit",
     cache: "no-store",
     referrerPolicy: "no-referrer",
-    signal: AbortSignal.timeout(45000),
+    signal,
   });
-  if (!response.ok || !response.body)
-    throw Error(
-      response.status === 429 || response.status === 403 ? "quota" : "source",
-    );
+  if (!response.ok || !response.body) {
+    await response.body?.cancel().catch(() => {});
+    throw new SourceFailure(response.status);
+  }
   const reader = response.body.getReader(),
     out = new Uint8Array(max);
   let size = 0;
@@ -1297,7 +1339,10 @@ self.onmessage = (e) => {
   if (e.data.cmd === "cancelRun") {
     const target = e.data.payload?.targetRun;
     const acknowledged = stamp?.runId === target && pending.has(target);
-    if (acknowledged) stopped.add(target);
+    if (acknowledged) {
+      stopped.add(target);
+      if (executing?.runId === target) transfer?.abort();
+    }
     self.postMessage({
       command: "cancelRun",
       stamp,
@@ -1371,12 +1416,14 @@ self.onmessage = (e) => {
       const error = err instanceof Error ? err.message : "";
       post({
         id,
+        ...(err instanceof SourceFailure && { status: err.status }),
         error: [
           "cancelled",
           "expired",
           "quota",
           "integrity",
           "source",
+          "timeout",
           "rights",
           "corrupt",
           "purge",

@@ -22,6 +22,7 @@ export async function deviceJourney(
   baseURL: string | undefined,
   count: number,
   mixed = false,
+  preparation?: { before?: () => Promise<void>; after?: () => Promise<void> },
 ) {
   const pair = count > 1;
   expect(baseURL).toBe("http://127.0.0.1:5173");
@@ -185,8 +186,12 @@ export async function deviceJourney(
     await row.click();
   }
   await page.getByRole("button", { name: "Done", exact: true }).click();
+  await preparation?.before?.();
   await page.getByText("Start Analysis", { exact: true }).click();
-  await expect(page.locator(".ec-replay")).toBeVisible();
+  await preparation?.after?.();
+  await expect(page.locator(".ec-replay")).toBeVisible(
+    preparation ? { timeout: 120000 } : {},
+  );
 
   return {
     ids,

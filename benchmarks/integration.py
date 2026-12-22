@@ -107,8 +107,8 @@ def run(files):
             choices = {"integration", "study", "lab", "coach", "isolation","briefing33","settings33"}
             if "briefing33" in files and os.getenv("EC10_CAPTURE") == "1":
                 env["EC10_CAPTURE"] = "1"
-            if {"foundations33","findings33","acceptance33"}.intersection(files):
-                choices.update({"foundations33","findings33","acceptance33"})
+            if {"foundations33","findings33","acceptance33","preparation33"}.intersection(files):
+                choices.update({"foundations33","findings33","acceptance33","preparation33"})
                 env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
             if not files or "isolation" in files:
                 env["ISOLATION_ADMIN"] = password

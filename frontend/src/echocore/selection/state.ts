@@ -169,11 +169,12 @@ export function useSelection(route: string) {
       "Start a new briefing? The current selection, notes and bookmarks will be discarded.",
     );
   const pending = useRef<AbortController | null>(null);
-  const cancelRead = () => {
+  const cancelRead = (owner?: AbortSignal) => {
+    if (owner && owner !== pending.current?.signal) return;
     pending.current?.abort();
     pending.current = null;
   };
-  useLayoutEffect(() => cancelRead, [route, device.list != null]);
+  useLayoutEffect(() => () => cancelRead(), [route]);
   const beginRead = () => {
     cancelRead();
     pending.current = new AbortController();

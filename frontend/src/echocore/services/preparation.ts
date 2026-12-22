@@ -6,6 +6,73 @@ import type { Reader } from "./transport";
 import { get } from "../../api";
 import { prepareAxis } from "../replay/prepareAxis";
 
+export type PreparationStage =
+  | "resolve"
+  | "device.scope"
+  | "device.open"
+  | "device.replay"
+  | "server.overview"
+  | "server.quality"
+  | "server.replay"
+  | "commit";
+
+const recovery = {
+  timeout: "The request timed out. Check your connection and retry.",
+  source: "Couldn’t load match events. Check your connection and retry.",
+  quota:
+    "The source limit was reached. Wait for the limit to reset or select fewer matches.",
+  storage:
+    "The browser couldn’t store this match. Free some space or try a smaller selection.",
+  integrity: "Match data failed verification. Retry with the original source.",
+  access: "Access expired or was denied. Check permissions and sign in again.",
+  stale: "The selection changed. Review the matches and refresh the history.",
+  invalid:
+    "The match data couldn’t be verified. Review your matches or try another selection.",
+  server:
+    "The analysis service is unavailable. Check your connection and retry.",
+  worker: "On-device processing stopped. Retry or reopen the workspace.",
+  interrupted: "Preparation was interrupted. Retry to continue.",
+};
+
+// Keep exceptions, response bodies, source identifiers and URLs out of diagnostics.
+export function preparationFailure(error: unknown, stage: PreparationStage) {
+  const code = error instanceof Error ? error.message : "";
+  const raw =
+    error instanceof Error && "status" in error ? error.status : Number(code);
+  const status =
+    typeof raw === "number" && Number.isInteger(raw) && raw >= 400 && raw <= 599
+      ? raw
+      : undefined;
+  function classify(): keyof typeof recovery {
+    if (error instanceof DOMException && error.name === "TimeoutError")
+      return "timeout";
+    if (["expired", "rights", "401", "403"].includes(code)) return "access";
+    if (
+      ["409", "Selection changed", "Scope changed", "Summary changed"].includes(
+        code,
+      )
+    )
+      return "stale";
+    if (code === "429") return "quota";
+    if (["422", "No eligible membership", "Coverage incomplete"].includes(code))
+      return "invalid";
+    if (Object.hasOwn(recovery, code)) return code as keyof typeof recovery;
+    if (stage.startsWith("device.")) return "worker";
+    return stage === "commit" ? "interrupted" : "server";
+  }
+  const category = classify();
+  return { category, status, message: recovery[category] };
+}
+
+// Give each HTTP read its own deadline, independent of the lifetime of the
+// selection. Timing out a request must not look like a user cancellation.
+export function preparationSignal(signal: AbortSignal) {
+  return AbortSignal.any([signal, AbortSignal.timeout(75000)]);
+}
+function serverRead<T>(path: string, signal: AbortSignal) {
+  return get<T>(path, preparationSignal(signal));
+}
+
 export type PreparedSeries = {
   compact?: boolean;
   retained: string[];
@@ -60,13 +127,15 @@ export async function stageServer(
   signal: AbortSignal,
   includeReplay: boolean,
   requested?: { team: string; sid: string; mapId?: string },
+  stage?: (value: PreparationStage) => void,
 ) {
   const reads = new Map<string, unknown>();
   if (!requested) {
+    stage?.("server.overview");
     const first = scope.request.modules[0];
     const overview =
       "/analysis/" + scope.id + "/overview?module=" + encodeURIComponent(first);
-    const result = await get<{
+    const result = await serverRead<{
       id: string;
       module: string;
       teams: { team: string }[];
@@ -102,7 +171,8 @@ export async function stageServer(
             new URLSearchParams({ team, module, matchId: entry.id })
               .toString()
               .replaceAll("+", "%20");
-          const quality = await get<{
+          stage?.("server.quality");
+          const quality = await serverRead<{
             scopeId: string;
             matchId: string;
             maps: { mapId: string; rounds: number[] }[];
@@ -130,14 +200,19 @@ export async function stageServer(
             "/replay/windows?" +
             query.toString().replaceAll("+", "%20") +
             "&start=0";
-          const page = validatePage(await get<Page>(windowPath, signal), 0, {
-            scopeId: scope.id,
-            matchId: entry.id,
-            mapId: game.mapId,
-            roundId: round,
-          });
+          stage?.("server.replay");
+          const page = validatePage(
+            await serverRead<Page>(windowPath, signal),
+            0,
+            {
+              scopeId: scope.id,
+              matchId: entry.id,
+              mapId: game.mapId,
+              roundId: round,
+            },
+          );
           if (!page.events.length) continue;
-          await prepareAxis(page, windowPath.slice(0, -8), get, signal);
+          await prepareAxis(page, windowPath.slice(0, -8), serverRead, signal);
           target = { team, sid: entry.id, mapId: game.mapId, round };
           reads.set(path, quality);
           reads.set(windowPath, page);
@@ -194,7 +269,10 @@ export async function stageDevice(
   samples: () => Assignment[],
   reports: Map<string, Game[]>,
   serverIds: string[],
-  run: Pick<ReturnType<Preparation<Ready>["begin"]>, "resolve" | "record">,
+  run: Pick<
+    ReturnType<Preparation<Ready>["begin"]>,
+    "resolve" | "record" | "stage"
+  >,
   needsEvents: (member: Assignment) => boolean = (a) => a.module !== "Results",
 ) {
   let selected = samples();
@@ -203,7 +281,9 @@ export async function stageDevice(
   while (selected.some((a) => a.pending)) {
     const sid = selected.find((a) => a.pending)!.sid;
     if (reports.has(sid) || ++probes > 10) throw Error("Coverage incomplete");
+    run.stage("device.scope");
     await reader.call("scope", selected, signal);
+    run.stage("device.open");
     const opened = await reader.call<PreparedSeries>(
       "open",
       { sid, compact: true },
@@ -229,7 +309,9 @@ export async function stageDevice(
     ...(serverIds.length ? ["serverProjection"] : []),
   ]);
   serverIds.forEach(run.record);
+  run.stage("device.scope");
   await reader.call("scope", selected, signal);
+  run.stage("device.open");
   // Latest Actual can use a directory result without full telemetry. Subsequent
   // replay windows are loaded lazily under this same membership.
   const playable = (sid: string, maps: Game[]) =>
@@ -271,6 +353,7 @@ export async function stageDevice(
     run.record("device/" + sid);
     const game = playable(sid, opened.index.maps);
     if (!game) continue;
+    run.stage("device.replay");
     const frame = await stageWindow(reader, opened, game, signal);
     run.record("projection");
     return frame;
@@ -335,7 +418,12 @@ export class Preparation<T> {
   }
 
   // key includes rights, environment, scope digest, methods, masks and clocks.
-  begin(key: string, allowed: () => boolean, report: (n: number) => void) {
+  begin(
+    key: string,
+    allowed: () => boolean,
+    report: (n: number) => void,
+    stage: (value: PreparationStage) => void = () => {},
+  ) {
     this.cancel();
     const run = new AbortController();
     this.pending = run;
@@ -359,6 +447,7 @@ export class Preparation<T> {
       );
     };
     return {
+      stage,
       signal: run.signal,
       resolve: (ids: string[]) => {
         check();
