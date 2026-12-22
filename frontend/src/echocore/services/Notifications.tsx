@@ -23,6 +23,7 @@ export function Activity({
   const [older, more] = useState(true);
   const { opened, markOpen } = feed;
   const current = activeJob(feed.jobs, selected, selection.scope?.id);
+  const starts = new Map(feed.jobs.map((j) => [j.id, j.created]));
   const visiblePopup = popup.filter((n) => !active || n.job !== current?.id);
   useEffect(() => {
     if (active && current) feed.quiet(current.id);
@@ -63,13 +64,26 @@ export function Activity({
       {active && <Manager {...{ feed, selection, selected, select }} />}
       {opened && (
         <Dialog title="Notifications" close={() => markOpen(false)}>
-          {!notes.length && <Feedback>No notifications yet.</Feedback>}
+          <p>{feed.unread} unread · Analysis history</p>
+          {!notes.length && (
+            <Feedback>
+              {feed.loaded
+                ? "No notifications yet."
+                : "Checking notifications…"}
+            </Feedback>
+          )}
           {error && <Feedback error>{error}</Feedback>}
           {read.status}
           {notes.map((n) => (
             <div className="notice-row" key={n.id}>
               <div>
                 <strong>Analysis · {jobStatus(n.state)}</strong>
+                {starts.has(n.job) && (
+                  <small>
+                    Started{" "}
+                    {new Date(starts.get(n.job)!).toLocaleString("en-US")}
+                  </small>
+                )}
                 <p>
                   {n.seen ? "Read" : "Unread"} ·{" "}
                   {new Date(n.created)
@@ -127,7 +141,16 @@ export function Activity({
           <aside className="toast" data-glass="control">
             <div>
               {visiblePopup.slice(0, 3).map((n) => (
-                <div key={n.id}>Analysis · {jobStatus(n.state)}</div>
+                <div key={n.id}>
+                  Analysis · {jobStatus(n.state)}
+                  {starts.has(n.job) && (
+                    <small>
+                      {" "}
+                      · Started{" "}
+                      {new Date(starts.get(n.job)!).toLocaleTimeString("en-US")}
+                    </small>
+                  )}
+                </div>
               ))}
               {visiblePopup.length > 3 && (
                 <small>
@@ -135,6 +158,7 @@ export function Activity({
                 </small>
               )}
             </div>
+            <button onClick={feed.open}>History</button>
             <button onClick={dismiss}>Dismiss</button>
           </aside>
         )}

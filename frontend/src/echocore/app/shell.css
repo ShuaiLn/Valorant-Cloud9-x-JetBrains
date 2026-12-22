@@ -107,6 +107,13 @@
 .ec .ec-score > button {
   background: transparent;
 }
+.ec .ec-score > .ec-switch-team {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ec-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--ec-ink) 5%, transparent);
+  border-radius: 50%;
+  width: 44px;
+  padding: 6px;
+}
 .ec .ec-score > button:hover:not(:disabled),
 .ec .ec-tree a:hover,
 .ec .ec-score-list button:hover {
@@ -309,4 +316,144 @@
 }
 .ec-corner:has(.ec-dock) {
   z-index: calc(var(--ec-global) + 1);
+}
+
+.ec-preferences,
+.ec-settings-links {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ec-preferences {
+  padding-block: 4px;
+}
+.ec-preferences small,
+.ec .notice-row small {
+  color: var(--ec-secondary);
+  display: block;
+}
+.ec-settings-links {
+  gap: 0;
+  margin-block: 10px;
+  border-block: 1px solid var(--ec-rule);
+}
+.ec .ec-settings-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ec-ink);
+  padding: 10px 6px;
+  min-height: 44px;
+}
+.ec .ec-settings-links a::after {
+  content: "\203A";
+  color: var(--ec-secondary);
+}
+.ec .ec-settings-links a:is(:hover, [aria-current]) {
+  background: var(--ec-raised);
+}
+.ec .ec-preferences > label,
+.ec .surface > label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.ec .ec-preferences .appearance {
+  justify-content: space-between;
+}
+.ec-preferences .exit {
+  justify-self: start;
+}
+.ec-control-plane {
+  display: grid;
+  grid-template-columns: minmax(190px, 22%) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+}
+.ec-control-plane > nav {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+}
+.ec-control-plane > nav button {
+  text-align: left;
+  min-height: 44px;
+  justify-content: start;
+}
+.ec-control-plane > nav button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--ec-red);
+  background: var(--ec-raised);
+}
+.ec .ec-admin {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ec .ec-admin h2 {
+  margin-top: 4px;
+}
+.ec .ec-admin h3 {
+  margin-top: 24px;
+}
+.ec .ec-admin :is(input, select, button, form, article > div) {
+  min-width: 0;
+  max-width: 100%;
+}
+.ec .ec-admin button {
+  white-space: normal;
+}
+.ec .notice-row {
+  padding-block: 12px;
+  border-color: var(--ec-rule);
+}
+.ec .toast {
+  position: fixed;
+  inset: auto var(--corner) 16px auto;
+  max-width: calc(100% - 2 * var(--corner));
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  z-index: var(--ec-global);
+  animation: ec-notice 6.5s both;
+}
+@keyframes ec-notice {
+  0%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec .toast {
+    animation: none;
+  }
+}
+:root[data-reduce="true"] .ec .toast {
+  animation: none;
+}
+@media (max-width: 1100px) {
+  .ec-control-plane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ec-control-plane > nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 560px) {
+  .ec-control-plane > nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ec-control-plane > nav button {
+    font-size: 0.9rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

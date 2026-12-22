@@ -1,5 +1,5 @@
-import { Choice } from "../design-system/controls";
-import { fragment, destinations } from "../navigation/routes";
+import Intelligence from "../intelligence/Intelligence";
+
 import { lazy, Suspense } from "react";
 import { Dashboard } from "../workspace/Form";
 import { Device } from "../workspace/DeviceEvidence";
@@ -140,7 +140,7 @@ export default function Views({
       if (!entry || !module) return <p>No eligible historical match.</p>;
       if (
         entry.source !== "GRID Starter" ||
-        entry.coverage.features.positions !== "Available"
+        (!local && entry.coverage.features.positions !== "Available")
       )
         return null;
       const mapId = selected?.mapId ?? entry.maps?.[0]?.id;
@@ -198,70 +198,61 @@ export default function Views({
   const focused = sections.find((p) => p === route) ?? "overview";
   const overview = focused === "overview" || focused === "team";
   const content = scene();
+  // A shared scoreboard selection cannot display the device team's intelligence.
+  const mixedReference = !!d.query && !!selection.activeMatch && !!scope;
 
   return (
     <div className="ec-analysis">
       {content}
-      {mapIntent && (
-        <section className="ec-detailed" aria-label="Detailed Analysis">
-          <header>
-            <h2>Detailed Analysis</h2>
-            <Choice<string>
-              label="Analysis section"
-              options={Object.fromEntries(
-                sections.map((p) => [
-                  p,
-                  p === "overview" ? "Recent form" : destinations[p][1],
-                ]),
-              )}
-              value={focused}
-              select={(p) => {
-                location.hash = fragment(p as Route);
-              }}
-            />
-          </header>
-          <Suspense fallback={<p role="status">Opening details…</p>}>
-            {overview && scope && (
-              <Dashboard selection={selection} detail={route === "team"} />
-            )}
-            {deviceActive && <Device d={d} route={focused} />}
-            {route === "match" &&
-              local &&
-              scope &&
-              sample.some((m) => m.source === "GRID Starter") && (
-                <LocalReview
-                  workspace={d}
-                  key={scope.id}
-                  matches={sample
-                    .filter((m) => m.source === "GRID Starter")
-                    .map((m) => ({
-                      id: m.id,
-                      version: m.version,
-                      date: m.date,
-                      event: m.event ?? "",
-                      label: m.names.join(" vs "),
-                    }))}
-                />
-              )}
-            {scope &&
-              (route === "match" ||
-                (!deviceActive && detailed && route !== "team")) && (
-                <Quality
-                  teams={selection.catalog?.teams}
-                  workspace={d}
-                  key={route + scope.id}
-                  scope={scope}
-                  topic={topic}
-                  completed={job?.completed}
-                />
-              )}
+      {mapIntent &&
+        (mixedReference ? (
+          <Suspense fallback={<p role="status">Opening team evidence…</p>}>
+            <Dashboard selection={selection} detail={route === "team"} />
           </Suspense>
-          <nav className="quick" aria-label="Related analysis">
-            <a href="#analysis/vod">Video &amp; Highlights</a>
-            <a href="#analysis/limits">Limitations</a>
-          </nav>
-        </section>
-      )}
+        ) : (
+          <Intelligence route={focused}>
+            <Suspense fallback={<p role="status">Opening details…</p>}>
+              {overview && scope && (
+                <Dashboard selection={selection} detail={route === "team"} />
+              )}
+              {deviceActive && <Device d={d} route={focused} />}
+              {route === "match" &&
+                local &&
+                scope &&
+                sample.some((m) => m.source === "GRID Starter") && (
+                  <LocalReview
+                    workspace={d}
+                    key={scope.id}
+                    matches={sample
+                      .filter((m) => m.source === "GRID Starter")
+                      .map((m) => ({
+                        id: m.id,
+                        version: m.version,
+                        date: m.date,
+                        event: m.event ?? "",
+                        label: m.names.join(" vs "),
+                      }))}
+                  />
+                )}
+              {scope &&
+                (route === "match" ||
+                  (!deviceActive && detailed && route !== "team")) && (
+                  <Quality
+                    teams={selection.catalog?.teams}
+                    workspace={d}
+                    key={route + scope.id}
+                    scope={scope}
+                    topic={topic}
+                    completed={job?.completed}
+                  />
+                )}
+            </Suspense>
+            <nav className="quick" aria-label="Related analysis">
+              <a href="#analysis/vod">Video &amp; Highlights</a>
+              <a href="#analysis/limits">Limitations</a>
+            </nav>
+          </Intelligence>
+        ))}
       {route === "limits" && scope && (
         <Quality
           teams={selection.catalog?.teams}

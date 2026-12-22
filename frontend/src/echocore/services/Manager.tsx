@@ -34,7 +34,7 @@ export function Manager({ selection, feed, selected, select }: Props) {
     <>
       <div className="ec-line">
         <div>
-          <h2>Advanced analysis</h2>
+          <h2>Server · Advanced analysis</h2>
           {scope ? (
             <>
               <p>{scope.request.modules.join(" · ")}</p>

@@ -1,3 +1,8 @@
+import { bindOutcomes } from "./echocore/simulation/history";
+import { boundedReply, prefixLength } from "./echocore/services/envelope";
+import { collect } from "./echocore/findings/observations";
+import type { Input } from "./echocore/findings/merge";
+import { runtime } from "./echocore/findings/runtime";
 import { compact } from "./echocore/spatial/samples";
 import { validReference, type Stamp } from "./echocore/services/transport";
 import { observations as phase7Observations } from "./phase7";
@@ -70,6 +75,15 @@ let grant: Grant, db: IDBDatabase, vaultKey: CryptoKey;
 // A renewed access grant cannot extend an existing cached input or anything
 // derived from it, including a re-indexed replay and in-memory comparisons.
 let cacheDeadline = Infinity;
+function reply(data: unknown) {
+  return {
+    id: requestId,
+    stamp: executing,
+    data,
+    cacheDeadline,
+    until: grant.until,
+  };
+}
 let files = new Map<string, FileRef>(),
   games: RecordRow[] = [],
   active: Summary | undefined;
@@ -195,11 +209,18 @@ async function read(key: string) {
     cacheDeadline = Math.min(cacheDeadline, until);
     return plain;
   } catch {
+    // Purge the affected namespace before terminating this reader.
+    try {
+      await commit((s) => s.clear());
+    } catch {
+      throw Error("purge");
+    }
     throw Error("corrupt");
   }
 }
 async function remote(url: string, max: number) {
   ensure();
+  if (received + max > 32 * 1024 * 1024) throw Error("quota");
   if (++attempts > 18) throw Error("quota");
   const response = await fetch(url, {
     mode: "cors",
@@ -323,9 +344,102 @@ function changeSize(b: Uint8Array, compress: boolean) {
     .then((x) => new Uint8Array(x));
 }
 const histories = new Map<string, Opportunity[]>();
-const scouting = new Map<string, TeamRound[]>();
-function keepSeries(sid: string, rows: TeamRound[]) {
+const scouting = new Map<string, Input[]>();
+// Only immutable sufficient statistics and source references survive compact
+// eviction. They share the current scope's bounded RAM pool and never go to disk.
+const indexLimit = 8 * 1024 * 1024;
+const evidenceIndex = new Map<string, { version: string; raw: Uint8Array }>();
+function indexBytes() {
+  return [...evidenceIndex.values()].reduce((n, v) => n + v.raw.byteLength, 0);
+}
+function retainEvidence(sid: string) {
+  const current = scouting.get(sid),
+    version = trackCache.get(sid)?.index.version;
+  if (!current || !version || !universe.some((a) => a.sid === sid)) return;
+  const minimal = current
+    .filter((r) =>
+      universe.some(
+        (a) =>
+          a.sid === sid &&
+          a.mapId === r.mapId &&
+          a.team === r.team &&
+          !a.pending,
+      ),
+    )
+    .map((r) => ({
+      ...r,
+      casts: r.casts,
+      actions: [],
+      responses: [],
+    }));
+  const raw = bytes.encode(JSON.stringify(minimal));
+  if (indexBytes() + raw.byteLength <= indexLimit)
+    evidenceIndex.set(sid, { version, raw });
+  invalidateFindings();
+}
+
+let universe: Assignment[] = [];
+const { read: readFindings, invalidateFindings } = runtime();
+async function findings(value: any) {
+  ensure();
+  const members = universe.filter((a) => !a.pending);
+  const version = (sid: string) =>
+    trackCache.get(sid)?.index.version ?? evidenceIndex.get(sid)?.version;
+  const valid = (sid: string) =>
+    !!version(sid) &&
+    version(sid) === files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha;
+  const authorized = members.filter((a) => valid(a.sid));
+  const cached = [...evidenceIndex.entries()].filter(
+    ([sid]) => valid(sid) && !scouting.has(sid),
+  );
+  const rows = [
+    ...scouting.values(),
+    ...cached.map(([, v]) => json(v.raw) as Input[]),
+  ]
+    .flat()
+    .filter((r) =>
+      authorized.some(
+        (a) => a.sid === r.sid && a.team === r.team && a.mapId === r.mapId,
+      ),
+    );
+  const final =
+    members.length > 0 &&
+    members.length === universe.length &&
+    members.every((a) => {
+      const map = trackCache
+        .get(a.sid)
+        ?.index.maps.find((m) => m.mapId === a.mapId);
+      return !map
+        ? !!evidenceIndex.has(a.sid) &&
+            rows.some(
+              (r) =>
+                r.sid === a.sid && r.team === a.team && r.mapId === a.mapId,
+            )
+        : !!map.rounds.length &&
+            map.rounds.every((n) =>
+              rows.some(
+                (r) =>
+                  r.sid === a.sid &&
+                  r.team === a.team &&
+                  r.mapId === a.mapId &&
+                  r.round === n &&
+                  r.contribution,
+              ),
+            );
+    });
+  const key = JSON.stringify([
+    rev,
+    universe,
+    authorized.map((a) => version(a.sid)),
+  ]);
+  return readFindings(value, key, final, rows, ensure, indexBytes, reply);
+}
+
+function keepSeries(sid: string, rows: Input[]) {
+  invalidateFindings();
+  evidenceIndex.delete(sid);
   scouting.delete(sid);
+  bindOutcomes(rows);
   scouting.set(sid, rows);
   if (scouting.size > 10) scouting.delete(scouting.keys().next().value!);
 }
@@ -361,10 +475,6 @@ async function openSeries(sid: string, file?: File) {
       index.economyVersion === 2
     ) {
       active = index;
-      if (!scouting.has(sid)) {
-        const saved = await read("scouting-1");
-        if (saved) keepSeries(sid, json(await changeSize(saved, false)));
-      }
       if (!histories.has(sid)) {
         let opportunitiesHere: Opportunity[] = [];
         const previous = await read("death-1");
@@ -388,6 +498,40 @@ async function openSeries(sid: string, file?: File) {
           await put("death-1", bytes.encode(JSON.stringify(opportunitiesHere)));
         }
         remember(sid, opportunitiesHere);
+      }
+      if (!scouting.has(sid)) {
+        const inputs: Input[] = [];
+        const prior = await read("scouting-1");
+        const cached: TeamRound[] = prior
+          ? json(await changeSize(prior, false))
+          : [];
+        for (const m of index.maps) {
+          const stored = await read("economy-1/" + m.mapId);
+          const ledgers: Ledger[] = stored
+            ? json(await changeSize(stored, false))
+            : [];
+          for (const n of m.rounds) {
+            ensure();
+            const rows = ordered(await loadRound(m.mapId, n));
+            const tracks = buildTrack(m, n, rows);
+            const same = cached.filter(
+              (x) => x.mapId === m.mapId && x.round === n,
+            );
+            for (const r of same.length ? same : observe(sid, m, n, rows))
+              inputs.push({
+                ...r,
+                contribution: collect(
+                  r,
+                  rows,
+                  histories.get(sid) ?? [],
+                  tracks,
+                  m.participants,
+                  ledgers.find((l) => l.round === n),
+                ),
+              });
+          }
+        }
+        keepSeries(sid, inputs);
       }
       const retained = trackCache.get(sid);
       if (retained && retained.index.version === index.version)
@@ -498,24 +642,36 @@ async function openSeries(sid: string, file?: File) {
         }
       }
       tracks.push(...roundTracks);
-      observations.push(...observe(sid, map, r.roundId, rows));
+      const observed = observe(sid, map, r.roundId, rows);
+      const opportunitiesHere = opportunities(
+        rows,
+        map.participants,
+        sid,
+        r.mapId,
+        map.name,
+        map.patch,
+        r.roundId,
+      );
+      for (const row of observed)
+        observations.push(
+          Object.assign(row, {
+            contribution: collect(
+              row,
+              rows,
+              opportunitiesHere,
+              roundTracks,
+              map.participants,
+              r.economy,
+            ),
+          }),
+        );
       if (r.economy) {
         const rows = ledgers.get(r.mapId) ?? [];
         rows.push(r.economy);
         ledgers.set(r.mapId, rows);
         delete r.economy;
       }
-      cases.push(
-        ...opportunities(
-          rows,
-          map.participants,
-          sid,
-          r.mapId,
-          map.name,
-          map.patch,
-          r.roundId,
-        ),
-      );
+      cases.push(...opportunitiesHere);
       const counts: Record<string, number> = {};
       for (const f of r.frames) {
         const e = f.event;
@@ -567,7 +723,11 @@ async function openSeries(sid: string, file?: File) {
   await put("death-1", bytes.encode(JSON.stringify(cases)));
   remember(sid, cases);
   const derived = await changeSize(
-    bytes.encode(JSON.stringify(observations)),
+    bytes.encode(
+      JSON.stringify(
+        observations.map(({ contribution, ...row }: Input) => row),
+      ),
+    ),
     true,
   );
   const metadata = bytes.encode(JSON.stringify(index));
@@ -612,6 +772,7 @@ function rememberTracks(index: Summary, data: Uint8Array) {
   ) {
     const first = trackCache.keys().next().value!;
     clearResults();
+    retainEvidence(first);
     trackCache.delete(first);
     scouting.delete(first);
     histories.delete(first);
@@ -835,7 +996,7 @@ async function view(path: string) {
     sourceVersions: ["GRID Starter · on device", rev],
     reason: "Observed event states. Map alignment is checked separately.",
   };
-  let left = 524288 - bytes.encode(JSON.stringify(page)).length - 256;
+  const candidates = [];
   const timeline = q.get("timeline") === "true";
   for (const frame of rows.slice(start, start + 100)) {
     const event = timeline
@@ -871,13 +1032,18 @@ async function view(path: string) {
           ),
         }
       : frame;
-    left -= bytes.encode(JSON.stringify(event)).length + 1;
-    if (left < 0) break;
-    page.events.push(event);
+    candidates.push(event);
   }
+  const continuation = (count: number) =>
+    start + count < r.frames.length ? mask + "-" + (start + count) : null;
+  const length = prefixLength(
+    candidates,
+    (count) => reply({ ...page, nextCursor: continuation(count) }),
+    continuation,
+  );
+  page.events = candidates.slice(0, length);
   if (!page.events.length) throw Error("invalid");
-  const end = start + page.events.length;
-  if (end < r.frames.length) page.nextCursor = mask + "-" + end;
+  page.nextCursor = continuation(length);
   return page;
 }
 async function run(cmd: string, value: any) {
@@ -911,6 +1077,9 @@ async function run(cmd: string, value: any) {
     trackCache.clear();
     scope = [];
     directoryGames.clear();
+    universe = [];
+    evidenceIndex.clear();
+    invalidateFindings();
     scouting.clear();
     games = [];
     files.clear();
@@ -924,8 +1093,17 @@ async function run(cmd: string, value: any) {
   }
   if (cmd === "scope") {
     ensure();
-    if (JSON.stringify(scope) !== JSON.stringify(value)) clearResults();
-    scope = value;
+    if (JSON.stringify(scope) !== JSON.stringify(value.current ?? value))
+      clearResults();
+    const next = value.universe ?? value;
+    if (JSON.stringify(next) !== JSON.stringify(universe)) {
+      invalidateFindings();
+      for (const id of evidenceIndex.keys())
+        if (!next.some((a: Assignment) => a.sid === id && !a.pending))
+          evidenceIndex.delete(id);
+    }
+    universe = next;
+    scope = value.current ?? value;
     return [...trackCache.keys()];
   }
   if (cmd === "open") {
@@ -953,6 +1131,7 @@ async function run(cmd: string, value: any) {
     const data = await openSeries(value.sid, value.file);
     return { ...data, retained: [...trackCache.keys()] };
   }
+  if (cmd === "findings") return findings(value);
   if (cmd === "phase7") {
     ensure();
     const rows = [...scouting.values()]
@@ -1026,11 +1205,34 @@ async function run(cmd: string, value: any) {
     const { sid, mapId, round, index, eventId } = value;
     const summary =
       trackCache.get(sid)?.index ?? (active?.sid === sid ? active : undefined);
+    const compact = evidenceIndex.get(sid);
+    if (
+      !summary &&
+      compact &&
+      compact.version ===
+        files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha &&
+      (json(compact.raw) as Input[]).some(
+        (r) =>
+          r.mapId === mapId &&
+          r.round === round &&
+          universe.some(
+            (a) =>
+              !a.pending &&
+              a.sid === sid &&
+              a.mapId === mapId &&
+              a.team === r.team,
+          ) &&
+          r.contribution?.marks?.some(
+            (f) => f.index === index && f.eventId === eventId,
+          ),
+      )
+    )
+      return { sid, mapId, round, index, eventId };
     const stats = summary?.stats.find(
       (r) => r.mapId === mapId && Number(r.round) === round,
     );
     if (
-      !allowed(sid, mapId) ||
+      !universe.some((a) => a.sid === sid && a.mapId === mapId && !a.pending) ||
       !summary ||
       !stats ||
       files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha !==
@@ -1044,7 +1246,27 @@ async function run(cmd: string, value: any) {
       throw Error("invalid");
     // A position need not appear in combat history. Bind it to the same
     // authorized ordered frame used by replay before preview and launch.
-    if (!validReference(value, histories.get(sid), Number(stats.events))) {
+    const anchored = scouting
+      .get(sid)
+      ?.some(
+        (r) =>
+          r.mapId === mapId &&
+          r.round === round &&
+          universe.some(
+            (a) =>
+              !a.pending &&
+              a.sid === sid &&
+              a.mapId === mapId &&
+              a.team === r.team,
+          ) &&
+          r.contribution?.marks?.some(
+            (f) => f.index === index && f.eventId === eventId,
+          ),
+      );
+    if (
+      !anchored &&
+      !validReference(value, histories.get(sid), Number(stats.events))
+    ) {
       if (!eventId || index == null || active?.sid !== sid)
         throw Error("invalid");
       const r = await loadRound(mapId, round);
@@ -1091,6 +1313,9 @@ self.onmessage = (e) => {
       generation = e.data.generation;
       scopeRevision = null;
       scope = [];
+      universe = [];
+      evidenceIndex.clear();
+      invalidateFindings();
       clearResults();
       self.postMessage({
         command: "invalidate",
@@ -1141,13 +1366,7 @@ self.onmessage = (e) => {
         if (memo.size >= 6) memo.delete(memo.keys().next().value!);
         memo.set(key, data);
       }
-      if (
-        data &&
-        typeof data === "object" &&
-        bytes.encode(JSON.stringify(data)).length > 524288
-      )
-        throw Error("invalid");
-      post({ id, data, cacheDeadline, until: grant.until });
+      self.postMessage(boundedReply(reply(data)));
     } catch (err) {
       const error = err instanceof Error ? err.message : "";
       post({
@@ -1160,6 +1379,7 @@ self.onmessage = (e) => {
           "source",
           "rights",
           "corrupt",
+          "purge",
           "storage",
           "invalid",
         ].includes(error)

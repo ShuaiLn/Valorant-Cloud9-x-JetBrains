@@ -1,0 +1,114 @@
+{
+  ".vercelignore": {
+    "prior": "8b5747ee4b1022dc6ba1c505d7b4c1798cca671d7d12cd8e49b08735b993a10a",
+    "current": "e01ae2012e0435bf0d9b63bdb8991af0633bf41cedbacc4293e58ecf52cf2223"
+  },
+  "backend/auth.py": {
+    "prior": "6843a4c18c9c1803eea2487aa5cc516e56519eca758e3f4d30405368b07d451b",
+    "current": "96531f1fea866c8077afe107e83f1faf5c6769b06b0a2049b6fda473795a696c"
+  },
+  "backend/printing.py": {
+    "prior": "4832eca4c6442f61fffad5a184184c4f31da3619d91fad950aa8fbfc50378048",
+    "current": "38a9ef581fef1c58917f5f4aec7077069f5c43a86661125a24d81a80faac4a36"
+  },
+  "backend/reports.py": {
+    "prior": "7aa721f472ac3d60f39ec7af000b11f7c9698103ef559d30f3db8ea676405a55",
+    "current": "bea7e659ef5b545e3c83607a0afe732d6394231f21dcf10a358a7cdcb287115b"
+  },
+  "benchmarks/integration.py": {
+    "prior": "2fa3cf7e02a3d9dad845877c13eb7b13f2403163c1b3f8c1e14f9b52a8f182d1",
+    "current": "55f2c75c8b6030cc99a5ae28b3217b68ab79d93c39cce167840c6752f4df4d54"
+  },
+  "frontend/e2e/briefing33.spec.ts": {
+    "prior": null,
+    "current": "32c91589e436685320c9c2976ef4eb42bbb4671612a4d53d6b85ae4e9495536b"
+  },
+  "frontend/e2e/deviceJourney.ts": {
+    "prior": "f0e875d30f23c2b5cad9d84b408a94d4faba63ca8ecbc027a77ecb8a958129bb",
+    "current": "18679486ac142f790d633538da43c5cf9bb7457624bd8acbdcfb4595cf305134"
+  },
+  "frontend/e2e/findings33.spec.ts": {
+    "prior": "d93d289a0e813992da7949217daaf221c5b2e95eb19c9bf3192cc589778b24f7",
+    "current": "dde70826bf29f73a37db8966155d05c717563f3e4411d107d130a7094a4d5ca2"
+  },
+  "frontend/e2e/foundations33.spec.ts": {
+    "prior": "a94a3033b7688344eaa398f6dac47ff242ecee7140239bfa5a2a4abf79e60363",
+    "current": "800f2622e0bbd8d17c9be6b810afda767549dadde8de359a6a59a291e3f5696d"
+  },
+  "frontend/src/echocore/app/Entry.tsx": {
+    "prior": "b50afbf5107b43f083f9674b83950887f7152bc9334c7c3ff4063d6dab4fc1af",
+    "current": "d77dabc06024d26d1e2dee7ed158bd9119db28a766cf4176d7894dc836669818"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "prior": "c031a6b545e9a1e90d94210e1e40da9737b57263553e33a74708ce7b4cdbe831",
+    "current": "c9d9e571e6fcafd14d784aa5408add801d3e6b2fe015db68c58c2da19a1ef9c9"
+  },
+  "frontend/src/echocore/briefing/Editor.tsx": {
+    "prior": null,
+    "current": "497a73144c705e64efcccd6ad562f7591e167d8b64f260b04897e4d59fb5b2da"
+  },
+  "frontend/src/echocore/briefing/Review.tsx": {
+    "prior": null,
+    "current": "73f8292e19ae2d420b005a2966c5ce5c1207001c8301de831eab6c8dc761891a"
+  },
+  "frontend/src/echocore/briefing/draft.test.ts": {
+    "prior": null,
+    "current": "03302caa3cd47113aebde58ddae73d76721dc3fd080e0c07f00370ad52c27ff4"
+  },
+  "frontend/src/echocore/briefing/draft.ts": {
+    "prior": null,
+    "current": "7620193b2c0bba4fa3f4af09b15d633062d31adbd2842759d165e9fdab80a7f7"
+  },
+  "frontend/src/echocore/briefing/editor.css": {
+    "prior": null,
+    "current": "16e0069207e4201ab6072560f68a4c8f99cefb330cb1624244b669ab27d34167"
+  },
+  "frontend/src/echocore/design-system/appearance.tsx": {
+    "prior": "7a46ba83491b089b8d1cb3cb6472292c4a4a1fed1a748a065d3a9488a9685f80",
+    "current": "c38e36cb14f935e068896e88a71303e8485b02134cbaec9bab6f36664530333c"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "843dc027049317cac18354661a0c871f3cc7d5d98a42cacad6865e195a1e3df6",
+    "current": "f7e351b9068e01a3b14097ca81a4b7f37efb2c0344790bc631defe30bcb2ff19"
+  },
+  "frontend/src/echocore/intelligence/Details.tsx": {
+    "prior": "080472e5fa4fc8a394d9dd4fa6e82fa178758a9b149d34a772d71ab34068ccc6",
+    "current": "4574ececf9df805c99df35e478fc0b4c0a7246395792e4ad977af4e27dc30476"
+  },
+  "frontend/src/echocore/selection/Selection.tsx": {
+    "prior": "1e45cbd83faed3699040923d43c446f8a0a5274ee13724cf55bdd7eaf82f9903",
+    "current": "9d09f24b266d8ceeb624ca9aa57e9bb2df44e4cf6ac127e5358fa2bde3d165e1"
+  },
+  "frontend/src/echocore/selection/state.ts": {
+    "prior": "de86cd83b47b4d5b68af8f1570de3f340f32fdbd351daa7c26a153e6b81a779a",
+    "current": "4ad6c98bcb969a02e20f7a3efed1a18c5f153aa3c293485b2f1df40eed2a162c"
+  },
+  "frontend/src/echocore/simulation/Economy.tsx": {
+    "prior": "a38a0d312e698d7351a73d853b3296b7ddeff84807595bb9b56f6febd3a79fcc",
+    "current": "44f5ac212c37a159daa1cd7b2777981733375b01ef0d4b2b1eb19c4dd2779634"
+  },
+  "frontend/src/echocore/workspace/Briefing.tsx": {
+    "prior": "c5d2758a5dc86ae72f3dee7a56799efd9df540cd8fe2ec4b5e58920e8e47b618",
+    "current": "4502bd4e1a2db15e5bb43bb8aa213a0e5911d2e6e4cb687c9fbac46983467a3b"
+  },
+  "frontend/src/echocore/workspace/Views.tsx": {
+    "prior": "9305f1b9a8108dd6ad677808c531c856117d24d3bbe7e95b903a93e299d1b9eb",
+    "current": "18ca28f5970cf7338a2c68d4884bc7362467b1a73fbe2b3a4535237c95e618bc"
+  },
+  "scripts/echocore_briefing.py": {
+    "prior": null,
+    "current": "ced79d317abaf259535c109252581435b316724a54ee0c46cf620b55cb749724"
+  },
+  "scripts/echocore_findings.py": {
+    "prior": "9405a01a86c50c360f4a702966a3fedc92ec3eaba5cf526c182733a82ecb81a9",
+    "current": "b2b3f3484cf916fe46982613e9235e2f2326479698e49363d36f4157c19b3312"
+  },
+  "scripts/package.py": {
+    "prior": "0670594245b2fbb265bca8a91ac6ff0aea784b1931bbe6eb8b974675a1db13a4",
+    "current": "b73bf95a8ba93407ee2a73c28c7290722d4e069bd00e4782289d1c7112598256"
+  },
+  "tests/test_briefing.py": {
+    "prior": null,
+    "current": "c6cdb9e3d3cf5ffdd934040fc578920fe143a00e78896d3149088d099cfd0e89"
+  }
+}

@@ -1,0 +1,201 @@
+.ec .ec-paper {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 4fr);
+  gap: clamp(20px, 4vw, 64px);
+  max-width: 1100px;
+  margin: 24px auto 60px;
+  align-items: start;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ec .ec-paper nav {
+  position: sticky;
+  top: 120px;
+  max-height: calc(100dvh - 160px);
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.ec .ec-paper nav button {
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-align: left;
+  font-size: var(--ec-label);
+  padding: 7px;
+  color: var(--ec-ink);
+}
+.ec .ec-paper nav button:hover {
+  color: var(--ec-selected);
+}
+.ec .ec-paper nav span:first-child {
+  flex: none;
+  white-space: nowrap;
+  color: var(--ec-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+.ec .ec-paper h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin: 6px 0 18px;
+  letter-spacing: -0.035em;
+}
+.ec .ec-paper :is(footer, article, details, .ec-draft-item) {
+  border: 0;
+  border-top: 1px solid var(--ec-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  padding: 16px 0;
+  scroll-margin-top: 135px;
+}
+.ec .ec-paper summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.ec .ec-manuscript,
+.ec .ec-manuscript > * {
+  min-width: 0;
+}
+.ec .ec-paper .ec-draft-item button.ec-finding-link[role="link"] {
+  border: 0;
+  padding: 8px 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+.ec .ec-paper textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+
+  font-family: inherit;
+  font-size: var(--ec-body);
+  font-weight: 400;
+  line-height: 1.55;
+  padding: 12px;
+  margin-block: 8px;
+  box-sizing: border-box;
+}
+.ec .ec-paper .ec-edit-tools {
+  display: flex;
+  width: fit-content;
+  padding: 2px;
+  margin: 6px 0 0 auto;
+  border-radius: 30px;
+  gap: 2px;
+}
+.ec .ec-edit-tools button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  min-height: 34px;
+  width: 36px;
+  padding: 4px;
+  border-radius: 50%;
+}
+.ec .ec-edit-tools button:hover {
+  background: var(--ec-raised);
+}
+.ec .ec-edit-tools svg {
+  width: 17px;
+  height: 17px;
+}
+.ec .ec-paper :is(.record, .fields, .ec-edit-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-block: 12px;
+}
+.ec .ec-paper :is(label, button, select, iframe) {
+  max-width: 100%;
+  white-space: normal;
+}
+.ec .ec-paper iframe {
+  width: 100%;
+  height: 62dvh;
+  border: 0;
+  background: white;
+}
+.ec .ec-paper .ec-outline-label {
+  color: var(--ec-ink);
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ec .ec-paper nav button {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+}
+.ec .ec-paper nav {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ec .ec-paper fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+.ec .ec-paper legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ec .ec-paper .ec-edit-actions button {
+  background: var(--ec-raised);
+  border-radius: 20px;
+  padding: 10px 16px;
+}
+.ec .ec-paper .ec-edit-actions button:hover {
+  color: var(--ec-selected);
+}
+.ec .ec-paper .ec-findings {
+  padding-block: 10px;
+  border: none;
+}
+.ec .ec-paper :is(.ec-briefing, footer) label {
+  min-width: 0;
+}
+.ec .ec-paper article h4 {
+  font-size: 1.17em;
+  margin: 6px 0;
+}
+.ec .ec-paper article .finding {
+  color: var(--ec-selected);
+  font-size: 1.12em;
+}
+.ec .ec-paper article p {
+  margin-block: 8px;
+}
+.ec .ec-paper footer {
+  margin-top: 26px;
+}
+@media (max-width: 800px) {
+  .ec .ec-paper {
+    display: block;
+    margin: 12px auto;
+  }
+  .ec .ec-paper nav {
+    position: static;
+    display: flex;
+    overflow: auto;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .ec .ec-paper nav button {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ec .ec-edit-tools button {
+    min-height: 44px;
+    width: 44px;
+  }
+}
+@media print {
+  .ec .ec-paper {
+    display: none !important;
+  }
+}

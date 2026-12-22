@@ -1,0 +1,126 @@
+{
+  ".vercelignore": {
+    "prior": "e01ae2012e0435bf0d9b63bdb8991af0633bf41cedbacc4293e58ecf52cf2223",
+    "current": "1ff710351dec9700a2deafbe658c594c9c3653a5538a3b75a31b6d7bcc1523fe"
+  },
+  "backend/app.py": {
+    "prior": "30c879e62a6446b1a0d38a722456571395c68fb235ec5a3a2b71ea3dd2adf5b0",
+    "current": "7388c9027db4b54288e2762dd2472724856b8f24f385973b95f1fece8646adab"
+  },
+  "backend/management.py": {
+    "prior": null,
+    "current": "9e587d065fd82c6c87ad393c9b7874eb9e1182c96bcdf88fd08eab7a8220814e"
+  },
+  "benchmarks/integration.py": {
+    "prior": "55f2c75c8b6030cc99a5ae28b3217b68ab79d93c39cce167840c6752f4df4d54",
+    "current": "f9716cb839bf8af1712812ea677a0ff134239bde3fd835e98b32f0b1c80fea59"
+  },
+  "database/020.down.sql": {
+    "prior": null,
+    "current": "55aae76b0acc4159b4edbe0b579060793724498020a6273acbd082d4836669e1"
+  },
+  "database/020.up.sql": {
+    "prior": null,
+    "current": "53bf6f60381e11a1008081d5891290dd45685e820867a0f42fca94ebd79d716c"
+  },
+  "frontend/e2e/findings33.spec.ts": {
+    "prior": "dde70826bf29f73a37db8966155d05c717563f3e4411d107d130a7094a4d5ca2",
+    "current": "1f46668e346985e88dfe8f9fb4dc4c5ba00c5a4efd3d9544cea0a534994679b5"
+  },
+  "frontend/e2e/foundations33.spec.ts": {
+    "prior": "800f2622e0bbd8d17c9be6b810afda767549dadde8de359a6a59a291e3f5696d",
+    "current": "90f54936b97d0f1f925f930548318105c4309d6c03912b14d662c7bcb4077e2f"
+  },
+  "frontend/e2e/settings33.spec.ts": {
+    "prior": null,
+    "current": "0e3381e2efdcb745996a1ce39cfc94e2eafcc1ec39f5bc12bd3929ba86ba1a60"
+  },
+  "frontend/src/api.ts": {
+    "prior": "4c16112ec50a823f95741fc1add4724d78dcd3e183d9a29e17dd71e9b901966a",
+    "current": "83d577e9dcb6f018243dcf155cedec606c98db5b22e3186033703f73f71f33d5"
+  },
+  "frontend/src/echocore/administration/Management.tsx": {
+    "prior": "f5418abae68f9f3992b8b22aa88760011e4c350485067ac7ecdf8072122ebbcd",
+    "current": "77251da7db7b60e02ab5b7b808d2f346d8f397126bd4b7403e87bd730dc425fd"
+  },
+  "frontend/src/echocore/administration/Review.tsx": {
+    "prior": null,
+    "current": "3477e62d6a7fac63ce42c7a0984daf7a8277df5496eaedef6f12fc2764ca285d"
+  },
+  "frontend/src/echocore/administration/operations.ts": {
+    "prior": "933dd4deaa79cf81aa2a7b1c57b7d96c31b305c5e58a64b69d6c409e2304ec74",
+    "current": "4f34746cd7bbff82baceb6b23c1a7c63541aea9d084f714a1d55195e58e9477a"
+  },
+  "frontend/src/echocore/app/Entry.tsx": {
+    "prior": "d77dabc06024d26d1e2dee7ed158bd9119db28a766cf4176d7894dc836669818",
+    "current": "6ced17d36aeff5570ee8f9476d1e62d8c6916e45c28c1d7b42ef2f5c64149889"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "prior": "c9d9e571e6fcafd14d784aa5408add801d3e6b2fe015db68c58c2da19a1ef9c9",
+    "current": "e500ca92fe6d71db622499c23d8236deff484aa6ac55b265b646d6410528951d"
+  },
+  "frontend/src/echocore/app/shell.css": {
+    "prior": "11d6f882ac8f5bd526a208ae29063481e275c2e16f64feddc7219d75f2ab2eb3",
+    "current": "af8d758a11f9bb1fc739785a4335010bd8eae7dd6f31efd7cc7c24373fc3cb29"
+  },
+  "frontend/src/echocore/authentication/Grant.tsx": {
+    "prior": "92f1a2de51b1ec7ef32cc9fdd5450c4b51f2b6cdff38030b12f845ede8460f6b",
+    "current": "c1cd4a94f1fd2bf732848137bf23a04972ae6716fed7a3455dc61f9dd209c771"
+  },
+  "frontend/src/echocore/design-system/appearance.tsx": {
+    "prior": "c38e36cb14f935e068896e88a71303e8485b02134cbaec9bab6f36664530333c",
+    "current": "3e64f6b61a368b880f0b65cacafc4fb0f5b8d3a6fdfc2b17611148f56f292dcd"
+  },
+  "frontend/src/echocore/replay/Workspace.tsx": {
+    "prior": "5454cee8c7e89e5d77becebd10f7ef1c8f845c4b78bec12124e52b833c8b9b85",
+    "current": "8fada41cd2376e78937b7b51df2f12ed69a6c2fe742a860b1ffb0c919bbd4668"
+  },
+  "frontend/src/echocore/services/Manager.tsx": {
+    "prior": "9765edd36df13f33c9902defde9ff63680e9ad33ad58b7c6de4ef72180b44049",
+    "current": "64678f4d036ee407622ce7d80ae58540cc39417d077385ff98b2f546581afadf"
+  },
+  "frontend/src/echocore/services/Notifications.tsx": {
+    "prior": "e8b3f2cdb0c539520d975a6bbf9c65ebc353228247be5c2bdf8fc3ed12cd5021",
+    "current": "53ed0be6b82d2da5965eda08817f1a37a2205340acff26f0952306475431e2c3"
+  },
+  "frontend/src/echocore/services/updates.ts": {
+    "prior": "0f418bd3a37e64e228644d9f6b4c04a2cd3d186410ae95cfa2e3be35b37bd789",
+    "current": "8564af4ac7a806ee4e51ea3418158afc79e60348570e2724e12de021f1784149"
+  },
+  "frontend/src/echocore/simulation/Editor.tsx": {
+    "prior": "3acf3041ce8e25170656c7ffb122a8699ba3e2147be4751779c1b1ecbab88ef3",
+    "current": "9097e337518fa755672033159f582b6b76bd37f73547cee9bd7d5f88108c7a3f"
+  },
+  "frontend/src/echocore/workspace/Storage.tsx": {
+    "prior": "b6b26f700b1b1deb6aa77f8fc061470afdb2280fbab40c5cc18c3e6917f49093",
+    "current": "3256c6e188f6b084ebb05838a6abde52ee3bd9b2af2be2310bd63ab209460dae"
+  },
+  "scripts/catalog_migration.py": {
+    "prior": "83b52ae75ad7bf3238f76b66696a4d7d872bca68eb0023b36355bfb91189dbf0",
+    "current": "a37b88fa350dc58d1fd16ea5e9dcb5ad89e839fadd801ca24c112bf7046957b4"
+  },
+  "scripts/catalog_reference.py": {
+    "prior": "e4f23f349dd6a5384a7d01fc9b9b9b37e261107b57ba34371db6731a4554a60c",
+    "current": "80492783087e9c40e979c35a9bb7773bdb1f0c089a1f41c087bfe57d243c4153"
+  },
+  "scripts/echocore_findings.py": {
+    "prior": "b2b3f3484cf916fe46982613e9235e2f2326479698e49363d36f4157c19b3312",
+    "current": "fa4404a674439ad444675341749b7185bef887e27c8c9b92340f3502d883a896"
+  },
+  "scripts/echocore_management.py": {
+    "prior": null,
+    "current": "aaeae0302199143d7dee32d744c824b333d3c869e50ec8148c1fc32036f32e8b"
+  },
+  "scripts/package.py": {
+    "prior": "b73bf95a8ba93407ee2a73c28c7290722d4e069bd00e4782289d1c7112598256",
+    "current": "fbddb8d05b00b2083208606de92a6a78f23c9bdce37b97d5e2262778a964c390"
+  },
+  "tests/test_briefing.py": {
+    "prior": "c6cdb9e3d3cf5ffdd934040fc578920fe143a00e78896d3149088d099cfd0e89",
+    "current": "4c7478920dab79ce43d6483b8f20ad09ac28a3be68ed9dff15a8f0bd9ee985e0"
+  },
+  "tests/test_echocore_management.py": {
+    "prior": null,
+    "current": "a8cbb31690323231c9557a6f71dfdfe6e74a1318104253d2799d7b0babfa51b5"
+  }
+}

@@ -19,8 +19,8 @@ from backend.credentials import NAMES
 
 
 @contextmanager
-def temporary(role, with_id=False):
-    uid, code = issue(1, "Integrated browser verification", role)
+def temporary(role, with_id=False, label="Integrated browser verification"):
+    uid, code = issue(1, label, role)
     try:
         yield (uid, code) if with_id else code
     finally:
@@ -88,6 +88,10 @@ def run(files):
                     temporary("project" if key in ("INTEGRATION", "STUDY") else "summary")
                 )
             env["COACH_ADMIN"] = password
+            if "settings33" in files:
+                label = "Management rehearsal " + secrets.token_hex(6)
+                stack.enter_context(temporary("summary", label=label))
+                env["EC11_LABEL"] = label
             if files == ["device"]:
                 import json
 
@@ -100,9 +104,11 @@ def run(files):
                     json.dump(result, stream)
                 print(path.name)
                 return
-            choices = {"integration", "study", "lab", "coach", "isolation"}
-            if "foundations33" in files:
-                choices.add("foundations33")
+            choices = {"integration", "study", "lab", "coach", "isolation","briefing33","settings33"}
+            if "briefing33" in files and os.getenv("EC10_CAPTURE") == "1":
+                env["EC10_CAPTURE"] = "1"
+            if {"foundations33","findings33","acceptance33"}.intersection(files):
+                choices.update({"foundations33","findings33","acceptance33"})
                 env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
             if not files or "isolation" in files:
                 env["ISOLATION_ADMIN"] = password
@@ -142,8 +148,11 @@ def run(files):
                     "node_modules/@playwright/test/cli.js",
                     "test",
                     *(name + ".spec.ts" for name in sorted(files or choices)),
+                    *(["--grep", "local project uses scoped"] if files == ["findings33"] and os.getenv("EC05_PROJECT_ONLY") == "1" else []),
                     "-c",
                     "coach.config.ts",
+                    "--output",
+                    f"D:/ValorantIntelligenceData/cache/browser-results-{time.time_ns()}",
                 ],
                 cwd="frontend",
                 env=env,
@@ -159,6 +168,12 @@ def run(files):
                 if any(
                     token in line
                     for token in (
+                        "EC12 ",
+                        "EC11 ",
+                        "EC10 ",
+                        "EC09 ",
+                        "EC08 ",
+                        "EC05 ",
                         "EC07 ",
                         "EC02 ",
                         "EC04 ",
@@ -174,7 +189,7 @@ def run(files):
                         "Letter ",
                     )
                 ):
-                    print(line[:180])
+                    print(line[:180].replace("›", ">"))
             process.check_returncode()
         finally:
             stop.set()

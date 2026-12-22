@@ -31,6 +31,7 @@ from . import (
     video,
 )
 from .config import StarterDenied, engine, settings, starter_until
+from . import management
 from .metrics import audit, measurement
 
 
@@ -121,7 +122,8 @@ def health():
 
 
 if settings.local:
-    from . import practice
+    from . import practice, findings
+    app.include_router(findings.router, prefix="/api/v1")
     from .history import router
 
     app.include_router(practice.router, prefix="/api/v1")
@@ -144,6 +146,7 @@ app.include_router(video.router, prefix="/api/v1", dependencies=[Depends(auth.vi
 app.include_router(scouting.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(scopes.router, prefix="/api/v1", dependencies=[Depends(auth.visitor)])
 app.include_router(sync.router, prefix="/api/v1")
+app.include_router(management.router, prefix="/api/v1")
 app.include_router(ai.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
 app.include_router(printing.router, prefix="/api/v1")

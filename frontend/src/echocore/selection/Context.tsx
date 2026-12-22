@@ -245,6 +245,7 @@ export function MatchContext({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={"Active historical match and map · " + activeLabel}
+        title={activeLabel}
         disabled={disabled}
         onClick={() => show(true)}
       >
@@ -262,6 +263,8 @@ export function MatchContext({
       {second && (
         <button
           aria-label={"Switch to " + second.name}
+          title={"Switch to " + second.name}
+          className="ec-switch-team"
           disabled={disabled || !matches(second.id).length}
           onClick={() => change(second.id)}
         >

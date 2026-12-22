@@ -1,16 +1,16 @@
 # EchoCore | Delivery ledger · Revision 3.3
 
-21 December 2026 · celeste-eureka · 06389c0 · API v1 · schema 019 · Post-C8 local implementation
+22 December 2026 · celeste-eureka · 530e176 + local EC-05 and EC-08 through EC-12 · API v1 · schema 020 · HANDOFF-EC-12-001
 
-**EC-00 completed separately · EC-07 last accepted · 6/12 (50%) · corrections 9/9 · EC-05 NOT STARTED**
+**EC-00 completed separately · EC-12 accepted locally · 12/12 (100%) · corrections 9/9 · Stage 5 complete locally**
 
 [Original implementation history](../docs/echocore/3.2/Progress.md) · [Last original package handoff](../docs/echocore/3.2/HANDOFF-EC-07-001.md) · [3.3 changes](EchoCore-Revision-3.3-Change-Report.md) · [Correction plan](EchoCore-Pre-EC-05-Correction-Plan.md)
 
-**Owner Preview review pending.** [C8 accepted locally](../docs/echocore/3.3/workspace.md) · [Foundation and catalog evidence](../docs/echocore/3.3/foundations.md). The separate [Post-C8 UI/UX plan](Post-C8-UIUX-Correction-Plan.md) was implemented locally under owner authorization. EC-05 requires subsequent owner resumption. Release blocked.
+**Owner Preview review pending.** [C8 accepted locally](../docs/echocore/3.3/workspace.md) · [Foundation and catalog evidence](../docs/echocore/3.3/foundations.md). The separate [Post-C8 UI/UX plan](Post-C8-UIUX-Correction-Plan.md) was implemented locally under owner authorization. Owner resumed EC-05 on 21 December. See the [EC-05 handoff](../docs/echocore/3.3/EC-05.md) and [EC-08 handoff](../docs/echocore/3.3/EC-08.md). [EC-09 handoff](../docs/echocore/3.3/EC-09.md). [EC-10 handoff](../docs/echocore/3.3/EC-10.md). [EC-11 handoff](../docs/echocore/3.3/EC-11.md). Current [EC-12 handoff](../docs/echocore/3.3/EC-12.md). Release blocked.
 
 ## Original package decisions and current prerequisites
 
-COMPLETED records the 3.2 decision on its named image only. The prerequisite column describes the 3.3 graph. Preserve all earlier attempts including EC-00-001 and 002.
+Each COMPLETED decision applies to its named build and verification scope. The prerequisite column describes the 3.3 graph. Preserve all earlier attempts including EC-00-001 and 002.
 
 | Package | Stage | Status | Prerequisites before stage grouping | Verification |
 |---|---|---|---|---|
@@ -21,16 +21,16 @@ COMPLETED records the 3.2 decision on its named image only. The prerequisite col
 | EC-03 | 2 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-03-001.md) | EC-02, EC-04 | VERIFY-EC-03 |
 | EC-06 | 2 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-06-001.md) | EC-03, EC-04 | VERIFY-EC-06 |
 | EC-07 | 3 | [COMPLETED](../docs/echocore/3.2/HANDOFF-EC-07-001.md) | EC-06 | VERIFY-EC-07 |
-| EC-05 | 3 | PLANNED | EC-03, EC-04, EC-07, C8, Post-C8 corrections and owner resumption | VERIFY-EC-05 |
-| EC-08 | 3 | PLANNED | EC-05, EC-06 | VERIFY-EC-08 |
-| EC-09 | 3 | PLANNED | EC-06, EC-04, EC-08 | VERIFY-EC-09 |
-| EC-10 | 4 | PLANNED | EC-08, EC-09, EC-07 | VERIFY-EC-10 |
-| EC-11 | 5 | PLANNED | EC-02, EC-04, EC-10 | VERIFY-EC-11 |
-| EC-12 | 5 | PLANNED | EC-10, EC-11 | VERIFY-EC-12 |
+| EC-05 | 3 | [COMPLETED](../docs/echocore/3.3/EC-05.md) | EC-03, EC-04, EC-07, C8, Post-C8 corrections and owner resumption | VERIFY-EC-05 |
+| EC-08 | 3 | [COMPLETED](../docs/echocore/3.3/EC-08.md) | EC-05, EC-06 | VERIFY-EC-08 |
+| EC-09 | 3 | [COMPLETED](../docs/echocore/3.3/EC-09.md) | EC-06, EC-04, EC-08 | VERIFY-EC-09 |
+| EC-10 | 4 | [COMPLETED](../docs/echocore/3.3/EC-10.md) | EC-08, EC-09, EC-07 | VERIFY-EC-10 |
+| EC-11 | 5 | [COMPLETED](../docs/echocore/3.3/EC-11.md) | EC-02, EC-04, EC-10 | VERIFY-EC-11 |
+| EC-12 | 5 | [COMPLETED](../docs/echocore/3.3/EC-12.md) | EC-10, EC-11 | VERIFY-EC-12 |
 
 ## Revised compliance · separate from original acceptance
 
-The submitted Preview screenshots show presentation gaps. Local implementation inspection supports the correction scope. The historical EC-07 local paths were HEALTHY for that build. C8 local checks HEALTHY and visual review PASS for corrected paths. See the [reconstruction decisions](../docs/echocore/3.3/workspace.md). Preview and Production health UNKNOWN. Later packages and EC-12 reconciliation remain OPEN. Release BLOCKED. Preserve independent access, prediction, grant, resource and measurement holds.
+The submitted Preview screenshots show presentation gaps. Local implementation inspection supports the correction scope. The historical EC-07 local paths were HEALTHY for that build. C8 local checks HEALTHY and visual review PASS for corrected paths. See the [reconstruction decisions](../docs/echocore/3.3/workspace.md). Preview and Production health UNKNOWN. Local reconciliation is complete under HANDOFF-EC-12-001. Release BLOCKED. Preserve independent access, prediction, grant, resource and measurement holds.
 
 | Decision | Prerequisites | Status | Evidence required |
 |---|---|---|---|
@@ -58,12 +58,12 @@ C1 renews EC-01 compositions, states, motion and architecture. Apply the origina
 | 4 | EC-03 | REQ-VISION-45-348 | E2E-EC-03-R | PASS | PASS | PASS |
 | 5 | EC-06 | REQ-VISION-45-351 | E2E-EC-06-R | PASS | PASS | PASS |
 | 6 | EC-07 | REQ-VISION-45-352 | E2E-EC-07-R | PASS | PASS | PASS |
-| 7 | EC-05 | REQ-VISION-45-350 | E2E-EC-05-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 8 | EC-08 | REQ-VISION-45-353 | E2E-EC-08-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 9 | EC-09 | REQ-VISION-45-354 | E2E-EC-09-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 10 | EC-10 | REQ-VISION-45-355 | E2E-EC-10-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 11 | EC-11 | REQ-VISION-45-356 | E2E-EC-11-R | NOT_RUN | NOT_RUN | NOT_RUN |
-| 12 | EC-12 | REQ-VISION-45-357 | E2E-EC-12-R | NOT_RUN | NOT_RUN | NOT_RUN |
+| 7 | EC-05 | REQ-VISION-45-350 | E2E-EC-05-R | PASS | PASS | PASS |
+| 8 | EC-08 | REQ-VISION-45-353 | E2E-EC-08-R | PASS | PASS | PASS |
+| 9 | EC-09 | REQ-VISION-45-354 | E2E-EC-09-R | PASS | PASS | PASS |
+| 10 | EC-10 | REQ-VISION-45-355 | E2E-EC-10-R | PASS | PASS | PASS |
+| 11 | EC-11 | REQ-VISION-45-356 | E2E-EC-11-R | PASS | PASS | PASS |
+| 12 | EC-12 | REQ-VISION-45-357 | E2E-EC-12-R | PASS | PASS | PASS |
 
 For each attempt record the eight commitments in the [delivery cards](Delivery-and-Acceptance.md), the actual composition revision, capability mapping, dependencies, contracts, grants, before-and-after checks, retained adapters, rollback evidence, deletion inventory and post-removal results. Retain the existing test categories separately. EC-12 needs 12/12 reconciled records, all eleven dimensions passed and no unverified removal.
 
@@ -198,3 +198,52 @@ Original failed POST headers and runtime forwarded headers unavailable. Valid cr
 Owner-requested local UIUX update on 49297d8 after Post-C8. Aligned numeric player rows, simplified Replay and Spatial hover text and removed the two header shortcuts. Automatic reveal and the Heatmap death filter remain. Targeted rendered row and tooltip checks, changed-module TypeScript diagnostics, mode source checks and whitespace checks passed. Browser behavior untested. No data, API, schema, release or package changes. Owner Preview review pending. EC-05 remains paused.
 
 Owner-requested scoreboard cleanup | 2026-12-21 14:06-14:07 Pacific | 49297d8 local. Updated UIUX and removed the stacked icon and grid column. Targeted syntax, trigger, navigation, layout source and whitespace checks passed. Browser review pending. EC-05 remains paused.
+
+
+### HANDOFF-EC-05-001 · 2026-12-21 14:28–15:16 Pacific
+
+Explicit owner resumption on clean celeste-eureka 530e176 after EC-03, EC-04, EC-07, local C8 and Post-C8. The historical pauses above remain recorded. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. [VERIFY-EC-05, corrections, acceptance and limits](../docs/echocore/3.3/EC-05.md) · [versioned source changes](../docs/echocore/3.3/changes-ec05-001.json). Original graph and management baselines retained. EchoCore 7/12 plus EC-00. Historical 72/78.
+
+Key Tactical Findings now use shared reference-v2 Worker calculations, full-scope aggregation, focus reuse, source-checked replay links, bookmarks and a final-only Briefing prefix. The local participant manifest is additive under API v1. Schema 019 and deployment settings unchanged. Two local Edge paths HEALTHY. No large-workload, hosted, model or coaching-benefit qualification. Keep all existing license, release and access holds.
+
+Pre-decision image EchoCore-EC05-20261221-151455 restored 753 source members with SHA-256 517ee27b02d968422c67fe2182ab1ee5238e57eacc9d05bd2a3f15147cd88a13. The matching ledger image uses the same exclusive scripts.echocore_findings procedure and its own private sidecar. Owner controls commit, push and Preview review. EC-08 is the next graph node and was not started.
+
+### HANDOFF-EC-08-001 · 2026-12-21 15:22–15:55 Pacific
+
+Owner authorized EC-08 after EC-05 and EC-06. Local celeste-eureka 530e176 with all 753 EC-05 inputs verified against the restored ledger image. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. [ADR-EC-08, VERIFY-EC-08 and limitations](../docs/echocore/3.3/EC-08.md) · [source changes](../docs/echocore/3.3/changes-ec08-001.json). EchoCore 8/12 plus EC-00. Historical 72/78. The earlier EC-05 reconstruction cells remain as recorded on that image. See its accepted handoff and this integrated retest for the list and evidence consumers.
+
+The contextual detail replaces the automatic moment preview for finding links. The linked workspace replaces the old primary section picker for event-backed results. Specialist source reports and compatible fallback readers remain available. Shared Worker inspection uses the existing revision, grant and evidence bindings. No schema, hosting, release or shared configuration change. Local tested paths HEALTHY. Preview and Production UNKNOWN. Release BLOCKED.
+
+The pre-decision image EchoCore-EC08-20261221-155450 restored 765 source members with SHA-256 580f8b234189489ac33d26c51539c527ff020ef53b615ab2498c5b199e38b698. Use the subsequent scripts.echocore_intelligence image and its private digest for the matching ledger. Next action is owner review and manual Git publication if approved. EC-09 is the next graph node and has not started.
+
+### HANDOFF-EC-09-001 · 2026-12-21 18:21–18:48 Pacific
+
+Owner authorized EC-09 on celeste-eureka 530e176 after EC-04, EC-06 and EC-08. Verified 765 predecessor files against EchoCore-EC08-20261221-155548. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. EchoCore 9/12 plus EC-00. Historical 72/78. See [ADR-EC-09, VERIFY-EC-09, six validation classes and limitations](../docs/echocore/3.3/EC-09.md) and the [source overlay](../docs/echocore/3.3/changes-ec09-001.json).
+
+Integrated the shared economy inspector, first-elimination comparisons, linked counter-strategy and one contextual What-If edit. The additive local manifest flag and private Worker calculations retain API v1 and schema 019. No external processing, configuration, model or release change. Tested local paths HEALTHY. Preview and Production UNKNOWN. Release BLOCKED.
+
+Pre-decision image EchoCore-EC09-20261221-184738 restored all 776 members, SHA-256 54312a8857bf1766a3b561520ad55c9aa517ff23891282baf0e437c42c3453a6. Use the following scripts.echocore_simulation archive and private digest for this ledger. Owner review and manual commit and push are next if approved. EC-10 remains PLANNED and has not started.
+
+### HANDOFF-EC-10-001 · 2026-12-21 19:02–20:10 Pacific
+
+Owner authorized EC-10 on celeste-eureka after EC-08, EC-09 and EC-07. All 776 EC-09 inputs matched. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. Stage 4 complete. EchoCore 10/12 plus EC-00. Historical 72/78 unchanged. See [ADR-EC-10, VERIFY-EC-10, validation and recovery](../docs/echocore/3.3/EC-10.md) and the [source overlay](../docs/echocore/3.3/changes-ec10-001.json).
+
+Delivered the session editor, reference and comparison navigation, annotations, ordered practice guide review and one-use PDF workflow. API v1 additive changes only, schema 019. Local checks passed after recorded repairs. 151 frontend tests, 242 distinct Python checks and 12 Edge journeys across runs. Final three Edge retests passed in 1.2 minutes. Device readiness 13,642 ms and two focus changes 398 and 362 ms including automation. HEALTHY for tested local paths. Preview and Production UNKNOWN. Existing grants, study and release holds remain in force.
+
+Pre-decision image EchoCore-EC10-20261221-200947 restored 786 source members, SHA-256 1df3f1dded374f62cb43d7cf790d51af9ad8fd55dd00bfc57d6577f57a8682cd. Use the subsequent scripts.echocore_briefing image and private sidecar for this ledger. Owner review and manual commit and push are next if approved. EC-11 remains PLANNED.
+
+### HANDOFF-EC-11-001 · 2026-12-21 21:50–22:10 Pacific
+
+Owner authorized EC-11 on celeste-eureka after EC-02, EC-04 and EC-10. All 786 predecessor members matched. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. EchoCore 11/12 plus EC-00. Historical 72/78 unchanged. [ADR-EC-11, VERIFY-EC-11, E2E-EC-11, E2E-EC-11-A and E2E-EC-11-R](../docs/echocore/3.3/EC-11.md) and [implementation overlay](../docs/echocore/3.3/changes-ec11-001.json).
+
+Participant preferences, source and work management, notification history and paused Simulation Details verified. Separate code management, budget and policy controls, catalog exceptions, bounded expired-cache cleanup and administrator-only diagnostics. API v1 additions and compatible local and shared 020 catalog review view. Exercised local paths HEALTHY. Preview and Production applications UNKNOWN. Release BLOCKED. No generation, sync activation, credential, deployment or Production configuration change.
+
+Pre-decision image EchoCore-EC11-20261221-220950 restored all 795 members, SHA-256 d1425f8769366c7358bede57faee227d7e19cb45cbd173727a6d77beca9b41ea. Use the subsequent scripts.echocore_management image and private SHA-256 sidecar for this ledger. Owner review and manual commit and push are next if approved. EC-12 remains PLANNED and has not started.
+
+### HANDOFF-EC-12-001 · 2026-12-21 23:49 to 2026-12-22 01:11 Pacific
+
+Owner authorized local integrated acceptance on celeste-eureka after EC-10 and EC-11. Verified all 795 EC-11 members. PLANNED → IN_PROGRESS → IN_REVIEW → COMPLETED locally. Stage 5 complete. 12/12 plus EC-00, corrections 9/9 and historical 72/78 unchanged. [ADR-EC-12, VERIFY-EC-12, E2E-EC-12, E2E-EC-12-A and E2E-EC-12-R](../docs/echocore/3.3/EC-12.md) · [change register](../docs/echocore/3.3/changes-ec12-001.json) SHA-256 1a969e73cbf67ad8507519b8c1ffb481d34f8917ae4fcbe292d63550a520bbf0.
+
+Reconciled the EC-05 reconstruction cells from their prior NOT_RUN state using its accepted record and current consumer checks. All twelve reconstruction rows and eleven local review dimensions passed within the recorded scope. Corrected focus, motion state, the secondary team switch, scoped cache recovery, message budgets and analytical page continuity. Indexed local manifest membership. Compatible API v1 and schema 020, unchanged permissions and environment. The initial revision mismatch and development test failures are retained in the handoff. Across runs 452 distinct Python checks, 152 frontend tests and 17 Edge journeys passed. Local tested paths HEALTHY. Preview and Production UNKNOWN. Real-data limits, model and study decisions and independent release holds remain separate.
+
+Pre-decision restores EchoCore-EC12-20261222-010925 and EchoCore-EC12-20261222-011005, each 801 members. The latter followed an aborted ledger write due to terminal encoding and retained IN_REVIEW, SHA-256 08cced95cf2b5c154a491320f41f73279b83441466f991a39a854fd88aa31d70. Use the subsequent scripts.echocore_acceptance image and its private digest for this final ledger. EC-11 rollback passed on 020. No unfinished job, provider operation or database transition initiated by this handoff. Owner review and manual commit and push with the full allowlisted inventory are next. Verify the resulting protected Preview separately. Release BLOCKED. No push, deployment, merge, paid generation, automatic sync, Production changes or Phase 9.

@@ -60,7 +60,9 @@ const reasons: Record<string, string> = {
   integrity:
     "File does not match the pinned series. Choose the original compressed file.",
   storage: "Insufficient browser storage. Free space or clear this cache.",
-  corrupt: "Cache validation failed. Delete the device cache before retrying.",
+  corrupt:
+    "Cache validation failed. The device cache was cleared. Review access to retry.",
+  purge: "Cache validation failed. Delete the device cache before retrying.",
   source:
     "Source unavailable. Use a verified local file if the directory is cached.",
   quota:
@@ -92,10 +94,14 @@ class Client {
       no: (e: Error) => void;
     }
   >();
-  constructor(progress: (p: number) => void) {
+  constructor(progress: (p: number) => void, invalid: (error: string) => void) {
     this.worker.onmessage = (e) => {
       const { id, error, data, pct, cacheDeadline, stamp, until } = e.data;
       const item = this.pending.get(id);
+      if (error === "corrupt" || error === "purge") {
+        invalid(error);
+        return;
+      }
       if (!item) return;
       if (
         !sameRun(item.stamp, stamp) ||
@@ -545,10 +551,9 @@ export function useDevice(
         data,
         serverIds,
         run,
-        (member) =>
-          (presets[member.module] ?? request.custom).some(
-            (feature) => feature !== "results" && feature !== "agents",
-          ),
+        // Start Analysis requests findings across every selected membership.
+        // Directory summaries alone cannot establish a tactical opportunity.
+        () => true,
       );
       if (client.current !== reader || !authorized()) throw Error("expired");
       run.signal.throwIfAborted();
@@ -638,7 +643,15 @@ export function useDevice(
         !crypto.subtle
       )
         throw Error("browser");
-      current = client.current ?? new Client(setPercent);
+      current =
+        client.current ??
+        new Client(setPercent, (error) => {
+          if (current !== client.current) return;
+          withdrawal.current?.postMessage("withdraw");
+          reset();
+          status("Consent required");
+          tell(reasons[error]);
+        });
       client.current = current;
       const grant = await get<Grant>("/device/access");
       if (client.current !== current) return;
@@ -761,9 +774,11 @@ export function useDevice(
   useLayoutEffect(() => {
     if (!list || busy || !client.current) return;
     const c = client.current;
-    void c.call("scope", assignments).catch((e) => {
-      if (e.message !== "cancelled" && c === client.current) stop();
-    });
+    void c
+      .call("scope", { current: assignments, universe: samples })
+      .catch((e) => {
+        if (e.message !== "cancelled" && c === client.current) stop();
+      });
     if (notice) return;
     if (assignments.some((a) => a.pending)) void command("search");
     else if (

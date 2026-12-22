@@ -1,0 +1,102 @@
+{
+  ".vercelignore": {
+    "prior": "1ff710351dec9700a2deafbe658c594c9c3653a5538a3b75a31b6d7bcc1523fe",
+    "current": "90ce11cea8e344daed51ac599fe3591c7f231ecb90f395e0a386ea33d39f4aea"
+  },
+  "backend/findings.py": {
+    "prior": "79db2735f2e84ac1e8ad150b32124fd66bfdcc57b1562f608a1d5497dfd354bc",
+    "current": "948e4ab2aa222b099eae3007cf128fea5fcfea1f02cf868aa42f2d263b9caeb0"
+  },
+  "benchmarks/integration.py": {
+    "prior": "f9716cb839bf8af1712812ea677a0ff134239bde3fd835e98b32f0b1c80fea59",
+    "current": "3b06499ddadf702a3b07c800be66ac193198dab2a97ea928e5999cd4783cb08d"
+  },
+  "frontend/e2e/acceptance33.spec.ts": {
+    "prior": null,
+    "current": "1209633bc6268fbb002c25a6314129a00bf29e78284ab0e12287d1eb3e385a03"
+  },
+  "frontend/e2e/briefing33.spec.ts": {
+    "prior": "32c91589e436685320c9c2976ef4eb42bbb4671612a4d53d6b85ae4e9495536b",
+    "current": "25105e46358260c12c5630ddb1a680b3b17d5b53b9994284e8196433a910d844"
+  },
+  "frontend/e2e/deviceJourney.ts": {
+    "prior": "18679486ac142f790d633538da43c5cf9bb7457624bd8acbdcfb4595cf305134",
+    "current": "5cb8b0072b71bc7e7699f6b22c2f99f45c6c99b35eb3400542a67c8874ad0230"
+  },
+  "frontend/e2e/settings33.spec.ts": {
+    "prior": "0e3381e2efdcb745996a1ce39cfc94e2eafcc1ec39f5bc12bd3929ba86ba1a60",
+    "current": "c9390477c636fa241dbaf60de7a9bd311735a5f208c0f41fce74e85f043b9abe"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "2740554059d786950a046455f1a614114e3d01c0e492d2c0acfd72669327d4c1",
+    "current": "c218405e69caf3701ffb99ac9ad3c97e97094ec2359a488ab37ee777218087c7"
+  },
+  "frontend/src/echocore/app/Entry.tsx": {
+    "prior": "6ced17d36aeff5570ee8f9476d1e62d8c6916e45c28c1d7b42ef2f5c64149889",
+    "current": "cb20f38549e985f5df895f57df6bcfc0b74c10a028483e73161d52f0313abf97"
+  },
+  "frontend/src/echocore/app/shell.css": {
+    "prior": "af8d758a11f9bb1fc739785a4335010bd8eae7dd6f31efd7cc7c24373fc3cb29",
+    "current": "b4da2aadc5d127f9aed1503820734983997a0b12dd199830ca8d2c6d34671ca4"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "f7e351b9068e01a3b14097ca81a4b7f37efb2c0344790bc631defe30bcb2ff19",
+    "current": "189afda0812624c2ac5223a69a8acbcd021b948c472ea195ccf374b1e572fceb"
+  },
+  "frontend/src/echocore/findings/list.css": {
+    "prior": "39c8e9a9fbefba83298ce21c206fb90cc9987853c043b2d7958a1084d4812c0a",
+    "current": "dc6b341784bacbba8b5a6768158205ba647dd83bb0aa784311bf492969777586"
+  },
+  "frontend/src/echocore/findings/project-worker.ts": {
+    "prior": "7b5b0539144aede28a0257cf3315a662729f9ed1152d877e8a717a7730ac9a9d",
+    "current": "35b977cd6f6117d2a017a7ee97079ee912f6906e6e1cf429a284fabcb35529dc"
+  },
+  "frontend/src/echocore/findings/reference.test.ts": {
+    "prior": "0dceb30ed028abe2161ae6940c2b6ccdc70ca8b1bf35c96fd2e9065a3ee1a3f1",
+    "current": "f248ff2f4e0549ed49588de5dffd2b524a78b1d5f87136eb8dbf78b19c578a6a"
+  },
+  "frontend/src/echocore/findings/runtime.ts": {
+    "prior": "e1e04755f127fdfdcb810a71de2aae55a87d8fb7ec40ccee9d4fa087574660fd",
+    "current": "592f09a4402a082b70be468ef8480f32cdede68c98fa1238a684499230c067c3"
+  },
+  "frontend/src/echocore/intelligence/model.test.ts": {
+    "prior": "de001300e1d641bd006edf7a944543323d04667e57fb62b7e2d92666be6140cf",
+    "current": "681613ce5b55a40e2898e34853b2550fd8930129e3d574346e91d1eedab48268"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": "6da920335d9618c99f710d3c45ef80faaa0edcb08a4d89a30ffab66184a604e8",
+    "current": "e7e52e39b12b27d8560f5719f80a7e2ba2dd0570b22efc30567a91075ff64cc6"
+  },
+  "frontend/src/echocore/selection/Context.tsx": {
+    "prior": "2ac86ae6b2da090429cb548eac47b94a76791a2ad1b787d4f08ca93b0560056b",
+    "current": "b06e6fe9e1af56307a29407cd7f1f6dc09bef897a019cb9c6b924c3bc4e69b22"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "prior": "402d6e8b1bb5dc7d9fb309a3a79a72a35de934507969233ca39568076df92bff",
+    "current": "08f31509c28160ed13793d396e291f92557c7a4a912208e4c84934cfbad93425"
+  },
+  "frontend/src/echocore/services/envelope.test.ts": {
+    "prior": null,
+    "current": "3c1e8da452a3d8dbf0b91e7cf1bf4d18fdcfb61e0d9db16c76f56c585225f78c"
+  },
+  "frontend/src/echocore/services/envelope.ts": {
+    "prior": null,
+    "current": "4980da12b1cb3015d07f6f212231ce19e252685a0bd1827fa58c40d3ed34a048"
+  },
+  "scripts/echocore_acceptance.py": {
+    "prior": null,
+    "current": "d70a809a6804a23154ec231ae7f16832c7d216e0ebc2cfc939b1d29faa008a08"
+  },
+  "scripts/echocore_findings.py": {
+    "prior": "fa4404a674439ad444675341749b7185bef887e27c8c9b92340f3502d883a896",
+    "current": "4a4ffa4ff7cd82ade8438d7d7b1346366fb1cfe5ad3fdb88ef483baaf4d9a552"
+  },
+  "scripts/package.py": {
+    "prior": "fbddb8d05b00b2083208606de92a6a78f23c9bdce37b97d5e2262778a964c390",
+    "current": "b78536ab21c68c2307fc8e2ad8f06af7ec7830db6bda4e5c185129ca2365e210"
+  },
+  "tests/test_findings.py": {
+    "prior": "f9e088e7408958e09df566dc22213375056761fa125563b50d5ee9def1c21cc8",
+    "current": "1f9eb6c01e026044c72e01ec384c92c29a51c61bb650c68daaecfbe753c0b17e"
+  }
+}

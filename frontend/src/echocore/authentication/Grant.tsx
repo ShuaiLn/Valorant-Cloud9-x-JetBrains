@@ -26,6 +26,13 @@ export function DeviceTerms() {
         .
       </p>
       <p>
+        No redistribution or training rights transfer to AI services. No
+        external reports, Discord material or third-party artwork without
+        verified rights. Future processing requires documented provider
+        controls, training and retention opt-outs where available and a new
+        review of the license, destination and fields.
+      </p>
+      <p>
         Private device only. GitHub receives requests for the pinned directory
         and selected files. Tactical references use the public Valorant-API
         catalog and artwork without sending match records. One encrypted series
@@ -39,7 +46,7 @@ export function DeviceTerms() {
   );
 }
 export function DeviceAccess({ d }: { d: Workspace }) {
-  const [confirm, ask] = useState(false);
+  const [confirm, ask] = useState<"clear" | "withdraw">();
   return (
     <section className="device-line" aria-label="GRID access">
       <div>
@@ -73,39 +80,44 @@ export function DeviceAccess({ d }: { d: Workspace }) {
                 Retry directory
               </button>
             )}
-            <button onClick={d.withdraw}>Withdraw consent</button>
+            <button onClick={() => ask("withdraw")}>Withdraw consent</button>
           </>
         ) : (
           <button disabled={!!d.busy} onClick={d.review}>
             {d.eligible ? "Review terms" : "Check access"}
           </button>
         )}
+        {confirm && (
+          <Dialog
+            title={
+              confirm === "clear" ? "Delete device cache?" : "Withdraw consent?"
+            }
+            closeLabel="Cancel"
+            close={() => ask(undefined)}
+          >
+            <p>
+              End private processing and delete the encrypted GRID cache for
+              this code on this device, including other open tabs. Server jobs
+              stay intact.
+            </p>
+            <button
+              disabled={confirm === "clear" && !!d.busy}
+              onClick={() => {
+                ask(undefined);
+                if (confirm === "withdraw") d.withdraw();
+                else void d.command("clear");
+              }}
+            >
+              {confirm === "clear" ? "Delete" : "Confirm withdrawal"}
+            </button>
+          </Dialog>
+        )}
         {d.busy ? (
           <button onClick={d.cancel}>Cancel processing</button>
         ) : (
           <>
             {" "}
-            <button onClick={() => ask(true)}>Delete device cache</button>
-            {confirm && (
-              <Dialog
-                title="Delete device cache?"
-                closeLabel="Cancel"
-                close={() => ask(false)}
-              >
-                <p>
-                  Delete the encrypted GRID cache for this code on this device?
-                </p>
-                <button
-                  disabled={!!d.busy}
-                  onClick={() => {
-                    ask(false);
-                    void d.command("clear");
-                  }}
-                >
-                  Delete
-                </button>
-              </Dialog>
-            )}
+            <button onClick={() => ask("clear")}>Delete device cache</button>
           </>
         )}
       </div>

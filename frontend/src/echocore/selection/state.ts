@@ -162,6 +162,12 @@ export function useSelection(route: string) {
     catalog?.rosters,
   );
   // A later restore, withdrawal or navigation supersedes any pending selection.
+  const draftGuard = useRef(false);
+  const replaceDraft = () =>
+    !draftGuard.current ||
+    window.confirm(
+      "Start a new briefing? The current selection, notes and bookmarks will be discarded.",
+    );
   const pending = useRef<AbortController | null>(null);
   const cancelRead = () => {
     pending.current?.abort();
@@ -174,6 +180,8 @@ export function useSelection(route: string) {
     return pending.current.signal;
   };
   return {
+    draftGuard,
+    replaceDraft,
     activeMatch,
     activate,
     editor,
@@ -188,6 +196,7 @@ export function useSelection(route: string) {
     roles,
     setScope: (s: Scope | undefined, q?: Query, prepared?: Ready) => {
       if (route === "lab" && device.reference) return;
+      if (!prepared && !replaceDraft()) return;
       cancelRead();
       device.apply(q, prepared?.frame);
       setRoles(prepared?.roles);

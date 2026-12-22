@@ -23,7 +23,7 @@ def publish(db):
     db.execute("SET LOCAL lock_timeout='4s'")
     db.execute("SET LOCAL statement_timeout='12s'")
     db.execute("SELECT pg_advisory_xact_lock(4300)")
-    if db.execute("SELECT max(version) FROM private.migrations").fetchone() not in ((18,), (19,)):
+    if db.execute("SELECT max(version) FROM private.migrations").fetchone() not in ((18,), (19,), (20,)):
         raise ValueError("Unexpected inventory")
     version, sample = db.execute("SELECT revision,payload FROM private.sample FOR SHARE").fetchone()
     if len(sample) != 12 or len({m["id"] for m in sample}) != 12:

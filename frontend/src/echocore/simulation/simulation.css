@@ -1,0 +1,167 @@
+.ec-curve {
+  width: 100%;
+  display: flex;
+  min-height: 205px;
+  position: relative;
+  overflow: auto;
+}
+.ec-curve svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 162px;
+  pointer-events: none;
+}
+.ec-curve svg * {
+  vector-effect: non-scaling-stroke;
+}
+.ec .ec-scroll .ec-curve button {
+  flex: 1;
+  min-width: 0;
+  padding: 165px 0 0;
+  background: none;
+  border: 0;
+  font-variant-numeric: tabular-nums;
+  border-radius: 0;
+  font-size: 12px;
+}
+.ec .ec-curve button:is(:hover, :focus, [aria-pressed="true"]) {
+  box-shadow: inset 0 -3px var(--ec-team-a);
+  background: color-mix(in srgb, var(--ec-team-a) 10%, transparent);
+}
+.ec-related,
+.ec-economics {
+  padding-block: 16px;
+  border-top: 1px solid var(--ec-rule);
+  overflow-wrap: anywhere;
+}
+.ec-economics table,
+.ec-experiment table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.ec-economics td,
+.ec-economics th,
+.ec-experiment td {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ec-rule);
+}
+
+.ec-replay[data-editing="true"] .ec-pin {
+  --side: 1 !important;
+  --travel: 0px !important;
+  scroll-margin-top: 90px;
+}
+.ec-replay[data-editing="true"] > .ec-pin ~ * {
+  display: none;
+}
+.ec-replay[data-editing="true"] .ec-columns {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 33%, 480px);
+}
+.ec-experiment {
+  height: var(--stage);
+  overflow: auto;
+  padding-inline: 14px;
+  border-left: 1px solid var(--ec-rule);
+  scrollbar-gutter: stable;
+}
+.ec-experiment details {
+  border-top: 1px solid var(--ec-rule);
+  padding-block: 8px;
+}
+.ec .ec-experiment summary,
+.ec .ec-historical summary {
+  padding-inline: 0;
+  font-weight: 650;
+  color: var(--ec-selected);
+}
+.ec-experiment label {
+  display: grid;
+  gap: 5px;
+  margin-block: 8px;
+  font-size: var(--ec-label);
+}
+.ec .ec-experiment :is(select, input, textarea) {
+  color: inherit;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--ec-rule);
+  border-radius: var(--ec-radius);
+  background: var(--ec-raised);
+  font: inherit;
+}
+.ec .ec-experiment :is(p, small, h4) {
+  display: block;
+  margin-block: 7px;
+}
+.ec-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+.ec-historical {
+  font-size: var(--ec-label);
+  justify-content: space-between;
+}
+.ec .ec-experiment button[data-glass] {
+  color: var(--ec-selected);
+}
+@container (max-width:900px) {
+  .ec-replay[data-editing="true"] .ec-columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .ec-experiment {
+    height: auto;
+    overflow: visible;
+    border: 0;
+    padding: 0;
+  }
+  .ec-historical {
+    position: sticky;
+    top: var(--edit-top, 0px);
+    z-index: 3;
+    background: var(--color-page);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ec-experiment {
+    animation: ec-enter-edit 280ms ease-out;
+  }
+}
+@keyframes ec-enter-edit {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.ec .ec-replay .ec-historical {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.ec .ec-experiment :is(input, select, textarea) {
+  box-shadow: none;
+  scroll-margin-top: calc(var(--edit-top, 0px) + 110px);
+}
+.ec .ec-experiment footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-page);
+  border-top: 1px solid var(--ec-rule);
+  padding-block: 6px;
+}
+.ec .ec-experiment #exit-what-if {
+  color: var(--ec-selected);
+}
+.ec .ec-experiment {
+  scroll-padding-bottom: 64px;
+}
+.ec .ec-historical details:is(:focus-within, :hover) summary {
+  text-decoration: underline;
+}
+.ec-replay[data-editing="true"] .ec-map-tools {
+  display: none;
+}

@@ -1,19 +1,43 @@
 import { watchPalette } from "../design-system/appearance";
 import { useEffect, useRef } from "react";
 import { init, use } from "echarts/core";
-import { BarChart, RadarChart } from "echarts/charts";
-import { GridComponent, RadarComponent } from "echarts/components";
+import { LineChart, BarChart, RadarChart } from "echarts/charts";
+import {
+  TooltipComponent,
+  GridComponent,
+  RadarComponent,
+} from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
-use([BarChart, RadarChart, GridComponent, RadarComponent, SVGRenderer]);
+use([
+  TooltipComponent,
+  LineChart,
+  BarChart,
+  RadarChart,
+  GridComponent,
+  RadarComponent,
+  SVGRenderer,
+]);
 type Props = {
   labels: string[];
   series: { name: string; values: (number | null)[] }[];
+  line?: boolean;
+  max?: number;
+  select?: (index: number) => void;
   radar: boolean;
 };
-export default function Chart({ labels, series, radar }: Props) {
+export default function Chart({
+  labels,
+  series,
+  radar,
+  line,
+  max = 100,
+  select,
+}: Props) {
   const el = useRef<HTMLDivElement>(null);
   const ready = series.some((s) => s.values.some((x) => x != null));
-  const signature = JSON.stringify({ labels, series, radar });
+  const callback = useRef(select);
+  callback.current = select;
+  const signature = JSON.stringify({ labels, series, radar, line, max });
   useEffect(() => {
     if (!el.current || !ready) return;
     const chart = init(el.current, undefined, { renderer: "svg" });
@@ -25,10 +49,52 @@ export default function Chart({ labels, series, radar }: Props) {
         colors = [token("series-one"), token("series-two")];
       const base = {
         animation: false,
+        tooltip: callback.current
+          ? {
+              trigger: "item",
+              renderMode: "richText",
+              confine: true,
+              transitionDuration: 0,
+              formatter: (entry: { dataIndex: number; value: number }) =>
+                labels[entry.dataIndex] +
+                " · " +
+                entry.value.toLocaleString("en", { maximumFractionDigits: 1 }) +
+                (max === 100 ? "%" : " credits"),
+            }
+          : undefined,
         color: colors,
         textStyle: { color: ink, fontFamily: token("body") },
       };
-      if (radar && series.every((s) => !s.values.includes(null))) {
+      if (line) {
+        chart.setOption(
+          {
+            ...base,
+            grid: { top: 20, bottom: 36, left: 55, right: 25 },
+            xAxis: {
+              type: "category",
+              data: labels,
+              axisLabel: { color: ink, hideOverlap: true },
+            },
+            yAxis: {
+              type: "value",
+              min: 0,
+              max,
+              axisLabel: { color: ink },
+              splitLine: { lineStyle: { color: grid, type: "dotted" } },
+            },
+            series: series.map((s, i) => ({
+              name: s.name,
+              type: "line",
+              data: s.values,
+              symbol: i ? "diamond" : "circle",
+              symbolSize: 10,
+              connectNulls: false,
+              lineStyle: { type: i ? "dashed" : "solid" },
+            })),
+          },
+          true,
+        );
+      } else if (radar && series.every((s) => !s.values.includes(null))) {
         chart.setOption(
           {
             ...base,
@@ -87,6 +153,7 @@ export default function Chart({ labels, series, radar }: Props) {
           true,
         );
     };
+    chart.on("click", (e) => callback.current?.(e.dataIndex));
     draw();
     const stop = watchPalette(draw);
     const resize = new ResizeObserver(() => chart.resize());

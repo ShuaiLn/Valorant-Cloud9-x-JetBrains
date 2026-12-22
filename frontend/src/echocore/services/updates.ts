@@ -112,6 +112,11 @@ export function useUpdates() {
     [unread, count] = useState(0),
     [popup, announce] = useState<Notice[]>([]),
     [offline, fail] = useState(false);
+  useEffect(() => {
+    if (!popup.length) return;
+    const timer = setTimeout(() => announce([]), 6500);
+    return () => clearTimeout(timer);
+  }, [popup]);
   const cursor = useRef(""),
     inflight = useRef<Promise<void> | null>(null),
     queued = useRef(false);

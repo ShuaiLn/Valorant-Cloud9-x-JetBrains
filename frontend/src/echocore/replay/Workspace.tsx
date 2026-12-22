@@ -1,3 +1,6 @@
+import { Editor } from "../simulation/Editor";
+import { useContext } from "react";
+import { Context, FindingList } from "../findings/List";
 import { Picker } from "../design-system/Picker";
 import { resolveFragment } from "../navigation/routes";
 import { Movement } from "../spatial/Movement";
@@ -49,7 +52,6 @@ export function Workspace(props: Props) {
     initial,
     read = get,
     visit,
-    rehearse,
   } = props;
   const memory = useReplayMemory();
   const key = JSON.stringify([scopeId, filters, mapId, round, game?.revision]);
@@ -73,7 +75,24 @@ export function Workspace(props: Props) {
     query,
     root,
   } = c;
-  const [player, focus] = useState(saved?.player ?? participant ?? "");
+  const findings = useContext(Context);
+  const findingPoint = findings?.highlight;
+  const participants =
+    initial &&
+    findingPoint &&
+    findingPoint.moment.sid === initial.sid &&
+    findingPoint.moment.mapId === initial.mapId &&
+    findingPoint.moment.round === initial.round &&
+    findingPoint.moment.eventId === initial.eventId
+      ? findingPoint.players
+      : undefined;
+  const [player, focus] = useState(
+    saved?.player ?? participants?.[0] ?? participant ?? "",
+  );
+  const detailOpen = !!useContext(Context)?.detail;
+  useLayoutEffect(() => {
+    if (detailOpen) play(false);
+  }, [detailOpen]);
   const [camera, update] = useState(
     saved?.camera ?? { ...initialCamera, names: false },
   );
@@ -114,7 +133,10 @@ export function Workspace(props: Props) {
   const [analysis, configure] = useState(
     saved?.spatial ?? {
       ...spatialState,
-      filter: { ...spatialState.filter, pid: participant ?? "" },
+      filter: {
+        ...spatialState.filter,
+        pid: participants?.[0] ?? participant ?? "",
+      },
     },
   );
   const set = (patch: Partial<State>) =>
@@ -206,7 +228,112 @@ export function Workspace(props: Props) {
   const mappedIndex = useRef<number | undefined>(undefined);
   const videoButton = useRef<HTMLButtonElement>(null);
   const pin = useRef<HTMLDivElement>(null);
-  usePin(pin, !!axis, !!player || drawer || mode !== "Replay" || !!video);
+  const [draft, edit] = useState<{
+    key: string;
+    id: string;
+    revision: number;
+    top: number;
+    point?: [number, number];
+  }>();
+  const originalPlayer = useRef("");
+  const button = useRef<HTMLButtonElement>(null);
+  const binding = JSON.stringify([
+    key,
+    page?.mask,
+    page?.sourceVersions,
+    findings?.current?.revision,
+    row?.eventId,
+    row?.time,
+    index,
+    player,
+    camera,
+    anchor,
+    drawer,
+  ]);
+  const active =
+    draft?.key === binding && (!findings || findings.authorized())
+      ? draft
+      : undefined;
+  useLayoutEffect(() => {
+    if (!active || !findings) return;
+    const timer = setInterval(() => {
+      if (!findings.authorized()) edit(undefined);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [!!active, findings?.authorized]);
+  function exit() {
+    const top = active?.top;
+    edit(undefined);
+    requestAnimationFrame(() => {
+      button.current?.focus({ preventScroll: true });
+      if (top != null) window.scrollTo(0, top);
+    });
+  }
+  useLayoutEffect(() => {
+    if (!active || !pin.current) {
+      if (draft) edit(undefined);
+      return;
+    }
+    const locked: HTMLElement[] = [];
+    const align = () =>
+      pin.current?.style.setProperty(
+        "--edit-top",
+        (document.querySelector(".ec-score")?.getBoundingClientRect().bottom ??
+          0) +
+          6 +
+          "px",
+      );
+    align();
+    window.addEventListener("resize", align);
+    for (
+      let node: HTMLElement | null = pin.current;
+      node && node !== document.body;
+      node = node.parentElement
+    ) {
+      for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+        if (
+          sibling !== node &&
+          sibling instanceof HTMLElement &&
+          !sibling.inert
+        ) {
+          // Keep Settings reachable without allowing notification navigation out of the edit.
+          const targets = sibling.classList.contains("ec-tools")
+            ? sibling.querySelectorAll<HTMLElement>(
+                "button:not([data-edit-settings])",
+              )
+            : [sibling];
+          for (const target of targets) {
+            if (target.inert) continue;
+            locked.push(target);
+            target.inert = true;
+          }
+        }
+      }
+    }
+    const url = location.href,
+      state = window.history.state;
+    function block(e: Event) {
+      e.stopImmediatePropagation();
+      window.history.replaceState(state, "", url);
+    }
+    window.addEventListener("hashchange", block, true);
+    window.addEventListener("popstate", block, true);
+    pin.current
+      .querySelector<HTMLElement>(".ec-experiment summary")
+      ?.focus({ preventScroll: true });
+    pin.current.scrollIntoView({ block: "start" });
+    return () => {
+      window.removeEventListener("resize", align);
+      locked.forEach((n) => (n.inert = false));
+      window.removeEventListener("hashchange", block, true);
+      window.removeEventListener("popstate", block, true);
+    };
+  }, [!!active]);
+  usePin(
+    pin,
+    !!axis,
+    !!active || !!player || drawer || mode !== "Replay" || !!video,
+  );
   useLayoutEffect(() => {
     if (
       !saved &&
@@ -291,6 +418,11 @@ export function Workspace(props: Props) {
     return <p role="status">Loading replay window…</p>;
   const { ticks } = axis;
   const people = page.participants;
+  const startEdit = (id: string) => {
+    if (active)
+      edit({ ...active, id, point: undefined, revision: active.revision + 1 });
+  };
+  const pos0 = active ? row.lanes[active.id]?.position?.[0] : null;
   const icons = reference.data?.portraits;
   const toggle = () =>
     index === last ? seek(0) : delta?.stop ? seek(index + 1) : play(!playing);
@@ -352,11 +484,13 @@ export function Workspace(props: Props) {
   return (
     <section
       className="ec-replay"
+      data-editing={!!active}
       aria-label="Historical replay"
       data-index={index}
       tabIndex={0}
       aria-keyshortcuts="Space ArrowRight ArrowLeft Home End"
       onKeyDown={(e) => {
+        if (active) return;
         if (
           e.key === "Escape" &&
           player &&
@@ -387,7 +521,20 @@ export function Workspace(props: Props) {
     >
       <div className="ec-pin" ref={pin}>
         <div className="ec-pinned">
-          {video ? (
+          {active ? (
+            <header className="ec-line ec-historical">
+              <strong>
+                Historical Reference · {game?.name} · Round {round} · Event{" "}
+                {index + 1} · {row.time}
+              </strong>
+              <details>
+                <summary title="Edits are hypothetical. Outcomes may differ.">
+                  Experimental
+                </summary>
+                <p>Edits are hypothetical. Outcomes may differ.</p>
+              </details>
+            </header>
+          ) : video ? (
             <header className="ec-line">
               <button onClick={() => leave(false)}>Return to replay</button>
               <button onClick={() => leave(true)}>Return to original</button>
@@ -423,6 +570,38 @@ export function Workspace(props: Props) {
                   <ChevronRight />
                 </button>
               </div>
+              {mode === "Replay" &&
+                !playing &&
+                !c.busy &&
+                !row.paused &&
+                row.order !== "Conflicting" &&
+                row.eventId &&
+                people.length > 0 &&
+                index < last &&
+                row.type !== "team-won-round" && (
+                  <button
+                    ref={button}
+                    data-glass="control"
+                    onClick={() => {
+                      play(false);
+                      originalPlayer.current =
+                        people.find((p) => p.id === player)?.id ??
+                        people.find((p) => p.id === row.action.actor)?.id ??
+                        people[0].id;
+                      edit({
+                        key: binding,
+                        id:
+                          people.find((p) => p.id === player)?.id ??
+                          people.find((p) => p.id === row.action.actor)?.id ??
+                          people[0].id,
+                        top: scrollY,
+                        revision: 0,
+                      });
+                    }}
+                  >
+                    What-If
+                  </button>
+                )}
               <Switch
                 items={modes}
                 selected={mode}
@@ -545,6 +724,7 @@ export function Workspace(props: Props) {
                     data-index={index}
                     onClick={(e) => {
                       if (
+                        !active &&
                         !(e.target as Element).closest(
                           "button,select,details,.player-badge",
                         )
@@ -554,7 +734,7 @@ export function Workspace(props: Props) {
                   >
                     <ReplayBoard
                       branches={
-                        mode === "Replay"
+                        !active && mode === "Replay"
                           ? contributions(player, evidence).map((x) => x.title)
                           : []
                       }
@@ -565,231 +745,277 @@ export function Workspace(props: Props) {
                         history,
                         frame,
                         camera,
-                        update,
-                        select,
+                        update: active ? () => {} : update,
+                        select: active ? startEdit : select,
                       }}
                       participants={people}
                       bounds={
                         page.bounds ??
                         (page.total === page.events.length ? frame?.full : null)
                       }
-                      selected={player}
+                      linked={
+                        initial?.eventId === row.eventId
+                          ? participants
+                          : undefined
+                      }
+                      selected={active?.id ?? player}
+                      scenario={
+                        active
+                          ? {
+                              point: active.point,
+                              move: (point) => edit({ ...active, point }),
+                            }
+                          : undefined
+                      }
                     />
                   </div>
-                  <Lanes
-                    {...{
-                      people,
-                      row,
-                      icons,
-                      player,
-                      select,
-                      ticks,
-                      index,
-                      read,
-                      playing,
-                      evidence,
-                      jump,
-                    }}
-                    path={
-                      root +
-                      "/observations?" +
-                      query +
-                      "&eventId=" +
-                      encodeURIComponent(row.eventId) +
-                      "&playerId=" +
-                      encodeURIComponent(player)
-                    }
-                  />
+                  {active ? (
+                    <Editor
+                      key={active.revision}
+                      {...{ row, people, read, exit, ticks, index, binding }}
+                      player={active.id}
+                      select={startEdit}
+                      position={active.point}
+                      reset={() =>
+                        edit({
+                          ...active,
+                          id: originalPlayer.current,
+                          revision: active.revision + 1,
+                          point: undefined,
+                        })
+                      }
+                      allowed={() => !findings || findings.authorized()}
+                      patch={
+                        game?.quality?.patchVerified ? (game.patch ?? "") : ""
+                      }
+                      offset={
+                        active.point && Array.isArray(pos0)
+                          ? Math.hypot(
+                              active.point[0] - pos0[0],
+                              active.point[1] - pos0[1],
+                            )
+                          : undefined
+                      }
+                      path={
+                        root +
+                        "/observations?" +
+                        query +
+                        "&eventId=" +
+                        encodeURIComponent(row.eventId) +
+                        "&playerId=" +
+                        encodeURIComponent(active.id)
+                      }
+                    />
+                  ) : (
+                    <Lanes
+                      {...{
+                        people,
+                        row,
+                        icons,
+                        player,
+                        select,
+                        ticks,
+                        index,
+                        read,
+                        playing,
+                        evidence,
+                        jump,
+                      }}
+                      path={
+                        root +
+                        "/observations?" +
+                        query +
+                        "&eventId=" +
+                        encodeURIComponent(row.eventId) +
+                        "&playerId=" +
+                        encodeURIComponent(player)
+                      }
+                    />
+                  )}
                 </div>
               )}
-              <section
-                className="ec-timeline"
-                aria-label="Timeline & Highlights"
-              >
-                <header className="ec-line">
-                  <h3>Timeline &amp; Highlights</h3>
-                  {linkedVideo && mode === "Replay" && (
-                    <button
-                      ref={videoButton}
-                      onClick={() => {
-                        play(false);
-                        mappedIndex.current = undefined;
-                        entry.current = index;
-                        watch(linkedVideo);
-                      }}
-                    >
-                      Video
-                    </button>
-                  )}
-                  {mode === "Replay" && (
-                    <div className="ec-controls" data-glass="control">
+              {!active && (
+                <section
+                  className="ec-timeline"
+                  aria-label="Timeline & Highlights"
+                >
+                  <header className="ec-line">
+                    <h3>Timeline &amp; Highlights</h3>
+                    {linkedVideo && mode === "Replay" && (
                       <button
-                        className="ec-play"
-                        aria-label={
-                          playing
-                            ? "Pause"
-                            : index === last
-                              ? "Restart"
-                              : "Play"
-                        }
-                        disabled={c.busy}
-                        onClick={toggle}
-                      >
-                        {playing ? (
-                          <Pause />
-                        ) : index === last ? (
-                          <RotateCcw />
-                        ) : (
-                          <Play />
-                        )}
-                      </button>
-                      {actions.map(([title, Icon, n]) => (
-                        <button
-                          key={title}
-                          title={title}
-                          aria-label={title}
-                          disabled={n < 0 || n > last || c.wanted === n}
-                          onClick={() => seek(n)}
-                        >
-                          <Icon />
-                        </button>
-                      ))}
-                      <Picker
-                        aria-label="Playback speed"
-                        value={speed}
-                        choose={(picked, position) => rate(+picked)}
-                      >
-                        {[0.25, 0.5, 1, 2, 4, 8].map((n) => (
-                          <option key={n} value={n}>
-                            {n}×
-                          </option>
-                        ))}
-                      </Picker>
-                    </div>
-                  )}
-                </header>
-                {mode === "Heatmap" && analysis.more ? (
-                  <button
-                    onClick={() => set({ more: false, page: 0, cell: null })}
-                  >
-                    Full map · return to round interval
-                  </button>
-                ) : (
-                  <Rail
-                    wanted={c.wanted}
-                    pause={() => seek(index)}
-                    {...{
-                      axis,
-                      index,
-                      seek,
-                      people,
-                      icons,
-                      filter,
-                      setFilter,
-                      mode,
-                      range,
-                    }}
-                    inspect={open}
-                    selected={selection ?? anchor?.index}
-                    linked={linked?.index}
-                    change={(v) => {
-                      setRanges({ ...ranges, [mode]: v });
-                      set({ event: -1, page: 0, route: "", transitionPage: 0 });
-                    }}
-                  />
-                )}
-                {mode === "Replay" && (
-                  <>
-                    {anchor && drawer && (
-                      <Trade
-                        {...{ evidence, people, icons, read, index, jump }}
-                        query={q}
-                        resume={patterns}
-                        close={() => {
+                        ref={videoButton}
+                        onClick={() => {
                           play(false);
-                          show(false);
+                          mappedIndex.current = undefined;
+                          entry.current = index;
+                          watch(linkedVideo);
                         }}
-                        visit={
-                          visit &&
-                          ((link, p) => {
-                            play(false);
-                            remember(p);
-                            if (memory?.position)
-                              memory.position = {
-                                ...memory.position,
-                                patterns: p,
-                              };
-                            visit(link);
-                          })
-                        }
-                      />
+                      >
+                        Video
+                      </button>
                     )}
-                    {!!page.kills?.length && (
-                      <div className="ec-kills">
+                    {mode === "Replay" && (
+                      <div className="ec-controls" data-glass="control">
                         <button
-                          disabled={!previous}
-                          onClick={() =>
-                            previous && accept(ticks[previous.index])
+                          className="ec-play"
+                          aria-label={
+                            playing
+                              ? "Pause"
+                              : index === last
+                                ? "Restart"
+                                : "Play"
                           }
+                          disabled={c.busy}
+                          onClick={toggle}
                         >
-                          Previous elimination
+                          {playing ? (
+                            <Pause />
+                          ) : index === last ? (
+                            <RotateCcw />
+                          ) : (
+                            <Play />
+                          )}
                         </button>
+                        {actions.map(([title, Icon, n]) => (
+                          <button
+                            key={title}
+                            title={title}
+                            aria-label={title}
+                            disabled={n < 0 || n > last || c.wanted === n}
+                            onClick={() => seek(n)}
+                          >
+                            <Icon />
+                          </button>
+                        ))}
                         <Picker
-                          aria-label="Kill moment"
-                          value={anchor?.eventId ?? ""}
-                          choose={(picked, position) => {
-                            const k = page.kills?.find(
-                              (v) => v.eventId === picked,
-                            );
-                            if (k) accept(ticks[k.index]);
-                            else {
-                              pick(undefined);
-                              highlight(undefined);
-                              show(false);
-                            }
-                          }}
+                          aria-label="Playback speed"
+                          value={speed}
+                          choose={(picked, position) => rate(+picked)}
                         >
-                          <option value="">Choose an elimination</option>
-                          {page.kills.map((k) => (
-                            <option key={k.eventId} value={k.eventId}>
-                              {describe(ticks[k.index], people)}
+                          {[0.25, 0.5, 1, 2, 4, 8].map((n) => (
+                            <option key={n} value={n}>
+                              {n}×
                             </option>
                           ))}
                         </Picker>
-                        <button
-                          disabled={!next}
-                          onClick={() => next && accept(ticks[next.index])}
-                        >
-                          Next elimination
-                        </button>
-                        {anchor && (
-                          <button onClick={() => open(ticks[anchor.index])}>
-                            Inspect death
-                          </button>
-                        )}
                       </div>
                     )}
-                  </>
-                )}
-              </section>
+                  </header>
+                  {mode === "Heatmap" && analysis.more ? (
+                    <button
+                      onClick={() => set({ more: false, page: 0, cell: null })}
+                    >
+                      Full map · return to round interval
+                    </button>
+                  ) : (
+                    <Rail
+                      wanted={c.wanted}
+                      pause={() => seek(index)}
+                      {...{
+                        axis,
+                        index,
+                        seek,
+                        people,
+                        icons,
+                        filter,
+                        setFilter,
+                        mode,
+                        range,
+                      }}
+                      inspect={open}
+                      selected={selection ?? anchor?.index}
+                      linked={linked?.index}
+                      change={(v) => {
+                        setRanges({ ...ranges, [mode]: v });
+                        set({
+                          event: -1,
+                          page: 0,
+                          route: "",
+                          transitionPage: 0,
+                        });
+                      }}
+                    />
+                  )}
+                  {mode === "Replay" && (
+                    <>
+                      {anchor && drawer && (
+                        <Trade
+                          {...{ evidence, people, icons, read, index, jump }}
+                          query={q}
+                          resume={patterns}
+                          close={() => {
+                            play(false);
+                            show(false);
+                          }}
+                          visit={
+                            visit &&
+                            ((link, p) => {
+                              play(false);
+                              remember(p);
+                              if (memory?.position)
+                                memory.position = {
+                                  ...memory.position,
+                                  patterns: p,
+                                };
+                              visit(link);
+                            })
+                          }
+                        />
+                      )}
+                      {!!page.kills?.length && (
+                        <div className="ec-kills">
+                          <button
+                            disabled={!previous}
+                            onClick={() =>
+                              previous && accept(ticks[previous.index])
+                            }
+                          >
+                            Previous elimination
+                          </button>
+                          <Picker
+                            aria-label="Kill moment"
+                            value={anchor?.eventId ?? ""}
+                            choose={(picked, position) => {
+                              const k = page.kills?.find(
+                                (v) => v.eventId === picked,
+                              );
+                              if (k) accept(ticks[k.index]);
+                              else {
+                                pick(undefined);
+                                highlight(undefined);
+                                show(false);
+                              }
+                            }}
+                          >
+                            <option value="">Choose an elimination</option>
+                            {page.kills.map((k) => (
+                              <option key={k.eventId} value={k.eventId}>
+                                {describe(ticks[k.index], people)}
+                              </option>
+                            ))}
+                          </Picker>
+                          <button
+                            disabled={!next}
+                            onClick={() => next && accept(ticks[next.index])}
+                          >
+                            Next elimination
+                          </button>
+                          {anchor && (
+                            <button onClick={() => open(ticks[anchor.index])}>
+                              Inspect death
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </section>
+              )}
             </>
           )}
         </div>
       </div>
-      {!video && anchor && evidence.data?.converted && (
-        <section className="ec-finding">
-          <div className="ec-line">
-            <h3>Key Tactical Findings</h3>
-            <a href="#analysis/findings">View all</a>
-          </div>
-          <button onClick={() => jump(evidence.data!.converted!.index)}>
-            Recorded trade ·{" "}
-            {people.find((p) => p.id === evidence.data!.converted!.actor)
-              ?.name ?? "Unknown player"}{" "}
-            responded after {evidence.data.converted.offsetMs} ms
-          </button>
-        </section>
-      )}
+      {!video && <FindingList />}
       {!video && mode === "Replay" && (
         <ReplaySwing
           device={scopeId === "device"}
@@ -813,25 +1039,6 @@ export function Workspace(props: Props) {
           <button className="primary" onClick={() => accept(preview)}>
             Show in replay
           </button>{" "}
-          {!playing &&
-            !c.busy &&
-            rehearse &&
-            !preview.paused &&
-            preview.order !== "Conflicting" && (
-              <button
-                onClick={() =>
-                  rehearse({
-                    sid: filters.matchId,
-                    mapId,
-                    round,
-                    index: preview.index,
-                    eventId: preview.eventId,
-                  })
-                }
-              >
-                What-If timing
-              </button>
-            )}
           {preview.role === "Elimination" ? (
             <Facts
               evidence={

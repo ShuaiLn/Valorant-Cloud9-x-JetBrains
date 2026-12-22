@@ -1,14 +1,18 @@
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { SignIn } from "../authentication/SignIn";
 import { useIdentity } from "../state/session";
 import { reduced } from "../design-system/motion";
 import "./shell.css";
-import { Brand, Appearance } from "../design-system/appearance";
+import { Brand, Appearance, usePalette } from "../design-system/appearance";
 
 const Participant = lazy(() => import("./Participant"));
 const Management = lazy(() => import("../administration/Management"));
 
 export function Entry() {
+  usePalette();
+  const [reduce, setReduce] = useState(
+    () => document.documentElement.dataset.reduce === "true",
+  );
   const auth = useIdentity(),
     origin = useRef<DOMRect | null>(null);
   const { user } = auth;
@@ -53,17 +57,27 @@ export function Entry() {
   );
   const account = (
     <>
+      <small>
+        Session ends by {new Date(user.expires * 1000).toLocaleString("en-US")}{" "}
+        · {user.idle / 60} min idle limit
+      </small>
       <Appearance />
       <label>
         <input
           type="checkbox"
-          defaultChecked={document.documentElement.dataset.reduce === "true"}
+          checked={reduce}
           onChange={(e) => {
+            setReduce(e.target.checked);
             document.documentElement.dataset.reduce = String(e.target.checked);
           }}
         />{" "}
         Reduce motion
       </label>
+    </>
+  );
+  const logout = (
+    <>
+      {auth.message && <p role="alert">{auth.message}</p>}
       <button className="exit" onClick={auth.logout}>
         Sign out
       </button>
@@ -74,9 +88,22 @@ export function Entry() {
       {auth.message && <p role="alert">{auth.message}</p>}
       <Suspense fallback={<p role="status">Opening EchoCore…</p>}>
         {user.role === "administrator" ? (
-          <Management header={header} account={account} />
+          <Management
+            header={header}
+            account={
+              <div className="ec-preferences">
+                {account}
+                {logout}
+              </div>
+            }
+          />
         ) : (
-          <Participant user={user} header={header} account={account} />
+          <Participant
+            logout={logout}
+            user={user}
+            header={header}
+            account={account}
+          />
         )}
       </Suspense>
     </main>

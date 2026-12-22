@@ -1,3 +1,8 @@
+import { purge } from "../briefing/draft";
+import { Context } from "../findings/List";
+import { useContext } from "react";
+import { Editor } from "../briefing/Editor";
+import { Review } from "../briefing/Review";
 import { Picker } from "../design-system/Picker";
 import { interpretation, sources } from "../design-system/content";
 import { useEffect, useRef, useState } from "react";
@@ -36,6 +41,7 @@ type Version = {
   synthetic?: boolean;
 };
 type Report = Version & {
+  expires: string;
   teams: string[];
   brief: string[];
   module: string;
@@ -51,7 +57,7 @@ type Report = Version & {
   gaps: string[];
   revision: number;
 };
-type Work = { job: string; id?: string; expires?: string; cached?: boolean };
+
 const error = (e: unknown) =>
   ({
     "403": "Permission unavailable. No copy or interpretation was issued.",
@@ -140,7 +146,7 @@ function Finding({ s, r, open }: { s: Section; r: Report; open?: () => void }) {
                   const split = s.breakdown?.[key];
                   return (
                     <p key={key}>
-                      {m.date} · {m.teams.join(" vs ")} · {m.series} ·{" "}
+                      {m.date} · {m.teams.join(" vs ")}
                       {split && (
                         <strong>
                           {" "}
@@ -208,7 +214,7 @@ function ScenarioBrief({ jobs }: { jobs: Job[] }) {
         </article>
       )}
       <p>
-        <a href="#analysis/lab">Open What-If Lab</a>
+        <a href="#analysis/replay">Select a paused replay for What-If</a>
       </p>
     </details>
   );
@@ -226,6 +232,7 @@ export function Reports({
   jobs: Job[];
   device: boolean;
 }) {
+  const { draft, edit } = useContext(Context)!;
   const [versions, list] = useState<Version[]>([]),
     [recent, remember] = useState<{ scope: string; created: string }[]>([]),
     [report, save] = useState<Report>(),
@@ -235,14 +242,36 @@ export function Reports({
     [busy, wait] = useState(false),
     [message, tell] = useState(""),
     [brief, toggle] = useState(false),
-    [paper, size] = useState("A4"),
-    [include, mark] = useState<string[]>([]),
-    [work, track] = useState<Work>(),
-    [practice, attach] = useState(false),
+    [practice, attach] = useState(true),
     [synthetic, exercise] = useState(false),
     [map, filter] = useState("");
-  const allowed = scope?.request.teams.every((t) => t.startsWith("vct:"));
-  const path = "/reports/" + report?.id;
+  const allowed =
+    !device && scope?.request.teams.every((t) => t.startsWith("vct:"));
+
+  const stop = draft.items.reduce(
+    (until, x) => Math.min(until, x.report?.expires ?? Infinity),
+    report ? Date.parse(report.expires) : Infinity,
+  );
+  useEffect(() => {
+    if (!Number.isFinite(stop)) return;
+    const check = () => {
+      const now = Date.now();
+      if (now < stop) return;
+      edit((d) => purge(d, now));
+      if (report && Date.parse(report.expires) <= now) {
+        save(undefined);
+        tell("The saved report has expired.");
+      }
+    };
+    const timer = setTimeout(check, Math.max(0, stop - Date.now() + 5));
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("pageshow", check);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", check);
+      window.removeEventListener("pageshow", check);
+    };
+  }, [stop, report, edit]);
   const refresh = () => {
     if (scope && allowed)
       void get<Version[]>("/reports?scopeId=" + scope.id)
@@ -256,11 +285,11 @@ export function Reports({
         .then(remember)
         .catch((e) => tell(error(e)));
   }, [scope?.id, device]);
-  const job = jobs.find((j) => j.id === work?.job);
+
   async function load(id?: string) {
     wait(true);
     tell("");
-    track(undefined);
+
     try {
       const r = await get<Report>(
         "/reports/" + (id ?? "assemble"),
@@ -276,67 +305,26 @@ export function Reports({
               synthetic,
             },
       );
-      if (r.scopeId !== scope?.id) throw Error();
+      if (r.scopeId !== scope?.id || !(Date.parse(r.expires) > Date.now()))
+        throw Error("410");
       exercise(r.module === "Synthetic");
       choose(r.kind);
       rank(r.focus);
       if (r.module !== "Synthetic") pick(r.module);
       attach(r.sections.some((s) => s.category === "Preparation"));
       save(r);
-      mark(r.printable);
+
       toggle(false);
       filter("");
       refresh();
+      return r;
     } catch (e) {
+      if (id && e instanceof Error && ["403", "404", "410"].includes(e.message))
+        edit((d) => ({
+          ...d,
+          items: d.items.filter((x) => x.report?.version !== id),
+        }));
       save(undefined);
-      tell(error(e));
-    } finally {
-      wait(false);
-    }
-  }
-  useEffect(() => {
-    if (!work || !report) return;
-    if (!work.id && (work.cached || job?.state === "COMPLETED"))
-      void load(report.id);
-    if (job && ["FAILED", "CANCELLED"].includes(job.state)) {
-      tell(
-        "Work stopped. Check rights and capacity. Eligible HTML remains available.",
-      );
-      track(undefined);
-    }
-  }, [job?.state, work?.job]);
-  async function submit(pdf: boolean) {
-    if (!report) return;
-    const event = report.sections.find((s) => s.event)?.event;
-    if (!pdf && report.kind === "death" && !event) return;
-    wait(true);
-    tell("");
-    try {
-      track(
-        await get<Work>(
-          pdf
-            ? path + "/exports"
-            : event
-              ? "/deaths/" + encodeURIComponent(event) + "/explain"
-              : "/reports/generate",
-          undefined,
-          pdf
-            ? {
-                versionId: report.id,
-                paper,
-                format: "PDF",
-                locale: "en",
-                sectionIds: include,
-              }
-            : {
-                versionId: report.id,
-                confirm: true,
-                revision: report.revision,
-              },
-        ),
-      );
-      void changed();
-    } catch (e) {
       tell(error(e));
     } finally {
       wait(false);
@@ -348,323 +336,325 @@ export function Reports({
         : report.sections
       ).filter((s) => !map || s.map === map)
     : [];
-  const pending = busy || (!!work && job?.state !== "COMPLETED");
+  const pending = busy;
+  const approved =
+    report?.sections
+      .filter(
+        (s) =>
+          s.category === "Preparation" &&
+          report.printable.includes(s.id) &&
+          /^guide-[012]$/.test(s.id),
+      )
+      .sort(
+        (a, b) =>
+          Number(b.side === report.focus) - Number(a.side === report.focus),
+      ) ?? [];
   return (
-    <section aria-label="Scouting reports" className="ec-briefing">
-      <small className="eyebrow">Scouting / Match preparation</small>
-      <h2>Saved reports</h2>
-      <ScenarioBrief jobs={jobs} />
-      <PracticePanel brief />
-      {!scope && !device && recent.length > 0 && (
-        <details open>
-          <summary>Restore a saved sample</summary>
-          <p>
-            Restore the original Team Explorer selection, then choose a saved
-            report.
-          </p>
-          {recent.map((x) => (
+    <Editor
+      renderReport={(entry) => {
+        const ref = entry.report!;
+        const selected =
+          report?.id === ref.version
+            ? report.sections.find((x) => x.id === ref.section)
+            : undefined;
+        return (
+          <>
+            {selected && (
+              <>
+                <small>
+                  Selected evidence · {selected.map} · {selected.period}
+                </small>
+                <p>
+                  {selected.subject} · {selected.metric} · {selected.value}
+                </p>
+                <p>{selected.limitation}</p>
+              </>
+            )}
             <button
-              key={x.scope}
               disabled={busy}
               onClick={async () => {
-                wait(true);
-                try {
-                  restore(await get<Scope>("/scopes/" + x.scope));
-                } catch (e) {
-                  tell(error(e));
-                  wait(false);
+                const current = selected ? report : await load(ref.version);
+                const index = current?.sections.findIndex(
+                  (x) => x.id === ref.section,
+                );
+                const library = document.getElementById("report-library");
+                library?.closest("details")?.setAttribute("open", "");
+                if (index == null || index < 0) {
+                  library?.focus();
+                  return;
                 }
+                filter("");
+                toggle(false);
+                requestAnimationFrame(() =>
+                  document.getElementById("finding-" + index)?.focus(),
+                );
               }}
             >
-              Restore sample · {x.created.slice(0, 16)}
+              {selected ? "Open report evidence" : "Reopen saved evidence"}
             </button>
-          ))}
-        </details>
-      )}
-      {!scope && message && <p role="status">{message}</p>}
-      {device && (
-        <p>
-          Private history stays on this device. Use the scouting notebook below
-          for player, equipment, utility and opponent analysis. AI and export
-          are unavailable for that evidence.
-        </p>
-      )}
-      {!allowed || !scope ? (
-        <p>
-          {device
-            ? "The server report is separate."
-            : "Choose a VCT Reference sample for a saved report or open permitted device history."}{" "}
-          <a href="#selection">Team Explorer</a>
-        </p>
-      ) : (
-        <>
+          </>
+        );
+      }}
+      footer={
+        !device && report && !report.synthetic && approved.length ? (
+          <Review
+            key={report.id}
+            versionId={report.id}
+            sections={approved}
+            jobs={jobs}
+            changed={changed}
+          />
+        ) : (
           <p>
-            {synthetic
-              ? "The exercise uses only fictional teams and events. It replaces all selected match data."
-              : "Assemble a report from the selected sample."}{" "}
-            No AI request is made.
+            {allowed && !device
+              ? "Include a practice guide when assembling a report to enable print review."
+              : "Screen only. No authorized printable sections in this selection."}
           </p>
-          <label>
-            <input
-              type="checkbox"
-              checked={synthetic}
-              onChange={(e) => {
-                exercise(e.target.checked);
-                if (kind === "death") choose("scouting");
-                save(undefined);
-                track(undefined);
-              }}
-              disabled={pending}
-            />{" "}
-            Use a synthetic exercise
-          </label>
-          <div className="fields">
-            <label>
-              Report type
-              <Picker
-                value={kind}
-                choose={(picked, position) => choose(picked)}
+        )
+      }
+    >
+      <details className="ec-briefing">
+        <summary id="report-library">Scouting reports</summary>
+        {!scope && !device && recent.length > 0 && (
+          <details open>
+            <summary>Restore a saved sample</summary>
+            <p>
+              Restore the original Team Explorer selection, then choose a saved
+              report.
+            </p>
+            {recent.map((x) => (
+              <button
+                key={x.scope}
+                disabled={busy}
+                onClick={async () => {
+                  wait(true);
+                  try {
+                    restore(await get<Scope>("/scopes/" + x.scope));
+                  } catch (e) {
+                    tell(error(e));
+                  } finally {
+                    wait(false);
+                  }
+                }}
               >
-                <option value="scouting">Team scouting</option>
-                <option value="counter">Counter-strategy</option>
-                <option value="mistakes">Review losses</option>
-                <option value="player">Player evidence</option>
-                {synthetic && <option value="death">Death explanation</option>}
-              </Picker>
-            </label>
-            <label>
-              Sample
-              <Picker
-                disabled={synthetic}
-                value={synthetic ? "Synthetic" : module}
-                choose={(picked, position) => pick(picked)}
-              >
-                {synthetic && <option>Synthetic</option>}
-                {scope.request.modules.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </Picker>
-            </label>
-            <label>
-              Coaching focus
-              <Picker value={focus} choose={(picked, position) => rank(picked)}>
-                {["General", "Attack", "Defense"].map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </Picker>
-            </label>
-          </div>
-          <div className="record">
+                Restore sample · {x.created.slice(0, 16)}
+              </button>
+            ))}
+          </details>
+        )}
+        {!scope && message && <p role="status">{message}</p>}
+        {device || !allowed || !scope ? (
+          <p>
+            Choose a VCT Reference sample in <a href="#selection">Selection</a>{" "}
+            for saved reports and printable practice guides.
+          </p>
+        ) : (
+          <>
+            <p>
+              {synthetic
+                ? "The exercise uses only fictional teams and events. It replaces all selected match data."
+                : "Assemble a report from the selected sample."}{" "}
+              No AI request is made.
+            </p>
             <label>
               <input
                 type="checkbox"
-                checked={practice}
-                onChange={(e) => attach(e.target.checked)}
-              />{" "}
-              Include printable practice guide (no match data)
-            </label>
-            <button disabled={pending} onClick={() => load()}>
-              Assemble report
-            </button>
-          </div>
-          {versions.length > 0 && (
-            <label>
-              Saved reports
-              <Picker
-                disabled={pending}
-                value={report?.id ?? ""}
-                choose={(picked, position) => {
-                  if (picked) void load(picked);
+                checked={synthetic}
+                onChange={(e) => {
+                  exercise(e.target.checked);
+                  if (kind === "death") choose("scouting");
+                  save(undefined);
                 }}
-              >
-                <option value="">Choose a version</option>
-                {versions.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.synthetic ? "Synthetic · " : ""}
-                    {v.kind} · {v.focus} · {v.created.slice(0, 16)} · version{" "}
-                    {versions.indexOf(v) + 1}
-                  </option>
-                ))}
-              </Picker>
+                disabled={pending}
+              />{" "}
+              Use a synthetic exercise
             </label>
-          )}
-          <p role="status">
-            {busy
-              ? "Working…"
-              : message || job?.label || (work ? "Waiting for worker" : "")}
-          </p>
-          {report && (
-            <div key={report.id}>
-              <h3>
-                {report.teams.join(" vs ")} · {report.kind}
-              </h3>
-              <p>
-                {report.cached ? "Cached" : "Saved"} · {report.module} ·{" "}
-                {report.focus} first ·{report.created.slice(0, 10)}
-              </p>
-              <div className="record">
-                <button aria-pressed={!brief} onClick={() => toggle(false)}>
-                  Full report
-                </button>
-                <button
-                  aria-pressed={brief}
-                  onClick={() => {
-                    toggle(true);
-                    if (map === "Practice") filter("");
+            <div className="fields">
+              <label>
+                Report type
+                <Picker
+                  value={kind}
+                  choose={(picked, position) => choose(picked)}
+                >
+                  <option value="scouting">Team scouting</option>
+                  <option value="counter">Counter-strategy</option>
+                  <option value="mistakes">Review losses</option>
+                  <option value="player">Player evidence</option>
+                  {synthetic && (
+                    <option value="death">Death explanation</option>
+                  )}
+                </Picker>
+              </label>
+              <label>
+                Sample
+                <Picker
+                  disabled={synthetic}
+                  value={synthetic ? "Synthetic" : module}
+                  choose={(picked, position) => pick(picked)}
+                >
+                  {synthetic && <option>Synthetic</option>}
+                  {scope.request.modules.map((m) => (
+                    <option key={m}>{m}</option>
+                  ))}
+                </Picker>
+              </label>
+              <label>
+                Coaching focus
+                <Picker
+                  value={focus}
+                  choose={(picked, position) => rank(picked)}
+                >
+                  {["General", "Attack", "Defense"].map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </Picker>
+              </label>
+            </div>
+            <div className="record">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={practice}
+                  onChange={(e) => attach(e.target.checked)}
+                />{" "}
+                Include printable practice guide (no match data)
+              </label>
+              <button disabled={pending} onClick={() => load()}>
+                Assemble report
+              </button>
+            </div>
+            {versions.length > 0 && (
+              <label>
+                Saved reports
+                <Picker
+                  disabled={pending}
+                  value={report?.id ?? ""}
+                  choose={(picked, position) => {
+                    if (picked) void load(picked);
                   }}
                 >
-                  Coach Briefing Mode
-                </button>
-                <label>
-                  Map
-                  <Picker
-                    value={map}
-                    choose={(picked, position) => filter(picked)}
+                  <option value="">Open saved report</option>
+                  {versions.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.synthetic ? "Synthetic · " : ""}
+                      {v.kind} · {v.focus} · {v.created.slice(0, 16)}
+                    </option>
+                  ))}
+                </Picker>
+              </label>
+            )}
+            <p role="status">{busy ? "Working…" : message}</p>
+            {report && (
+              <div key={report.id}>
+                <h3>
+                  {report.teams.join(" vs ")} · {report.kind}
+                </h3>
+                <p>
+                  {report.cached ? "Cached" : "Saved"} · {report.module} ·{" "}
+                  {report.focus} first ·{report.created.slice(0, 10)}
+                </p>
+                <div className="record">
+                  <button aria-pressed={!brief} onClick={() => toggle(false)}>
+                    Full report
+                  </button>
+                  <button
+                    aria-pressed={brief}
+                    onClick={() => {
+                      toggle(true);
+                      if (map === "Practice") filter("");
+                    }}
                   >
-                    <option value="">All maps</option>
-                    {[...new Set(report.sections.map((s) => s.map))].map(
-                      (x) => (
-                        <option key={x}>{x}</option>
-                      ),
-                    )}
-                  </Picker>
-                </label>
-              </div>
-              {brief && (
-                <p>
-                  Up to three priorities per map. Ordered by focus, supporting
-                  series and comparable effect. At least two supporting series
-                  required.
-                </p>
-              )}
-              {!items.length && <p>Insufficient evidence for this view.</p>}
-              {report.gaps.map((g) => (
-                <p key={g}>{g}</p>
-              ))}
-              <div className="record">
-                <button
-                  disabled={pending || !!report.reason}
-                  onClick={() => submit(false)}
-                >
-                  {report.kind === "death"
-                    ? "Generate AI death explanation"
-                    : report.kind === "counter"
-                      ? "Generate AI counter-strategy"
-                      : "Generate AI interpretation"}
-                </button>
-                <span>
-                  {report.reason ||
-                    "Explicit request uses the administrator’s budget."}
-                </span>
-              </div>
-              <details>
-                <summary>Print and PDF · {include.length} selected</summary>
-                <p>
-                  {report.sections.length - report.printable.length} sections
-                  excluded by permission. Match display does not grant
-                  redistribution. Previously saved copies cannot be recalled.
-                </p>
-                {report.printable.length ? (
-                  <>
-                    {report.sections
-                      .filter((s) => report.printable.includes(s.id))
-                      .map((s) => (
-                        <label key={s.id}>
-                          <input
-                            type="checkbox"
-                            checked={include.includes(s.id)}
-                            onChange={(e) =>
-                              mark(
-                                e.target.checked
-                                  ? [...include, s.id]
-                                  : include.filter((id) => id !== s.id),
-                              )
-                            }
-                          />
-                          {s.map} · {s.side} · {s.subject}
-                        </label>
-                      ))}
-                    <div className="record">
-                      <label>
-                        Paper
-                        <Picker
-                          value={paper}
-                          choose={(picked, position) => size(picked)}
-                        >
-                          <option>A4</option>
-                          <option>Letter</option>
-                        </Picker>
-                      </label>
-                      {include.length > 0 && (
-                        <a
-                          target="_blank"
-                          rel="noreferrer"
-                          href={
-                            "/api/v1" +
-                            path +
-                            "/print?version=" +
-                            report.id +
-                            "&paper=" +
-                            paper +
-                            "&sections=" +
-                            include.join(".")
-                          }
-                        >
-                          Open authorized print view
-                        </a>
+                    Focus priorities
+                  </button>
+                  <label>
+                    Map
+                    <Picker
+                      value={map}
+                      choose={(picked, position) => filter(picked)}
+                    >
+                      <option value="">All maps</option>
+                      {[...new Set(report.sections.map((s) => s.map))].map(
+                        (x) => (
+                          <option key={x}>{x}</option>
+                        ),
                       )}
-                      <button
-                        disabled={pending || !include.length}
-                        onClick={() => submit(true)}
-                      >
-                        Prepare PDF
-                      </button>
-                      {work?.id && job?.state === "COMPLETED" && (
-                        <a
-                          href={"/api/v1/exports/" + work.id}
-                          download="EchoCore-coach.pdf"
-                          onClick={() =>
-                            setTimeout(() => track(undefined), 250)
-                          }
-                        >
-                          Download once · expires {work.expires?.slice(11, 19)}{" "}
-                          UTC
-                        </a>
-                      )}
-                    </div>
-                  </>
-                ) : (
+                    </Picker>
+                  </label>
+                </div>
+                {brief && (
                   <p>
-                    No eligible sections. A separate practice guide can be
-                    included during assembly.
+                    Up to three priorities per map. Ordered by focus, supporting
+                    series and comparable effect. At least two supporting series
+                    required.
                   </p>
                 )}
-              </details>
-              {items.map((s) => (
-                <Finding
-                  s={s}
-                  key={s.id}
-                  r={report}
-                  open={
-                    brief
-                      ? () => {
-                          toggle(false);
-                          requestAnimationFrame(() =>
-                            document
-                              .getElementById(
-                                "finding-" + report.sections.indexOf(s),
-                              )
-                              ?.focus(),
+                {!items.length && <p>Insufficient evidence for this view.</p>}
+                {report.gaps.map((g) => (
+                  <p key={g}>{g}</p>
+                ))}
+                {items.map((s) => (
+                  <div key={s.id}>
+                    <Finding
+                      s={s}
+                      r={report}
+                      open={
+                        brief
+                          ? () => {
+                              toggle(false);
+                              requestAnimationFrame(() =>
+                                document
+                                  .getElementById(
+                                    "finding-" + report.sections.indexOf(s),
+                                  )
+                                  ?.focus(),
+                              );
+                            }
+                          : undefined
+                      }
+                    />
+                    {s.category === "Observed" && (
+                      <button
+                        disabled={draft.items.some(
+                          (x) =>
+                            x.report?.version === report.id &&
+                            x.report.section === s.id,
+                        )}
+                        onClick={() => {
+                          const id = JSON.stringify([report.id, s.id]);
+                          edit((d) =>
+                            d.items.some((x) => x.id === id)
+                              ? d
+                              : {
+                                  ...d,
+                                  dirty: true,
+                                  items: [
+                                    ...d.items,
+                                    {
+                                      id,
+                                      manual: true,
+                                      report: {
+                                        version: report.id,
+                                        expires: Date.parse(report.expires),
+                                        section: s.id,
+                                      },
+                                    },
+                                  ],
+                                },
                           );
-                        }
-                      : undefined
-                  }
-                />
-              ))}
-            </div>
-          )}
-        </>
-      )}
-    </section>
+                        }}
+                      >
+                        Include evidence in briefing
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </details>
+      <ScenarioBrief jobs={jobs} />
+      <PracticePanel brief />
+    </Editor>
   );
 }

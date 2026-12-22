@@ -1,0 +1,74 @@
+.ec .ec-findings {
+  border-top: 1px solid var(--ec-rule);
+  padding-block: clamp(16px, 2vw, 28px);
+  min-width: 0;
+}
+.ec .ec-findings header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.ec .ec-findings h3 {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.3;
+}
+.ec .ec-findings header button {
+  white-space: nowrap;
+  color: var(--ec-selected);
+}
+.ec .ec-score-label {
+  text-align: right;
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+  padding: 0 12px 6px;
+}
+.ec .ec-findings button.ec-finding-link[role="link"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  min-height: 48px;
+  align-items: baseline;
+  gap: clamp(14px, 4vw, 64px);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ec-rule);
+  border-radius: 0;
+  color: var(--ec-ink);
+  box-shadow: none;
+  text-align: left;
+  padding: 14px 12px;
+  font-size: var(--ec-body);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  transition: background-color var(--ec-expand) var(--ec-ease);
+}
+.ec .ec-finding-link span {
+  overflow-wrap: anywhere;
+}
+.ec .ec-findings button.ec-finding-link[aria-busy="true"] {
+  cursor: progress;
+  box-shadow: inset 4px 0 var(--ec-selected);
+}
+.ec .ec-finding-link strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.ec
+  .ec-findings
+  button.ec-finding-link[role="link"]:is(:hover, :focus-visible) {
+  color: var(--ec-ink);
+  background: var(--ec-raised);
+}
+.ec .ec-findings button.ec-finding-link:focus-visible {
+  outline: 2px solid var(--ec-selected);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec .ec-findings button.ec-finding-link {
+    transition: none;
+  }
+}

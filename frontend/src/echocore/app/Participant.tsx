@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   type ReactNode,
 } from "react";
+import { get } from "../../api";
 import { Bell, Menu, Settings } from "lucide-react";
 import { ReplayMemory } from "../state/replay";
 import { Activity } from "../services/Notifications";
@@ -36,14 +37,71 @@ const Reports = lazy(() =>
 );
 const Views = lazy(() => import("../workspace/Views"));
 
+import { FindingProvider } from "../findings/List";
+function Usage() {
+  const [data, set] = useState<{
+      requests: number;
+      pending: number;
+      held: number;
+      spent: number;
+    }>(),
+    [failed, fail] = useState(false),
+    [version, retry] = useState(0);
+  useLayoutEffect(() => {
+    const ac = new AbortController();
+    fail(false);
+    get<NonNullable<typeof data>>("/settings/usage", ac.signal)
+      .then(set)
+      .catch(() => {
+        if (!ac.signal.aborted) fail(true);
+      });
+    return () => ac.abort();
+  }, [version]);
+  return (
+    <section className="ec-section">
+      <h2>Usage for this access code</h2>
+      <p>Today in UTC, including outstanding reservations from earlier days.</p>
+      {failed ? (
+        <button onClick={() => retry((n) => n + 1)}>
+          Usage unavailable · Retry
+        </button>
+      ) : data ? (
+        <dl className="ec-budget">
+          {Object.entries({
+            Requests: data.requests,
+            Outstanding: data.pending,
+            Reserved: "$" + (data.held / 1e9).toFixed(9),
+            Spent: "$" + (data.spent / 1e9).toFixed(9),
+          }).map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p role="status">Checking usage…</p>
+      )}
+      <h2>Coach Briefing</h2>
+      <p>
+        Review eligible saved interpretations alongside their evidence, or
+        assemble a briefing from measured findings. Paid generation is disabled.
+        Private history stays on this device.
+      </p>
+      <a href="#briefing">Open Coach Briefing</a>
+    </section>
+  );
+}
 export default function Participant({
   user,
   header,
   account,
+  logout,
 }: {
   user: Session;
   header: ReactNode;
   account: ReactNode;
+  logout: ReactNode;
 }) {
   const nav = useNavigation(),
     { path, area, title } = nav;
@@ -121,6 +179,18 @@ export default function Participant({
       {text ?? destinations[value][1]}
     </a>
   );
+  const settingsLinks = (
+    <nav className="ec-settings-links" aria-label="Settings sections">
+      {paths
+        .filter(
+          (p) =>
+            destinations[p][0] === "Settings" &&
+            p !== "settings" &&
+            (p !== "settings/history" || rows.length > 0),
+        )
+        .map((p) => link(p))}
+    </nav>
+  );
   const outline = (
     <nav className="ec-tree" aria-label="Workspaces">
       {order
@@ -170,193 +240,258 @@ export default function Participant({
     count > 0 && (area === "Analysis" || area === "Coach Briefing");
   return (
     <ReplayMemory identity={identity} shared={d.evidence.memory}>
-      <PracticeProvider local={user.local && user.purpose === "project"}>
-        <div className="ec-corner">
-          {header}
-          <div ref={dock}>
-            <button
-              data-glass="control"
-              className="outline-open"
-              aria-label="Workspace outline"
-              aria-expanded={panel === "outline"}
-              ref={menu}
-              onClick={() => show(panel === "outline" ? undefined : "outline")}
-            >
-              <Menu />
-            </button>
-            {panel === "outline" && (
-              <div className="ec-dock" data-glass="control">
-                {outline}
-              </div>
-            )}
-          </div>
-        </div>
-        {scoreboard && <MatchContext selection={selection} locked={locked} />}
-        <div className="ec-tools">
-          <button
-            data-glass="control"
-            id="history-button"
-            aria-label={"Notifications · " + feed.unread + " unread"}
-            aria-haspopup="dialog"
-            onClick={feed.open}
-          >
-            <Bell />
-            {feed.unread > 0 && feed.unread}
-          </button>
-          <button
-            data-glass="control"
-            aria-label="Settings"
-            aria-expanded={panel === "settings"}
-            onClick={() => show("settings")}
-          >
-            <Settings />
-          </button>
-        </div>
-        <div className="surface" data-score={scoreboard}>
-          <header className="page-title" key={path}>
-            <h1
-              ref={nav.heading}
-              tabIndex={-1}
-              className={
-                area === "Analysis" && scoreboard ? "sr-only" : undefined
-              }
-            >
-              {title}
-            </h1>
-            {area === "Analysis" && count > 1 && !locked && (
+      <FindingProvider
+        d={d}
+        identity={identity}
+        focus={selection.focus}
+        guard={selection.draftGuard}
+        enabled={scoreboard}
+        project={
+          user.local &&
+          user.purpose === "project" &&
+          !d.query &&
+          selected.some((m) => m.source === "GRID Starter")
+            ? selection
+            : undefined
+        }
+      >
+        <PracticeProvider local={user.local && user.purpose === "project"}>
+          <div className="ec-corner">
+            {header}
+            <div ref={dock}>
               <button
-                className="ec-scope"
+                data-glass="control"
+                className="outline-open"
+                aria-label="Workspace outline"
+                aria-expanded={panel === "outline"}
+                ref={menu}
                 onClick={() =>
-                  selection.edit(
-                    selection.activeMatch?.team ??
-                      scope?.request.teams[0] ??
-                      d.query?.teams[0],
-                  )
+                  show(panel === "outline" ? undefined : "outline")
                 }
               >
-                Selection · {count} series
+                <Menu />
+              </button>
+              {panel === "outline" && (
+                <div className="ec-dock" data-glass="control">
+                  {outline}
+                </div>
+              )}
+            </div>
+          </div>
+          {scoreboard && <MatchContext selection={selection} locked={locked} />}
+          <div className="ec-tools">
+            <button
+              data-glass="control"
+              id="history-button"
+              aria-label={"Notifications · " + feed.unread + " unread"}
+              aria-haspopup="dialog"
+              onClick={feed.open}
+            >
+              <Bell />
+              {feed.unread > 0 && feed.unread}
+            </button>
+            <button
+              data-glass="control"
+              data-edit-settings=""
+              aria-label="Settings"
+              aria-expanded={panel === "settings"}
+              onClick={() => show("settings")}
+            >
+              <Settings />
+            </button>
+          </div>
+          <div className="surface" data-score={scoreboard}>
+            <header className="page-title" key={path}>
+              <h1
+                ref={nav.heading}
+                tabIndex={-1}
+                className={
+                  route === "reports" || (area === "Analysis" && scoreboard)
+                    ? "sr-only"
+                    : undefined
+                }
+              >
+                {title}
+              </h1>
+              {area === "Analysis" && count > 1 && !locked && (
+                <button
+                  className="ec-scope"
+                  onClick={() =>
+                    selection.edit(
+                      selection.activeMatch?.team ??
+                        scope?.request.teams[0] ??
+                        d.query?.teams[0],
+                    )
+                  }
+                >
+                  Selection · {count} series
+                </button>
+              )}
+            </header>
+
+            {locked && (
+              <button
+                id="exit-what-if"
+                onClick={() => {
+                  nav.locked.current = false;
+                  d.exitRehearsal();
+                  location.hash = "analysis/replay";
+                }}
+              >
+                Exit What-If and return to replay
               </button>
             )}
-          </header>
-
-          {locked && (
-            <button
-              id="exit-what-if"
-              onClick={() => {
-                nav.locked.current = false;
-                d.exitRehearsal();
-                location.hash = "analysis/replay";
-              }}
-            >
-              Exit What-If and return to replay
-            </button>
-          )}
-          {d.evidence.bar}
-          <SelectionWorkspace selection={selection} path={path} />
-          {route === "data" && <AssetReport />}
-          {route === "data" && <DeviceAccess d={d} />}
-          {route === "settings" && (
-            <>
-              {account}
-              <p>Only your appearance preference is saved on this device.</p>
-              <nav className="quick">
-                {link("data")}
-                {link("analysis")}
-                {link("settings/legal")}
-              </nav>
-            </>
-          )}
-          {route === "settings/legal" && (
-            <div className="terms">
-              <DeviceTerms />
-              {link("data", "Manage consent and storage")}
-            </div>
-          )}
-          {route === "settings/reports" && (
-            <section>
-              <p>
-                Open eligible reports or assemble a briefing from the current
-                selection. Paid generation is disabled.
-              </p>
-              {link("reports", "Open Coach Briefing")}
-            </section>
-          )}
-          {route === "settings/history" &&
-            (rows.length ? (
-              <History rows={rows} />
-            ) : (
-              <p>
-                No eligible records. {link("settings", "Return to Settings")}
-              </p>
-            ))}
-          {route !== "explorer" &&
-            route !== "reports" &&
-            (route !== "analysis" || !!d.query) &&
-            !route.startsWith("settings") && (
-              <div
-                inert={d.busy === "switch" || d.busy === "prepare"}
-                aria-busy={d.busy === "switch"}
-              >
-                <Suspense fallback={<p role="status">Opening {title}…</p>}>
-                  <Views
-                    route={route}
-                    local={user.local && user.purpose === "project"}
-                    selection={selection}
-                    feed={feed}
-                    bookmarks={bookmarks}
-                    onSave={(id, items) =>
-                      save((old) => ({ ...old, [id]: items }))
-                    }
+            {d.evidence.bar}
+            <SelectionWorkspace selection={selection} path={path} />
+            {route === "analysis" && (
+              <section className="ec-section">
+                <h2>On this device</h2>
+                <p>
+                  {d.state} · {d.ids.length} selected series
+                </p>
+                {d.busy && (
+                  <button onClick={d.cancel}>Cancel processing</button>
+                )}{" "}
+                {link("data", "Manage device access")}
+              </section>
+            )}
+            {route === "data" && (
+              <>
+                <h2>On this device</h2>
+                <p>
+                  Private replay · One encrypted series for up to 24 hours,
+                  subject to earlier withdrawal or expiry. Reviewing or deleting
+                  local data does not change server jobs.
+                </p>
+              </>
+            )}
+            {route === "data" && (
+              <>
+                <DeviceAccess d={d} />
+                <AssetReport />
+              </>
+            )}
+            {route === "settings" && (
+              <>
+                {account}
+                <p>Only your appearance preference is saved on this device.</p>
+                {settingsLinks}
+                {logout}
+              </>
+            )}
+            {route === "settings/legal" && (
+              <div className="terms">
+                <DeviceTerms />
+                {link("data", "Manage consent and storage")}
+              </div>
+            )}
+            {route === "settings/reports" && <Usage />}
+            {route === "settings/history" &&
+              (rows.length ? (
+                <History rows={rows} />
+              ) : (
+                <p>
+                  No eligible records. {link("settings", "Return to Settings")}
+                </p>
+              ))}
+            {route !== "explorer" &&
+              route !== "reports" &&
+              (route !== "analysis" || !!d.query) &&
+              !route.startsWith("settings") && (
+                <div
+                  inert={d.busy === "switch" || d.busy === "prepare"}
+                  aria-busy={d.busy === "switch"}
+                >
+                  <Suspense fallback={<p role="status">Opening {title}…</p>}>
+                    <Views
+                      route={route}
+                      local={user.local && user.purpose === "project"}
+                      selection={selection}
+                      feed={feed}
+                      bookmarks={bookmarks}
+                      onSave={(id, items) =>
+                        save((old) => ({ ...old, [id]: items }))
+                      }
+                    />
+                  </Suspense>
+                </div>
+              )}
+            {(route === "reports" || briefing === identity) && (
+              <div hidden={route !== "reports"}>
+                <Suspense fallback={<p role="status">Opening briefing…</p>}>
+                  <Reports
+                    key={identity}
+                    scope={scope}
+                    restore={selection.setScope}
+                    changed={feed.changed}
+                    jobs={feed.jobs}
+                    device={!!d.query}
                   />
+                  {route === "reports" && d.query && (
+                    <details>
+                      <summary>Historical notebook</summary>
+                      <Device d={d} route="reports" />
+                    </details>
+                  )}
                 </Suspense>
               </div>
             )}
-          {(route === "reports" || briefing === identity) && (
-            <div hidden={route !== "reports"}>
-              <Suspense fallback={<p role="status">Opening briefing…</p>}>
-                <Reports
-                  key={identity}
-                  scope={scope}
-                  restore={selection.setScope}
-                  changed={feed.changed}
-                  jobs={feed.jobs}
-                  device={!!d.query}
-                />
-                {route === "reports" && d.query && (
-                  <Device d={d} route="reports" />
+            <Activity
+              selection={selection}
+              feed={feed}
+              active={route === "analysis"}
+            />
+            {feed.offline && (
+              <p role="alert">
+                Updates unavailable.{" "}
+                <button onClick={() => feed.refresh()}>Retry updates</button>
+              </p>
+            )}
+          </div>
+          {panel === "settings" && (
+            <Dialog title="Settings" close={() => show(undefined)}>
+              <div className="ec-preferences">
+                <small>
+                  Participant ·{" "}
+                  {
+                    {
+                      summary: "Summary research",
+                      project: "Project research",
+                      evaluation: "Device evaluation",
+                      management: "",
+                    }[user.purpose]
+                  }
+                </small>
+                {account}
+                {document.getElementById("ec-run-details") ? (
+                  <>
+                    <button
+                      onClick={() => {
+                        show(undefined);
+                        requestAnimationFrame(() =>
+                          document.getElementById("ec-run-details")?.click(),
+                        );
+                      }}
+                    >
+                      Simulation Details
+                    </button>
+                    <p>
+                      Close Settings to resume this edit. Exit What-If to change
+                      workspaces.
+                    </p>
+                  </>
+                ) : locked ? (
+                  <p>Exit What-If to change workspaces.</p>
+                ) : (
+                  settingsLinks
                 )}
-              </Suspense>
-            </div>
+                {logout}
+              </div>
+            </Dialog>
           )}
-          <Activity
-            selection={selection}
-            feed={feed}
-            active={route === "analysis"}
-          />
-          {feed.offline && (
-            <p role="alert">
-              Updates unavailable.{" "}
-              <button onClick={() => feed.refresh()}>Retry updates</button>
-            </p>
-          )}
-        </div>
-        {panel === "settings" && (
-          <Dialog title="Settings" close={() => show(undefined)}>
-            {account}
-            <nav className="ec-outline" aria-label="Settings sections">
-              {paths
-                .filter(
-                  (p) =>
-                    destinations[p][0] === "Settings" &&
-                    p !== "settings" &&
-                    (p !== "settings/history" || rows.length > 0),
-                )
-                .map((p) => link(p))}
-            </nav>
-          </Dialog>
-        )}
-        <Consent device={d} />
-      </PracticeProvider>
+          <Consent device={d} />
+        </PracticeProvider>
+      </FindingProvider>
     </ReplayMemory>
   );
 }

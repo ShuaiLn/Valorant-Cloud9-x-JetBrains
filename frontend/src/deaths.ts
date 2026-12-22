@@ -16,6 +16,7 @@ export type Opportunity = {
   eventId?: string;
   index?: number;
   trade?: string;
+  responder?: number;
   time?: string;
 };
 const dt = (a: Row, b: Row) =>
@@ -239,7 +240,13 @@ export function opportunities(
         ? {
             eventId: hit.eventId,
             index,
-            trade: death(rows, index, people).trade,
+            ...(() => {
+              const result = death(rows, index, people);
+              return {
+                trade: result.trade,
+                responder: result.converted?.index,
+              };
+            })(),
             time: hit.time,
           }
         : {}),

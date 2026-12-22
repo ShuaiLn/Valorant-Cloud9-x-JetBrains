@@ -32,6 +32,23 @@ CORRECTION_PIN = "3e3e8174e724d2a4418fdf61b435897c4375285774e43773ab65f0fcbc22c1
 POST_C8_PIN = "d01b27f923f2f8fb11ff9be06478ab6e435c72286b629f4778c37ac9366b6c55"
 
 
+FINDINGS_PIN = "cf86e4d67fc50559e34a378eb01de8eb003fc68d043092c4c29e7b3df5c00fb0"
+
+
+INTELLIGENCE_PIN = "63f237abfb6fb1576d0128b510b344c3d7cb29354210063a9a11772ca5f50ab8"
+
+
+SIMULATION_PIN = "ac032166ab4dcc5069791a253b19d22acd9be1d0c87e56aaa2f7c2dba2087cfe"
+
+
+BRIEFING_PIN = "2fbee554f89876e8a55089e01d60b36fa90dd2e4cca0fb38b05288cee90d9cb3"
+
+
+MANAGEMENT_PIN = "eac54ea4b439a1ed53dc130ac6d0caff173d914e56d6b21223bd077c2a36c141"
+
+ACCEPTANCE_PIN = "1a969e73cbf67ad8507519b8c1ffb481d34f8917ae4fcbe292d63550a520bbf0"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -56,13 +73,73 @@ def checked_predecessor():
     require(sha(delta) == CORRECTION_PIN, "Correction record drift")
     post = delta.with_name("changes-post-c8-001.json")
     require(sha(post) == POST_C8_PIN, "Post-C8 record drift")
+    findings = delta.with_name("changes-ec05-001.json")
+    require(sha(findings) == FINDINGS_PIN, "EC-05 transition drift")
+    intelligence = delta.with_name("changes-ec08-001.json")
+    require(sha(intelligence) == INTELLIGENCE_PIN, "EC-08 transition drift")
+    simulation = delta.with_name("changes-ec09-001.json")
+    require(sha(simulation) == SIMULATION_PIN, "EC-09 transition drift")
+    briefing = delta.with_name("changes-ec10-001.json")
+    require(sha(briefing) == BRIEFING_PIN, "EC-10 transition drift")
+    management = delta.with_name("changes-ec11-001.json")
+    require(sha(management) == MANAGEMENT_PIN, "EC-11 transition drift")
+    acceptance = delta.with_name("changes-ec12-001.json")
+    require(sha(acceptance) == ACCEPTANCE_PIN, "EC-12 transition drift")
+    changes12 = json.loads(acceptance.read_bytes())
+    for name, change in changes12.items():
+        require(sha(name) == change["current"], "EC-12 input drift " + name)
+
+    def ec11(path):
+        name = Path(path).as_posix()
+        return changes12[name]["prior"] if name in changes12 else sha(path)
+
+    changes11 = json.loads(management.read_bytes())
+    for name, change in changes11.items():
+        require(ec11(name) == change["current"], "EC-11 input drift " + name)
+
+    def ec10(path):
+        name = Path(path).as_posix()
+        return changes11[name]["prior"] if name in changes11 else ec11(path)
+
+    changes10 = json.loads(briefing.read_bytes())
+    for name, change in changes10.items():
+        require(ec10(name) == change["current"], "EC-10 input drift " + name)
+
+    def ec09(path):
+        name = Path(path).as_posix()
+        return changes10[name]["prior"] if name in changes10 else ec10(path)
+
+    edits = json.loads(simulation.read_bytes())
+    for name, change in edits.items():
+        require(ec09(name) == change["current"], "EC-09 input drift " + name)
+
+    def ec08(path):
+        name = Path(path).as_posix()
+        return edits[name]["prior"] if name in edits else ec09(path)
+
+    details = json.loads(intelligence.read_bytes())
+    for name, change in details.items():
+        require(ec08(name) == change["current"], "EC-08 input drift " + name)
+
+    def ec05(path):
+        name = Path(path).as_posix()
+        return details[name]["prior"] if name in details else ec08(path)
+
+    additions = json.loads(findings.read_bytes())
+    for name, change in additions.items():
+        require(ec05(name) == change["current"], "EC-05 input drift " + name)
+
+    def post_c8(path):
+        name = Path(path).as_posix()
+        return additions[name]["prior"] if name in additions else ec05(path)
+
     updates = json.loads(post.read_bytes())
     for name, change in updates.items():
-        require(sha(name) == change["current"], "Post-C8 input drift " + name)
+        require(post_c8(name) == change["current"], "Post-C8 input drift " + name)
 
     def c8(path):
         name = Path(path).as_posix()
-        return updates[name]["prior"] if name in updates else sha(path)
+        return updates[name]["prior"] if name in updates else post_c8(path)
 
     corrections = json.loads(delta.read_bytes())
     for name, change in corrections.items():

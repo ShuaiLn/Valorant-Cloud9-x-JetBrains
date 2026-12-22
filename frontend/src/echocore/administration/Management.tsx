@@ -1,3 +1,4 @@
+import { Diagnostics, Maintenance } from "./Review";
 import { Settings } from "lucide-react";
 import { Dialog } from "../design-system/controls";
 import { useState, useLayoutEffect, type ReactNode } from "react";
@@ -14,7 +15,9 @@ const areas = [
   "Participant access",
   "Resource budget",
   "Integrations",
-  "Model & spending",
+  "AI Intelligence & Reports",
+  "Data maintenance",
+  "Administrator Diagnostics",
 ] as const;
 export default function Management({
   header,
@@ -54,39 +57,50 @@ export default function Management({
       )}
       <div className="surface management-body">
         <h1 tabIndex={-1}>Administrator Management</h1>
-        <nav className="ec-admin-nav" aria-label="Management sections">
-          {areas.map((label, i) => (
-            <button
-              key={label}
-              aria-pressed={section === i}
-              onClick={() => select(i)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-        <section className="ec-admin" aria-label={areas[section]}>
-          <h2>{areas[section]}</h2>
-          {section === 0 ? (
-            <Access />
-          ) : section === 1 ? (
-            <Budget />
-          ) : section === 2 ? (
-            <Sources />
-          ) : (
-            <Policy />
-          )}
-        </section>
+        <div className="ec-control-plane">
+          <nav className="ec-admin-nav" aria-label="Management sections">
+            {areas.map((label, i) => (
+              <button
+                key={label}
+                aria-pressed={section === i}
+                onClick={() => select(i)}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+          <section
+            key={section}
+            className="ec-admin"
+            aria-label={areas[section]}
+          >
+            <h2>{areas[section]}</h2>
+            {section === 0 ? (
+              <Access />
+            ) : section === 1 ? (
+              <Budget />
+            ) : section === 2 ? (
+              <Sources />
+            ) : section === 3 ? (
+              <Policy />
+            ) : section === 4 ? (
+              <Maintenance />
+            ) : (
+              <Diagnostics />
+            )}
+          </section>
+        </div>
       </div>
     </>
   );
 }
 
 function Access() {
-  const { list, code, reveal, error, busy, change } = useCodes();
+  const { list, code, reveal, error, busy, change, reload } = useCodes();
   const [purpose, setPurpose] = useState("summary"),
     [replace, setReplace] = useState("");
   const [confirm, ask] = useState<{ label: string; run: () => void }>();
+  const [editing, choose] = useState<NonNullable<typeof list>[number]>();
   const [issuing, issue] = useState(false);
   const candidates = list?.filter((v) => !v.revoked) ?? [];
   const options = Object.fromEntries(
@@ -152,7 +166,10 @@ function Access() {
                 close();
               };
               if (replaces)
-                ask({ label: "Replace and revoke this code?", run: submit });
+                ask({
+                  label: "Replace and revoke " + options[replace] + "?",
+                  run: submit,
+                });
               else submit();
             }}
           >
@@ -196,6 +213,48 @@ function Access() {
       ) : (
         confirmation
       )}
+      {editing && (
+        <Dialog
+          title="Edit participant access"
+          closeLabel="Cancel"
+          close={() => choose(undefined)}
+        >
+          <form
+            className="ec-admin-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              const label = String(form.get("label")).trim();
+              if (!label) return;
+              const days = form.get("days");
+              void change("/" + editing.id, {
+                label,
+                ...(days ? { days: Number(days) } : {}),
+              });
+              choose(undefined);
+            }}
+          >
+            <label>
+              Label
+              <input
+                name="label"
+                required
+                maxLength={60}
+                defaultValue={editing.label}
+              />
+            </label>
+            <label>
+              New validity in days
+              <input name="days" type="number" min={1} max={365} />
+            </label>
+            <p>
+              Leave validity empty to keep the current expiry. A new period
+              starts now. Purpose stays unchanged.
+            </p>
+            <button disabled={busy}>Confirm changes</button>
+          </form>
+        </Dialog>
+      )}
       {code && (
         <Dialog
           title="Save this code now"
@@ -208,7 +267,10 @@ function Access() {
       )}
       {error ? (
         <p role="alert">
-          Could not update access. Check your session and retry.
+          Could not verify access. Check the list before retrying.{" "}
+          <button disabled={busy} onClick={reload}>
+            Refresh access
+          </button>
         </p>
       ) : !list ? (
         <p role="status">Loading access codes…</p>
@@ -231,11 +293,16 @@ function Access() {
           </div>
           {!item.revoked && !item.expired && (
             <div>
+              {item.purpose !== "retired" && (
+                <button disabled={busy} onClick={() => choose(item)}>
+                  Edit access
+                </button>
+              )}
               <button
                 disabled={busy}
                 onClick={() =>
                   ask({
-                    label: "Expire this code now?",
+                    label: "Expire " + item.label + " now?",
                     run: () => void change("/" + item.id, { days: 0 }),
                   })
                 }
@@ -246,7 +313,7 @@ function Access() {
                 disabled={busy}
                 onClick={() =>
                   ask({
-                    label: "Revoke this code?",
+                    label: "Revoke " + item.label + "?",
                     run: () => void change("/" + item.id),
                   })
                 }
@@ -304,10 +371,20 @@ function Sources() {
 }
 
 function Budget() {
+  const [proposal, propose] = useState<{
+    cpu_limit: number;
+    reported_cpu?: number;
+  }>();
   const { data, error, pending, refresh } = useBudget();
   if (!data)
     return (
-      <p role="status">{error ? "Usage unavailable." : "Checking usage…"}</p>
+      <p role="status">
+        {error ? (
+          <button onClick={() => void refresh()}>Retry usage</button>
+        ) : (
+          "Checking usage…"
+        )}
+      </p>
     );
   const readings = {
     "Worker CPU": data.cpu.toFixed(3) + " s",
@@ -367,7 +444,7 @@ function Budget() {
         onSubmit={(e) => {
           e.preventDefault();
           const fields = new FormData(e.currentTarget);
-          void refresh({
+          propose({
             cpu_limit: Number(fields.get("limit")),
             ...(fields.get("reported")
               ? { reported_cpu: Number(fields.get("reported")) }
@@ -393,10 +470,35 @@ function Budget() {
         </label>
         <button disabled={pending}>Update budget</button>
       </form>
+      {proposal && (
+        <Dialog
+          title="Apply monthly budget?"
+          closeLabel="Cancel"
+          close={() => propose(undefined)}
+        >
+          <p>
+            Set the account analysis limit to {proposal.cpu_limit} CPU seconds.{" "}
+            {proposal.reported_cpu !== undefined &&
+              "Replace the provider reading with " +
+                proposal.reported_cpu +
+                " seconds."}{" "}
+            This may pause jobs.
+          </p>
+          <button
+            onClick={() => {
+              propose(undefined);
+              void refresh(proposal);
+            }}
+          >
+            Apply budget
+          </button>
+        </Dialog>
+      )}
     </>
   );
 }
 function Policy() {
+  const [confirm, ask] = useState(false);
   const { info, policy, message, busy, usage, edit, run } = usePolicy();
   return (
     <>
@@ -404,7 +506,9 @@ function Policy() {
         <button disabled={busy} onClick={() => void run("settings")}>
           Reload policy and usage
         </button>
-        <button onClick={() => void run("disable")}>Emergency shutdown</button>
+        <button disabled={busy} onClick={() => void run("disable")}>
+          Emergency shutdown
+        </button>
       </article>
       <p role="status">{busy ? "Checking policy…" : message}</p>
       {info && policy && (
@@ -442,7 +546,7 @@ function Policy() {
             className="ec-policy"
             onSubmit={(event) => {
               event.preventDefault();
-              void run("save");
+              ask(true);
             }}
           >
             <label>
@@ -543,7 +647,7 @@ function Policy() {
                   <input
                     type="checkbox"
                     checked={policy[k]}
-                    disabled={k !== "cache" && !info.ceiling}
+                    disabled={k !== "cache" && !policy[k]}
                     onChange={(e) => edit({ ...policy, [k]: e.target.checked })}
                   />
                   {
@@ -559,6 +663,29 @@ function Policy() {
             <button disabled={busy}>Save model policy</button>
           </form>
         </>
+      )}
+      {confirm && policy && (
+        <Dialog
+          title="Save model policy?"
+          closeLabel="Cancel"
+          close={() => ask(false)}
+        >
+          <p>
+            Apply {policy.model} to this environment with a daily limit of{" "}
+            {money(policy.globalMicros * 1000)} globally and{" "}
+            {money(policy.codeMicros * 1000)} per code. Existing reservations
+            remain in effect.
+          </p>
+          <button
+            disabled={busy}
+            onClick={() => {
+              ask(false);
+              void run("save");
+            }}
+          >
+            Confirm policy
+          </button>
+        </Dialog>
       )}
       {usage && (
         <section>

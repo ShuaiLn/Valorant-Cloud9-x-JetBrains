@@ -334,7 +334,7 @@ export function percentile(value: number | null, peers: Map<string, number>) {
     v.length
   );
 }
-function player(rows: R[], id: string) {
+export function player(rows: R[], id: string) {
   const lives = rows.flatMap((r) =>
     r.people.filter((p) => p.id === id).map((p) => ({ p, r })),
   );
@@ -573,7 +573,7 @@ export function finding(current: R[], prior: R[], metric: (r: R) => Bool) {
           : "Mixed",
   };
 }
-function style(rows: R[]) {
+export function style(rows: R[]) {
   const sides = group(rows, (r) => r.side).map((g) => ({
     side: g[0].side,
     wins: rate(g.map((r) => r.won)),

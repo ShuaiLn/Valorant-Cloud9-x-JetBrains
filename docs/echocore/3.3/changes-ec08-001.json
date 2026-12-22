@@ -1,0 +1,118 @@
+{
+  ".vercelignore": {
+    "prior": "0f5724d2c6fd887a46164ad796597ca498542cbcad7111d58c399ee3aac351fb",
+    "current": "0eba63a2240dbe3aa32ba7e74feb713d4f5973cf530dae91dca0cbf23c9e2bfb"
+  },
+  "benchmarks/integration.py": {
+    "prior": "e47614bd3eb13b6e386ab411299418ca7015db52d82d8c25aec9b8fbd41e3d47",
+    "current": "2eeaf4f29c618b57528dcda76761a90dc2bd7dafebb9b26800abd4ca6af6bd2a"
+  },
+  "frontend/e2e/findings33.spec.ts": {
+    "prior": "668d0dcb57eb7061867be6ce9168673aa13f06cc3c2d5842b90ac67f6135e82a",
+    "current": "c49d9a76cf6736ba2f912cbdcf51c00b19b258f6c2ef49ba1e73f530c1458d3c"
+  },
+  "frontend/e2e/intelligenceSample.ts": {
+    "prior": null,
+    "current": "dc27fc4dfe41e8e42c9d7ec2f62bb0b7542864b0d763735c51045120d50a6ef7"
+  },
+  "frontend/e2e/intelligenceVisual.mjs": {
+    "prior": null,
+    "current": "52e61a33e904b815483b5f19e5eac35c07f96d3eadea860188fea93c54744673"
+  },
+  "frontend/src/deaths.ts": {
+    "prior": "d5d96deb83deaf7a34e3feace705bd933a8f90275c7ac7f609fe124fe31b7a50",
+    "current": "9b1cd7f86d6063fdbbc90f9ce8afcc4f8c4ea98f7ecda542246508bdc69776f0"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "c26cc607f404243c30a40048fe21e2fe4117abd4d1696d3cb329d8a8c2a3338e",
+    "current": "ab4867c9e2f31ebfa5d6bd84e6103e58e9f952a5f248176a2f2711688c13e559"
+  },
+  "frontend/src/echocore/design-system/Chart.tsx": {
+    "prior": "87eb0df79ea985f8b9ab7ae8cabe7bc4a95728868d9e134e9a29d4f950f75d13",
+    "current": "77d8f322e7664b4c067f652db3bd25c609bc4db7cdebdc7b810df3df9b515c12"
+  },
+  "frontend/src/echocore/design-system/controls.tsx": {
+    "prior": "501b266fd019cdd1b532d7580ffc06055f23a284917722bd151ad226477962a9",
+    "current": "2a77413a82705a71c27a367ac7972e679cc26ccd9392a87bcc24b2b3c6006d2a"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "ed4c48dd22cd734898533672e132b91ca5b0d99c65a7b8b3cdeac4a57f22e3ec",
+    "current": "f87dabd8122de44284a2c71153f7b7db83b66095a08dac963733487f34803990"
+  },
+  "frontend/src/echocore/findings/merge.ts": {
+    "prior": "c6e1e1d4174b690574e14acc18ac86b91c47b50348bfece9f48365a76411457a",
+    "current": "0685038712576811f1e6d8cc12e94335ebe4e2a96da88cfef01038d9a7f3761c"
+  },
+  "frontend/src/echocore/findings/observations.ts": {
+    "prior": "22e846204c9a91e0737d46282df446687877452722a0013a172764d65b7d73b0",
+    "current": "f8ee2f3512065d518063eee4668cba01f4e68ecf4751b2dc03b19ba399c5a297"
+  },
+  "frontend/src/echocore/findings/project-worker.ts": {
+    "prior": "af6028542921604c6b1998a634a0ed2979d80a676948192aed7d0ab7aaf7c3bf",
+    "current": "2f22cbac08bf4aeed852b481fa027437a7edf691a396feda8a056ea818c01cc4"
+  },
+  "frontend/src/echocore/findings/project.ts": {
+    "prior": "77819633a4d25dd7bc7b5c7e2ac5117374b34dae16d95216481f323b1eb7be35",
+    "current": "fe8ebdf3a7bc251142dcda17e0a67d9dfd73e2d04194e185714d1ceac7485f14"
+  },
+  "frontend/src/echocore/findings/runtime.ts": {
+    "prior": "1e94064aae367d962f25959e2832ced67211496d3d41ea7e7fe303da2c1bf68d",
+    "current": "e1e04755f127fdfdcb810a71de2aae55a87d8fb7ec40ccee9d4fa087574660fd"
+  },
+  "frontend/src/echocore/intelligence/Details.tsx": {
+    "prior": null,
+    "current": "080472e5fa4fc8a394d9dd4fa6e82fa178758a9b149d34a772d71ab34068ccc6"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": null,
+    "current": "e85ddc46816bb30ed06a4f7bd790dbe6b86b60249afcf3b0f9b8f65457cf1792"
+  },
+  "frontend/src/echocore/intelligence/Ledger.tsx": {
+    "prior": null,
+    "current": "976950c0a9b55fc8dae984491184bf9242c34366171520321a6b52d9c121f76f"
+  },
+  "frontend/src/echocore/intelligence/Plots.tsx": {
+    "prior": null,
+    "current": "4ad4c95f0abee8f7e4819f7f6b56ec625140aaa9b181878de4515d08aa995fd4"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": null,
+    "current": "7036737c4bb6d7bb9153b00e19a7657bad380a559dbf3f18524760dabf87b10f"
+  },
+  "frontend/src/echocore/intelligence/model.test.ts": {
+    "prior": null,
+    "current": "de001300e1d641bd006edf7a944543323d04667e57fb62b7e2d92666be6140cf"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": null,
+    "current": "98e3b09eda4c9392206878c03a8e4cbd21adee29d0892cb0367b75355506ad40"
+  },
+  "frontend/src/echocore/navigation/Evidence.tsx": {
+    "prior": "d68b64a04cb5c154f9779f1ff456f2fe35329e20886d011fe9108c658c5a9690",
+    "current": "c87806c71006ad1c2fda4ce4bfac38ac681e03583366354a2ea1fb4b937fb454"
+  },
+  "frontend/src/echocore/replay/Board.tsx": {
+    "prior": "9dd638def7cd0ee65432f6b04f24c4f642ded0ad0db4c995e47e5a44b5f4fa92",
+    "current": "28362f1c0f0be4c59fd4a6c2e2fc0d7ac3f5054713d1a4146b5021ca1413b22b"
+  },
+  "frontend/src/echocore/replay/Workspace.tsx": {
+    "prior": "5672ca5a5a74838299d688b67a2025b60dd7ec6109e8bc1e7c11e360e553e99b",
+    "current": "cadce0078da8681c72d043056e1562ddf4773822b958377c94440236fdc40446"
+  },
+  "frontend/src/echocore/workspace/Views.tsx": {
+    "prior": "c63cb4544b1113eaa66a0354cf9d5415879ff0ee123f12d19bff7aa07d4adda8",
+    "current": "9305f1b9a8108dd6ad677808c531c856117d24d3bbe7e95b903a93e299d1b9eb"
+  },
+  "frontend/src/scouting.ts": {
+    "prior": "62038c0784b9022e0bd2a5fbf17d2242ade12d5e4101e8533b086877ea9bc82d",
+    "current": "b0dc136d0595905443fe8708c9a8be03697c0ef5d349238d1b5ab8defe2967dd"
+  },
+  "scripts/echocore_findings.py": {
+    "prior": "56d23badb7f7580b8192ccf4905fd4eafee6f914d71c884238b46fa151962a24",
+    "current": "3594a485c8fd123d720a2a01b551b5ced7d6458e00b29980e8f0e21837c3bd13"
+  },
+  "scripts/package.py": {
+    "prior": "482ddd1674ee54ed9e2165910ca32f5e862f72b37204a7583fe5a03f924ab971",
+    "current": "ff96cc4e5cd76fa15f56ab325a952318bbb756c2446dea10680576c458ccb7dc"
+  }
+}

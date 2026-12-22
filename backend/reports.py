@@ -447,6 +447,7 @@ def response(report, row, owner, cached):
         **report,
         id=str(version),
         created=row["created"].isoformat(),
+        expires=row["expires"].isoformat(),
         cached=cached,
         revision=current["revision"],
         reason=reason,
@@ -479,7 +480,7 @@ def assemble(body: Assembly, owner: Owner):
             (owner, body.scopeId, body.kind),
         ).fetchone()["id"]
         versions = db.execute(
-            "SELECT id,digest,created,expires>now() live FROM private.report_versions WHERE report=%s ORDER BY created DESC",
+            "SELECT id,digest,created,expires,expires>now() live FROM private.report_versions WHERE report=%s ORDER BY created DESC",
             (group,),
         ).fetchall()
         row = next((r for r in versions if r["digest"] == token), None)
@@ -491,7 +492,7 @@ def assemble(body: Assembly, owner: Owner):
                 raise HTTPException(429)
             row = db.execute(
                 """INSERT INTO private.report_versions(owner,report,prior,digest,manifest)
-                   VALUES (%s,%s,%s,%s,%s) RETURNING id,created""",
+                   VALUES (%s,%s,%s,%s,%s) RETURNING id,created,expires""",
                 (owner, group, versions[0]["id"] if versions else None, token, Jsonb(manifest)),
             ).fetchone()
             db.executemany(

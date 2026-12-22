@@ -39,6 +39,7 @@ export async function get<T>(
   );
   const response = await fetch("/api/v1" + path, {
     signal: signal ? AbortSignal.any([active.signal, signal]) : active.signal,
+    cache: "no-store",
     method,
     credentials: "same-origin",
     headers: {

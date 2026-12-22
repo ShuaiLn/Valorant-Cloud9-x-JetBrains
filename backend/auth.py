@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .config import GRID_END, GRID_REVISION, POLICY, engine, grid_active, settings, starter_until
 
 router = APIRouter()
+print_session = ContextVar("print_session", default=None)
 selection_session = ContextVar("selection_session", default=None)
 COOKIE = "match_room"
 Audience = Literal["visitor", "participant", "judge"]
@@ -74,7 +75,11 @@ def origin(request: Request):
     if request.method in {"GET", "HEAD", "OPTIONS"}:
         return
     origins = request.headers.getlist("origin")
-    if len(origins) != 1 or origins[0] not in settings.browser_origins:
+    if (
+        len(origins) != 1
+        or settings.origin not in settings.browser_origins
+        or origins[0] not in settings.browser_origins
+    ):
         raise HTTPException(403)
     # An allowed Preview alias cannot submit to another alias. Never trust forwarded
     # headers to add hosts or override the browser's Origin.
@@ -101,6 +106,7 @@ def checked_session(request: Request):
         ).fetchone()
     if not row:
         raise HTTPException(401)
+    row["print_owner"] = hashlib.sha256(digest(token).encode()).hexdigest()
     row["binding"] = marker
     row["purpose"] = next(p for p, tag in TAGS.items() if tag == row["tag"])
     return row
@@ -113,10 +119,12 @@ async def access_session(session: Annotated[dict, Depends(checked_session)]):
     if settings.local and session["tag"] == "grid1-participant":
         until = min(session["code_end"], session["session_end"], GRID_END)
     token = starter_until.set(until)
+    printing = print_session.set(session.get("print_owner"))
     continuity = selection_session.set(session["binding"])
     try:
         yield session
     finally:
+        print_session.reset(printing)
         selection_session.reset(continuity)
         starter_until.reset(token)
 

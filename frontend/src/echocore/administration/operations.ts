@@ -19,8 +19,19 @@ export function useCodes() {
   async function refresh() {
     update(await get<Code[]>(path));
   }
+  async function reload() {
+    wait(true);
+    show(false);
+    try {
+      await refresh();
+    } catch {
+      show(true);
+    } finally {
+      wait(false);
+    }
+  }
   useEffect(() => {
-    refresh().catch(() => show(true));
+    void reload();
   }, []);
   async function change(id: string, body?: object) {
     wait(true);
@@ -41,7 +52,7 @@ export function useCodes() {
       wait(false);
     }
   }
-  return { list, code, reveal, error, busy, change };
+  return { list, code, reveal, error, busy, change, reload };
 }
 type Budget = {
   period: string;

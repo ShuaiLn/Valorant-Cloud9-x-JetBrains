@@ -51,6 +51,7 @@ export function DataCenter({
       {!!selection.device.ids.length && (
         <Device d={selection.device} route="data" />
       )}
+      <h2>Server sources and resources</h2>
       <Sources />
       {error && (
         <Feedback error>Some storage readings are unavailable.</Feedback>
@@ -58,6 +59,10 @@ export function DataCenter({
       <div className="pair">
         <section className="ec-section">
           <h2>Result cache</h2>
+          <p>
+            Shared VCT summaries expire within seven days. Server maintenance is
+            restricted. Automatic synchronization is off.
+          </p>
           {cache ? (
             <>
               <p>

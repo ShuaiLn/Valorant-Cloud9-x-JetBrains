@@ -1,6 +1,21 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { csv } from "../src/device-index";
+export async function chooseReference(
+  page: Page,
+  role: "opponent" | "own",
+  name: string,
+) {
+  await page.locator(".ec-target." + role).click();
+  await page.getByLabel("Search teams").fill(name);
+  await page
+    .getByRole("dialog")
+    .getByRole("button", {
+      name: new RegExp("^" + name + "( Shared history| [0-9]|$)"),
+    })
+    .first()
+    .click({ timeout: 8000 });
+}
 export async function deviceJourney(
   context: BrowserContext,
   page: Page,
@@ -39,7 +54,9 @@ export async function deviceJourney(
         ),
       ].slice(0, count)
     : [sid];
+  const transfers = new Map<string, number>();
   let events = 0,
+    compressedBytes = 0,
     violations = 0,
     exceptions = 0;
   page.on("pageerror", () => exceptions++);
@@ -106,6 +123,8 @@ export async function deviceJourney(
           violations++;
           return route.abort();
         }
+        transfers.set(file, (transfers.get(file) ?? 0) + 1);
+        compressedBytes += pin.size;
         events++;
       }
       const path =
@@ -143,8 +162,8 @@ export async function deviceJourney(
   const name = rosters.find(
     (row) => row.team_id === team && row.series_id === sid,
   )!.team_name;
-  await page.locator(".directory-status").waitFor();
-  if (mixed) await page.getByText(/Use sample · LOUD/).click();
+  await page.locator(".ec-target.opponent").waitFor();
+  if (mixed) await chooseReference(page, "own", "LOUD");
   await page.locator(".ec-target.opponent").click();
   await page.getByLabel("Search teams").fill(name);
   await page
@@ -171,6 +190,7 @@ export async function deviceJourney(
 
   return {
     ids,
+    transfers,
     async paired() {
       const label = await page
         .locator(".ec-match-open")
@@ -181,6 +201,9 @@ export async function deviceJourney(
     },
     get events() {
       return events;
+    },
+    get compressedBytes() {
+      return compressedBytes;
     },
     get violations() {
       return violations;

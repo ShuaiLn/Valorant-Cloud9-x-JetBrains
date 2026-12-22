@@ -595,7 +595,7 @@ function Brief({
   const g = meta.groups.find((x) => x.id === group)!;
   return (
     <article>
-      <h3>Local coaching brief · current Lab selection</h3>
+      <h3>Local coaching brief · historical exercise</h3>
       <p>
         Observed · {r.teams[0].team} vs {r.teams[1].team} on {r.map} {r.patch},
         round {r.number}. {d.pattern.multi}/{d.pattern.n} matched rounds contain
@@ -643,7 +643,7 @@ function Brief({
       <p>
         These examples have independent contexts. No causal or tactical win
         estimate. Session only. Historical export and paid generation disabled.{" "}
-        <a href="#analysis/lab">Edit in What-If Lab</a>
+        <a href="#analysis/replay">Explore a historical round</a>
       </p>
     </article>
   );

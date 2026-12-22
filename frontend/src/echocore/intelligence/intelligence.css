@@ -1,0 +1,232 @@
+.ec dialog:has(.ec-inspect) {
+  width: min(48rem, 96vw);
+  padding: clamp(16px, 3vw, 32px);
+}
+.ec .ec-inspect,
+.ec .ec-intel {
+  font-size: var(--ec-body);
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ec .ec-inspect h3 {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.28;
+  margin-block: 0.45em;
+}
+.ec .ec-kicker {
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+  letter-spacing: 0.025em;
+}
+.ec .ec-inspect dl {
+  display: flex;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--ec-rule);
+  padding-block: 14px;
+}
+.ec .ec-inspect dt {
+  font-size: var(--ec-label);
+  color: var(--ec-secondary);
+}
+.ec .ec-inspect dd {
+  font-weight: 600;
+  font-size: 1.28em;
+  margin: 0;
+}
+.ec .ec-examples {
+  max-height: 29dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-bottom: 12px;
+}
+.ec .ec-examples button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 3px;
+  border: 0;
+  border-left: 3px solid var(--ec-rule);
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
+  padding: 12px;
+}
+.ec .ec-examples button.contrary {
+  border-left-style: dashed;
+}
+.ec .ec-examples span {
+  color: var(--ec-secondary);
+}
+.ec .ec-examples button:is(:hover, [aria-pressed="true"]),
+.ec .ec-chosen {
+  border-left-color: var(--ec-selected);
+  background: color-mix(in srgb, var(--ec-red) 9%, transparent);
+}
+.ec .ec-inspect button,
+.ec .ec-intel button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+.ec .ec-actions,
+.ec .ec-density {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 14px;
+}
+.ec .ec-scroll {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  overflow: auto;
+  max-width: 100%;
+  padding: 6px 4px;
+}
+.ec .ec-scroll button {
+  flex: none;
+}
+.ec .ec-players {
+  margin: 14px 0;
+  justify-content: safe center;
+}
+.ec .ec-players button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 88px;
+  background: transparent;
+  border: 0;
+  font-size: var(--ec-label);
+}
+.ec .ec-players svg,
+.ec .ec-picks svg {
+  border-radius: 50%;
+  background: var(--ec-raised);
+  fill: currentColor;
+}
+.ec .ec-players button[aria-pressed="true"] svg,
+.ec .ec-players button:is([data-holder="true"], [data-linked="true"]) svg {
+  outline: 2px solid var(--ec-selected);
+}
+.ec .ec-local {
+  position: sticky;
+  top: var(--dock, 90px);
+  z-index: 8;
+  margin-block: 0 24px;
+  border-radius: var(--ec-radius);
+}
+.ec .ec-local .switch {
+  justify-content: safe center;
+}
+.ec .ec-local .switch button {
+  white-space: nowrap;
+  min-height: 44px;
+}
+.ec .ec-local .switch [aria-selected="true"] {
+  color: var(--ec-selected);
+}
+.ec .ec-intel [role="tabpanel"] {
+  min-width: 0;
+  outline: none;
+}
+.ec .ec-intel details {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-top: 1px solid var(--ec-rule);
+  border-radius: 0;
+  padding: 12px 0;
+  margin: 12px 0;
+}
+.ec .ec-intel summary {
+  cursor: pointer;
+  font-size: 1.08em;
+  font-weight: 600;
+  padding-block: 10px;
+  min-height: 44px;
+}
+.ec .ec-grid-scroll {
+  max-width: 100%;
+  overflow: auto;
+  max-height: 60dvh;
+}
+.ec .ec-intel table {
+  width: 100%;
+  font-size: var(--ec-label);
+  border-collapse: collapse;
+  border: none;
+  background: transparent;
+}
+.ec .ec-intel :is(td, th) {
+  text-align: left;
+  vertical-align: middle;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ec-rule);
+  padding: 9px 6px;
+}
+.ec .ec-grid-scroll :is(td, th) {
+  min-width: 76px;
+  overflow-wrap: normal;
+}
+.ec .ec-grid-scroll tr:has([aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--ec-red) 10%, transparent);
+}
+.ec .ec-intel .plot {
+  height: 220px;
+  min-width: 0;
+  width: 100%;
+}
+.ec .ec-radar {
+  width: 100%;
+  max-width: 430px;
+  font-size: 13px;
+  justify-self: center;
+}
+.ec .ec-radar :is(circle, text) {
+  cursor: pointer;
+}
+.ec .ec-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.ec .ec-picks {
+  padding: 0;
+}
+.ec .ec-picks li {
+  display: grid;
+  grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ec-rule);
+}
+.ec .ec-chosen {
+  padding: 12px;
+  border-left: 3px solid var(--ec-selected);
+}
+@media (max-width: 860px) {
+  .ec .ec-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .ec .ec-picks li {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .ec .ec-picks li span {
+    grid-column: 2;
+  }
+  .ec .ec-pair :is(td, th) {
+    padding: 5px 2px;
+  }
+  .ec .ec-pair button {
+    padding-inline: 4px;
+  }
+}

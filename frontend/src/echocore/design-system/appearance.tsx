@@ -13,24 +13,40 @@ function current() {
   const value = document.documentElement.dataset.mode;
   return valid(value) ? value : "dark";
 }
-export function Appearance() {
-  const [mode, setMode] = useState(current);
+export function usePalette() {
   useEffect(() => {
     const media = window.matchMedia?.("(prefers-color-scheme: light)");
     const sync = () => {
       const next = current();
-      setMode(next);
+
       const root = document.documentElement;
       const palette = resolve(next, media?.matches);
       if (root.dataset.theme !== palette) root.dataset.theme = palette;
     };
     sync();
+    function restore(event: StorageEvent) {
+      if (event.key !== "appearance" && event.key !== null) return;
+      document.documentElement.dataset.mode = valid(event.newValue)
+        ? event.newValue
+        : "dark";
+      window.dispatchEvent(new Event("appearance-changed"));
+    }
+    window.addEventListener("storage", restore);
     media?.addEventListener?.("change", sync);
     window.addEventListener("appearance-changed", sync);
     return () => {
+      window.removeEventListener("storage", restore);
       media?.removeEventListener?.("change", sync);
       window.removeEventListener("appearance-changed", sync);
     };
+  }, []);
+}
+export function Appearance() {
+  const [mode, setMode] = useState(current);
+  useEffect(() => {
+    const sync = () => setMode(current());
+    window.addEventListener("appearance-changed", sync);
+    return () => window.removeEventListener("appearance-changed", sync);
   }, []);
   return (
     <div className="appearance">

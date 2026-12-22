@@ -95,6 +95,7 @@ DESIGN.update(
         Path("frontend/src/echocore/selection/selection.css"),
         Path("frontend/src/echocore/workspace/Rehearsal.tsx"),
         Path("frontend/src/echocore/administration/Management.tsx"),
+        Path("frontend/src/echocore/administration/Review.tsx"),
         Path("frontend/src/echocore/app/Entry.tsx"),
         Path("frontend/src/echocore/app/Participant.tsx"),
         Path("frontend/src/echocore/app/entry.css"),
@@ -106,6 +107,7 @@ DESIGN.update(
         Path("frontend/src/echocore/workspace/Findings.tsx"),
         Path("frontend/src/echocore/workspace/History.tsx"),
         Path("frontend/src/echocore/services/transport.ts"),
+        Path("frontend/src/echocore/services/envelope.ts"),
         Path("frontend/src/echocore/services/activity.tsx"),
         Path("frontend/src/echocore/services/Manager.tsx"),
         Path("frontend/src/echocore/navigation/Evidence.tsx"),
@@ -121,6 +123,34 @@ def check_mark(path):
     assert data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
     assert data[16:26] == bytes.fromhex("000004e6000004e60806")
     assert hashlib.sha256(data).hexdigest() == BRAND
+
+
+DESIGN.update({
+    Path("frontend/src/echocore/briefing/Editor.tsx"),
+    Path("frontend/src/echocore/briefing/Review.tsx"),
+    Path("frontend/src/echocore/briefing/draft.ts"),
+    Path("frontend/src/echocore/briefing/editor.css"),
+    Path("frontend/src/echocore/intelligence/Details.tsx"),
+    Path("frontend/src/echocore/intelligence/Intelligence.tsx"),
+    Path("frontend/src/echocore/intelligence/Ledger.tsx"),
+    Path("frontend/src/echocore/intelligence/Plots.tsx"),
+    Path("frontend/src/echocore/intelligence/intelligence.css"),
+    Path("frontend/src/echocore/intelligence/model.ts"),
+    Path("frontend/src/echocore/simulation/Economy.tsx"),
+    Path("frontend/src/echocore/simulation/Editor.tsx"),
+    Path("frontend/src/echocore/simulation/history.ts"),
+    Path("frontend/src/echocore/simulation/simulation.css"),
+    Path("frontend/src/echocore/simulation/timing-worker.ts"),
+    Path("frontend/src/echocore/simulation/timing.ts"),
+    Path("frontend/src/echocore/findings/List.tsx"),
+    Path("frontend/src/echocore/findings/list.css"),
+    Path("frontend/src/echocore/findings/merge.ts"),
+    Path("frontend/src/echocore/findings/observations.ts"),
+    Path("frontend/src/echocore/findings/project-worker.ts"),
+    Path("frontend/src/echocore/findings/project.ts"),
+    Path("frontend/src/echocore/findings/reference.ts"),
+    Path("frontend/src/echocore/findings/runtime.ts"),
+})
 
 
 def sources():

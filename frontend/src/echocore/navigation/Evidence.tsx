@@ -1,3 +1,4 @@
+import type { Jump as Preview } from "../findings/List";
 import { fragment } from "./routes";
 import { Dialog } from "../design-system/controls";
 import { routeRequest, type Reader } from "../services/transport";
@@ -26,12 +27,13 @@ export function includesMoment(
   );
 }
 export type ServerMoment = {
-  check: (signal: AbortSignal) => Promise<Link>;
+  check: (signal: AbortSignal, target?: Link) => Promise<Link>;
   apply: (link: Link) => void;
   restore: () => void;
   map: string;
 };
 type Frame = {
+  resume?: () => void;
   server?: ServerMoment;
   vertical: number[];
   route: string;
@@ -58,6 +60,7 @@ export function useEvidence(
 ) {
   const memory = useRef<{ position?: Position }>({});
   const [preview, inspect] = useState<{
+    finding?: Preview;
     frame: Frame;
     link: Link;
     map: string;
@@ -107,6 +110,7 @@ export function useEvidence(
       else pick(previous.target);
       pause(previous.reference);
     }
+    previous.resume?.();
     // A cold return may replace the evidence list as the window and details resolve.
     // Keep following the origin only while the user has not moved elsewhere.
     let restored: HTMLElement | undefined;
@@ -157,10 +161,11 @@ export function useEvidence(
       window.removeEventListener("keydown", stop);
     };
   }, [route, scope, client, visitNumber]);
-  function visit(link: Link) {
-    prepare(link);
+  function visit(link: Link, finding?: Preview) {
+    prepare(link, undefined, finding);
   }
-  function prepare(link: Link, server?: ServerMoment) {
+  function prepare(link: Link, server?: ServerMoment, finding?: Preview) {
+    if (document.querySelector('.ec-replay[data-editing="true"]')) return;
     if (
       route === "lab" &&
       reference &&
@@ -196,6 +201,7 @@ export function useEvidence(
     }
     const frame = {
       server,
+      resume: finding?.resume,
       vertical,
       route,
       target,
@@ -232,9 +238,23 @@ export function useEvidence(
         throw Error("403");
       return () => {
         if (active !== document.activeElement) return;
-        inspect({ frame, link: verified, map, selection });
+        if (finding) {
+          if (finding.valid()) {
+            finding.leave();
+            commit(frame, verified);
+          }
+        } else inspect({ frame, link: verified, map, selection });
       };
     });
+  }
+  function commit(frame: Frame, checked: Link) {
+    stack.current = [...stack.current.slice(-15), frame];
+    inspect(undefined);
+    memory.current.position = undefined;
+    changeVisit((n) => n + 1);
+    if (frame.server) frame.server.apply(checked);
+    else pick(checked);
+    location.hash = fragment(replay);
   }
   const launch = () => {
     if (
@@ -246,7 +266,7 @@ export function useEvidence(
     const { frame, link } = preview;
     action.start("Opening replay…", async (signal) => {
       const checked = frame.server
-        ? await frame.server.check(signal)
+        ? await frame.server.check(signal, link)
         : await routeRequest(
             {
               origin: "device",
@@ -267,18 +287,13 @@ export function useEvidence(
       )
         throw Error("403");
       return () => {
-        stack.current = [...stack.current.slice(-15), frame];
-        inspect(undefined);
-        memory.current.position = undefined;
-        changeVisit((n) => n + 1);
-        if (frame.server) frame.server.apply(checked);
-        else pick(checked);
-        location.hash = fragment(replay);
+        commit(frame, checked);
       };
     });
   };
   const previous = stack.current.at(-1);
   const back = () => {
+    if (document.querySelector('.ec-replay[data-editing="true"]')) return;
     if (!previous || (route === "lab" && reference)) return;
     if (previous.route !== replay) {
       history.back();
@@ -301,7 +316,8 @@ export function useEvidence(
   return {
     visitNumber,
     visit,
-    visitServer: (link: Link, server: ServerMoment) => prepare(link, server),
+    visitServer: (link: Link, server: ServerMoment, finding?: Preview) =>
+      prepare(link, server, finding),
     memory: memory.current,
     views: views.current,
     bar: (

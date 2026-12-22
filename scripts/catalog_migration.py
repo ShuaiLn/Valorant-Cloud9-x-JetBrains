@@ -17,9 +17,9 @@ def migrate(apply):
         db.execute("SET LOCAL statement_timeout='12s'")
         db.execute("SELECT pg_advisory_xact_lock(4300)")
         versions = db.execute("SELECT array_agg(version ORDER BY version) FROM private.migrations").fetchone()[0]
-        if versions not in [list(range(1, n)) for n in (18,19,20)]:
+        if versions not in [list(range(1, n)) for n in (18,19,20,21)]:
             raise ValueError("Unexpected inventory")
-        missing = range(versions[-1]+1,20)
+        missing = range(versions[-1]+1,21)
         for n in missing:
             sql = Path(f"database/{n:03}.up.sql").read_text("utf8")
             print(n, hashlib.sha256(sql.encode()).hexdigest())
@@ -28,6 +28,8 @@ def migrate(apply):
         result = "applied" if missing else "unchanged"
         for role in ("match_app_preview", "match_app_production"):
             if not db.execute("""SELECT has_table_privilege(%(role)s,'private.health','SELECT')
+                AND has_table_privilege(%(role)s,'private.catalog_maintenance','SELECT')
+                AND NOT has_table_privilege(%(role)s,'private.catalog_maintenance','UPDATE')
                 AND NOT has_column_privilege(%(role)s,'private.catalog_fact','evidence','SELECT')
                 AND NOT has_table_privilege(%(role)s,'private.catalog_active','UPDATE')
                 AND NOT has_table_privilege(%(role)s,'private.catalog_asset','SELECT')
@@ -39,6 +41,11 @@ def migrate(apply):
                 AND (SELECT relrowsecurity FROM pg_class WHERE oid='private.catalog_fact'::regclass)
                 """, {"role": role}).fetchone()[0]:
                 raise ValueError("Role validation failed")
+        db.execute("SET LOCAL match.internal='off'")
+        if db.execute("SELECT EXISTS(SELECT FROM private.catalog_maintenance)").fetchone()[0]:
+            raise ValueError("Review must be internal")
+        db.execute("SET LOCAL match.internal='on'")
+        db.execute("SELECT count(*) FROM private.catalog_maintenance").fetchone()
         if not apply:
             for n in reversed(missing):
                 db.execute(Path(f"database/{n:03}.down.sql").read_text("utf8"))

@@ -1,6 +1,8 @@
 """One sanitized, bounded projection for accessible HTML and independent PDF."""
 
+import hmac
 import os
+import time
 from hashlib import sha256
 from html import escape
 from typing import Literal
@@ -12,7 +14,7 @@ from fastapi.responses import HTMLResponse
 from psycopg.types.json import Jsonb
 from pydantic import Field
 
-from . import coach_work, reports
+from . import auth, coach_work, reports
 from .auth import transaction
 from .fusion import digest
 from .scopes import Owner
@@ -24,7 +26,27 @@ CAP = 24576
 LIMIT = 12
 
 
+class Review(reports.Body):
+    versionId: UUID
+    paper: Paper = "A4"
+    sectionIds: list[str] = Field(min_length=1, max_length=3)
+    # The only authorized notes are original, pre-cleared coaching cues.
+    cues: dict[str, Literal["review", "response", "alternative"]] = Field(
+        default_factory=dict, max_length=3
+    )
+
+
+class Confirmation(reports.Body):
+    digest: str = Field(pattern="^[0-9a-f]{64}$")
+    expiresAt: int
+    key: UUID
+
+
 class Export(reports.Body):
+    review: Confirmation | None = None
+    cues: dict[str, Literal["review", "response", "alternative"]] = Field(
+        default_factory=dict, max_length=3
+    )
     versionId: UUID
     paper: Paper = "A4"
     locale: Literal["en"] = "en"
@@ -38,8 +60,9 @@ def projection(report, ids, paper):
         raise HTTPException(422)
     blocks = []
     history = synthetic = 0
-    for key, s in sections.items():
-        if key not in ids or not reports.granted(s, "print"):
+    for key in ids:
+        s = sections[key]
+        if not reports.granted(s, "print"):
             continue
         # No raw links, provider text, screenshots, identifiers or arbitrary figures.
         original = s["source"] == reports.PRACTICE
@@ -145,6 +168,105 @@ def html(view):
     <p>{view["summary"]} {view["method"]}</p>{"".join(blocks)}<p>{NOTICE}</p></main></html>"""
 
 
+def live(owner, session, rid):
+    with transaction() as db:
+        row = db.execute(
+            """SELECT private.worker_environment() env,
+            floor(extract(epoch FROM least(c.expires, s.issued+interval '8 hours',
+            s.touched+interval '30 minutes',v.expires))) stop
+            FROM private.sessions s JOIN private.codes c ON c.id=s.owner
+            JOIN private.report_versions v ON v.owner=s.owner
+            WHERE v.id=%s AND s.owner=%s AND NOT c.revoked
+            AND encode(sha256(convert_to(s.digest,'UTF8')),'hex')=%s""",
+            (rid, owner, session),
+        ).fetchone()
+    if not row or row["stop"] <= time.time():
+        raise HTTPException(403)
+    return row["env"], int(row["stop"])
+
+
+def reviewed(body, owner, session):
+    # Resolve the immutable report manifest, never replay the historical analysis
+    # for a projection made exclusively from the independent practice guide.
+    with transaction(owner) as db:
+        version = db.execute(
+            """SELECT manifest,created,digest FROM private.report_versions
+            WHERE id=%s AND owner=%s AND expires>now()""",
+            (body.versionId, owner),
+        ).fetchone()
+    if not version:
+        raise HTTPException(404)
+    manifest = reports.Assembly(**version["manifest"])
+    if not manifest.practice or manifest.synthetic or not reports.cache.permitted():
+        raise HTTPException(403)
+    scope = reports.load_scope(manifest.scopeId, owner)["snapshot"]
+    if not all(t.startswith("vct:") for t in scope["request"]["teams"]):
+        raise HTTPException(403)
+    sections = reports.practice()
+    ids = body.sectionIds
+    if (
+        set(ids) - {s["id"] for s in sections}
+        or set(body.cues) - set(ids)
+        or any(not reports.granted(s, "print") for s in sections if s["id"] in ids)
+    ):
+        raise HTTPException(403)
+    view = projection({"created": version["created"].isoformat(), "sections": sections}, ids, body.paper)
+    if len(view["blocks"]) != len(ids):
+        raise HTTPException(403)
+    for key, block in zip(ids, view["blocks"], strict=True):
+        if key in body.cues:
+            block["rows"].insert(2, ("Coach note", reports.ACTIONS[body.cues[key]]))
+        block["rows"] = [
+            (k, "EchoCore practice guide" if k == "Source" else v)
+            for k, v in block["rows"]
+            if k != "Limits"
+        ]
+    view.update(
+        summary=f"{len(ids)} practice section" + ("s" if len(ids) != 1 else ""),
+        method=f"{manifest.focus} focus / General exercises only. No historical or predictive claim.",
+        version="Practice guide",
+    )
+    if len(orjson.dumps(view)) > CAP:
+        raise HTTPException(413)
+    env, stop = live(owner, session, body.versionId)
+    binding = digest(
+        [
+            str(owner),
+            session,
+            env,
+            version["digest"],
+            manifest.scopeId.hex,
+            [(s["id"], s["pin"]) for s in sections if s["id"] in ids],
+            body.model_dump(mode="json"),
+            view,
+        ]
+    )
+    return view, binding, stop
+
+
+def signature(binding, key, expiry):
+    return auth.digest(f"briefing/1/{binding}/{key}/{expiry}")
+
+
+@router.post("/briefings/preview")
+def preview(body: Review, owner: Owner, response: Response):
+    session = auth.print_session.get()
+    view, binding, stop = reviewed(body, owner, session)
+    document = html(view)
+    expiry = min(int(time.time()) + 300, stop)
+    key = uuid4()
+    response.headers["Cache-Control"] = "private, no-store"
+    if reviewed(body, owner, session)[1] != binding or expiry <= time.time():
+        raise HTTPException(403)
+    return {
+        "accepted": body.sectionIds,
+        "html": document,
+        "key": key,
+        "expiresAt": expiry,
+        "digest": signature(binding, key, expiry),
+    }
+
+
 @router.get("/reports/{rid}/print")
 def print_view(
     rid: UUID,
@@ -179,11 +301,47 @@ def export(rid: UUID, body: Export, owner: Owner):
 
     if body.versionId != rid:
         raise HTTPException(409)
-    view = projection(reports.saved(rid, owner), body.sectionIds, body.paper)
+    review = body.review
+    if review:
+        if len(body.sectionIds) > 3:
+            raise HTTPException(403)
+        details = Review.model_validate(body.model_dump(exclude={"review", "locale", "format"}))
+        session = auth.print_session.get()
+        view, binding, stop = reviewed(details, owner, session)
+        if not time.time() < review.expiresAt <= stop:
+            raise HTTPException(410)
+        if not hmac.compare_digest(review.digest, signature(binding, review.key, review.expiresAt)):
+            raise HTTPException(409)
+        sections = {"input": details.model_dump(mode="json"), "session": session, "binding": binding}
+    else:
+        if body.cues:
+            raise HTTPException(403)
+        sections = body.sectionIds
+        view = projection(reports.saved(rid, owner), sections, body.paper)
+        html(view)
     enabled()
-    job = uuid4()
+    job = review.key if review else uuid4()
     with transaction() as db:
         db.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("pdf:" + str(owner),))
+        if review:
+            prior = db.execute(
+                """SELECT id,expires,consumed,sections FROM private.export_receipts
+                WHERE job=%s AND owner=%s""",
+                (job, owner),
+            ).fetchone()
+            if prior:
+                if (
+                    prior["consumed"]
+                    or prior["expires"].timestamp() <= time.time()
+                    or prior["sections"] != sections
+                ):
+                    raise HTTPException(409)
+                return {
+                    "id": prior["id"],
+                    "expires": prior["expires"],
+                    "job": job,
+                    "omissions": view["omissions"],
+                }
         if (
             db.execute(
                 "SELECT count(*) n FROM private.export_receipts WHERE owner=%s AND expires>now()",
@@ -194,9 +352,18 @@ def export(rid: UUID, body: Export, owner: Owner):
             raise HTTPException(429)
         coach_work.enqueue(db, owner, job, coach_work.PDF)
         receipt = db.execute(
-            """INSERT INTO private.export_receipts(owner,version,job,paper,sections,digest,omissions)
-            VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id,expires""",
-            (owner, rid, job, body.paper, Jsonb(body.sectionIds), digest(view), view["omissions"]),
+            """INSERT INTO private.export_receipts(owner,version,job,paper,sections,digest,omissions,expires)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,least(now()+interval '5 minutes',to_timestamp(%s))) RETURNING id,expires""",
+            (
+                owner,
+                rid,
+                job,
+                body.paper,
+                Jsonb(sections),
+                digest(view),
+                view["omissions"],
+                review.expiresAt if review else None,
+            ),
         ).fetchone()
     dispatch()
     return dict(**receipt, job=job, omissions=view["omissions"])
@@ -204,7 +371,21 @@ def export(rid: UUID, body: Export, owner: Owner):
 
 def render(row):
     enabled()
-    view = projection(reports.saved(row["version"], row["owner"]), row["sections"], row["paper"])
+    saved = row["sections"]
+    if isinstance(saved, dict):
+        details = Review(**saved["input"])
+        if details.versionId != row["version"] or details.paper != row["paper"]:
+            raise HTTPException(409)
+        view, binding, _ = reviewed(details, row["owner"], saved["session"])
+        if binding != saved["binding"]:
+            raise HTTPException(403)
+    else:
+        report = reports.saved(row["version"], row["owner"])
+        view = projection(report, saved, row["paper"])
+        # Pre-EC-10 receipts used report order even for a reordered selection.
+        if digest(view) != row["digest"]:
+            original = [s["id"] for s in report["sections"] if s["id"] in saved]
+            view = projection(report, original, row["paper"])
     if digest(view) != row["digest"]:
         raise HTTPException(403)
     try:
@@ -215,6 +396,11 @@ def render(row):
         raise HTTPException(503) from None
     if len(data) > 262144:
         raise HTTPException(413)
+    if isinstance(saved, dict) and (
+        row["expires"].timestamp() <= time.time()
+        or reviewed(details, row["owner"], saved["session"])[1] != binding
+    ):
+        raise HTTPException(403)
     return data
 
 
@@ -238,8 +424,9 @@ def download(receipt: UUID, owner: Owner):
         row = db.execute(
             """UPDATE private.export_receipts e SET consumed=clock_timestamp()
              FROM private.jobs j WHERE e.id=%s AND e.owner=%s AND e.consumed IS NULL AND e.expires>now()
+             AND (jsonb_typeof(e.sections)='array' OR e.sections->>'session'=%s)
              AND e.rendered IS NOT NULL AND j.id=e.job AND j.state='COMPLETED' RETURNING e.*""",
-            (receipt, owner),
+            (receipt, owner, auth.print_session.get()),
         ).fetchone()
     if not row:
         raise HTTPException(404)

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { deviceJourney } from "./deviceJourney";
+import { chooseReference, deviceJourney } from "./deviceJourney";
 import { PNG } from "pngjs";
 
 test.use({ hasTouch: true });
@@ -108,7 +108,9 @@ test("one start reaches the initial authorized device window", async ({
       .then((v) => Math.round(v.usedSize / 1048576));
   await expect(page.getByRole("slider", { name: "Seek event" })).toBeVisible();
   expect(await stats.paired()).toBeTruthy();
-  expect(stats.events).toBe(1);
+  // EC-05 prepares each selected membership once before the final ranking.
+  expect(stats.events).toBe(3);
+  expect([...stats.transfers.values()]).toEqual([1, 1, 1]);
   expect(stats.exceptions).toBe(0);
   expect(stats.violations).toBe(0);
   console.log(
@@ -156,7 +158,7 @@ test("one start reaches the initial authorized device window", async ({
     Math.round(performance.now() - warm),
   );
   expect(await stats.paired()).toBeTruthy();
-  expect(stats.events).toBe(1);
+  expect(stats.events).toBe(3);
   const started = performance.now();
   await picker.click();
   await expect(options.nth(1)).toHaveAttribute("aria-current", "true");
@@ -173,7 +175,8 @@ test("one start reaches the initial authorized device window", async ({
     await memory(),
   );
   expect(await stats.paired()).toBeTruthy();
-  expect(stats.events).toBe(2);
+  expect(stats.events).toBe(4);
+  expect([...stats.transfers.values()].sort()).toEqual([1, 1, 2]);
   expect(stats.exceptions + stats.violations).toBe(0);
 });
 test("glass, gestures, role and signed selection", async ({
@@ -396,7 +399,7 @@ test("administrator read-only sections and access cancellation", async ({
   for (const name of [
     "Resource budget",
     "Integrations",
-    "Model & spending",
+    "AI Intelligence & Reports",
     "Participant access",
   ]) {
     await page.getByRole("button", { name, exact: true }).click();
@@ -427,7 +430,8 @@ test("two team histories, independent dates, direct search and return", async ({
   const access = page.getByLabel("Access code");
   await access.fill(process.env.COACH_SESSION!);
   await access.press("Enter");
-  await page.getByText(/Use sample · LOUD/).click();
+  await chooseReference(page, "opponent", "Team Vitality");
+  await chooseReference(page, "own", "LOUD");
   const matches = page.locator("#maps");
   await matches.click();
   const dialog = page.locator("dialog[open]");
@@ -625,11 +629,16 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   if (await button("First event").isEnabled())
     await button("First event").click();
   await at(0);
-  await button("Map display").click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(button("Map display")).toBeFocused();
+  // Post-C8 replaced the modal with direct controls.
+  await expect(button("Map display")).toHaveCount(0);
+  await button("Zoom in").click();
+  await button("Zoom out").click();
+  await button("Fit").press("Enter");
+  await expect(button("Fit")).toBeFocused();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await at(0);
   const participant = replay.locator("[data-participant]").first();
+  await participant.focus();
   await participant.click();
   await button("Close field detail").click();
   await button("Next elimination").click();
@@ -704,6 +713,7 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   await page.evaluate(() => (location.hash = "settings/data"));
   const withdraw = page.getByRole("button", { name: "Withdraw consent" });
   await withdraw.click();
+  await page.getByRole("button", { name: "Confirm withdrawal" }).click();
   await expect(page.locator(".ec-match-open")).toHaveCount(0);
   await expect.poll(() => page.workers().length).toBe(0);
   await page.goBack();
@@ -733,6 +743,7 @@ test("mixed histories keep the private match on the device", async ({
   await expect(page.locator(".ec-replay")).toBeVisible();
   expect(await stats.paired()).toBeTruthy();
   await page.evaluate(() => (location.hash = "team"));
+  await page.getByText("Source reports", { exact: true }).click();
   const compare = page.getByText(
     "Compare indexed maps and inspect round evidence",
   );
@@ -760,7 +771,8 @@ test("direct analysis preserves both participants through briefing and return", 
   const access = page.getByLabel("Access code");
   await access.fill(process.env.COACH_SESSION!);
   await access.press("Enter");
-  await page.getByText(/Use sample · LOUD/).click();
+  await chooseReference(page, "opponent", "Team Vitality");
+  await chooseReference(page, "own", "LOUD");
   await page.locator("#maps").click();
   const dialog = page.locator("dialog[open]");
   await dialog.getByRole("switch").click();

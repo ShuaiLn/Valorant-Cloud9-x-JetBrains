@@ -377,6 +377,7 @@ export function SelectionWorkspace({
       show("review");
       return;
     }
+    if(!x.replaceDraft()) return;
     const signal = x.beginRead();
     if (attempt.current.draft !== d)
       attempt.current = { draft: d, id: crypto.randomUUID() };

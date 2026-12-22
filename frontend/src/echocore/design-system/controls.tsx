@@ -268,6 +268,7 @@ export function Choice<T extends string>({
   );
 }
 export function Switch<T extends string>({
+  tabs = false,
   label,
   items,
   selected,
@@ -275,6 +276,7 @@ export function Switch<T extends string>({
   name,
 }: {
   label: string;
+  tabs?: boolean;
   items: readonly T[];
   selected: T;
   choose: (item: T) => void;
@@ -291,6 +293,17 @@ export function Switch<T extends string>({
     }
     bar.hidden = false;
     const measure = () => {
+      if (tabs) {
+        bar.style.width = active.offsetWidth + "px";
+        bar.style.transform = "translateX(" + active.offsetLeft + "px)";
+        if (
+          active.offsetLeft < group.scrollLeft ||
+          active.offsetLeft + active.offsetWidth >
+            group.scrollLeft + group.clientWidth
+        )
+          group.scrollLeft = Math.max(0, active.offsetLeft - 8);
+        return;
+      }
       bar.style.transform =
         "translateX(" +
         active.offsetLeft +
@@ -300,6 +313,7 @@ export function Switch<T extends string>({
     };
     measure();
     const resize = new ResizeObserver(measure);
+    resize.observe(group);
     Array.from(group.children)
       .slice(0, -1)
       .forEach((item) => resize.observe(item));
@@ -310,7 +324,7 @@ export function Switch<T extends string>({
   }, [selected, items]);
   return (
     <div
-      role="group"
+      role={tabs ? "tablist" : "group"}
       aria-label={label}
       className="switch"
       ref={root}
@@ -332,6 +346,9 @@ export function Switch<T extends string>({
       {items.map((item) => (
         <button
           key={item}
+          role={tabs ? "tab" : undefined}
+          aria-selected={tabs ? item === selected : undefined}
+          tabIndex={tabs && item !== selected ? -1 : 0}
           aria-pressed={item === selected}
           onClick={() => choose(item)}
         >

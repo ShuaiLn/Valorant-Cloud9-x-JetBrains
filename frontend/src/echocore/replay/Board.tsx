@@ -1,5 +1,5 @@
 import { Picker } from "../design-system/Picker";
-import { forward, home } from "../spatial/projection";
+import { inverse, forward, home } from "../spatial/projection";
 import { reliefBase, Relief, lightDevice } from "../spatial/Relief";
 import { useCallback } from "react";
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -79,9 +79,11 @@ export function ReplayBoard({
   update,
   select,
   selected,
+  linked,
   trailPoints,
   inspectPoint,
   branches = [],
+  scenario,
   legacy = false,
   scope = "Round",
 }: {
@@ -96,12 +98,14 @@ export function ReplayBoard({
   update: (c: Camera) => void;
   select: (id: string) => void;
   selected: string;
+  linked?: string[];
   trailPoints?: (import("../spatial/analysis").Observation & {
     label: string;
     active: boolean;
   })[];
   inspectPoint?: (i: number, pid: string) => void;
   branches?: string[];
+  scenario?: { point?: Point; move: (point: Point) => void };
   legacy?: boolean;
   scope?: string;
 }) {
@@ -237,6 +241,10 @@ export function ReplayBoard({
       })),
     [participants, history, seconds, layer, legacy],
   );
+  const geometry = scenario && plane && info?.basis ? plane : undefined;
+  const edited =
+    geometry && (scenario?.point ?? players.find((p) => p.id === selected)?.xy);
+  const marker = edited && scale(edited);
   const reset = () =>
     set({ zoom: 1, follow: "", full: false, panX: 0, panY: 0 });
   const magnify = (factor: number) => {
@@ -249,7 +257,7 @@ export function ReplayBoard({
   };
   return (
     <div className="spatial-board">
-      <div className="ec-map-tools" data-glass="control">
+      <div className="ec-map-tools" inert={!!scenario} data-glass="control">
         <span>
           {plane
             ? info?.basis
@@ -529,7 +537,10 @@ export function ReplayBoard({
             .map(({ p, i }) => {
               const [x, y] = labels[i],
                 life = state(p.id),
-                active = selected === p.id || follow === p.id;
+                active =
+                  selected === p.id ||
+                  follow === p.id ||
+                  !!linked?.includes(p.id);
               const label =
                   p.name ||
                   "Player " +
@@ -643,6 +654,70 @@ export function ReplayBoard({
               )}
             </g>
           ))}
+          {marker && geometry && edited && scenario && (
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label="Hypothetical position. Drag or use arrow keys."
+              transform={"translate(" + marker.join(" ") + ")"}
+              style={{ touchAction: "none", cursor: "move" }}
+              onKeyDown={(e) => {
+                const d = (
+                  {
+                    ArrowUp: [1, 0],
+                    ArrowDown: [-1, 0],
+                    ArrowLeft: [0, -1],
+                    ArrowRight: [0, 1],
+                  } as Record<string, number[]>
+                )[e.key];
+                if (!d) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const next: Point = [
+                  edited[0] + d[0] * 10,
+                  edited[1] + d[1] * 10,
+                ];
+                if (project(geometry, ...next)) scenario.move(next);
+              }}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }}
+              onPointerMove={(e) => {
+                if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+                e.stopPropagation();
+                const matrix = canvas.current?.getScreenCTM();
+                if (!matrix) return;
+                const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+                  matrix.inverse(),
+                );
+                const [u, v] = inverse(
+                  base,
+                  [
+                    (p.x - transform[0]) / (0.6 * zoom),
+                    (p.y - transform[1]) / (0.6 * zoom),
+                  ],
+                  raised,
+                );
+                if (u >= 0 && v >= 0 && u <= 1000 && v <= 1000)
+                  scenario.move([
+                    (v / 1000 - geometry.yScalarToAdd) / geometry.yMultiplier,
+                    (u / 1000 - geometry.xScalarToAdd) / geometry.xMultiplier,
+                  ]);
+              }}
+            >
+              <circle
+                r={25}
+                fill="transparent"
+                stroke="var(--ec-selected)"
+                strokeWidth={4}
+                strokeDasharray="6 3"
+              />
+              <text y={-31} textAnchor="middle" fill="var(--ec-ink)">
+                Edit
+              </text>
+            </g>
+          )}
         </svg>
       ) : (
         <p role="status">

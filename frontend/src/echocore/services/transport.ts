@@ -59,6 +59,7 @@ export type Command =
   | "connect"
   | "renew"
   | "directory"
+  | "findings"
   | "scout"
   | "tactics"
   | "phase7"
