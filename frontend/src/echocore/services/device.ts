@@ -55,17 +55,18 @@ export function validGrant(g: Grant, now = Date.now() / 1000) {
 }
 type Open = PreparedSeries;
 const reasons: Record<string, string> = {
+  access:
+    "GitHub denied access to the GRID source. Check your access before retrying.",
   timeout: "The source request timed out. Check your connection and retry.",
   expired:
     "Authorization expired or disabled. Close this workspace and check access.",
   integrity:
-    "File does not match the pinned series. Choose the original compressed file.",
+    "The GRID file failed verification. Check that the original file is available before retrying.",
   storage: "Insufficient browser storage. Free space or clear this cache.",
   corrupt:
     "Cache validation failed. The device cache was cleared. Review access to retry.",
   purge: "Cache validation failed. Delete the device cache before retrying.",
-  source:
-    "Source unavailable. Use a verified local file if the directory is cached.",
+  source: "GRID data is unavailable. Check your connection and retry.",
   quota:
     "Source limit reached. Wait for the quota reset or import a matching local file.",
   rights: "License revision changed. Review permissions before continuing.",
@@ -73,6 +74,7 @@ const reasons: Record<string, string> = {
 };
 class Client {
   first?: { frame: InitialFrame; until: number };
+  activeSid?: string;
   cacheDeadline = Infinity;
   private worker = new Worker(
     new URL("../../device-worker.ts", import.meta.url),
@@ -127,6 +129,7 @@ class Client {
           Date.now() >= 1000 * Math.min(this.cacheDeadline, until))
       )
         return item.no(Error("expired"));
+      if (item.cmd === "open" && !data.compact) this.activeSid = data.index.sid;
       item.yes(data);
     };
     this.worker.onerror = (e) => {
@@ -566,7 +569,7 @@ export function useDevice(
       if (reader === client.current && authorized()) {
         // Keep only completed, permission-bound products for a bounded retry.
         if (data.size > reports.size) record(data);
-        save(undefined);
+        if (reader.activeSid !== result?.index.sid) save(undefined);
         await reader.call("scope", previous).catch(() => reset());
       }
       throw error;
@@ -718,7 +721,6 @@ export function useDevice(
         if (current !== client.current) return;
         working(id);
         setPercent(0);
-        if (!destination) save(undefined);
         await current.call("scope", next);
         if (cancelled.current) throw Error("cancelled");
         const opened = await current.call<Open>("open", {
@@ -753,6 +755,7 @@ export function useDevice(
     } catch (e) {
       if (current && client.current !== current) return;
       const code = e instanceof Error ? e.message : "";
+      if (cmd === "connect") status("Directory unavailable");
       if (cmd === "renew" || ["expired", "401", "rights"].includes(code)) {
         reset();
         status("Permission restricted");

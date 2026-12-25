@@ -7,6 +7,36 @@ const unavailable = {
   headers: { "Access-Control-Allow-Origin": "*" },
 };
 
+test("cancel an event Blob transfer and resume the same selection", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  let cancelled = false;
+  const stats = await deviceJourney(context, page, baseURL, 1, false, {
+    async before() {
+      await context.route("**/*.zst", (route) => route.fulfill(unavailable), {
+        times: 1,
+      });
+      await context.route(
+        "**/git/blobs/*",
+        async (route) => {
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("progressbar")).toHaveCount(0);
+          cancelled = true;
+          await route.abort();
+          await page.getByText("Start Analysis", { exact: true }).click();
+        },
+        { times: 1 },
+      );
+    },
+  });
+  expect(cancelled).toBe(true);
+  expect(stats.events).toBe(1);
+  expect(stats.violations + stats.exceptions).toBe(0);
+  expect(await stats.paired()).toBeTruthy();
+});
+
 test("two device matches keep the failure visible after a partial cache update", async ({
   page,
   context,
@@ -64,7 +94,7 @@ test("four matches retain selection after an event outage and retry into replay"
   const stats = await deviceJourney(context, page, baseURL, 4, false, {
     async before() {
       await context.route(
-        "**/*.zst",
+        /(?:\.zst|\/git\/blobs\/[a-f0-9]{40})$/,
         async (route) => {
           hits++;
           await expect(page.getByRole("progressbar")).toHaveAttribute(

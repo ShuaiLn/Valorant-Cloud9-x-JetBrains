@@ -1,0 +1,42 @@
+{
+  ".vercelignore": {
+    "current": "19138aa026748f7e2202b3997760556baa192257d906924d011b9effbecd52cf",
+    "prior": "90ce11cea8e344daed51ac599fe3591c7f231ecb90f395e0a386ea33d39f4aea"
+  },
+  "benchmarks/integration.py": {
+    "current": "875a84c608a174ce7c664148bef5830021d87f0a80b0f9b8697afc23fbb63cef",
+    "prior": "84b5172b1125d9c49b5ed8853365f2b237d5278383204425c4dce212aea626a2"
+  },
+  "frontend/e2e/deviceJourney.ts": {
+    "current": "f0002f17e68144b0273a514462fb19958c1717ba208aea54caf5b4bb207f7944",
+    "prior": "f5158eaa7cb3ada107fc8b66838dfc9912f0b93680b8838a10b2df1bfbd7ce0c"
+  },
+  "frontend/e2e/grid33.spec.ts": {
+    "current": "fe84365b1dfa632d530e5c9e830964919b41e40306631e902b94eac6506e95c3",
+    "prior": null
+  },
+  "frontend/e2e/preparation33.spec.ts": {
+    "current": "e59d884f2e81b7a5dd1764e1ceb48548c1d2498bbd9310a4ea63a538c98336e3",
+    "prior": "4aa04b3fcb5a27927710b892156f518de8e3774436d64880a2e9dcfac295858a"
+  },
+  "frontend/src/device-source.test.ts": {
+    "current": "b46e2f8fe4c9cbe467e10d94227ce23223f29be996b15f65616c59d75dcd4c07",
+    "prior": null
+  },
+  "frontend/src/device-source.ts": {
+    "current": "fa26b3ea690c7ccdcde9535d79ffb49c967c5862ecc884f5d6ed8c451c8c600f",
+    "prior": null
+  },
+  "frontend/src/device-worker.ts": {
+    "current": "fb188df0cc5f20f516db9b65cf25cc8e64420d5a6f81c2569ddfe1c263be8f82",
+    "prior": "cc21b7d20a2dba342bba473ecd488683d1a9a1377fb8b499ea1097c2e71e5084"
+  },
+  "frontend/src/echocore/selection/Selection.tsx": {
+    "current": "fd66c101312e0d9279e6515cd7a4fc25adde53b220aa0d509487c5ebf14295f9",
+    "prior": "8606e16f9a8a8162a835a217ee3a9a33302aa317499ac6cba00de6600ad30a17"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "current": "0ec37b9817aa39abd60a33bf1565c60634114387535ad801e0a8a7b11e70968f",
+    "prior": "515b98b781da868b524eecc7c3e2de3dae6505dafee1aca6165120ca0f069ec1"
+  }
+}

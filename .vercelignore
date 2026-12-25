@@ -81,6 +81,7 @@
 !frontend/src/main.tsx
 !frontend/src/api.ts
 !frontend/src/device-worker.ts
+!frontend/src/device-source.ts
 !frontend/src/device-index.ts
 !frontend/src/device-scope.ts
 !frontend/src/device-quality.ts

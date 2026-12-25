@@ -22,15 +22,32 @@ export async function deviceJourney(
   baseURL: string | undefined,
   count: number,
   mixed = false,
-  preparation?: { before?: () => Promise<void>; after?: () => Promise<void> },
+  preparation?: {
+    before?: () => Promise<void>;
+    after?: () => Promise<void>;
+    failRaw?: boolean;
+    retryDirectory?: boolean;
+    warm?: boolean;
+  },
 ) {
   const pair = count > 1;
-  expect(baseURL).toBe("http://127.0.0.1:5173");
+  expect(["http://127.0.0.1:5173", "https://127.0.0.1:5173"]).toContain(
+    baseURL,
+  );
   const home = "D:/ValorantIntelligenceData/";
   const rev = "af2355877299e99b27e247951415e6fb5a40fc82";
   const manifest = JSON.parse(
     readFileSync(home + "manifests/" + rev + ".json", "utf8"),
   );
+  const repo = "cloud9esports/stl-hackathon-2026-grid-starter";
+  const git = "https://api.github.com/repos/" + repo + "/git/";
+  const raw = "https://raw.githubusercontent.com/" + repo + "/" + rev + "/";
+  const bySha = new Map(
+    Object.keys(manifest).map((path) => [manifest[path].sha, path]),
+  );
+  let requests = 0,
+    blobs = 0,
+    outage = preparation?.retryDirectory;
   const samples: { team: string; sid: string; patch: string }[] = JSON.parse(
     readFileSync(home + "benchmarks/scope-sampling.json", "utf8"),
   );
@@ -87,14 +104,12 @@ export async function deviceJourney(
       }
       return route.continue();
     }
-    if (
-      ["https://api.github.com", "https://raw.githubusercontent.com"].includes(
-        url.origin,
-      ) &&
-      url.pathname.includes(rev) &&
-      req.method() === "GET"
-    ) {
+    const blob = url.href.startsWith(git + "blobs/");
+    const tree = url.href === git + "trees/" + rev + "?recursive=1";
+    if ((blob || tree || url.href.startsWith(raw)) && req.method() === "GET") {
+      requests++;
       if (
+        (blob && req.headers().accept !== "application/vnd.github.raw+json") ||
         ["referer", "authorization", "cookie"].some((h) => h in req.headers())
       ) {
         violations++;
@@ -104,7 +119,7 @@ export async function deviceJourney(
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
       };
-      if (url.hostname === "api.github.com")
+      if (tree)
         return route.fulfill({
           headers,
           json: {
@@ -113,9 +128,22 @@ export async function deviceJourney(
             truncated: false,
           },
         });
-      const file = url.pathname.split(rev + "/")[1];
+      const file = blob
+        ? bySha.get(url.href.slice((git + "blobs/").length))
+        : url.href.slice(raw.length);
+      if (!file || !manifest[file]) {
+        violations++;
+        return route.abort();
+      }
+      if (blob) blobs++;
+      if (
+        (!blob && preparation?.failRaw) ||
+        (blob && outage && file === "meta/rosters.csv")
+      ) {
+        if (blob) outage = false;
+        return route.fulfill({ status: 503, headers });
+      }
       const pin = manifest[file];
-      if (!pin) return route.abort();
       const z = file.endsWith(".zst");
       if (z) {
         if (
@@ -138,9 +166,24 @@ export async function deviceJourney(
     return route.abort();
   });
   await page.goto("/");
-  await page.getByLabel("Access code").fill(process.env.EVIDENCE_SESSION!);
-  await page.getByLabel("Access code").press("Enter");
+  if (!preparation?.warm) {
+    await page.getByLabel("Access code").fill(process.env.EVIDENCE_SESSION!);
+    await page.getByLabel("Access code").press("Enter");
+  }
   await page.getByText("Accept terms and load directory").press("Enter");
+  if (preparation?.retryDirectory) {
+    await expect(page.getByRole("alert")).toContainText(
+      "GRID data is unavailable",
+    );
+    await page.getByRole("button", { name: "Retry directory" }).click();
+  }
+  if (preparation?.failRaw || preparation?.warm) {
+    await page.evaluate(() => (location.hash = "settings/data"));
+    await expect(
+      page.getByText(/historical series on this device/),
+    ).toBeVisible();
+    await page.evaluate(() => (location.hash = "explorer"));
+  }
   const readRows = (file: string) =>
     csv(readFileSync(home + "metadata/" + manifest[file].sha + ".csv"));
   const rosters = readRows("meta/rosters.csv");
@@ -164,12 +207,17 @@ export async function deviceJourney(
     (row) => row.team_id === team && row.series_id === sid,
   )!.team_name;
   await page.locator(".ec-target.opponent").waitFor();
-  if (mixed) await chooseReference(page, "own", "LOUD");
+  if (mixed) {
+    // Select by source even when a device team has the same display name.
+    await page.locator(".ec-target.own").click();
+    await page.getByLabel("Search teams").fill("VCT Reference");
+    await page.getByRole("button", { name: /^LOUD\b/ }).click();
+  }
   await page.locator(".ec-target.opponent").click();
   await page.getByLabel("Search teams").fill(name);
   await page
     .locator(".ec-teamrow")
-    .filter({ hasText: name })
+    .filter({ hasText: name, hasNotText: "Shared history" })
     .first()
     .click({ timeout: 15000 });
   await page.locator("#maps").click();
@@ -196,6 +244,12 @@ export async function deviceJourney(
   return {
     ids,
     transfers,
+    get requests() {
+      return requests;
+    },
+    get blobs() {
+      return blobs;
+    },
     async paired() {
       const label = await page
         .locator(".ec-match-open")

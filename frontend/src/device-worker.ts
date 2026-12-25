@@ -33,11 +33,7 @@ import {
   type RecordRow,
   type Round,
 } from "./device-index";
-const repo = "cloud9esports/stl-hackathon-2026-grid-starter";
-const rev = "af2355877299e99b27e247951415e6fb5a40fc82";
-const tree =
-  "https://api.github.com/repos/" + repo + "/git/trees/" + rev + "?recursive=1";
-const prefix = "https://raw.githubusercontent.com/" + repo + "/" + rev + "/";
+import { GridSource, SourceFailure, rev, type FileRef } from "./device-source";
 const algorithm = "device-1";
 const cap = 96 * 1024 * 1024;
 const bytes = new TextEncoder();
@@ -56,7 +52,6 @@ type Grant = {
   material: string;
   namespace: string;
 };
-type FileRef = { path: string; sha: string; size: number };
 type Item = { key: string; iv: Uint8Array; until: number; body: ArrayBuffer };
 let directoryGames = new Map<string, Game[]>();
 type Summary = {
@@ -88,10 +83,7 @@ let files = new Map<string, FileRef>(),
   games: RecordRow[] = [],
   active: Summary | undefined;
 let current: Round | undefined;
-const hex = (b: ArrayBuffer) =>
-  Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join(
-    "",
-  );
+const source = new GridSource(ensure);
 function ensure() {
   if (
     cancelled ||
@@ -168,9 +160,7 @@ async function scan(clear = false) {
     .filter((x) => !expired.includes(x))
     .reduce((n, x) => n + x.body.byteLength, 0);
 }
-let usage = 0,
-  received = 0,
-  attempts = 0;
+let usage = 0;
 async function put(key: string, data: Uint8Array) {
   ensure();
   const iv = crypto.getRandomValues(new Uint8Array(12)),
@@ -185,6 +175,7 @@ async function put(key: string, data: Uint8Array) {
     data.slice(),
   );
   if (usage + body.byteLength > cap) throw Error("storage");
+  ensure();
   await commit((s) => s.put({ key, iv, body, until }));
   cacheDeadline = Math.min(cacheDeadline, until);
   usage += body.byteLength;
@@ -218,105 +209,15 @@ async function read(key: string) {
     throw Error("corrupt");
   }
 }
-let transfer: AbortController | undefined;
-class SourceFailure extends Error {
-  constructor(readonly status: number) {
-    super(status === 429 || status === 403 ? "quota" : "source");
-  }
-}
-async function remote(url: string, max: number) {
-  const controller = new AbortController();
-  transfer = controller;
-  const signal = AbortSignal.any([
-    controller.signal,
-    AbortSignal.timeout(45000),
-  ]);
-  try {
-    try {
-      return await download(url, max, signal);
-    } catch (error) {
-      // One transient retry for an immutable event read, inside the original
-      // deadline and cumulative request/byte budgets. Never retry a denial.
-      if (
-        executing &&
-        url.endsWith(".zst") &&
-        !signal.aborted &&
-        (error instanceof TypeError ||
-          (error instanceof SourceFailure &&
-            [502, 503, 504].includes(error.status)))
-      ) {
-        await new Promise((resolve) => setTimeout(resolve, 500));
-        signal.throwIfAborted();
-        return await download(url, max, signal);
-      }
-      throw error;
-    }
-  } catch (error) {
-    ensure();
-    if (signal.aborted) throw Error("timeout");
-    if (error instanceof TypeError) throw Error("source");
-    throw error;
-  } finally {
-    transfer = undefined;
-  }
-}
-async function download(url: string, max: number, signal: AbortSignal) {
-  ensure();
-  if (received + max > 32 * 1024 * 1024) throw Error("quota");
-  if (++attempts > 18) throw Error("quota");
-  const response = await fetch(url, {
-    mode: "cors",
-    redirect: "error",
-    credentials: "omit",
-    cache: "no-store",
-    referrerPolicy: "no-referrer",
-    signal,
-  });
-  if (!response.ok || !response.body) {
-    await response.body?.cancel().catch(() => {});
-    throw new SourceFailure(response.status);
-  }
-  const reader = response.body.getReader(),
-    out = new Uint8Array(max);
-  let size = 0;
-  try {
-    while (true) {
-      ensure();
-      const { value, done } = await reader.read();
-      if (done) break;
-      if (
-        size + value.length > max ||
-        received + value.length > 32 * 1024 * 1024
-      )
-        throw Error("quota");
-      out.set(value, size);
-      size += value.length;
-      received += value.length;
-    }
-  } finally {
-    await reader.cancel();
-  }
-  return out.slice(0, size);
-}
 function json(b: Uint8Array) {
   return JSON.parse(new TextDecoder().decode(b));
 }
-async function verify(f: FileRef, data: Uint8Array) {
-  if (data.length !== f.size) throw Error("integrity");
-  const h = bytes.encode("blob " + data.length + "\0"),
-    all = new Uint8Array(h.length + data.length);
-  all.set(h);
-  all.set(data, h.length);
-  if (hex(await crypto.subtle.digest("SHA-1", all)) !== f.sha)
-    throw Error("integrity");
-}
-async function source(path: string) {
-  const f = files.get(path);
-  if (!f || f.size > 8 * 1024 * 1024) throw Error("source");
+async function directoryFile(entries: Map<string, FileRef>, path: string) {
+  const f = entries.get(path);
+  if (!f) throw Error("source");
   const key = "directory/" + path;
   const prior = await read(key);
-  const data = prior ?? (await remote(prefix + path, f.size));
-  await verify(f, data);
+  const data = await source.file(f, prior);
   if (!prior) await put(key, data);
   return data;
 }
@@ -325,55 +226,67 @@ async function directory() {
   ensure();
   usage = await scan();
   const saved = await read("directory/tree");
-  const raw = saved ?? (await remote(tree, 3 * 1024 * 1024));
+  const raw = saved ?? (await source.manifest());
   const manifest = json(raw);
   if (manifest.sha !== rev || manifest.truncated) throw Error("integrity");
-  files = new Map(
-    manifest.tree
-      .filter((f: FileRef) =>
-        /^(LICENSE\.md|meta\/(?:games|rosters)\.csv|val\/(?:series\.csv|events_\d+_grid\.jsonl\.zst))$/.test(
-          f.path,
-        ),
+  const entries = new Map<string, FileRef>();
+  for (const f of manifest.tree as FileRef[]) {
+    if (
+      !/^(LICENSE\.md|meta\/(?:games|rosters)\.csv|val\/(?:series\.csv|events_\d+_grid\.jsonl\.zst))$/.test(
+        f.path,
       )
-      .map((f: FileRef) => [f.path, f]),
-  );
+    )
+      continue;
+    if (entries.has(f.path)) throw Error("integrity");
+    entries.set(f.path, f);
+  }
   if (
-    files.get("LICENSE.md")?.sha !== "034c3a19e1e2f0c9120d908a9c41cd30d6a81be8"
+    entries.get("LICENSE.md")?.sha !==
+    "034c3a19e1e2f0c9120d908a9c41cd30d6a81be8"
   )
     throw Error("rights");
   if (!saved) await put("directory/tree", raw);
-  await source("LICENSE.md");
-  games = csv(await source("meta/games.csv")).filter(
+  await directoryFile(entries, "LICENSE.md");
+  const rows = csv(await directoryFile(entries, "meta/games.csv")).filter(
     (g) =>
       g.finished === "True" && g.session_valid === "True" && g.winner_team_id,
   );
-  directoryGames = directoryMaps(games, csv(await source("meta/rosters.csv")));
-  const ids = new Set(games.map((g) => g.series_id));
-  const series = csv(await source("val/series.csv"))
+  const maps = directoryMaps(
+    rows,
+    csv(await directoryFile(entries, "meta/rosters.csv")),
+  );
+  const ids = new Set(rows.map((g) => g.series_id));
+  const series = csv(await directoryFile(entries, "val/series.csv"))
     .filter(
       (s) =>
         ids.has(s.series_id) &&
-        files.has(s.file) &&
+        entries.has(s.file) &&
         s.file === "val/events_" + s.series_id + "_grid.jsonl.zst",
     )
     .sort(
       (a, b) => Date.parse(b.scheduled_start) - Date.parse(a.scheduled_start),
     );
-  listing = series.map((s) => ({
+  const next = series.map((s) => ({
     id: s.series_id,
     date: s.scheduled_start,
     teams: s.teams,
-    maps: directoryGames.get(s.series_id),
+    maps: maps.get(s.series_id),
     event: s.event,
-    size: files.get(s.file)!.size,
+    size: entries.get(s.file)!.size,
   }));
+  const cached = json((await read("index")) ?? bytes.encode("{}")).sid;
+  ensure();
+  files = entries;
+  games = rows;
+  directoryGames = maps;
+  listing = next;
   return {
-    cached: json((await read("index")) ?? bytes.encode("{}")).sid,
+    cached,
     series: listing.slice(0, 50),
     total: listing.length,
     usage,
-    received,
-    attempts,
+    received: source.received,
+    attempts: source.attempts,
   };
 }
 const keyOf = (gid: string, n: number) => "round/" + gid + "/" + n;
@@ -503,11 +416,13 @@ async function openSeries(sid: string, file?: File) {
     throw Error("integrity");
   // The existing encrypted index remains authoritative for replay ownership.
   const existing = await read("index");
-  current = undefined;
-  // Replacing full replay alone does not invalidate immutable compact evidence.
-  memo.clear();
-  loaded = undefined;
-  active = undefined;
+  // Keep the current replay usable until the replacement is verified.
+  function replaceReplay() {
+    current = undefined;
+    memo.clear();
+    loaded = undefined;
+    active = undefined;
+  }
   if (existing && !file) {
     const index: Summary = json(existing);
     if (
@@ -516,6 +431,7 @@ async function openSeries(sid: string, file?: File) {
       index.heatVersion === 5 &&
       index.economyVersion === 2
     ) {
+      replaceReplay();
       active = index;
       if (!histories.has(sid)) {
         let opportunitiesHere: Opportunity[] = [];
@@ -626,17 +542,22 @@ async function openSeries(sid: string, file?: File) {
           await keepTracks(index, tracks, !stored);
         }
       }
-      return { index, reused: true, received, usage, attempts };
+      return {
+        index,
+        reused: true,
+        received: source.received,
+        usage,
+        attempts: source.attempts,
+      };
     }
   }
   const space = await navigator.storage.estimate();
   if (space.quota && space.quota - (space.usage ?? 0) < cap)
     throw Error("storage");
-  const prior = await read("raw/" + ref.sha);
-  const data = file
+  const prior = file
     ? new Uint8Array(await file.arrayBuffer())
-    : (prior ?? (await remote(prefix + fileName, ref.size)));
-  await verify(ref, data);
+    : await read("raw/" + ref.sha);
+  const data = await source.file(ref, prior);
   const maps = structuredClone(directoryGames.get(sid) ?? []);
   for (const m of maps)
     if (new Set(m.participants.map((p) => p.id)).size !== m.participants.length)
@@ -653,6 +574,7 @@ async function openSeries(sid: string, file?: File) {
     stats: [],
     bytes: data.length,
   };
+  replaceReplay();
   usage = await scan(true);
   await put("raw/" + ref.sha, data);
   let last = -1;
@@ -779,7 +701,13 @@ async function openSeries(sid: string, file?: File) {
   await keepTracks(index, tracks, true);
   keepSeries(sid, observations);
   active = index;
-  return { index, reused: false, received, usage, attempts };
+  return {
+    index,
+    reused: false,
+    received: source.received,
+    usage,
+    attempts: source.attempts,
+  };
 }
 async function loadRound(gid: string, n: number) {
   ensure();
@@ -1165,8 +1093,8 @@ async function run(cmd: string, value: any) {
         compact: !currentFull,
         reused: true,
         usage,
-        received,
-        attempts,
+        received: source.received,
+        attempts: source.attempts,
         retained: [...trackCache.keys()],
       };
     }
@@ -1341,7 +1269,7 @@ self.onmessage = (e) => {
     const acknowledged = stamp?.runId === target && pending.has(target);
     if (acknowledged) {
       stopped.add(target);
-      if (executing?.runId === target) transfer?.abort();
+      if (executing?.runId === target) source.abort();
     }
     self.postMessage({
       command: "cancelRun",
@@ -1355,6 +1283,7 @@ self.onmessage = (e) => {
       Number.isSafeInteger(e.data.generation) &&
       e.data.generation > generation
     ) {
+      source.abort();
       generation = e.data.generation;
       scopeRevision = null;
       scope = [];
@@ -1377,6 +1306,7 @@ self.onmessage = (e) => {
     pending.add(stamp.runId);
   }
   if (e.data.cmd === "cancel") {
+    source.abort();
     cancelled = true;
     return;
   }
@@ -1420,6 +1350,7 @@ self.onmessage = (e) => {
         error: [
           "cancelled",
           "expired",
+          "access",
           "quota",
           "integrity",
           "source",

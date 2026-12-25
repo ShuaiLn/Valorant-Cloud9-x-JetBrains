@@ -48,6 +48,7 @@ MANAGEMENT_PIN = "eac54ea4b439a1ed53dc130ac6d0caff173d914e56d6b21223bd077c2a36c1
 
 ACCEPTANCE_PIN = "1a969e73cbf67ad8507519b8c1ffb481d34f8917ae4fcbe292d63550a520bbf0"
 PREPARATION_PIN = "803cebeccec728f73dfa728af3efe0f532b160dd2d36d6c48e76e178d90a3fb6"
+GRID_SOURCE_PIN = "15953868bdf022ae2ccb3fed04e69212662a0b65caa816d72bfb772684252a78"
 
 
 def checked_predecessor():
@@ -88,13 +89,23 @@ def checked_predecessor():
     require(sha(acceptance) == ACCEPTANCE_PIN, "EC-12 transition drift")
     preparation = delta.with_name("changes-preparation-001.json")
     require(sha(preparation) == PREPARATION_PIN, "Preparation transition drift")
+    retrieval = delta.with_name("changes-grid-source-001.json")
+    require(sha(retrieval) == GRID_SOURCE_PIN, "GRID source transition drift")
+    grid = json.loads(retrieval.read_bytes())
+    for name, change in grid.items():
+        require(sha(name) == change["current"], "GRID source input drift " + name)
+
+    def prepared(path):
+        name = Path(path).as_posix()
+        return grid[name]["prior"] if name in grid else sha(path)
+
     fixes = json.loads(preparation.read_bytes())
     for name, change in fixes.items():
-        require(sha(name) == change["current"], "Preparation input drift " + name)
+        require(prepared(name) == change["current"], "Preparation input drift " + name)
 
     def ec12(path):
         name = Path(path).as_posix()
-        return fixes[name]["prior"] if name in fixes else sha(path)
+        return fixes[name]["prior"] if name in fixes else prepared(path)
 
     changes12 = json.loads(acceptance.read_bytes())
     for name, change in changes12.items():

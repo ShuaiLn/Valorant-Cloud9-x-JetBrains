@@ -616,6 +616,14 @@ export function SelectionWorkspace({
         </Dialog>
       )}
       <div hidden={!selectionPath} className="ec-selection">
+        {w.confirmed && !w.list && !w.busy && w.notice && (
+          <p role="alert">
+            {w.notice}{" "}
+            <button onClick={() => w.command("connect")}>
+              Retry directory
+            </button>
+          </p>
+        )}
         {lostDevice && (
           <p role="alert">
             Device access ended. The private selection was cleared. {w.state}.{" "}

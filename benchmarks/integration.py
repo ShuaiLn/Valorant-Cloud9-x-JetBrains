@@ -37,21 +37,84 @@ def offline(event, args):
         raise PermissionError("External connection disabled for this test")
 
 
+@contextmanager
+def grid_https():
+    """Exercise Secure session cookies on WebKit, including Windows loopback."""
+    from datetime import datetime, timedelta, timezone
+    from ipaddress import ip_address
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    host = "127.0.0.1"
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, host)])
+    now = datetime.now(timezone.utc)
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(now - timedelta(minutes=1))
+        .not_valid_after(now + timedelta(hours=1))
+        .add_extension(x509.SubjectAlternativeName([x509.IPAddress(ip_address(host))]), False)
+        .sign(key, hashes.SHA256())
+    )
+    with TemporaryDirectory(dir=settings.root / "cache") as folder:
+        pem = Path(folder) / "loopback.pem"
+        pem.write_bytes(
+            cert.public_bytes(serialization.Encoding.PEM)
+            + key.private_bytes(
+                serialization.Encoding.PEM,
+                serialization.PrivateFormat.PKCS8,
+                serialization.NoEncryption(),
+            )
+        )
+        previous = settings.origin, settings.browser_origins
+        settings.origin = "https://127.0.0.1:5173"
+        settings.browser_origins = {settings.origin}
+        try:
+            yield str(pem)
+        finally:
+            settings.origin, settings.browser_origins = previous
+
+
 def run(files):
     if not settings.local or settings.origin != "http://127.0.0.1:5173":
         raise RuntimeError("Loopback only")
     sys.addaudithook(offline)
     for name in NAMES:
         os.environ.pop(name, None)
+    if files == ["grid33"]:
+        with grid_https() as cert:
+            return _serve(files, cert)
+    return _serve(files)
+
+
+def _serve(files, cert=None):
     password = secrets.token_urlsafe()
     os.environ["ADMIN_ACCESS_HASH"] = encode_password(password)
     app.mount("/", StaticFiles(directory="frontend/dist", html=True))
     server = uvicorn.Server(
         uvicorn.Config(
-            app, host="127.0.0.1", port=5173, lifespan="off", access_log=False, log_level="warning"
+            app, host="127.0.0.1", port=5173, lifespan="off", access_log=False, log_level="warning",
+            ssl_certfile=cert,
         )
     )
-    thread = threading.Thread(target=server.run, daemon=True)
+    def run_server():
+        if cert and sys.platform == "win32":
+            # Proactor TLS shutdown can lose connection_lost on a browser reset.
+            import asyncio
+
+            asyncio.run(server.serve(), loop_factory=asyncio.SelectorEventLoop)
+        else:
+            server.run()
+
+    thread = threading.Thread(target=run_server, daemon=True)
     thread.start()
     for _ in range(120):
         if server.started:
@@ -88,6 +151,8 @@ def run(files):
                     temporary("project" if key in ("INTEGRATION", "STUDY") else "summary")
                 )
             env["COACH_ADMIN"] = password
+            if "grid33" in files and "PLAYWRIGHT_BROWSERS_PATH" in os.environ:
+                env["PLAYWRIGHT_BROWSERS_PATH"] = os.environ["PLAYWRIGHT_BROWSERS_PATH"]
             if "settings33" in files:
                 label = "Management rehearsal " + secrets.token_hex(6)
                 stack.enter_context(temporary("summary", label=label))
@@ -107,6 +172,9 @@ def run(files):
             choices = {"integration", "study", "lab", "coach", "isolation","briefing33","settings33"}
             if "briefing33" in files and os.getenv("EC10_CAPTURE") == "1":
                 env["EC10_CAPTURE"] = "1"
+            if cert:
+                choices.add("grid33")
+                env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
             if {"foundations33","findings33","acceptance33","preparation33"}.intersection(files):
                 choices.update({"foundations33","findings33","acceptance33","preparation33"})
                 env["EVIDENCE_SESSION"] = stack.enter_context(temporary("evaluation"))
