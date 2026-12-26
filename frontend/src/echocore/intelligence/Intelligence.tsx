@@ -12,7 +12,7 @@ import { catalog } from "../../heat-plane";
 import { norm } from "../../device-scope";
 import { AgentIcon } from "../replay/Board";
 import {
-  unpack,
+  readProjection,
   type Batch,
   type Analysis,
   type Query,
@@ -22,7 +22,8 @@ import { describe } from "./Details";
 import { Performance, percent, Plot } from "./Plots";
 import { Related } from "../simulation/Economy";
 import { Ledger } from "./Ledger";
-import { fragment, type Route } from "../navigation/routes";
+import type { Selection } from "../selection/state";
+import { type Route } from "../navigation/routes";
 
 const labels = [
   "Match Overview",
@@ -43,13 +44,13 @@ const routes: Route[] = [
   "match",
   "opponent",
 ];
-function useSticky(active: boolean) {
+function useSticky() {
   const root = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const section = root.current,
       score = document.querySelector<HTMLElement>(".ec-score");
     const nav = section?.querySelector<HTMLElement>(".ec-local");
-    if (!section || !nav || !active) return;
+    if (!section || !nav) return;
     const html = document.documentElement,
       old = html.style.scrollPaddingTop;
     let frame = 0;
@@ -76,7 +77,7 @@ function useSticky(active: boolean) {
       window.removeEventListener("resize", measure);
       document.fonts.removeEventListener("loadingdone", measure);
     };
-  }, [active]);
+  }, []);
   return root;
 }
 function Portrait({
@@ -95,18 +96,33 @@ function Portrait({
 export default function Intelligence({
   route,
   children,
+  selection,
+  reference = false,
+  summary,
 }: {
   route: Route;
-  children: ReactNode;
+  selection?: Selection;
+  reference?: boolean;
+  summary?: (detail: boolean) => ReactNode;
+  children?: (route: Route) => ReactNode;
 }) {
   const state = useContext(Context)!;
-  const revision = state.current?.revision;
-  const branch = state.branch;
+  const revision = reference ? undefined : state.current?.revision;
+  const branch = reference ? undefined : state.branch;
+  const targetMatch = reference ? selection?.activeMatch : state.target;
+  const device = selection?.device;
+  const available = !reference && state.active;
+  const team =
+    targetMatch && "team" in targetMatch && typeof targetMatch.team === "string"
+      ? targetMatch.team
+      : undefined;
   const origin = useRef<string | undefined>(undefined);
   const mapKey = JSON.stringify([
-    revision,
-    state.target?.sid,
-    state.target?.mapId,
+    state.scope,
+    reference,
+    team,
+    targetMatch?.sid,
+    targetMatch?.mapId,
   ]);
   // A temporary evidence visit can change the scoreboard without changing the analysis.
   const last = useRef(mapKey);
@@ -118,26 +134,31 @@ export default function Intelligence({
   const [query, set] = useState<Query>({});
   const [tab, select] = useState(Math.max(0, routes.indexOf(route)));
   const [ready, show] = useState(false);
-  useLayoutEffect(() => {
-    if (!revision) {
-      load(undefined);
-      set({});
-      highlight(undefined);
-      show(false);
-      expand(false);
-    }
-  }, [revision]);
   const [icons, assign] = useState<Record<string, string>>();
-  const [data, load] = useState<{ key: string; a?: Analysis }>();
+  const [data, load] = useState<{
+    key: string;
+    owner?: string;
+    view: string;
+    a?: Analysis;
+    revision?: string;
+    error?: string;
+  }>();
   const [style, mode] = useState(false);
   const [point, highlight] = useState<Moment>();
   const [previous, remember] = useState<{ tab: number; top: number }>();
   const [family, filter] = useState<string>();
   const [extra, expand] = useState(false);
-  const root = useSticky(!!revision);
+  const root = useSticky();
   const [sync, refresh] = useState(0);
-  const key = JSON.stringify([revision, query, sync]);
-  const a = data?.key === key ? data.a : undefined;
+  const view = JSON.stringify([state.scope, reference, query]);
+  const key = JSON.stringify([view, revision, sync]);
+  // Retain compatible unranked charts while their linked patterns arrive.
+  const a =
+    available &&
+    data?.view === view &&
+    (!data.revision || data.revision === revision)
+      ? data.a
+      : undefined;
   const panel = useRef<HTMLDivElement>(null);
   function align() {
     const node = root.current,
@@ -149,7 +170,7 @@ export default function Intelligence({
   }
   useEffect(() => {
     const node = root.current;
-    if (!node || !revision) return;
+    if (!node) return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         show(true);
@@ -158,9 +179,8 @@ export default function Intelligence({
     });
     io.observe(node);
     return () => io.disconnect();
-  }, [revision]);
-  useEffect(() => {
-    if (!revision) return;
+  }, []);
+  useLayoutEffect(() => {
     if (state.highlight) return;
     if (origin.current) {
       const restored = origin.current === mapKey;
@@ -179,79 +199,75 @@ export default function Intelligence({
         panel.current?.focus({ preventScroll: true });
       });
     } else {
-      const { sid, mapId } = state.target;
+      const { sid, mapId } = targetMatch ?? {};
       set({
         sid,
         mapId,
-        team:
-          "team" in state.target && typeof state.target.team === "string"
-            ? state.target.team
-            : undefined,
+        team,
       });
       select(Math.max(0, routes.indexOf(route)));
       highlight(undefined);
       filter(undefined);
     }
-  }, [
-    state.highlight,
-    branch,
-    route,
-    revision,
-    branch ? null : state.target?.sid,
-    branch ? null : state.target?.mapId,
-    branch || !("team" in state.target) ? null : state.target.team,
-  ]);
+  }, [state.highlight, branch, route, branch ? null : mapKey]);
   useEffect(() => {
     if (
       !ready ||
-      !revision ||
+      !available ||
       !state.client ||
       state.detail ||
       data?.key === key
     )
       return;
-    const signal = new AbortController();
-    const client = state.client;
-    async function read() {
-      if (
-        client &&
-        "analysis" in client &&
-        typeof client.analysis === "function"
-      ) {
-        return unpack(
-          await client.analysis(
-            { focus: state.focus, revision, analysis: query },
-            signal.signal,
-          ),
-        );
-      }
-      const parts: Batch[] = [];
-      do {
-        signal.signal.throwIfAborted();
-        const part = await client!.call<Batch & { revision: string }>(
-          "findings",
-          {
-            focus: state.focus,
-            revision,
-            analysis: query,
-            offset: parts.length,
-          },
-          signal.signal,
-        );
-        if (part.revision !== revision) throw Error("expired");
-        parts.push(part);
-      } while (parts.at(-1)!.next != null);
-      return unpack(parts);
-    }
-    read()
+    const controller = new AbortController();
+    const signal = controller.signal,
+      client = state.client;
+    const timer = window.setTimeout(
+      () => {
+        controller.abort();
+        load({ key, view, error: "timeout" });
+      },
+      "analysis" in client ? 120000 : 30000,
+    );
+    const request = { focus: state.focus, revision, analysis: query };
+    const read = () =>
+      "analysis" in client
+        ? client.analysis(request, signal)
+        : readProjection(
+            request,
+            (offset, snapshot) =>
+              client.call<Batch & { revision?: string; snapshot?: string }>(
+                revision ? "findings" : "observations",
+                { ...request, offset, snapshot },
+                signal,
+              ),
+            signal,
+          );
+    void read()
       .then((a) => {
-        if (!signal.signal.aborted) load({ a, key });
+        if (!state.authorized()) throw Error("expired");
+        if (!signal.aborted)
+          load({ a, key, view, revision, owner: state.scope });
       })
-      .catch(() => {
-        if (!signal.signal.aborted) load({ key });
-      });
-    return () => signal.abort();
-  }, [ready, key, state.client, !!state.detail]);
+      .catch((e) => {
+        if (!signal.aborted)
+          load((old) => ({
+            key,
+            view,
+            owner: state.scope,
+            error: e instanceof Error ? e.message : "invalid",
+            a:
+              old?.view === view && !old.revision && state.authorized()
+                ? old.a
+                : undefined,
+          }));
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [ready, available, key, state.client, !!state.detail]);
   useEffect(() => {
     if (ready && !icons)
       void catalog()
@@ -276,7 +292,13 @@ export default function Intelligence({
     highlight(undefined);
     filter(undefined);
     if (q !== query || query.player || query.family || query.page)
-      set({ ...q, page: 0, player: undefined, family: undefined });
+      set({
+        ...q,
+        page: 0,
+        player:
+          q === query && [1, 3, 4, 5, 6, 8].includes(t) ? q.player : undefined,
+        family: undefined,
+      });
     requestAnimationFrame(align);
   }
   const update = (q: Partial<Query>) => {
@@ -289,11 +311,63 @@ export default function Intelligence({
       : undefined;
   const relatedPoint =
     point ?? a?.rounds.find((r) => r.round === activeRound)?.anchor;
-  const subject = a?.roster.find((p) => p.id === query.player);
+  const assigned = device?.ready.find(
+    (x) =>
+      x.sid === (query.sid ?? device.sid) &&
+      x.mapId === (query.mapId ?? device.map?.mapId) &&
+      (!query.team || query.team === x.team),
+  );
+  const game =
+    assigned &&
+    device?.list?.series
+      .find((x) => x.id === assigned.sid)
+      ?.maps.find((x) => x.mapId === assigned.mapId);
+  const sameMap =
+    data?.owner === state.scope &&
+    data?.a &&
+    data.a.sid === (query.sid ?? data.a.sid) &&
+    data.a.mapId === (query.mapId ?? data.a.mapId) &&
+    (!query.team || data.a.context.team === query.team);
+  const roster = available
+    ? (a?.roster ??
+      (sameMap ? data?.a?.roster : undefined) ??
+      game?.participants.filter(
+        (p) => p.teamId === assigned?.team && p.id && p.name,
+      ))
+    : undefined;
+  const entryTeam =
+    selection?.activeMatch?.team ?? selection?.scope?.request.teams[0];
+  const entries = entryTeam
+    ? Object.values(selection?.scope?.teams[entryTeam]?.modules ?? {}).flatMap(
+        (m) => m.selected,
+      )
+    : [];
+  const entry = entries.find(
+    (e) => !selection?.activeMatch || e.id === selection.activeMatch.sid,
+  );
+  const side =
+    entryTeam && entry
+      ? (entry.teamIds?.indexOf(entryTeam) ??
+        entry.names.indexOf(entryTeam.replace(/^vct:/, "")))
+      : -1;
+  const namesOnly =
+    summary && !available && side >= 0 ? entry?.rosters?.[side] : undefined;
+  const [listed, mark] = useState<string>();
+  useLayoutEffect(() => mark(undefined), [mapKey]);
+  const players =
+    roster ??
+    [...new Set(namesOnly?.filter(Boolean))].map((name) => ({
+      id: JSON.stringify([entryTeam, entry?.id, name]),
+      name,
+      agent: "",
+    }));
+  const subject = players.find(
+    (p) => p.id === (namesOnly ? listed : query.player),
+  );
   const compact = !!subject && [1, 5, 8].includes(tab);
   function inspect(i: number) {
     const t = a!.trend[i];
-    update({ sid: t.sid, mapId: t.mapId });
+    update({ sid: t.sid, mapId: t.mapId, player: undefined });
   }
   const currentTeam = a?.context.team;
   const other = a?.teams.find(([id]) => id !== currentTeam);
@@ -306,253 +380,348 @@ export default function Intelligence({
       aria-label="Detailed Analysis"
     >
       <h2>Detailed Analysis</h2>
-      {revision ? (
-        <>
-          {a && (
-            <div className="ec-players ec-scroll" aria-label="Players">
-              {a.roster.map((p) => (
-                <button
-                  key={p.id}
-                  data-linked={
-                    branch?.moment === point && !!point && point.player === p.id
-                  }
-                  aria-pressed={subject?.id === p.id}
-                  data-holder={
-                    tab === 4 &&
-                    a.rounds.some(
-                      (r) =>
-                        (!point || point.round === r.round) &&
-                        r.facts.some(
-                          (f) =>
-                            f.family === "operator" &&
-                            f.subject === p.id &&
-                            f.phrase.includes("held an Operator"),
-                        ),
-                    )
-                  }
-                  onClick={() => {
-                    update({
-                      player: p.id === query.player ? undefined : p.id,
-                      family: undefined,
-                    });
-                    filter(undefined);
-                    if ([0, 2, 7].includes(tab)) select(1);
-                  }}
-                >
-                  <Portrait agent={p.agent} icons={icons} />
-                  <span>{p.name}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="ec-local" data-glass="control">
-            <Switch
-              tabs
-              label="Detailed Analysis"
-              items={labels}
-              selected={labels[target]}
-              name={(v) => names[labels.indexOf(v)]}
-              choose={(v) => change(labels.indexOf(v))}
-            />
-          </div>
-          <div
-            role="tabpanel"
-            ref={panel}
-            tabIndex={-1}
-            aria-label={names[target]}
-          >
-            {saved && <button onClick={saved}>Return to finding</button>}
-            {!a ? (
-              data?.key === key ? (
-                <p role="alert">
-                  Linked analysis unavailable.{" "}
-                  <button onClick={() => refresh(sync + 1)}>Retry</button>
-                </p>
-              ) : (
-                <p role="status">Loading observations…</p>
+
+      <div className="ec-players ec-scroll" aria-label="Players">
+        {!players.length && (
+          <span role="status">
+            {available && (!ready || data?.key !== key)
+              ? "Loading players…"
+              : "No verified roster for this selection."}
+          </span>
+        )}
+        {players.map((p) => (
+          <button
+            key={p.id}
+            data-linked={
+              branch?.moment === point && !!point && point.player === p.id
+            }
+            aria-pressed={subject?.id === p.id}
+            data-holder={
+              tab === 4 &&
+              a?.rounds.some(
+                (r) =>
+                  (!point || point.round === r.round) &&
+                  r.facts.some(
+                    (f) =>
+                      f.family === "operator" &&
+                      f.subject === p.id &&
+                      f.phrase.includes("held an Operator"),
+                  ),
               )
+            }
+            onClick={() => {
+              if (namesOnly) {
+                mark(listed === p.id ? undefined : p.id);
+                return;
+              }
+              update({
+                player: p.id === query.player ? undefined : p.id,
+                family: undefined,
+              });
+              filter(undefined);
+              if ([0, 2, 7].includes(tab)) select(1);
+            }}
+          >
+            {p.agent ? (
+              <Portrait agent={p.agent} icons={icons} />
             ) : (
-              <>
-                <div className="ec-actions">
-                  <Choice
-                    label="Team"
-                    value={currentTeam!}
-                    options={Object.fromEntries(a.teams)}
-                    select={(team) => change(tab === 6 ? 1 : tab, { team })}
-                  />
-                  <Choice
-                    label="Historical map"
-                    value={String(
-                      a.maps.findIndex(
-                        (v) => v.sid === a.sid && v.mapId === a.mapId,
-                      ),
-                    )}
-                    options={Object.fromEntries(
-                      a.maps.map((t, i) => [
-                        i,
-                        t.date + " · " + t.map + " · " + (i + 1),
-                      ]),
-                    )}
-                    select={(i) => {
-                      const t = a.maps[Number(i)];
-                      change(tab === 6 ? 1 : tab, {
-                        team: currentTeam,
-                        sid: t.sid,
-                        mapId: t.mapId,
-                      });
-                    }}
-                  />
-                  <Choice
-                    label="Side"
-                    value={query.side ?? ""}
-                    options={Object.fromEntries(
-                      ["", ...a.sides].map((s) => [s, s || "Both sides"]),
-                    )}
-                    select={(side) => update({ side })}
-                  />
-                  {other && [1, 8].includes(tab) && (
-                    <button
-                      onClick={() =>
-                        change(tab === 8 ? 1 : 8, { team: other[0] })
-                      }
-                    >
-                      {tab === 8 ? "Team" : "Opponent"} Intelligence
-                    </button>
-                  )}
-                  {[4, 7].includes(tab) && (
-                    <button onClick={() => change(tab === 4 ? 7 : 4)}>
-                      {tab === 4 ? "Spike Intelligence" : "Operator Profiler"}
-                    </button>
-                  )}
-                </div>
-                <p className="ec-kicker">
-                  {scope?.name} · {scope?.date} · {scope?.map} {scope?.patch} ·{" "}
-                  {a.rounds.length} rounds
-                  {!state.current?.final ? " · Partial history" : ""}
+              <span className="ec-initial" aria-hidden>
+                {p.name.slice(0, 1)}
+              </span>
+            )}
+            <span>{p.name}</span>
+          </button>
+        ))}
+      </div>
+      <div className="ec-local" data-glass="control">
+        <Switch
+          tabs
+          label="Detailed Analysis"
+          items={labels}
+          selected={labels[target]}
+          name={(v) => names[labels.indexOf(v)]}
+          choose={(v) => change(labels.indexOf(v))}
+        />
+      </div>
+      <div role="tabpanel" ref={panel} tabIndex={-1} aria-label={names[target]}>
+        {saved && <button onClick={saved}>Return to finding</button>}
+        {!reference && state.current?.incomplete && (
+          <p role="alert">
+            Some tactical observations could not be prepared. Ranking is
+            unavailable for this sample.
+          </p>
+        )}
+        {!reference &&
+          !state.current?.incomplete &&
+          state.current?.rows?.length === 0 && (
+            <p role="status">
+              {state.current.final
+                ? "No eligible tactical findings in this selection."
+                : "Partial coverage. No supported tactical findings in the available rounds."}
+            </p>
+          )}
+        {summary && [0, 1, 8].includes(tab) && summary(tab !== 0)}
+        {namesOnly && subject && (
+          <p>{subject.name} · Individual round evidence unavailable.</p>
+        )}
+        <div
+          className="ec-module"
+          role="region"
+          aria-label={names[target] + " visualization"}
+          data-state={
+            !available
+              ? "unavailable"
+              : data?.key === key && data.error
+                ? "error"
+                : !a
+                  ? sync
+                    ? "retrying"
+                    : "loading"
+                  : !revision || !state.current?.final
+                    ? "partial"
+                    : "ready"
+          }
+        >
+          {available &&
+            data?.key === key &&
+            data.error &&
+            (["evidence", "expired", "storage"].includes(data.error) ? (
+              <p role="status">
+                {data.error === "storage"
+                  ? "This view exceeds the local evidence limit. Narrow the selection."
+                  : data.error === "expired"
+                    ? "Access to this evidence expired. Review your selection."
+                    : "No eligible observations for this selection."}
+              </p>
+            ) : (
+              <p role="alert">
+                Could not load {names[target]}.{" "}
+                <button onClick={() => refresh((n) => n + 1)}>
+                  Retry module
+                </button>
+              </p>
+            ))}
+          {!a ? (
+            <div className="ec-module-space">
+              <h3>
+                {
+                  [
+                    "Score progression",
+                    "Team performance",
+                    "Composition changes",
+                    "Cast timing",
+                    "Operator observations",
+                    "Economy timeline",
+                    "Player performance",
+                    "Spike timeline",
+                    "Opponent performance",
+                  ][tab]
+                }
+              </h3>
+              {!available ? (
+                <p role="status">
+                  Round evidence is unavailable for this selection.
                 </p>
-                {subject && (
-                  <h3>
-                    {subject.name} · {subject.agent}
-                  </h3>
+              ) : data?.key !== key ? (
+                <p role="status">
+                  <progress aria-label={names[target]} />{" "}
+                  {sync ? "Retrying observations…" : "Loading observations…"}
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <>
+              <div className="ec-actions">
+                <Choice
+                  label="Team"
+                  value={currentTeam!}
+                  options={Object.fromEntries(a.teams)}
+                  select={(team) => change(tab === 6 ? 1 : tab, { team })}
+                />
+                <Choice
+                  label="Historical map"
+                  value={String(
+                    a.maps.findIndex(
+                      (v) => v.sid === a.sid && v.mapId === a.mapId,
+                    ),
+                  )}
+                  options={Object.fromEntries(
+                    a.maps.map((t, i) => [
+                      i,
+                      t.date + " · " + t.map + " · " + (i + 1),
+                    ]),
+                  )}
+                  select={(i) => {
+                    const t = a.maps[Number(i)];
+                    change(tab === 6 ? 1 : tab, {
+                      team: currentTeam,
+                      sid: t.sid,
+                      mapId: t.mapId,
+                    });
+                  }}
+                />
+                <Choice
+                  label="Side"
+                  value={query.side ?? ""}
+                  options={Object.fromEntries(
+                    ["", ...a.sides].map((s) => [s, s || "Both sides"]),
+                  )}
+                  select={(side) => update({ side })}
+                />
+                {other && [1, 8].includes(tab) && (
+                  <button
+                    onClick={() =>
+                      change(tab === 8 ? 1 : 8, { team: other[0] })
+                    }
+                  >
+                    {tab === 8 ? "Team" : "Opponent"} Intelligence
+                  </button>
                 )}
-                {point && (
-                  <div className="ec-actions ec-chosen" aria-live="polite">
-                    <span>
-                      Round {point.round} · Event {point.index + 1} ·{" "}
-                      {describe(point)}
-                    </span>
-                    <button
-                      onClick={() =>
-                        state.jump(point, currentTeam!, [subject?.id])
-                      }
-                    >
-                      View Replay
-                    </button>
-                  </div>
+                {[4, 7].includes(tab) && (
+                  <button onClick={() => change(tab === 4 ? 7 : 4)}>
+                    {tab === 4 ? "Spike Intelligence" : "Operator Profiler"}
+                  </button>
                 )}
-                {compact && (
-                  <>
-                    <Performance
-                      a={a}
-                      inspect={highlight}
-                      compact
-                      open={inspect}
-                    />
-                    <button
-                      onClick={() => {
-                        remember({ tab, top: scrollY });
-                        select(6);
-                        requestAnimationFrame(align);
-                      }}
-                    >
-                      More
-                    </button>
-                  </>
-                )}
-                {tab === 6 && (
+              </div>
+              <p className="ec-kicker">
+                {scope?.name} · {scope?.date} · {scope?.map} {scope?.patch} ·{" "}
+                {a.rounds.length} rounds
+                {!revision
+                  ? " · Ranked findings unavailable"
+                  : !state.current?.final
+                    ? " · Partial history"
+                    : ""}
+              </p>
+              {subject && (
+                <h3>
+                  {subject.name} · {subject.agent}
+                </h3>
+              )}
+              {point && (
+                <div className="ec-actions ec-chosen" aria-live="polite">
+                  <span>
+                    Round {point.round} · Event {point.index + 1} ·{" "}
+                    {describe(point)}
+                  </span>
+                  <button
+                    onClick={() =>
+                      state.jump(point, currentTeam!, [subject?.id])
+                    }
+                  >
+                    View Replay
+                  </button>
+                </div>
+              )}
+              {compact && (
+                <>
+                  <Performance
+                    a={a}
+                    inspect={highlight}
+                    compact
+                    open={inspect}
+                  />
                   <button
                     onClick={() => {
-                      select(previous?.tab ?? 1);
-                      remember(undefined);
-                      if (previous)
-                        requestAnimationFrame(() =>
-                          window.scrollTo(0, previous.top),
-                        );
+                      remember({ tab, top: scrollY });
+                      select(6);
+                      requestAnimationFrame(align);
                     }}
                   >
-                    Return to {labels[previous?.tab ?? 1]}
+                    More
                   </button>
-                )}
-                {[1, 6, 8].includes(tab) && !compact && (
-                  <>
-                    <p>
-                      Rounds won · {percent(a.overview.wins)}{" "}
-                      {a.comparison.effect != null &&
-                        " · " + a.comparison.label}
-                    </p>
-                    {tab !== 6 && (
-                      <Switch
-                        label="Team measures"
-                        items={["Performance", "Style"]}
-                        selected={style ? "Style" : "Performance"}
-                        name={(v) => v}
-                        choose={(v) => mode(v === "Style")}
+                </>
+              )}
+              {tab === 6 && (
+                <button
+                  onClick={() => {
+                    select(previous?.tab ?? 1);
+                    remember(undefined);
+                    if (previous)
+                      requestAnimationFrame(() =>
+                        window.scrollTo(0, previous.top),
+                      );
+                  }}
+                >
+                  Return to {labels[previous?.tab ?? 1]}
+                </button>
+              )}
+              {[1, 6, 8].includes(tab) && !compact && (
+                <>
+                  <p>
+                    Rounds won · {percent(a.overview.wins)}{" "}
+                    {a.comparison.effect != null && " · " + a.comparison.label}
+                  </p>
+                  {tab !== 6 && (
+                    <Switch
+                      label="Team measures"
+                      items={["Performance", "Style"]}
+                      selected={style ? "Style" : "Performance"}
+                      name={(v) => v}
+                      choose={(v) => mode(v === "Style")}
+                    />
+                  )}
+                  {style ? (
+                    <details open>
+                      <summary>Cast distribution</summary>
+                      <Plot
+                        labels={["None", "One", "Multiple"]}
+                        values={a.overview.bins.map((n) =>
+                          a.overview.bins.reduce((x, y) => x + y)
+                            ? (100 * n) /
+                              a.overview.bins.reduce((x, y) => x + y)
+                            : null,
+                        )}
+                        choose={(i) =>
+                          highlight(
+                            a.rounds.find(
+                              (r) =>
+                                r.clean && Math.min(2, r.casts.length) === i,
+                            )?.anchor,
+                          )
+                        }
                       />
-                    )}
-                    {style ? (
-                      <details open>
-                        <summary>Cast distribution</summary>
-                        <Plot
-                          labels={["None", "One", "Multiple"]}
-                          values={a.overview.bins.map((n) =>
-                            a.overview.bins.reduce((x, y) => x + y)
-                              ? (100 * n) /
-                                a.overview.bins.reduce((x, y) => x + y)
-                              : null,
-                          )}
-                          choose={(i) =>
-                            highlight(
-                              a.rounds.find(
-                                (r) =>
-                                  r.clean && Math.min(2, r.casts.length) === i,
-                              )?.anchor,
-                            )
-                          }
-                        />
-                        <p>
-                          Clean rounds with zero, one or multiple casts ·{" "}
-                          {a.overview.bins.join(" / ")}.{" "}
-                          {a.overview.first != null &&
-                            "Median first cast " +
-                              a.overview.first.toFixed(2) +
-                              " s across " +
-                              a.overview.timed +
-                              " timed rounds."}
-                        </p>
-                      </details>
-                    ) : (
-                      <Performance a={a} inspect={highlight} open={inspect} />
-                    )}
-                  </>
-                )}
-                {tab === 3 && (
-                  <button
-                    aria-pressed={!subject}
-                    onClick={() => update({ player: undefined })}
+                      <p>
+                        Clean rounds with zero, one or multiple casts ·{" "}
+                        {a.overview.bins.join(" / ")}.{" "}
+                        {a.overview.first != null &&
+                          "Median first cast " +
+                            a.overview.first.toFixed(2) +
+                            " s across " +
+                            a.overview.timed +
+                            " timed rounds."}
+                      </p>
+                    </details>
+                  ) : (
+                    <Performance a={a} inspect={highlight} open={inspect} />
+                  )}
+                </>
+              )}
+              {tab === 3 && (
+                <button
+                  aria-pressed={!subject}
+                  onClick={() => update({ player: undefined })}
+                >
+                  General
+                </button>
+              )}
+              <Ledger
+                a={a}
+                tab={tab}
+                point={tab === 5 ? relatedPoint : point}
+                select={highlight}
+                jump={(m) => state.jump(m, currentTeam!, [subject?.id])}
+                portrait={(name) => <Portrait agent={name} icons={icons} />}
+              />
+              {revision &&
+                data?.revision === revision &&
+                (a.total > 0 || family) && (
+                  <details
+                    open
+                    className="ec-linked-findings"
+                    aria-label={
+                      family ? "Same-family findings" : "Linked findings"
+                    }
                   >
-                    General
-                  </button>
-                )}
-                <Ledger
-                  a={a}
-                  tab={tab}
-                  point={tab === 5 ? relatedPoint : point}
-                  select={highlight}
-                  jump={(m) => state.jump(m, currentTeam!, [subject?.id])}
-                  portrait={(name) => <Portrait agent={name} icons={icons} />}
-                />
-                {(a.total > 0 || family) && (
-                  <details open className="ec-findings">
                     <summary>
                       {family ? "Same-family findings" : "Linked findings"} ·{" "}
                       {a.total}
@@ -588,51 +757,30 @@ export default function Intelligence({
                     )}
                   </details>
                 )}
-              </>
-            )}
-          </div>
-          {a && (
-            <Related
-              revision={revision}
-              a={a}
-              point={relatedPoint}
-              select={highlight}
-              jump={(m, team) => state.jump(m, team)}
-            />
+            </>
           )}
-          <nav className="quick">
-            <a href="#analysis/vod">Video &amp; Highlights</a>
-            <a href="#analysis/limits">Limitations</a>
-          </nav>
-        </>
-      ) : (
-        <Choice<string>
-          label="Analysis section"
-          options={Object.fromEntries(
-            routes.map((r, i) => [
-              r,
-              [
-                ...labels,
-                "Player Intelligence",
-                "Match history",
-                "Opponent Intelligence",
-              ][i],
-            ]),
-          )}
-          value={route}
-          select={(r) => {
-            location.hash = fragment(r as Route);
-          }}
+        </div>
+      </div>
+      {a && (
+        <Related
+          revision={revision}
+          a={a}
+          point={relatedPoint}
+          select={highlight}
+          jump={(m, team) => state.jump(m, team)}
         />
       )}
-      {revision ? (
-        <details onToggle={(e) => expand(e.currentTarget.open)}>
-          <summary>Source reports</summary>
-          {extra && children}
-        </details>
-      ) : (
-        children
-      )}
+      <nav className="quick">
+        <a href="#analysis/vod">Video &amp; Highlights</a>
+        <a href="#analysis/limits">Limitations</a>
+      </nav>
+      <details onToggle={(e) => expand(e.currentTarget.open)}>
+        <summary>Source reports</summary>
+        {extra &&
+          children?.(
+            tab === 7 ? "tactical/operator-profiler" : (routes[tab] ?? route),
+          )}
+      </details>
     </section>
   );
 }

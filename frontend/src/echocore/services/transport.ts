@@ -60,6 +60,7 @@ export type Command =
   | "renew"
   | "directory"
   | "findings"
+  | "observations"
   | "scout"
   | "tactics"
   | "phase7"

@@ -1,3 +1,4 @@
+import { overlayLabel } from "../../heat-plane";
 import { Picker } from "../design-system/Picker";
 import { Inspector } from "../replay/Inspector";
 import { Relief } from "./Relief";
@@ -331,9 +332,7 @@ export function Field({
                   <strong>
                     {name(g.team)} ·{" "}
                     {charts.art
-                      ? info?.basis
-                        ? "Verified Overlay"
-                        : "Approximate"
+                      ? overlayLabel(info)
                       : layer.art
                         ? "Reference"
                         : layer.pending

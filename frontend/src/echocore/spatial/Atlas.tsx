@@ -1,3 +1,4 @@
+import { overlayLabel } from "../../heat-plane";
 import { Inspector } from "../replay/Inspector";
 import { Picker } from "../design-system/Picker";
 import { matrix, compose, home as baseView } from "./projection";
@@ -832,9 +833,7 @@ export function Reference({
           ? "Loading map"
           : layer.art
             ? active
-              ? info.basis
-                ? "Verified Overlay"
-                : "Approximate"
+              ? overlayLabel(info)
               : "Reference"
             : "Raw XY"}
       </span>
@@ -1087,7 +1086,7 @@ export function SourceGrid({
       <Density
         art={art}
         referenceOnly={layer.pending || (!!art && !overlay)}
-        label={chartLabel(map, overlay, info, !!normalized)}
+        label={chartLabel(map, overlay, info, !!normalized, !!art)}
         paintExtra={normalized?.paint}
         hideDensity={normalized?.hideDensity}
         {...{ style, view, move, peak, plan, selected, tone }}
@@ -1104,14 +1103,17 @@ function chartLabel(
   overlay: boolean,
   info?: MapReference,
   normalized = false,
+  hasArt = false,
 ) {
   const mode = overlay
     ? info?.basis
       ? "Verified Overlay"
-      : "Approximate Overlay · unknown error and floor"
-    : normalized
-      ? "Normalized grid"
-      : "Raw XY";
+      : overlayLabel(info) + " Overlay · unknown error and floor"
+    : hasArt
+      ? "Reference"
+      : normalized
+        ? "Normalized grid"
+        : "Raw XY";
   return [map?.name, map?.patch, mode].filter(Boolean).join(" · ");
 }
 export function Heatmap({
@@ -1811,7 +1813,13 @@ export function Heatmap({
                         label={[
                           names.get(g.team),
                           metrics[metric],
-                          chartLabel(m, !!chart.art, chart.info),
+                          chartLabel(
+                            m,
+                            !!chart.art && !chart.referenceOnly,
+                            chart.info,
+                            false,
+                            !!chart.art,
+                          ),
                         ]
                           .filter(Boolean)
                           .join(" · ")}

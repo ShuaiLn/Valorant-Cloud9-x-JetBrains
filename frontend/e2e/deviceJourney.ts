@@ -28,6 +28,8 @@ export async function deviceJourney(
     failRaw?: boolean;
     retryDirectory?: boolean;
     warm?: boolean;
+    exact?: string[];
+    own?: string[];
   },
 ) {
   const pair = count > 1;
@@ -62,16 +64,33 @@ export async function deviceJourney(
           ).size >= count,
       )!
     : samples[0];
-  const { team, sid } = group;
-  const ids = pair
-    ? [
-        ...new Set(
-          samples
-            .filter((a) => a.team === team && a.patch === group.patch)
-            .map((a) => a.sid),
-        ),
-      ].slice(0, count)
-    : [sid];
+  const readRows = (file: string) =>
+    csv(readFileSync(home + "metadata/" + manifest[file].sha + ".csv"));
+  const rosters = readRows("meta/rosters.csv");
+  const exact = preparation?.exact;
+  const sid = exact?.[0] ?? group.sid;
+  const team = exact
+    ? rosters.find(
+        (p) =>
+          p.series_id === sid &&
+          exact.every((id) =>
+            rosters.some((r) => r.series_id === id && r.team_id === p.team_id),
+          ),
+      )?.team_id
+    : group.team;
+  expect(!!team).toBeTruthy();
+  const opponent =
+    exact ??
+    (pair
+      ? [
+          ...new Set(
+            samples
+              .filter((a) => a.team === team && a.patch === group.patch)
+              .map((a) => a.sid),
+          ),
+        ].slice(0, count)
+      : [sid]);
+  const ids = [...opponent, ...(preparation?.own ?? [])];
   const transfers = new Map<string, number>();
   let events = 0,
     compressedBytes = 0,
@@ -184,9 +203,6 @@ export async function deviceJourney(
     ).toBeVisible();
     await page.evaluate(() => (location.hash = "explorer"));
   }
-  const readRows = (file: string) =>
-    csv(readFileSync(home + "metadata/" + manifest[file].sha + ".csv"));
-  const rosters = readRows("meta/rosters.csv");
   const games = readRows("meta/games.csv").filter((g) =>
     ids.includes(g.series_id),
   );
@@ -213,27 +229,42 @@ export async function deviceJourney(
     await page.getByLabel("Search teams").fill("VCT Reference");
     await page.getByRole("button", { name: /^LOUD\b/ }).click();
   }
-  await page.locator(".ec-target.opponent").click();
-  await page.getByLabel("Search teams").fill(name);
-  await page
-    .locator(".ec-teamrow")
-    .filter({ hasText: name, hasNotText: "Shared history" })
-    .first()
-    .click({ timeout: 15000 });
-  await page.locator("#maps").click();
-  if (mixed) await expect(page.getByRole("switch")).toBeDisabled();
-  for (const id of ids) {
-    const date = new Date(
-      series.find((row) => row.series_id === id)!.scheduled_start,
-    )
-      .toISOString()
-      .slice(0, 10);
-    await page.getByLabel("Search matches").fill(date);
-    const row = page.locator(".ec-history-row > button");
-    await expect(row).toHaveCount(1);
-    await row.click();
+  for (const role of preparation?.own ? ["own", "opponent"] : ["opponent"]) {
+    const selected = role === "own" ? preparation!.own! : opponent;
+    const label =
+      role === "own"
+        ? rosters.find(
+            (p) =>
+              p.series_id === selected[0] &&
+              selected.every((id) =>
+                rosters.some(
+                  (r) => r.series_id === id && r.team_id === p.team_id,
+                ),
+              ),
+          )!.team_name
+        : name;
+    await page.locator(".ec-target." + role).click();
+    await page.getByLabel("Search teams").fill(label);
+    await page
+      .locator(".ec-teamrow")
+      .filter({ hasText: label, hasNotText: "Shared history" })
+      .first()
+      .click({ timeout: 15000 });
+    await page.locator("#maps").click();
+    if (mixed) await expect(page.getByRole("switch")).toBeDisabled();
+    for (const id of selected) {
+      const date = new Date(
+        series.find((row) => row.series_id === id)!.scheduled_start,
+      )
+        .toISOString()
+        .slice(0, 10);
+      await page.getByLabel("Search matches").fill(date);
+      const row = page.locator(".ec-history-row > button");
+      await expect(row).toHaveCount(1);
+      await row.click();
+    }
+    await page.getByRole("button", { name: "Done", exact: true }).click();
   }
-  await page.getByRole("button", { name: "Done", exact: true }).click();
   await preparation?.before?.();
   await page.getByText("Start Analysis", { exact: true }).click();
   await preparation?.after?.();

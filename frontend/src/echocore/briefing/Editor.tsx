@@ -1,3 +1,4 @@
+import { FindingStatus } from "../findings/List";
 import { useMemo, useContext, useState, useRef, type ReactNode } from "react";
 import {
   ArrowUp,
@@ -166,12 +167,7 @@ export function Editor({
             </button>
           )}
         </div>
-        {state.error && (
-          <p role="alert">
-            Findings unavailable.{" "}
-            <button onClick={state.retry}>Try again</button>
-          </p>
-        )}
+        <FindingStatus />
         {proposal && review === current?.revision && (
           <section aria-label="Recommendation changes">
             <h3>Proposed changes</h3>

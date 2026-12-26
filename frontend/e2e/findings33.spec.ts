@@ -322,6 +322,9 @@ test("local project uses scoped replay evidence", async ({
     if (r.url().includes("/replay/windows")) pages++;
     if (r.url().includes("/finding-inputs")) manifests++;
   });
+  await context.route("**/finding-inputs", (r) => r.fulfill({ status: 503 }), {
+    times: 1,
+  });
   await page.goto("/");
   await page.getByLabel("Access code").fill(process.env.INTEGRATION_SESSION!);
   await page.getByLabel("Access code").press("Enter");
@@ -341,6 +344,8 @@ test("local project uses scoped replay evidence", async ({
   await page.getByRole("button", { name: "Start Analysis" }).click();
   const list = page.locator(".ec-findings:visible");
   try {
+    await expect(page.locator(".ec-intel").getByRole("tab")).toHaveCount(6);
+    await page.getByRole("button", { name: "Try again", exact: true }).click();
     await expect(list.getByRole("link")).toHaveCount(3, { timeout: 100000 });
     const read = pages;
     await list.getByRole("link").first().press("Enter");

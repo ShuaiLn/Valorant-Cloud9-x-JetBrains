@@ -91,17 +91,10 @@ export default function Views({
         <a href="#selection/filters">adjust the date and map filters</a>.
       </p>
     );
-  if (route === "findings")
-    return (
-      <Findings
-        key={scope?.id}
-        scope={local ? scope?.id : undefined}
-        device={d}
-      />
-    );
   const deviceActive = !!d.ids.length && !selection.activeMatch;
   const mapIntent =
     route === "overview" ||
+    route === "findings" ||
     route === "match" ||
     route.startsWith("match/") ||
     route.startsWith("tactical") ||
@@ -185,39 +178,40 @@ export default function Views({
       );
     }
   }
-  const sections: Route[] = [
-    "overview",
-    "match",
-    "team",
-    ...(deviceActive
-      ? (["opponent", "player", "agents", "economy"] as Route[])
-      : []),
-    "tactical/utility-analysis",
-    "tactical/operator-profiler",
-  ];
-  const focused = sections.find((p) => p === route) ?? "overview";
-  const overview = focused === "overview" || focused === "team";
-  const content = scene();
-  // A shared scoreboard selection cannot display the device team's intelligence.
-  const mixedReference = !!d.query && !!selection.activeMatch && !!scope;
-
+  const focused = detailed ? route : "overview";
+  const summaryOnly =
+    scope &&
+    !deviceActive &&
+    !(local && sample.some((m) => m.source === "GRID Starter"));
+  const reference = !!d.query && !!selection.activeMatch && !!scope;
   return (
     <div className="ec-analysis">
-      {content}
-      {mapIntent &&
-        (mixedReference ? (
-          <Suspense fallback={<p role="status">Opening team evidence…</p>}>
-            <Dashboard selection={selection} detail={route === "team"} />
-          </Suspense>
-        ) : (
-          <Intelligence route={focused}>
-            <Suspense fallback={<p role="status">Opening details…</p>}>
-              {overview && scope && (
-                <Dashboard selection={selection} detail={route === "team"} />
+      {scene()}
+      {mapIntent && (
+        <Intelligence
+          route={focused}
+          selection={selection}
+          reference={reference}
+          summary={
+            summaryOnly
+              ? (detail) => <Dashboard selection={selection} detail={detail} />
+              : undefined
+          }
+        >
+          {(category) => (
+            <Suspense fallback={<p role="status">Opening source reports…</p>}>
+              {deviceActive && <Device d={d} route={category} />}
+              {scope && !summaryOnly && (
+                <Dashboard selection={selection} detail={category === "team"} />
               )}
-              {deviceActive && <Device d={d} route={focused} />}
-              {route === "match" &&
-                local &&
+              {!reference && (local || deviceActive) && (
+                <Findings
+                  key={scope?.id}
+                  scope={local ? scope?.id : undefined}
+                  device={d}
+                />
+              )}
+              {local &&
                 scope &&
                 sample.some((m) => m.source === "GRID Starter") && (
                   <LocalReview
@@ -234,25 +228,20 @@ export default function Views({
                       }))}
                   />
                 )}
-              {scope &&
-                (route === "match" ||
-                  (!deviceActive && detailed && route !== "team")) && (
-                  <Quality
-                    teams={selection.catalog?.teams}
-                    workspace={d}
-                    key={route + scope.id}
-                    scope={scope}
-                    topic={topic}
-                    completed={job?.completed}
-                  />
-                )}
+              {scope && !deviceActive && (
+                <Quality
+                  teams={selection.catalog?.teams}
+                  workspace={d}
+                  key={category + scope.id}
+                  scope={scope}
+                  topic={topics.get(category)}
+                  completed={job?.completed}
+                />
+              )}
             </Suspense>
-            <nav className="quick" aria-label="Related analysis">
-              <a href="#analysis/vod">Video &amp; Highlights</a>
-              <a href="#analysis/limits">Limitations</a>
-            </nav>
-          </Intelligence>
-        ))}
+          )}
+        </Intelligence>
+      )}
       {route === "limits" && scope && (
         <Quality
           teams={selection.catalog?.teams}

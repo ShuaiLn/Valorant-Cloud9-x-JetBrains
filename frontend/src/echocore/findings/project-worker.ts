@@ -3,7 +3,7 @@ import { observe } from "../../observed";
 import { boundedReply } from "../services/envelope";
 import { opportunities } from "../../deaths";
 import { buildTrack } from "../../device-tactics";
-import { collect } from "./observations";
+import { annotate } from "./observations";
 import { runtime } from "./runtime";
 import type { Input } from "./merge";
 import { bindOutcomes } from "../simulation/history";
@@ -44,8 +44,9 @@ self.onmessage = async ({ data }) => {
         if (!Object.hasOwn(game.members, r.team)) continue;
         const row = {
           ...r,
-          contribution: collect(r, events, deaths, tracks, game.participants),
+          contribution: annotate(r, events, deaths, tracks, game.participants),
         };
+        if (!row.contribution) complete = false;
         size += new TextEncoder().encode(JSON.stringify(row)).length;
         if (size > 8 * 1024 * 1024) throw Error("storage");
         inputs.push(row);
@@ -68,7 +69,12 @@ self.onmessage = async ({ data }) => {
       ensure();
       self.postMessage(boundedReply({ result }));
     }
-  } catch {
-    self.postMessage({ failed: true });
+  } catch (e) {
+    const code = e instanceof Error ? e.message : "";
+    self.postMessage({
+      failed: ["evidence", "storage", "expired", "cancelled"].includes(code)
+        ? code
+        : "invalid",
+    });
   }
 };

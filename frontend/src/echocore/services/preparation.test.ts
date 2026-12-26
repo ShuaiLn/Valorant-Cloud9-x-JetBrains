@@ -277,3 +277,21 @@ test("compact dispositions precede the first full round, retries keep only commi
   ).toBeUndefined();
   expect(calls).toHaveLength(4);
 });
+
+test("late cancellation from an older run never cancels the active retry", () => {
+  const state = new Preparation<number>();
+  const begin = () =>
+    state.begin(
+      "same",
+      () => true,
+      () => {},
+    );
+  const old = begin(),
+    next = begin();
+  old.cancel();
+  expect(next.signal.aborted).toBe(false);
+  next.resolve(["open"]);
+  next.record("open");
+  next.commit(1);
+  expect(state.displayed).toBe(1);
+});

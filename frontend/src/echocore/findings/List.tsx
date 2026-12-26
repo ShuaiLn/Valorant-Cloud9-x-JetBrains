@@ -2,13 +2,14 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
   type ReactNode,
 } from "react";
 import type { Workspace } from "../services/device";
 
 import { empty, refresh, remove, bookmark, purge } from "../briefing/draft";
-import { type Detail, type Page, type Row } from "./merge";
+import { validatePage, type Detail, type Page, type Row } from "./merge";
 import "./list.css";
 import { useRef } from "react";
 import { Details } from "../intelligence/Details";
@@ -47,20 +48,30 @@ function useList(
   const [page, set] = useState<Page & { key: string }>();
   const [expanded, expand] = useState("");
   const [retry, again] = useState(0);
-  const [error, warn] = useState("");
+  const [problem, warn] = useState<{ key: string; code: string }>();
+  const [pending, wait] = useState("");
   const projectId = project?.scope?.id;
-  const [local, assign] = useState<{ id: string; reader: ProjectReader }>();
+  const [local, assign] = useState<{
+    id: string;
+    reader?: ProjectReader;
+    failed?: string;
+  }>();
+  const [restart, recreate] = useState(0);
   useEffect(() => {
     if (!projectId) return;
-    const reader = new ProjectReader(projectId, () => assign(undefined));
+    const reader = new ProjectReader(projectId, (failed) =>
+      assign((old) =>
+        old?.reader === reader ? { id: projectId, failed } : old,
+      ),
+    );
     assign({ id: projectId, reader });
     return () => reader.close();
-  }, [projectId, retry]);
-  const reader =
-    projectId && local?.id === projectId ? local.reader : undefined;
+  }, [projectId, restart]);
+  const service = local?.id === projectId ? local : undefined;
+  const reader = projectId ? service?.reader : undefined;
   const client = projectId ? reader : d.client;
-  const authorized = () => !!reader || d.authorized();
-  const scope = JSON.stringify([identity, d.samples]);
+  const authorized = () => (projectId ? !!reader?.valid : d.authorized());
+  const scope = JSON.stringify([identity, projectId, d.samples]);
   const key = JSON.stringify([scope, focus]);
   const active = !!client && authorized() && (!!reader || !!d.samples.length);
   const [draft, edit] = useState(() => empty(scope));
@@ -87,48 +98,92 @@ function useList(
   }, [current, draft.revision]);
   useEffect(() => {
     if (!active || !enabled || d.busy || !client) return;
-    const abort = new AbortController(),
-      signal = abort.signal;
+    const abort = new AbortController();
+    const signal = abort.signal;
+    const more = all || reconcile;
+    if (current && (!more || current.next === null)) {
+      warn(undefined);
+      wait("");
+      return;
+    }
+    wait(key);
+    warn(undefined);
+    const timer = window.setTimeout(
+      () => {
+        abort.abort();
+        wait("");
+        warn({ key, code: "timeout" });
+      },
+      reader ? 120000 : 30000,
+    );
     async function load() {
       let result = current;
       if (!result) {
-        const data = await client!.call<Page>("findings", { focus }, signal);
-        if (signal.aborted || !authorized()) return;
-        result = { ...data, key };
+        const page = await client!.call<Page>("findings", { focus }, signal);
+        signal.throwIfAborted();
+        if (!authorized()) throw Error("expired");
+        result = { ...validatePage(page), key };
         set(result);
       }
-      warn("");
-      if (all || reconcile) {
-        const rows = result.rows.slice();
-        let offset = result.next;
-        while (offset != null) {
-          const next = await client!.call<Page>(
-            "findings",
-            { focus, revision: result.revision, offset },
-            signal,
-          );
-          if (
-            signal.aborted ||
-            !authorized() ||
-            next.revision !== result.revision
-          )
-            return;
-          rows.push(...next.rows);
-          offset = next.next;
-        }
-        if (result.next !== null) set({ ...result, rows, next: null });
+      if (!more || result.next === null) return;
+      const rows = result.rows.slice(),
+        seen = new Set(rows.map((r) => r.id));
+      let offset: number | null = result.next;
+      while (offset !== null) {
+        const next: Page = await client!.call<Page>(
+          "findings",
+          { focus, revision: result.revision, offset },
+          signal,
+        );
+        signal.throwIfAborted();
+        if (!authorized()) throw Error("expired");
+        validatePage(next, result, offset, seen);
+        rows.push(...next.rows);
+        offset = next.next;
       }
+      set({ ...result, rows, next: null });
     }
-    void load().catch((e) => {
-      if (!signal.aborted && e.message !== "cancelled") warn(key);
-    });
-    return () => abort.abort();
+    void load()
+      .catch((e) => {
+        if (!signal.aborted)
+          warn({ key, code: e instanceof Error ? e.message : "invalid" });
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (!signal.aborted) wait("");
+      });
+    return () => {
+      clearTimeout(timer);
+      abort.abort();
+    };
   }, [key, active, enabled, client, d.busy, all, retry, reconcile]);
+  const error =
+    service?.failed ?? (problem?.key === key ? problem.code : undefined);
+  const loading =
+    enabled &&
+    !error &&
+    (pending === key || (!!projectId && !reader) || (active && !current));
+  const restore = useRef("");
+  useLayoutEffect(() => {
+    if (!restore.current || loading) return;
+    const same = restore.current === key;
+    restore.current = "";
+    if (same && document.activeElement === document.body)
+      document
+        .querySelector<HTMLElement>(
+          error
+            ? "[data-findings-retry]"
+            : ".ec-findings .ec-finding-link, .ec-local [aria-selected=true]",
+        )
+        ?.focus({ preventScroll: true });
+  }, [key, loading, error]);
   const ids = draft.items.filter((x) => x.manual).map((x) => x.id);
   const rows = current?.rows ?? [];
   const [detail, inspect] = useState<Inspection>();
   const [branch, navigate] = useState<Branch>();
   const revision = current?.revision;
+  const ownership = useRef(scope);
+  ownership.current = scope;
   const live = useRef(revision);
   live.current = revision;
   useEffect(() => {
@@ -159,7 +214,10 @@ function useList(
     };
     const transition: Jump = {
       team,
-      valid: () => !!revision && live.current === revision && authorized(),
+      valid: () =>
+        ownership.current === scope &&
+        live.current === revision &&
+        authorized(),
       leave: () => {
         const players = Array.from(
           new Set([...actors, m.player].filter((x): x is string => !!x)),
@@ -193,8 +251,23 @@ function useList(
     all,
     focus,
     client,
-    error: error === key,
-    retry: () => again((n) => n + 1),
+    scope,
+    active,
+    loading,
+    error,
+    retrying: loading && retry > 0,
+    retry: () => {
+      if (!error || loading) return;
+      if (document.activeElement?.hasAttribute("data-findings-retry"))
+        restore.current = key;
+      warn(undefined);
+      wait(key);
+      if (service?.failed) {
+        assign(undefined);
+        recreate((n) => n + 1);
+      }
+      again((n) => n + 1);
+    },
     add: (row: Row, hypothesis?: string) =>
       edit((d) => bookmark(d, row, hypothesis)),
     toggle: (row: Row) =>
@@ -243,19 +316,64 @@ export function FindingProvider({
     </Context.Provider>
   );
 }
+const explanations: Record<string, string> = {
+  revision: "The Findings revision is missing or invalid.",
+  invalid: "The Findings response could not be verified.",
+  stale: "The Findings pages no longer match.",
+  timeout: "Findings took too long to load.",
+  cancelled: "The Findings request was cancelled.",
+  storage: "Findings exceed the local evidence limit. Select fewer matches.",
+  expired:
+    "Access to this evidence has expired. Check your selection and access.",
+  access: "Access to Findings is unavailable.",
+  rights: "These sources do not permit Findings.",
+  evidence: "No eligible observations are available for Findings.",
+  worker: "The Findings worker stopped.",
+};
+export function FindingStatus() {
+  const state = useContext(Context)!;
+  const code = state.error;
+  if (state.loading)
+    return (
+      <p role="status">
+        {state.retrying ? "Retrying Findings…" : "Loading Findings…"}
+      </p>
+    );
+  if (!code) return null;
+  const denied = [
+    "access",
+    "rights",
+    "expired",
+    "401",
+    "403",
+    "404",
+    "409",
+    "storage",
+    "evidence",
+  ].includes(code);
+  return (
+    <p role="alert">
+      {explanations[code] ??
+        (denied
+          ? "Findings access or scope changed."
+          : "Findings could not be loaded.")}{" "}
+      {denied ? (
+        <a href="#selection">Review selection</a>
+      ) : (
+        <button data-findings-retry="" onClick={state.retry}>
+          Try again
+        </button>
+      )}
+    </p>
+  );
+}
 export function FindingList() {
   const state = useContext(Context);
   if (!state) return null;
   const { all, rows, current } = state;
   const items = all ? rows : rows.slice(0, 3);
-  if (state.error)
-    return (
-      <p role="alert">
-        Findings could not be loaded.{" "}
-        <button onClick={state.retry}>Try again</button>
-      </p>
-    );
-  if (!items.length || !current) return null;
+  if (!items.length || !current)
+    return state.error || state.loading ? <FindingStatus /> : null;
   return (
     <section className="ec-findings" aria-label={"Key Tactical Findings"}>
       <header>
@@ -266,6 +384,7 @@ export function FindingList() {
           </button>
         )}
       </header>
+      <FindingStatus />
       <div className="ec-score-label">Reference score</div>
       {items.map((row) => (
         <FindingLink key={row.id} row={row} revision={current.revision} />
@@ -295,11 +414,17 @@ export function FindingLink({ row, revision }: { row: Row; revision: string }) {
         signal,
       );
       if (
+        !state.authorized() ||
+        data.revision !== revision ||
+        !data.links.length
+      )
+        throw Error("invalid");
+      if (
         !signal.aborted &&
         data.links.length &&
         origin === document.activeElement
       ) {
-        const section = origin.closest(".ec-findings");
+        const section = origin.closest(".ec-findings, .ec-linked-findings");
         const slot = Array.from(
           section?.querySelectorAll(".ec-finding-link") ?? [],
         ).indexOf(origin);
@@ -319,7 +444,9 @@ export function FindingLink({ row, revision }: { row: Row; revision: string }) {
             if (!parent) {
               const restore = () => {
                 const node = Array.from(
-                  document.querySelectorAll<HTMLElement>(".ec-findings"),
+                  document.querySelectorAll<HTMLElement>(
+                    ".ec-findings, .ec-linked-findings",
+                  ),
                 ).find(
                   (s) =>
                     s.getAttribute("aria-label") === source &&

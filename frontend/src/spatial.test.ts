@@ -220,6 +220,17 @@ test("local changes retain screened axes while conflicts keep reference artwork"
     expect(referenceFor(game, data).basis).toBeUndefined();
   }
   const { game, data, a } = candidate("haven", "12.04");
+  const later = { ...data, version: "13.11.00.6022149" };
+  expect(referenceFor(game, later).approximate?.estimated).toBe(true);
+  expect(referenceFor(game, later).basis).toBeUndefined();
+  for (const version of [
+    "13.11.00.6022147",
+    "13.12.00.6022149",
+    "13.11.00.NaN",
+  ])
+    expect(
+      referenceFor(game, { ...data, version }).approximate,
+    ).toBeUndefined();
   for (const bad of [
     { patch: "12.00" },
     { patch: "12.04.00" },

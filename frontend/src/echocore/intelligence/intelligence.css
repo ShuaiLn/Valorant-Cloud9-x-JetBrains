@@ -230,3 +230,28 @@
     padding-inline: 4px;
   }
 }
+
+.ec .ec-players {
+  min-height: 88px;
+  align-items: center;
+}
+.ec .ec-initial {
+  display: grid;
+  place-items: center;
+  background: var(--ec-raised);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.ec .ec-module,
+.ec .ec-module-space {
+  min-height: clamp(240px, 36vh, 380px);
+}
+.ec .ec-module-space {
+  border-block: 1px solid var(--ec-rule);
+  padding-block: 20px;
+}
+.ec .ec-module-space progress {
+  accent-color: var(--ec-selected);
+  max-width: 100%;
+}

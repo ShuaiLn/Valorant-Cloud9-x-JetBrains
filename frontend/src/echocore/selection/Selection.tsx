@@ -81,6 +81,7 @@ export function SelectionWorkspace({
   const [proposal, propose] = useState<Proposal>();
   const [busy, wait] = useState("");
   const [progress, updateProgress] = useState(0);
+  const [activity, describe] = useState<PreparationStage>("resolve");
   const preparation = useRef(new Preparation<Ready>());
   const [players, roster] = useState<string[]>([]);
   const attempt = useRef({ key: "", id: crypto.randomUUID() });
@@ -344,6 +345,7 @@ export function SelectionWorkspace({
   function cancelSearch() {
     const read = activeRead.current;
     if (!read) return;
+    activeRead.current = undefined;
     x.cancelRead(read.signal);
     if (busy && read.server) {
       // The server retains a cancellation tombstone for this search ID.
@@ -368,7 +370,7 @@ export function SelectionWorkspace({
     };
   }, [draftKey, path, deviceAvailable]);
   async function start() {
-    if (!ready || busy || ready.empty) return;
+    if (!ready || activeRead.current || busy || w.busy || ready.empty) return;
     const { server, local } = ready;
     const key = JSON.stringify({
       ...d,
@@ -407,6 +409,7 @@ export function SelectionWorkspace({
       attempt.current = { key: requestKey, id: crypto.randomUUID() };
     const id = attempt.current.id;
     let stage: PreparationStage = "resolve";
+    describe(stage);
     let percent = 0;
     const run = preparation.current.begin(
       id,
@@ -416,13 +419,15 @@ export function SelectionWorkspace({
         updateProgress(n);
       },
       (value) => {
+        if (activeRead.current?.signal !== signal) return;
         stage = value;
+        describe(value);
       },
     );
     signal.addEventListener(
       "abort",
       () => {
-        if (!run.signal.aborted) preparation.current.cancel();
+        if (!run.signal.aborted) run.cancel();
       },
       { once: true },
     );
@@ -481,9 +486,12 @@ export function SelectionWorkspace({
         location.hash =
           frame || target ? "analysis/replay" : "analysis/overview";
     } catch (error) {
-      if (!signal.aborted && activeRead.current?.signal === signal) {
+      if (activeRead.current?.signal === signal) {
         preparation.current.cancel();
-        const issue = preparationFailure(error, stage);
+        const issue = preparationFailure(
+          signal.aborted ? Error("interrupted") : error,
+          stage,
+        );
         console.warn("EchoCore preparation failed", {
           request: id.slice(0, 8),
           stage,
@@ -552,11 +560,31 @@ export function SelectionWorkspace({
       <div className="ec-meter">
         <progress aria-label="Preparing analysis" max={100} value={progress} />
         <output>{progress}%</output>
+        <span role="status">
+          {
+            {
+              resolve: "Checking selection…",
+              "device.grant": "Checking access…",
+              "device.scope": "Preparing match list…",
+              "device.open": "Loading match data…",
+              "device.cache": "Checking saved match…",
+              "device.decode": "Indexing rounds…",
+              "device.store": "Saving verified match…",
+              "device.replay": "Preparing replay…",
+              "server.overview": "Checking team results…",
+              "server.quality": "Checking map coverage…",
+              "server.replay": "Preparing replay…",
+              commit: "Opening Analysis…",
+            }[activity]
+          }
+        </span>
         <button
           aria-label="Cancel preparation"
           aria-keyshortcuts="Escape"
           onClick={cancelSearch}
-        />
+        >
+          Cancel
+        </button>
       </div>
     </dialog>
   );
@@ -591,7 +619,7 @@ export function SelectionWorkspace({
         >
           <p role="alert">{failure.message}</p>
           <button onClick={() => setFailure(undefined)}>
-            Review selection
+            Back to Selection
           </button>
           {failure.category === "stale" ? (
             <button

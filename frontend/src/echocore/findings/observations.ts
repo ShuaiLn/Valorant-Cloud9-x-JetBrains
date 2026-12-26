@@ -618,3 +618,13 @@ export function collect(
     balances,
   };
 }
+
+// Only derive optional tactical annotations here. Source verification, replay
+// parsing, storage and grant checks remain outside this failure boundary.
+export function annotate(...input: Parameters<typeof collect>) {
+  try {
+    return collect(...input);
+  } catch {
+    return undefined;
+  }
+}

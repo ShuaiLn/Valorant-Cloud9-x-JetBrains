@@ -142,7 +142,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
   if (
     route === "match/match-replay" &&
     shown &&
-    (!busy || busy === "switch") &&
+    (!busy || busy === "switch" || busy === "renew") &&
     !result.compact
   )
     return (
@@ -322,7 +322,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
               )}
             </>
           )}
-          {shown && !busy && (
+          {shown && (!busy || busy === "renew") && (
             <>
               {(analysis || quality) && (
                 <>

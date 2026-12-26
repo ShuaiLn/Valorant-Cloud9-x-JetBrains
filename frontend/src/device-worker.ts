@@ -1,6 +1,6 @@
 import { bindOutcomes } from "./echocore/simulation/history";
 import { boundedReply, prefixLength } from "./echocore/services/envelope";
-import { collect } from "./echocore/findings/observations";
+import { annotate } from "./echocore/findings/observations";
 import type { Input } from "./echocore/findings/merge";
 import { runtime } from "./echocore/findings/runtime";
 import { compact } from "./echocore/spatial/samples";
@@ -216,6 +216,7 @@ async function directoryFile(entries: Map<string, FileRef>, path: string) {
   const f = entries.get(path);
   if (!f) throw Error("source");
   const key = "directory/" + path;
+  post({ stage: "device.cache" });
   const prior = await read(key);
   const data = await source.file(f, prior);
   if (!prior) await put(key, data);
@@ -359,6 +360,7 @@ async function findings(value: any) {
     );
   const final =
     members.length > 0 &&
+    rows.every((r) => !!r.contribution) &&
     members.length === universe.length &&
     members.every((a) => {
       const map = trackCache
@@ -368,7 +370,10 @@ async function findings(value: any) {
         ? !!evidenceIndex.has(a.sid) &&
             rows.some(
               (r) =>
-                r.sid === a.sid && r.team === a.team && r.mapId === a.mapId,
+                r.sid === a.sid &&
+                r.team === a.team &&
+                r.mapId === a.mapId &&
+                r.contribution,
             )
         : !!map.rounds.length &&
             map.rounds.every((n) =>
@@ -415,6 +420,7 @@ async function openSeries(sid: string, file?: File) {
   )
     throw Error("integrity");
   // The existing encrypted index remains authoritative for replay ownership.
+  post({ stage: "device.cache" });
   const existing = await read("index");
   // Keep the current replay usable until the replacement is verified.
   function replaceReplay() {
@@ -478,7 +484,7 @@ async function openSeries(sid: string, file?: File) {
             for (const r of same.length ? same : observe(sid, m, n, rows))
               inputs.push({
                 ...r,
-                contribution: collect(
+                contribution: annotate(
                   r,
                   rows,
                   histories.get(sid) ?? [],
@@ -557,6 +563,7 @@ async function openSeries(sid: string, file?: File) {
   const prior = file
     ? new Uint8Array(await file.arrayBuffer())
     : await read("raw/" + ref.sha);
+  post({ stage: "device.open" });
   const data = await source.file(ref, prior);
   const maps = structuredClone(directoryGames.get(sid) ?? []);
   for (const m of maps)
@@ -583,6 +590,7 @@ async function openSeries(sid: string, file?: File) {
   const cases: Opportunity[] = [];
   const observations: TeamRound[] = [];
   const ledgers = new Map<string, Ledger[]>();
+  post({ stage: "device.decode" });
   await decode(
     data,
     eligible,
@@ -619,7 +627,7 @@ async function openSeries(sid: string, file?: File) {
       for (const row of observed)
         observations.push(
           Object.assign(row, {
-            contribution: collect(
+            contribution: annotate(
               row,
               rows,
               opportunitiesHere,
@@ -667,6 +675,7 @@ async function openSeries(sid: string, file?: File) {
       }
     },
   );
+  post({ stage: "device.store" });
   if (!index.frames || maps.some((g) => !g.rounds.length))
     throw Error("invalid");
   for (const [gid, rows] of ledgers) {
@@ -1101,7 +1110,8 @@ async function run(cmd: string, value: any) {
     const data = await openSeries(value.sid, value.file);
     return { ...data, retained: [...trackCache.keys()] };
   }
-  if (cmd === "findings") return findings(value);
+  if (cmd === "findings" || cmd === "observations")
+    return findings({ ...value, observations: cmd === "observations" });
   if (cmd === "phase7") {
     ensure();
     const rows = [...scouting.values()]
@@ -1360,6 +1370,7 @@ self.onmessage = (e) => {
           "purge",
           "storage",
           "invalid",
+          "evidence",
         ].includes(error)
           ? error
           : "unavailable",

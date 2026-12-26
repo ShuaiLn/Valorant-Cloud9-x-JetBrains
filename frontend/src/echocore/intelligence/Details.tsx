@@ -114,6 +114,8 @@ export function Details({ preview: p }: { preview: Inspection }) {
         id: row.id,
         offset: d.more,
       });
+      if (next.revision !== revision || !state.authorized())
+        throw Error("expired");
       if (root.current)
         state.inspect({
           ...p,

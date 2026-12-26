@@ -51,6 +51,9 @@ PREPARATION_PIN = "803cebeccec728f73dfa728af3efe0f532b160dd2d36d6c48e76e178d90a3
 GRID_SOURCE_PIN = "15953868bdf022ae2ccb3fed04e69212662a0b65caa816d72bfb772684252a78"
 
 
+ANALYSIS_PIN = "28216163f8f6b7de4e28429e216c100ccfe24514549dfc6065da02372b2ea566"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -91,13 +94,23 @@ def checked_predecessor():
     require(sha(preparation) == PREPARATION_PIN, "Preparation transition drift")
     retrieval = delta.with_name("changes-grid-source-001.json")
     require(sha(retrieval) == GRID_SOURCE_PIN, "GRID source transition drift")
+    analysis = delta.with_name("changes-analysis-001.json")
+    require(sha(analysis) == ANALYSIS_PIN, "Analysis transition drift")
+    analysis_changes = json.loads(analysis.read_bytes())
+    for name, change in analysis_changes.items():
+        require(sha(name) == change["current"], "Analysis input drift " + name)
+
+    def before_analysis(path):
+        name = Path(path).as_posix()
+        return analysis_changes[name]["prior"] if name in analysis_changes else sha(path)
+
     grid = json.loads(retrieval.read_bytes())
     for name, change in grid.items():
-        require(sha(name) == change["current"], "GRID source input drift " + name)
+        require(before_analysis(name) == change["current"], "GRID source input drift " + name)
 
     def prepared(path):
         name = Path(path).as_posix()
-        return grid[name]["prior"] if name in grid else sha(path)
+        return grid[name]["prior"] if name in grid else before_analysis(path)
 
     fixes = json.loads(preparation.read_bytes())
     for name, change in fixes.items():

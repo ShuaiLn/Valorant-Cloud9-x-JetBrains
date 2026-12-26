@@ -18,7 +18,7 @@ import "./src/echocore/design-system/tokens.css"
 import "./src/echocore/design-system/layout.css"
 import "./src/echocore/app/shell.css"
 const rows=[sample(1),sample(2,false),sample(3),sample(1,true,"B")]
-const state={current:{revision:"test",final:true},target:{},client:{call:async (_,v)=>({...pages(analyze(rows,[],v.analysis,true))[v.offset],revision:"test"})}}
+const state={current:{revision:"test",final:true,rows:[]},active:true,authorized:()=>true,target:{},client:{call:async (_,v)=>({...pages(analyze(rows,[],v.analysis,true))[v.offset],revision:"test"})}}
 function Probe(){
  const [preview,inspect]=useState()
  const test=(denied)=>{
@@ -123,7 +123,8 @@ try {
     await page.waitForTimeout(250);
     if (width === 1440 || width === 360)
       await page.screenshot({
-        path: "D:/ValorantIntelligenceData/cache/ec08-" + width + ".png",
+        path:
+          "D:/ValorantIntelligenceData/cache/analysis-check-" + width + ".png",
       });
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(180);

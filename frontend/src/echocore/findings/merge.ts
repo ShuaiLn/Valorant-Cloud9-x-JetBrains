@@ -266,7 +266,7 @@ export async function merge(rows: Input[]) {
   return Object.assign(out, { missing });
 }
 export type Merged = Awaited<ReturnType<typeof merge>>;
-export function rank(entries: Merged, focus: Focus) {
+export function rank(entries: Merged[number][], focus: Focus) {
   return entries
     .map((item) => ({
       ...item,
@@ -282,12 +282,14 @@ export type Row = { id: string; sentence: string; score: number | null };
 export type Page = {
   revision: string;
   final: boolean;
+  incomplete?: boolean;
   rows: Row[];
   next: number | null;
 };
 export type Detail = ReturnType<
   typeof import("../intelligence/model").inspect
 > & {
+  revision: string;
   links: Link[];
   next: number | null;
   observed: number;
@@ -299,4 +301,50 @@ export function automatic(page: Page) {
   return page.final
     ? page.rows.filter((row) => row.score !== null).slice(0, 5)
     : [];
+}
+
+export const validDigest = (v: unknown): v is string =>
+  typeof v === "string" && /^[0-9a-f]{64}$/.test(v);
+
+export function validatePage(
+  page: Page,
+  prior?: Page,
+  offset = 0,
+  seen = new Set<string>(),
+) {
+  if (!validDigest(page?.revision)) throw Error("revision");
+  if (
+    prior &&
+    (page.revision !== prior.revision ||
+      page.final !== prior.final ||
+      page.incomplete !== prior.incomplete)
+  )
+    throw Error("stale");
+  if (
+    (page.incomplete !== undefined &&
+      (page.incomplete !== true || page.final)) ||
+    typeof page.final !== "boolean" ||
+    !Array.isArray(page.rows) ||
+    page.rows.length > 100 ||
+    (offset > 0 && !page.rows.length) ||
+    (page.next !== null &&
+      (!page.rows.length || page.next !== offset + page.rows.length))
+  )
+    throw Error("invalid");
+  for (const row of page.rows) {
+    if (
+      !validDigest(row?.id) ||
+      seen.has(row.id) ||
+      typeof row.sentence !== "string" ||
+      !row.sentence.trim() ||
+      (row.score !== null &&
+        (!page.final ||
+          !Number.isInteger(row.score) ||
+          row.score < 0 ||
+          row.score > 100))
+    )
+      throw Error("invalid");
+    seen.add(row.id);
+  }
+  return page;
 }

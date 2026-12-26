@@ -98,7 +98,7 @@ try {
     lifeSupport:Object.fromEntries(participants.map(p=>[p.id,[2,n]])),
     lanes:Object.fromEntries(participants.map(p=>[p.id,{position:[n===1 && p.id==="p9"?[196,196]:[n*8,n*5],0,"Exact",n,1]}]))
   }));
-  const approximate=location.hash==="#approximate";
+  const approximate=["#approximate","#estimated"].includes(location.hash);
   if(location.hash==="#empty") events[0].lanes={};
   const game={name:"Museum",source:"GRID Starter",revision:"af2355877299e99b27e247951415e6fb5a40fc82",mapId:"m",patch:approximate?"1.03":"1.02",quality:{patchVerified:true},rounds:[1],participants:participants.map(p=>({...p,teamId:p.team}))};
   if(location.hash==="#unplaced") game.patch="1.01";
@@ -195,7 +195,9 @@ try {
             : png,
       });
     const data = {
-      "https://valorant-api.com/v1/version": { version: "1.04.00" },
+      "https://valorant-api.com/v1/version": {
+        version: page.url().endsWith("#estimated") ? "1.04.00.2" : "1.04.00",
+      },
       "https://valorant-api.com/v1/maps": [map],
       "https://valorant-api.com/v1/agents": [
         {
@@ -280,6 +282,12 @@ try {
     await page.setViewportSize({ width: 820, height: 1180 });
     await board.getByRole("button", { name: "Exit fullscreen" }).click();
     await expect(relief).toBeVisible();
+    await load("estimated");
+    await expect(board).toContainText("Approximate · Estimated");
+    await expect(badge).toHaveCount(10);
+    await expect(
+      page.getByRole("region", { name: "Source density" }).first(),
+    ).toContainText("Approximate · Estimated");
     await load("empty");
     await expect(relief).toBeVisible();
     await expect(badge).toHaveCount(0);

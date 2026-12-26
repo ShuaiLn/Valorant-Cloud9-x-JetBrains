@@ -509,3 +509,65 @@ export function unpack(parts: Batch[]): Analysis {
     }
   return { ...head, rounds };
 }
+
+// Both readers reject discontinuities before following a continuation.
+export async function readProjection(
+  request: { analysis: Query; revision?: string },
+  read: (
+    offset: number,
+    snapshot?: string,
+  ) => Promise<
+    Batch & { revision?: string; snapshot?: string; final?: boolean }
+  >,
+  signal: AbortSignal,
+) {
+  const parts: Batch[] = [];
+  let snapshot: string | undefined;
+  do {
+    signal.throwIfAborted();
+    const part = await read(parts.length, snapshot);
+    signal.throwIfAborted();
+    if (request.revision) {
+      if (part.revision !== request.revision) throw Error("stale");
+    } else {
+      if (
+        typeof part.snapshot !== "string" ||
+        !/^[0-9a-f]{64}$/.test(part.snapshot) ||
+        (snapshot && part.snapshot !== snapshot) ||
+        part.revision !== undefined ||
+        part.head?.patterns.length ||
+        part.head?.total
+      )
+        throw Error("invalid");
+      snapshot = part.snapshot;
+    }
+    if (
+      part.offset !== parts.length ||
+      (part.next !== null && part.next !== parts.length + 1) ||
+      !Array.isArray(part.rounds) ||
+      !parts.length !== !!part.head ||
+      (parts.length > 0 && !part.rounds.length)
+    )
+      throw Error("invalid");
+    parts.push(part);
+  } while (parts.at(-1)!.next !== null);
+  const a = unpack(parts),
+    q = request.analysis;
+  if (
+    !a.rounds.length ||
+    !a.sid ||
+    !a.mapId ||
+    !a.context.team ||
+    (q.sid && q.sid !== a.sid) ||
+    (q.mapId && q.mapId !== a.mapId) ||
+    (q.team && q.team !== a.context.team) ||
+    (q.player && !a.roster.some((p) => p.id === q.player)) ||
+    a.rounds.some(
+      (r, i) =>
+        (q.side && r.side !== q.side) ||
+        (i > 0 && r.round <= a.rounds[i - 1].round),
+    )
+  )
+    throw Error("invalid");
+  return a;
+}

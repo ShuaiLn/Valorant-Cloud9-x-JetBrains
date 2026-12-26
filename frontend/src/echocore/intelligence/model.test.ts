@@ -126,3 +126,153 @@ test("future maps cannot contribute to the selected historical view", () => {
   expect(a.groups.eligible).toBe(1);
   expect(a.rounds[0].signals[0]).toBe(true);
 });
+
+import { validatePage, type Page } from "../findings/merge";
+import { readProjection } from "./model";
+import { blank, fresh, query } from "../selection/model";
+
+test("ranked reads distinguish empty, partial, malformed, stale and discontinuous pages", () => {
+  const page: Page = {
+    revision: "1".repeat(64),
+    rows: [],
+    next: null,
+    final: true,
+  };
+  expect(validatePage(page)).toEqual(page);
+  const row = {
+    id: "2".repeat(64),
+    sentence: "A recorded outcome.",
+    score: null,
+  };
+  const partial = { ...page, final: false, rows: [row] };
+  expect(validatePage(partial)).toEqual(partial);
+  for (const revision of [undefined, "", "bad", "g".repeat(64)])
+    expect(() => validatePage({ ...page, revision } as Page)).toThrow(
+      "revision",
+    );
+  expect(() =>
+    validatePage({ ...partial, revision: "3".repeat(64) }, partial, 1),
+  ).toThrow("stale");
+  expect(() => validatePage({ ...partial, rows: [row, row] })).toThrow();
+  expect(() =>
+    validatePage({ ...partial, rows: [{ ...row, score: 0 }] }),
+  ).toThrow();
+  expect(() => validatePage({ ...partial, next: 0 })).toThrow();
+  expect(() => validatePage({ ...partial, next: 3 })).toThrow();
+  expect(() =>
+    validatePage({ ...partial, rows: [row] }, partial, 1, new Set([row.id])),
+  ).toThrow();
+});
+
+test("unranked observation pages have independent ownership and never produce ranked links", async () => {
+  const input = Array.from({ length: 23 }, (_, i) => sample(i + 1));
+  const engine = runtime();
+  const read = (offset: number, snapshot?: string, key = "first") =>
+    engine.read(
+      { focus: "general", analysis: {}, observations: true, snapshot, offset },
+      key,
+      false,
+      input,
+      () => {},
+      () => 0,
+    );
+  const head = await read(0);
+  if (!("snapshot" in head)) throw Error();
+  expect(head.next).toBe(1);
+  expect(head).not.toHaveProperty("revision");
+  await expect(read(1, head.snapshot, "other")).rejects.toThrow();
+  await expect(read(1)).rejects.toThrow();
+  const signal = new AbortController();
+  const a = await readProjection(
+    { analysis: {} },
+    async (i, s) => {
+      const part = await read(i, s);
+      if (!("snapshot" in part)) throw Error();
+      return part;
+    },
+    signal.signal,
+  );
+  expect(a.rounds).toHaveLength(23);
+  expect(a.patterns).toEqual([]);
+  await expect(
+    readProjection(
+      { analysis: {} },
+      async () => ({ ...head, next: 0 }),
+      signal.signal,
+    ),
+  ).rejects.toThrow();
+  signal.abort();
+  await expect(
+    readProjection({ analysis: {} }, async () => head, signal.signal),
+  ).rejects.toThrow();
+});
+test("compressed ranking reproduces exact scores, order and detail across focus changes", async () => {
+  const rows = Array.from({ length: 12 }, (_, i) => sample(i + 1, i % 3 !== 0));
+  const small = runtime(),
+    large = runtime();
+  const read = (
+    reader: ReturnType<typeof runtime>,
+    focus: "general" | "attack",
+    detail = {},
+  ) =>
+    reader.read(
+      { focus, ...detail },
+      "same",
+      true,
+      rows,
+      () => {},
+      () => (reader === large ? 5 * 1024 * 1024 : 0),
+    );
+  for (const focus of ["general", "attack", "general"] as const) {
+    const actual = await read(large, focus);
+    expect(actual).toEqual(await read(small, focus));
+    if (!actual.rows) throw Error();
+    const detail = { id: actual.rows[0].id, revision: actual.revision };
+    expect(await read(large, focus, detail)).toEqual(
+      await read(small, focus, detail),
+    );
+  }
+  await expect(
+    runtime().read(
+      { focus: "general" },
+      "tight",
+      true,
+      rows,
+      () => {},
+      () => 8 * 1024 * 1024,
+    ),
+  ).rejects.toThrow("storage");
+});
+
+test("both origins enforce explicit 500/501 selection and separate team identities", () => {
+  for (const local of [true, false]) {
+    const ids = ["first", "second"].map((n) =>
+      local ? "device:" + n : "vct:" + n,
+    );
+    const draft = { ...blank(), own: ids[0], opponent: ids[1] };
+    for (const team of ids)
+      draft.cohorts[team] = {
+        ...fresh(),
+        series: Array.from({ length: 500 }, (_, i) => String(i)),
+      };
+    const req = query(draft, local)!;
+    expect(req.teams).toEqual(ids);
+    expect(req.n).toBe(local ? 500 : 100);
+    expect(req.cohorts?.[ids[0]].seriesIds).toHaveLength(500);
+    draft.cohorts[ids[1]].series.push("overflow");
+    expect(() => query(draft, local)).toThrow();
+  }
+});
+
+test("missing tactical annotations withhold final scores and cannot count as verified empty", async () => {
+  const input = { ...sample(1), contribution: undefined };
+  const page = await runtime().read(
+    { focus: "general" },
+    "incomplete",
+    true,
+    [input],
+    () => {},
+    () => 0,
+  );
+  expect(page).toMatchObject({ incomplete: true, final: false, rows: [] });
+});

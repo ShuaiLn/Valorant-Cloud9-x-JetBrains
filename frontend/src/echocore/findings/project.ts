@@ -1,3 +1,5 @@
+import { readProjection, type Query, type Batch } from "../intelligence/model";
+import { validDigest } from "./merge";
 import { get } from "../../api";
 import type { Link } from "../replay/identity";
 import type { Selection } from "../selection/state";
@@ -38,7 +40,7 @@ export class ProjectReader {
   private timer?: number;
   constructor(
     private scope: string,
-    private expire: () => void,
+    private expire: (reason: string) => void,
   ) {}
   close() {
     clearTimeout(this.timer);
@@ -46,33 +48,78 @@ export class ProjectReader {
     this.worker?.terminate();
     this.manifest = undefined;
   }
+  get valid() {
+    return (
+      !this.controller.signal.aborted &&
+      (!this.manifest || Date.now() < this.manifest.until * 1000)
+    );
+  }
+  private fail(error: unknown) {
+    if (
+      this.controller.signal.aborted ||
+      (error instanceof DOMException && error.name === "AbortError")
+    )
+      return;
+    const code = error instanceof Error ? error.message : "invalid";
+    if (
+      !this.manifest ||
+      ["expired", "401", "403", "404", "409", "worker", "timeout"].includes(
+        code,
+      )
+    ) {
+      this.close();
+      this.expire(code);
+    }
+  }
   private send<T>(payload: object) {
     const worker = this.worker!,
       signal = this.controller.signal;
     return new Promise<T>((resolve, reject) => {
       signal.throwIfAborted();
-      const stop = () => reject(Error("cancelled"));
+      const timer = window.setTimeout(() => fail("timeout"), 30000);
+      const stop = () => fail("cancelled");
+      function clear() {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", stop);
+        worker.onmessage = worker.onerror = null;
+        worker.removeEventListener("messageerror", stopped);
+      }
+      function fail(reason: string) {
+        clear();
+        reject(Error(reason));
+      }
       signal.addEventListener("abort", stop, { once: true });
       worker.onmessage = ({ data }) => {
-        signal.removeEventListener("abort", stop);
-        if (data.failed) reject(Error("invalid"));
-        else resolve(data.result);
+        if (data?.failed) return fail(data.failed);
+        if (!data || ("game" in payload ? data.ok !== true : !data.result))
+          return fail("invalid");
+        clear();
+        resolve(data.result);
       };
-      worker.onerror = () => {
-        signal.removeEventListener("abort", stop);
-        reject(Error("invalid"));
-      };
-      worker.postMessage(payload);
+      function stopped(event: Event) {
+        event.preventDefault();
+        fail("worker");
+      }
+      worker.addEventListener("messageerror", stopped);
+      worker.onerror = stopped;
+      try {
+        worker.postMessage(payload);
+      } catch {
+        fail("worker");
+      }
     });
   }
   private async validate() {
     const value = await get<Manifest>(
       "/analysis/" + this.scope + "/finding-inputs",
-      this.controller.signal,
+      AbortSignal.any([this.controller.signal, AbortSignal.timeout(30000)]),
     );
     if (
       value.scopeId !== this.scope ||
-      !value.until ||
+      !validDigest(value.binding) ||
+      !Array.isArray(value.maps) ||
+      typeof value.final !== "boolean" ||
+      !Number.isFinite(value.until) ||
       Date.now() >= value.until * 1000 ||
       (this.manifest && this.manifest.binding !== value.binding)
     )
@@ -87,7 +134,7 @@ export class ProjectReader {
     this.timer = window.setTimeout(
       () => {
         this.close();
-        this.expire();
+        this.expire("expired");
       },
       Math.min(2147483647, manifest.until * 1000 - Date.now()),
     );
@@ -149,7 +196,7 @@ export class ProjectReader {
         encodeURIComponent(game.sid) +
         "/replay/windows?" +
         params.toString().replaceAll("+", "%20"),
-      signal,
+      AbortSignal.any([signal, AbortSignal.timeout(30000)]),
     );
     if (
       page.scopeId !== this.scope ||
@@ -157,6 +204,10 @@ export class ProjectReader {
       page.mapId !== game.mapId ||
       page.roundId !== round ||
       page.start !== start ||
+      !Number.isSafeInteger(page.total) ||
+      page.total < 0 ||
+      !Array.isArray(page.events) ||
+      start + page.events.length > page.total ||
       page.sourceVersions[1] !== game.version
     )
       throw Error("expired");
@@ -164,34 +215,46 @@ export class ProjectReader {
   }
   // A single logical read of a paged projection. Revalidate at both ends.
   // Individual Worker replies still check the binding, grant cutoff and byte cap.
-  analysis(request: Record<string, unknown>, signal: AbortSignal) {
+  analysis(
+    request: { analysis: Query; revision?: string; focus: string },
+    signal: AbortSignal,
+  ) {
     const run = this.pending.then(async () => {
       signal.throwIfAborted();
+      if (!this.manifest) await this.load();
       const live = await this.validate();
-      if (!this.manifest) throw Error("expired");
-      const parts: import("../intelligence/model").Batch[] = [];
-      do {
-        signal.throwIfAborted();
-        const part = await this.send<
-          import("../intelligence/model").Batch & { revision: string }
-        >({
-          request: { ...request, offset: parts.length },
-          binding: live.binding,
-          until: live.until,
-          final: this.manifest.final,
-        });
-        if (part.revision !== request.revision) throw Error("expired");
-        parts.push(part);
-      } while (parts.at(-1)!.next != null);
-      await this.validate();
-      return parts;
-    });
-    this.pending = run.catch(() => {
-      if (!signal.aborted) {
-        this.close();
-        this.expire();
+      const query = { ...request.analysis };
+      const game = this.manifest!.maps.find(
+        (m) => m.sid === query.sid && m.mapId === query.mapId,
+      );
+      if (game && query.team && !Object.hasOwn(game.members, query.team)) {
+        const id = Object.keys(game.members).find(
+          (id) => game.members[id].team === query.team,
+        );
+        if (!id) throw Error("evidence");
+        query.team = id;
       }
+      const result = await readProjection(
+        { analysis: query, revision: request.revision },
+        (offset, snapshot) =>
+          this.send<Batch & { revision?: string; snapshot?: string }>({
+            request: {
+              ...request,
+              analysis: query,
+              observations: !request.revision,
+              offset,
+              snapshot,
+            },
+            binding: live.binding,
+            until: live.until,
+            final: this.manifest!.final,
+          }),
+        signal,
+      );
+      await this.validate();
+      return result;
     });
+    this.pending = run.catch((e) => this.fail(e));
     return run;
   }
   call<T>(
@@ -211,12 +274,7 @@ export class ProjectReader {
         final: this.manifest!.final,
       });
     });
-    this.pending = run.catch(() => {
-      if (!signal?.aborted) {
-        this.close();
-        this.expire();
-      }
-    });
+    this.pending = run.catch((e) => this.fail(e));
     return run;
   }
   visit(selection: Selection, link: Link, finding: Preview) {

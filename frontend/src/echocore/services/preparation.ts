@@ -8,6 +8,10 @@ import { prepareAxis } from "../replay/prepareAxis";
 
 export type PreparationStage =
   | "resolve"
+  | "device.grant"
+  | "device.cache"
+  | "device.decode"
+  | "device.store"
   | "device.scope"
   | "device.open"
   | "device.replay"
@@ -130,25 +134,6 @@ export async function stageServer(
   stage?: (value: PreparationStage) => void,
 ) {
   const reads = new Map<string, unknown>();
-  if (!requested) {
-    stage?.("server.overview");
-    const first = scope.request.modules[0];
-    const overview =
-      "/analysis/" + scope.id + "/overview?module=" + encodeURIComponent(first);
-    const result = await serverRead<{
-      id: string;
-      module: string;
-      teams: { team: string }[];
-    }>(overview, signal);
-    if (
-      result.id !== scope.id ||
-      result.module !== first ||
-      result.teams.length !== scope.request.teams.length ||
-      result.teams.some((t, i) => t.team !== scope.request.teams[i])
-    )
-      throw Error("Summary changed");
-    reads.set(overview, result);
-  }
   let target: Ready["target"];
   if (includeReplay) {
     outer: for (const team of scope.request.teams) {
@@ -220,6 +205,26 @@ export async function stageServer(
         }
       }
     }
+  }
+  // An independent summary is not a prerequisite for a validated device replay.
+  if (!requested && includeReplay && !target) {
+    stage?.("server.overview");
+    const first = scope.request.modules[0];
+    const overview =
+      "/analysis/" + scope.id + "/overview?module=" + encodeURIComponent(first);
+    const result = await serverRead<{
+      id: string;
+      module: string;
+      teams: { team: string }[];
+    }>(overview, signal);
+    if (
+      result.id !== scope.id ||
+      result.module !== first ||
+      result.teams.length !== scope.request.teams.length ||
+      result.teams.some((t, i) => t.team !== scope.request.teams[i])
+    )
+      throw Error("Summary changed");
+    reads.set(overview, result);
   }
   signal.throwIfAborted();
   if (requested && !target) throw Error("Requested map unavailable");
@@ -448,6 +453,9 @@ export class Preparation<T> {
     };
     return {
       stage,
+      cancel: () => {
+        if (this.pending === run) this.cancel();
+      },
       signal: run.signal,
       resolve: (ids: string[]) => {
         check();

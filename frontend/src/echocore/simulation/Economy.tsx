@@ -26,6 +26,10 @@ export function Economy({ a, point, select }: Props) {
   const rows = curves(a),
     current = rows.find((r) => r.round === point?.round) ?? rows[0];
   if (!current) return null;
+  const covered = rows.filter(
+    (r) => r.own[metric] != null || r.other[metric] != null,
+  ).length;
+  const missing = rows.filter((r) => r.history?.spend == null).length;
   const max = Math.max(
     1,
     ...rows.flatMap((r) => [r.own[metric] ?? 0, r.other[metric] ?? 0]),
@@ -54,55 +58,73 @@ export function Economy({ a, point, select }: Props) {
           </button>
         ))}
       </div>
-      <p>
-        <b style={{ color: "var(--ec-team-a)" }}>━ {a.context.name}</b> ·{" "}
-        <b style={{ color: "var(--ec-team-b)" }}>┄ Opponent</b> · Team totals in
-        credits · 0 to {credit(max)}
-      </p>
+      {missing === rows.length && (
+        <p>
+          <strong>Economy classification unavailable</strong> · {missing} of{" "}
+          {rows.length} rounds lack verified spending records. Balances alone
+          cannot establish a buy category.
+        </p>
+      )}
+      {missing > 0 && missing < rows.length && (
+        <p>
+          {missing} of {rows.length} rounds lack verified spending records.
+        </p>
+      )}
+      {covered > 0 ? (
+        <p>
+          <b style={{ color: "var(--ec-team-a)" }}>━ {a.context.name}</b> ·{" "}
+          <b style={{ color: "var(--ec-team-b)" }}>┄ Opponent</b> · Team totals
+          in credits · 0 to {credit(max)}
+        </p>
+      ) : (
+        <p role="status">{labels[metric]} unavailable for both teams.</p>
+      )}
       <div className="ec-scroll">
         <div className="ec-curve" style={{ minWidth: rows.length * 32 }}>
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {[8, 50, 92].map((v) => (
-              <path key={v} d={"M0 " + v + "H100"} stroke="var(--ec-rule)" />
-            ))}
-            {(["other", "own"] as const).map((k) => (
-              <g
-                key={k}
-                stroke={k === "own" ? "var(--ec-team-a)" : "var(--ec-team-b)"}
-              >
-                {rows.map((r, i) => {
-                  const prev = rows[i - 1]?.[k][metric],
-                    v = r[k][metric];
-                  return v == null ? null : (
-                    <g key={i}>
-                      {prev != null && r.round === rows[i - 1].round + 1 && (
+          {!!covered && (
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {[8, 50, 92].map((v) => (
+                <path key={v} d={"M0 " + v + "H100"} stroke="var(--ec-rule)" />
+              ))}
+              {(["other", "own"] as const).map((k) => (
+                <g
+                  key={k}
+                  stroke={k === "own" ? "var(--ec-team-a)" : "var(--ec-team-b)"}
+                >
+                  {rows.map((r, i) => {
+                    const prev = rows[i - 1]?.[k][metric],
+                      v = r[k][metric];
+                    return v == null ? null : (
+                      <g key={i}>
+                        {prev != null && r.round === rows[i - 1].round + 1 && (
+                          <line
+                            x1={x(i - 1)}
+                            x2={x(i)}
+                            y1={y(prev)}
+                            y2={y(v)}
+                            strokeWidth={2}
+                            strokeDasharray={k === "other" ? "5 4" : undefined}
+                          />
+                        )}
                         <line
-                          x1={x(i - 1)}
+                          x1={x(i)}
                           x2={x(i)}
-                          y1={y(prev)}
-                          y2={y(v)}
-                          strokeWidth={2}
-                          strokeDasharray={k === "other" ? "5 4" : undefined}
+                          y1={y(v)}
+                          y2={y(v) + 0.1}
+                          strokeWidth={6}
+                          strokeLinecap="round"
                         />
-                      )}
-                      <line
-                        x1={x(i)}
-                        x2={x(i)}
-                        y1={y(v)}
-                        y2={y(v) + 0.1}
-                        strokeWidth={6}
-                        strokeLinecap="round"
-                      />
-                    </g>
-                  );
-                })}
-              </g>
-            ))}
-          </svg>
+                      </g>
+                    );
+                  })}
+                </g>
+              ))}
+            </svg>
+          )}
           {rows.map((r) => (
             <button
               key={r.round}
@@ -201,7 +223,7 @@ export function Related({
   select,
   jump,
   revision,
-}: { revision: string; jump: (m: Moment, team: string) => void } & Props) {
+}: { revision?: string; jump: (m: Moment, team: string) => void } & Props) {
   const r = a.rounds.find((v) => v.round === point?.round) ?? a.rounds[0];
   const state = useContext(Context);
   if (!r) return null;
@@ -217,7 +239,9 @@ export function Related({
   return (
     <div className="ec-related">
       <h3>Counter-Strategy</h3>
-      {candidates.length ? (
+      {!revision ? (
+        <p>Ranked findings are unavailable.</p>
+      ) : candidates.length ? (
         candidates.slice(0, 3).map((p) => (
           <div key={p.id}>
             <FindingLink row={p} revision={revision} />

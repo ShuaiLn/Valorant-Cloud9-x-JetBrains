@@ -16,6 +16,8 @@ import {
 import type { Scope } from "../selection/state";
 import {
   stageDevice,
+  preparationSignal,
+  type PreparationStage,
   stageWindow,
   type InitialFrame,
   type PreparedSeries,
@@ -73,6 +75,7 @@ const reasons: Record<string, string> = {
   invalid: "Unsupported or conflicting historical evidence. No replay loaded.",
 };
 class Client {
+  stage?: (stage: PreparationStage) => void;
   first?: { frame: InitialFrame; until: number };
   activeSid?: string;
   cacheDeadline = Infinity;
@@ -88,9 +91,13 @@ class Client {
   private membership = "";
   private scopeRevision: string | null = null;
   private closed = false;
+  get stopped() {
+    return this.closed;
+  }
   private pending = new Map<
     number,
     {
+      touch: () => void;
       stamp: Stamp;
       cmd: Command;
       yes: (v: any) => void;
@@ -114,7 +121,21 @@ class Client {
         item.no(Error("cancelled"));
         return;
       }
+      if (
+        e.data.stage &&
+        [
+          "device.cache",
+          "device.decode",
+          "device.store",
+          "device.open",
+        ].includes(e.data.stage)
+      ) {
+        item.touch();
+        this.stage?.(e.data.stage);
+        return;
+      }
       if (pct !== undefined) {
+        item.touch();
         progress(pct);
         return;
       }
@@ -132,12 +153,16 @@ class Client {
       if (item.cmd === "open" && !data.compact) this.activeSid = data.index.sid;
       item.yes(data);
     };
-    this.worker.onerror = (e) => {
+    const stopped = (e: Event) => {
       e.preventDefault();
-      this.close();
+      if (this.closed) return;
+      this.close("worker");
+      invalid("worker");
     };
+    this.worker.addEventListener("error", stopped);
+    this.worker.addEventListener("messageerror", stopped);
   }
-  private abort(id: number) {
+  private abort(id: number, reason = "cancelled") {
     const item = this.pending.get(id);
     if (!item) return;
     this.pending.delete(id);
@@ -146,7 +171,7 @@ class Client {
       stamp: item.stamp,
       payload: { targetRun: item.stamp.runId },
     });
-    item.no(Error("cancelled"));
+    item.no(Error(reason));
   }
   cancel() {
     for (const [id, item] of this.pending)
@@ -165,11 +190,11 @@ class Client {
       payload: { reason: "stale" },
     });
   }
-  close() {
+  close(reason = "cancelled") {
     this.first = undefined;
     this.closed = true;
     this.worker.terminate();
-    for (const p of this.pending.values()) p.no(Error("cancelled"));
+    for (const p of this.pending.values()) p.no(Error(reason));
     this.pending.clear();
   }
   call<T>(cmd: Command, value: unknown, signal?: AbortSignal) {
@@ -196,8 +221,18 @@ class Client {
     };
     return new Promise<T>((yes, no) => {
       const abort = () => this.abort(id);
-      const detach = () => signal?.removeEventListener("abort", abort);
+      let timer: number;
+      const touch = () => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => this.abort(id, "timeout"), 75000);
+      };
+      const detach = () => {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", abort);
+      };
+      touch();
       this.pending.set(id, {
+        touch,
         cmd,
         stamp,
         yes: (v) => {
@@ -210,7 +245,13 @@ class Client {
         },
       });
       signal?.addEventListener("abort", abort, { once: true });
-      this.worker.postMessage({ cmd, value, id, stamp });
+      try {
+        this.worker.postMessage({ cmd, value, id, stamp });
+      } catch {
+        this.pending.delete(id);
+        detach();
+        no(Error("invalid"));
+      }
     });
   }
   read: ReplayRead = <T>(path: string, signal: AbortSignal) => {
@@ -290,7 +331,7 @@ export function useDevice(
   };
   useEffect(() => {
     let mounted = true;
-    get<Grant>("/device/access")
+    get<Grant>("/device/access", AbortSignal.timeout(75000))
       .then((g) => {
         if (!mounted) return;
         const allowed = validGrant(g);
@@ -316,6 +357,7 @@ export function useDevice(
         !document.hidden &&
         !running.current &&
         client.current &&
+        !client.current.stopped &&
         expires.current * 1000 - Date.now() <= 30000 &&
         approved.current &&
         approved.current.cutoff > expires.current
@@ -525,20 +567,123 @@ export function useDevice(
       }
     }
   }
+  function createClient() {
+    const current = new Client(setPercent, (error) => {
+      if (current !== client.current) return;
+      // Keep only the authorized directory and draft for a new connection.
+      // A terminated Worker owns no reusable series or analytical index.
+      if (error === "worker" && current.stage && authorized()) {
+        cached.current.clear();
+        record(new Map());
+        retain([]);
+        save(undefined);
+        tell("Device processing stopped. Retry preparation to reconnect.");
+        return;
+      }
+      if (error !== "worker") withdrawal.current?.postMessage("withdraw");
+      reset();
+      status("Consent required");
+      tell(
+        error === "worker"
+          ? "Device processing stopped. Reopen the directory to restore authorized data."
+          : reasons[error],
+      );
+    });
+    return current;
+  }
+  async function directoryFor(
+    reader: Client,
+    grant: Grant,
+    signal?: AbortSignal,
+  ) {
+    const directory = await reader.call<Directory>("connect", grant, signal);
+    while (directory.series.length < directory.total) {
+      if (cancelled.current || reader !== client.current)
+        throw Error("cancelled");
+      const more = await reader.call<Directory["series"]>(
+        "directory",
+        directory.series.length,
+        signal,
+      );
+      if (!more.length) throw Error("invalid");
+      directory.series.push(...more);
+    }
+    if (directory.series.length !== directory.total) throw Error("invalid");
+    return directory;
+  }
   async function prepare(
     request: Query,
     serverIds: string[],
     run: ReturnType<Preparation<Ready>["begin"]>,
   ) {
-    const reader = client.current;
-    if (!list || !reader || !presets || !authorized() || running.current)
+    const old = client.current;
+    if (!list || !old || !presets || !authorized() || running.current)
       throw Error("Unavailable");
-    const previous = assignments;
+    let reconnect = old.stopped;
+    const reader = reconnect ? createClient() : old;
+    if (reconnect) {
+      reader.cacheDeadline = old.cacheDeadline;
+      client.current = reader;
+    }
+    const previous = { current: assignments, universe: samples };
     const data = new Map(reports);
     document.dispatchEvent(new Event("echocore-pause"));
     running.current = true;
     working("prepare");
+    reader.stage = run.stage;
+    async function access() {
+      run.stage("device.grant");
+      const grant = await get<Grant>(
+        "/device/access",
+        preparationSignal(run.signal),
+      );
+      const consent = approved.current;
+      if (
+        reader !== client.current ||
+        !authorized() ||
+        !consent ||
+        !validGrant(grant) ||
+        grant.namespace !== consent.namespace ||
+        grant.revision !== consent.revision ||
+        grant.audience !== consent.audience ||
+        grant.cutoff !== consent.cutoff
+      )
+        throw Error("expired");
+      return grant;
+    }
+    // Renew only at a command boundary. A renewal must not extend cache rights.
+    const guarded: import("./transport").Reader = {
+      async call<T>(cmd: Command, value: unknown, signal?: AbortSignal) {
+        run.signal.throwIfAborted();
+        if (
+          cmd === "open" &&
+          expires.current * 1000 - Date.now() <= 75000 &&
+          approved.current &&
+          approved.current.cutoff > expires.current
+        ) {
+          const grant = await access();
+          await reader!.call("renew", grant, signal);
+          run.signal.throwIfAborted();
+          if (reader !== client.current || !authorized())
+            throw Error("expired");
+          expires.current = Math.min(grant.until, grant.cacheUntil);
+          run.stage("device.open");
+        }
+        return reader!.call<T>(cmd, value, signal);
+      },
+    };
     try {
+      if (reconnect) {
+        const grant = await access();
+        const directory = await directoryFor(reader, grant, run.signal);
+        run.signal.throwIfAborted();
+        if (client.current !== reader || !authorized()) throw Error("expired");
+        if (JSON.stringify(directory.series) !== JSON.stringify(list.series))
+          throw Error("Scope changed");
+        expires.current = Math.min(grant.until, grant.cacheUntil);
+        reconnect = false;
+        tell("");
+      }
       const roleMap = Object.values(request.cohorts ?? {}).some(
         (c) => c.filters.role,
       )
@@ -548,7 +693,7 @@ export function useDevice(
       const known = new Set(data.keys());
       if (list.cached) known.add(list.cached);
       const frame = await stageDevice(
-        reader,
+        guarded,
         run.signal,
         () =>
           resolve(list, request, presets, data, 2 * request.n, roleMap, known)
@@ -566,14 +711,25 @@ export function useDevice(
       setRoles(roleMap);
       return frame;
     } catch (error) {
-      if (reader === client.current && authorized()) {
+      if (reconnect) reader.close();
+      if (
+        reader === client.current &&
+        error instanceof Error &&
+        ["expired", "rights", "401", "403"].includes(error.message)
+      )
+        stop();
+      if (reader === client.current && !reader.stopped && authorized()) {
         // Keep only completed, permission-bound products for a bounded retry.
         if (data.size > reports.size) record(data);
         if (reader.activeSid !== result?.index.sid) save(undefined);
-        await reader.call("scope", previous).catch(() => reset());
+        // Restore the old membership in queue order without holding the error UI open.
+        void reader.call("scope", previous).catch((e) => {
+          if (reader === client.current && e.message === "expired") stop();
+        });
       }
       throw error;
     } finally {
+      reader.stage = undefined;
       if (reader === client.current) {
         running.current = false;
         working("");
@@ -636,7 +792,10 @@ export function useDevice(
       working(cmd);
       setPercent(0);
       tell("");
-    } else renew(false);
+    } else {
+      working("renew");
+      renew(false);
+    }
     let current: Client | undefined;
     try {
       if (
@@ -648,17 +807,12 @@ export function useDevice(
         !crypto.subtle
       )
         throw Error("browser");
-      current =
-        client.current ??
-        new Client(setPercent, (error) => {
-          if (current !== client.current) return;
-          withdrawal.current?.postMessage("withdraw");
-          reset();
-          status("Consent required");
-          tell(reasons[error]);
-        });
+      current = client.current ?? createClient();
       client.current = current;
-      const grant = await get<Grant>("/device/access");
+      const grant = await get<Grant>(
+        "/device/access",
+        AbortSignal.timeout(75000),
+      );
       if (client.current !== current) return;
       if (cmd === "clear") {
         withdrawal.current?.postMessage("withdraw");
@@ -681,16 +835,7 @@ export function useDevice(
       expires.current = Math.min(grant.until, grant.cacheUntil);
       if (cancelled.current) throw Error("cancelled");
       if (cmd === "connect") {
-        const directory = await current.call<Directory>("connect", grant);
-        while (directory.series.length < directory.total) {
-          if (cancelled.current) throw Error("cancelled");
-          const more = await current.call<Directory["series"]>(
-            "directory",
-            directory.series.length,
-          );
-          if (!more.length) throw Error("invalid");
-          directory.series.push(...more);
-        }
+        const directory = await directoryFor(current, grant);
         if (current === client.current) {
           setList(directory);
           status("Authorized");
@@ -777,7 +922,7 @@ export function useDevice(
   };
   const shouldLoad = fullReplay || (route === "data" && !reports.has(sid));
   useLayoutEffect(() => {
-    if (!list || busy || !client.current) return;
+    if (!list || busy || !client.current || client.current.stopped) return;
     const c = client.current;
     void c
       .call("scope", { current: assignments, universe: samples })
@@ -823,7 +968,10 @@ export function useDevice(
     review: async () => {
       if (running.current) return;
       try {
-        const g = await get<Grant>("/device/access");
+        const g = await get<Grant>(
+          "/device/access",
+          AbortSignal.timeout(75000),
+        );
         if (!validGrant(g)) throw Error();
         enable(true);
         approved.current = { ...g, material: null };

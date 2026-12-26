@@ -111,6 +111,9 @@ test("four matches retain selection after an event outage and retry into replay"
         name: "Analysis couldn’t start",
       });
       await expect(dialog.getByRole("alert")).toContainText("match events");
+      await expect(
+        dialog.getByRole("button", { name: "Back to Selection" }),
+      ).toBeVisible();
       expect(hits).toBe(2);
       expect(await Promise.all(diagnostics)).toEqual([
         {
@@ -163,6 +166,14 @@ test("mixed selection recovers a transient event failure within one start", asyn
   expect(await stats.paired()).toBeTruthy();
   await page.getByRole("button", { name: "Switch to LOUD" }).click();
   await expect(page.locator(".dash")).toContainText("Own team");
+  await expect(page.locator(".ec-intel").getByRole("tab")).toHaveCount(6);
+  await expect(page.locator(".ec-intel .ec-curve")).toHaveCount(0);
+  await expect(page.getByLabel("Analysis section")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: /^Switch to / })
+    .first()
+    .click();
+  await expect(page.locator(".ec-replay")).toBeVisible();
 });
 
 test("server selection retries the same scope and validates its overview", async ({
@@ -258,6 +269,20 @@ for (const [index, team] of ["LOUD", "Team Vitality", "LOUD"].entries()) {
     ).toBe(count);
     await expect(page).toHaveURL(/#analysis\/overview$/);
     await expect(page.locator(".dash")).toContainText(team);
+    const intel = page.locator(".ec-intel");
+    await expect(intel.getByRole("tab")).toHaveCount(6);
+    await expect(intel.locator(".ec-players")).toBeVisible();
+    await intel.getByRole("tab").last().click();
+    await expect(intel.getByRole("tabpanel")).toContainText(
+      "Round evidence is unavailable",
+    );
+    await expect(page.getByLabel("Analysis section")).toHaveCount(0);
+    if (index === 0) {
+      await page.evaluate(() => (location.hash = "selection"));
+      await chooseReference(page, "opponent", "Team Vitality");
+      await page.getByText("Start Analysis", { exact: true }).click();
+      await expect(page.locator(".dash")).toContainText("Team Vitality");
+    }
   });
 }
 
@@ -267,6 +292,37 @@ for (const count of [1, 3]) {
     context,
     baseURL,
   }) => {
+    const delayed: string[] = [];
+    if (count === 3) {
+      await page.exposeFunction("checkpoint", async (cmd: string) => {
+        if (cmd === "open") {
+          const bar = page.getByRole("progressbar", {
+            name: "Preparing analysis",
+          });
+          await expect(bar).toHaveAttribute("value", "16");
+          await bar.click();
+          await expect(bar).toBeVisible();
+        } else await expect(page.locator(".ec-replay")).toHaveCount(0);
+        delayed.push(cmd);
+      });
+      await page.addInitScript(() => {
+        const held = new Set<string>();
+        window.Worker = class extends Worker {
+          constructor(url: string | URL, options?: WorkerOptions) {
+            super(url, options);
+            const post = this.postMessage.bind(this);
+            this.postMessage = (msg, opts: any) => {
+              if (!["connect", "open"].includes(msg.cmd) || held.has(msg.cmd))
+                return post(msg, opts);
+              held.add(msg.cmd);
+              void (window as any)
+                .checkpoint(msg.cmd)
+                .finally(() => post(msg, opts));
+            };
+          }
+        };
+      });
+    }
     let reads = 0;
     const stats = await deviceJourney(context, page, baseURL, count, false, {
       async before() {
@@ -292,6 +348,20 @@ for (const count of [1, 3]) {
     await expect(axis).toHaveCount(1);
     await axis.press("ArrowRight");
     await expect(replay).not.toHaveAttribute("data-index", "0");
+    await page.evaluate(() => (location.hash = "selection"));
+    const start = page.getByRole("button", {
+      name: "Start Analysis",
+      exact: true,
+    });
+    await expect(start).toBeEnabled();
+    await start.evaluate((b: HTMLButtonElement) => {
+      b.click();
+      b.click();
+    });
+    await expect(replay).toBeVisible();
+    await expect(page.locator(".ec-intel").getByRole("tab")).toHaveCount(6);
+    if (count === 3) expect(delayed).toEqual(["connect", "open"]);
+    expect(stats.events).toBe(count);
     await page.evaluate(() => (location.hash = "settings/data"));
     await page.getByRole("button", { name: "Withdraw consent" }).click();
     await page.getByRole("button", { name: "Confirm withdrawal" }).click();
@@ -300,3 +370,44 @@ for (const count of [1, 3]) {
     await expect(replay).toHaveCount(0);
   });
 }
+
+test("a stopped Worker during Start preserves the draft and reconnects on Retry", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await page.addInitScript(() => {
+    let crash = true;
+    window.Worker = class extends Worker {
+      constructor(url: string | URL, opts?: WorkerOptions) {
+        super(url, opts);
+        const send = this.postMessage.bind(this);
+        this.postMessage = (msg, options: any) => {
+          if (crash && msg.cmd === "open") {
+            crash = false;
+            this.dispatchEvent(new MessageEvent("messageerror"));
+            return;
+          }
+          send(msg, options);
+        };
+      }
+    };
+  });
+  const stats = await deviceJourney(context, page, baseURL, 1, false, {
+    async after() {
+      const dialog = page.getByRole("dialog", {
+        name: "Analysis couldn’t start",
+      });
+      await expect(dialog.getByRole("alert")).toContainText(
+        "processing stopped",
+      );
+      await expect(
+        dialog.getByRole("button", { name: "Back to Selection" }),
+      ).toBeVisible();
+      await dialog.getByRole("button", { name: "Retry" }).click();
+    },
+  });
+  expect(stats.events).toBe(1);
+  expect(stats.exceptions + stats.violations).toBe(0);
+  expect(await stats.paired()).toBeTruthy();
+});

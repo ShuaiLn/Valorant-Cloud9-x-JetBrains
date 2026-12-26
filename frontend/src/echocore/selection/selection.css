@@ -526,11 +526,6 @@ body:has(.ec-preparing[open]) {
 }
 
 .ec dialog.ec-preparing .ec-meter button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  min-height: 44px;
+  padding-inline: 1.25rem;
 }

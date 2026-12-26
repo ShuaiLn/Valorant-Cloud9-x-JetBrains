@@ -25,7 +25,7 @@
   color: var(--ec-secondary);
   padding: 0 12px 6px;
 }
-.ec .ec-findings button.ec-finding-link[role="link"] {
+.ec :is(.ec-findings, .ec-linked-findings) button.ec-finding-link[role="link"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   width: 100%;
@@ -49,7 +49,9 @@
 .ec .ec-finding-link span {
   overflow-wrap: anywhere;
 }
-.ec .ec-findings button.ec-finding-link[aria-busy="true"] {
+.ec
+  :is(.ec-findings, .ec-linked-findings)
+  button.ec-finding-link[aria-busy="true"] {
   cursor: progress;
   box-shadow: inset 4px 0 var(--ec-selected);
 }
@@ -58,17 +60,19 @@
   font-weight: 650;
 }
 .ec
-  .ec-findings
+  :is(.ec-findings, .ec-linked-findings)
   button.ec-finding-link[role="link"]:is(:hover, :focus-visible) {
   color: var(--ec-ink);
   background: var(--ec-raised);
 }
-.ec .ec-findings button.ec-finding-link:focus-visible {
+.ec
+  :is(.ec-findings, .ec-linked-findings)
+  button.ec-finding-link:focus-visible {
   outline: 2px solid var(--ec-selected);
   outline-offset: -2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ec .ec-findings button.ec-finding-link {
+  .ec :is(.ec-findings, .ec-linked-findings) button.ec-finding-link {
     transition: none;
   }
 }

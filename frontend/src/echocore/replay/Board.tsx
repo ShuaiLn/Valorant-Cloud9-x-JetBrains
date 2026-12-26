@@ -1,3 +1,4 @@
+import { overlayLabel } from "../../heat-plane";
 import { Picker } from "../design-system/Picker";
 import { inverse, forward, home } from "../spatial/projection";
 import { reliefBase, Relief, lightDevice } from "../spatial/Relief";
@@ -260,9 +261,7 @@ export function ReplayBoard({
       <div className="ec-map-tools" inert={!!scenario} data-glass="control">
         <span>
           {plane
-            ? info?.basis
-              ? "Verified Overlay"
-              : "Approximate"
+            ? overlayLabel(info)
             : art
               ? "Reference"
               : loading

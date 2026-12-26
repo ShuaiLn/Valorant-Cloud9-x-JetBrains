@@ -522,8 +522,17 @@ function displayCandidate(
     atlas.xScalarToAdd,
     atlas.yScalarToAdd,
   ];
+  // A later build of the same patch may reuse exactly the reviewed surface.
+  // Placement still requires the image and canonical geometry digests.
+  const [major, minor, release, build] = catalogPins.version.split(".");
+  const next = version.split(".");
+  const estimated =
+    next.length === 4 &&
+    next.slice(0, 3).join(".") === [major, minor, release].join(".") &&
+    /^\d{1,10}$/.test(next[3]) &&
+    Number(next[3]) > Number(build ?? 0);
   if (
-    version !== catalogPins.version ||
+    (version !== catalogPins.version && !estimated) ||
     !/^[a-f0-9]{64}$/.test(pin.sha256) ||
     transform.some((v, i) => v !== pin.transform[i]) ||
     !geometry(atlas)
@@ -536,8 +545,16 @@ function displayCandidate(
       sha256: pin.sha256,
       geometry: pin.geometry,
       closest: !!changed,
+      estimated: estimated || !!localChange,
     },
   };
+}
+export function overlayLabel(info?: MapReference) {
+  return info?.basis
+    ? "Verified Overlay"
+    : info?.approximate?.estimated
+      ? "Approximate · Estimated"
+      : "Approximate";
 }
 export function referenceFor(
   map: SpatialMap,
