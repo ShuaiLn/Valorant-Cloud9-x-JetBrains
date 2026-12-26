@@ -89,9 +89,16 @@ const targets = new Map<Route, string>([
   ["selection/filters", "#filters"],
   ["selection/focus", "#focus"],
 ]);
+export function needsWorkspace(path: Route) {
+  const area = destinations[path][0];
+  return area === "Analysis" || area === "Coach Briefing";
+}
+
 export function useNavigation() {
+  const workspace = useRef(false);
+  const preparing = useRef(false);
   const [frame, move] = useState(() => ({
-    path: resolveFragment(location.hash),
+    path: "explorer" as Route,
     id: 0,
   }));
   const positions = useRef(
@@ -101,16 +108,26 @@ export function useNavigation() {
   const locked = useRef(false);
   useLayoutEffect(() => {
     let next = 0;
+    let last: Route = "explorer";
     const original = history.scrollRestoration;
     history.scrollRestoration = "manual";
     const known = new Set<number>();
-    const change = () => {
-      const path = resolveFragment(location.hash);
+    const change = (event?: HashChangeEvent) => {
+      // The participant shell is mounted only after authentication.
+      const requested = event ? resolveFragment(location.hash) : "explorer";
+      if (preparing.current && needsWorkspace(requested)) {
+        history.replaceState(history.state, "", "#" + fragment(last));
+        return;
+      }
+      const path =
+        needsWorkspace(requested) && !workspace.current
+          ? "explorer"
+          : requested;
       if (locked.current && path !== "lab") {
         history.replaceState(
           history.state,
           "",
-          location.pathname + "#" + fragment("lab"),
+          location.pathname + location.search + "#" + fragment("lab"),
         );
         document.getElementById("exit-what-if")?.focus();
         return;
@@ -123,8 +140,9 @@ export function useNavigation() {
       history.replaceState(
         { ec: id },
         "",
-        location.pathname + "#" + fragment(path),
+        location.pathname + location.search + "#" + fragment(path),
       );
+      last = path;
       move({ id, path });
     };
     change();
@@ -192,6 +210,12 @@ export function useNavigation() {
     focus,
     current,
     locked,
+    workspace,
+    preparing,
+    toSelection: () => {
+      history.replaceState(history.state, "", "#" + fragment("explorer"));
+      move((old) => ({ ...old, path: "explorer" }));
+    },
     area: destinations[path][0],
     title: destinations[path][1],
   };

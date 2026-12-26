@@ -1,3 +1,4 @@
+import { forgetConsent } from "./consent";
 import { get, bindSession } from "../../api";
 import { useState, useEffect, useRef } from "react";
 
@@ -38,10 +39,13 @@ export function useIdentity() {
     [message, tell] = useState(""),
     [admin, toggle] = useState(false);
   const revision = useRef(0);
+  const [reconnect, offer] = useState<(() => void) | undefined>();
   const channelRef = useRef<BroadcastChannel | null>(null);
   const notify = () => channelRef.current?.postMessage("changed");
   function end(expired = true) {
     revision.current++;
+    offer(undefined);
+    forgetConsent();
     bindSession();
     set(null);
     tell(expired ? "Your session ended. Sign in again." : "");
@@ -50,7 +54,10 @@ export function useIdentity() {
     document.title = "EchoCore";
   }
   async function restore(attempt: number, expected?: boolean) {
-    const data = await get<Identity>("/auth/session");
+    const data = await get<Identity>(
+      "/auth/session",
+      AbortSignal.timeout(15000),
+    );
     if (attempt !== revision.current) return;
     if (
       !authorized(data) ||
@@ -64,12 +71,37 @@ export function useIdentity() {
   }
   useEffect(() => {
     const id = ++revision.current;
-    void restore(id).catch((error) => {
-      if (id !== revision.current) return;
-      set(null);
-      if (error.message !== "401")
-        tell("Could not check your session. Reconnect and sign in.");
-    });
+    let pending = false,
+      retry = 0;
+    const check = async () => {
+      if (id !== revision.current || pending) return;
+      pending = true;
+      offer(undefined);
+      try {
+        await restore(id);
+        clearTimeout(retry);
+        window.removeEventListener("online", check);
+      } catch (error) {
+        if (id !== revision.current) return;
+        if (error instanceof Error && ["401", "403"].includes(error.message)) {
+          clearTimeout(retry);
+          window.removeEventListener("online", check);
+          forgetConsent();
+        } else {
+          if (!retry) {
+            retry = window.setTimeout(check, 1500);
+            return;
+          }
+          tell("Session unavailable. Reconnect to resume.");
+          offer(() => check);
+        }
+        set(null);
+      } finally {
+        pending = false;
+      }
+    };
+    window.addEventListener("online", check);
+    void check();
     const bus =
       typeof BroadcastChannel === "undefined"
         ? null
@@ -85,6 +117,8 @@ export function useIdentity() {
     window.addEventListener("pagehide", conceal);
     window.addEventListener("pageshow", refresh);
     return () => {
+      clearTimeout(retry);
+      window.removeEventListener("online", check);
       bus?.close();
       window.removeEventListener("pagehide", conceal);
       window.removeEventListener("pageshow", refresh);
@@ -112,22 +146,30 @@ export function useIdentity() {
           )
             expire();
         })
-        .catch(() => {
-          if (attempt === revision.current) expire();
+        .catch((error) => {
+          // Transport failure does not revoke an otherwise valid session.
+          if (
+            attempt === revision.current &&
+            ["401", "403"].includes(error.message)
+          )
+            expire();
         });
     };
     reset();
     window.addEventListener("session-active", reset);
     window.addEventListener("session-ended", expire);
+    window.addEventListener("online", check);
     document.addEventListener("visibilitychange", check);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("session-active", reset);
       window.removeEventListener("session-ended", expire);
+      window.removeEventListener("online", check);
       document.removeEventListener("visibilitychange", check);
     };
   }, [user]);
   async function login(value: string) {
+    offer(undefined);
     const attempt = ++revision.current;
     await get(
       admin ? "/auth/admin" : "/auth/access-code",
@@ -150,6 +192,7 @@ export function useIdentity() {
     user,
     admin,
     message,
+    reconnect,
     login,
     logout,
     switchRole: () => {

@@ -113,6 +113,7 @@
 !frontend/src/echocore/administration/Review.tsx
 !frontend/src/echocore/app/
 !frontend/src/echocore/app/Entry.tsx
+!frontend/src/echocore/app/GridProgress.tsx
 !frontend/src/echocore/app/Participant.tsx
 !frontend/src/echocore/app/entry.css
 !frontend/src/echocore/authentication/
@@ -122,6 +123,7 @@
 !frontend/src/echocore/navigation/routes.ts
 !frontend/src/echocore/state/
 !frontend/src/echocore/state/session.ts
+!frontend/src/echocore/state/consent.ts
 !frontend/src/echocore/workspace/
 !frontend/src/echocore/workspace/Findings.tsx
 !frontend/src/echocore/workspace/History.tsx

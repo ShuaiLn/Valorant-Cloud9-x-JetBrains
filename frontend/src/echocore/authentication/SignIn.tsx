@@ -67,6 +67,11 @@ export function SignIn({
               ? "Sign in as administrator"
               : terms.signIn}
         </button>
+        {auth.reconnect && (
+          <button type="button" disabled={busy} onClick={auth.reconnect}>
+            Reconnect
+          </button>
+        )}
         <p role="alert" id="entry-help">
           {error || message}
         </p>

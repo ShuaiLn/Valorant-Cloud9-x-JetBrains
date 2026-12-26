@@ -96,7 +96,11 @@ export type Scope = {
     }
   >;
 };
-export function useSelection(route: string) {
+export function useSelection(
+  route: string,
+  binding: string,
+  preparing: { current: boolean },
+) {
   const [catalog, save] = useState<Directory>(),
     [roles, setRoles] = useState<Ready["roles"]>(),
     [scope, setScope] = useState<Scope>(),
@@ -160,6 +164,7 @@ export function useSelection(route: string) {
     route,
     JSON.stringify(activeMatch),
     catalog?.rosters,
+    binding,
   );
   // A later restore, withdrawal or navigation supersedes any pending selection.
   const draftGuard = useRef(false);
@@ -173,11 +178,13 @@ export function useSelection(route: string) {
     if (owner && owner !== pending.current?.signal) return;
     pending.current?.abort();
     pending.current = null;
+    preparing.current = false;
   };
   useLayoutEffect(() => () => cancelRead(), [route]);
-  const beginRead = () => {
+  const beginRead = (start = false) => {
     cancelRead();
     pending.current = new AbortController();
+    preparing.current = start;
     return pending.current.signal;
   };
   return {

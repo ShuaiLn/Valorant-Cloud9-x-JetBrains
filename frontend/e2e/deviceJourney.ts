@@ -116,7 +116,9 @@ export async function deviceJourney(
         url.href.includes("device%3A") ||
         (!shared &&
           req.method() !== "GET" &&
-          url.pathname !== "/api/v1/auth/access-code")
+          !["/api/v1/auth/access-code", "/api/v1/auth/logout"].includes(
+            url.pathname,
+          ))
       ) {
         violations++;
         return route.abort();
@@ -138,6 +140,12 @@ export async function deviceJourney(
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "no-store",
       };
+      if (tree && requests === 1) {
+        await expect(
+          page.getByRole("progressbar", { name: "Loading GRID" }),
+        ).toBeVisible();
+        await expect(page.locator(".ec-target.opponent")).toBeVisible();
+      }
       if (tree)
         return route.fulfill({
           headers,
@@ -159,7 +167,7 @@ export async function deviceJourney(
         (!blob && preparation?.failRaw) ||
         (blob && outage && file === "meta/rosters.csv")
       ) {
-        if (blob) outage = false;
+        if (blob && blobs >= 4) outage = false;
         return route.fulfill({ status: 503, headers });
       }
       const pin = manifest[file];
@@ -189,14 +197,16 @@ export async function deviceJourney(
     await page.getByLabel("Access code").fill(process.env.EVIDENCE_SESSION!);
     await page.getByLabel("Access code").press("Enter");
   }
-  await page.getByText("Accept terms and load directory").press("Enter");
+  if (!preparation?.warm)
+    await page.getByText("Accept terms and load directory").press("Enter");
   if (preparation?.retryDirectory) {
-    await expect(page.getByRole("alert")).toContainText(
-      "GRID data is unavailable",
+    await expect(page.locator(".grid-notice")).toContainText(
+      "GRID data unavailable",
     );
-    await page.getByRole("button", { name: "Retry directory" }).click();
+    await page.getByRole("button", { name: "Reload GRID" }).click();
   }
   if (preparation?.failRaw || preparation?.warm) {
+    await expect(page.locator(".ec-target.opponent")).toBeVisible();
     await page.evaluate(() => (location.hash = "settings/data"));
     await expect(
       page.getByText(/historical series on this device/),

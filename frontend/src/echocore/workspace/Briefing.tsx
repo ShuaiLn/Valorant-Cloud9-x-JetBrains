@@ -223,10 +223,8 @@ export function Reports({
   scope,
   jobs,
   device,
-  restore,
   changed,
 }: {
-  restore: (scope: Scope) => void;
   changed: () => Promise<void>;
   scope?: Scope;
   jobs: Job[];
@@ -234,7 +232,6 @@ export function Reports({
 }) {
   const { draft, edit } = useContext(Context)!;
   const [versions, list] = useState<Version[]>([]),
-    [recent, remember] = useState<{ scope: string; created: string }[]>([]),
     [report, save] = useState<Report>(),
     [kind, choose] = useState("scouting"),
     [focus, rank] = useState("General"),
@@ -279,13 +276,6 @@ export function Reports({
         .catch((e) => tell(error(e)));
   };
   useEffect(refresh, [scope?.id]);
-  useEffect(() => {
-    if (!scope && !device)
-      void get<{ scope: string; created: string }[]>("/reports/recent")
-        .then(remember)
-        .catch((e) => tell(error(e)));
-  }, [scope?.id, device]);
-
   async function load(id?: string) {
     wait(true);
     tell("");
@@ -415,34 +405,6 @@ export function Reports({
     >
       <details className="ec-briefing">
         <summary id="report-library">Scouting reports</summary>
-        {!scope && !device && recent.length > 0 && (
-          <details open>
-            <summary>Restore a saved sample</summary>
-            <p>
-              Restore the original Team Explorer selection, then choose a saved
-              report.
-            </p>
-            {recent.map((x) => (
-              <button
-                key={x.scope}
-                disabled={busy}
-                onClick={async () => {
-                  wait(true);
-                  try {
-                    restore(await get<Scope>("/scopes/" + x.scope));
-                  } catch (e) {
-                    tell(error(e));
-                  } finally {
-                    wait(false);
-                  }
-                }}
-              >
-                Restore sample · {x.created.slice(0, 16)}
-              </button>
-            ))}
-          </details>
-        )}
-        {!scope && message && <p role="status">{message}</p>}
         {device || !allowed || !scope ? (
           <p>
             Choose a VCT Reference sample in <a href="#selection">Selection</a>{" "}
@@ -656,5 +618,59 @@ export function Reports({
       <ScenarioBrief jobs={jobs} />
       <PracticePanel brief />
     </Editor>
+  );
+}
+
+// Restore a saved membership before entering the guarded briefing workspace.
+export function SavedSamples({ restore }: { restore: (scope: Scope) => void }) {
+  const [recent, remember] = useState<{ scope: string; created: string }[]>([]);
+  const [message, tell] = useState("");
+  const [busy, wait] = useState(false);
+  const [control] = useState(() => new AbortController());
+  useEffect(() => {
+    void get<typeof recent>("/reports/recent", control.signal)
+      .then(remember)
+      .catch((e) => {
+        if (!control.signal.aborted) tell(error(e));
+      });
+    return () => control.abort();
+  }, [control]);
+  return (
+    <>
+      <a href="#selection">Select teams</a>
+      {recent.length > 0 && (
+        <details open>
+          <summary>Restore a saved sample</summary>
+          <p>
+            Restore the original Team Explorer selection, then choose a saved
+            report.
+          </p>
+          {recent.map((x) => (
+            <button
+              key={x.scope}
+              disabled={busy}
+              onClick={async () => {
+                wait(true);
+                try {
+                  const sample = await get<Scope>(
+                    "/scopes/" + x.scope,
+                    control.signal,
+                  );
+                  if (!control.signal.aborted && sample.id === x.scope)
+                    restore(sample);
+                } catch (e) {
+                  tell(error(e));
+                } finally {
+                  wait(false);
+                }
+              }}
+            >
+              Restore sample · {x.created.slice(0, 16)}
+            </button>
+          ))}
+        </details>
+      )}
+      {message && <p role="status">{message}</p>}
+    </>
   );
 }

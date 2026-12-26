@@ -1,3 +1,5 @@
+import { flushSync } from "react-dom";
+import { GridProgress } from "./GridProgress";
 import {
   useRef,
   lazy,
@@ -27,6 +29,7 @@ import {
   order,
   paths,
   useNavigation,
+  needsWorkspace,
   type Route,
 } from "../navigation/routes";
 import { useHistory, History } from "../workspace/History";
@@ -38,7 +41,10 @@ const Reports = lazy(() =>
 const Views = lazy(() => import("../workspace/Views"));
 
 import { FindingProvider } from "../findings/List";
-function Usage() {
+const SavedSamples = lazy(() =>
+  import("../workspace/Briefing").then((m) => ({ default: m.SavedSamples })),
+);
+function Usage({ selection }: { selection: ReturnType<typeof useSelection> }) {
   const [data, set] = useState<{
       requests: number;
       pending: number;
@@ -88,7 +94,19 @@ function Usage() {
         assemble a briefing from measured findings. Paid generation is disabled.
         Private history stays on this device.
       </p>
-      <a href="#briefing">Open Coach Briefing</a>
+      {selection.scope || selection.device.query ? (
+        <a href="#briefing">Open Coach Briefing</a>
+      ) : (
+        <Suspense fallback={null}>
+          <SavedSamples
+            restore={(sample) => {
+              if (!entries(sample).length) return;
+              flushSync(() => selection.setScope(sample));
+              location.hash = fragment("reports");
+            }}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }
@@ -106,7 +124,7 @@ export default function Participant({
   const nav = useNavigation(),
     { path, area, title } = nav;
   const route = area === "Selection" ? "explorer" : path;
-  const selection = useSelection(route),
+  const selection = useSelection(route, user.binding, nav.preparing),
     { scope, device: d } = selection;
   const feed = useUpdates();
   const locked = route === "lab" && !!d.reference;
@@ -140,6 +158,15 @@ export default function Participant({
   const rows = useHistory(panel === "settings" || path === "settings/history");
   const selected = scope ? entries(scope) : [];
   const count = selected.length + d.ids.length;
+  // Route ownership comes from the committed membership, never a particular
+  // projection (Findings, current map or route-specific filter).
+  const waiting = !!d.query && !d.list && d.confirmed;
+  nav.workspace.current =
+    selected.length > 0 || !!(d.query && (d.samples.length || waiting));
+  const invalid = needsWorkspace(path) && !nav.workspace.current;
+  useLayoutEffect(() => {
+    if (invalid && !nav.preparing.current) nav.toSelection();
+  }, [invalid, path]);
   const full = !!(
     d.result?.index.full &&
     d.map &&
@@ -237,7 +264,7 @@ export default function Participant({
     </nav>
   );
   const scoreboard =
-    count > 0 && (area === "Analysis" || area === "Coach Briefing");
+    !waiting && count > 0 && (area === "Analysis" || area === "Coach Briefing");
   return (
     <ReplayMemory identity={identity} shared={d.evidence.memory}>
       <FindingProvider
@@ -256,6 +283,7 @@ export default function Participant({
         }
       >
         <PracticeProvider local={user.local && user.purpose === "project"}>
+          {d.loading && <GridProgress value={d.progress} />}
           <div className="ec-corner">
             {header}
             <div ref={dock}>
@@ -311,7 +339,7 @@ export default function Participant({
                     : undefined
                 }
               >
-                {title}
+                {invalid ? "Team Selection" : title}
               </h1>
               {area === "Analysis" && count > 1 && !locked && (
                 <button
@@ -374,7 +402,10 @@ export default function Participant({
             {route === "settings" && (
               <>
                 {account}
-                <p>Only your appearance preference is saved on this device.</p>
+                <p>
+                  Appearance and session-specific GRID consent are remembered on
+                  this device.
+                </p>
                 {settingsLinks}
                 {logout}
               </>
@@ -385,7 +416,7 @@ export default function Participant({
                 {link("data", "Manage consent and storage")}
               </div>
             )}
-            {route === "settings/reports" && <Usage />}
+            {route === "settings/reports" && <Usage selection={selection} />}
             {route === "settings/history" &&
               (rows.length ? (
                 <History rows={rows} />
@@ -394,7 +425,9 @@ export default function Participant({
                   No eligible records. {link("settings", "Return to Settings")}
                 </p>
               ))}
-            {route !== "explorer" &&
+            {!invalid &&
+              (!waiting || !needsWorkspace(path)) &&
+              route !== "explorer" &&
               route !== "reports" &&
               (route !== "analysis" || !!d.query) &&
               !route.startsWith("settings") && (
@@ -416,26 +449,27 @@ export default function Participant({
                   </Suspense>
                 </div>
               )}
-            {(route === "reports" || briefing === identity) && (
-              <div hidden={route !== "reports"}>
-                <Suspense fallback={<p role="status">Opening briefing…</p>}>
-                  <Reports
-                    key={identity}
-                    scope={scope}
-                    restore={selection.setScope}
-                    changed={feed.changed}
-                    jobs={feed.jobs}
-                    device={!!d.query}
-                  />
-                  {route === "reports" && d.query && (
-                    <details>
-                      <summary>Historical notebook</summary>
-                      <Device d={d} route="reports" />
-                    </details>
-                  )}
-                </Suspense>
-              </div>
-            )}
+            {!invalid &&
+              !waiting &&
+              (route === "reports" || briefing === identity) && (
+                <div hidden={route !== "reports"}>
+                  <Suspense fallback={<p role="status">Opening briefing…</p>}>
+                    <Reports
+                      key={identity}
+                      scope={scope}
+                      changed={feed.changed}
+                      jobs={feed.jobs}
+                      device={!!d.query}
+                    />
+                    {route === "reports" && d.query && (
+                      <details>
+                        <summary>Historical notebook</summary>
+                        <Device d={d} route="reports" />
+                      </details>
+                    )}
+                  </Suspense>
+                </div>
+              )}
             <Activity
               selection={selection}
               feed={feed}

@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import { Plus, SlidersHorizontal, CalendarDays } from "lucide-react";
 import {
@@ -74,7 +75,7 @@ export function SelectionWorkspace({
   const [target, point] = useState("");
   const [history, store] = useState<Record<string, Row[]>>({});
   const [problem, fail] = useState("");
-  const [lostDevice, setLostDevice] = useState(false);
+
   const [failure, setFailure] =
     useState<ReturnType<typeof preparationFailure>>();
   const [retry, reload] = useState(0);
@@ -143,12 +144,8 @@ export function SelectionWorkspace({
     }
   }, [x.editor]);
   useLayoutEffect(() => {
-    if (w.list) {
-      setLostDevice(false);
-      return;
-    }
+    if (w.list || w.confirmed) return;
     if (ids.some(device)) {
-      setLostDevice(true);
       close();
       set(blank());
       store({});
@@ -158,7 +155,7 @@ export function SelectionWorkspace({
       point("");
       clearAssets();
     }
-  }, [w.list]);
+  }, [w.list, w.confirmed]);
   useEffect(() => () => clearAssets(), []);
   useEffect(() => {
     retainDirectory(teams);
@@ -341,7 +338,10 @@ export function SelectionWorkspace({
       clearTimeout(timer);
     };
   }, [d, history, catalog, w.reports, retry, selectionPath || !!panel]);
-  const ready = proposal?.draft === d ? proposal : undefined;
+  const ready =
+    proposal?.draft === d && ((w.list && !w.loading) || !ids.some(device))
+      ? proposal
+      : undefined;
   function cancelSearch() {
     const read = activeRead.current;
     if (!read) return;
@@ -403,7 +403,7 @@ export function SelectionWorkspace({
     }
     if (!x.replaceDraft()) return;
     setFailure(undefined);
-    const signal = x.beginRead();
+    const signal = x.beginRead(true);
     activeRead.current = { signal, server: !!server };
     if (attempt.current.key !== requestKey)
       attempt.current = { key: requestKey, id: crypto.randomUUID() };
@@ -479,7 +479,8 @@ export function SelectionWorkspace({
       };
       run.commit(prepared);
       committed.current = { key, id, focus: d.focus };
-      x.setScope(next, request, prepared);
+      // Publish membership before the browser can deliver the hash change.
+      flushSync(() => x.setScope(next, request, prepared));
       preparation.current.purge();
       close();
       if (selectionPath)
@@ -504,6 +505,7 @@ export function SelectionWorkspace({
       }
     } finally {
       if (activeRead.current?.signal === signal) {
+        x.cancelRead(signal);
         activeRead.current = undefined;
         wait("");
       }
@@ -644,21 +646,6 @@ export function SelectionWorkspace({
         </Dialog>
       )}
       <div hidden={!selectionPath} className="ec-selection">
-        {w.confirmed && !w.list && !w.busy && w.notice && (
-          <p role="alert">
-            {w.notice}{" "}
-            <button onClick={() => w.command("connect")}>
-              Retry directory
-            </button>
-          </p>
-        )}
-        {lostDevice && (
-          <p role="alert">
-            Device access ended. The private selection was cleared. {w.state}.{" "}
-            <button onClick={w.review}>Review access</button>
-            <button onClick={() => setLostDevice(false)}>Dismiss</button>
-          </p>
-        )}
         {x.failed && (
           <p role="alert">
             Server teams unavailable. <button onClick={x.reload}>Retry</button>

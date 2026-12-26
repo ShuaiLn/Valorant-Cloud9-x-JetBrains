@@ -151,6 +151,17 @@ async function commit(op: (s: IDBObjectStore) => void) {
 }
 async function scan(clear = false) {
   const items = await request<Item[]>(store().getAll());
+  if (
+    items.some(
+      (x) =>
+        !Number.isFinite(x.until) ||
+        typeof x.key !== "string" ||
+        !(x.body instanceof ArrayBuffer),
+    )
+  ) {
+    await commit((s) => s.clear());
+    throw Error("corrupt");
+  }
   const expired = items.filter(
     (x) => x.until <= now() || (clear && !x.key.startsWith("directory/")),
   );
@@ -275,7 +286,10 @@ async function directory() {
     event: s.event,
     size: entries.get(s.file)!.size,
   }));
-  const cached = json((await read("index")) ?? bytes.encode("{}")).sid;
+  if (!next.length || !maps.size || next.some((s) => !s.maps?.length))
+    throw Error("source");
+  const index = await cachedIndex();
+  const cached = index?.sid;
   ensure();
   files = entries;
   games = rows;
@@ -407,6 +421,44 @@ function remember(sid: string, rows: Opportunity[]) {
   histories.set(sid, rows);
   if (histories.size > 10) histories.delete(histories.keys().next().value!);
 }
+// The index is written last. Eviction of a required page invalidates its
+// completion marker. Retain the verified compressed input for a local rebuild.
+async function cachedIndex() {
+  const data = await read("index");
+  if (!data) return;
+  const index: Summary = json(data);
+  const keys = new Set(await request(store().getAllKeys()));
+  if (
+    index.maps.some((m) => m.rounds.some((n) => !keys.has(keyOf(m.mapId, n))))
+  ) {
+    await commit((s) => s.delete("index"));
+    return;
+  }
+  return index;
+}
+
+async function healthy() {
+  if (!listing.length || !directoryGames.size || !files.size || !games.length)
+    return false;
+  const keys = new Set(await request(store().getAllKeys()));
+  if (
+    [
+      "tree",
+      "LICENSE.md",
+      "meta/games.csv",
+      "meta/rosters.csv",
+      "val/series.csv",
+    ].some((path) => !keys.has("directory/" + path))
+  )
+    return false;
+  return (
+    !active ||
+    (keys.has("index") &&
+      active.maps.every((m) =>
+        m.rounds.every((n) => keys.has(keyOf(m.mapId, n))),
+      ))
+  );
+}
 async function openSeries(sid: string, file?: File) {
   ensure();
   const fileName = "val/events_" + sid + "_grid.jsonl.zst",
@@ -421,7 +473,7 @@ async function openSeries(sid: string, file?: File) {
     throw Error("integrity");
   // The existing encrypted index remains authoritative for replay ownership.
   post({ stage: "device.cache" });
-  const existing = await read("index");
+  const existing = await cachedIndex();
   // Keep the current replay usable until the replacement is verified.
   function replaceReplay() {
     current = undefined;
@@ -430,7 +482,7 @@ async function openSeries(sid: string, file?: File) {
     active = undefined;
   }
   if (existing && !file) {
-    const index: Summary = json(existing);
+    const index = existing;
     if (
       index.sid === sid &&
       index.version === ref.sha &&
@@ -724,7 +776,7 @@ async function loadRound(gid: string, n: number) {
     throw Error("invalid");
   if (current?.mapId === gid && current.roundId === n) return current;
   const data = await read(keyOf(gid, n));
-  if (!data) throw Error("expired");
+  if (!data) throw Error("missing");
   const round: Round = json(await changeSize(data, false));
   if (round.mapId !== gid || round.roundId !== n) throw Error("invalid");
   current = round;
@@ -1026,6 +1078,7 @@ async function view(path: string) {
   return page;
 }
 async function run(cmd: string, value: any) {
+  if (cmd === "health") return healthy();
   if (cmd === "connect") {
     await connect(value);
     return directory();
@@ -1141,7 +1194,7 @@ async function run(cmd: string, value: any) {
       for (const map of owner.maps)
         for (const n of map.rounds) {
           const r = await loadRound(map.mapId, n);
-          if (active?.sid !== owner.sid) throw Error("expired");
+          if (active?.sid !== owner.sid) throw Error("cancelled");
           rows.push(...observe(owner.sid, map, n, ordered(r)));
         }
       keepSeries(owner.sid, rows);
@@ -1175,7 +1228,8 @@ async function run(cmd: string, value: any) {
     )
       throw Error("invalid");
     const data = await read("economy-1/" + value.mapId);
-    if (!data) throw Error("expired");
+    // An absent optional economy projection is not a lost replay.
+    if (!data) throw Error("unavailable");
     const raw = await changeSize(data, false);
     if (owner !== active || raw.length > 524288) throw Error("invalid");
     return json(raw);
@@ -1366,6 +1420,7 @@ self.onmessage = (e) => {
           "source",
           "timeout",
           "rights",
+          "missing",
           "corrupt",
           "purge",
           "storage",

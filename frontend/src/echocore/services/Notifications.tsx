@@ -22,6 +22,45 @@ export function Activity({
     [selected, select] = useState("");
   const [older, more] = useState(true);
   const { opened, markOpen } = feed;
+  const grid = selection.device;
+  const [hidden, hide] = useState(false);
+  const [retrying, retry] = useState(false);
+  const unavailable = grid.phase === "unavailable";
+  const reconnect = grid.phase === "reconnect" || grid.phase === "revoked";
+  const problem = unavailable || reconnect || (retrying && grid.loading);
+  useEffect(() => {
+    if (!grid.loading) retry(false);
+    if (!problem) hide(false);
+  }, [problem, grid.loading]);
+  const recovery = (
+    <>
+      <div>
+        <strong>
+          {reconnect ? "Reconnect GRID" : "GRID data unavailable"}
+        </strong>
+        <p>
+          {grid.loading
+            ? "Restoring GRID..."
+            : reconnect
+              ? "Check your access to continue."
+              : "Your GRID data is no longer available. Reload it to continue analyzing matches."}
+        </p>
+      </div>
+      <button
+        className="primary"
+        disabled={grid.loading}
+        onClick={() => {
+          retry(true);
+          hide(false);
+          if (reconnect) grid.review();
+          else grid.reload();
+        }}
+      >
+        {reconnect ? "Reconnect" : "Reload GRID"}
+      </button>
+    </>
+  );
+  const showGrid = problem && !hidden && !opened;
   const current = activeJob(feed.jobs, selected, selection.scope?.id);
   const starts = new Map(feed.jobs.map((j) => [j.id, j.created]));
   const visiblePopup = popup.filter((n) => !active || n.job !== current?.id);
@@ -65,7 +104,8 @@ export function Activity({
       {opened && (
         <Dialog title="Notifications" close={() => markOpen(false)}>
           <p>{feed.unread} unread · Analysis history</p>
-          {!notes.length && (
+          {problem && <div className="notice-row">{recovery}</div>}
+          {!problem && !notes.length && (
             <Feedback>
               {feed.loaded
                 ? "No notifications yet."
@@ -137,7 +177,13 @@ export function Activity({
         </Dialog>
       )}
       <div role="status" aria-live="polite">
-        {visiblePopup.length > 0 && (
+        {showGrid && (
+          <aside className="toast grid-notice" data-glass="control">
+            {recovery}
+            <button onClick={() => hide(true)}>Dismiss</button>
+          </aside>
+        )}
+        {!showGrid && visiblePopup.length > 0 && (
           <aside className="toast" data-glass="control">
             <div>
               {visiblePopup.slice(0, 3).map((n) => (

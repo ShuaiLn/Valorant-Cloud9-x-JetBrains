@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { authorized } from "./state/session";
 import {
   fragment,
+  needsWorkspace,
   destinations,
   paths,
   resolveFragment,
@@ -96,5 +97,62 @@ test("workspace section URLs round trip without legacy page names", () => {
   for (const path of paths) {
     expect(resolveFragment("#" + fragment(path))).toBe(path);
     expect(resolveFragment("#" + path)).toBe(path);
+  }
+});
+
+import {
+  receipt,
+  rememberConsent,
+  consentMatches,
+  forgetConsent,
+} from "./state/consent";
+import { vi } from "vitest";
+
+test("consent is scoped to the session, identity, license, cutoff and purpose", async () => {
+  const values = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => values.get(key),
+    setItem: (key: string, value: string) => values.set(key, value),
+    removeItem: (key: string) => values.delete(key),
+  });
+  try {
+    const grant = {
+      namespace: "test-owner",
+      revision: "license",
+      audience: "evaluation",
+      cutoff: 500,
+    };
+    const original = await receipt("test-session", grant);
+    rememberConsent(original);
+    expect(consentMatches(await receipt("test-session", grant))).toBe(true);
+    expect(consentMatches(await receipt("other-session", grant))).toBe(false);
+    for (const change of [
+      { namespace: "other" },
+      { revision: "new" },
+      { audience: "project" },
+      { cutoff: 499 },
+    ])
+      expect(
+        consentMatches(await receipt("test-session", { ...grant, ...change })),
+      ).toBe(false);
+    expect([...values.values()]).toEqual([
+      expect.stringMatching(/^[a-f0-9]{64}$/),
+    ]);
+    forgetConsent();
+    expect(consentMatches(original)).toBe(false);
+    vi.stubGlobal("localStorage", undefined);
+    expect(consentMatches(original)).toBe(false);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test("canonical and legacy workspace fragments require committed membership", () => {
+  for (const path of paths) {
+    const guarded = ["Analysis", "Coach Briefing"].includes(
+      destinations[path][0],
+    );
+    expect(needsWorkspace(resolveFragment("#" + fragment(path)))).toBe(guarded);
+    expect(needsWorkspace(resolveFragment("#" + path))).toBe(guarded);
   }
 });

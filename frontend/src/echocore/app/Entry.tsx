@@ -1,3 +1,4 @@
+import { GridProgress } from "./GridProgress";
 import { lazy, Suspense, useRef, useState } from "react";
 import { SignIn } from "../authentication/SignIn";
 import { useIdentity } from "../state/session";
@@ -46,6 +47,7 @@ export function Entry() {
   if (user === undefined)
     return (
       <main className="ec entrance">
+        <GridProgress />
         <p role="status">Checking access…</p>
       </main>
     );
@@ -86,7 +88,14 @@ export function Entry() {
   return (
     <main className="ec live" key={user.binding}>
       {auth.message && <p role="alert">{auth.message}</p>}
-      <Suspense fallback={<p role="status">Opening EchoCore…</p>}>
+      <Suspense
+        fallback={
+          <>
+            <GridProgress />
+            <p role="status">Opening EchoCore&#8230;</p>
+          </>
+        }
+      >
         {user.role === "administrator" ? (
           <Management
             header={header}

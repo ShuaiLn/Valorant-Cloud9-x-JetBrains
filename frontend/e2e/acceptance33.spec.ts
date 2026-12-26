@@ -207,9 +207,15 @@ test("five-series evidence, repeated inspection and coherent map return", async 
     }, replace);
   expect(await vaultCount(true)).toBeGreaterThan(1);
   await page.reload();
-  await page.getByText("Accept terms and load directory").press("Enter");
-  await expect.poll(() => vaultCount(false), { timeout: 10000 }).toBe(0);
-  await expect.poll(() => page.workers().length).toBe(0);
+  await expect(page).toHaveURL(/#selection$/);
+  await expect.poll(() => vaultCount(false), { timeout: 20000 }).toBe(5);
+  await expect(
+    page.getByRole("progressbar", { name: "Loading GRID" }),
+  ).toHaveCount(0);
+  await expect(page.getByText("Accept terms and load directory")).toHaveCount(
+    0,
+  );
+  await expect.poll(() => page.workers().length).toBe(1);
   await expect(replay).toHaveCount(0);
   expect(stats.exceptions + stats.violations).toBe(0);
 });

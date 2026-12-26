@@ -149,9 +149,9 @@ for (const engine of [chromium, webkit, firefox]) {
             ).toBeVisible();
           }
           await expect(list).toHaveCount(3);
-          // Cold: tree + five Raw/Blob pairs + the failed roster pair.
-          expect(stats.requests).toBe(warm ? 0 : 13);
-          expect(stats.blobs).toBe(warm ? 0 : 6);
+          // Cold: tree + five Raw/Blob pairs + two failed roster pairs.
+          expect(stats.requests).toBe(warm ? 0 : 15);
+          expect(stats.blobs).toBe(warm ? 0 : 7);
           expect(stats.events).toBe(warm ? 0 : 1);
           expect(stats.violations + stats.exceptions).toBe(0);
           await page.close();
@@ -307,3 +307,11 @@ if (existsSync(cases)) {
       }
     });
 }
+
+import { verifyLifecycle } from "./gridLifecycle";
+test("GRID session, restart, repair, guarded history and withdrawal", async ({
+  baseURL,
+}) => {
+  test.setTimeout(180000);
+  await verifyLifecycle(baseURL!);
+});

@@ -44,10 +44,9 @@ test("session draft and authorized practice copies", async ({
     ).status;
   });
   expect(success).toBe(200);
-  await page.evaluate(() => (location.hash = "briefing"));
+  await page.evaluate(() => (location.hash = "settings/reports"));
+  await page.getByRole("button", { name: /Restore sample/ }).click();
   const paper = page.locator(".ec-paper");
-  await paper.getByText("Scouting reports").click();
-  await paper.getByRole("button", { name: /Restore sample/ }).click();
   await paper.getByText("Assemble report").waitFor({ state: "attached" });
   await paper.getByText("Scouting reports").click();
   const add = paper.getByText("Add coaching note");
@@ -125,6 +124,10 @@ test("session draft and authorized practice copies", async ({
   await page.emulateMedia({ media: "screen" });
   const second = await page.context().newPage();
   await second.goto("/#briefing");
+  await expect(second).toHaveURL(/#selection$/);
+  await expect(second.locator(".ec-paper")).toHaveCount(0);
+  await second.evaluate(() => (location.hash = "settings/reports"));
+  await second.getByRole("button", { name: /Restore sample/ }).click();
   await second.locator(".ec-paper").waitFor();
   await expect(second.locator(".ec-paper textarea")).toHaveCount(0);
   await second.close();

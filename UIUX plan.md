@@ -636,6 +636,11 @@ The application will have a short identity transition after successful authentic
 
 Recognize consent once while valid. Renewal of access remains independent. A five-minute device grant, one-day encrypted cache and source license have different clocks. Enforce the earliest applicable boundary at every use. Stop on withdrawal, revocation, disqualification, termination or 3 February 2027 at 15:00 Pacific, whichever occurs first. No permanent entitlement. Inspect the actual grant again before submission.
 
+**Owner correction, 25 December 2026.** Start each authenticated Participant document at Team Selection. Replace unowned Analysis and Briefing history entries with Selection before showing their contents. Preserve valid in-app navigation through preparation, Worker restoration and independent Findings failures. Keep Settings and Administrator access independent.
+
+Remember acceptance for this browser and session only. Recheck GRID access on every startup and renew silently. Keep Selection visible beneath a fixed 4 px primary-red progress line during restoration. Use measured progress for known work and a motion-safe indeterminate indicator otherwise. Keep Start Analysis progress separate. Restore from verified cache first. After bounded recovery fails, show one persistent GRID data unavailable notification with Reload GRID and Dismiss. Retain reload in Notifications. Offer Reconnect for lost authorization. See the [lifecycle handoff](docs/echocore/3.3/grid-lifecycle.md).
+
+
 **Entry journeys.** Start Analysis owns preparation under §3. With replay, enter on the earliest supported paused frame with actual lanes. Keep sparse maps visible. With summaries alone show supported comparative evidence, findings and bookmarks without an empty rail. Keep a single series usable without a score. When nothing can be used preserve the draft and offer a specific filter or permission action. Optional enrichment never delays ready work.
 
 ### 2.2 Global application structure

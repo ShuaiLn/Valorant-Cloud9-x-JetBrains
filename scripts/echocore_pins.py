@@ -54,6 +54,9 @@ GRID_SOURCE_PIN = "15953868bdf022ae2ccb3fed04e69212662a0b65caa816d72bfb772684252
 ANALYSIS_PIN = "28216163f8f6b7de4e28429e216c100ccfe24514549dfc6065da02372b2ea566"
 
 
+LIFECYCLE_PIN = "23a757f3870ff5648c8508afe70cb1bf2d16fe6cfcaa75ac199a1a957973c050"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -96,13 +99,23 @@ def checked_predecessor():
     require(sha(retrieval) == GRID_SOURCE_PIN, "GRID source transition drift")
     analysis = delta.with_name("changes-analysis-001.json")
     require(sha(analysis) == ANALYSIS_PIN, "Analysis transition drift")
+    lifecycle = delta.with_name("changes-grid-lifecycle-001.json")
+    require(sha(lifecycle) == LIFECYCLE_PIN, "Lifecycle transition drift")
+    lifecycle_changes = json.loads(lifecycle.read_bytes())
+    for name, change in lifecycle_changes.items():
+        require(sha(name) == change["current"], "Lifecycle input drift " + name)
+
+    def before_lifecycle(path):
+        name = Path(path).as_posix()
+        return lifecycle_changes[name]["prior"] if name in lifecycle_changes else sha(path)
+
     analysis_changes = json.loads(analysis.read_bytes())
     for name, change in analysis_changes.items():
-        require(sha(name) == change["current"], "Analysis input drift " + name)
+        require(before_lifecycle(name) == change["current"], "Analysis input drift " + name)
 
     def before_analysis(path):
         name = Path(path).as_posix()
-        return analysis_changes[name]["prior"] if name in analysis_changes else sha(path)
+        return analysis_changes[name]["prior"] if name in analysis_changes else before_lifecycle(path)
 
     grid = json.loads(retrieval.read_bytes())
     for name, change in grid.items():

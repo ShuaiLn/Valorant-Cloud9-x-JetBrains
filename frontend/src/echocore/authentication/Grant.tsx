@@ -39,8 +39,9 @@ export function DeviceTerms() {
         is retained for up to 24 hours of use, with a 96 MiB limit. Switching
         series replaces the previous index. Up to ten series of compact
         comparison rows remain in worker memory until close. Five-minute access
-        renews while active. Consent lasts only in this tab until you withdraw
-        it, sign out or reload.
+        renews automatically while permitted. This browser remembers consent for
+        the current signed-in session until you withdraw it, clear site data or
+        sign out.
       </p>
     </>
   );
@@ -75,15 +76,15 @@ export function DeviceAccess({ d }: { d: Workspace }) {
                 Renew access
               </button>
             )}
-            {!d.list && !d.busy && (
-              <button onClick={() => d.command("connect")}>
-                Retry directory
+            {!d.list && (
+              <button disabled={d.loading} onClick={d.reload}>
+                Reload GRID
               </button>
             )}
             <button onClick={() => ask("withdraw")}>Withdraw consent</button>
           </>
         ) : (
-          <button disabled={!!d.busy} onClick={d.review}>
+          <button disabled={!!d.busy || d.loading} onClick={d.review}>
             {d.eligible ? "Review terms" : "Check access"}
           </button>
         )}
@@ -117,7 +118,9 @@ export function DeviceAccess({ d }: { d: Workspace }) {
         ) : (
           <>
             {" "}
-            <button onClick={() => ask("clear")}>Delete device cache</button>
+            <button disabled={d.loading} onClick={() => ask("clear")}>
+              Delete device cache
+            </button>
           </>
         )}
       </div>

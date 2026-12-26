@@ -57,6 +57,7 @@ export type Command =
   | "clear"
   | "view"
   | "connect"
+  | "health"
   | "renew"
   | "directory"
   | "findings"

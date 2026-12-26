@@ -457,3 +457,47 @@
     overflow-wrap: anywhere;
   }
 }
+
+.ec .ec-grid-progress[role="progressbar"] {
+  max-width: none;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: calc(var(--ec-global) + 1);
+  background: color-mix(in srgb, var(--ec-red) 14%, transparent);
+}
+.ec-grid-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ec-red);
+  transform-origin: left;
+  transition: transform 160ms var(--ec-ease);
+}
+.ec-grid-progress:not([aria-valuenow]) span {
+  width: 38%;
+  animation: ec-grid-load 1.2s ease-in-out infinite;
+}
+@keyframes ec-grid-load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(264%);
+  }
+}
+:root[data-reduce="true"] .ec-grid-progress span {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec .ec-grid-progress span {
+    animation: none;
+    transition: none;
+  }
+}
+.ec .toast.grid-notice {
+  animation: none;
+  width: min(380px, calc(100% - 2 * var(--corner)));
+}
