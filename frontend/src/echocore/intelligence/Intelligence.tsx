@@ -1,3 +1,4 @@
+import { replayLabel } from "../replay/identity";
 import {
   useContext,
   useEffect,
@@ -9,6 +10,7 @@ import {
 import { Context, FindingLink } from "../findings/List";
 import { Choice, Switch } from "../design-system/controls";
 import { catalog } from "../../heat-plane";
+import { resultRow } from "../selection/model";
 import { norm } from "../../device-scope";
 import { AgentIcon } from "../replay/Board";
 import {
@@ -109,7 +111,7 @@ export default function Intelligence({
   const state = useContext(Context)!;
   const revision = reference ? undefined : state.current?.revision;
   const branch = reference ? undefined : state.branch;
-  const targetMatch = reference ? selection?.activeMatch : state.target;
+  const targetMatch = selection?.activeMatch ?? state.target;
   const device = selection?.device;
   const available = !reference && state.active;
   const team =
@@ -131,8 +133,24 @@ export default function Intelligence({
       origin.current ??= last.current;
     } else last.current = mapKey;
   }, [mapKey, state.highlight]);
-  const [query, set] = useState<Query>({});
-  const [tab, select] = useState(Math.max(0, routes.indexOf(route)));
+  const memory = selection?.analysisView;
+  const savedView =
+    memory?.current?.owner === state.scope ? memory.current : undefined;
+  const [query, set] = useState<Query>(() =>
+    savedView?.game === mapKey ? savedView.query : {},
+  );
+  const [spike, toggleSpike] = useState(savedView?.spike ?? false);
+  const [tab, select] = useState(() =>
+    route === "overview" && savedView
+      ? savedView.tab
+      : Math.max(0, routes.indexOf(route)),
+  );
+  const routeOwner = useRef(route);
+  const priorBranch = useRef<typeof branch>(undefined);
+  useLayoutEffect(() => {
+    if (memory && !state.highlight)
+      memory.current = { owner: state.scope, game: mapKey, tab, spike, query };
+  }, [state.scope, mapKey, tab, spike, query, state.highlight]);
   const [ready, show] = useState(false);
   const [icons, assign] = useState<Record<string, string>>();
   const [data, load] = useState<{
@@ -187,7 +205,10 @@ export default function Intelligence({
       origin.current = undefined;
       if (restored) return;
     }
-    if (branch) {
+    const requested = routeOwner.current !== route;
+    routeOwner.current = route;
+    if (branch && priorBranch.current !== branch) {
+      priorBranch.current = branch;
       set(branch.query);
       select(branch.tab);
       highlight(branch.moment);
@@ -200,16 +221,17 @@ export default function Intelligence({
       });
     } else {
       const { sid, mapId } = targetMatch ?? {};
-      set({
-        sid,
-        mapId,
-        team,
-      });
-      select(Math.max(0, routes.indexOf(route)));
+      if (savedView?.game !== mapKey) {
+        set({ sid, mapId, team });
+        if (!savedView) toggleSpike(false);
+      }
+      if (requested || !savedView) select(Math.max(0, routes.indexOf(route)));
+      else if (savedView.game !== mapKey)
+        select((t) => (t === 6 || t === 8 ? 1 : t));
       highlight(undefined);
       filter(undefined);
     }
-  }, [state.highlight, branch, route, branch ? null : mapKey]);
+  }, [state.highlight, branch, route, mapKey]);
   useEffect(() => {
     if (
       !ready ||
@@ -269,11 +291,11 @@ export default function Intelligence({
     };
   }, [ready, available, key, state.client, !!state.detail]);
   useEffect(() => {
-    if (ready && !icons)
+    if (ready && available && !icons)
       void catalog()
         .then((c) => assign(c.portraits))
         .catch(() => {});
-  }, [ready]);
+  }, [ready, available]);
   const target = tab === 6 || tab === 8 ? 1 : tab === 7 ? 4 : tab;
   const names = labels.map((n, i) =>
     i === target
@@ -287,7 +309,7 @@ export default function Intelligence({
       : n,
   );
   function change(t: number, q: Query = query) {
-    select(t);
+    select(t === 4 && spike ? 7 : t);
     mode(false);
     highlight(undefined);
     filter(undefined);
@@ -295,8 +317,7 @@ export default function Intelligence({
       set({
         ...q,
         page: 0,
-        player:
-          q === query && [1, 3, 4, 5, 6, 8].includes(t) ? q.player : undefined,
+        player: q === query ? q.player : undefined,
         family: undefined,
       });
     requestAnimationFrame(align);
@@ -365,9 +386,64 @@ export default function Intelligence({
     (p) => p.id === (namesOnly ? listed : query.player),
   );
   const compact = !!subject && [1, 5, 8].includes(tab);
+  const [switchError, report] = useState(false);
+  const intent = useRef(0);
+  useLayoutEffect(() => {
+    intent.current++;
+    report(false);
+  }, [mapKey]);
+  async function chooseGame(team: string, sid?: string, mapId?: string) {
+    if (!selection) return;
+    const current = ++intent.current;
+    const deviceTeam = device?.query?.teams.find((t) => t === "device:" + team);
+    const target = deviceTeam
+      ? device?.ready.find(
+          (g) =>
+            g.team === team && (!sid || (g.sid === sid && g.mapId === mapId)),
+        )
+      : Object.values(selection.scope?.teams[team]?.modules ?? {})
+          .flatMap((m) =>
+            m.selected.flatMap(
+              (e) => e.maps?.map((g) => ({ sid: e.id, mapId: g.id })) ?? [],
+            ),
+          )
+          .find((g) => !sid || (g.sid === sid && g.mapId === mapId));
+    report(false);
+    if (!target) return report(true);
+    const ok = await selection.openGame({
+      team: deviceTeam ?? team,
+      sid: target.sid,
+      mapId: target.mapId,
+    });
+    if (current === intent.current) report(!ok);
+  }
+  function gameLabel(t: Analysis["maps"][number]) {
+    const raw =
+      device?.query && device.list?.series.find((s) => s.id === t.sid);
+    const local = raw?.maps.find((m) => m.mapId === t.mapId);
+    const member = entries.find((e) => e.id === t.sid);
+    const map = local
+      ? { ...local, id: local.mapId }
+      : member?.maps?.find((m) => m.id === t.mapId);
+    const row = map && resultRow(map, member?.names);
+    const repeated =
+      a!.maps.filter((g) => g.sid === t.sid && g.map === t.map).length > 1;
+    const ordinal = raw
+      ? raw.maps.findIndex((m) => m.mapId === t.mapId) + 1
+      : (member?.orderedMapIds ?? member?.maps?.map((m) => m.id) ?? []).indexOf(
+          t.mapId,
+        ) + 1;
+    return [
+      raw?.date.slice(0, 10) ?? member?.date ?? t.date,
+      row?.label || t.map,
+      repeated && ordinal > 0 ? "Game " + ordinal : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
   function inspect(i: number) {
     const t = a!.trend[i];
-    update({ sid: t.sid, mapId: t.mapId, player: undefined });
+    void chooseGame(a!.context.team, t.sid, t.mapId);
   }
   const currentTeam = a?.context.team;
   const other = a?.teams.find(([id]) => id !== currentTeam);
@@ -439,11 +515,30 @@ export default function Intelligence({
           label="Detailed Analysis"
           items={labels}
           selected={labels[target]}
-          name={(v) => names[labels.indexOf(v)]}
+          name={(v) => v}
           choose={(v) => change(labels.indexOf(v))}
         />
       </div>
       <div role="tabpanel" ref={panel} tabIndex={-1} aria-label={names[target]}>
+        {switchError && (
+          <p role="alert">
+            This game is unavailable. Check the match selector.
+          </p>
+        )}
+        {target === 4 && (
+          <button
+            className="ec-spike"
+            aria-pressed={tab === 7}
+            disabled={!a}
+            onClick={() => {
+              toggleSpike(tab !== 7);
+              select(tab === 7 ? 4 : 7);
+              highlight(undefined);
+            }}
+          >
+            Spike Intelligence
+          </button>
+        )}
         {saved && <button onClick={saved}>Return to finding</button>}
         {!reference && state.current?.incomplete && (
           <p role="alert">
@@ -536,7 +631,7 @@ export default function Intelligence({
                   label="Team"
                   value={currentTeam!}
                   options={Object.fromEntries(a.teams)}
-                  select={(team) => change(tab === 6 ? 1 : tab, { team })}
+                  select={(team) => void chooseGame(team)}
                 />
                 <Choice
                   label="Historical map"
@@ -546,18 +641,11 @@ export default function Intelligence({
                     ),
                   )}
                   options={Object.fromEntries(
-                    a.maps.map((t, i) => [
-                      i,
-                      t.date + " · " + t.map + " · " + (i + 1),
-                    ]),
+                    a.maps.map((t, i) => [i, gameLabel(t)]),
                   )}
                   select={(i) => {
                     const t = a.maps[Number(i)];
-                    change(tab === 6 ? 1 : tab, {
-                      team: currentTeam,
-                      sid: t.sid,
-                      mapId: t.mapId,
-                    });
+                    void chooseGame(currentTeam!, t.sid, t.mapId);
                   }}
                 />
                 <Choice
@@ -569,17 +657,8 @@ export default function Intelligence({
                   select={(side) => update({ side })}
                 />
                 {other && [1, 8].includes(tab) && (
-                  <button
-                    onClick={() =>
-                      change(tab === 8 ? 1 : 8, { team: other[0] })
-                    }
-                  >
-                    {tab === 8 ? "Team" : "Opponent"} Intelligence
-                  </button>
-                )}
-                {[4, 7].includes(tab) && (
-                  <button onClick={() => change(tab === 4 ? 7 : 4)}>
-                    {tab === 4 ? "Spike Intelligence" : "Operator Profiler"}
+                  <button onClick={() => void chooseGame(other[0])}>
+                    Switch to {other[1]}
                   </button>
                 )}
               </div>
@@ -608,7 +687,7 @@ export default function Intelligence({
                       state.jump(point, currentTeam!, [subject?.id])
                     }
                   >
-                    View Replay
+                    {replayLabel(point)}
                   </button>
                 </div>
               )}
@@ -771,7 +850,6 @@ export default function Intelligence({
         />
       )}
       <nav className="quick">
-        <a href="#analysis/vod">Video &amp; Highlights</a>
         <a href="#analysis/limits">Limitations</a>
       </nav>
       <details onToggle={(e) => expand(e.currentTarget.open)}>

@@ -1,3 +1,4 @@
+import { replayLabel } from "../replay/identity";
 import { Economy } from "../simulation/Economy";
 import type { ReactNode } from "react";
 import type { Analysis, Moment } from "./model";
@@ -146,7 +147,7 @@ export function Ledger({
   const inspect = point && (
     <p className="ec-chosen">
       Round {point.round} · {describe(point)}{" "}
-      <button onClick={() => jump(point)}>View Replay</button>
+      <button onClick={() => jump(point)}>{replayLabel(point)}</button>
     </p>
   );
   if (tab === 0) {

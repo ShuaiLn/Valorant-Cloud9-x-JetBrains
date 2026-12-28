@@ -249,13 +249,6 @@ export function Replay({
               update({ ...camera, follow: id === camera.follow ? "" : id });
             }}
           />
-          <div className="points">
-            {sample.players.map(([id, xy]) => (
-              <small key={id}>
-                #{id} · {xy.join(", ")}
-              </small>
-            ))}
-          </div>
           {density && (
             <details>
               <summary>Reported XY · current replay page</summary>
@@ -278,13 +271,6 @@ export function Replay({
                 </Picker>
               </label>
               <SourceGrid cells={density.cells} size={size} map={spatial} />
-              <ol>
-                {density.cells.map((c) => (
-                  <li key={[c.x, c.y].join(",")}>
-                    {c.x}, {c.y} · {c.count} observations
-                  </li>
-                ))}
-              </ol>
             </details>
           )}
           {cursor > 0 && (

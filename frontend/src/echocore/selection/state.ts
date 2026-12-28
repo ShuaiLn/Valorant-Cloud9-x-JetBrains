@@ -52,6 +52,8 @@ export type Entry = {
   maps?: {
     score?: string;
     names?: string[];
+    participantIds?: string[];
+    scores?: (number | null)[];
     id: string;
     name: string;
     patch?: string;
@@ -101,6 +103,10 @@ export function useSelection(
   binding: string,
   preparing: { current: boolean },
 ) {
+  type Target = { team: string; sid: string; mapId: string; replay?: boolean };
+  const gameOpener = useRef<((target: Target) => Promise<boolean>) | undefined>(
+    undefined,
+  );
   const [catalog, save] = useState<Directory>(),
     [roles, setRoles] = useState<Ready["roles"]>(),
     [scope, setScope] = useState<Scope>(),
@@ -167,6 +173,19 @@ export function useSelection(
     binding,
   );
   // A later restore, withdrawal or navigation supersedes any pending selection.
+  const analysisView = useRef<
+    | {
+        owner: string;
+        game: string;
+        tab: number;
+        spike: boolean;
+        query: import("../intelligence/model").Query;
+      }
+    | undefined
+  >(undefined);
+  useLayoutEffect(() => {
+    if (!device.query && !scope) analysisView.current = undefined;
+  }, [device.query, scope]);
   const draftGuard = useRef(false);
   const replaceDraft = () =>
     !draftGuard.current ||
@@ -188,6 +207,10 @@ export function useSelection(
     return pending.current.signal;
   };
   return {
+    gameOpener,
+    openGame: (target: Target) =>
+      gameOpener.current?.(target) ?? Promise.resolve(false),
+    analysisView,
     draftGuard,
     replaceDraft,
     activeMatch,
@@ -202,6 +225,8 @@ export function useSelection(
     catalog,
     scope,
     roles,
+    publishInventory: (from: Scope, to: Scope) =>
+      setScope((current) => (current === from ? to : current)),
     setScope: (s: Scope | undefined, q?: Query, prepared?: Ready) => {
       if (route === "lab" && device.reference) return;
       if (!prepared && !replaceDraft()) return;

@@ -2,8 +2,6 @@ import { Picker } from "../design-system/Picker";
 import { type Workspace } from "../services/device";
 export { validGrant, useDevice, type Workspace } from "../services/device";
 import { sourceId, norm } from "../../device-scope";
-import { resultRow } from "../selection/model";
-import { Heatmap } from "../spatial/Atlas";
 import type { Link } from "../replay/identity";
 import { Replay } from "../replay/Round";
 import { Feedback } from "../design-system/Data";
@@ -75,7 +73,13 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
         <a href="#selection">Review Team Explorer</a>
       </Feedback>
     );
-  const series = list.series.find((s) => s.id === sid)!;
+  const series = list.series.find((s) => s.id === sid);
+  if (!series || !d.ids.includes(sid))
+    return (
+      <Feedback>
+        The selected game is unavailable for this module. Choose another game.
+      </Feedback>
+    );
   const teams = [...new Set(d.ready.map((a) => a.team))];
   const primary = d.ready.find(
     (a) => a.sid === sid && a.mapId === map?.mapId,
@@ -96,8 +100,9 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
   const quality = route === "data",
     analysis = route === "analysis",
     overview = ["overview", "match", "explorer"].includes(route);
+  if (overview) return <DeviceSummary d={d} />;
   const notebook = JSON.stringify(["notebook", sid, map?.mapId, route]);
-  const shown = !!map && !!result && !!client;
+  const shown = !!map && round !== undefined && !!result && !!client;
   const processed = d.ids.filter((id) => d.reports.has(id)).length;
   const available = d.ids.filter((id) => d.retained.includes(id)).length;
 
@@ -112,6 +117,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
     map &&
     client && (
       <Replay
+        activeTeam={primary}
         game={map}
         participant={query?.player ? player?.id : undefined}
         key={[
@@ -164,37 +170,8 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
           ? "Selected analysis"
           : quality
             ? "Telemetry quality · GRID"
-            : overview
-              ? "Selected historical series"
-              : "On-device match analysis"}
+            : "On-device match analysis"}
       </h2>
-      {overview &&
-        d.ids.map((id) => {
-          const series = list.series.find((row) => row.id === id);
-          if (!series) return null;
-          return (
-            <article key={id} className="ec-series-overview">
-              <header>
-                <h3>{series.teams}</h3>
-                <time>{series.date.slice(0, 10)}</time>
-              </header>
-              <small>{series.event}</small>
-              <div>
-                {series.maps
-                  .filter((m) =>
-                    d.assignments.some(
-                      (a) => a.sid === id && a.mapId === m.mapId,
-                    ),
-                  )
-                  .map((m) => (
-                    <p key={m.mapId}>
-                      {resultRow({ ...m, id: m.mapId }).label}
-                    </p>
-                  ))}
-              </div>
-            </article>
-          );
-        })}
       {!overview && (
         <>
           {(analysis || quality) && (
@@ -349,15 +326,7 @@ export function Device({ d, route }: { d: Workspace; route: string }) {
                       <summary>
                         Compare indexed maps and inspect round evidence
                       </summary>
-                      <Heatmap
-                        key={sid + map.mapId}
-                        sid={sid}
-                        map={map}
-                        d={d}
-                        team={primary ?? ""}
-                        player={query?.player ? player?.id : ""}
-                        round={round}
-                      />
+                      <a href="#tactical/heatmaps">Open Heatmap</a>
                       <Table
                         label="Device round evidence"
                         columns={[

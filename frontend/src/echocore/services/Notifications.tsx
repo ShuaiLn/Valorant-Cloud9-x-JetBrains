@@ -26,8 +26,7 @@ export function Activity({
   const [hidden, hide] = useState(false);
   const [retrying, retry] = useState(false);
   const unavailable = grid.phase === "unavailable";
-  const reconnect = grid.phase === "reconnect" || grid.phase === "revoked";
-  const problem = unavailable || reconnect || (retrying && grid.loading);
+  const problem = unavailable || (retrying && grid.loading);
   useEffect(() => {
     if (!grid.loading) retry(false);
     if (!problem) hide(false);
@@ -35,15 +34,11 @@ export function Activity({
   const recovery = (
     <>
       <div>
-        <strong>
-          {reconnect ? "Reconnect GRID" : "GRID data unavailable"}
-        </strong>
+        <strong>GRID data unavailable</strong>
         <p>
           {grid.loading
-            ? "Restoring GRID..."
-            : reconnect
-              ? "Check your access to continue."
-              : "Your GRID data is no longer available. Reload it to continue analyzing matches."}
+            ? "Restoring GRID…"
+            : "Reload the directory to browse private matches."}
         </p>
       </div>
       <button
@@ -52,15 +47,14 @@ export function Activity({
         onClick={() => {
           retry(true);
           hide(false);
-          if (reconnect) grid.review();
-          else grid.reload();
+          grid.reload();
         }}
       >
-        {reconnect ? "Reconnect" : "Reload GRID"}
+        Reload GRID
       </button>
     </>
   );
-  const showGrid = problem && !hidden && !opened;
+  const showGrid = problem && !grid.recovery && !hidden && !opened;
   const current = activeJob(feed.jobs, selected, selection.scope?.id);
   const starts = new Map(feed.jobs.map((j) => [j.id, j.created]));
   const visiblePopup = popup.filter((n) => !active || n.job !== current?.id);

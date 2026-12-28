@@ -6,11 +6,20 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
 from . import ai, reports, resources
-from .auth import transaction
+from .auth import require_live, transaction
 from .credentials import credential
 
 AI = "coach-ai-1"
 PDF = "coach-pdf-1"
+
+
+def require_version(db, owner, version):
+    require_live(db, owner)
+    if not db.execute(
+        """SELECT 1 FROM private.report_versions
+           WHERE owner=%s AND id=%s AND expires>clock_timestamp()""", (owner, version)
+    ).fetchone():
+        raise HTTPException(410)
 
 
 def enqueue(db, owner, job, processor):
@@ -31,6 +40,7 @@ def submit_ai(body, owner, event, automatic=False):
         raise HTTPException(403)
     job = uuid4()
     with transaction() as db:
+        require_version(db, owner, body.versionId)
         p = ai.Policy(**ai.settings_row(db, True)["policy"])
         payload = reports.package(report, p, event)
         previous = ai.reserve(db, owner, body.versionId, job, payload, body.revision, automatic)
@@ -114,17 +124,22 @@ def compute(job):
 
 def finish(db, job, value):
     if job["source_version"] == AI:
-        if value:
-            db.execute(
-                "INSERT INTO private.ai_interpretations VALUES (%s,%s,%s,%s)",
-                (value["request"], job["owner"], value["version"], Jsonb(value["choices"])),
-            )
-        else:
+        if value and not db.execute(
+            """INSERT INTO private.ai_interpretations
+               SELECT %s, owner, id, %s FROM private.report_versions
+               WHERE owner=%s AND id=%s AND expires>clock_timestamp()""",
+            (value["request"], Jsonb(value["choices"]), job["owner"], value["version"]),
+        ).rowcount:
+            value = None
+        if not value:
             cancel(db, job["id"])
-    elif value:
-        db.execute(
-            "UPDATE private.export_receipts SET rendered=%s WHERE job=%s", (value["hash"], job["id"])
-        )
+    elif value and not db.execute(
+        """UPDATE private.export_receipts e SET rendered=%s FROM private.report_versions v
+           WHERE e.job=%s AND e.owner=%s AND e.consumed IS NULL AND e.expires>clock_timestamp()
+           AND v.id=e.version AND v.owner=e.owner AND v.expires>clock_timestamp()""",
+        (value["hash"], job["id"], job["owner"]),
+    ).rowcount:
+        value = None
     db.execute(
         """UPDATE private.jobs SET state=%s,token=NULL,lease=NULL,changed=clock_timestamp(),failure=%s
                   WHERE id=%s""",

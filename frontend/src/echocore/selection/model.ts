@@ -52,7 +52,8 @@ export type Row = {
   maps: GameRow[];
   score?: string;
   source: string;
-  coverage?: { features: Record<string, string> };
+  coverage?: { features: Record<string, string>; sourceAvailability?: string };
+  available?: boolean;
 };
 export const focuses = {
   general: "General Analysis",
@@ -65,6 +66,8 @@ export const focuses = {
 };
 export type Sample = {
   recent: number;
+  // Navigation only. The query serializes the frozen membership separately.
+  foreground?: { sid: string; mapId: string };
   from: string;
   through: string;
   series: string[];
@@ -151,9 +154,16 @@ export function localRows(d: Directory, id: string): Row[] {
     })),
   }));
 }
-export function toggle(s: Sample, id: string, map?: string) {
+// An omitted map list means the whole series. Expand it before removing a chip.
+export function toggle(
+  s: Sample,
+  id: string,
+  map?: string,
+  maps: GameRow[] = [],
+) {
   const instances = { ...s.instances };
-  const old = instances[id] ?? [];
+  const old =
+    instances[id] ?? (s.series.includes(id) ? maps.map((m) => m.id) : []);
   const next = map
     ? old.includes(map)
       ? old.filter((m) => m !== map)
@@ -166,7 +176,13 @@ export function toggle(s: Sample, id: string, map?: string) {
     : s.series.includes(id)
       ? s.series.filter((x) => x !== id)
       : [...s.series, id];
-  return { ...s, series, instances };
+  const target =
+    map && next.length
+      ? { sid: id, mapId: next.includes(map) ? map : next[0] }
+      : s.foreground?.sid === id
+        ? undefined
+        : s.foreground;
+  return { ...s, series, instances, foreground: target };
 }
 function boundary(day: string, offset = 0) {
   if (!day) return;
@@ -287,14 +303,72 @@ export function restored(scope?: Scope, q?: Query, roles?: Ready["roles"]) {
   }
   return d;
 }
-export function present(rows: Row[], s: Sample) {
-  const eligible = rows.filter(
-    (r) => (!s.from || r.date >= s.from) && (!s.through || r.date <= s.through),
-  );
-  return s.series.length
-    ? s.series
-        .map((id) => eligible.find((r) => r.id === id))
-        .filter((r): r is Row => !!r)
-    : eligible.slice(0, s.recent);
+export function unavailable(r: Row) {
+  if (
+    !r.id ||
+    !r.source ||
+    r.available === false ||
+    ["Denied", "Unavailable", "Blocked", "Revoked"].includes(
+      r.coverage?.sourceAvailability ?? "",
+    )
+  )
+    return "Match unavailable for this selection";
+  if (!r.maps.length && r.coverage?.features.results !== "Available")
+    return "No eligible games or results";
+  if (
+    r.maps.some((m) => !m.id) ||
+    new Set(r.maps.map((m) => m.id)).size !== r.maps.length
+  )
+    return "Game identity unavailable";
+  return "";
+}
+
+// Recent is a user action. Freeze the visible series in order, without
+// silently skipping a newer unavailable contest in favor of an older one.
+export function shortcut(s: Sample, rows: Row[], n: number) {
+  if (!Number.isInteger(n) || n < 1 || n > 500) return;
+  const candidates = rows.slice(0, n);
+  if (!candidates.length || candidates.some(unavailable)) return;
+  return {
+    ...s,
+    recent: n,
+    foreground: undefined,
+    series: candidates.map((r) => r.id),
+    instances: {},
+  };
+}
+
+export function preferredGame(s: Sample, team: string) {
+  const picked = s.foreground;
+  if (
+    picked &&
+    s.series.includes(picked.sid) &&
+    s.instances[picked.sid]?.includes(picked.mapId)
+  )
+    return { team, ...picked };
+  const sid = s.series[0];
+  const mapId = s.instances[sid]?.[0];
+  if (sid && (mapId || !device(team))) return { team, sid, mapId };
+}
+
+export function explicitDraft(d: Draft, history: Record<string, Row[]>) {
+  if (!d.opponent) return false;
+  return keys(d).every((id) => {
+    const sample = d.direct ? d.common : d.cohorts[id];
+    if (!sample?.series.length || !history[id]) return false;
+    const inventory = new Map(history[id].map((r) => [r.id, r]));
+    return sample.series.every((sid) => {
+      const row = inventory.get(sid);
+      return (
+        row &&
+        !unavailable(row) &&
+        (!sample.instances[sid] ||
+          (sample.instances[sid].length > 0 &&
+            sample.instances[sid].every((game) =>
+              row.maps.some((m) => m.id === game),
+            )))
+      );
+    });
+  });
 }
 export { sourceId };

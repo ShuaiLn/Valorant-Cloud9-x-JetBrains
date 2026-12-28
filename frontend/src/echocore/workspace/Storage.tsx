@@ -1,3 +1,4 @@
+import { EvidenceLink } from "./EvidenceLink";
 import { DeviceSummary } from "./DeviceEvidence";
 import { useEffect, useState } from "react";
 import { Feedback } from "../design-system/Data";
@@ -152,9 +153,16 @@ export function DataCenter({
                 {entries(scope).map((m) => (
                   <tr key={m.id}>
                     <td>
-                      <a href={m.evidence} target="_blank" rel="noreferrer">
+                      <EvidenceLink
+                        scope={scope}
+                        refData={m}
+                        target={{
+                          kind: "storage",
+                          content: <Capacity cache={cache} />,
+                        }}
+                      >
                         {m.names.join(" vs ")}
-                      </a>
+                      </EvidenceLink>
                       <small>
                         {m.source} · {m.date}
                       </small>
@@ -178,12 +186,47 @@ export function DataCenter({
               <Feedback>No selected records.</Feedback>
             )}
             <p className="caption">
-              Coverage is frozen with this scope. Later video checks are in{" "}
-              <a href="#analysis/vod">VOD &amp; Highlights</a>.
+              Coverage is frozen with this scope. Check current recordings from
+              Timeline &amp; Highlights in Replay.
             </p>
           </section>
           <Samples selection={selection} />
         </>
+      )}
+    </>
+  );
+}
+
+function Capacity({ cache }: { cache?: Cache }) {
+  return (
+    <>
+      <p>
+        Shared VCT summaries expire within seven days, or earlier if access
+        changes.
+      </p>
+      <p>
+        Device storage · One encrypted series for up to 24 hours, subject to
+        earlier removal.
+      </p>
+      {cache ? (
+        <>
+          <p>
+            Shared cache · {cache.shared.entries} entries ·{" "}
+            {cache.shared.bytes.toLocaleString("en-US")} bytes
+          </p>
+          {cache.local ? (
+            Object.values(cache.local).map((v, i) => (
+              <p key={i}>
+                Local cache {i + 1} · {v.bytes.toLocaleString("en-US")} of{" "}
+                {v.capacity.toLocaleString("en-US")} bytes
+              </p>
+            ))
+          ) : (
+            <small>Available server capacity is not reported.</small>
+          )}
+        </>
+      ) : (
+        <p>Cache readings unavailable.</p>
       )}
     </>
   );

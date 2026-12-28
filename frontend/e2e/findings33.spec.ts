@@ -94,15 +94,22 @@ test("global tactical findings and exact evidence", async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   await list.getByText("View all").click();
   await expect.poll(() => links.count()).toBeGreaterThan(3);
-  await expect(list.locator("strong:empty").first()).toBeAttached();
+  await expect(list.locator(".ec-finding-link:not(:has(strong))")).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Recorded observations" }).click();
   console.log("EC08 expanded", await links.count());
-  const unscored = list.locator(".ec-finding-link:has(strong:empty)").first();
+  const unscored = page
+    .locator(".ec-observations .ec-finding-link:not(:has(strong))")
+    .first();
   await unscored.press("Enter");
   await page.getByText("Add to briefing").click();
   await page.keyboard.press("Escape");
   await go("briefing");
   await expect(links).toHaveCount(6);
-  await expect(list.locator("strong:empty")).toHaveCount(1);
+  await expect(list.locator(".ec-finding-link:not(:has(strong))")).toHaveCount(
+    1,
+  );
   await go("analysis/replay");
   await experiment(page);
   const tick = await page.locator(".ec-replay").getAttribute("data-index");
@@ -116,13 +123,13 @@ test("global tactical findings and exact evidence", async ({
     Number(breakdown[0]) >= Number(breakdown[1]) &&
       Number(breakdown[1]) >= Number(breakdown[2]),
   ).toBe(true);
-  if (breakdown[3]) {
-    const [positive, eligible] = breakdown[3].split("/").map(Number);
+  if (breakdown[4]) {
+    const [positive, eligible] = breakdown[4].split("/").map(Number);
     expect(
       positive <= eligible && positive <= Number(breakdown[1]) && eligible > 0,
     ).toBe(true);
     expect(
-      Math.abs(parseFloat(breakdown[4]) - (100 * positive) / eligible) < 0.051,
+      Math.abs(parseFloat(breakdown[5]) - (100 * positive) / eligible) < 0.051,
     ).toBe(true);
   }
   await dialog.getByText("Add to briefing").click();

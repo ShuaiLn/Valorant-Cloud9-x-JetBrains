@@ -1,0 +1,67 @@
+.ec .board-legend strong,
+.ec .ec-fan,
+.ec .ec-identify {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ec .spatial-board .ec-emblem {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  flex: none;
+}
+.ec .roster-ink {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.ec .ec-identify {
+  font-size: var(--ec-label);
+  color: var(--ec-ink);
+  grid-column: 1;
+  overflow-wrap: anywhere;
+}
+.ec .ec-identify:empty {
+  display: none;
+}
+.ec .ec-fan {
+  border-inline-start: 4px solid;
+  padding: 4px 8px;
+}
+.ec .ec-fan span {
+  background: var(--ec-raised);
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.ec .ec-grouped {
+  grid-column: 1;
+  z-index: 5;
+  background: var(--ec-page);
+  max-height: 55vh;
+  overflow: auto;
+}
+.ec .ec-grouped button {
+  display: block;
+}
+.ec .player-badge:focus-visible {
+  outline: 2px solid var(--ec-ink);
+  outline-offset: 2px;
+}
+.ec .spatial-board:fullscreen {
+  background: var(--ec-page);
+}
+
+.ec-player-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 6px;
+}
+.ec .ec-player-mark .ec-emblem {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}

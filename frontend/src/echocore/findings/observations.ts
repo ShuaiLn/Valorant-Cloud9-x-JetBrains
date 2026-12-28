@@ -4,6 +4,7 @@ import type { Track } from "../../device-tactics";
 import type { Focus } from "./reference";
 
 type Frame = Record<string, any>;
+const sourceTick = /^-?\d+$/;
 export type Fact = {
   family: string;
   subject: string;
@@ -20,6 +21,11 @@ export type Fact = {
   related: string[];
 };
 export type Mark = {
+  tick?: string;
+  ordinal?: number;
+  sequence?: number;
+  session?: number;
+  precisionNs?: number;
   index: number;
   eventId: string;
   time?: string;
@@ -108,7 +114,7 @@ export function collect(
       e.order === "Conflicting" ||
       e.paused ||
       !known(subject) ||
-      !/^\d+$/.test(e.tickNs)
+      !sourceTick.test(e.tickNs)
     )
       return;
     facts.push({
@@ -577,6 +583,11 @@ export function collect(
       index,
       eventId: e.eventId,
       time: e.time,
+      tick: sourceTick.test(e.tickNs) ? e.tickNs : undefined,
+      ordinal: e.ordinal,
+      sequence: e.sequence,
+      session: e.session,
+      precisionNs: e.precisionNs,
       actor,
       target,
       actorName: participants.find((p) => p.id === actor)?.name,
@@ -591,8 +602,8 @@ export function collect(
       gap: e.break || undefined,
       offset:
         start >= 0 &&
-        /^\d+$/.test(events[start].tickNs) &&
-        /^\d+$/.test(e.tickNs)
+        sourceTick.test(events[start].tickNs) &&
+        sourceTick.test(e.tickNs)
           ? Number(BigInt(e.tickNs) - BigInt(events[start].tickNs)) / 1e9
           : undefined,
     });

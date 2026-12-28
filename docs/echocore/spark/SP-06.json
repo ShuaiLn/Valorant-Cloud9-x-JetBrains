@@ -1,0 +1,1549 @@
+{
+  "start": "2026-12-28T00:05:46-08:00",
+  "dependency": "7218d1b17046913d9c516ef82bfdefc1c2cf26c42cadc12ca9933bca2ca1f767",
+  "prior": "a66776699aebf9bbea4a56f213c2e6f1dd3baa6b644be7852a33b3cfc0b22d05",
+  "plan": "6fe184aaf1c295124bcaec875edca0478f11d2cb76ac2b8cbd5b252ff66bcd32",
+  "authorization": "Local SP-06 805-827 AT-TOP DETAIL SCORE CAP-03 G9, 641 extended. G1 and release BLOCKED.",
+  "status": "COMPLETED",
+  "branch": "celeste-eureka",
+  "base": "6baee49 + verified G8B local image",
+  "handoff": "HANDOFF-SP-06-G9-001",
+  "authority": "EchoCore 2.0 Spark 3.5.1 including owner amendments. Local only. REQ-VISION-48-641 extension ends at this handoff.",
+  "G9": "PASS local",
+  "G1": "BLOCKED",
+  "release": "BLOCKED",
+  "requirements": {
+    "REQ-VISION-48-805": {
+      "line": 532,
+      "intent": "Compact findings",
+      "test": "AT-TOP",
+      "evidence": "top",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-806": {
+      "line": 533,
+      "intent": "Compact clutter",
+      "test": "AT-TOP",
+      "evidence": "top",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-807": {
+      "line": 534,
+      "intent": "Value screen",
+      "test": "AT-TOP",
+      "evidence": "ranking",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-808": {
+      "line": 535,
+      "intent": "Composition priority",
+      "test": "AT-TOP",
+      "evidence": "ranking",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-809": {
+      "line": 536,
+      "intent": "Score",
+      "test": "AT-TOP",
+      "evidence": "ranking",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-810": {
+      "line": 537,
+      "intent": "Merge",
+      "test": "AT-TOP",
+      "evidence": "ranking",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-811": {
+      "line": 538,
+      "intent": "Placement and expansion",
+      "test": "AT-TOP",
+      "evidence": "top",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-812": {
+      "line": 539,
+      "intent": "Finding Detail",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-813": {
+      "line": 540,
+      "intent": "Score copy",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-814": {
+      "line": 541,
+      "intent": "Boilerplate",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-815": {
+      "line": 542,
+      "intent": "Evidence",
+      "test": "AT-DETAIL",
+      "evidence": "evidence",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-816": {
+      "line": 543,
+      "intent": "Units",
+      "test": "AT-DETAIL",
+      "evidence": "evidence",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-817": {
+      "line": 544,
+      "intent": "Related Findings",
+      "test": "AT-DETAIL",
+      "evidence": "evidence",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-818": {
+      "line": 545,
+      "intent": "Deterministic first",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-819": {
+      "line": 546,
+      "intent": "Grounding",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-820": {
+      "line": 547,
+      "intent": "Actions",
+      "test": "AT-DETAIL",
+      "evidence": "briefing",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-821": {
+      "line": 548,
+      "intent": "Score prose",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-822": {
+      "line": 549,
+      "intent": "Raw identifiers",
+      "test": "AT-DETAIL",
+      "evidence": "evidence",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-823": {
+      "line": 550,
+      "intent": "Default disclaimer",
+      "test": "AT-DETAIL",
+      "evidence": "evidence",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-824": {
+      "line": 551,
+      "intent": "Optional provider",
+      "test": "AT-DETAIL",
+      "evidence": "detail",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-825": {
+      "line": 552,
+      "intent": "Close and return",
+      "test": "AT-DETAIL",
+      "evidence": "briefing",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-826": {
+      "line": 553,
+      "intent": "Briefing",
+      "test": "AT-DETAIL",
+      "evidence": "briefing",
+      "status": "PASS"
+    },
+    "REQ-VISION-48-827": {
+      "line": 554,
+      "intent": "Numerical ranking",
+      "test": "AT-SCORE",
+      "evidence": "ranking",
+      "status": "PASS"
+    }
+  },
+  "inputs": {
+    "plan": "6fe184aaf1c295124bcaec875edca0478f11d2cb76ac2b8cbd5b252ff66bcd32",
+    "inventory": "6e1ccaef732b0c4f104f20915d655d413ca6e257c67ec714a5691ad32e4b8fac",
+    "pinReader": "1e4d7a5d606692d71f354d974788a9333d1daeef23d87d7cceead98d7cc58305",
+    "transition": "5d403d8aa1eb528cd833d06d8fa1528367ddddcd408b3f2d5e0d93ab047f8e8c",
+    "build": "7df4a646dfef01a109f2b1bd4ffddcfed2848f1ec5aa71a549dc9011a2cd2b79",
+    "manifest": "f61eec4108915c8606c741cea2ea38431005db00c8ba3d76ed03de788c3bbfe4",
+    "priorFiles": "b5140b6f23fc8ec34ca62554955da9d7b99aef2283e5b1aee81ce2bb1fa8a9eb"
+  },
+  "effects": "Existing device and scoped project Workers, Findings, shared Detail, navigation and in-memory briefing. Added typed population counts, audit, unit fields and evidence qualifiers. React and TypeScript on Windows, HTTPS loopback and scoped local HTTP project. API v1, schema 020, no persistent migration, provider calls, additional services, settings, charges, limit changes or external release. Existing grant and project checks remain mandatory.",
+  "acceptance": {
+    "top": "AT-TOP PASS. Global placement unchanged. Three eligible rows, expand and collapse twice, scores only, retained chronological observations outside the ranking. Seven candidates, aliases, two unscored, exactly two, empty, partial, repeated Retry and disabled denial. Actual selection, focus change and briefing prefix on Edge.",
+    "ranking": "AT-SCORE and AT-TOP PASS. Reference-v2 unchanged. All 32 masks, 65/59/18, 2.5 and 3.5, 48.49 before 48.01, zero presence and ASCII order. Full five-series 16-pattern oracle, 38/3 lead despite fourth in each local set. Equal support, 10/12 pooling, duplicate and conflicting facts, missing coverage, permutations and batches 1/3/5, cancellation, replay, eviction and restoration. See reference, tactical, capacity and matching tests plus CAP-03.",
+    "detail": "AT-DETAIL PASS. One modal with Tab containment, score audit only in Limitations, deterministic context and preparation options. No provider path. Direct opening, defending post-plant, classifiable trade, space, lineup, cast window, possession and receipt examples. Related and contrary navigation tested against the selected event. Zero expense requests on the instrumented ordinary journeys.",
+    "evidence": "AT-DETAIL PASS. Distinct occurrences, rounds, maps and series. Repeated lineup in three supporting maps with 66 event references. Independent observations remain separate from contrary eligible opportunities. Checked exact event selection and Replay return, absent links and conflicts, no fallback to follower. Related rows exclude self and duplicate prose. No patch, assignment dump or unsupported probability.",
+    "briefing": "AT-DETAIL PASS. Enter, Evidence, Replay, return, related replacement and Back, Open Analysis, close and Escape, exact focus and scroll, two add actions yield one checked item. Reopening resolves the saved anchor. Offline reopen and stale denial, scope purge, expiry, focus change, draft restoration and existing project revalidation. No automatic briefing from partial results."
+  },
+  "tests": {
+    "Unit Test": "PASS 230 Vitest in 36 files. Includes independent rank, text, overlap, rights, masking and projection cases.",
+    "Integration Test": "PASS 34 pytest checks (two warnings) and two scoped Edge journeys on local API, including injected 503, retry, scoped manifest and Replay windows. Final checked anchor revisited across four browser targets.",
+    "E2E Test": "PASS locally on affected paths. Playwright discovery 103 across 33 files. Selected findings33 plus controlled Retry and mounted device journeys. No claim of executing every unrelated suite.",
+    "Real-data Validation": "PASS for authorized offline dated cohorts. Independent arithmetic from pre-merge contributions and comparison of the complete ordered ranked set. Source decoding and frozen producer evidence inherited. Controlled scales and historical failures reported separately.",
+    "Model Validation": "NOT_APPLICABLE. Deterministic analysis only.",
+    "Coach Evaluation": "NOT_RUN. No outreach or benefit claim."
+  },
+  "visual": {
+    "targets": {
+      "chromium": {
+        "version": "160.0.8195.19",
+        "trace": "ui-chromium-1-1798447300256.json",
+        "views": 20,
+        "contrastMinimum": 4.566,
+        "feedbackMs": {
+          "n": 39,
+          "minimum": 0.8,
+          "median": 5.1,
+          "p95": 16.6,
+          "maximum": 16.7
+        },
+        "dialogMs": {
+          "n": 39,
+          "minimum": 36.3,
+          "median": 57.8,
+          "p95": 100.9,
+          "maximum": 108.4
+        },
+        "externalCalls": 0,
+        "replayNavigationMs": {
+          "n": 23,
+          "minimum": 55.2,
+          "median": 73.3,
+          "p95": 99,
+          "maximum": 100.1
+        },
+        "warmCycles": 20,
+        "retryAndDenied": true
+      },
+      "edge": {
+        "version": "159.0.4402.78",
+        "trace": "ui-edge-1-1798447275360.json",
+        "views": 20,
+        "contrastMinimum": 4.566,
+        "feedbackMs": {
+          "n": 20,
+          "minimum": 0.7,
+          "median": 2.35,
+          "p95": 8.5,
+          "maximum": 29.2
+        },
+        "dialogMs": {
+          "n": 20,
+          "minimum": 38.2,
+          "median": 54.5,
+          "p95": 87.5,
+          "maximum": 124.7
+        },
+        "externalCalls": 0,
+        "replayNavigationMs": {
+          "n": 4,
+          "minimum": 59.2,
+          "median": 78.45,
+          "p95": 114.8,
+          "maximum": 114.8
+        },
+        "warmCycles": 1,
+        "retryAndDenied": false
+      },
+      "firefox": {
+        "version": "162.0",
+        "trace": "ui-firefox-1-1798447246532.json",
+        "views": 20,
+        "contrastMinimum": 4.566,
+        "feedbackMs": {
+          "n": 20,
+          "minimum": 0,
+          "median": 3.0,
+          "p95": 13,
+          "maximum": 14
+        },
+        "dialogMs": {
+          "n": 20,
+          "minimum": 67,
+          "median": 94.0,
+          "p95": 123,
+          "maximum": 142
+        },
+        "externalCalls": 0,
+        "replayNavigationMs": {
+          "n": 4,
+          "minimum": 126,
+          "median": 144.5,
+          "p95": 145,
+          "maximum": 145
+        },
+        "warmCycles": 1,
+        "retryAndDenied": true
+      },
+      "webkit": {
+        "version": "27.2",
+        "trace": "ui-webkit-1-1798447211411.json",
+        "views": 20,
+        "contrastMinimum": 4.566,
+        "feedbackMs": {
+          "n": 20,
+          "minimum": 1,
+          "median": 7.5,
+          "p95": 14,
+          "maximum": 23
+        },
+        "dialogMs": {
+          "n": 20,
+          "minimum": 108,
+          "median": 128.0,
+          "p95": 182,
+          "maximum": 242
+        },
+        "externalCalls": 0,
+        "replayNavigationMs": {
+          "n": 4,
+          "minimum": 214,
+          "median": 237.0,
+          "p95": 243,
+          "maximum": 243
+        },
+        "warmCycles": 1,
+        "retryAndDenied": true
+      }
+    },
+    "scope": "Actual installed Edge, Chromium, Firefox and Windows WebKit. 1920, 1440, 1366, 1280, 1024, 768, 390, 360, landscape 844 and CSS zoom 200% at 720. Normal/reduced and light/dark. WebKit emulated touch. Two settled matching private crops and accessibility snapshots per wide and narrow surface, layout and selected state checks. Contrast from foreground and composited CSS backgrounds. No native device claim.",
+    "cachedWebKit": {
+      "frames": {
+        "n": 120,
+        "minimum": 14,
+        "median": 16.0,
+        "p95": 17,
+        "maximum": 78
+      },
+      "respond": {
+        "n": 21,
+        "minimum": 50,
+        "median": 63,
+        "p95": 78,
+        "maximum": 93
+      },
+      "seek": {
+        "n": 21,
+        "minimum": 47,
+        "median": 57,
+        "p95": 78,
+        "maximum": 87
+      }
+    }
+  },
+  "CAP-03": {
+    "status": "PASS local",
+    "device": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "os": "10.0.26300",
+    "browser": "160.0.8195.19",
+    "power": "Desktop class. Power state and separate GPU, native geometry and Worker heap unavailable where null.",
+    "controlled": [
+      {
+        "series": 1,
+        "mode": "cold",
+        "ranked": 241,
+        "evidence": {
+          "detailPages": 2,
+          "support": 8,
+          "contrary": 12,
+          "ms": 9.5
+        },
+        "baseline": 33676,
+        "after": 34047,
+        "increment": 371,
+        "exclusive": {
+          "contributions": 13254,
+          "core": 3125,
+          "dictionary": 109,
+          "projection": 7052,
+          "ranking": 10507
+        },
+        "peak": 34047,
+        "headroom": 8354561,
+        "replacement": 34047,
+        "scratchPeakBytes": 191650,
+        "request": 207,
+        "response": 24596,
+        "pageHeap": 1103523,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 4.199999995529652,
+          "ranking": 25.80000000447035,
+          "pages": 2.399999998509884,
+          "detailOracleProjection": 40.69999999552965,
+          "warm": 2.100000001490116
+        },
+        "orderDigest": "11a3b4b95680442a6e85c9649e9b87e64508308dcccc0a6e75334e18fb855e8c"
+      },
+      {
+        "series": 1,
+        "mode": "split",
+        "ranked": 241,
+        "evidence": {
+          "detailPages": 2,
+          "support": 8,
+          "contrary": 12,
+          "ms": 9.300000004470348
+        },
+        "baseline": 33676,
+        "after": 34047,
+        "increment": 371,
+        "exclusive": {
+          "contributions": 13254,
+          "core": 3125,
+          "dictionary": 109,
+          "projection": 7052,
+          "ranking": 10507
+        },
+        "peak": 34047,
+        "headroom": 8354561,
+        "replacement": 34047,
+        "scratchPeakBytes": 191650,
+        "request": 207,
+        "response": 24596,
+        "pageHeap": 1183407,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 5.399999998509884,
+          "ranking": 23,
+          "pages": 1.7000000029802322,
+          "detailOracleProjection": 42.29999999701977,
+          "warm": 1.6000000014901161
+        },
+        "orderDigest": "11a3b4b95680442a6e85c9649e9b87e64508308dcccc0a6e75334e18fb855e8c"
+      },
+      {
+        "series": 3,
+        "mode": "cold",
+        "ranked": 721,
+        "evidence": {
+          "detailPages": 5,
+          "support": 24,
+          "contrary": 36,
+          "ms": 78.60000000149012
+        },
+        "baseline": 86148,
+        "after": 87173,
+        "increment": 1025,
+        "exclusive": {
+          "contributions": 39509,
+          "core": 9375,
+          "dictionary": 191,
+          "projection": 7053,
+          "ranking": 31045
+        },
+        "peak": 87173,
+        "headroom": 8301435,
+        "replacement": 87173,
+        "scratchPeakBytes": 205872,
+        "request": 208,
+        "response": 24724,
+        "pageHeap": 1243995,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 8.300000004470348,
+          "ranking": 51.599999994039536,
+          "pages": 6.700000002980232,
+          "detailOracleProjection": 139.20000000298023,
+          "warm": 2.5999999940395355
+        },
+        "orderDigest": "2f93eacd968e3f3e7dd939ea74fdfdbf581b31128d6565138ab624df2593e440"
+      },
+      {
+        "series": 3,
+        "mode": "split",
+        "ranked": 721,
+        "evidence": {
+          "detailPages": 5,
+          "support": 24,
+          "contrary": 36,
+          "ms": 83.69999999552965
+        },
+        "baseline": 86169,
+        "after": 87192,
+        "increment": 1023,
+        "exclusive": {
+          "contributions": 39526,
+          "core": 9375,
+          "dictionary": 191,
+          "projection": 7055,
+          "ranking": 31045
+        },
+        "peak": 87192,
+        "headroom": 8301416,
+        "replacement": 87192,
+        "scratchPeakBytes": 205893,
+        "request": 208,
+        "response": 24724,
+        "pageHeap": 1294919,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 34.100000001490116,
+          "ranking": 45.600000001490116,
+          "pages": 10.299999997019768,
+          "detailOracleProjection": 154.20000000298023,
+          "warm": 4.399999998509884
+        },
+        "orderDigest": "2f93eacd968e3f3e7dd939ea74fdfdbf581b31128d6565138ab624df2593e440"
+      },
+      {
+        "series": 5,
+        "mode": "cold",
+        "ranked": 1201,
+        "evidence": {
+          "detailPages": 8,
+          "support": 40,
+          "contrary": 60,
+          "ms": 246.39999999850988
+        },
+        "baseline": 139295,
+        "after": 140356,
+        "increment": 1061,
+        "exclusive": {
+          "contributions": 65776,
+          "core": 15625,
+          "dictionary": 268,
+          "projection": 7060,
+          "ranking": 51627
+        },
+        "peak": 140356,
+        "headroom": 8248252,
+        "replacement": 140356,
+        "scratchPeakBytes": 209079,
+        "request": 208,
+        "response": 24876,
+        "pageHeap": 1367447,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 13.299999997019768,
+          "ranking": 79.10000000149012,
+          "pages": 18.80000000447035,
+          "detailOracleProjection": 354.5,
+          "warm": 6.5999999940395355
+        },
+        "orderDigest": "a7fc91c46494cf52ccee0060d0e07ff4d02d0d4771607ca13b31e39d3ce786f0"
+      },
+      {
+        "series": 5,
+        "mode": "split",
+        "ranked": 1201,
+        "evidence": {
+          "detailPages": 8,
+          "support": 40,
+          "contrary": 60,
+          "ms": 197.79999999701977
+        },
+        "baseline": 139324,
+        "after": 140383,
+        "increment": 1059,
+        "exclusive": {
+          "contributions": 65801,
+          "core": 15625,
+          "dictionary": 268,
+          "projection": 7062,
+          "ranking": 51627
+        },
+        "peak": 140383,
+        "headroom": 8248225,
+        "replacement": 140383,
+        "scratchPeakBytes": 209094,
+        "request": 208,
+        "response": 24876,
+        "pageHeap": 1418111,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 37.899999998509884,
+          "ranking": 58.70000000298023,
+          "pages": 10.799999997019768,
+          "detailOracleProjection": 282.5,
+          "warm": 5.300000004470348
+        },
+        "orderDigest": "a7fc91c46494cf52ccee0060d0e07ff4d02d0d4771607ca13b31e39d3ce786f0"
+      },
+      {
+        "series": 10,
+        "mode": "cold",
+        "ranked": 2401,
+        "evidence": {
+          "detailPages": 15,
+          "support": 80,
+          "contrary": 120,
+          "ms": 952.8999999985099
+        },
+        "baseline": 271350,
+        "after": 273464,
+        "increment": 2114,
+        "exclusive": {
+          "contributions": 131493,
+          "core": 31255,
+          "dictionary": 449,
+          "projection": 7078,
+          "ranking": 103189
+        },
+        "peak": 273464,
+        "headroom": 8115144,
+        "replacement": 273464,
+        "scratchPeakBytes": 215134,
+        "request": 209,
+        "response": 25237,
+        "pageHeap": 1467747,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 20.5,
+          "ranking": 101.19999999552965,
+          "pages": 29.200000002980232,
+          "detailOracleProjection": 1136.1999999955297,
+          "warm": 6.700000002980232
+        },
+        "orderDigest": "c17aaecb626af87d605840fcd1abbc7616501748ae01dbf82e8dee81e9d206f9"
+      },
+      {
+        "series": 10,
+        "mode": "split",
+        "ranked": 2401,
+        "evidence": {
+          "detailPages": 15,
+          "support": 80,
+          "contrary": 120,
+          "ms": 901.8999999985099
+        },
+        "baseline": 271395,
+        "after": 273503,
+        "increment": 2108,
+        "exclusive": {
+          "contributions": 131531,
+          "core": 31255,
+          "dictionary": 449,
+          "projection": 7079,
+          "ranking": 103189
+        },
+        "peak": 273503,
+        "headroom": 8115105,
+        "replacement": 273503,
+        "scratchPeakBytes": 215144,
+        "request": 209,
+        "response": 25237,
+        "pageHeap": 1519423,
+        "workerHeap": null,
+        "evictions": 0,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 38.70000000298023,
+          "ranking": 104.5,
+          "pages": 24.399999998509884,
+          "detailOracleProjection": 1076.7999999970198,
+          "warm": 10.700000002980232
+        },
+        "orderDigest": "c17aaecb626af87d605840fcd1abbc7616501748ae01dbf82e8dee81e9d206f9"
+      },
+      {
+        "series": 11,
+        "mode": "cold",
+        "ranked": 2641,
+        "evidence": {
+          "detailPages": 17,
+          "support": 88,
+          "contrary": 132,
+          "ms": 1157.5
+        },
+        "baseline": 297795,
+        "after": 300120,
+        "increment": 2325,
+        "exclusive": {
+          "contributions": 144598,
+          "core": 31263,
+          "dictionary": 494,
+          "index": 3138,
+          "projection": 7082,
+          "ranking": 113545
+        },
+        "peak": 300120,
+        "headroom": 8088488,
+        "replacement": 300120,
+        "scratchPeakBytes": 216362,
+        "request": 209,
+        "response": 25310,
+        "pageHeap": 2316011,
+        "workerHeap": null,
+        "evictions": 1,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 32.80000000447035,
+          "ranking": 145.59999999403954,
+          "pages": 26.400000005960464,
+          "detailOracleProjection": 1342.0999999940395,
+          "warm": 9.100000001490116
+        },
+        "orderDigest": "3a40cc327d523917b97a6f62860fb474f88a67a912e9b067af14fe3d3635ab79"
+      },
+      {
+        "series": 11,
+        "mode": "split",
+        "ranked": 2641,
+        "evidence": {
+          "detailPages": 17,
+          "support": 88,
+          "contrary": 132,
+          "ms": 1167.2999999970198
+        },
+        "baseline": 297784,
+        "after": 300117,
+        "increment": 2333,
+        "exclusive": {
+          "contributions": 144592,
+          "core": 31263,
+          "dictionary": 496,
+          "index": 3138,
+          "projection": 7083,
+          "ranking": 113545
+        },
+        "peak": 300117,
+        "headroom": 8088491,
+        "replacement": 300194,
+        "scratchPeakBytes": 216354,
+        "request": 209,
+        "response": 25310,
+        "pageHeap": 1673967,
+        "workerHeap": null,
+        "evictions": 1,
+        "reconstructionCycles": 20,
+        "ms": {
+          "load": 55.899999998509884,
+          "ranking": 124.80000000447035,
+          "pages": 33,
+          "detailOracleProjection": 1350.3999999985099,
+          "warm": 9.299999997019768
+        },
+        "orderDigest": "3a40cc327d523917b97a6f62860fb474f88a67a912e9b067af14fe3d3635ab79"
+      },
+      {
+        "series": 25,
+        "mode": "cold",
+        "ranked": 6001,
+        "evidence": {
+          "detailPages": 38,
+          "support": 200,
+          "contrary": 300,
+          "ms": 5231.20000000298
+        },
+        "baseline": 667365,
+        "after": 672515,
+        "increment": 5150,
+        "exclusive": {
+          "contributions": 327782,
+          "core": 31330,
+          "dictionary": 1099,
+          "index": 47119,
+          "projection": 7126,
+          "ranking": 258059
+        },
+        "peak": 672515,
+        "headroom": 7716093,
+        "replacement": 672515,
+        "scratchPeakBytes": 234368,
+        "request": 209,
+        "response": 26333,
+        "pageHeap": 1463075,
+        "workerHeap": null,
+        "evictions": 15,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 66.20000000298023,
+          "ranking": 226,
+          "pages": 61.29999999701977,
+          "detailOracleProjection": 5567.5,
+          "warm": 21.200000002980232
+        },
+        "orderDigest": "e84c933ae429713ef281da0fb0f27cb0ef57f3737dc4bbbeabaa2a01050b4247"
+      },
+      {
+        "series": 25,
+        "mode": "split",
+        "ranked": 6001,
+        "evidence": {
+          "detailPages": 38,
+          "support": 200,
+          "contrary": 300,
+          "ms": 5139.10000000149
+        },
+        "baseline": 667399,
+        "after": 672583,
+        "increment": 5184,
+        "exclusive": {
+          "contributions": 327877,
+          "core": 31317,
+          "dictionary": 1072,
+          "index": 47134,
+          "projection": 7124,
+          "ranking": 258059
+        },
+        "peak": 672583,
+        "headroom": 7716025,
+        "replacement": 672583,
+        "scratchPeakBytes": 233394,
+        "request": 209,
+        "response": 26333,
+        "pageHeap": 1523411,
+        "workerHeap": null,
+        "evictions": 15,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 113.89999999850988,
+          "ranking": 302.70000000298023,
+          "pages": 60.79999999701977,
+          "detailOracleProjection": 5524.60000000149,
+          "warm": 22.100000001490116
+        },
+        "orderDigest": "e84c933ae429713ef281da0fb0f27cb0ef57f3737dc4bbbeabaa2a01050b4247"
+      },
+      {
+        "series": 50,
+        "mode": "cold",
+        "ranked": 12001,
+        "evidence": {
+          "detailPages": 75,
+          "support": 400,
+          "contrary": 600,
+          "ms": 23397.89999999851
+        },
+        "baseline": 1333329,
+        "after": 1337712,
+        "increment": 4383,
+        "exclusive": {
+          "contributions": 654769,
+          "core": 31329,
+          "dictionary": 2063,
+          "index": 125791,
+          "projection": 7206,
+          "ranking": 516554
+        },
+        "peak": 1337712,
+        "headroom": 7050896,
+        "replacement": 1337712,
+        "scratchPeakBytes": 265947,
+        "request": 209,
+        "response": 28166,
+        "pageHeap": 727723,
+        "workerHeap": null,
+        "evictions": 40,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 193.69999999552965,
+          "ranking": 652,
+          "pages": 134.30000000447035,
+          "detailOracleProjection": 24240,
+          "warm": 45.29999999701977
+        },
+        "orderDigest": "a948910401537fe7ab356d96bab426e95b47e4679bddd56931ea2eea8514d838"
+      },
+      {
+        "series": 50,
+        "mode": "split",
+        "ranked": 12001,
+        "evidence": {
+          "detailPages": 75,
+          "support": 400,
+          "contrary": 600,
+          "ms": 23452.39999999851
+        },
+        "baseline": 1333440,
+        "after": 1337841,
+        "increment": 4401,
+        "exclusive": {
+          "contributions": 654902,
+          "core": 31329,
+          "dictionary": 2067,
+          "index": 125791,
+          "projection": 7198,
+          "ranking": 516554
+        },
+        "peak": 1337841,
+        "headroom": 7050767,
+        "replacement": 1337841,
+        "scratchPeakBytes": 265980,
+        "request": 209,
+        "response": 28166,
+        "pageHeap": 803087,
+        "workerHeap": null,
+        "evictions": 40,
+        "reconstructionCycles": 0,
+        "ms": {
+          "load": 172.30000000447035,
+          "ranking": 560.3999999985099,
+          "pages": 158.39999999850988,
+          "detailOracleProjection": 24244.60000000149,
+          "warm": 54.29999999701977
+        },
+        "orderDigest": "a948910401537fe7ab356d96bab426e95b47e4679bddd56931ea2eea8514d838"
+      }
+    ],
+    "real": [
+      {
+        "series": 1,
+        "warm": false,
+        "trace": "ui-chromium-1-1798447300256.json",
+        "baseline": 697914,
+        "prepared": 699354,
+        "signedChange": 1440,
+        "changeByProduct": {
+          "projection": 1,
+          "deaths": 0,
+          "dictionary": 0,
+          "contributions": 1245,
+          "ranking": 194,
+          "core": 0
+        },
+        "exclusive": {
+          "deaths": 13213,
+          "core": 368916,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 113786
+        },
+        "closed": 602623,
+        "closedByProduct": {
+          "deaths": 13213,
+          "core": 368916,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 17055
+        },
+        "peak": 699354,
+        "headroom": 7689254,
+        "temporary": 3290877,
+        "maxRequest": 723,
+        "maxResponse": 189203,
+        "attempts": 6,
+        "received": 6989710,
+        "eventTransfers": 1,
+        "decodeSignals": 1,
+        "encrypted": 9030318,
+        "compressed": 471068,
+        "journeyMs": 5936,
+        "replayNavigationMs": {
+          "n": 2,
+          "minimum": 58.4,
+          "median": 78.7,
+          "p95": 99,
+          "maximum": 99
+        },
+        "detailMs": {
+          "n": 15,
+          "minimum": 38.9,
+          "median": 58.7,
+          "p95": 108.4,
+          "maximum": 108.4
+        },
+        "feedbackMs": {
+          "n": 15,
+          "minimum": 1.8,
+          "median": 5.7,
+          "p95": 16.6,
+          "maximum": 16.6
+        },
+        "pendingPeak": 2,
+        "pendingAtSettledClose": 0,
+        "immediateAfterOffline": 0,
+        "workerErrors": [],
+        "pageHeap": 21959965,
+        "workerHeap": null
+      },
+      {
+        "series": 1,
+        "warm": true,
+        "trace": "ui-chromium-1-1798447300256.json",
+        "baseline": 697914,
+        "prepared": 699354,
+        "signedChange": 1440,
+        "changeByProduct": {
+          "projection": 1,
+          "deaths": 0,
+          "dictionary": 0,
+          "contributions": 1245,
+          "ranking": 194,
+          "core": 0
+        },
+        "exclusive": {
+          "deaths": 13213,
+          "core": 368916,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 113786
+        },
+        "closed": 602623,
+        "closedByProduct": {
+          "deaths": 13213,
+          "core": 368916,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 17055
+        },
+        "peak": 699354,
+        "headroom": 7689254,
+        "temporary": 3290877,
+        "maxRequest": 724,
+        "maxResponse": 189204,
+        "attempts": 6,
+        "received": 6989710,
+        "eventTransfers": 0,
+        "decodeSignals": 0,
+        "encrypted": 9030318,
+        "compressed": 471068,
+        "journeyMs": 2817,
+        "replayNavigationMs": {
+          "n": 21,
+          "minimum": 55.2,
+          "median": 73.3,
+          "p95": 92.9,
+          "maximum": 100.1
+        },
+        "detailMs": {
+          "n": 24,
+          "minimum": 36.3,
+          "median": 57.6,
+          "p95": 83,
+          "maximum": 100.9
+        },
+        "feedbackMs": {
+          "n": 24,
+          "minimum": 0.8,
+          "median": 4.85,
+          "p95": 15.4,
+          "maximum": 16.7
+        },
+        "pendingPeak": 2,
+        "pendingAtSettledClose": 0,
+        "immediateAfterOffline": 0,
+        "workerErrors": [],
+        "pageHeap": 22070590,
+        "workerHeap": null
+      },
+      {
+        "series": 3,
+        "warm": false,
+        "trace": "ui-chromium-3-1798447419236.json",
+        "baseline": 3768850,
+        "prepared": 3776652,
+        "signedChange": 7802,
+        "changeByProduct": {
+          "projection": 6,
+          "deaths": 0,
+          "dictionary": 0,
+          "contributions": 6146,
+          "ranking": 1650,
+          "core": 0
+        },
+        "exclusive": {
+          "deaths": 78812,
+          "core": 2350722,
+          "contributions": 927966,
+          "dictionary": 2308,
+          "ranking": 281504,
+          "projection": 135340
+        },
+        "closed": 3774239,
+        "closedByProduct": {
+          "deaths": 78812,
+          "core": 2350722,
+          "contributions": 927966,
+          "dictionary": 2308,
+          "ranking": 281504,
+          "projection": 132927
+        },
+        "peak": 3776652,
+        "headroom": 4611956,
+        "temporary": 8603062,
+        "maxRequest": 3024,
+        "maxResponse": 251065,
+        "attempts": 10,
+        "received": 15588735,
+        "eventTransfers": 5,
+        "decodeSignals": 5,
+        "encrypted": 14375730,
+        "compressed": 3739317,
+        "journeyMs": 24065,
+        "replayNavigationMs": {
+          "n": 1,
+          "minimum": 4817.9,
+          "median": 4817.9,
+          "p95": 4817.9,
+          "maximum": 4817.9
+        },
+        "detailMs": {
+          "n": 4,
+          "minimum": 243.7,
+          "median": 262.85,
+          "p95": 273.2,
+          "maximum": 273.2
+        },
+        "feedbackMs": {
+          "n": 4,
+          "minimum": 4.7,
+          "median": 8.5,
+          "p95": 14,
+          "maximum": 14
+        },
+        "pendingPeak": 3,
+        "pendingAtSettledClose": 0,
+        "immediateAfterOffline": 1,
+        "workerErrors": [],
+        "pageHeap": 25487210,
+        "workerHeap": null
+      },
+      {
+        "series": 5,
+        "warm": false,
+        "trace": "ui-chromium-5-1798447468338.json",
+        "baseline": 5182602,
+        "prepared": 5194175,
+        "signedChange": 11573,
+        "changeByProduct": {
+          "projection": 14,
+          "deaths": 0,
+          "dictionary": 0,
+          "contributions": 9089,
+          "ranking": 2470,
+          "core": 0
+        },
+        "exclusive": {
+          "deaths": 110070,
+          "core": 3239097,
+          "contributions": 1298217,
+          "dictionary": 3111,
+          "ranking": 404789,
+          "projection": 138891
+        },
+        "closed": 5188243,
+        "closedByProduct": {
+          "deaths": 110070,
+          "core": 3239097,
+          "contributions": 1298217,
+          "dictionary": 3111,
+          "ranking": 404789,
+          "projection": 132959
+        },
+        "peak": 5194175,
+        "headroom": 3194433,
+        "temporary": 8603062,
+        "maxRequest": 4164,
+        "maxResponse": 172908,
+        "attempts": 12,
+        "received": 16272410,
+        "eventTransfers": 7,
+        "decodeSignals": 7,
+        "encrypted": 10980909,
+        "compressed": 5115631,
+        "journeyMs": 31297,
+        "replayNavigationMs": {
+          "n": 1,
+          "minimum": 4728.3,
+          "median": 4728.3,
+          "p95": 4728.3,
+          "maximum": 4728.3
+        },
+        "detailMs": {
+          "n": 4,
+          "minimum": 317.5,
+          "median": 323.7,
+          "p95": 370.1,
+          "maximum": 370.1
+        },
+        "feedbackMs": {
+          "n": 4,
+          "minimum": 1.2,
+          "median": 7.65,
+          "p95": 15.3,
+          "maximum": 15.3
+        },
+        "pendingPeak": 3,
+        "pendingAtSettledClose": 0,
+        "immediateAfterOffline": 1,
+        "workerErrors": [],
+        "pageHeap": 28612184,
+        "workerHeap": null
+      }
+    ],
+    "reference": [
+      {
+        "series": 1,
+        "rounds": 43,
+        "dates": [
+          "2026-09-01",
+          "2026-09-02"
+        ],
+        "population": 1111,
+        "ranked": 71,
+        "floatDifferences": [],
+        "top": [
+          35,
+          34,
+          34
+        ],
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true,
+        "trace": "ui-webkit-1-1798446748372.json"
+      },
+      {
+        "series": 3,
+        "rounds": 263,
+        "dates": [
+          "2026-06-23",
+          "2026-06-24",
+          "2026-06-25",
+          "2026-07-08",
+          "2026-07-09"
+        ],
+        "population": 5940,
+        "ranked": 306,
+        "top": [
+          50,
+          50,
+          48
+        ],
+        "positive": 3,
+        "total": 3,
+        "events": 66,
+        "pass": true,
+        "trace": "ui-chromium-3-1798445956493.json"
+      },
+      {
+        "series": 5,
+        "rounds": 365,
+        "dates": [
+          "2026-06-23",
+          "2026-06-24",
+          "2026-06-25",
+          "2026-07-07",
+          "2026-07-08",
+          "2026-07-09",
+          "2026-07-13"
+        ],
+        "population": 8548,
+        "ranked": 447,
+        "floatDifferences": [],
+        "top": [
+          50,
+          50,
+          48
+        ],
+        "positive": 3,
+        "total": 3,
+        "events": 66,
+        "pass": true,
+        "trace": "ui-chromium-5-1798446682600.json"
+      }
+    ],
+    "warm": {
+      "first": {
+        "Documents": 1,
+        "JSEventListeners": 562,
+        "Nodes": 1907,
+        "JSHeapUsedSize": 17788256
+      },
+      "last": {
+        "Documents": 1,
+        "JSEventListeners": 562,
+        "Nodes": 1907,
+        "JSHeapUsedSize": 19305192
+      },
+      "frames": {
+        "n": 120,
+        "minimum": 16.5,
+        "median": 16.7,
+        "p95": 16.7,
+        "maximum": 16.8
+      },
+      "fps": 59.88,
+      "dialogMs": {
+        "n": 24,
+        "minimum": 36.3,
+        "median": 57.6,
+        "p95": 83,
+        "maximum": 100.9
+      },
+      "firstFeedbackMs": {
+        "n": 24,
+        "minimum": 0.8,
+        "median": 4.85,
+        "p95": 15.4,
+        "maximum": 16.7
+      },
+      "replayNavigationMs": {
+        "n": 21,
+        "minimum": 55.2,
+        "median": 73.3,
+        "p95": 92.9,
+        "maximum": 100.1
+      },
+      "retained": {
+        "n": 20,
+        "minimum": 602623,
+        "median": 602623.0,
+        "p95": 602623,
+        "maximum": 602623
+      },
+      "dom": {
+        "n": 20,
+        "minimum": 933,
+        "median": 933.0,
+        "p95": 933,
+        "maximum": 933
+      },
+      "pageHeap": {
+        "n": 20,
+        "minimum": 17788256,
+        "median": 18983324.0,
+        "p95": 19273916,
+        "maximum": 19305192
+      },
+      "canvasBackingBytes": {
+        "n": 20,
+        "minimum": 0,
+        "median": 0.0,
+        "p95": 0,
+        "maximum": 0
+      }
+    },
+    "recovery": {
+      "cycles": 21,
+      "peakReferences": 2,
+      "maxReferenceBytes": 3154,
+      "buffer": 524288,
+      "pending": 2,
+      "metrics": {
+        "live": 0,
+        "peak": 2,
+        "retired": 2,
+        "listeners": 0,
+        "peakListeners": 6,
+        "abort": 0,
+        "peakAbort": 2,
+        "progress": 3,
+        "errors": 0
+      },
+      "endPending": 0,
+      "endDialogs": 0
+    },
+    "M": "Bytes and milliseconds. Matched SP-05 product accounting and fresh pre-edit controlled baseline. Metered retained buffers, separate compression scratch, serialized messages and heaps. Shared owners once. Excludes synthetic future allocations from feature peaks. Core plus ten and controlled 25/50. No acquisition for controlled runs. Real local fixture cold, warm encrypted restore, separate partial/cancelled and missing inputs. No live remote acquisition. Consumers reconstruct on demand. One active series and ten resident compact histories. Zero billable holds. Published hard, working, page and envelope boundaries tested exactly. Findings share above the proposed allocation on large inputs stays within the combined working target. No change to allocation or hard limits.",
+    "Q": "Controlled exact identity and order for every merged candidate in cold and split runs. Every supporting and contrary unit and anchor checked including contrary-only pages. Independent five-series adversarial and pooled fixtures. Real oracle compares the ordered eligible set, scores and first detail counts separately from memory measurement. Per-cast windows and receipts reuse existing classification. No changed Operator or Utility method. No unexplained difference.",
+    "growth": "Initial growth through detached DOM return chains corrected. Final warm run has 20 complete expansion, detail, Replay and tab returns, one active Worker, stable retained products, DOM and listeners with CDP GC. JS heap increased during warmup and tapered, no whole-heap bound claimed. Settled close sampled after pending zero. Immediate post-offline sample can precede the next projection settling. Separate 21-run interruption and retirement trace has zero outstanding work. Matched prior unaffected map, player, range, reload, recovery and grant coverage carried forward.",
+    "performance": "Local visible response uses click to first animation frame of busy state. Detail readiness and evidence navigation are separate. Cross-series visits can reacquire an evicted series. They are outside cached seek timing. Same-window coherent cached seek measured via the existing WebKit Pace harness after slower event navigation. Stationary frame sample 120 per run. No new uncached service budget or remote claim."
+  },
+  "attempts": [
+    "Initial browser launch missed the approved D-drive browser cache. Restored the existing path without installing dependencies. Nine database tests failed while the dedicated cluster was stopped. After checked local startup all 34 passed. Dedicated cluster returned to stopped.",
+    "First probe used an overwritten CommonJS monitor export. Fixed before measurements. First Firefox captures used the default dark mode. Final four browser runs verified system light and dark with paired crops.",
+    "Two five-series attempts with floating-point oracle ordering disagreed on the second page. First edit attempt failed before applying. Exact integer cross-products and half-even comparison resolved every ID and score without changing production arithmetic. Zero display-round differences. Retained both failures separately.",
+    "Initial 20-cycle trace grew from 698 to 1838 listeners and 3262 to 14472 DOM nodes. Heap retention paths traced stale close callbacks, aborted requests and an extra return observer. Replaced captured DOM origins with return coordinates, released completed controllers and let detail own restoration. First retest 419 listeners and 1909 nodes throughout. Final retest after checked briefing restoration in CAP-03.",
+    "Build succeeded with dependency module directive and chunk size warnings. Private browser evidence kept outside the repository. No historical five-series failure manifest substitution."
+  ],
+  "commands": [
+    "D:/envs/env/Scripts/python.exe -B -m pytest -q tests/test_spatial_support.py tests/test_replay.py tests/test_production_auth.py tests/test_findings.py --tb=no",
+    "Frontend installed dependencies, npm.cmd test, npm.cmd run build, playwright.cmd test --list. Local benchmark module benchmarks.integration findings33 in Edge with external requests intercepted.",
+    "Frontend node ../docs/echocore/spark/checks/cap.cjs chromium, cap-recovery.cjs chromium and retry.cjs. Baseline uses the verified G8B source before edits.",
+    "Private D-drive TEMP and approved browser cache. Loopback python -B -m docs.echocore.spark.checks.worker cap-ui ENGINE N REPEAT findings. Separate oracle argument for real ranking comparison. One-series Chromium 20 warm, Edge/Firefox/WebKit one warm, Chromium 3/5 cold. Same launcher dashboard webkit Pace 1440.",
+    "python -B -m scripts.validate, scripts.revision.inventory, scripts.echocore_pins.checked_predecessor, scripts.package.sources, asset scan, private finish.py verify and checkpoint.py."
+  ],
+  "review": "AGENTS, MASTER_PLAN, PROGRESS, DECISIONS, KNOWN_ISSUES and BENCHMARKS reviewed together, no changes. Original DOCX and plan preserved. 78 packages, phase counts 5/6/6/5/12/9/6/16/7/6 and dependency order verified, 72 completed. Legacy projection valid. 526 unique inventory rows. 210 allowlisted sources, 27 assets, JS/HTML/CSS pattern checks, no source maps.",
+  "limitations": "Local development only. Genuine Safari, physical phone, lower-power hardware, hosted or live acquisition and original historical failure manifest remain unverified. No real 10/11/25/50 claims. Retain G1 backup and scheduler evidence obligations, judge access and owner review, external rights, export and model holds. No new production authorization.",
+  "next": "STOP. G9 locally ready. Under separate SP-07 authorization and applicable G1 clearance or renewed exception, verify this handoff and transition before work on 828\u2013841. No SP-07 work started.",
+  "rollback": "Use the byte-verified G8B predecessor and matching ledger at D:/Temp/Spark-SP05-2205/G8B.zip. Restore the matching registry, schema 020 readers and role policy. Keep jobs at committed boundaries and recheck access, source expiry and isolation. Never restore private results from this image.",
+  "recovery": "D:/Temp/Spark-SP06-0005/G9.zip, separate inventory and SHA-256 sidecar. G8B explicit source inventory plus 3 test sources and 2 overlays. CRC and fresh private byte restore required.",
+  "privateEvidence": {
+    "baseline.log": "f67da8e4489955226423b2c4797d5497ff0c254677d1d120c6555941e8317c36",
+    "before.log": "f3c9ff8b4eafe1774ce1a298368cf37d8ee911ece567c160d39544a4afc2e98f",
+    "build-final.log": "79b002fc78e6260ddea2a2183442f54abfc81350bb908fcfddc2837c6b13c49a",
+    "build.log": "a3ebb1df20f5c96e23f7d0f6dcac75abc2dc53ec4b462e9f361c86da5fa6172c",
+    "build2.log": "41f964e5ba269f6027fbb046aca0918eaf7f6a3faac98ffe281dc94818cb1a1d",
+    "build3.log": "eeef8efafdcb5ea246b979fa2f0355568fb3b46d88a69daa6fd56796c3942763",
+    "cap-chromium-1798445284146.json": "a5bb00af367838c19206a2462ff8d29870820a5a3f9cee51a006fdda4cf44505",
+    "cap-chromium-1798445648434.json": "add6bbefc7d67257f85f37e1ee1d8a8b434cd0ed38884e42ce29c08623aa843f",
+    "cap-chromium-1798447059922.json": "4ea7e30be83d745f3fe9547caebef03caa0ea94e174d94d3f8a9ecf19765fcac",
+    "cap03.log": "13e761e9b3277383c99a0535e9757d51eb14e19d0f20e9f9a1eb5a0640619f62",
+    "check.log": "eaa01b73d86ada30b8b999667a95c6784672673cdf74d57ee2a7e620ed43e273",
+    "checkpoint.py": "ecf902acd044148597940117b66ab4787869ef7a61cb991062b9c330175ae289",
+    "chromium-1440-detail-1798445745540.png": "91bd2846bf822823e6f2b0f08b3c27636211ea322f44614a3f9a389510606e98",
+    "chromium-1440-detail-1798445745540.txt": "713afde1fdf4a96189c24a98b4cf3fca994b8db8b75258f2dc99f6d7d7702e0c",
+    "chromium-1440-detail-1798446800735.png": "1a5c35ea7f4bf0da160980e6dce334d8d3f31f2775d861edc503bdbbd17e3cde",
+    "chromium-1440-detail-1798446800735.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-1440-detail-1798446902106.png": "1a5c35ea7f4bf0da160980e6dce334d8d3f31f2775d861edc503bdbbd17e3cde",
+    "chromium-1440-detail-1798446902106.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-1440-detail-1798447016414.png": "a9688399cca8c54903cd1d5e74cc1cdcb124b67c1fe8367d210cd6d938b45783",
+    "chromium-1440-detail-1798447016414.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-1440-detail-1798447308534.png": "a9688399cca8c54903cd1d5e74cc1cdcb124b67c1fe8367d210cd6d938b45783",
+    "chromium-1440-detail-1798447308534.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-1440-top-1798445745257.png": "bc0c5ef471dd9d16ca126cdc166e242b7deacf3b9c19f969890bab930ee25da3",
+    "chromium-1440-top-1798445745257.txt": "ce292bd7e6c3d3c7320963811e93b8b8ab8dc0f99fc0eebf9c87e481c4a6de2c",
+    "chromium-1440-top-1798446800418.png": "cba0006e44fe9335d210b8f0c0cb06c740335d53ea16fdf2f09250b1b593abc2",
+    "chromium-1440-top-1798446800418.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-1440-top-1798446901825.png": "cba0006e44fe9335d210b8f0c0cb06c740335d53ea16fdf2f09250b1b593abc2",
+    "chromium-1440-top-1798446901825.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-1440-top-1798447016119.png": "cba0006e44fe9335d210b8f0c0cb06c740335d53ea16fdf2f09250b1b593abc2",
+    "chromium-1440-top-1798447016119.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-1440-top-1798447308266.png": "cba0006e44fe9335d210b8f0c0cb06c740335d53ea16fdf2f09250b1b593abc2",
+    "chromium-1440-top-1798447308266.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-360-detail-1798445746258.png": "2bf1f9410e61eb90bf4a0bbd6e729ce0519f772156ab95d9449e8e30994955bc",
+    "chromium-360-detail-1798445746258.txt": "713afde1fdf4a96189c24a98b4cf3fca994b8db8b75258f2dc99f6d7d7702e0c",
+    "chromium-360-detail-1798446801466.png": "9c1be5995c40737139f50bd7ef727b5773f46cb067da27b0b2a7d9f894146e0a",
+    "chromium-360-detail-1798446801466.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-360-detail-1798446902838.png": "9c1be5995c40737139f50bd7ef727b5773f46cb067da27b0b2a7d9f894146e0a",
+    "chromium-360-detail-1798446902838.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-360-detail-1798447017113.png": "ae509be7231f799cc944fba3616dbe92b29f03e4af8bbc1082235b31caa77529",
+    "chromium-360-detail-1798447017113.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-360-detail-1798447309212.png": "ae509be7231f799cc944fba3616dbe92b29f03e4af8bbc1082235b31caa77529",
+    "chromium-360-detail-1798447309212.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "chromium-360-top-1798445745958.png": "37c6233f018aad15ea357ad847e964f7f1e4d519f6d8b935d3c1bf233e827403",
+    "chromium-360-top-1798445745958.txt": "ce292bd7e6c3d3c7320963811e93b8b8ab8dc0f99fc0eebf9c87e481c4a6de2c",
+    "chromium-360-top-1798446801166.png": "d535c9933d343019fcae2ab03fead4e48c84aed04516fe3143608195efc0adf3",
+    "chromium-360-top-1798446801166.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-360-top-1798446902554.png": "d535c9933d343019fcae2ab03fead4e48c84aed04516fe3143608195efc0adf3",
+    "chromium-360-top-1798446902554.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-360-top-1798447016832.png": "d535c9933d343019fcae2ab03fead4e48c84aed04516fe3143608195efc0adf3",
+    "chromium-360-top-1798447016832.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "chromium-360-top-1798447308962.png": "d535c9933d343019fcae2ab03fead4e48c84aed04516fe3143608195efc0adf3",
+    "chromium-360-top-1798447308962.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "cv_debug.log": "0054414befcfbda5ace2ab38dddf1ab3fa31908dfadd4eceb132ed51473647e9",
+    "cycles-chromium-1798447141958.json": "79035289c9d7f96c54fc17118a8252a0e34ced1c0aa8e22ab0eff9e2492ffc75",
+    "cycles.log": "2c53b76e87e37e2ffbe1eb54b50ac93914e9ddb50be48cef9b4b8f0f607588cc",
+    "cycles2.log": "ea18a892053c79dacf4beafc26571845ccb7bc21193abdc308410a80544900d7",
+    "diagnose.log": "d40070de6f62ee59b418cf756e3e5f37d496ddb0321f9018f442982cd9b6a7bc",
+    "edge-1440-detail-1798447283663.png": "f9e9887d46da0b83632edc56fad52f6b27a76f8fcd0d97cc2e0ed0bdfa006db8",
+    "edge-1440-detail-1798447283663.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "edge-1440-top-1798447283432.png": "e06ced19390fbaf971e89fd590c3a4080db0a980735e0d7a8ffee1eea4114fa8",
+    "edge-1440-top-1798447283432.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "edge-360-detail-1798447284332.png": "6e6fadf3e31c24b86543f0fdcb204f0fc790d72d8e007ebfce8dc64894211ec7",
+    "edge-360-detail-1798447284332.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "edge-360-top-1798447284060.png": "9ee385507b2c3ec6c3c21536b41a55eefa2a7c8f14cfc69c3aed7c1139ba5359",
+    "edge-360-top-1798447284060.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "ff.log": "62c46387da721a069259dc591876b923a565ac7bc2db312c20a0f682d5fa0b5b",
+    "final-cap.log": "faa68296a7a8f0ccb86715faa39f11d1f284bd9c430bde83a961cc628c1ef074",
+    "final-chromium.log": "64131f0e2820130c4d9b09facd0c2a4e5fdd83935d797151f46ec00e06801255",
+    "final-edge.log": "8714d92eedeaf74d9bba2b3f6621a8bb8cef566b399945c16aee52b186c65cb1",
+    "final-firefox.log": "7c9bfaf303ee27c379cce603aa35c81aa6ca48ea39113e48fb5eb7bc86581eb2",
+    "final-wk.log": "a9dafb892808915bdd67d3df6fe7e74fd3f3baeba56005bab6b2dc200ee90ce9",
+    "findings33.log": "61daa3e37be25699246b3e52e1bc63b0a1fdb9908d6068179edf5862d4fd3055",
+    "finish.py": "2cb8420d4753e6e162a7746c808df722b2d48cfa957b25b8f68e61bedd9f2503",
+    "firefox-1440-detail-1798445920300.png": "a0496c9f2f642053b5de2dcf73abb55af92a354e0d35d1d8a4f8723644018cee",
+    "firefox-1440-detail-1798445920300.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "firefox-1440-detail-1798447256979.png": "b3c4bfb312010465c23ae42be55ef6bb838ea58c58fa885c9727f4c3a7f0d24c",
+    "firefox-1440-detail-1798447256979.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "firefox-1440-top-1798445919956.png": "b82e6c187cae8951cf135de696169237e6c16e19f9bdbdc2b4ddab8b026a31b4",
+    "firefox-1440-top-1798445919956.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "firefox-1440-top-1798447256701.png": "1e4e5836a2393b5823107a258aadb2f6bc2f24ab14fb0680e1d3baa8df88c6ed",
+    "firefox-1440-top-1798447256701.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "firefox-360-detail-1798445921070.png": "858d38406b1d5ed6caa8ba2ac23cfc13e578f78e4e6f2aa6abab8cfdea99a0ab",
+    "firefox-360-detail-1798445921070.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "firefox-360-detail-1798447257656.png": "70725c9272e2bb65cdf4e8b800c552b96161df3f2972783aba74a443b27f7a4d",
+    "firefox-360-detail-1798447257656.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "firefox-360-top-1798445920785.png": "8109125485e07f868e2b180aa7d43cf98cf6d5061bd948eb93d1ead468806993",
+    "firefox-360-top-1798445920785.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "firefox-360-top-1798447257407.png": "8109125485e07f868e2b180aa7d43cf98cf6d5061bd948eb93d1ead468806993",
+    "firefox-360-top-1798447257407.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "format.log": "b7d5ce92d59adcd6493456371aaab031d2461b17f85ad2fd8a7246360544184d",
+    "format4.log": "0ca3ab1a05f3f095de58857abcbd0ab925874282db546a89821f8581a3eafb73",
+    "list.log": "6157f7976062664790fa4b534be3dac47c0c421f63836542eadea823428d25a4",
+    "manifest.json": "f61eec4108915c8606c741cea2ea38431005db00c8ba3d76ed03de788c3bbfe4",
+    "measure-3.log": "76de1011c563aa0bc25435fa8dadef61773002c8b32ac3da04ee1edc59dff5ad",
+    "measure-5.log": "08ec52e4b8fb111e4d74f1bc5bf33de9317feda02d5493e7c9e732261efa8652",
+    "oracle3.log": "9f2525ebb700e94774bfbcca30a926107cf0f8051ef9041fed55f5d1a8a67b7c",
+    "oracle5.log": "7c64916e5ab0ca4b4cb415411c06e77d57b934acb4bf2323c57f750f3493a7ef",
+    "oracle5b.log": "f89ba21756d73df09bc6137842bb4467d940b994b60f1df3b2ac60933b694163",
+    "oracle5c.log": "fc7168875976de4d04a59c6ae78487990159fd3fbc4772ab7f6c0debadc0c94f",
+    "Pace-webkit-1440-1798447362810.json": "758728d15d3f60950c01fb21adf630951d621924123ef961bea6045c7471c7e0",
+    "pace.log": "7adcf691aa81a1a16978e7df72f13c2f8f26bb76efc76ad5f9bd9321c2aebc00",
+    "paths.log": "fa9838ed0b733967224f1c6dee5fced52d8fdd2b90b64d6288e0500303eaf5f6",
+    "paths.py": "2eb3b34044ad2a8fb000b2f397b40a676015def859b8093731c06872777e8958",
+    "pg-check.log": "bacf25275c5272469688ac16d058aff7e8eeb09b7997142dc2c6d48a72312a6d",
+    "pg.log": "150ba62a15ee1e0d5c62d9fe092c6aae30b99a33ddf7575ee8b8da015b35c74f",
+    "pytest-2.log": "c7d83c7a0fd11645bcc52043ca410e285c6d13189b74d53b4aef630dafba21a3",
+    "pytest.log": "79a602fb56e819919ca2cb16fdb1bafa036b1eab44595ba640c34109764fafa7",
+    "recovery.log": "2fafb01fee80af4d9d26cbd7a891569f73614b8095043be7a4622d1b9ca7ad6f",
+    "retry-chromium-1798446998949.json": "91031211e2d13b703836567bf1aff78c3396c880570f2a33a20bab6d381f2671",
+    "retry-firefox-1798447004925.json": "fe2c85c7d57b1c4b0ac71bd534229a04b7b43bf829d753a2dbea69e448c04cd7",
+    "retry-webkit-1798447010379.json": "4c5da18b072958c7e613be37a8c23f4039247d3c560c75470c1debb7e3573316",
+    "retry.log": "b00063fe50132266b9ecab2e40cb1bcc58aeedcf346f6a6b51ca96462e5aaab7",
+    "start.json": "2c0d7f14975ba85d58ff3610ba53ff3dbf973cb72581144ba24a8d275e84dfa6",
+    "stopped.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tact.log": "863a1b6a9840b294df6f00f0e39b80955043f977559ac8e3d30e3bb943f06e7e",
+    "target.log": "90117bad8c526344436d631ccc64e04898b1d6de15c227c189654a13525b4eae",
+    "test.log": "8716da6055fa3acbfb720f57c8c9698799997b5b236d650e80a39fdcf96c4ccd",
+    "types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ui-chromium-1-1798445736965.json": "be9a4264bfe36af2a8945d8a3657e1d9fbaf0dd596153029cafa641c370b2d9d",
+    "ui-chromium-1-1798446791948.json": "28523b486fef55dda88e0d067c8effd7f833e2682d9d456ce7c4fb7824fb93dd",
+    "ui-chromium-1-1798446893186.json": "137be471f3bcf965af15743bb75f1a6724f0a843ed41d35361fc0bd85ef7cce7",
+    "ui-chromium-1-1798447005657.json": "21a6c69b42ac31d4f3239115555cf7ce5a4d2da7e3b618a12b258e69b04af24e",
+    "ui-chromium-1-1798447300256.json": "4616898f5dbfe5bdb8da6c2136a134bae9d8f982debe6f9c5d5adebb04a5f1a7",
+    "ui-chromium-3-1798445956493.json": "030440b2601f3fa781478e07958cc7facf7abe1ce4d35e0f25a956b7919a0916",
+    "ui-chromium-3-1798447419236.json": "976cd3d2694401bb9e4808f110e2002a5bea4f13bc399295c4242983ec728981",
+    "ui-chromium-5-1798446521351.json": "5ef70f5a2fd889f2acf623877613b75c9c43137a55e4c98a59b6f77a6f16f58a",
+    "ui-chromium-5-1798446616948.json": "7810c361d8ad250113ce6fa02f13947f66beac990256548cbcd6f30a83d99f21",
+    "ui-chromium-5-1798446682600.json": "d98d5bfbfc1576eb16f44910456997c466336c921c007df6c744b2161cbf5848",
+    "ui-chromium-5-1798447468338.json": "d02448f90459314e1c9cab0d837ebf5dd899ad697bd8a136b8b685fac37f64e7",
+    "ui-edge-1-1798447275360.json": "c4b79d090271d385eecf210077ce994469fae6967ed78a84d9a7638123593616",
+    "ui-firefox-1-1798445908994.json": "85cb071a3df7f71baec637872f15b4dd563b80b25113536707438d82e025492d",
+    "ui-firefox-1-1798447246532.json": "2a0fb80111cb06cee9861e44871c822992b3f7aece1d44647f41dcd296a22f91",
+    "ui-webkit-1-1798446748372.json": "4054f8b834b80484c29a966fe79c4952529682c1a7717715aee553fb0088dffb",
+    "ui-webkit-1-1798447211411.json": "77a27f29e2262baca1520bb0f419de38d1de03e6f61d248ed8adbef0ff855141",
+    "ui.log": "90c027de80f26e3215533cd2b5128b07c873844253fb5a3b471b60ede12d966d",
+    "validate.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+    "webkit-1440-detail-1798446763389.png": "dd6150f2c8163eb0105e3d6754356b224fbdcf2f4f8854ae7804f3042f2338a7",
+    "webkit-1440-detail-1798446763389.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "webkit-1440-detail-1798447224564.png": "dd6150f2c8163eb0105e3d6754356b224fbdcf2f4f8854ae7804f3042f2338a7",
+    "webkit-1440-detail-1798447224564.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "webkit-1440-top-1798446762910.png": "48860fd14f0904d4321b6634ce183a27c1cfd06a2af9f510ee62d1ad5b0c2d8f",
+    "webkit-1440-top-1798446762910.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "webkit-1440-top-1798447223979.png": "48860fd14f0904d4321b6634ce183a27c1cfd06a2af9f510ee62d1ad5b0c2d8f",
+    "webkit-1440-top-1798447223979.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "webkit-360-detail-1798446764493.png": "9d4b3c35e2669ecfb0675f2799efae1496cd0d8857aa25fe57fbf6168e33dafb",
+    "webkit-360-detail-1798446764493.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "webkit-360-detail-1798447225640.png": "9d4b3c35e2669ecfb0675f2799efae1496cd0d8857aa25fe57fbf6168e33dafb",
+    "webkit-360-detail-1798447225640.txt": "6d2cdab157338c40ac1a17458289e4e072e6e9c440113a1de628e29d715e5e9f",
+    "webkit-360-top-1798446764077.png": "72d3b8d4d3fbb9851b74ffe0f37c34c89990ecb9b361988da2321d9e798cee49",
+    "webkit-360-top-1798446764077.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "webkit-360-top-1798447225257.png": "72d3b8d4d3fbb9851b74ffe0f37c34c89990ecb9b361988da2321d9e798cee49",
+    "webkit-360-top-1798447225257.txt": "d24d593dcbc54cb130b548bed35a0cbceb2721b3e9673c64bb52a911c01150c4",
+    "wk.log": "23621b50233ec61dd791c84a7054db1c013491b4a02607db2850d771b27d726e"
+  },
+  "signature": "Ephemeral Ed25519 over sorted compact JSON excluding attestation. Local integrity only.",
+  "stop": "2026-12-28T00:46:29-08:00",
+  "attestation": {
+    "public": "21c57f8e275ea1bd3d5ece9ceb7ba2e88595b1ce75f470547d62eadee4e06993",
+    "signature": "94877f871f14aa1c60b32572aa164684838e9ae4caf53cd7ee06fc23886cb15781d9e111c28de3a72f4236a65e7775dba17af8a6d92ad4cddd4bf8e616dee000"
+  }
+}

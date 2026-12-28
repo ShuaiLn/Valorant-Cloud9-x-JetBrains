@@ -238,6 +238,7 @@ export async function deviceJourney(
     await page.locator(".ec-target.own").click();
     await page.getByLabel("Search teams").fill("VCT Reference");
     await page.getByRole("button", { name: /^LOUD\b/ }).click();
+    await page.locator(".ec-history-row > button").first().click();
   }
   for (const role of preparation?.own ? ["own", "opponent"] : ["opponent"]) {
     const selected = role === "own" ? preparation!.own! : opponent;

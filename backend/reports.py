@@ -12,7 +12,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import ai, cache, dashboard
-from .auth import transaction
+from .auth import owner_write, transaction
 from .config import POLICY
 from .fusion import digest
 from .scopes import Owner, load_scope, sample
@@ -467,7 +467,7 @@ def assemble(body: Assembly, owner: Owner):
     token = digest([manifest, report])
     with transaction() as controls:
         max_versions = ai.Policy(**ai.settings_row(controls)["policy"]).versions
-    with transaction(owner) as db:
+    with owner_write(owner) as db:
         db.execute(
             """INSERT INTO private.ai_reports(owner,scope,kind) VALUES (%s,%s,%s)
                    ON CONFLICT DO NOTHING""",

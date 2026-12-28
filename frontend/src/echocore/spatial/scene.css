@@ -1,0 +1,264 @@
+.sp-scene {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.sp-heading,
+.sp-row,
+.sp-person,
+.sp-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sp-heading span,
+.sp-legend,
+.sp-value,
+.sp-interval {
+  font-size: var(--ec-label);
+  font-variant-numeric: tabular-nums;
+}
+.sp-heading span {
+  color: var(--ec-secondary);
+}
+.sp-plot {
+  width: min(100%, var(--stage, 58dvh));
+  margin: auto;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, #64789224 1px, transparent 1px),
+    linear-gradient(#64789224 1px, transparent 1px), #101b2a;
+  background-size: 10% 10%;
+}
+.sp-plot > canvas,
+.sp-plot > div {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.sp-plot:focus-within {
+  outline: 3px solid var(--ec-focus);
+  outline-offset: 2px;
+}
+.sp-plot i {
+  pointer-events: none;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #132335;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.ec .sp-scene:fullscreen {
+  overflow: auto;
+  display: block;
+  padding: 12px;
+  background: var(--ec-page);
+}
+.ec .sp-scene:fullscreen .sp-plot {
+  width: min(100%, 68dvh);
+}
+.sp-glass {
+  justify-content: center;
+}
+.sp-legend,
+.sp-value,
+.sp-shortcuts,
+.sp-grid,
+.sp-team {
+  display: grid;
+  gap: 6px;
+}
+.sp-value {
+  border-inline-start: 3px solid var(--ec-selected);
+  padding-inline: 12px;
+  grid-template-columns: 1fr auto;
+}
+.sp-value span {
+  grid-row: 2;
+}
+.sp-ramp {
+  height: 7px;
+  background: linear-gradient(90deg, #ff302a45, #ff872aaa, #ffe42a);
+}
+.ec .sp-person {
+  justify-content: flex-start;
+  line-height: 1.5;
+}
+.sp-person svg {
+  flex: 0 0 36px;
+}
+.sp-person small {
+  display: block;
+}
+.ec .sp-person[aria-pressed="true"],
+.ec .sp-team button[aria-pressed="true"],
+.ec .sp-shortcuts button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--ec-selected);
+  background: var(--ec-raised);
+}
+.sp-row select {
+  flex: 1;
+  width: 0;
+}
+.sp-row label {
+  white-space: nowrap;
+}
+.sp-interval {
+  padding-block: 12px;
+}
+.sp-track {
+  position: relative;
+  height: 9px;
+  background: var(--ec-rule);
+  margin: 32px 36px;
+  color: var(--ec-selected);
+}
+.sp-track svg,
+.sp-track span {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.sp-track span {
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.ec .ec-replay .sp-track button[role="slider"] {
+  position: absolute;
+  top: 50%;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border: 1px solid currentColor;
+  background: var(--ec-raised);
+  color: var(--ec-ink);
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+}
+.ec .ec-replay .sp-track button:first-of-type {
+  transform: translate(-95%, -95%);
+}
+.ec .ec-replay .sp-track button:nth-of-type(2) {
+  transform: translate(-5%, -5%);
+}
+.sp-track button:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--ec-focus);
+}
+.sp-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  align-items: start;
+  gap: 10px;
+  padding-block: 8px;
+}
+.ec .sp-grid label,
+.ec .sp-shortcuts label {
+  display: grid;
+  gap: 4px;
+}
+.ec .sp-shortcuts label:has(input[type="checkbox"]),
+.ec .sp-grid label:has(input[type="checkbox"]) {
+  display: flex;
+}
+.ec .sp-grid button,
+.sp-shortcuts button,
+.sp-metric button {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sp-metric {
+  position: relative;
+}
+.sp-metric [role="listbox"] {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 5;
+  background: var(--ec-raised);
+  max-height: min(42dvh, 320px);
+  overflow: auto;
+  border: 1px solid var(--ec-rule);
+  box-shadow: 0 10px 32px #07111b30;
+}
+.sp-metric [aria-selected="true"]::before {
+  content: "✓ ";
+}
+.ec .sp-metric [role="option"]:focus-visible {
+  outline-offset: -3px;
+}
+.ec .ec-replay :is(.ec-field, .ec-movement) .ec-inspector {
+  height: auto;
+  max-height: calc(var(--stage) + 210px);
+  overflow: auto;
+}
+.ec .ec-replay :is(.ec-field, .ec-movement) .ec-inspector-controls {
+  position: relative;
+  z-index: 3;
+  overflow: visible;
+}
+@container (max-width:850px) {
+  .ec .ec-replay :is(.ec-field, .ec-movement) .ec-inspector {
+    max-height: none;
+  }
+  .ec .ec-replay .ec-field .ec-columns,
+  .ec .ec-replay .ec-columns.ec-movement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ec .ec-replay .sp-glass.ec-line {
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  padding: 3px 8px;
+}
+.sp-scene .sp-plot > canvas {
+  image-rendering: pixelated;
+}
+.sp-legend {
+  line-height: 1.4;
+}
+.ec .ec-replay .sp-legend,
+.ec .ec-replay .sp-scene > small {
+  max-width: 62ch;
+  margin-inline: auto;
+  width: 100%;
+}
+.ec .sp-interval .sp-track svg {
+  left: 0;
+  top: 0;
+}
+.ec .sp-glass button {
+  min-width: 36px;
+}
+.ec .ec-replay .sp-metric button {
+  font-weight: 600;
+}
+.ec .sp-grid label:has(input[type="checkbox"]) {
+  grid-column: 1/-1;
+}
+.ec .sp-row select {
+  max-width: 100%;
+}
+.ec .sp-grid label:has(input[type="range"]) {
+  grid-column: 1/-1;
+}
+.ec .sp-grid .ec-picker-field {
+  align-self: start;
+}
+.ec .sp-value button {
+  white-space: normal;
+}

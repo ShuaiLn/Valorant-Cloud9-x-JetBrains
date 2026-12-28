@@ -96,12 +96,13 @@ export function bindOutcomes(rows: Input[]) {
   const ends = new Map<string, number>();
   for (const r of rows) {
     const last = Date.parse(r.contribution?.history?.end ?? "");
-    ends.set(r.sid, Math.max(ends.get(r.sid) ?? 0, last));
+    ends.set(r.sid, Math.max(ends.get(r.sid) ?? -Infinity, last));
   }
   for (const r of rows) {
     const end = ends.get(r.sid);
-    if (r.contribution && end && Number.isFinite(end))
-      r.contribution.seriesEnd = end;
+    if (!r.contribution) continue;
+    if (end != null && Number.isFinite(end)) r.contribution.seriesEnd = end;
+    else delete r.contribution.seriesEnd;
   }
 }
 export function efficiency(
@@ -179,7 +180,7 @@ export function retrieval(rows: Input[]) {
         const r = c.r,
           end = r.contribution?.seriesEnd;
         if (
-          !end ||
+          end == null ||
           r.sid === query.sid ||
           r.map.toLowerCase() !== query.map.toLowerCase() ||
           !r.clean ||

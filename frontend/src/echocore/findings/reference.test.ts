@@ -184,6 +184,60 @@ test("automatic briefing requires final scored prefix", () => {
     expect(automatic({ ...page, final: false })).toEqual([]);
   }
 });
+test("signed source ticks preserve cast identity and offsets across the epoch", async () => {
+  const row = input("signed", 1, []);
+  row.people = [
+    {
+      id: "p",
+      name: "Blue",
+      teamId: "team",
+      agent: "Agent",
+      opIndex: null,
+      opening: null,
+    } as Input["people"][number],
+  ];
+  row.actions = [];
+  row.responses = [];
+  row.casts = [1, 2].map(
+    (index) =>
+      ({
+        index,
+        player: "p",
+        ability: "Smoke",
+        phase: "Unknown",
+      }) as Input["casts"][number],
+  );
+  const events = ["-1000000001", "-1", "999999999"].map((tickNs, index) => ({
+    type: index ? "player-used-ability" : "round-ended-freezetime",
+    eventId: "event" + index,
+    ordinal: index + 10,
+    action: { actor: "p" },
+    tickNs,
+  }));
+  const contribution = collect(row, events, [], []);
+  expect(contribution.start).toBe("-1000000001");
+  expect(contribution.marks?.map((mark) => mark.offset)).toEqual([0, 1, 2]);
+  expect(contribution.facts).toContainEqual(
+    expect.objectContaining({ eventId: "event1", tick: "-1", ordinal: 11 }),
+  );
+  row.contribution = contribution;
+  const items = rank(await merge([row]), "utility");
+  expect(items.flatMap((item) => item.examples)).toContainEqual(
+    expect.objectContaining({ eventId: "event1", tick: "-1", ordinal: 11 }),
+  );
+  for (const tickNs of ["--1", "-", "+1", "1.5", "1e3"]) {
+    const invalid = events.slice(0, 2);
+    invalid[1] = { ...invalid[1], tickNs };
+    const bad = collect(
+      { ...row, casts: row.casts.slice(0, 1) },
+      invalid,
+      [],
+      [],
+    );
+    expect(bad.facts.some((fact) => fact.eventId === "event1")).toBe(false);
+    expect(bad.marks?.find((mark) => mark.index === 1)?.offset).toBeUndefined();
+  }
+});
 test("one authorized cast without windows stays unscored and identifiable", async () => {
   const row = input("one", 3, []);
   row.people = [

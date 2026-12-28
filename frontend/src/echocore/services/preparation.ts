@@ -78,6 +78,7 @@ function serverRead<T>(path: string, signal: AbortSignal) {
 }
 
 export type PreparedSeries = {
+  swap?: string;
   compact?: boolean;
   retained: string[];
   index: {
@@ -101,7 +102,7 @@ export type Ready = {
   local?: Query;
   roles: Readonly<Record<string, "own" | "opponent">>;
   frame?: InitialFrame;
-  target?: { team: string; sid: string; mapId: string; round: number };
+  target?: { team: string; sid: string; mapId?: string; round?: number };
 };
 
 // Transfer the first validated responses to their mounted consumers once.
@@ -132,23 +133,35 @@ export async function stageServer(
   includeReplay: boolean,
   requested?: { team: string; sid: string; mapId?: string },
   stage?: (value: PreparationStage) => void,
+  preferred?: { team: string; sid: string; mapId?: string },
 ) {
   const reads = new Map<string, unknown>();
   let target: Ready["target"];
+  const intent = requested ?? preferred;
+  let summary: Ready["target"];
   if (includeReplay) {
     outer: for (const team of scope.request.teams) {
       for (const [module, group] of Object.entries(scope.teams[team].modules)) {
         for (const entry of group.selected) {
           if (
-            requested &&
-            (requested.team !== team || requested.sid !== entry.id)
+            intent &&
+            (intent.team !== team ||
+              intent.sid !== entry.id ||
+              (intent.mapId &&
+                !entry.maps?.some((map) => map.id === intent.mapId)))
           )
             continue;
           if (
             entry.source !== "GRID Starter" ||
             entry.coverage.features.positions !== "Available"
-          )
+          ) {
+            if (preferred)
+              summary = {
+                ...preferred,
+                mapId: preferred.mapId ?? entry.maps?.[0]?.id,
+              };
             continue;
+          }
           const path =
             "/analysis/" +
             scope.id +
@@ -160,17 +173,40 @@ export async function stageServer(
           const quality = await serverRead<{
             scopeId: string;
             matchId: string;
-            maps: { mapId: string; rounds: number[] }[];
+            sourceVersions: string[];
+            team: string;
+            module: string;
+            date: string;
+            maps: {
+              mapId: string;
+              name: string;
+              rounds: number[];
+              patch?: string;
+            }[];
           }>(path, signal);
-          if (quality.scopeId !== scope.id || quality.matchId !== entry.id)
+          if (
+            quality.scopeId !== scope.id ||
+            quality.matchId !== entry.id ||
+            quality.team !== team ||
+            quality.module !== module ||
+            quality.date !== entry.date ||
+            quality.sourceVersions[0] !== entry.source ||
+            quality.sourceVersions[1] !== entry.version
+          )
             throw Error("Scope changed");
           const game = quality.maps.find(
             (m) =>
               m.rounds.length &&
-              (!requested?.mapId || requested.mapId === m.mapId) &&
+              (!intent?.mapId || intent.mapId === m.mapId) &&
               (!entry.maps?.length || entry.maps.some((v) => v.id === m.mapId)),
           );
           if (!game) continue;
+          const expected = entry.maps?.find((m) => m.id === game.mapId);
+          if (
+            (expected?.patch && expected.patch !== game.patch) ||
+            (expected?.name && expected.name !== game.name)
+          )
+            throw Error("Scope changed");
           const round = Math.min(...game.rounds);
           const query = new URLSearchParams({
             scopeId: scope.id,
@@ -197,6 +233,19 @@ export async function stageServer(
             },
           );
           if (!page.events.length) continue;
+          const participants = expected?.participantIds ?? entry.participants;
+          if (
+            page.sourceVersions[0] !== entry.source ||
+            page.sourceVersions[1] !== entry.version ||
+            (participants?.length &&
+              (page.participants.some(
+                (p) => !p.teamId || !participants.includes(p.teamId),
+              ) ||
+                participants.some(
+                  (id) => !page.participants.some((p) => p.teamId === id),
+                )))
+          )
+            throw Error("Scope changed");
           await prepareAxis(page, windowPath.slice(0, -8), serverRead, signal);
           target = { team, sid: entry.id, mapId: game.mapId, round };
           reads.set(path, quality);
@@ -206,6 +255,7 @@ export async function stageServer(
       }
     }
   }
+  if (intent && !target && !summary) throw Error("Requested map unavailable");
   // An independent summary is not a prerequisite for a validated device replay.
   if (!requested && includeReplay && !target) {
     stage?.("server.overview");
@@ -227,10 +277,9 @@ export async function stageServer(
     reads.set(overview, result);
   }
   signal.throwIfAborted();
-  if (requested && !target) throw Error("Requested map unavailable");
   handoffs.set(scope, { until: performance.now() + 5000, reads });
   setTimeout(() => reads.clear(), 5000);
-  return target;
+  return target ?? summary;
 }
 
 export function teamRoles(own: string, opponent: string): Ready["roles"] {
@@ -279,13 +328,14 @@ export async function stageDevice(
     "resolve" | "record" | "stage"
   >,
   needsEvents: (member: Assignment) => boolean = (a) => a.module !== "Results",
+  requested?: { sid?: string; mapId?: string; round?: number; patch?: string },
 ) {
   let selected = samples();
   const resolved = new Map<string, PreparedSeries>();
   let probes = 0;
   while (selected.some((a) => a.pending)) {
     const sid = selected.find((a) => a.pending)!.sid;
-    if (reports.has(sid) || ++probes > 10) throw Error("Coverage incomplete");
+    if (reports.has(sid) || ++probes > 50) throw Error("Coverage incomplete");
     run.stage("device.scope");
     await reader.call("scope", selected, signal);
     run.stage("device.open");
@@ -324,9 +374,18 @@ export async function stageDevice(
       .filter((a) => a.sid === sid)
       .map((a) => maps.find((m) => m.mapId === a.mapId))
       .find((m) => m?.rounds.length && m.participants.length === 10);
-  const first = ids.find(
-    (sid) => !reports.has(sid) || playable(sid, reports.get(sid)!),
-  );
+  if (
+    requested?.sid &&
+    !selected.some(
+      (m) =>
+        m.sid === requested.sid &&
+        (!requested.mapId || m.mapId === requested.mapId),
+    )
+  )
+    throw Error("Selection changed");
+  const first =
+    requested?.sid ??
+    ids.find((sid) => !reports.has(sid) || playable(sid, reports.get(sid)!));
   for (const id of ids) {
     if (compact.has(id) && id !== first && !reports.has(id)) {
       const row = await reader.call<PreparedSeries>(
@@ -341,13 +400,13 @@ export async function stageDevice(
     }
     if (!compact.has(id) || id !== first) run.record("device/" + id);
   }
-  for (const sid of ids) {
+  for (const sid of requested?.sid ? [requested.sid] : ids) {
     if (reports.has(sid) && !playable(sid, reports.get(sid)!)) continue;
     const opened =
       resolved.get(sid) ??
       (await reader.call<PreparedSeries>(
         "open",
-        { sid, compact: false },
+        { sid, compact: false, defer: true },
         signal,
       ));
     resolved.clear();
@@ -356,13 +415,28 @@ export async function stageDevice(
       throw Error("Series unavailable");
     reports.set(sid, opened.index.maps);
     run.record("device/" + sid);
-    const game = playable(sid, opened.index.maps);
+    const game = requested?.mapId
+      ? opened.index.maps.find((m) => m.mapId === requested.mapId)
+      : playable(sid, opened.index.maps);
+    if (
+      requested?.sid &&
+      (!game ||
+        (requested.patch !== undefined && game.patch !== requested.patch))
+    )
+      throw Error("Selection changed");
     if (!game) continue;
     run.stage("device.replay");
-    const frame = await stageWindow(reader, opened, game, signal);
+    const frame = await stageWindow(
+      reader,
+      opened,
+      game,
+      signal,
+      requested?.round,
+    );
     run.record("projection");
     return frame;
   }
+  if (requested?.sid) throw Error("Series unavailable");
   run.record("projection");
   return undefined;
 }
@@ -372,6 +446,7 @@ export async function stageWindow(
   opened: PreparedSeries,
   game: Game,
   signal: AbortSignal,
+  requestedRound?: number,
 ) {
   if (
     opened.compact ||
@@ -379,23 +454,39 @@ export async function stageWindow(
     !opened.index.maps.includes(game)
   )
     throw Error("Full replay required");
-  const round = Math.min(...game.rounds);
+  const round = requestedRound ?? Math.min(...game.rounds);
+  if (!game.rounds.includes(round)) throw Error("Selection changed");
   const path = initialPath(opened.index.sid, game.mapId, round);
-  const page = validatePage(await reader.call<Page>("view", path, signal), 0, {
-    scopeId: "device",
-    matchId: opened.index.sid,
-    mapId: game.mapId,
-    roundId: round,
-  });
-  signal.throwIfAborted();
-  if (!page.events.length || !page.mask) throw Error("Window missing");
-  await prepareAxis(
-    page,
-    path.slice(0, -8),
-    (key, abort) => reader.call("view", key, abort),
-    signal,
-  );
-  return { opened, page, path };
+  const swap = opened.swap;
+  const packet = (path: string) => (swap ? { path, swap } : path);
+  try {
+    const page = validatePage(
+      await reader.call<Page>("view", packet(path), signal),
+      0,
+      {
+        scopeId: "device",
+        matchId: opened.index.sid,
+        mapId: game.mapId,
+        roundId: round,
+      },
+    );
+    signal.throwIfAborted();
+    if (!page.events.length || !page.mask) throw Error("Window missing");
+    await prepareAxis(
+      page,
+      path.slice(0, -8),
+      (key, abort) => reader.call("view", packet(key), abort),
+      signal,
+    );
+    signal.throwIfAborted();
+    if (swap)
+      await reader.call("swap", { id: swap, sid: opened.index.sid }, signal);
+    return { opened, page, path };
+  } catch (error) {
+    if (swap)
+      void reader.call("swap", { id: swap, drop: true }).catch(() => {});
+    throw error;
+  }
 }
 
 /** Own one pending generation and one authorized presentation per workspace. */
@@ -452,7 +543,10 @@ export class Preparation<T> {
       );
     };
     return {
-      stage,
+      stage: (value: PreparationStage) => {
+        check();
+        stage(value);
+      },
       cancel: () => {
         if (this.pending === run) this.cancel();
       },

@@ -57,12 +57,10 @@
 .ec-line,
 .ec-round,
 .ec-map-tools,
-.ec-controls,
 .ec-kills,
 .ec-list,
 .ec-person,
-.ec-change,
-.ec-range {
+.ec-change {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -72,19 +70,10 @@
 .ec-map-tools {
   justify-content: space-between;
 }
-.ec-round,
-.ec-controls {
+.ec-round {
   gap: 0;
 }
-.ec .ec-replay .ec-controls .ec-play {
-  background: var(--ec-red);
-  color: var(--ec-on-red);
-  border-radius: 50%;
-  margin-right: 8px;
-  width: 42px;
-  height: 42px;
-}
-.ec .ec-replay :is(.ec-round, .ec-controls) select {
+.ec .ec-replay .ec-round select {
   width: auto;
 }
 .ec-pin {
@@ -177,12 +166,6 @@
   margin: 8px 0;
   font-size: var(--ec-label);
   grid-row: 3;
-  padding-right: 110px;
-}
-.ec-plane .spatial-board > details {
-  position: absolute;
-  right: 8px;
-  bottom: 0;
 }
 .ec-plane .ec-map-tools {
   grid-row: 1;
@@ -285,56 +268,15 @@
   margin: 0 24px;
   position: relative;
 }
-.ec-axis {
-  position: relative;
-  height: 44px;
-  display: flex;
-  align-items: center;
-}
-.ec-segment {
-  position: absolute;
-  height: 4px;
-  transition: height var(--ec-press);
-  border-right: 1px solid var(--ec-page);
-}
-.ec-segment.active {
-  height: 9px;
-}
-.ec-phase {
-  position: absolute;
-  bottom: 10px;
-  white-space: nowrap;
-  font-size: 12px;
-  background: var(--ec-page);
-}
-.ec-axis i {
-  position: absolute;
-  background: var(--ec-red);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-.ec .ec-axis input[type="range"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  margin: 0;
-  width: 100%;
-  height: 44px;
-  touch-action: none;
-  cursor: ew-resize;
-}
-.ec-axis:has(:focus-visible) {
-  outline: 2px solid var(--ec-focus);
-}
 .ec-marks {
-  height: 66px;
+  margin-top: 18px;
+  border-top: 1px solid var(--ec-rule);
+  height: 72px;
   position: relative;
 }
 .ec .ec-marks button {
   position: absolute;
-  top: 0;
+  top: 9px;
   width: 44px;
   min-height: 44px;
   transform: translateX(-50%);
@@ -345,13 +287,15 @@
   content: "";
   bottom: 100%;
   left: 50%;
-  height: 28px;
+  height: 9px;
   width: 1px;
   background: var(--ec-secondary);
   pointer-events: none;
 }
-.ec .ec-marks button small {
-  font-size: 10px;
+.ec .ec-replay .ec-marks button small {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: 11px;
   display: block;
 }
 .ec-marks b {
@@ -385,8 +329,7 @@
   padding: 6px 0;
 }
 .ec-person > *:not(svg),
-.ec-change > div,
-.ec-range label {
+.ec-change > div {
   flex: 1 1 84px;
 }
 .ec-change {
@@ -398,9 +341,7 @@
 .ec-change small {
   display: block;
 }
-.ec-range label {
-  display: grid;
-}
+
 @container (max-width:1030px) {
   .ec-columns {
     grid-template-columns: minmax(0, 1fr) 315px;
@@ -483,13 +424,6 @@
   border: 0;
   padding: 0;
 }
-.ec .ec-replay .ec-controls .ec-play svg {
-  color: var(--ec-on-red);
-  fill: currentColor;
-}
-.ec .ec-replay .ec-controls .ec-play:hover svg {
-  color: var(--ec-ink);
-}
 .ec .ec-replay .ec-timeline {
   border-block: 1px solid var(--ec-rule);
 }
@@ -498,14 +432,6 @@
 }
 .ec .ec-replay .ec-map-tools :is(button, summary) {
   padding: 4px;
-}
-.ec .ec-replay .ec-map-tools details {
-  border: 0;
-  padding: 0;
-}
-.ec .ec-replay .ec-map-tools details[open] {
-  background: var(--ec-raised);
-  padding: 12px;
 }
 .ec .ec-replay .ec-plane .spatial-board > small {
   font-size: 11px;
@@ -518,13 +444,6 @@
 }
 .ec .ec-replay .ec-plane svg[viewBox="0 0 600 600"] {
   color: var(--ec-secondary);
-}
-.ec .ec-replay .ec-phase {
-  max-width: 160px;
-}
-.ec .ec-replay .ec-axis {
-  isolation: isolate;
-  z-index: 2;
 }
 @media (max-height: 800px) and (min-width: 1000px) {
   .ec-replay {
@@ -543,24 +462,6 @@
   align-items: start;
   gap: 12px;
 }
-.ec .videos .frame,
-.ec .ec-video .frame {
-  aspect-ratio: 16/9;
-  min-width: 0;
-  width: 100%;
-}
-.ec .ec-video .frame iframe {
-  height: 100%;
-  width: 100%;
-  border: 0;
-}
-.ec .ec-video > p {
-  grid-row: 2;
-}
-.ec .ec-video details {
-  grid-column: 2;
-  grid-row: 1;
-}
 .ec .ec-highlights {
   background: transparent;
   border: 0;
@@ -569,27 +470,6 @@
   color: var(--ec-selected);
   border-color: currentColor;
 }
-@media (min-width: 1281px) {
-  .ec .videos:has(.ec-player) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    gap: 16px;
-  }
-  .ec .videos > * {
-    grid-column: 1/-1;
-  }
-  .ec .videos .ec-player {
-    grid-column: 1;
-    grid-row: 7;
-  }
-  .ec .videos .ec-footage-list {
-    grid-column: 2;
-    grid-row: 7;
-    max-height: 60vh;
-    overflow: auto;
-  }
-}
-
 .ec-map-branch,
 .ec-leader {
   display: none;
@@ -650,9 +530,6 @@
 .ec .ec-replay .ec-rail button:hover {
   outline: 2px solid var(--ec-selected);
 }
-.ec .ec-replay .ec-axis:has(input:focus-visible) {
-  outline-offset: -5px;
-}
 .ec .ec-replay .ec-lanes .ec-line {
   margin-block: 6px;
 }
@@ -696,7 +573,6 @@
   line-height: 1.25;
   min-height: 40px;
 }
-.ec .ec-replay .ec-controls,
 .ec .ec-replay .ec-kills,
 .ec .ec-replay .ec-list {
   display: flex;
@@ -737,9 +613,6 @@
     border: 1px solid var(--ec-rule);
     padding: 12px;
     border-radius: var(--ec-radius);
-  }
-  .ec .ec-replay .ec-controls {
-    justify-content: center;
   }
   .ec .ec-replay .ec-line {
     flex-wrap: wrap;
@@ -801,12 +674,11 @@
 .ec .ec-replay .ec-map-tools button {
   min-width: 40px;
 }
-.ec .ec-replay .ec-controls,
 .ec .ec-replay .ec-round {
   padding: 3px;
   align-items: center;
 }
-.ec .ec-replay :is(.ec-round, .ec-controls) .ec-choice {
+.ec .ec-replay .ec-round .ec-choice {
   box-shadow: none;
   border: 0;
   background: transparent;
@@ -856,4 +728,63 @@
   display: grid;
   gap: 6px;
   max-width: 100%;
+}
+
+.ec .ec-replay .ec-timeline header.ec-line {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.ec .ec-replay .ec-timeline output {
+  margin-inline-start: auto;
+  font-size: var(--ec-label);
+  white-space: nowrap;
+}
+.ec .ec-replay .ec-timeline button.ec-youtube {
+  color: var(--ec-selected);
+  border-color: var(--ec-rule);
+}
+.ec .ec-plane .spatial-board:not(:fullscreen) {
+  height: auto;
+  grid-template-rows: auto clamp(248px, calc(var(--stage) - 116px), 640px) auto;
+}
+.ec .ec-plane .spatial-board > .ec-map-note {
+  grid-row: auto;
+  font-size: var(--ec-label);
+}
+.ec .ec-observation-tools {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--ec-label);
+}
+.ec .ec-observation-tools label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  gap: 6px;
+}
+.ec .ec-observation-tools .ec-choice {
+  width: auto;
+}
+.ec .ec-observation-tools a {
+  margin-inline-start: auto;
+}
+.ec .ec-plane .spatial-board:fullscreen {
+  overflow: auto;
+}
+
+.ec .ec-replay [data-pin="true"] .ec-plane .spatial-board:not(:fullscreen) {
+  height: var(--stage);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.ec
+  .ec-plane
+  .spatial-board
+  > :is(svg, p, .board-legend, .ec-observation-tools) {
+  grid-column: 1;
+}
+.ec .ec-plane .spatial-board > .ec-map-note {
+  margin: 0;
 }

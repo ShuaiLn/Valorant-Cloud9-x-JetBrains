@@ -6,7 +6,6 @@ import { Device } from "../workspace/DeviceEvidence";
 import { entries, type Selection } from "../selection/state";
 import type { useUpdates } from "../services/updates";
 import type { Route } from "../navigation/routes";
-import type { Video } from "../replay/publisher";
 
 const VideoRoom = lazy(() =>
   import("../replay/Footage").then((m) => ({ default: m.VideoRoom })),
@@ -36,15 +35,11 @@ export default function Views({
   local,
   selection,
   feed,
-  bookmarks,
-  onSave,
 }: {
   route: Route;
   local: boolean;
   selection: Selection;
   feed: ReturnType<typeof useUpdates>;
-  bookmarks: Record<string, Video[]>;
-  onSave: (sid: string, items: Video[]) => void;
 }) {
   const { scope, device: d } = selection,
     topic = topics.get(route);
@@ -56,15 +51,7 @@ export default function Views({
     return <DataCenter selection={selection} jobs={feed.jobs} />;
   if (route === "analysis")
     return d.query ? <Device d={d} route={route} /> : null;
-  if (route === "vod")
-    return (
-      <VideoRoom
-        key={scope?.id}
-        scope={scope}
-        bookmarks={bookmarks}
-        onSave={onSave}
-      />
-    );
+  if (route === "vod") return <VideoRoom key={scope?.id} />;
   if (
     route === "lab" &&
     d.reference &&
@@ -110,6 +97,35 @@ export default function Views({
   ].includes(route);
   function scene() {
     if (!mapIntent) return null;
+    if (
+      deviceActive &&
+      d.target.analysisOnly &&
+      d.target.sid &&
+      d.target.mapId
+    ) {
+      const { sid, mapId, team } = d.target;
+      return (
+        <section aria-label="Replay availability">
+          <p>
+            Showing saved observations for this map. Open the full series for
+            Replay.
+          </p>
+          <button
+            disabled={!!d.busy || !team}
+            onClick={() =>
+              void selection.openGame({
+                team: "device:" + team,
+                sid,
+                mapId,
+                replay: true,
+              })
+            }
+          >
+            Load selected Replay
+          </button>
+        </section>
+      );
+    }
     if (deviceActive) return <Device d={d} route="match/match-replay" />;
     if (scope) {
       const selected = selection.activeMatch;
@@ -123,7 +139,14 @@ export default function Views({
         scope.request.teams[0];
       const modules = scope.teams[team]?.modules;
       const module = Object.keys(modules ?? {}).find((key) =>
-        modules[key].selected.some((m) => !selected || m.id === selected.sid),
+        modules[key].selected.some(
+          (m) =>
+            !selected ||
+            (m.id === selected.sid &&
+              (!selected.mapId ||
+                !m.maps?.length ||
+                m.maps.some((game) => game.id === selected.mapId))),
+        ),
       );
       const entry =
         module &&
@@ -182,8 +205,16 @@ export default function Views({
   const summaryOnly =
     scope &&
     !deviceActive &&
-    !(local && sample.some((m) => m.source === "GRID Starter"));
-  const reference = !!d.query && !!selection.activeMatch && !!scope;
+    !(
+      local &&
+      sample.some(
+        (m) =>
+          m.source === "GRID Starter" &&
+          (!selection.activeMatch || selection.activeMatch.sid === m.id),
+      )
+    );
+  const reference =
+    !!summaryOnly || (!!d.query && !!selection.activeMatch && !!scope);
   return (
     <div className="ec-analysis">
       {scene()}
@@ -254,19 +285,23 @@ export default function Views({
         <section>
           <h3>Spatial coverage</h3>
           <p>
-            Raw XY uses source units. Verified Overlay requires independent
-            historical registration. Approximate overlays can differ from the
-            recorded layout, including after local terrain changes. Reference
-            art hides unsupported positions and density. Raw coordinates appear
-            only when no approved image can be rendered. Image relief is
-            decorative. Floor, wall, visibility and landing information remain
-            unknown without separate evidence.
+            Replay uses the first eligible map projection. Verified Overlay
+            requires independent historical registration. Approximate placement
+            can differ from the recorded layout. Lotus 11.00 reuses the reviewed
+            12.05 transition on catalog 13.11.00.6022148. Estimated placement
+            has lower confidence, including on Corrode 12.02 and 12.04 after
+            route changes. Neither establishes historical alignment. Raw XY
+            preserves positions in source units when artwork cannot place them
+            safely. Relief is decorative. Floor, wall, visibility and landing
+            information remain unknown without separate evidence.
           </p>
           <p>
             Gaps and life boundaries interrupt movement. Transitions connect
             observations in time only. Estimated exposure is bounded by life and
-            sampling windows. Smoothing can cross gaps and unverified
-            boundaries. Empty space cannot establish inactivity. Round rates
+            sampling windows. A reliable wall mask confines heat to reachable
+            areas. When walls are unverified, heat can spread through them.
+            Raw XY shows direct positions. Shading adds no observations.
+            Empty space cannot establish inactivity. Round rates
             require complete comparable coverage.
           </p>
         </section>

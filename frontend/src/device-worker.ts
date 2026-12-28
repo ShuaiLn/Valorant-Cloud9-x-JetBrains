@@ -1,5 +1,10 @@
 import { bindOutcomes } from "./echocore/simulation/history";
-import { boundedReply, prefixLength } from "./echocore/services/envelope";
+import { pack, unpack, cost } from "./echocore/findings/capacity";
+import {
+  boundedRequest,
+  boundedReply,
+  prefixLength,
+} from "./echocore/services/envelope";
 import { annotate } from "./echocore/findings/observations";
 import type { Input } from "./echocore/findings/merge";
 import { runtime } from "./echocore/findings/runtime";
@@ -33,7 +38,14 @@ import {
   type RecordRow,
   type Round,
 } from "./device-index";
-import { GridSource, SourceFailure, rev, type FileRef } from "./device-source";
+import {
+  GridSource,
+  SourceFailure,
+  rev,
+  reserve,
+  type Spending,
+  type FileRef,
+} from "./device-source";
 const algorithm = "device-1";
 const cap = 96 * 1024 * 1024;
 const bytes = new TextEncoder();
@@ -41,7 +53,9 @@ const now = () => Math.floor(Date.now() / 1000);
 let executing: Stamp | undefined, requestId: number | undefined;
 const post = (data: object) =>
   self.postMessage(
-    executing ? { id: requestId, stamp: executing, ...data } : data,
+    boundedReply(
+      executing ? { id: requestId, stamp: executing, ...data } : data,
+    ),
   );
 type Grant = {
   enabled: boolean;
@@ -49,6 +63,8 @@ type Grant = {
   audience: string;
   until: number;
   cacheUntil: number;
+  cutoff: number;
+  existingBudget?: boolean;
   material: string;
   namespace: string;
 };
@@ -83,7 +99,7 @@ let files = new Map<string, FileRef>(),
   games: RecordRow[] = [],
   active: Summary | undefined;
 let current: Round | undefined;
-const source = new GridSource(ensure);
+const source = new GridSource(ensure, hold);
 function ensure() {
   if (
     cancelled ||
@@ -127,7 +143,10 @@ async function connect(g: Grant, deleting = false) {
     open.onupgradeneeded = () =>
       open.result.createObjectStore("vault", { keyPath: "key" });
     db = await request(open);
-    db.onversionchange = () => db.close();
+    db.onversionchange = () => {
+      cancelled = true;
+      db.close();
+    };
   }
   if (!deleting && g.material)
     vaultKey = await crypto.subtle.importKey(
@@ -137,6 +156,17 @@ async function connect(g: Grant, deleting = false) {
       false,
       ["encrypt", "decrypt"],
     );
+  if (!deleting) {
+    await locked(async () => {
+      if (!(await request(store().getKey(ledger)))) {
+        if (g.existingBudget) throw Error("quota");
+        await writeBudget({ attempts: 0, received: 0 });
+      }
+      const old = await budget();
+      source.attempts = old.attempts;
+      source.received = old.received;
+    });
+  }
 }
 function store(mode: IDBTransactionMode = "readonly") {
   return db.transaction("vault", mode).objectStore("vault");
@@ -149,7 +179,7 @@ async function commit(op: (s: IDBObjectStore) => void) {
     op(s);
   });
 }
-async function scan(clear = false) {
+async function scan() {
   const items = await request<Item[]>(store().getAll());
   if (
     items.some(
@@ -159,23 +189,109 @@ async function scan(clear = false) {
         !(x.body instanceof ArrayBuffer),
     )
   ) {
-    await commit((s) => s.clear());
+    if (items.some((x) => x.key === ledger && !(x.body instanceof ArrayBuffer)))
+      throw Error("quota");
+    await commit((s) => {
+      for (const x of items)
+        if (
+          x.key !== ledger &&
+          (!Number.isFinite(x.until) || !(x.body instanceof ArrayBuffer))
+        )
+          s.delete(x.key);
+    });
     throw Error("corrupt");
   }
-  const expired = items.filter(
-    (x) => x.until <= now() || (clear && !x.key.startsWith("directory/")),
-  );
+  const expired = items.filter((x) => x.until <= now());
   if (expired.length)
     await commit((s) => expired.forEach((x) => s.delete(x.key)));
   return items
     .filter((x) => !expired.includes(x))
     .reduce((n, x) => n + x.body.byteLength, 0);
 }
-let usage = 0;
-async function put(key: string, data: Uint8Array) {
+// The budget belongs to this code/origin vault, not the current Worker.
+const ledger = "directory/transfer-v1";
+async function locked<T>(fn: () => Promise<T>): Promise<T> {
+  if (!navigator.locks) throw Error("storage");
+  return await navigator.locks.request("echocore-grid-" + grant.namespace, fn);
+}
+async function budget(): Promise<Spending> {
+  const item = await request<Item | undefined>(store().get(ledger));
+  if (!item) throw Error("quota");
+  if (!Number.isFinite(item.until) || item.until <= now()) throw Error("quota");
+  try {
+    const raw = await crypto.subtle.decrypt(
+      {
+        name: "AES-GCM",
+        iv: item.iv.slice(),
+        additionalData: bytes.encode(
+          [rev, algorithm, ledger, item.until].join("/"),
+        ),
+      },
+      vaultKey,
+      item.body,
+    );
+    const value = json(new Uint8Array(raw));
+    if (
+      !Number.isSafeInteger(value.attempts) ||
+      value.attempts < 0 ||
+      !Number.isSafeInteger(value.received) ||
+      value.received < 0
+    )
+      throw Error();
+    return value;
+  } catch {
+    throw Error("quota");
+  }
+}
+async function writeBudget(v: Spending) {
+  const until = grant.cutoff;
+  if (!Number.isFinite(until) || until <= now()) throw Error("expired");
+  // Fixed-width encrypted counters keep a reservation from changing the storage charge.
+  const item = await seal(
+    ledger,
+    bytes.encode(JSON.stringify(v).padEnd(64)),
+    until,
+  );
   ensure();
-  const iv = crypto.getRandomValues(new Uint8Array(12)),
-    until = Math.min(grant.cacheUntil, cacheDeadline);
+  await commit((s) => s.put(item));
+}
+// A bounded automatic recovery may only read already-authorized local units.
+let localRecovery = false;
+async function hold(max: number) {
+  if (localRecovery) throw Error("missing");
+  const spending = await locked(async () => {
+    ensure();
+    const v = reserve(await budget(), max);
+    await writeBudget(v);
+    return v;
+  });
+  return {
+    spending,
+    settle: async (actual: number) => {
+      if (
+        actual >= max ||
+        cancelled ||
+        (executing && stopped.has(executing.runId))
+      )
+        return spending;
+      return locked(async () => {
+        const current = await budget();
+        if (current.attempts < spending.attempts || current.received < max)
+          throw Error("quota");
+        const v = { ...current, received: current.received - max + actual };
+        await writeBudget(v);
+        return v;
+      });
+    },
+  };
+}
+let usage = 0;
+async function seal(
+  key: string,
+  data: Uint8Array,
+  until: number,
+): Promise<Item> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
   const body = await crypto.subtle.encrypt(
     {
       name: "AES-GCM",
@@ -184,6 +300,15 @@ async function put(key: string, data: Uint8Array) {
     },
     vaultKey,
     data.slice(),
+  );
+  return { key, iv, body, until };
+}
+async function put(key: string, data: Uint8Array) {
+  ensure();
+  const { iv, body, until } = await seal(
+    key,
+    data,
+    Math.min(grant.cacheUntil, cacheDeadline, now() + 86400),
   );
   if (usage + body.byteLength > cap) throw Error("storage");
   ensure();
@@ -195,7 +320,21 @@ async function read(key: string) {
   ensure();
   const item = await request<Item | undefined>(store().get(key));
   if (!item || item.until <= now()) return;
-  const { iv, body, until } = item;
+  try {
+    const plain = await decrypt(item);
+    cacheDeadline = Math.min(cacheDeadline, item.until);
+    return plain;
+  } catch {
+    try {
+      await commit((s) => s.delete(key));
+    } catch {
+      throw Error("purge");
+    }
+    throw Error("corrupt");
+  }
+}
+async function decrypt(item: Item) {
+  const { iv, body, until, key } = item;
   try {
     const plain = new Uint8Array(
       await crypto.subtle.decrypt(
@@ -208,15 +347,8 @@ async function read(key: string) {
         body,
       ),
     );
-    cacheDeadline = Math.min(cacheDeadline, until);
     return plain;
   } catch {
-    // Purge the affected namespace before terminating this reader.
-    try {
-      await commit((s) => s.clear());
-    } catch {
-      throw Error("purge");
-    }
     throw Error("corrupt");
   }
 }
@@ -227,7 +359,6 @@ async function directoryFile(entries: Map<string, FileRef>, path: string) {
   const f = entries.get(path);
   if (!f) throw Error("source");
   const key = "directory/" + path;
-  post({ stage: "device.cache" });
   const prior = await read(key);
   const data = await source.file(f, prior);
   if (!prior) await put(key, data);
@@ -258,15 +389,24 @@ async function directory() {
   )
     throw Error("rights");
   if (!saved) await put("directory/tree", raw);
+  let completed = 1;
+  const progress = () => post({ units: { completed, total: 5 } });
+  progress();
   await directoryFile(entries, "LICENSE.md");
+  completed++;
+  progress();
   const rows = csv(await directoryFile(entries, "meta/games.csv")).filter(
     (g) =>
       g.finished === "True" && g.session_valid === "True" && g.winner_team_id,
   );
+  completed++;
+  progress();
   const maps = directoryMaps(
     rows,
     csv(await directoryFile(entries, "meta/rosters.csv")),
   );
+  completed++;
+  progress();
   const ids = new Set(rows.map((g) => g.series_id));
   const series = csv(await directoryFile(entries, "val/series.csv"))
     .filter(
@@ -289,9 +429,12 @@ async function directory() {
   if (!next.length || !maps.size || next.some((s) => !s.maps?.length))
     throw Error("source");
   const index = await cachedIndex();
-  const cached = index?.sid;
+  if (!index && !active) await purgeUnbound(entries);
+  const cached = index && (await complete(index)) ? index.sid : undefined;
   ensure();
   files = entries;
+  completed++;
+  progress();
   games = rows;
   directoryGames = maps;
   listing = next;
@@ -313,43 +456,63 @@ function changeSize(b: Uint8Array, compress: boolean) {
     .arrayBuffer()
     .then((x) => new Uint8Array(x));
 }
-const histories = new Map<string, Opportunity[]>();
-const scouting = new Map<string, Input[]>();
-// Only immutable sufficient statistics and source references survive compact
-// eviction. They share the current scope's bounded RAM pool and never go to disk.
-const indexLimit = 8 * 1024 * 1024;
+const histories = new Map<string, Uint8Array>();
+const scouting = new Map<string, Uint8Array>();
 const evidenceIndex = new Map<string, { version: string; raw: Uint8Array }>();
-function indexBytes() {
-  return [...evidenceIndex.values()].reduce((n, v) => n + v.raw.byteLength, 0);
+const {
+  read: readFindings,
+  cached: cachedFindings,
+  invalidateFindings,
+  meter,
+} = runtime();
+const expand = (block: Uint8Array) => unpack<Input[]>(block, meter);
+const casesFor = async (sid: string) =>
+  histories.has(sid) ? unpack<Opportunity[]>(histories.get(sid)!, meter) : [];
+async function resident() {
+  const rows: Input[] = [];
+  for (const block of scouting.values()) {
+    rows.push(...(await expand(block)));
+    ensure();
+  }
+  return rows;
 }
-function retainEvidence(sid: string) {
+function releaseHistory(sid: string) {
+  histories.delete(sid);
+  meter.set("deaths/" + sid, 0);
+}
+function releaseEvidence(sid: string) {
+  evidenceIndex.delete(sid);
+  meter.set("index/" + sid, 0);
+}
+async function retainEvidence(sid: string) {
   const current = scouting.get(sid),
     version = trackCache.get(sid)?.index.version;
-  if (!current || !version || !universe.some((a) => a.sid === sid)) return;
-  const minimal = current
-    .filter((r) =>
+  if (!current) return;
+  invalidateFindings();
+  if (version && universe.some((a) => a.sid === sid && !a.pending)) {
+    ensure();
+    const rows = (await expand(current)).filter((r) =>
       universe.some(
         (a) =>
+          !a.pending &&
           a.sid === sid &&
-          a.mapId === r.mapId &&
           a.team === r.team &&
-          !a.pending,
+          a.mapId === r.mapId,
       ),
-    )
-    .map((r) => ({
-      ...r,
-      casts: r.casts,
-      actions: [],
-      responses: [],
-    }));
-  const raw = bytes.encode(JSON.stringify(minimal));
-  if (indexBytes() + raw.byteLength <= indexLimit)
+    );
+    const raw = await pack(rows, meter);
+    ensure();
+    meter.set(
+      "index/" + sid,
+      cost(JSON.stringify([sid, version]), [raw]),
+      "core/" + sid,
+    );
     evidenceIndex.set(sid, { version, raw });
-  invalidateFindings();
+  } else meter.set("core/" + sid, 0);
+  scouting.delete(sid);
 }
-
 let universe: Assignment[] = [];
-const { read: readFindings, invalidateFindings } = runtime();
+
 async function findings(value: any) {
   ensure();
   const members = universe.filter((a) => !a.pending);
@@ -359,19 +522,27 @@ async function findings(value: any) {
     !!version(sid) &&
     version(sid) === files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha;
   const authorized = members.filter((a) => valid(a.sid));
+  const key = JSON.stringify([
+    rev,
+    universe,
+    authorized.map((a) => version(a.sid)),
+  ]);
+  const hit = cachedFindings(value, key, ensure, () => 0, reply);
+  if (hit) return hit;
+  clearResults();
   const cached = [...evidenceIndex.entries()].filter(
     ([sid]) => valid(sid) && !scouting.has(sid),
   );
-  const rows = [
-    ...scouting.values(),
-    ...cached.map(([, v]) => json(v.raw) as Input[]),
-  ]
-    .flat()
-    .filter((r) =>
-      authorized.some(
-        (a) => a.sid === r.sid && a.team === r.team && a.mapId === r.mapId,
-      ),
-    );
+  const available = await resident();
+  for (const [, entry] of cached) {
+    available.push(...(await expand(entry.raw)));
+    ensure();
+  }
+  const rows = available.filter((r) =>
+    authorized.some(
+      (a) => a.sid === r.sid && a.team === r.team && a.mapId === r.mapId,
+    ),
+  );
   const final =
     members.length > 0 &&
     rows.every((r) => !!r.contribution) &&
@@ -401,65 +572,225 @@ async function findings(value: any) {
               ),
             );
     });
-  const key = JSON.stringify([
-    rev,
-    universe,
-    authorized.map((a) => version(a.sid)),
-  ]);
-  return readFindings(value, key, final, rows, ensure, indexBytes, reply);
+  return readFindings(value, key, final, rows, ensure, () => 0, reply);
 }
 
-function keepSeries(sid: string, rows: Input[]) {
+async function keepSeries(sid: string, rows: Input[]) {
+  bindOutcomes(rows);
+  const block = await pack(rows, meter);
+  ensure();
   invalidateFindings();
+  clearResults();
+  if (!scouting.has(sid) && scouting.size >= 10)
+    await retainEvidence(
+      [...scouting.keys()].find((id) => id !== active?.sid)!,
+    );
+  meter.set("core/" + sid, cost(sid, [block]), "index/" + sid);
   evidenceIndex.delete(sid);
   scouting.delete(sid);
-  bindOutcomes(rows);
-  scouting.set(sid, rows);
-  if (scouting.size > 10) scouting.delete(scouting.keys().next().value!);
+  scouting.set(sid, block);
 }
-function remember(sid: string, rows: Opportunity[]) {
-  histories.set(sid, rows);
-  if (histories.size > 10) histories.delete(histories.keys().next().value!);
+async function remember(sid: string, rows: Opportunity[]) {
+  const block = await pack(rows, meter);
+  ensure();
+  invalidateFindings();
+  clearResults();
+  meter.set("deaths/" + sid, cost(sid, [block]));
+  histories.set(sid, block);
+  if (histories.size > 10)
+    releaseHistory([...histories.keys()].find((id) => id !== active?.sid)!);
 }
-// The index is written last. Eviction of a required page invalidates its
-// completion marker. Retain the verified compressed input for a local rebuild.
+// A checked header can identify missing partitions. It cannot certify them.
 async function cachedIndex() {
-  const data = await read("index");
-  if (!data) return;
-  const index: Summary = json(data);
-  const keys = new Set(await request(store().getAllKeys()));
-  if (
-    index.maps.some((m) => m.rounds.some((n) => !keys.has(keyOf(m.mapId, n))))
-  ) {
-    await commit((s) => s.delete("index"));
-    return;
+  try {
+    const data = await read("index");
+    if (data) return json(data) as Summary;
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "corrupt") throw error;
   }
-  return index;
 }
-
-async function healthy() {
+async function complete(index: Summary) {
+  const keys = new Set(await request(store().getAllKeys()));
+  return index.maps.every((m) =>
+    m.rounds.every((n) => keys.has(keyOf(m.mapId, n))),
+  );
+}
+// The index bound all derived records to one historical game. Without it,
+// only directory units, the allowance and a separately pinned input survive.
+async function purgeUnbound(entries: Map<string, FileRef>) {
+  await locked(async () => {
+    const keys = await request(store().getAllKeys());
+    if (keys.includes("index")) return;
+    const orphaned = keys.filter((k) => !String(k).startsWith("directory/"));
+    if (!orphaned.length) return;
+    let keep: IDBValidKey | undefined;
+    const raw = orphaned.filter((k) => String(k).startsWith("raw/"));
+    if (raw.length === 1) {
+      const ref = [...entries.values()].find(
+        (f) => f.path.startsWith("val/events_") && "raw/" + f.sha === raw[0],
+      );
+      if (ref) {
+        try {
+          const data = await read(String(raw[0]));
+          if (data) {
+            await source.file(ref, data);
+            keep = raw[0];
+          }
+        } catch (error) {
+          if (
+            !(error instanceof Error) ||
+            !["corrupt", "integrity"].includes(error.message)
+          )
+            throw error;
+        }
+      }
+    }
+    ensure();
+    await commit((s) => {
+      for (const key of orphaned) if (key !== keep) s.delete(key);
+    });
+    usage = await scan();
+  });
+}
+const requiredDirectory = [
+  "tree",
+  "LICENSE.md",
+  "meta/games.csv",
+  "meta/rosters.csv",
+  "val/series.csv",
+].map((path) => "directory/" + path);
+async function verified(key: string) {
+  ensure();
+  try {
+    return !!(await read(key));
+  } catch (error) {
+    if (error instanceof Error && error.message === "corrupt") return false;
+    throw error;
+  }
+}
+async function healthy(deep = false) {
+  ensure();
   if (!listing.length || !directoryGames.size || !files.size || !games.length)
     return false;
   const keys = new Set(await request(store().getAllKeys()));
-  if (
-    [
-      "tree",
-      "LICENSE.md",
-      "meta/games.csv",
-      "meta/rosters.csv",
-      "val/series.csv",
-    ].some((path) => !keys.has("directory/" + path))
-  )
-    return false;
-  return (
-    !active ||
-    (keys.has("index") &&
-      active.maps.every((m) =>
-        m.rounds.every((n) => keys.has(keyOf(m.mapId, n))),
-      ))
-  );
+  const required = [...requiredDirectory];
+  if (active) {
+    if (
+      files.get("val/events_" + active.sid + "_grid.jsonl.zst")?.sha !==
+      active.version
+    )
+      return false;
+    required.push(
+      "index",
+      ...active.maps.flatMap((m) => m.rounds.map((n) => keyOf(m.mapId, n))),
+    );
+  }
+  if (required.some((k) => !keys.has(k))) return false;
+  if (deep) {
+    for (const k of required) if (!(await verified(k))) return false;
+    const data = active && (await read("index"));
+    if (active && (!data || json(data).version !== active.version))
+      return false;
+  }
+  ensure();
+  return true;
 }
-async function openSeries(sid: string, file?: File) {
+type Swap = {
+  id: string;
+  index: Summary;
+  items: Map<string, Item>;
+  generation: number;
+  scope: string | null;
+  previous?: string;
+  round?: Round;
+  deadline: number;
+};
+let staged: Swap | undefined;
+let swapTimer: ReturnType<typeof setTimeout> | undefined;
+function discardSwap() {
+  clearTimeout(swapTimer);
+  staged = undefined;
+}
+let replacing: IDBTransaction | undefined;
+async function publish(id: string) {
+  const next = staged;
+  if (!next || id !== next.id) throw Error("cancelled");
+  const { items, index } = next;
+  const check = () => {
+    ensure();
+    if (
+      staged !== next ||
+      generation !== next.generation ||
+      scopeRevision !== next.scope ||
+      Date.now() >= next.deadline
+    )
+      throw Error("cancelled");
+    if (
+      files.get("val/events_" + index.sid + "_grid.jsonl.zst")?.sha !==
+        index.version ||
+      !scope.some((a) => a.sid === index.sid) ||
+      !items.has("index") ||
+      index.maps.some((m) =>
+        m.rounds.some((n) => !items.has(keyOf(m.mapId, n))),
+      )
+    )
+      throw Error("integrity");
+  };
+  try {
+    await locked(async () => {
+      check();
+      const prior = await read("index");
+      if ((prior ? json(prior).version : undefined) !== next.previous)
+        throw Error("cancelled");
+      for (const item of items.values()) {
+        check();
+        if (item.until <= now()) throw Error("expired");
+        await decrypt(item);
+      }
+      const keys = await request(store().getAllKeys());
+      let size = 0;
+      for (const key of keys)
+        if (String(key).startsWith("directory/")) {
+          const item = await request<Item>(store().get(key));
+          size += item.body.byteLength;
+        }
+      for (const v of items.values()) size += v.body.byteLength;
+      if (size > cap) throw Error("storage");
+      check();
+      const old = active;
+      active = undefined;
+      current = undefined;
+      try {
+        await commit((s) => {
+          replacing = s.transaction;
+          for (const k of keys)
+            if (!String(k).startsWith("directory/")) s.delete(k);
+          for (const item of items.values())
+            if (item.key !== "index") s.put(item);
+          s.put(items.get("index")!);
+        });
+      } catch (error) {
+        active = old;
+        throw error;
+      } finally {
+        replacing = undefined;
+      }
+      clearResults();
+      active = index;
+      usage = size;
+    });
+    return true;
+  } finally {
+    discardSwap();
+  }
+}
+async function openSeries(
+  sid: string,
+  file?: File,
+  compact = false,
+  defer = false,
+) {
+  discardSwap();
   ensure();
   const fileName = "val/events_" + sid + "_grid.jsonl.zst",
     ref = files.get(fileName);
@@ -477,8 +808,7 @@ async function openSeries(sid: string, file?: File) {
   // Keep the current replay usable until the replacement is verified.
   function replaceReplay() {
     current = undefined;
-    memo.clear();
-    loaded = undefined;
+    clearResults();
     active = undefined;
   }
   if (existing && !file) {
@@ -491,6 +821,9 @@ async function openSeries(sid: string, file?: File) {
     ) {
       replaceReplay();
       active = index;
+      if (!(await healthy(true))) {
+        await run("repair", { sid, localOnly: localRecovery });
+      }
       if (!histories.has(sid)) {
         let opportunitiesHere: Opportunity[] = [];
         const previous = await read("death-1");
@@ -513,10 +846,11 @@ async function openSeries(sid: string, file?: File) {
             }
           await put("death-1", bytes.encode(JSON.stringify(opportunitiesHere)));
         }
-        remember(sid, opportunitiesHere);
+        await remember(sid, opportunitiesHere);
       }
       if (!scouting.has(sid)) {
         const inputs: Input[] = [];
+        const deaths = await casesFor(sid);
         const prior = await read("scouting-1");
         const cached: TeamRound[] = prior
           ? json(await changeSize(prior, false))
@@ -539,7 +873,7 @@ async function openSeries(sid: string, file?: File) {
                 contribution: annotate(
                   r,
                   rows,
-                  histories.get(sid) ?? [],
+                  deaths,
                   tracks,
                   m.participants,
                   ledgers.find((l) => l.round === n),
@@ -547,7 +881,7 @@ async function openSeries(sid: string, file?: File) {
               });
           }
         }
-        keepSeries(sid, inputs);
+        await keepSeries(sid, inputs);
       }
       const retained = trackCache.get(sid);
       if (retained && retained.index.version === index.version)
@@ -559,7 +893,7 @@ async function openSeries(sid: string, file?: File) {
           if (metadata) index.maps = json(metadata);
         }
         if (stored && index.maps.every((m) => m.quality))
-          rememberTracks(index, stored);
+          await rememberTracks(index, stored);
         else {
           const tracks: Track[] = [];
           for (const map of index.maps) {
@@ -633,9 +967,23 @@ async function openSeries(sid: string, file?: File) {
     stats: [],
     bytes: data.length,
   };
-  replaceReplay();
-  usage = await scan(true);
-  await put("raw/" + ref.sha, data);
+  // Compact background loads never displace the currently published replay.
+  const background = compact && !!existing && existing.sid !== sid;
+  const items = new Map<string, Item>();
+  let candidateSize = 0;
+  async function stage(key: string, data: Uint8Array) {
+    if (background) return;
+    ensure();
+    const item = await seal(
+      key,
+      data,
+      Math.min(grant.cacheUntil, cacheDeadline, now() + 86400),
+    );
+    candidateSize += item.body.byteLength;
+    if (usage + candidateSize > cap) throw Error("storage");
+    items.set(key, item);
+  }
+  await stage("raw/" + ref.sha, data);
   let last = -1;
   const tracks: Track[] = [];
   let points = 0;
@@ -718,7 +1066,7 @@ async function openSeries(sid: string, file?: File) {
         ),
       });
       const packed = await changeSize(bytes.encode(JSON.stringify(r)), true);
-      await put(keyOf(r.mapId, r.roundId), packed);
+      await stage(keyOf(r.mapId, r.roundId), packed);
     },
     (pct) => {
       if (pct !== last) {
@@ -742,11 +1090,11 @@ async function openSeries(sid: string, file?: File) {
       for (const row of observations) if (row.mapId === gid) row.patch = "";
     } else if (game.quality) game.quality.patchVerified = true;
     const data = bytes.encode(JSON.stringify(rows));
-    await put("economy-1/" + gid, await changeSize(data, true));
+    await stage("economy-1/" + gid, await changeSize(data, true));
   }
   for (const m of maps) finish(m, index.stats);
-  await put("death-1", bytes.encode(JSON.stringify(cases)));
-  remember(sid, cases);
+  await stage("death-1", bytes.encode(JSON.stringify(cases)));
+  await remember(sid, cases);
   const derived = await changeSize(
     bytes.encode(
       JSON.stringify(
@@ -756,13 +1104,38 @@ async function openSeries(sid: string, file?: File) {
     true,
   );
   const metadata = bytes.encode(JSON.stringify(index));
-  if (usage + derived.length + metadata.length + 32 <= cap)
-    await put("scouting-1", derived);
-  await put("index", metadata);
-  await keepTracks(index, tracks, true);
-  keepSeries(sid, observations);
-  active = index;
+  if (usage + candidateSize + derived.length + metadata.length + 32 <= cap)
+    await stage("scouting-1", derived);
+  await stage("index", metadata);
+  const positions = await changeSize(
+    bytes.encode(JSON.stringify(tracks)),
+    true,
+  );
+  if (positions.length > cap / 3) throw Error("storage");
+  if (usage + candidateSize + positions.length + 16 <= cap)
+    await stage("tracks-5", positions);
+  await rememberTracks(index, positions);
+  await keepSeries(sid, observations);
+  ensure();
+  let swap: string | undefined;
+  if (!background) {
+    const id = crypto.randomUUID();
+    staged = {
+      id,
+      index,
+      items,
+      generation,
+      scope: scopeRevision,
+      previous: existing?.version,
+      deadline: Date.now() + 75000,
+    };
+    swapTimer = setTimeout(discardSwap, 75000);
+    if (defer) swap = id;
+    else await publish(id);
+  }
   return {
+    compact: background,
+    swap,
     index,
     reused: false,
     received: source.received,
@@ -775,6 +1148,8 @@ async function loadRound(gid: string, n: number) {
   if (!active?.maps.find((g) => g.mapId === gid)?.rounds.includes(n))
     throw Error("invalid");
   if (current?.mapId === gid && current.roundId === n) return current;
+  const index = await read("index");
+  if (!index || json(index).version !== active.version) throw Error("missing");
   const data = await read(keyOf(gid, n));
   if (!data) throw Error("missing");
   const round: Round = json(await changeSize(data, false));
@@ -784,35 +1159,39 @@ async function loadRound(gid: string, n: number) {
 }
 let scope: Assignment[] = [];
 const trackCache = new Map<string, { index: Summary; data: Uint8Array }>();
-let result: { key: string; data: ReturnType<typeof aggregate> } | undefined;
-const memo = new Map<string, unknown>();
-let loaded: { id: string; rows: Track[]; sources: string[] } | undefined;
+const memo = new Map<string, Uint8Array>();
 function clearResults() {
-  result = undefined;
   memo.clear();
-  loaded = undefined;
+  meter.set("memo", 0);
 }
-function rememberTracks(index: Summary, data: Uint8Array) {
+async function rememberTracks(index: Summary, data: Uint8Array) {
   if (trackCache.get(index.sid)?.index.version !== index.version)
     clearResults();
+  const previous = trackCache.get(index.sid)?.data.length ?? 0;
+  while (
+    trackCache.size + Number(!trackCache.has(index.sid)) > 10 ||
+    [...trackCache.values()].reduce((a, b) => a + b.data.length, 0) -
+      previous +
+      data.length >
+      cap / 3
+  ) {
+    const first = [...trackCache.keys()].find(
+      (sid) => sid !== active?.sid && sid !== index.sid,
+    );
+    if (!first) throw Error("storage");
+    clearResults();
+    await retainEvidence(first);
+    trackCache.delete(first);
+    releaseHistory(first);
+  }
+  ensure();
   trackCache.delete(index.sid);
   trackCache.set(index.sid, { index, data });
-  while (
-    trackCache.size > 10 ||
-    [...trackCache.values()].reduce((a, b) => a + b.data.length, 0) > cap / 3
-  ) {
-    const first = trackCache.keys().next().value!;
-    clearResults();
-    retainEvidence(first);
-    trackCache.delete(first);
-    scouting.delete(first);
-    histories.delete(first);
-  }
 }
 async function keepTracks(index: Summary, rows: Track[], persist: boolean) {
   const packed = await changeSize(bytes.encode(JSON.stringify(rows)), true);
   if (packed.length > cap / 3) throw Error("storage");
-  rememberTracks(index, packed);
+  await rememberTracks(index, packed);
   if (persist && usage + packed.length + 16 <= cap)
     await put("tracks-5", packed);
 }
@@ -849,51 +1228,45 @@ async function tactics(v: {
     v.offset < 0
   )
     throw Error("invalid");
-  const key = JSON.stringify([v.sid, v.mapId, v.filter]);
-  if (result?.key !== key) {
-    const id = JSON.stringify([v.sid, v.mapId, v.filter.all, peer]);
-    const previous = loaded?.id === id ? loaded : undefined;
-    const rows: Track[] = previous?.rows ?? [];
-    const sources: string[] = previous?.sources ?? [];
-    if (!previous)
-      for (const [sid, entry] of trackCache) {
-        const ids = entry.index.maps
-          .filter(
-            (m) =>
-              allowed(sid, m.mapId) &&
-              ((sid === v.sid && m.mapId === map.mapId) ||
-                (sid === peer?.sid && m.mapId === peer.mapId) ||
-                (v.filter.all &&
-                  map.quality?.patchVerified &&
-                  map.patch &&
-                  m.quality?.patchVerified &&
-                  m.name === map.name &&
-                  m.patch === map.patch)),
-          )
-          .map((m) => m.mapId);
-        if (!ids.length) continue;
-        sources.push(sid);
-        const data: Track[] = json(await changeSize(entry.data, false));
-        for (const row of data)
-          if (ids.includes(row.mapId)) {
-            if (
-              ((sid !== v.sid && sid !== peer?.sid) ||
-                scope.some((a) => a.team === row.team)) &&
-              !allowed(sid, row.mapId, row.team)
-            )
-              continue;
-            rows.push({ ...row, sid });
-          }
-        if (rows.reduce((n, r) => n + r.events.length, 0) > 300000)
-          throw Error("storage");
+  // Expanded position tracks and the aggregate closure are scratch only.
+  const rows: Track[] = [];
+  const sources: string[] = [];
+  for (const [sid, entry] of trackCache) {
+    const ids = entry.index.maps
+      .filter(
+        (m) =>
+          allowed(sid, m.mapId) &&
+          ((sid === v.sid && m.mapId === map.mapId) ||
+            (sid === peer?.sid && m.mapId === peer.mapId) ||
+            (v.filter.all &&
+              map.quality?.patchVerified &&
+              map.patch &&
+              m.quality?.patchVerified &&
+              m.name === map.name &&
+              m.patch === map.patch)),
+      )
+      .map((m) => m.mapId);
+    if (!ids.length) continue;
+    sources.push(sid);
+    const data: Track[] = json(await changeSize(entry.data, false));
+    for (const row of data)
+      if (ids.includes(row.mapId)) {
+        if (
+          ((sid !== v.sid && sid !== peer?.sid) ||
+            scope.some((a) => a.team === row.team)) &&
+          !allowed(sid, row.mapId, row.team)
+        )
+          continue;
+        rows.push({ ...row, sid });
       }
-    ensure();
-    loaded = { id, rows, sources };
-    result = {
-      key,
-      data: aggregate(rows, v.filter, sources, { sid: v.sid, mapId: v.mapId }),
-    };
+    if (rows.reduce((n, r) => n + r.events.length, 0) > 300000)
+      throw Error("storage");
   }
+  ensure();
+  const project = aggregate(rows, v.filter, sources, {
+    sid: v.sid,
+    mapId: v.mapId,
+  });
   if (
     v.branch &&
     (!Array.isArray(v.branch) ||
@@ -901,7 +1274,7 @@ async function tactics(v: {
       v.branch.some((n) => !Number.isSafeInteger(n) || n < 0))
   )
     throw Error("invalid");
-  const data = result.data(v.offset, v.branch);
+  const data = project(v.offset, v.branch);
   if (bytes.encode(JSON.stringify(data)).length > 524288)
     throw Error("invalid");
   return data;
@@ -916,7 +1289,14 @@ const replayIndexes = new WeakMap<
     frame?: ReturnType<typeof roundFrame>;
   }
 >();
-async function view(path: string) {
+function published() {
+  return active;
+}
+async function view(path: string, swap?: string) {
+  const candidate = swap && staged?.id === swap ? staged : undefined;
+  if (swap && !candidate) throw Error("cancelled");
+  const active = candidate?.index ?? published();
+
   ensure();
   const url = new URL(path, "https://device.invalid"),
     q = url.searchParams;
@@ -930,7 +1310,17 @@ async function view(path: string) {
     gid = q.get("mapId")!;
   const m = active.maps.find((g) => g.mapId === gid)!;
   if (!allowed(active.sid, gid)) throw Error("invalid");
-  const r = await loadRound(gid, n);
+  let r: Round;
+  if (candidate) {
+    const item = candidate.items.get(keyOf(gid, n));
+    if (!item || item.until <= now()) throw Error("missing");
+    if (candidate.round?.mapId !== gid || candidate.round.roundId !== n) {
+      const row: Round = json(await changeSize(await decrypt(item), false));
+      if (row.mapId !== gid || row.roundId !== n) throw Error("integrity");
+      candidate.round = row;
+    }
+    r = candidate.round;
+  } else r = await loadRound(gid, n);
   let replay = replayIndexes.get(r);
   if (!replay) {
     const rows = ordered(r);
@@ -963,10 +1353,10 @@ async function view(path: string) {
     if (!m.participants.some((p) => p.id === player)) throw Error("invalid");
     const selected =
       q.get("history") === "true"
-        ? [...histories.values()]
+        ? (await Promise.all([...histories.keys()].map(casesFor)))
             .flat()
             .filter((r) => allowed(r.sid, r.mapId, r.team))
-        : (histories.get(active.sid) ?? []);
+        : await casesFor(active.sid);
     const report = patterns(selected, player);
     const offset = Number(q.get("start") ?? 0);
     const result = {
@@ -1078,7 +1468,126 @@ async function view(path: string) {
   return page;
 }
 async function run(cmd: string, value: any) {
-  if (cmd === "health") return healthy();
+  if (cmd === "health") return healthy(value?.deep === true);
+  if (cmd === "repair") {
+    const owner = active;
+    if (
+      !owner ||
+      owner.sid !== value.sid ||
+      !scope.some((a) => a.sid === owner.sid && !a.pending)
+    )
+      throw Error("missing");
+    const version = files.get(
+      "val/events_" + owner.sid + "_grid.jsonl.zst",
+    )?.sha;
+    if (!version || owner.version !== version) throw Error("integrity");
+    current = undefined;
+    // Cache corruption is confined to the failed unit. Keep all other
+    // committed encrypted records and source holds.
+    for (const key of requiredDirectory)
+      if (!(await verified(key))) {
+        await directory();
+        break;
+      }
+    if (!(await verified("index"))) {
+      usage = await scan();
+      await put("index", bytes.encode(JSON.stringify(owner)));
+    }
+    const index = await read("index");
+    if (!index || json(index).version !== version) throw Error("cancelled");
+    const absent = new Set<string>();
+    for (const m of owner.maps)
+      for (const n of m.rounds) {
+        const key = keyOf(m.mapId, n);
+        if (!(await verified(key))) absent.add(key);
+        else if (m.mapId === value.mapId && n === value.round) {
+          try {
+            await loadRound(m.mapId, n);
+          } catch (error) {
+            if (
+              !(error instanceof Error) ||
+              !["missing", "corrupt", "invalid"].includes(error.message)
+            )
+              throw error;
+            absent.add(key);
+          }
+        }
+      }
+    if (absent.size) {
+      const ref = files.get("val/events_" + owner.sid + "_grid.jsonl.zst")!;
+      let cached: Uint8Array | undefined;
+      try {
+        cached = await read("raw/" + version);
+      } catch (error) {
+        if (!(error instanceof Error) || error.message !== "corrupt")
+          throw error;
+      }
+      if (!cached && value.localOnly) throw Error("missing");
+      const raw = await source.file(ref, cached);
+      const missing = new Map<string, Item>();
+      const cutoff = Math.min(cacheDeadline, grant.cacheUntil, now() + 86400);
+      if (!cached)
+        missing.set(
+          "raw/" + version,
+          await seal("raw/" + version, raw, cutoff),
+        );
+      post({ stage: "device.decode" });
+      await decode(
+        raw,
+        games.filter((g) => g.series_id === owner.sid),
+        async (r) => {
+          ensure();
+          const key = keyOf(r.mapId, r.roundId);
+          if (!absent.has(key)) return;
+          const map = structuredClone(
+            owner.maps.find((m) => m.mapId === r.mapId)!,
+          );
+          const rows = ordered(r);
+          for (const track of buildTrack(
+            map,
+            r.roundId,
+            rows,
+            measure(map, r),
+          )) {
+            for (const point of track.events) {
+              const event = rows[point.index];
+              (event.lifeSupport ??= Object.create(null))[track.pid] = [
+                point.state,
+                point.source ?? null,
+              ];
+            }
+          }
+          const block = await changeSize(bytes.encode(JSON.stringify(r)), true);
+          missing.set(key, await seal(key, block, cutoff));
+          absent.delete(key);
+        },
+        (pct) => post({ pct }),
+      );
+      if (absent.size) throw Error("integrity");
+      await locked(async () => {
+        const same = await read("index");
+        if (!same || json(same).version !== version) throw Error("cancelled");
+        const total =
+          (await scan()) +
+          [...missing.values()].reduce((s, x) => s + x.body.byteLength, 0);
+        if (total > cap) throw Error("storage");
+        ensure();
+        await commit((s) => missing.forEach((item) => s.put(item)));
+        usage = total;
+      });
+    }
+    ensure();
+    if (!(await healthy(true))) throw Error("missing");
+    current = undefined;
+    clearResults();
+    return {
+      sid: owner.sid,
+      version,
+      usage,
+      received: source.received,
+      attempts: source.attempts,
+    };
+  }
   if (cmd === "connect") {
     await connect(value);
     return directory();
@@ -1100,18 +1609,20 @@ async function run(cmd: string, value: any) {
     return listing.slice(value, value + 50);
   }
   if (cmd === "clear") {
+    discardSwap();
     await connect(value, true);
     await commit((s) => s.clear());
     clearResults();
     active = undefined;
     current = undefined;
-    histories.clear();
+    for (const sid of histories.keys()) releaseHistory(sid);
     trackCache.clear();
     scope = [];
     directoryGames.clear();
     universe = [];
-    evidenceIndex.clear();
+    for (const sid of evidenceIndex.keys()) releaseEvidence(sid);
     invalidateFindings();
+    for (const sid of scouting.keys()) meter.set("core/" + sid, 0);
     scouting.clear();
     games = [];
     files.clear();
@@ -1125,6 +1636,7 @@ async function run(cmd: string, value: any) {
   }
   if (cmd === "scope") {
     ensure();
+    if (staged?.scope !== scopeRevision) discardSwap();
     if (JSON.stringify(scope) !== JSON.stringify(value.current ?? value))
       clearResults();
     const next = value.universe ?? value;
@@ -1132,7 +1644,7 @@ async function run(cmd: string, value: any) {
       invalidateFindings();
       for (const id of evidenceIndex.keys())
         if (!next.some((a: Assignment) => a.sid === id && !a.pending))
-          evidenceIndex.delete(id);
+          releaseEvidence(id);
     }
     universe = next;
     scope = value.current ?? value;
@@ -1150,6 +1662,8 @@ async function run(cmd: string, value: any) {
       scouting.has(value.sid) &&
       !value.file
     ) {
+      trackCache.delete(value.sid);
+      trackCache.set(value.sid, held);
       return {
         index: held.index,
         compact: !currentFull,
@@ -1160,14 +1674,19 @@ async function run(cmd: string, value: any) {
         retained: [...trackCache.keys()],
       };
     }
-    const data = await openSeries(value.sid, value.file);
+    const data = await openSeries(
+      value.sid,
+      value.file,
+      value.compact,
+      value.defer,
+    );
     return { ...data, retained: [...trackCache.keys()] };
   }
   if (cmd === "findings" || cmd === "observations")
     return findings({ ...value, observations: cmd === "observations" });
   if (cmd === "phase7") {
     ensure();
-    const rows = [...scouting.values()]
+    const rows = (await resident())
       .flat()
       .filter((r) => allowed(r.sid, r.mapId, r.team));
     const result = phase7Observations(rows);
@@ -1197,10 +1716,10 @@ async function run(cmd: string, value: any) {
           if (active?.sid !== owner.sid) throw Error("cancelled");
           rows.push(...observe(owner.sid, map, n, ordered(r)));
         }
-      keepSeries(owner.sid, rows);
+      await keepSeries(owner.sid, rows);
     }
     const data = report(
-      [...scouting.values()]
+      (await resident())
         .flat()
         .filter(
           (r) =>
@@ -1245,7 +1764,7 @@ async function run(cmd: string, value: any) {
       compact &&
       compact.version ===
         files.get("val/events_" + sid + "_grid.jsonl.zst")?.sha &&
-      (json(compact.raw) as Input[]).some(
+      (await expand(compact.raw)).some(
         (r) =>
           r.mapId === mapId &&
           r.round === round &&
@@ -1280,9 +1799,9 @@ async function run(cmd: string, value: any) {
       throw Error("invalid");
     // A position need not appear in combat history. Bind it to the same
     // authorized ordered frame used by replay before preview and launch.
-    const anchored = scouting
-      .get(sid)
-      ?.some(
+    const anchored =
+      scouting.has(sid) &&
+      (await expand(scouting.get(sid)!)).some(
         (r) =>
           r.mapId === mapId &&
           r.round === round &&
@@ -1299,7 +1818,7 @@ async function run(cmd: string, value: any) {
       );
     if (
       !anchored &&
-      !validReference(value, histories.get(sid), Number(stats.events))
+      !validReference(value, await casesFor(sid), Number(stats.events))
     ) {
       if (!eventId || index == null || active?.sid !== sid)
         throw Error("invalid");
@@ -1315,7 +1834,17 @@ async function run(cmd: string, value: any) {
     return { sid, mapId, round, index, eventId };
   }
   if (cmd === "tactics") return tactics(value);
-  if (cmd === "view") return view(value);
+  if (cmd === "swap") {
+    if (value.drop) {
+      if (staged?.id === value.id) discardSwap();
+      return true;
+    }
+    return publish(value.id);
+  }
+  if (cmd === "view")
+    return typeof value === "string"
+      ? view(value)
+      : view(value.path, value.swap);
   throw Error("invalid");
 }
 let queue = Promise.resolve();
@@ -1327,13 +1856,26 @@ const pending = new Set<string>(),
   stopped = new Set<string>();
 
 self.onmessage = (e) => {
+  try {
+    boundedRequest(e.data);
+  } catch {
+    self.postMessage({ id: e.data?.id, error: "storage" });
+    return;
+  }
   const stamp: Stamp | undefined = e.data.stamp;
   if (e.data.cmd === "cancelRun") {
     const target = e.data.payload?.targetRun;
     const acknowledged = stamp?.runId === target && pending.has(target);
     if (acknowledged) {
       stopped.add(target);
-      if (executing?.runId === target) source.abort();
+      if (executing?.runId === target) {
+        source.abort();
+        try {
+          replacing?.abort();
+        } catch {
+          /* Commit already settled. */
+        }
+      }
     }
     self.postMessage({
       command: "cancelRun",
@@ -1348,11 +1890,17 @@ self.onmessage = (e) => {
       e.data.generation > generation
     ) {
       source.abort();
+      discardSwap();
+      try {
+        replacing?.abort();
+      } catch {
+        /* Commit already settled. */
+      }
       generation = e.data.generation;
       scopeRevision = null;
       scope = [];
       universe = [];
-      evidenceIndex.clear();
+      for (const sid of evidenceIndex.keys()) releaseEvidence(sid);
       invalidateFindings();
       clearResults();
       self.postMessage({
@@ -1396,14 +1944,28 @@ self.onmessage = (e) => {
         scopeRevision = stamp.scopeRevision;
       }
       if (!["connect", "clear", "renew"].includes(cmd)) ensure();
-      const cacheable = ["scout", "economy"].includes(cmd);
+      const cacheable = ["scout", "economy", "tactics"].includes(cmd);
       const key = JSON.stringify([cmd, value]);
-      const data =
-        cacheable && memo.has(key) ? memo.get(key) : await run(cmd, value);
+      const hit = cacheable ? memo.get(key) : undefined;
+      localRecovery =
+        ["repair", "connect", "open"].includes(cmd) &&
+        value?.localOnly === true;
+      const data = hit ? await unpack(hit, meter) : await run(cmd, value);
       if (cmd !== "clear") ensure();
-      if (cacheable) {
+      if (cacheable && !hit) {
+        const block = await pack(data, meter);
+        ensure();
         if (memo.size >= 6) memo.delete(memo.keys().next().value!);
-        memo.set(key, data);
+        const size = [...memo].reduce(
+          (n, [k, b]) => n + cost(k, [b]),
+          cost(key, [block]),
+        );
+        try {
+          meter.set("memo", size);
+          memo.set(key, block);
+        } catch {
+          clearResults();
+        }
       }
       self.postMessage(boundedReply(reply(data)));
     } catch (err) {
@@ -1435,6 +1997,7 @@ self.onmessage = (e) => {
         stopped.delete(stamp.runId);
         pending.delete(stamp.runId);
       }
+      localRecovery = false;
       executing = undefined;
       requestId = undefined;
       cancelled = false;

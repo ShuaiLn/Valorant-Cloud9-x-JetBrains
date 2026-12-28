@@ -156,6 +156,8 @@ export function member(scope: Scope, job: Job, m: Match) {
         modules.every((module) =>
           scope.teams[team]?.modules[module]?.selected.some(
             (row) =>
+              row.date === m.date &&
+              JSON.stringify(row.names) === JSON.stringify(m.names) &&
               row.id === m.id &&
               row.version === m.version &&
               row.source === m.source &&
@@ -187,6 +189,8 @@ export async function evidence(job: Job, match: Match, signal: AbortSignal) {
   const row = latest.matches?.find((r) => r.step === match.step);
   if (
     !row?.result ||
+    row.date !== match.date ||
+    JSON.stringify(row.names) !== JSON.stringify(match.names) ||
     row.id !== match.id ||
     row.version !== match.version ||
     row.game !== match.game ||

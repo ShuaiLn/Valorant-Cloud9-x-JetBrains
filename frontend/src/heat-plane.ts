@@ -207,7 +207,18 @@ export function catalog() {
           a.callouts.length <= 512,
       ),
       roles,
-      portraits,
+      // Pin the approved historical Agent-to-icon directory. A changed
+      // association or version falls back to initials before any image read.
+      portraits:
+        version === catalogPins.version &&
+        (await sha256(
+          new TextEncoder().encode(
+            JSON.stringify(Object.entries(portraits).sort()),
+          ),
+        )) ===
+          "4e3014d4f23593d3101c280b656ef04def683aebe5f2b3a21f170bf98af90b95"
+          ? portraits
+          : undefined,
     };
   })().catch((e) => {
     cached = undefined;
@@ -511,7 +522,15 @@ function displayCandidate(
       t.from === patch &&
       pin.patches.includes(t.change),
   );
-  if (!localChange && !pin.patches.some((v) => v === patch))
+  // Archived GRID screens confirm +Y/-X and unit factor across the
+  // Corrode route revision for these two patches only. No wall transfer.
+  const screenedEstimate =
+    pin.name === "corrode" && ["12.02", "12.04"].includes(patch);
+  if (
+    !screenedEstimate &&
+    !localChange &&
+    !pin.patches.some((v) => v === patch)
+  )
     return {
       reason:
         "No qualifying round-start and plant screen for this historical patch.",
@@ -545,7 +564,8 @@ function displayCandidate(
       sha256: pin.sha256,
       geometry: pin.geometry,
       closest: !!changed,
-      estimated: estimated || !!localChange,
+      estimated: estimated || screenedEstimate,
+      donor: localChange && !estimated ? changed : undefined,
     },
   };
 }
@@ -553,8 +573,10 @@ export function overlayLabel(info?: MapReference) {
   return info?.basis
     ? "Verified Overlay"
     : info?.approximate?.estimated
-      ? "Approximate · Estimated"
-      : "Approximate";
+      ? "Estimated"
+      : info?.approximate?.donor
+        ? "Approximate · historical"
+        : "Approximate";
 }
 export function referenceFor(
   map: SpatialMap,
@@ -618,6 +640,10 @@ export function referenceFor(
       }
     : displayCandidate(map, atlas, version, patch, catalogIcon, changed);
   return {
+    rawPatch: map.patch,
+    patch,
+    source: map.source,
+    revision: map.revision,
     atlas,
     version,
     icon,
@@ -631,6 +657,22 @@ export function referenceFor(
         : undefined,
   };
 }
+// Display-only fallback. A failed registration grants no access to the
+// alternative. Independently qualify its own catalog, axes and bitmap.
+export function displayReferences(
+  map: SpatialMap,
+  data?: Catalog,
+  registry = registrations,
+) {
+  const registered = referenceFor(map, data, registry);
+  const catalog =
+    registered.basis ||
+    registered.reason === "Historical registration could not be confirmed."
+      ? referenceFor(map, data, [])
+      : registered;
+  return { registered, catalog };
+}
+
 export function fits(a: Atlas, group: Group, size: number) {
   return (
     Number.isFinite(size) &&

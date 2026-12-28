@@ -52,12 +52,14 @@ export function sameRun(expected: Stamp, actual: Stamp | undefined) {
   );
 }
 export type Command =
+  | "swap"
   | "scope"
   | "open"
   | "clear"
   | "view"
   | "connect"
   | "health"
+  | "repair"
   | "renew"
   | "directory"
   | "findings"

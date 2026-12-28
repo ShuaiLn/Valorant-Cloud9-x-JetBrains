@@ -1,0 +1,62 @@
+{
+  "frontend/e2e/gridLifecycle.ts": {
+    "prior": "1e67fd6584ab96a26199a6f18044b14c6914dcb8eb6a29da0111fb9cb80f28d0",
+    "current": "facd9e62a111315251d41a3e8d18f5147b44b63e2442f7c765f7b2fa00882a09"
+  },
+  "frontend/src/device-source.ts": {
+    "prior": "fa26b3ea690c7ccdcde9535d79ffb49c967c5862ecc884f5d6ed8c451c8c600f",
+    "current": "f63dac2b9c6fa3419fe8f24ca23846564373d1cb5bbe32b818e86e8bbd8a233b"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "0a21299fcae49d4cec1850eb4000a5fc1ae87b660366db1928c6ff7ec6288f22",
+    "current": "a5d00895bfea8366877bb86e3e3f2a0c88a35a27e47d6cfcbe041cc383dc82f6"
+  },
+  "frontend/src/echocore/app/GridProgress.tsx": {
+    "prior": "5945e479d912d071e0f4c33c9ad4e6b121d456030c2d2aab1d07fdb47fcaab13",
+    "current": "6e72188279cf8f99907e83304490e8b5aec8a7b40ba0a1612c347f5c64b9a51d"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "prior": "57fbf29469ef8433ae2d545b0c96c338452d7ae4763a6cad0401b29d4432aa46",
+    "current": "cf49d998893c8b922e00ebfd134e31ceb5f59cd214c0d78b1e2e2dc88dff7e4a"
+  },
+  "frontend/src/echocore/app/shell.css": {
+    "prior": "b60f27b3fb049888f5c0801736e99f336b8a3506f01bf1b300a922cf5c88f406",
+    "current": "74055f5b33daf167dc2cdc8d11f6fdc8f6317b5919a3fd61f373f908f287dda1"
+  },
+  "frontend/src/echocore/design-system/controls.tsx": {
+    "prior": "2a77413a82705a71c27a367ac7972e679cc26ccd9392a87bcc24b2b3c6006d2a",
+    "current": "1429d22a8db5e8549fae5e2faa2c1fb98d47f410c5bc4000b45e402d819698c8"
+  },
+  "frontend/src/echocore/services/Notifications.tsx": {
+    "prior": "806e8b1984073e59f1af7aeac3e60d79a55d5a47994d8b423a6307f8633b04b7",
+    "current": "a593c9cd64804031375c60f3c0a75c3b287092ef8899b341fed57c7c5952387d"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "prior": "804b0e84ed687d49d5ec1b4ca7d55f485205e4b331dc898de0fc1f202dc7b769",
+    "current": "ec865f02c7b6266b6d6318485ac4e91c666d0fc8daa61e8cf51651a23f63671b"
+  },
+  "frontend/src/echocore/services/preparation.ts": {
+    "prior": "92140155cf4f6643126f934f0ff5ce5d70a330bdca1e3245b1da2de09a684898",
+    "current": "1379ab9dd7746caa610f17befcc0e8d76550b0cd4b30d73f3fc6acc7e1a17df9"
+  },
+  "frontend/src/echocore/services/transport.ts": {
+    "prior": "b3838b6bc37e63dcc068ce70e1df4911a81e6983c27afeb5bd5069dc767153a7",
+    "current": "ca98010a17cf4735a473574726ce11c54d5d1f9839fdedde0e6a7837af6bfc28"
+  },
+  "frontend/src/echocore/findings/capacity.ts": {
+    "prior": "a30049dbc44b1a057c8e0050ed50f9798c6fdf496558486fdb0f7ccc665f1013",
+    "current": "de075d1dffe0b46e1f9c439bd409c66d9199f9e7ee261d1301dd863752bd0546"
+  },
+  "frontend/src/echocore/findings/capacity.test.ts": {
+    "prior": "e82d282737ff708f55308724bd1e1a1cf732b05afdaabb58755b5542f0ac40e2",
+    "current": "8c2da25fc267bfc70a91b26fff005cac553a721b6875c74812f47610043b79d2"
+  },
+  "docs/echocore/spark/checks/grid.cjs": {
+    "prior": null,
+    "current": "6b65bec84e1d95dd7decf2ad4709c5cb4ba16d6cb4b952102f6f785a92733933"
+  },
+  "docs/echocore/spark/checks/acquire.cjs": {
+    "prior": null,
+    "current": "b06106faecd4de0c7987b842b0b6aa6de461259d2408802129a32bcc1e954a7f"
+  }
+}

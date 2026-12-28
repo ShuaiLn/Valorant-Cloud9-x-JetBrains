@@ -77,7 +77,7 @@ for (const engine of [chromium, webkit, firefox]) {
           });
           expect(await stats.paired()).toBeTruthy();
           await expect(
-            page.getByRole("slider", { name: "Seek event" }),
+            page.getByRole("button", { name: /^Chronological events/ }),
           ).toBeVisible();
           const intel = page.locator(".ec-intel");
           const tabs = intel.getByRole("tab");
@@ -139,7 +139,7 @@ for (const engine of [chromium, webkit, firefox]) {
             expect(await node?.evaluate((n) => n.isConnected)).toBe(true);
             await expect(curve).toBeVisible();
             await expect(
-              page.getByRole("slider", { name: "Seek event" }),
+              page.getByRole("button", { name: /^Chronological events/ }),
             ).toBeVisible();
             await intel.getByText("Source reports", { exact: true }).click();
             await expect(

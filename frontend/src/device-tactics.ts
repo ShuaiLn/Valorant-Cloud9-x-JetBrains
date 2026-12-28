@@ -392,7 +392,7 @@ export function buildTrack(
         xy,
         state: 0,
         time: e.time,
-        ...(e.samples && { eventId: e.eventId }),
+        ...(e.eventId && { eventId: e.eventId }),
       };
       if (actor && e.role === "Cast")
         point.ability = e.action.ability || "Unverified";
@@ -547,6 +547,7 @@ export function summarize(
   q: HeatFilter,
   step = q.step ?? STEP,
   budget = allowance(),
+  collect?:(r: Track,p: Point,seconds:number,cell:string)=>void,
 ) {
   const size = q.cell ?? CELL;
   if (!intervals.includes(step) || !resolutions.includes(size))
@@ -734,6 +735,7 @@ export function summarize(
         const key = x + "," + y;
         if (metric === "visits" && visited.has(key)) return;
         if (metric === "visits") visited.add(key);
+        collect?.(r,p,seconds,key);
         if (q.detail) {
           const records = details.get(key) ?? [];
           charge(budget, 320);

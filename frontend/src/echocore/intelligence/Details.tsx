@@ -1,3 +1,4 @@
+import { replayTarget } from "../replay/identity";
 import { useContext, useLayoutEffect, useRef, useState } from "react";
 import { Context, FindingLink, type Inspection } from "../findings/List";
 import { Dialog } from "../design-system/controls";
@@ -52,37 +53,54 @@ export function Details({ preview: p }: { preview: Inspection }) {
   const [failed, warn] = useState(false);
   const [busy, wait] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const latest = useRef(p);
+  latest.current = p;
   useLayoutEffect(() => {
     const dialog = root.current!.closest("dialog")!;
     dialog.scrollTop = p.top;
+    const evidence = dialog.querySelector(".ec-examples");
+    if (evidence) {
+      evidence.scrollTop = p.evidenceTop ?? 0;
+      const selected = evidence.querySelector<HTMLElement>(
+        '[aria-pressed="true"]',
+      );
+      if (selected && p.evidenceTop == null && p.index !== 0)
+        evidence.scrollTop =
+          selected.getBoundingClientRect().top -
+          evidence.getBoundingClientRect().top;
+    }
     if (p.focus != null)
       dialog
         .querySelectorAll("button")
         [p.focus]?.focus({ preventScroll: true });
   }, []);
   const close = () => {
-    p.close();
-    if (!p.parent && history.state?.finding) history.back();
+    let original = p;
+    while (original.parent) original = original.parent;
+    original.close();
+    if (history.state?.finding) history.back();
   };
   useLayoutEffect(() => {
     const pop = () => {
-      if (!history.state?.finding) p.close();
+      if (!history.state?.finding) close();
     };
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
   }, [p]);
   function analysis() {
-    if (!m) return;
+    if (!m || !state.authorized()) return;
     const hash = location.hash;
     const dialog = root.current!.closest("dialog")!;
     const snapshot = {
       ...p,
       top: dialog.scrollTop,
+      evidenceTop: dialog.querySelector(".ec-examples")?.scrollTop,
       focus: Array.from(dialog.querySelectorAll("button")).findIndex(
         (b) => b === document.activeElement,
       ),
     };
     const before = state.branch;
+    const restoreOrigin = state.captureOrigin();
     state.inspect(undefined);
     state.navigate({
       tab: destination(d.family),
@@ -97,6 +115,7 @@ export function Details({ preview: p }: { preview: Inspection }) {
         family: d.family,
       },
       back: () => {
+        if (!restoreOrigin()) return;
         state.navigate(before);
         if (location.hash !== hash) location.hash = hash;
         state.inspect(snapshot);
@@ -106,7 +125,9 @@ export function Details({ preview: p }: { preview: Inspection }) {
       location.hash = "analysis/overview";
   }
   async function more() {
+    if (busy || !state.authorized()) return;
     wait(true);
+    warn(false);
     try {
       const next = await state.client!.call<Detail>("findings", {
         revision,
@@ -114,14 +135,19 @@ export function Details({ preview: p }: { preview: Inspection }) {
         id: row.id,
         offset: d.more,
       });
-      if (next.revision !== revision || !state.authorized())
+      if (
+        next.revision !== revision ||
+        !state.authorized() ||
+        (next.more !== null && next.more <= d.more!)
+      )
         throw Error("expired");
       if (root.current)
         state.inspect({
-          ...p,
+          ...latest.current,
           data: {
             ...d,
             more: next.more,
+            links: [...d.links, ...next.links],
             support: [...d.support, ...next.support],
             contrary: [...d.contrary, ...next.contrary],
           },
@@ -132,48 +158,43 @@ export function Details({ preview: p }: { preview: Inspection }) {
       wait(false);
     }
   }
-  const unit = d.family === "lineup" ? "team-maps" : "team-rounds";
+  const map = d.family === "lineup";
+  const unit = map ? "team-maps" : "team-rounds";
+  const review = guidance(d.family);
+  const exact = !!m && !!replayTarget(m).eventId && state.authorized();
+  const qualifier =
+    d.reason ??
+    (d.recurring
+      ? "Repeated across comparable series"
+      : d.series === 1
+        ? "Evidence from one series"
+        : "Limited evidence for recurrence");
   return (
     <Dialog title="Finding Detail" close={close} closeLabel="Return">
       <div className="ec-inspect" ref={root}>
-        <p className="ec-kicker">
-          {selected.name} · {selected.map} · {d.dates}
-        </p>
+        {p.parent && (
+          <button onClick={p.close}>Back to previous finding</button>
+        )}
+        <div className="ec-finding-meta">
+          <span>
+            {selected.name} · {selected.map} · {d.dates}
+          </span>
+          <strong>
+            {row.score == null
+              ? "Unscored observation"
+              : "Score " + row.score + "/100"}
+          </strong>
+        </div>
         <h3>{row.sentence}</h3>
-        <p>
-          {row.score == null ? (
-            "Unscored observation"
-          ) : (
-            <>
-              <strong>Reference score {row.score}</strong> · Review priority,
-              not a probability.
-            </>
-          )}{" "}
-          {d.recurring
-            ? "Repeated across comparable series."
-            : d.series === 1
-              ? "Evidence from one series."
-              : "Limited support for recurrence."}{" "}
-          {d.association == null
-            ? "No qualified outcome comparison."
-            : "Matched outcome difference " +
-              d.association.toFixed(1) +
-              " percentage points. Association only."}
-        </p>
-        <h4>Tactical breakdown</h4>
-        <p>
-          {d.phase && d.phase + " · "}
-          {d.events === d.observed
-            ? "One recorded occurrence per supporting unit."
-            : "Multiple events can belong to a single " +
-              (d.family === "lineup" ? "map." : "round.")}
-        </p>
         <dl>
           {[
             ["Occurrences", d.events],
-            ["Supporting " + unit, d.observed],
+            ["Rounds", d.rounds],
+            ["Maps", d.maps],
             ["Series", d.series],
-            ...(d.total && d.known != null
+            ...(d.total &&
+            d.known != null &&
+            !d.reason?.startsWith("Conflicting")
               ? [
                   ["Comparable " + unit, d.known + " / " + d.total],
                   [
@@ -189,19 +210,41 @@ export function Details({ preview: p }: { preview: Inspection }) {
             </div>
           ))}
         </dl>
-        {!d.total && <p>No comparable denominator.</p>}
+        {d.observation && <p>{d.observation}</p>}
+        {d.reason && <p>{d.reason}.</p>}
         {d.known != null && d.known < d.observed && (
           <p>Only eligible observations enter the rate.</p>
         )}
+        {d.association != null && (
+          <p>
+            Association · Matched outcome difference {d.association.toFixed(1)}{" "}
+            percentage points. Other factors may explain the difference.
+          </p>
+        )}
+        <p>
+          <strong>Why it may matter</strong> · {review.context}
+        </p>
+        <p>
+          <strong>Preparation option</strong> · {review.option}
+        </p>
         <h4>Evidence</h4>
         <div className="ec-examples">
           {list.map((ex, i) => {
-            const anchor = ex.moments[0];
-            const contrary = i >= d.support.length;
+            const anchor = ex.moments[0],
+              contrary = i >= d.support.length;
+            const valid =
+              !!anchor && !!replayTarget(anchor).eventId && state.authorized();
+            const person = ex.person ?? anchor?.actor;
             return (
               <button
-                key={i}
-                disabled={!anchor}
+                key={JSON.stringify([
+                  ex.sid,
+                  ex.mapId,
+                  ex.round,
+                  anchor?.eventId,
+                  contrary,
+                ])}
+                disabled={!valid}
                 className={contrary ? "contrary" : ""}
                 aria-pressed={i === index}
                 onClick={() =>
@@ -213,18 +256,23 @@ export function Details({ preview: p }: { preview: Inspection }) {
                 }
               >
                 <b>
-                  {contrary ? "Contrary" : "Support"} · {ex.date} · {ex.map} ·
-                  Round {anchor?.round}
+                  {contrary ? "Contrary" : "Support"} · {ex.date} · {ex.name}
+                  {ex.opponent && " vs " + ex.opponent} · {ex.map} · Round{" "}
+                  {ex.round}
                 </b>
                 <span>
-                  {[
-                    ex.side,
-                    ex.person ?? anchor?.actor,
-                    anchor?.time,
-                    ex.phrase,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  {ex.phrase}
+                  {person &&
+                    !ex.phrase?.includes(person) &&
+                    " (" + person + ")"}
+                  {anchor?.time && " at " + anchor.time}.{" "}
+                  {contrary
+                    ? "This comparable " +
+                      (map ? "map" : "round") +
+                      " did not show the same pattern."
+                    : !valid
+                      ? "The exact event is unavailable."
+                      : ""}
                 </span>
               </button>
             );
@@ -236,57 +284,89 @@ export function Details({ preview: p }: { preview: Inspection }) {
           </button>
         )}
         {failed && <p role="alert">Additional evidence unavailable.</p>}
-        {!d.contrary.length && (
-          <p>
-            No eligible counterexample recorded. Other outcomes remain possible.
-          </p>
-        )}
-        <p>
-          {[
-            selected.agent,
-            selected.equipment != null &&
-              "Starting loadout " + selected.equipment + " credits",
-            selected.patch && "Patch " + selected.patch,
-            selected.lineup?.split("|").join(" · "),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        {selected.moments.map((v, i) => (
-          <button
-            key={i}
-            aria-pressed={p.related === i}
-            onClick={() => state.inspect({ ...p, related: i })}
-          >
-            Event {v.index + 1} · {describe(v)}
-          </button>
-        ))}
+        <div className="ec-moment-list">
+          {selected.moments.map((v, i) => (
+            <button
+              key={i}
+              aria-pressed={p.related === i}
+              disabled={!replayTarget(v).eventId}
+              onClick={() => state.inspect({ ...p, related: i })}
+            >
+              Event {v.index + 1} ·{" "}
+              {[v.actor, v.item, v.target && "→ " + v.target, v.time]
+                .filter(Boolean)
+                .join(" · ")}
+            </button>
+          ))}
+        </div>
         <div className="ec-actions">
           <button
             className="primary"
-            disabled={!m}
+            disabled={!exact}
             onClick={() =>
               state.jump(m, selected.team, [
                 selected.subject,
-                ...selected.moments.map((x) => x.player),
+                ...selected.moments.map((v) => v.player),
               ])
             }
           >
             View Replay
           </button>
-          <button disabled={!m} onClick={analysis}>
+          <button disabled={!exact} onClick={analysis}>
             Open Analysis
           </button>
-          <button aria-pressed={saved} onClick={() => state.toggle(row)}>
-            {saved ? "Remove bookmark" : "Add to briefing"}
+          <button
+            disabled={!exact || !state.current?.final}
+            aria-pressed={saved}
+            onClick={() => {
+              if (!state.add(row, undefined, m, qualifier)) warn(true);
+            }}
+          >
+            {saved ? "Added to briefing" : "Add to briefing"}
           </button>
-          <a href="#analysis/limits" onClick={() => state.inspect(undefined)}>
-            Limitations
-          </a>
         </div>
+        <details
+          open={p.limits}
+          onToggle={(e) => {
+            const limits = e.currentTarget.open;
+            if (limits !== !!p.limits) state.inspect({ ...p, limits });
+          }}
+        >
+          <summary>Limitations</summary>
+          <p>
+            {qualifier}. Each {map ? "map" : "round"} contributes at most once
+            to frequency. Occurrences count separate event references.
+          </p>
+          {row.score !== null && (
+            <>
+              <p>
+                The score sets review priority. It does not estimate a
+                probability. Impact carries 30%, evidence and frequency 20%
+                each, relevance and data quality 15% each. Missing components
+                contribute no points.
+              </p>
+              <ul>
+                {d.audit.components.map((c) => (
+                  <li key={c.name}>
+                    {c.name === "quality"
+                      ? "Data quality"
+                      : c.name[0].toUpperCase() + c.name.slice(1)}{" "}
+                    · {c.value == null ? c.reason : c.value.toFixed(2)}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                Weighted sum {d.audit.lower?.toFixed(2)} · upper bound{" "}
+                {d.audit.upper?.toFixed(2)} · {d.audit.complete}% complete.
+                Evidence accounts for concentration within a series.
+              </p>
+            </>
+          )}
+          {!d.total && <p>No comparable denominator.</p>}
+        </details>
         {!!d.related.length && (
           <section className="ec-findings">
-            <h4>Related findings</h4>
+            <h4>Related Findings</h4>
             {d.related.map((r) => (
               <FindingLink key={r.id} row={r} revision={revision} />
             ))}
@@ -295,4 +375,62 @@ export function Details({ preview: p }: { preview: Inspection }) {
       </div>
     </Dialog>
   );
+}
+function guidance(family: string) {
+  switch (family) {
+    case "opening":
+      return {
+        context:
+          "First contact can change the numbers available for the next duel.",
+        option:
+          "Review the first duel and compare an entry with a teammate close enough to trade.",
+      };
+    case "trade":
+    case "death":
+      return {
+        context:
+          "The timing of a response can leave a short window for a second duel.",
+        option:
+          "Check the recorded follow-up and consider a different spacing between teammates.",
+      };
+    case "lineup":
+      return {
+        context: "The lineup determines which abilities are available.",
+        option:
+          "Review this composition in preparation and compare the utility available for entry.",
+      };
+    case "utility":
+    case "sequence":
+    case "response":
+      return {
+        context:
+          "Ability timing may affect which options are available at contact.",
+        option:
+          "Compare the event order and consider delaying a second ability.",
+      };
+    case "spike":
+    case "retake":
+    case "postplant":
+      return {
+        context:
+          "The plant changes the time available to contest the objective.",
+        option:
+          "Review the plant and follow-up. Compare a different order for contesting the Spike.",
+      };
+    case "operator":
+    case "loadout":
+      return {
+        context:
+          "Equipment can change the ranges a team can contest. Possession alone does not establish a purchase.",
+        option:
+          "Review the starting equipment and consider an alternative angle.",
+      };
+    default:
+      return {
+        context:
+          "Recorded spacing can help identify moments to review for coordination. Gaps leave movement uncertain.",
+        option:
+          "Review the recorded positions and compare an alternative entry in preparation.",
+      };
+  }
 }

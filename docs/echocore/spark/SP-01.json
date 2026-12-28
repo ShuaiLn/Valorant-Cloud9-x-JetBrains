@@ -1,0 +1,1711 @@
+{
+  "build": "6baee49 + HANDOFF-SP-00-003 working tree",
+  "start": "2026-12-27T00:58:03-08:00",
+  "plan": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+  "predecessor": "26375dba3e8a8bfd42fcba2c54ec720fbde57dfc0d037fff58b62b388a43715b",
+  "schema": "020",
+  "api": "v1",
+  "policy": "SP-00-003 unchanged",
+  "G1": "BLOCKED / owner permits local G2-G5 despite 641 operations and genuine backup evidence pending before release",
+  "G2": "PASS",
+  "G3": "PASS",
+  "G4": "PASS",
+  "G5": "PASS",
+  "requirements": {
+    "REQ-VISION-48-645": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / M owners and limits"
+    },
+    "REQ-VISION-48-646": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / CAP-01 only. Later checkpoints remain assigned"
+    },
+    "REQ-VISION-48-647": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Canonical pooling and deterministic rank"
+    },
+    "REQ-VISION-48-648": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Compressed core and paged dictionary-backed details"
+    },
+    "REQ-VISION-48-649": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Overflow veto, release and retry"
+    },
+    "REQ-VISION-48-650": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Wire limits and project round reassembly"
+    },
+    "REQ-VISION-48-651": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Headroom investigation and repeated measurement"
+    },
+    "REQ-VISION-48-652": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / 20 cycles of inspection, eviction, restoration and replacement"
+    },
+    "REQ-VISION-48-653": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / 10/12 pooled and 38/3 margin"
+    },
+    "REQ-VISION-48-1122": {
+      "owner": "SP-01A",
+      "test": "AT-BUDGET",
+      "state": "PASS",
+      "evidence": "SP-01A / Two real Worker instances, controlled overlapping requests and interruption, three engines"
+    },
+    "REQ-VISION-48-654": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / manifest and shared source stream"
+    },
+    "REQ-VISION-48-655": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / encrypted reservation and interrupted hold"
+    },
+    "REQ-VISION-48-656": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / deferred atomic swap"
+    },
+    "REQ-VISION-48-657": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / A remains readable after failed B"
+    },
+    "REQ-VISION-48-658": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / binding, expiry and 24 h"
+    },
+    "REQ-VISION-48-659": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / eleventh eviction and reconstruction"
+    },
+    "REQ-VISION-48-660": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / attempt and byte preflight"
+    },
+    "REQ-VISION-48-661": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / independent storage classes"
+    },
+    "REQ-VISION-48-662": {
+      "owner": "SP-01B",
+      "test": "AT-ACQUIRE",
+      "state": "PASS",
+      "evidence": "SP-01B / generation and cancellation"
+    },
+    "REQ-VISION-48-1123": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-RESTORE",
+      "state": "PASS",
+      "evidence": "SP-01B / warm session and receipt"
+    },
+    "REQ-VISION-48-1124": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-RESTORE",
+      "state": "PASS",
+      "evidence": "SP-01B / navigation and replacement"
+    },
+    "REQ-VISION-48-1125": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-RESTORE",
+      "state": "PASS",
+      "evidence": "SP-01B / denied, logout and expiry"
+    },
+    "REQ-VISION-48-1126": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-SEPARATION",
+      "state": "PASS",
+      "evidence": "SP-01B / independent state checks"
+    },
+    "REQ-VISION-48-1127": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-SEPARATION",
+      "state": "PASS",
+      "evidence": "SP-01B / network and Worker interruption"
+    },
+    "REQ-VISION-48-1128": {
+      "owner": "SP-01B",
+      "test": "AT-ACCESS-SEPARATION",
+      "state": "PASS",
+      "evidence": "SP-01B / cache cutoff and selective repair"
+    },
+    "REQ-VISION-48-1129": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-PROGRESS",
+      "state": "PASS",
+      "evidence": "SP-01B / top bar from initialization"
+    },
+    "REQ-VISION-48-1130": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-PROGRESS",
+      "state": "PASS",
+      "evidence": "SP-01B / unknown and 2 of 5 frames"
+    },
+    "REQ-VISION-48-1131": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-PROGRESS",
+      "state": "PASS",
+      "evidence": "SP-01B / Start remains separate"
+    },
+    "REQ-VISION-48-1132": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-PROGRESS",
+      "state": "PASS",
+      "evidence": "SP-01B / current owner and Retry"
+    },
+    "REQ-VISION-48-1133": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-RELOAD",
+      "state": "PASS",
+      "evidence": "SP-01B / single focused dialog"
+    },
+    "REQ-VISION-48-1134": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-RELOAD",
+      "state": "PASS",
+      "evidence": "SP-01B / one partition repair"
+    },
+    "REQ-VISION-48-1135": {
+      "owner": "SP-01B",
+      "test": "AT-GRID-RELOAD",
+      "state": "PASS",
+      "evidence": "SP-01B / checked position, exit and single resume"
+    },
+    "REQ-VISION-48-663": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / choice epoch and refresh guard"
+    },
+    "REQ-VISION-48-664": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / background preparation versus requested series"
+    },
+    "REQ-VISION-48-665": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / no map substitution"
+    },
+    "REQ-VISION-48-666": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / scope, binding and patch mismatch"
+    },
+    "REQ-VISION-48-667": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / compatible replay player and tab"
+    },
+    "REQ-VISION-48-668": {
+      "owner": "SP-01C",
+      "test": "AT-RACE",
+      "state": "PASS",
+      "evidence": "SP-01C / requested target retained for retry"
+    },
+    "REQ-VISION-48-669": {
+      "owner": "SP-01C",
+      "test": "AT-RETRY",
+      "state": "PASS",
+      "evidence": "SP-01C / verified Findings prefix and VR-06"
+    },
+    "REQ-VISION-48-670": {
+      "owner": "SP-01C",
+      "test": "AT-RETRY",
+      "state": "PASS",
+      "evidence": "SP-01C / five rapid clicks and second failure"
+    },
+    "REQ-VISION-48-671": {
+      "owner": "SP-01C",
+      "test": "AT-RETRY",
+      "state": "PASS",
+      "evidence": "SP-01C / denial versus absence and expired retry"
+    },
+    "REQ-VISION-48-672": {
+      "owner": "SP-01C",
+      "test": "AT-RETRY",
+      "state": "PASS",
+      "evidence": "SP-01C / obsolete requests aborted"
+    },
+    "REQ-VISION-48-673": {
+      "owner": "SP-01C",
+      "test": "AT-START",
+      "state": "PASS",
+      "evidence": "SP-01C / 14 percent disconnect and recovery"
+    },
+    "REQ-VISION-48-674": {
+      "owner": "SP-01C",
+      "test": "AT-START",
+      "state": "PASS",
+      "evidence": "SP-01C / separate fresh and restored runs, independent G5 follows"
+    },
+    "REQ-VISION-48-675": {
+      "owner": "SP-01C",
+      "test": "AT-START",
+      "state": "PASS",
+      "evidence": "SP-01C / explicit cancellation and retry"
+    },
+    "REQ-VISION-48-1136": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-LOSS",
+      "state": "PASS",
+      "evidence": "SP-01C / manifest and encrypted record checks"
+    },
+    "REQ-VISION-48-1137": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-LOSS",
+      "state": "PASS",
+      "evidence": "SP-01C / withdraw affected reads"
+    },
+    "REQ-VISION-48-1138": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-LOSS",
+      "state": "PASS",
+      "evidence": "SP-01C / local round, corruption, index and Worker recovery"
+    },
+    "REQ-VISION-48-1139": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-LOSS",
+      "state": "PASS",
+      "evidence": "SP-01C / one dialog after local miss"
+    },
+    "REQ-VISION-48-1140": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-LOSS",
+      "state": "PASS",
+      "evidence": "SP-01C / redundant source, missing input and access separation"
+    },
+    "REQ-VISION-48-1141": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-RELOAD",
+      "state": "PASS",
+      "evidence": "SP-01C / failed reload, coalescing and selective retry"
+    },
+    "REQ-VISION-48-1142": {
+      "owner": "SP-01C",
+      "test": "AT-GRID-RELOAD",
+      "state": "PASS",
+      "evidence": "SP-01C / old errors, cancellation and grant loss"
+    }
+  },
+  "checkpoint": {
+    "time": "2026-12-27T01:08:32-08:00",
+    "changes": "Compressed core, death, evidence, ranking and projection readers. Interned denominator sets. Worker request and reply guards and event paging. Additive allowlists.",
+    "tests": "47 focused Vitest and three budget tests passed. 32 Python passes, one allowlist failure corrected and retested PASS. Initial build passed.",
+    "remaining": "Validate final application, actual inputs, recovery and 20-cycle measurements. Pin changes and verify restoration before G2."
+  },
+  "capacityAttempts": [
+    {
+      "evidence": "cap-chromium-1798362377418.json",
+      "sha256": "cbb64b0faeb465c36dc2025a03604b6c77e2a0e57ce9bb3ea829ff03838aaffd",
+      "runs": 14,
+      "peak": 3445116,
+      "cold50": 13119.90000000596
+    },
+    {
+      "evidence": "cap-chromium-1798362423435.json",
+      "sha256": "3d73de17a9d0f511e52af2f43c26ba7322effd4c97dd3f464623082c99210b17",
+      "runs": 14,
+      "peak": 3445116,
+      "cold50": 198.69999998807907
+    }
+  ],
+  "privateRoot": "D:/Temp/Spark-SP01-0058",
+  "SP-01A": {
+    "start": "2026-12-27T00:58:03-08:00",
+    "build": "Vite 7.3.8. Worker capacity revision 1. Original readers and API v1, schema 020, source and method identities unchanged.",
+    "files": "changes-sp01a.json plus scripts/echocore_pins.py, the four cap checks, this trace and the EchoCore ledger",
+    "source": "32101122da3427dbc50348c5f4d8c6603a5482f39733bf36f3b51b9b4b5ccf4f",
+    "bundle": "c343b7e37a7cfce1a3bc97c78585408cbb3ae13b9a4401050e083cb79fdef5fd",
+    "device": "Windows, 13th Gen Intel(R) Core(TM) i7-13700H",
+    "scope": "Offline. Private SP-00-003 fixture pins, controlled sample v1 and local Supabase-compatible PostgreSQL only. No new privileges.",
+    "limits": {
+      "target": 7340032,
+      "hard": 8388608,
+      "wire": 524288,
+      "events": 100,
+      "resident": 10
+    },
+    "attempts": [
+      "First packaging check failed. Added capacity.ts to the explicit source and deployment lists. Recheck passed.",
+      "First grid33 run passed 11 of 12. Five-series Economy missed its 10 s deadline. Resolve continuations against the checked binding without decoding all series on each page. Full grid33 rerun passed 12 of 12.",
+      "First pin reader collided with a later closure variable. Renamed its local map and validated both projections.",
+      "Controlled recovery launcher first served the TS Worker as HTML. Corrected the fixture and measured registration and removal through actual EventTarget hooks.",
+      "First visual pair inherited the dark default. Repeat with explicit saved modes and keyboard Tab.",
+      "Initial 5-series retention 5275439 plus simulated 2097152 would exceed the target by 32559. Avoid retaining positive units twice and reconstruct the exact rational base using the original components. Remeasured with allocated future buffers."
+    ],
+    "testing": {
+      "Unit Test": "PASS 192 Vitest, 30 files. 32 Python plus the repaired packaging case. Python 3.12.8.",
+      "Integration Test": "PASS preparation33 12, grid33 12. Offline on loopback HTTPS and temporary local identities.",
+      "E2E Test": "PASS 12 grid33, 12 preparation33, 3 findings33 and acceptance33. Additional forced storage failure, focus, keyboard Retry and checked re-entry on three engines in two themes. Initial shared listener test failed when HTTPS suite ended. Repeated in isolation.",
+      "Real-data Validation": "PASS at existing authorized 1/3/5 offline scope",
+      "Model Validation": "NOT_APPLICABLE no trained model change",
+      "Coach Evaluation": "NOT_APPLICABLE no coaching claim",
+      "static": "tsc, build, 103 Playwright checks inventoried, scripts.validate, 78 unique packages, 278 dependency edges in order. Phase counts 5/6/6/5/12/9/6/16/7/6. No emitted maps.",
+      "inspection": "Source-only recovery, delta allowlist and compiled output checked. No production, real commerce, restricted payload or native device claim. Historical denied reads and exports unchanged."
+    },
+    "reproduce": "From frontend run npm test, npm run build, node ../docs/echocore/spark/checks/cap.cjs chromium and cap-recovery.cjs for each engine. Use D-drive TEMP and the pinned Playwright cache. From root use the isolated.py launcher with ui.py ENGINE N 20 or ui-verified.py ENGINE 1 1 constrained under the private D-drive run root. Use suites.py 0 3 1 for real offline suites. Differentiate the instrumented Worker from the unchanged browser suite. The service listener cleanup change is exercised directly by cap-recovery and the verified build.",
+    "M": {
+      "matrix": "Controlled. Original and split order, each with a fresh Worker then warm identical read, no provider or vault, no transfers or holds. Twenty rounds per series and 240 distinct local patterns plus shared support. Columns in bytes, times in ms. Starting analytical retention zero. Retention measured by owned encoded buffers plus key charges, no pooling. Scratch covers measured codec buffers only. Browser heap includes objects and garbage. Native allocator, renderer, GPU and geometry peaks unavailable.",
+      "runs": [
+        {
+          "series": 1,
+          "mode": "cold",
+          "inputs": 3125,
+          "increment": 30551,
+          "settled": 33676,
+          "peakWithSimulation": 2130828,
+          "headroom": 6257780,
+          "codecPeak": 187241,
+          "request": 196,
+          "response": 24572,
+          "evictions": 0,
+          "ranked": 241,
+          "ms": {
+            "load": 4.399999991059303,
+            "ranking": 17.600000008940697,
+            "pages": 1.7999999970197678,
+            "detailOracleProjection": 26.200000002980232,
+            "warm": 1.5999999940395355
+          }
+        },
+        {
+          "series": 1,
+          "mode": "split",
+          "inputs": 3125,
+          "increment": 30551,
+          "settled": 33676,
+          "peakWithSimulation": 2130828,
+          "headroom": 6257780,
+          "codecPeak": 187241,
+          "request": 196,
+          "response": 24572,
+          "evictions": 0,
+          "ranked": 241,
+          "ms": {
+            "load": 3.7000000029802322,
+            "ranking": 15.700000002980232,
+            "pages": 1.5,
+            "detailOracleProjection": 21,
+            "warm": 1.5
+          }
+        },
+        {
+          "series": 3,
+          "mode": "cold",
+          "inputs": 9375,
+          "increment": 76773,
+          "settled": 86148,
+          "peakWithSimulation": 2183300,
+          "headroom": 6205308,
+          "codecPeak": 201221,
+          "request": 196,
+          "response": 24706,
+          "evictions": 0,
+          "ranked": 721,
+          "ms": {
+            "load": 6.100000008940697,
+            "ranking": 29.799999997019768,
+            "pages": 5.9000000059604645,
+            "detailOracleProjection": 41.29999999701977,
+            "warm": 2.2999999970197678
+          }
+        },
+        {
+          "series": 3,
+          "mode": "split",
+          "inputs": 9375,
+          "increment": 76794,
+          "settled": 86169,
+          "peakWithSimulation": 2183321,
+          "headroom": 6205287,
+          "codecPeak": 201252,
+          "request": 196,
+          "response": 24706,
+          "evictions": 0,
+          "ranked": 721,
+          "ms": {
+            "load": 18.5,
+            "ranking": 25.399999991059303,
+            "pages": 6.4000000059604645,
+            "detailOracleProjection": 40.70000000298023,
+            "warm": 3
+          }
+        },
+        {
+          "series": 5,
+          "mode": "cold",
+          "inputs": 15625,
+          "increment": 123670,
+          "settled": 139295,
+          "peakWithSimulation": 2236447,
+          "headroom": 6152161,
+          "codecPeak": 204556,
+          "request": 196,
+          "response": 24858,
+          "evictions": 0,
+          "ranked": 1201,
+          "ms": {
+            "load": 10.099999994039536,
+            "ranking": 51.70000000298023,
+            "pages": 13.5,
+            "detailOracleProjection": 59.79999999701977,
+            "warm": 4.300000011920929
+          }
+        },
+        {
+          "series": 5,
+          "mode": "split",
+          "inputs": 15625,
+          "increment": 123699,
+          "settled": 139324,
+          "peakWithSimulation": 2236476,
+          "headroom": 6152132,
+          "codecPeak": 204573,
+          "request": 196,
+          "response": 24858,
+          "evictions": 0,
+          "ranked": 1201,
+          "ms": {
+            "load": 25.5,
+            "ranking": 41.70000000298023,
+            "pages": 11.599999994039536,
+            "detailOracleProjection": 59.30000001192093,
+            "warm": 3.5
+          }
+        },
+        {
+          "series": 10,
+          "mode": "cold",
+          "inputs": 31255,
+          "increment": 240095,
+          "settled": 271350,
+          "peakWithSimulation": 2368502,
+          "headroom": 6020106,
+          "codecPeak": 210615,
+          "request": 196,
+          "response": 25218,
+          "evictions": 0,
+          "ranked": 2401,
+          "ms": {
+            "load": 17.30000001192093,
+            "ranking": 83.79999999701977,
+            "pages": 23,
+            "detailOracleProjection": 108.3999999910593,
+            "warm": 5.700000002980232
+          }
+        },
+        {
+          "series": 10,
+          "mode": "split",
+          "inputs": 31255,
+          "increment": 240140,
+          "settled": 271395,
+          "peakWithSimulation": 2368547,
+          "headroom": 6020061,
+          "codecPeak": 210633,
+          "request": 196,
+          "response": 25218,
+          "evictions": 0,
+          "ranked": 2401,
+          "ms": {
+            "load": 31.099999994039536,
+            "ranking": 76.1000000089407,
+            "pages": 23.5,
+            "detailOracleProjection": 109.5,
+            "warm": 5.399999991059303
+          }
+        },
+        {
+          "series": 11,
+          "mode": "cold",
+          "inputs": 34401,
+          "increment": 263394,
+          "settled": 297795,
+          "peakWithSimulation": 2394947,
+          "headroom": 5993661,
+          "codecPeak": 211849,
+          "request": 196,
+          "response": 25291,
+          "evictions": 1,
+          "ranked": 2641,
+          "ms": {
+            "load": 22.099999994039536,
+            "ranking": 89,
+            "pages": 24.900000005960464,
+            "detailOracleProjection": 122.70000000298023,
+            "warm": 14.399999991059303
+          }
+        },
+        {
+          "series": 11,
+          "mode": "split",
+          "inputs": 34401,
+          "increment": 263383,
+          "settled": 297784,
+          "peakWithSimulation": 2394936,
+          "headroom": 5993672,
+          "codecPeak": 211842,
+          "request": 196,
+          "response": 25291,
+          "evictions": 1,
+          "ranked": 2641,
+          "ms": {
+            "load": 35.20000000298023,
+            "ranking": 80.79999999701977,
+            "pages": 24,
+            "detailOracleProjection": 126.90000000596046,
+            "warm": 8.5
+          }
+        },
+        {
+          "series": 25,
+          "mode": "cold",
+          "inputs": 78449,
+          "increment": 588916,
+          "settled": 667365,
+          "peakWithSimulation": 2764517,
+          "headroom": 5624091,
+          "codecPeak": 229858,
+          "request": 196,
+          "response": 26314,
+          "evictions": 15,
+          "ranked": 6001,
+          "ms": {
+            "load": 69.8999999910593,
+            "ranking": 183.29999999701977,
+            "pages": 69.40000000596046,
+            "detailOracleProjection": 290.90000000596046,
+            "warm": 18.399999991059303
+          }
+        },
+        {
+          "series": 25,
+          "mode": "split",
+          "inputs": 78451,
+          "increment": 588948,
+          "settled": 667399,
+          "peakWithSimulation": 2764551,
+          "headroom": 5624057,
+          "codecPeak": 228864,
+          "request": 196,
+          "response": 26314,
+          "evictions": 15,
+          "ranked": 6001,
+          "ms": {
+            "load": 98.69999998807907,
+            "ranking": 225.90000000596046,
+            "pages": 61.900000005960464,
+            "detailOracleProjection": 313.09999999403954,
+            "warm": 16.700000002980232
+          }
+        },
+        {
+          "series": 50,
+          "mode": "cold",
+          "inputs": 157120,
+          "increment": 1176209,
+          "settled": 1333329,
+          "peakWithSimulation": 3430481,
+          "headroom": 4958127,
+          "codecPeak": 261548,
+          "request": 196,
+          "response": 28147,
+          "evictions": 40,
+          "ranked": 12001,
+          "ms": {
+            "load": 153.79999999701977,
+            "ranking": 408.90000000596046,
+            "pages": 122.5,
+            "detailOracleProjection": 594.2999999970198,
+            "warm": 29.799999997019768
+          }
+        },
+        {
+          "series": 50,
+          "mode": "split",
+          "inputs": 157120,
+          "increment": 1176320,
+          "settled": 1333440,
+          "peakWithSimulation": 3430592,
+          "headroom": 4958016,
+          "codecPeak": 261573,
+          "request": 196,
+          "response": 28147,
+          "evictions": 40,
+          "ranked": 12001,
+          "ms": {
+            "load": 166.09999999403954,
+            "ranking": 379.6000000089407,
+            "pages": 127.5,
+            "detailOracleProjection": 525.1999999880791,
+            "warm": 43.20000000298023
+          }
+        }
+      ],
+      "rotation": {
+        "cycles": 20,
+        "reconstructed": 20,
+        "settled": [
+          297786,
+          297818,
+          297795,
+          297784,
+          297845,
+          297821,
+          297811,
+          297802,
+          297759,
+          297821,
+          297784,
+          297786,
+          297818,
+          297795,
+          297784,
+          297845,
+          297821,
+          297811,
+          297802,
+          297759
+        ],
+        "reason": "11-member compression order repeats as the cold member rotates through ten residents. Same population, same rank and evidence after every rebuild."
+      },
+      "offline": [
+        {
+          "series": 1,
+          "warm": false,
+          "engine": "160.0.8195.19",
+          "ms": 5307,
+          "feedback": [
+            4.100000008940697
+          ],
+          "before": 0,
+          "settled": 697914,
+          "peak": 697914,
+          "atPeak": {
+            "deaths": 13213,
+            "core": 368916,
+            "contributions": 148934,
+            "dictionary": 421,
+            "ranking": 52645,
+            "projection": 113785
+          },
+          "simulation": 2097152,
+          "peakWithSimulation": 2795066,
+          "remaining": 5593542,
+          "request": 723,
+          "response": 189203,
+          "codecPeak": 3290877,
+          "positions": 471068,
+          "encryptedBodies": 9030238,
+          "attempts": 6,
+          "bytes": 6989710,
+          "decodes": 1,
+          "peakPending": 2,
+          "endPending": 0,
+          "seriesTransfers": 1
+        },
+        {
+          "series": 1,
+          "warm": true,
+          "engine": "160.0.8195.19",
+          "ms": 2889,
+          "feedback": [
+            3.300000011920929
+          ],
+          "before": 0,
+          "settled": 697914,
+          "peak": 697914,
+          "atPeak": {
+            "deaths": 13213,
+            "core": 368916,
+            "contributions": 148934,
+            "dictionary": 421,
+            "ranking": 52645,
+            "projection": 113785
+          },
+          "simulation": 2097152,
+          "peakWithSimulation": 2795066,
+          "remaining": 5593542,
+          "request": 723,
+          "response": 189203,
+          "codecPeak": 3290877,
+          "positions": 471068,
+          "encryptedBodies": 9030238,
+          "attempts": 0,
+          "bytes": 0,
+          "decodes": 0,
+          "peakPending": 2,
+          "endPending": 0,
+          "seriesTransfers": 0
+        },
+        {
+          "series": 3,
+          "warm": false,
+          "engine": "160.0.8195.19",
+          "ms": 21576,
+          "feedback": [
+            3.2000000029802322
+          ],
+          "before": 0,
+          "settled": 3768850,
+          "peak": 3768850,
+          "atPeak": {
+            "deaths": 78812,
+            "core": 2350722,
+            "contributions": 921820,
+            "dictionary": 2308,
+            "ranking": 279854,
+            "projection": 135334
+          },
+          "simulation": 2097152,
+          "peakWithSimulation": 5866002,
+          "remaining": 2522606,
+          "request": 3023,
+          "response": 251064,
+          "codecPeak": 8603062,
+          "positions": 3739317,
+          "encryptedBodies": 14375650,
+          "attempts": 8,
+          "bytes": 11909882,
+          "decodes": 3,
+          "peakPending": 2,
+          "endPending": 0,
+          "seriesTransfers": 3
+        },
+        {
+          "series": 5,
+          "warm": false,
+          "engine": "160.0.8195.19",
+          "ms": 27571,
+          "feedback": [
+            3.3999999910593033
+          ],
+          "before": 0,
+          "settled": 5182602,
+          "peak": 5182602,
+          "atPeak": {
+            "deaths": 110070,
+            "core": 3239097,
+            "contributions": 1289128,
+            "dictionary": 3111,
+            "ranking": 402319,
+            "projection": 138877
+          },
+          "simulation": 2097152,
+          "peakWithSimulation": 7279754,
+          "remaining": 1108854,
+          "request": 4163,
+          "response": 172696,
+          "codecPeak": 8603062,
+          "positions": 5115631,
+          "encryptedBodies": 9378083,
+          "attempts": 10,
+          "bytes": 14025455,
+          "decodes": 5,
+          "peakPending": 2,
+          "endPending": 0,
+          "seriesTransfers": 5
+        }
+      ],
+      "warmCycles": {
+        "count": 20,
+        "retained": 697914,
+        "returnedNodes": [
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018,
+          1018
+        ],
+        "pageHeap": [
+          25330046,
+          25448906,
+          33388803,
+          42120493,
+          44843510,
+          39354810,
+          40072390,
+          25607090,
+          48533620,
+          37098275,
+          58077250,
+          25980120,
+          47788974,
+          49654841,
+          56941308,
+          25877863,
+          47797088,
+          49472315,
+          55429387,
+          26133804
+        ],
+        "state": "Finding Detail, Escape, six tabs, return. No remaining dialog, no new source transfer. Heap varies across collections."
+      },
+      "recovery": {
+        "chromium": {
+          "engine": "160.0.8195.19",
+          "sample": {
+            "before": 10000000,
+            "metrics": {
+              "live": 0,
+              "peak": 2,
+              "retired": 2,
+              "listeners": 0,
+              "peakListeners": 6,
+              "abort": 0,
+              "peakAbort": 2,
+              "progress": 3,
+              "errors": 0
+            },
+            "peakPending": 2,
+            "referenceBytes": 3154,
+            "buffer": 524288,
+            "overlapping": 2,
+            "settled": 0,
+            "dialogs": 0,
+            "after": 10000000
+          },
+          "scope": "Cold plus 20 controlled dual Worker cycles with production Client, two interrupted requests, late failure, retry, teardown and actual reload. Synthetic buffer separate from analytical products. No provider holds in this fixture."
+        },
+        "firefox": {
+          "engine": "162.0",
+          "sample": {
+            "before": null,
+            "metrics": {
+              "live": 0,
+              "peak": 2,
+              "retired": 2,
+              "listeners": 0,
+              "peakListeners": 6,
+              "abort": 0,
+              "peakAbort": 2,
+              "progress": 3,
+              "errors": 0
+            },
+            "peakPending": 2,
+            "referenceBytes": 3154,
+            "buffer": 524288,
+            "overlapping": 2,
+            "settled": 0,
+            "dialogs": 0,
+            "after": null
+          },
+          "scope": "Cold plus 20 controlled dual Worker cycles with production Client, two interrupted requests, late failure, retry, teardown and actual reload. Synthetic buffer separate from analytical products. No provider holds in this fixture."
+        },
+        "webkit": {
+          "engine": "27.2",
+          "sample": {
+            "before": null,
+            "metrics": {
+              "live": 0,
+              "peak": 2,
+              "retired": 2,
+              "listeners": 0,
+              "peakListeners": 6,
+              "abort": 0,
+              "peakAbort": 2,
+              "progress": 3,
+              "errors": 0
+            },
+            "peakPending": 2,
+            "referenceBytes": 3154,
+            "buffer": 524288,
+            "overlapping": 2,
+            "settled": 0,
+            "dialogs": 0,
+            "after": null
+          },
+          "scope": "Cold plus 20 controlled dual Worker cycles with production Client, two interrupted requests, late failure, retry, teardown and actual reload. Synthetic buffer separate from analytical products. No provider holds in this fixture."
+        }
+      }
+    },
+    "Q": "Controlled independent digests for all candidates at seven sizes, all pages. Original, reverse, fixed shuffle and 1/3/5 batches, duplications, abort/retry, cache and eviction. Exact 10/12, 38/3 pre-rounding lead, full eligibility masks. Seven focus projections and details compared with uncompressed reader. Existing Operator and Utility, contrary examples, grouped denominators, historical clocks, unknown and observed zero regression retained. Future alternative methods and normalization await their owning stages.",
+    "restrictions": "No remote acquisition. No certified large real cohorts. Exact historic failing source unavailable, historical re-execution BLOCKED. Arithmetic and current 3/5 runs and controlled regressions stay separate. No native Safari, hardware phone or low-power claim. Owner review, judge access, 641, ISSUE-008 and VERIFY-037 held.",
+    "next": "G3. Start SP-01B with the existing pinned source stream, encrypted vault and restore checks.",
+    "time": "2026-12-27T01:21:58-08:00",
+    "visual": [
+      {
+        "engine": "chromium",
+        "width": 1440,
+        "theme": "light",
+        "feedback": 4.0999999940395355,
+        "events": 1,
+        "result": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "width": 360,
+        "theme": "dark",
+        "feedback": 2.9000000059604645,
+        "events": 0,
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "width": 1440,
+        "theme": "light",
+        "feedback": 4,
+        "events": 1,
+        "result": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "width": 360,
+        "theme": "dark",
+        "feedback": 4,
+        "events": 0,
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "width": 1440,
+        "theme": "light",
+        "feedback": 8,
+        "events": 1,
+        "result": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "width": 360,
+        "theme": "dark",
+        "feedback": 3,
+        "events": 0,
+        "result": "PASS"
+      }
+    ],
+    "evidence": {
+      "build4.log": "4432ca0468a3e677bdd64b2ef817be0ed3f18a798041e4a22ca9643690d152b3",
+      "target.log": "c3fd25737e0d001036adf71f42810728129ea8c04f110ed7cfd21ee32a6e0dc2",
+      "target2.log": "49d9f2aff06864ff070707811f2c9a2e916b11bcf6587137a4c6309ba6b774ee",
+      "all2.log": "edf43a8f2b46862ace2df1df6d1676715d8a1acdec7525e51b9907f9c78e7c71",
+      "validate3.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+      "suites.log": "23f3741911f561cb8b555b6b3e3c4bed89dcc1822c3e9f27fa6e669963dafb48",
+      "final-suites.log": "d6d93e4f05c356114e213aea541ddf44c301530e3ae4a760aacaec9b1fa01783",
+      "suite0.json": "1120d6f399384d319f90b37a5803945f1919a773b315f059e48b3f148b493b59",
+      "suite3.json": "98c16bb9c03aab1cab9f1f494a235f2b2230769af9d4c5eb606b118ab7b51233",
+      "suite1.json": "410f4a442ce0f71a906cfc399f0686671b7c42c11d89027868eac92f9ba15e1b",
+      "pw-list.log": "d0551afcb679c85730a5713e80d8798baa7fc258555c2f543dff92814aead70a",
+      "constraint-chromium-1440-1798363162193.json": "e35067014abbf5270a9bedf9cb8f2503b97a24cb29a7f21acf55297d609ef694",
+      "constraint-chromium-1440-1798363162193.png": "411dd099d522c47cb1262bc09b6b93041e18bef7e4fb65a33216041a579822c8",
+      "constraint-chromium-1440-1798363162193-after.png": "984f65d32409e4a7e934fa16be9ef3196bb455d761554abc8db31284745dfe0f",
+      "constraint-chromium-360-1798363167100.json": "a4945fac784602b6b5c3c99682f27faed3b7e0f877785b03222e6084b5c3854b",
+      "constraint-chromium-360-1798363167100.png": "61d9c4db4a7973af2b484cb5df51483c064645d16bbd820e6e80536236ddfab4",
+      "constraint-chromium-360-1798363167100-after.png": "5b34b6328f16bc89bb333da96112fad376e94a2c79629ea22e8411773ceed3aa",
+      "constraint-firefox-1440-1798363273909.json": "c68aaa5e64d8253496541b1b9bb7123d5ea587dac116428b9708bb3215aeacb8",
+      "constraint-firefox-1440-1798363273909.png": "a60623be6465e50ed22b450ba623b6a61bfd37c1421664d5be58d4408bae755b",
+      "constraint-firefox-1440-1798363273909-after.png": "9f6ad3c425a6dfb70dd92d9d95de94c49331fb9279c6ca78fa4f7a77f977de76",
+      "constraint-firefox-360-1798363280808.json": "d353ae3db6c405959f1a693f8fe011cf2347a2a8a4d60adf3de5e70d62d413a6",
+      "constraint-firefox-360-1798363280808.png": "5f9d4eefd9a881a60923ed0da1b6722b4210dbb4ded29ccc08dba0e0286e39fc",
+      "constraint-firefox-360-1798363280808-after.png": "2b70795780153758f4e602f9741b79e9dfd69ed922b5ba5fdeda899657551079",
+      "constraint-webkit-1440-1798363286911.json": "2cfc38f78d38eaefe5d545340d968110ab58acd69687b341bb7a2887de14c60e",
+      "constraint-webkit-1440-1798363286911.png": "a781b81c089c86fc520b3a77388343df857a9db76a4edd0f759e07b493959783",
+      "constraint-webkit-1440-1798363286911-after.png": "c67c0a0e905e071b47c2224550bc8b4ccdfe1ced07a74ed3913c1b9f7d353ced",
+      "constraint-webkit-360-1798363294408.json": "d8cc113517cb82ea8999d8801cae190654fa59e4b37dbbcaa1afac93995c8b93",
+      "constraint-webkit-360-1798363294408.png": "c77c904eed8e5a817d7e8e15fed79803fc2bf8b85ded62182c298839efc1aa1c",
+      "constraint-webkit-360-1798363294408-after.png": "acb71bf970484d3de025fd188701a7b7b4b3ac460a23f57d69d0fb83a5f639f3",
+      "cap-chromium-1798362377418.json": "cbb64b0faeb465c36dc2025a03604b6c77e2a0e57ce9bb3ea829ff03838aaffd",
+      "cap-chromium-1798362423435.json": "3d73de17a9d0f511e52af2f43c26ba7322effd4c97dd3f464623082c99210b17",
+      "cap-chromium-1798362639766.json": "83cb56f7d89a5fdc463935855c09fe911029dd67d295e9da8f8b07d50edffb34",
+      "cap-chromium-1798362976277.json": "b978775e57b13730b12dd555649bcc8b67c757ce861f6de2e4de9037987049c3",
+      "cycles-chromium-1798362788770.json": "79035289c9d7f96c54fc17118a8252a0e34ced1c0aa8e22ab0eff9e2492ffc75",
+      "cycles-chromium-1798362961785.json": "79035289c9d7f96c54fc17118a8252a0e34ced1c0aa8e22ab0eff9e2492ffc75",
+      "cycles-firefox-1798362792822.json": "5c31f895c4cd642111a57197ffeadcf6fc59332dfa1684aee992fe444f1adf31",
+      "cycles-firefox-1798362965816.json": "5c31f895c4cd642111a57197ffeadcf6fc59332dfa1684aee992fe444f1adf31",
+      "cycles-webkit-1798362800018.json": "856aadac589e71003335dbeadb92572aee0b78077dfd8c7b94fb1154311c13c7",
+      "cycles-webkit-1798362972735.json": "856aadac589e71003335dbeadb92572aee0b78077dfd8c7b94fb1154311c13c7",
+      "ui-chromium-1-1798362850031.json": "af5012a62037aa9beb82e88596feab2ca11ddeffdcb5ce8130921572fd55f263",
+      "ui-chromium-1-1798362966924.json": "326c1954e3239a27c98b067305b9f7b5566d3350f0e315efbd8ecdb1b7e8c1ea",
+      "ui-chromium-3-1798362940108.json": "15369c082d1435bf354b4c547a6bd9c897eacebd7f02da85c3b34ae6ef7ca53b",
+      "ui-chromium-5-1798362809105.json": "633d4139c7e1eebf4c63b3aeb4b4337230ca94e0e27a61668a5f138bf783f726",
+      "ui-chromium-5-1798362907810.json": "72a3ab8a2746a116aa157b7fd2771d19592dbd182a2d8bd6851b5e42f2286700"
+    },
+    "readers": {
+      "cap-worker.ts": "604442acec01faeaf32f5048a202e0f9a06dc2533cddc48406f67fabc34fd820",
+      "cap.cjs": "a1856a313b8f42dfeaa1d9e71d9c79721354c3ab2c88ba0cd7c7d39c5943fb64",
+      "cap-recovery.cjs": "66ab5772d872add3b18a105d40c2dc9a2c044d44653e33fee522a0e4aeb85a00",
+      "cap-ui.cjs": "129d8069bd553d6c644df541937225bb799647ed12add7b4680eae0eb50e1679"
+    },
+    "signature": "Local ephemeral Ed25519 integrity attestation of the canonical SP-01A record excluding attestation. No owner or external attestation.",
+    "attestation": {
+      "public": "234b0c6c3657af4a6c932d2e35fcbc461727eeb8f21839168f3e62e06de011ce",
+      "signature": "6a225e0bcaf1c3b7c8ee28e17ad6dab9256ee1f370d8a11ca895bdba5c9a4ba04331fc32f413505d57f742d0d332bc52d58a814062e561f8bef38d51b3131204"
+    }
+  },
+  "SP-01B": {
+    "start": "2026-12-27T01:22:01-08:00",
+    "resumed": "2026-12-27T13:29:45-08:00",
+    "state": "PASS",
+    "source": "6baee49 + verified G2 archive and local intake, swaps, repair, grants and UI",
+    "tests": {
+      "Unit Test": "PASS 193 Vitest",
+      "Integration Test": "PASS three browser Worker and IndexedDB runs. 11 controlled members, 5 reused, hold 6 retained, rollback on corrupt and stale commit, 18 exhausted, second restart denied.",
+      "E2E Test": "PASS local HTTPS with intercepted authorized files. 12 preparation33 and 12 grid33 before final staged byte preflight tightening. Additional two widths per engine on final build.",
+      "Real-data Validation": "PASS authorized local files only. No new acquisition.",
+      "Model Validation": "NOT_APPLICABLE no model changes",
+      "Coach Evaluation": "NOT_APPLICABLE no coaching claims"
+    },
+    "next": "Next authorized task is SP-01C and G4.",
+    "changes": [
+      "frontend/e2e/gridLifecycle.ts",
+      "frontend/src/device-source.ts",
+      "frontend/src/device-worker.ts",
+      "frontend/src/echocore/app/GridProgress.tsx",
+      "frontend/src/echocore/app/Participant.tsx",
+      "frontend/src/echocore/app/shell.css",
+      "frontend/src/echocore/design-system/controls.tsx",
+      "frontend/src/echocore/services/Notifications.tsx",
+      "frontend/src/echocore/services/device.ts",
+      "frontend/src/echocore/services/preparation.ts",
+      "frontend/src/echocore/services/transport.ts",
+      "frontend/src/echocore/findings/capacity.ts",
+      "frontend/src/echocore/findings/capacity.test.ts",
+      "docs/echocore/spark/checks/grid.cjs",
+      "docs/echocore/spark/checks/acquire.cjs"
+    ],
+    "time": "2026-12-27T13:44:03-08:00",
+    "CAP-01": {
+      "controlledPeak": 3430592,
+      "runs": 14,
+      "coldSeries": 5,
+      "settled": 5182602,
+      "peakIncludingFuture": 7279754,
+      "simulated": 2097152,
+      "headroom": 1108854,
+      "wire": 172696,
+      "encrypted": 10614856,
+      "positions": 5115631,
+      "attempts": 10,
+      "received": 14025455,
+      "scope": "Same G2 population. Controlled offline Worker rank and split order, authorized offline five-series browser replay. No live or larger real-access claim."
+    },
+    "build": {
+      "files": 27,
+      "entry": "872c40b9f8fef59150fd8aa7bad8602ee20c68702bdf2378c42176480ade3ecf",
+      "digest": "5ecfd4959757a75515e987f93679ade042979690ff06004709c0e0fedf349e52",
+      "inspection": "Source maps, private input types and secret sentinel scan PASS. Local production build only. Unchanged export checks inherited, no public delivery."
+    },
+    "expected": "No reset on replacement or reload, no extra prompt, no disclosure across grants, matching fully committed cursor only and no duplicate transfers.",
+    "Q": "No formula changes. G2 independent pooled-rank reference, exact record round-trips and existing grid33 offline source controls. See SP-01A Q for limitations.",
+    "browsers": {
+      "chromium": [
+        "160.0.8195.19",
+        "1440 light, 360 dark reduced motion, named progress, Escape, keyboard resume at checked replay index and explicit exit. One event file. Single requested local repair."
+      ],
+      "firefox": [
+        "162.0",
+        "1440 light, 360 dark reduced motion, named progress, Escape, keyboard resume at checked replay index and explicit exit. One event file. Single requested local repair."
+      ],
+      "webkit": [
+        "27.2",
+        "1440 light, 360 dark reduced motion, named progress, Escape, keyboard resume at checked replay index and explicit exit. One event file. Single requested local repair."
+      ]
+    },
+    "attempts": [
+      "Initial WebKit small record gzip decode failed. Store short JSON bytes directly, counted at actual size. New round-trip test and 3-engine restart retest passed.",
+      "Old lifecycle assertion expected all five files after corruption. Replaced with exact single-file transfer assertion and kept invalidation checks.",
+      "Staged and current encrypted bytes checked together before replacement."
+    ],
+    "limits": "No actual paid service, hosted or native Safari checks. Original exact historical reproductions remain BLOCKED. G3 supplies a required-unit loss signal. Automatic recovery ownership belongs to G4.",
+    "previous": "0874fa3ce2855097338edd8461909db4564825def22cd8483c5f08d708a373af",
+    "rollback": "G2.zip",
+    "files": "changes-sp01b.json",
+    "evidence": {
+      "cap-chromium-1798407504046.json": "9eb08d9b16ab6fa54c0f154847da5b45b4e3b86534c50b93f4e043d323bf96e1",
+      "ui-chromium-5-1798407298365.json": "08d1b5464337f90407a808e2e4ff7e9d7718ae2ee8c72a6dede2ba46897e89ec",
+      "testB4.log": "fe7ce543aa90391109f0928284d3476fe314dba0dbc4ad66ae3a36f403398110",
+      "buildB5.log": "9cebb9267409cd032e2e147277af1b3f77ac6090cf2e05f279f9a1769bad4476",
+      "acq5.log": "b00063fe50132266b9ecab2e40cb1bcc58aeedcf346f6a6b51ca96462e5aaab7",
+      "capB5.log": "132de1a312ceeefcd83b8e9f8ec4362b497ec6984a61f45d544ddbeadf7727aa",
+      "B4suite.log": "4ed339dba8f8cf722cd89efade6bb318906f32a6c9081be6dcdc01d124a51b89",
+      "valB.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+      "acquire-chromium-1798407479038.json": "039b80d5052ca8078ae829f6736a31e665f14737723cb621c56f82cd24123a26",
+      "grid-B5-chromium-1798407768420.json": "2caf70290cd63da7a002fb8a8107a0ca9415e0d482e2ab9f7d1dc7c2c57e55f7",
+      "grid-B5-chromium-1798407768420-1440.png": "866e58608f1cdae85552b7b3e9b06b394191e90b582b68e75e1f60711b1c937d",
+      "grid-B5-chromium-1798407768420-1440-bar.png": "77037a3edba48e8154e29e6273cfb6ce0923ba3c3c7236d7ba5cac3bc66079c1",
+      "grid-B5-chromium-1798407768420-360.png": "e9f28bfd668b090bcedca953d6bcc42d069c270244e81e62d8f369dd7d797a8a",
+      "grid-B5-chromium-1798407768420-360-bar.png": "2334a40852c31f2e3fcf329555972340f707cae1ce60db4263dce85c34896f20",
+      "acquire-firefox-1798407486926.json": "1078d6890293e198f9d960728bb9c68876388b6b8395e4020b6e66f66467c9a4",
+      "grid-B5-firefox-1798407789922.json": "d3d35446800ed16ee45ab4a9e6ed09a60711f7655fc777eb47a0cf0eb877d5d1",
+      "grid-B5-firefox-1798407789922-1440.png": "7e70c8c6dc4d6e10f5777a1477a3b4a54494b429e99126b43c483f3343aa3aeb",
+      "grid-B5-firefox-1798407789922-1440-bar.png": "6590be3a8b697ee2ba8b28215c6c800366db0a25b9072e620246177ea7851117",
+      "grid-B5-firefox-1798407789922-360.png": "c811b9f576b9c2a5f996635d01319960511241fecb978ec2f048fc2ed3b7fd87",
+      "grid-B5-firefox-1798407789922-360-bar.png": "c5860bb3f3d21ae2c8d6a63fef685f0ebd7864d7945f9ff81384a55192e331d2",
+      "acquire-webkit-1798407497610.json": "4fa1a51010ab1cc126dc5f3c4c95a2ac76e4afaa93d5f2cb0dde299448ca49db",
+      "grid-B5-webkit-1798407813892.json": "cb70e08fb71f54edb155ed852ad74391692db966bc62964f26b416e8d9a35209",
+      "grid-B5-webkit-1798407813892-1440.png": "0d4c95799613c5d1f27f5279321afd70fb4f60873ebd82df364ca4829f606687",
+      "grid-B5-webkit-1798407813892-1440-bar.png": "cb5ba041239afed4b509cc01edc792766048b6ca04f88f925f5b2ff1a7f53401",
+      "grid-B5-webkit-1798407813892-360.png": "277dd9b0e188d580f18a457271ebed321d961e664623fb4b4161b2d073c54e47",
+      "grid-B5-webkit-1798407813892-360-bar.png": "5fc2ca43ccb331a29ae49bb7b946cd6d221d2f523ffabf9e733fdcfa16fb9600"
+    },
+    "signature": "Ephemeral local integrity only. No external approval.",
+    "attestation": {
+      "public": "b4996f05c86ab6c8db4162bea8cf36b77c4c4fdb541c5de8306025fab9430be0",
+      "signature": "df913f502cad584d7d2db67c773cd6db357adf18413dd9a0b7595813e8d0c2a74658b9a9f1c2639b64c9f1673ac7cc74aab1f92eb3e2e2aef9eba822da2f630b"
+    }
+  },
+  "G2_retest": "Tiny JSON codec extension requires scoped remeasurement before G3.",
+  "SP-01C": {
+    "start": "2026-12-27T13:44:05-08:00",
+    "baseline": "G3 restored 847 files. Local G1 exception active.",
+    "state": "PASS",
+    "changes": [
+      "frontend/e2e/acceptance33.spec.ts",
+      "frontend/src/device-worker.ts",
+      "frontend/src/echocore/app/GridProgress.tsx",
+      "frontend/src/echocore/findings/List.tsx",
+      "frontend/src/echocore/findings/project.ts",
+      "frontend/src/echocore/selection/Context.tsx",
+      "frontend/src/echocore/services/device.ts",
+      "frontend/src/echocore/services/preparation.test.ts",
+      "frontend/src/echocore/services/preparation.ts",
+      "frontend/src/echocore/workspace/DeviceEvidence.tsx",
+      "docs/echocore/spark/checks/grid.cjs",
+      "docs/echocore/spark/checks/retry.cjs"
+    ],
+    "next": "Next authorized task is independent G5 validation only.",
+    "tests": {
+      "Unit Test": "PASS 195 including wrong patch, missing game, identical map names and obsolete stages",
+      "Integration Test": "PASS Worker and application using disposable local HTTPS and offline pins, controlled delayed and dropped callbacks. Fracture absent in authorized sample. VR-06 controlled mounted React and analytical runtime fixture, 3 engines.",
+      "E2E Test": "PASS 12 preparation33, 2 findings33 and corrected acceptance33 plus GRID lifecycle, eviction, cold faults and denial. See separate G5 for clean and warm reproduction.",
+      "Real-data Validation": "PASS within authorized offline files only. Not a historical Fracture or live reproduction.",
+      "Model Validation": "NOT_APPLICABLE no model changes",
+      "Coach Evaluation": "NOT_APPLICABLE no coaching claims"
+    },
+    "time": "2026-12-27T14:03:32-08:00",
+    "limitations": "No Fracture in authorized sample. Use separate controlled React and ranking fixture and original reference description. Native Safari and hosted release unverified.",
+    "lastIssue": "Corrected and rechecked. See attempts, G4-regress, G4-mixed and C6-eviction.",
+    "CAP-01": {
+      "controlledPeak": 3430592,
+      "runs": 14,
+      "coldSeries": 5,
+      "settled": 5182602,
+      "peakIncludingFuture": 7279754,
+      "simulated": 2097152,
+      "headroom": 1108854,
+      "wire": 172696,
+      "encrypted": 10614856,
+      "positions": 5115631,
+      "attempts": 10,
+      "received": 14025455,
+      "scope": "Same G2 population. Controlled offline Worker rank and split order, authorized offline five-series browser replay. No live or larger real-access claim."
+    },
+    "build": {
+      "files": 27,
+      "entry": "4e4d85d305e6a257b421050c32ae6a0b687a5322455f59732a2d55860d236111",
+      "digest": "d93f0c10a14c8903dbe6a7a05adcc4a2af4bc3263e1242a0ba6bb1acefeb9e3d",
+      "inspection": "Source maps, private input types and secret sentinel scan PASS. Local production build only. Unchanged export checks inherited, no public delivery."
+    },
+    "expected": "Latest authorized game, compatible cursor and owner only. One retry per settled failure. Bounded local recovery, one dialog for absent required source, single selective acquisition and no recovery after explicit abandonment or denial.",
+    "Q": "G2 independent equivalence and identical pinned population. No formula change. Controlled Worker matrix repeats rank and split orders. G4 five-series run includes offline replay and injected future buffers.",
+    "browsers": [
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 6463,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 15213,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "denied",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 6377,
+        "event": "1",
+        "repairCalls": 7,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "eviction",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 6333,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 3,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 7869,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 20042,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 9773,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 18393,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      }
+    ],
+    "applicationRun": {
+      "files": 27,
+      "entry": "4e4d85d305e6a257b421050c32ae6a0b687a5322455f59732a2d55860d236111",
+      "digest": "d93f0c10a14c8903dbe6a7a05adcc4a2af4bc3263e1242a0ba6bb1acefeb9e3d",
+      "inspection": "Source maps, private input types and secret sentinel scan PASS. Local production build only. Unchanged export checks inherited, no public delivery."
+    },
+    "recovery": {
+      "G2": {
+        "sha256": "0874fa3ce2855097338edd8461909db4564825def22cd8483c5f08d708a373af",
+        "members": 844,
+        "status": "Verified exclusive archive, CRC, digest and isolated byte restore"
+      },
+      "G3": {
+        "sha256": "d8fff22f996a913167ac8380f52fc152d59efd19f6e7354838318c3e496a0000",
+        "members": 847,
+        "status": "Verified exclusive archive, CRC, digest and isolated byte restore"
+      }
+    },
+    "attempts": [
+      "FAIL preparation33:168. Summary-only team switch incorrectly opened a game picker. Preserve team summary and return to the prior explicit game. 11 initial passes plus exact mixed scenario rerun.",
+      "FAIL combined Worker and series eviction after two earlier interrupted starts. Reset consecutive failure count only after validated progress, expose bounded recovery on exhaustion. Late cancellation and explicit selective reload retested.",
+      "First acceptance33 corrupt-index restart FAIL at the five-record inventory after 2 Findings passes. Removed derivatives without a valid owner. Retain exactly the original five directory files plus encrypted allowance and one independently verified compressed file. Renewed acceptance33 and GRID lifecycle and remeasured real offline CAP.",
+      "Initial optional round type mismatch. Require a checked map and round at the consumer. Cold and restored Chromium probes then passed. Repeated cold after advancing the replay cursor and adding cancellation and grant loss. G5 uses an independent rebuild. Acquisition and cold interruption traces unaffected by the cleanup specific to unbound stored records."
+    ],
+    "previous": "d8fff22f996a913167ac8380f52fc152d59efd19f6e7354838318c3e496a0000",
+    "rollback": "G3.zip",
+    "files": "changes-sp01c.json",
+    "evidence": {
+      "cap-chromium-1798408450521.json": "cad528d4c29c3f1b62ee184b6744142cb52f8aef6e368ddcce0459421520a4dc",
+      "ui-chromium-5-1798408934353.json": "733ed1f174e63d740a6df61f30cef3f7ab69ddd33185ec8d5111b4baccf82a9a",
+      "cycles-chromium-1798408592307.json": "79035289c9d7f96c54fc17118a8252a0e34ced1c0aa8e22ab0eff9e2492ffc75",
+      "retry-chromium-1798408388792.json": "ccd06f11ea20163131b73a68a5b9c99dc14119d3571409528989f2134a94e759",
+      "grid-dist-loss-chromium-1798408353961.json": "33a01e48abc6f1e028135453677e4cb9ba208f93aed2ec9520f41162ba64a51b",
+      "grid-dist-loss-chromium-1798408353961-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "grid-dist-multi-chromium-1798408371303.json": "0c62435766a36cbdce7b10915be4cdca3b84e01b758a8dc352a353877523c756",
+      "grid-dist-denied-chromium-1798408491333.json": "60c3fa69fba14cdf34393c473403a8dea5c7009ac241e23976e5c294e114582e",
+      "grid-dist-denied-chromium-1798408491333-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "grid-dist-eviction-chromium-1798408988434.json": "22226232cd555b956c9e08a63d089a8e0defe021e7b505d07056117b99b97cea",
+      "grid-dist-eviction-chromium-1798408988434-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "cycles-firefox-1798408595596.json": "5c31f895c4cd642111a57197ffeadcf6fc59332dfa1684aee992fe444f1adf31",
+      "retry-firefox-1798408391555.json": "a3cb95eafcf4356bb8a7d1621dd560460062e9aae87fd4fb68fce6e0d9a82497",
+      "grid-dist-loss-firefox-1798408391580.json": "2c4c1c2bbb48420f73d3406d9c9eec51294003506124078baa82b01e19a33c89",
+      "grid-dist-loss-firefox-1798408391580-1440.png": "7f1b8584811c78ae0b3a3debf62c2a11e6e9fb6649663a0df71906c29020d42a",
+      "grid-dist-multi-firefox-1798408413364.json": "b73c54384fd1fedb741304706b1994857150565a836b3b60d9915f61ff312c6f",
+      "cycles-webkit-1798408601531.json": "856aadac589e71003335dbeadb92572aee0b78077dfd8c7b94fb1154311c13c7",
+      "retry-webkit-1798408397279.json": "adf8357421ea5dba0d665de26b1ac11bd80070e723b2398308d4e150885eef86",
+      "grid-dist-loss-webkit-1798408439613.json": "52f63f86efabafd46f39be9eecd8c6196a3414d851ec2f38e459992ffdd65b61",
+      "grid-dist-loss-webkit-1798408439613-1440.png": "b01f51d1846c8fcd0004ed4530fbd5d4564636e7c684a98b49d550d1bd9cc22f",
+      "grid-dist-multi-webkit-1798408464578.json": "a67a06fbf05fc8789866e15e44bca9372e65f40ce67bb702de5ae4e74ab01e47",
+      "testC6.log": "f8496f8701a29b732e079ee984c1d00955435e0be1bcffc95ef19297e0414036",
+      "buildC6.log": "91ebc093a52d30c01ec878e37037751354364888f6f367ad36157cb4b8945ad5",
+      "capC4.log": "f0a880e269c969b8922558d69e6625df5b1f834383ccd323e76d73eb237f39fc",
+      "valC.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+      "G4suite.log": "a6c747f05afd01c0595d99675815af5cbcbe2b32bcc0c10fcfb9e325adabf40b",
+      "C-retry.log": "b00063fe50132266b9ecab2e40cb1bcc58aeedcf346f6a6b51ca96462e5aaab7",
+      "G4-cap.log": "163445f119fdd11c014f39dd5a97d3b00700ed4994ca83f4e8d81c734e133032",
+      "G4-regress.log": "f575cf9779e8c9c3f78da66bb222bb5a97dd5fe5c3cb645a280067287cb36b20",
+      "C5-cap.log": "03ecba5b7052af46729c093674b4e2a5c84740bb1a219c0c5f1c30323755ffe4",
+      "C5-eviction.log": "e6eab32e1112321643a415b71540ca43ef8d3e658f260b3e08bc93ef34ceec3a",
+      "G4-eviction.log": "e6eab32e1112321643a415b71540ca43ef8d3e658f260b3e08bc93ef34ceec3a",
+      "C6-eviction.log": "2ba903f8ede3d4b6f5c24e2a4d2c6a2cbbf1bddbaca4fc7d5a264a4a75c64cfa",
+      "G4-mixed.log": "ef14d241feca7b046dbf8f11ffab73032160b0cfd356b45591536e6ac198864e"
+    },
+    "signature": "Ephemeral local integrity only. No external approval.",
+    "attestation": {
+      "public": "5d1fd15f18832ebd5c17e55ce80173b1cb6ef08feabc929b8d565644b2e6e605",
+      "signature": "3262314b4115544238d8a6855322530feda1067f0772cb83d1207c5b9de12ba35b04333de797fdfb2cfd558ec692368c1fe14eb3a55613196175663912cd1b02"
+    }
+  },
+  "G5-review": {
+    "start": "2026-12-27T14:03:36-08:00",
+    "CAP-01": {
+      "controlledPeak": 3430592,
+      "runs": 14,
+      "coldSeries": 5,
+      "settled": 5182602,
+      "peakIncludingFuture": 7279754,
+      "simulated": 2097152,
+      "headroom": 1108854,
+      "wire": 172696,
+      "encrypted": 10614856,
+      "positions": 5115631,
+      "attempts": 10,
+      "received": 14025455,
+      "scope": "Same G2 population. Controlled offline Worker rank and split order, authorized offline five-series browser replay. No live or larger real-access claim."
+    },
+    "build": {
+      "files": 27,
+      "entry": "4e4d85d305e6a257b421050c32ae6a0b687a5322455f59732a2d55860d236111",
+      "digest": "d93f0c10a14c8903dbe6a7a05adcc4a2af4bc3263e1242a0ba6bb1acefeb9e3d",
+      "inspection": "Source maps, private input types and secret sentinel scan PASS. Local production build only. Unchanged export checks inherited, no public delivery."
+    },
+    "expected": "Latest authorized game, compatible cursor and owner only. One retry per settled failure. Bounded local recovery, one dialog for absent required source, single selective acquisition and no recovery after explicit abandonment or denial.",
+    "Q": "G2 independent equivalence and identical pinned population. No formula change. Controlled Worker matrix repeats rank and split orders. G4 five-series run includes offline replay and injected future buffers.",
+    "browsers": [
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 5790,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "warm",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 10779,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 1,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 20550,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "manyWarm",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 33243,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "denied",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 6282,
+        "event": "1",
+        "repairCalls": 7,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "scenario": "eviction",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 5255,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 3,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 6482,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "warm",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 9599,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 1,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 16558,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "scenario": "manyWarm",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 29349,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "loss",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 8539,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 2,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "warm",
+        "size": 1,
+        "initial": "25%",
+        "elapsedMs": 11882,
+        "event": "1",
+        "repairCalls": 8,
+        "transfers": 1,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "multi",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 16845,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "scenario": "manyWarm",
+        "size": 4,
+        "initial": "14%",
+        "elapsedMs": 28470,
+        "event": "0",
+        "repairCalls": 0,
+        "transfers": null,
+        "outcome": "PASS"
+      }
+    ],
+    "changes": [],
+    "timing": "Wall ms from journey initialization through intended Analysis after interrupted Start. Includes login, deliberate stall and Retry. Restored profiles include prior preparation, refresh, guard and deliberate re-entry. Not a steady-state latency benchmark.",
+    "reproduction": "Local HTTPS, disposable participant identity, existing offline pins. Run grid.cjs through the scoped loopback launcher with ENGINE dist MODE for loss, warm, multi and manyWarm, plus denied and eviction on Chromium. Scripted faults, real application and browser Workers. VR-06 repeat via retry.cjs from frontend with TEMP on D. CAP and 21-cycle recovery rows reused from the matching G4 inputs.",
+    "integrity": "G4 full build digest matched independent rebuild. Verified 104 private evidence objects and 3 local integrity attestations before review. All source deltas pinned to 6baee49 plus predecessor working tree.",
+    "phaseCounts": {
+      "SP-01A": 10,
+      "SP-01B": 22,
+      "SP-01C": 20
+    },
+    "recovery": {
+      "G2": {
+        "sha256": "0874fa3ce2855097338edd8461909db4564825def22cd8483c5f08d708a373af",
+        "members": 844,
+        "status": "Verified exclusive archive, CRC, digest and isolated byte restore"
+      },
+      "G3": {
+        "sha256": "d8fff22f996a913167ac8380f52fc152d59efd19f6e7354838318c3e496a0000",
+        "members": 847,
+        "status": "Verified exclusive archive, CRC, digest and isolated byte restore"
+      },
+      "G4": {
+        "sha256": "169aa853cb9d98564a7647ee3fa2182e871ef8d370f0295eef5dcea8421ff623",
+        "members": 849,
+        "status": "Verified exclusive archive, CRC, digest and isolated byte restore"
+      }
+    },
+    "tests": {
+      "Unit Test": "PASS unchanged G4 suite",
+      "Integration Test": "PASS independent application rebuild after G4 archive verification and fresh contexts. Independent run by the implementing agent, no external review claim.",
+      "E2E Test": "PASS cold and refreshed warm profiles in three engines, two sizes, repeated retries and late callbacks, cancellation and separate denial.",
+      "Real-data Validation": "PASS offline scope only. Controlled injection does not establish live behavior.",
+      "Model Validation": "NOT_APPLICABLE unchanged",
+      "Coach Evaluation": "NOT_APPLICABLE no user impact claims"
+    },
+    "remaining": "641 scheduling and genuine backup remain BLOCKED before release. Retain all predecessor holds. Native Safari, live hosted behavior and historical cases without source evidence remain unverified.",
+    "time": "2026-12-27T14:09:49-08:00",
+    "state": "PASS",
+    "previous": "169aa853cb9d98564a7647ee3fa2182e871ef8d370f0295eef5dcea8421ff623",
+    "rollback": "G4.zip",
+    "next": "STOP. SP-02 prerequisites satisfied locally only. No SP-02 work without a new assignment.",
+    "files": "No application delta",
+    "evidence": {
+      "cap-chromium-1798408450521.json": "cad528d4c29c3f1b62ee184b6744142cb52f8aef6e368ddcce0459421520a4dc",
+      "ui-chromium-5-1798408934353.json": "733ed1f174e63d740a6df61f30cef3f7ab69ddd33185ec8d5111b4baccf82a9a",
+      "cycles-chromium-1798408592307.json": "79035289c9d7f96c54fc17118a8252a0e34ced1c0aa8e22ab0eff9e2492ffc75",
+      "retry-chromium-1798409040339.json": "ccd06f11ea20163131b73a68a5b9c99dc14119d3571409528989f2134a94e759",
+      "grid-dist-loss-chromium-1798409050892.json": "20da47a605aaed3efb1093ef3a32d0a0bc447ce2498acff65c800c73a7e2924d",
+      "grid-dist-loss-chromium-1798409050892-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "grid-dist-warm-chromium-1798409067413.json": "7ec5ace65987dafc8304036641bccac3df0f29219db82714c8851b1da5f3b827",
+      "grid-dist-warm-chromium-1798409067413-360.png": "c8f5cc71c0855475d9eb23fcc5e75229a095417a1a48d4f49fb07f874f9e6110",
+      "grid-dist-multi-chromium-1798409091434.json": "682435fbf4718476cc6003d2789c3ad49d3bd8630e2933724848f0b8685e3104",
+      "grid-dist-manyWarm-chromium-1798409117837.json": "93218a53c78a89c7ad7e253adb91441797677abce8fac1e5d74daf27d05b06d9",
+      "grid-dist-denied-chromium-1798409154821.json": "191c65b135f6efbea14a5bd3254426ecfd03b4ae76c60800257f07a4054d46f1",
+      "grid-dist-denied-chromium-1798409154821-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "grid-dist-eviction-chromium-1798409170388.json": "186ae0d374516c0a678d620db8f99f686a2e6e31604085c6f773519813996d56",
+      "grid-dist-eviction-chromium-1798409170388-1440.png": "ba2b4d7b9d2171916ee9c8ca0ddaeb85726f38cc5c8dfd4cd46241eb8dc47cd7",
+      "cycles-firefox-1798408595596.json": "5c31f895c4cd642111a57197ffeadcf6fc59332dfa1684aee992fe444f1adf31",
+      "retry-firefox-1798409042918.json": "a3cb95eafcf4356bb8a7d1621dd560460062e9aae87fd4fb68fce6e0d9a82497",
+      "grid-dist-loss-firefox-1798409188458.json": "c7e118c5a69e240398405a2e6d60abedaee6f1a3acc19095bb6302ca9599c932",
+      "grid-dist-loss-firefox-1798409188458-1440.png": "7f1b8584811c78ae0b3a3debf62c2a11e6e9fb6649663a0df71906c29020d42a",
+      "grid-dist-warm-firefox-1798409206904.json": "0bd573604a4b061546262e9618160c80af90f6c32d7593994971bd2c138ea014",
+      "grid-dist-warm-firefox-1798409206904-360.png": "4ad9fd6c1516be7fcd4ee434dcea5f156aac4926478e5e67dca11db9277e9a3a",
+      "grid-dist-multi-firefox-1798409228602.json": "ce01b9f4e86f05f94ca8accb3ee145e57249cd0b6cce1d72ee944cbcfe67fc3b",
+      "grid-dist-manyWarm-firefox-1798409249940.json": "1e7cacf0531133beb40615d2c1bff07f2033ec155831bb0c3928208457df3103",
+      "cycles-webkit-1798408601531.json": "856aadac589e71003335dbeadb92572aee0b78077dfd8c7b94fb1154311c13c7",
+      "retry-webkit-1798409044890.json": "adf8357421ea5dba0d665de26b1ac11bd80070e723b2398308d4e150885eef86",
+      "grid-dist-loss-webkit-1798409283508.json": "f3c282a01d8c63693c86ee3cc9c4e4b964b7dacd6cb9fabb75dfabfc23078b36",
+      "grid-dist-loss-webkit-1798409283508-1440.png": "b01f51d1846c8fcd0004ed4530fbd5d4564636e7c684a98b49d550d1bd9cc22f",
+      "grid-dist-warm-webkit-1798409307311.json": "436f2e57a14eb0b7f43eab5d92d3e2c2d6ca519b16edc1ca06119ee9141e9e48",
+      "grid-dist-warm-webkit-1798409307311-360.png": "242918b8c5fbe8bcfd0de2abf7b529c9d5802c47b6dc4816708c32abcd5e5ede",
+      "grid-dist-multi-webkit-1798409331224.json": "d72c2941da8d9f220ea0d31552fd02bcf80bace8352ddbdb24898785a066d12a",
+      "grid-dist-manyWarm-webkit-1798409352341.json": "81e7bf6c06b3813e847a87e4e58de37e2bbc1d43a82467051854d064d8612a42",
+      "G5-build.log": "efa4ee52d7a53e7fdf170e88ca4fb0d0f2ce17ddc0136b1b9fa38dc84a7c0170",
+      "G5-retry.log": "b00063fe50132266b9ecab2e40cb1bcc58aeedcf346f6a6b51ca96462e5aaab7",
+      "G5-validate.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+      "G5-chromium-loss.log": "2ba903f8ede3d4b6f5c24e2a4d2c6a2cbbf1bddbaca4fc7d5a264a4a75c64cfa",
+      "G5-chromium-warm.log": "f571b4c08818967cc4636f5d898c589098ca7ddd8afa81d4ad9dfd90eb1bd169",
+      "G5-chromium-multi.log": "2ba903f8ede3d4b6f5c24e2a4d2c6a2cbbf1bddbaca4fc7d5a264a4a75c64cfa",
+      "G5-chromium-manyWarm.log": "f571b4c08818967cc4636f5d898c589098ca7ddd8afa81d4ad9dfd90eb1bd169",
+      "G5-chromium-denied.log": "2ba903f8ede3d4b6f5c24e2a4d2c6a2cbbf1bddbaca4fc7d5a264a4a75c64cfa",
+      "G5-chromium-eviction.log": "2ba903f8ede3d4b6f5c24e2a4d2c6a2cbbf1bddbaca4fc7d5a264a4a75c64cfa",
+      "G5-firefox-loss.log": "d90b2eca6224828274103c6f47707ee9f71d61ac14d6c016cffa424e97740565",
+      "G5-firefox-warm.log": "75694f271e03cc534161a56959d8a87b2121acb2933a548362d4869b2d7cc698",
+      "G5-firefox-multi.log": "d90b2eca6224828274103c6f47707ee9f71d61ac14d6c016cffa424e97740565",
+      "G5-firefox-manyWarm.log": "75694f271e03cc534161a56959d8a87b2121acb2933a548362d4869b2d7cc698",
+      "G5-webkit-loss.log": "f107f69886dc0a0794a30e594a3aa2a962bd1a25c0947f5aa200253ad9f06be3",
+      "G5-webkit-warm.log": "3e6c09c2d9ee0ae2ca1e8a53d62e2782a3cadf334e15012f55befeb3dc13fa39",
+      "G5-webkit-multi.log": "f107f69886dc0a0794a30e594a3aa2a962bd1a25c0947f5aa200253ad9f06be3",
+      "G5-webkit-manyWarm.log": "3e6c09c2d9ee0ae2ca1e8a53d62e2782a3cadf334e15012f55befeb3dc13fa39"
+    },
+    "signature": "Ephemeral local integrity only. No external approval.",
+    "attestation": {
+      "public": "e70eac223b8fcb7704ff0e92d42006408f1629677b024dc9475bc23d431ad653",
+      "signature": "bb5c2a0862e4ab4bf14802f4766ad071ddd9c2c6a28e3e84c48df9bbebc7574d9404bcd3ae434372d11f8df05f7649765d0b1a11670aa3c9cba168aece024305"
+    }
+  }
+}

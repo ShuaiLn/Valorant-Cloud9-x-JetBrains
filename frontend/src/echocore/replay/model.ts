@@ -55,6 +55,7 @@ export type Page<T = Frame> = {
 };
 export type ReplayRead = <T>(path: string, signal: AbortSignal) => Promise<T>;
 export type Props = {
+  activeTeam?:string;
   reader?: import("../services/transport").Reader;
   game?: SpatialMap;
   read?: ReplayRead;

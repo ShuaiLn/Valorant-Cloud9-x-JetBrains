@@ -5,6 +5,13 @@ export type Entry = {
   id: string;
   row?: Row;
   manual?: boolean;
+  evidence?: {
+    scope: string;
+    revision: string;
+    until: number;
+    anchor: Moment;
+    qualifier: string;
+  };
   moved?: boolean;
   note?: string;
   hypothesis?: string;
@@ -31,17 +38,23 @@ export function remove(d: Draft, item: Entry): Draft {
     dirty: true,
     items: d.items.filter((x) => x.id !== item.id),
     removed: item.row
-      ? [...d.removed, { id: item.id, row: item.row }]
+      ? [...d.removed, { id: item.id, row: item.row, evidence: item.evidence }]
       : d.removed,
   };
 }
-export function bookmark(d: Draft, row: Row, hypothesis?: string): Draft {
+export function bookmark(
+  d: Draft,
+  row: Row,
+  hypothesis?: string,
+  evidence?: Entry["evidence"],
+): Draft {
   const item = d.items.find((x) => x.id === row.id);
   const marked = {
     ...item,
     id: row.id,
     row,
     manual: true,
+    evidence: evidence ?? item?.evidence,
     hypothesis: hypothesis ?? item?.hypothesis,
   };
   return {
@@ -83,6 +96,7 @@ export function refresh(d: Draft, page: Page): Draft {
 
 export function purge(d: Draft, now: number, live?: Set<string>): Draft {
   const keep = (x: Entry) =>
+    (!x.evidence || (x.evidence.until > now && x.evidence.scope === d.scope)) &&
     (!x.report || x.report.expires > now) &&
     (!x.row || !live || live.has(x.id));
   const items = d.items.filter(keep),

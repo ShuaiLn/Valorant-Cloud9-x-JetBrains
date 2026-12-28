@@ -1,3 +1,4 @@
+import { EvidenceLink } from "./EvidenceLink";
 import { Choice } from "../design-system/controls";
 import { resultRow } from "../selection/model";
 import { useReading } from "../services/activity";
@@ -52,7 +53,13 @@ export function Dashboard({
         "/analysis/" + id + "/overview?module=" + encodeURIComponent(module!),
         signal,
       );
-      if (row.id !== id || row.module !== module) throw Error("409");
+      if (
+        row.id !== id ||
+        row.module !== module ||
+        row.teams.length !== scope!.request.teams.length ||
+        row.teams.some((t, i) => scope!.request.teams[i] !== t.team)
+      )
+        throw Error("409");
       return row;
     },
   );
@@ -73,10 +80,13 @@ export function Dashboard({
     name: names[i],
     values: keys.map((k) => t.rates[k].percent),
   }));
+  const participants = Object.fromEntries(
+    data.teams.map((t, i) => [t.team, names[i]]),
+  );
   const meetings = new Map<string, { row: Evidence; team: string }>();
   data.teams.forEach((t, i) =>
     t.meetings.forEach((row) => {
-      if (!meetings.has(row.id)) meetings.set(row.id, { row, team: names[i] });
+      if (!meetings.has(row.id)) meetings.set(row.id, { row, team: t.team });
     }),
   );
   return (
@@ -177,12 +187,22 @@ export function Dashboard({
         <details>
           <summary>Direct encounters · {meetings.size}</summary>
           {[...meetings.values()].map(({ row, team }) => (
-            <p key={row.id}>
-              <a href={row.evidence} target="_blank" rel="noreferrer">
-                {row.date} · {row.names.join(" vs ")}
-              </a>{" "}
-              · {team} · {row.result}
-            </p>
+            <div key={row.id} className="ec-evidence-row">
+              <EvidenceLink
+                scope={scope}
+                refData={row}
+                target={{
+                  kind: "encounter",
+                  owner: { team, module },
+                  result: row.result,
+                  names: participants,
+                  roles: selection.roles,
+                }}
+              />
+              <small>
+                {row.source} · {participants[team]} · {row.result}
+              </small>
+            </div>
           ))}
         </details>
       )}
@@ -223,10 +243,18 @@ export function Dashboard({
               (row) => row.id === m.id,
             );
             return (
-              <article key={m.id}>
-                <a href={m.evidence} target="_blank" rel="noreferrer">
-                  {m.date} · {m.names.join(" vs ")}
-                </a>
+              <article key={m.id} className="ec-evidence-row">
+                <EvidenceLink
+                  scope={scope}
+                  refData={m}
+                  target={{
+                    kind: "series",
+                    owner: { team: t.team, module },
+                    result: m.result,
+                    names: participants,
+                    roles: selection.roles,
+                  }}
+                />
                 <small>
                   {[m.event, m.source, m.result].filter(Boolean).join(" · ")}
                 </small>
@@ -246,7 +274,7 @@ export function Dashboard({
         </details>
       ))}
       <small>
-        Source links open the underlying evidence ·{" "}
+        Review dated records above. Data sources include ·{" "}
         <a
           href="https://vct-reference.com/dataset"
           target="_blank"

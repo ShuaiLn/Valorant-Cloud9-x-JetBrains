@@ -1,3 +1,4 @@
+import { boundedRequest } from "../services/envelope";
 import { teamSpread, separation } from "../../device-tactics";
 import { useMemo, useState, useLayoutEffect, useRef } from "react";
 import type { Frame, ReplayRead } from "../replay/model";
@@ -403,7 +404,7 @@ export function Editor({
               : null,
         });
       };
-      w.postMessage({ binding: id, input });
+      w.postMessage(boundedRequest({ binding: id, input }));
     } catch {
       reject();
     }

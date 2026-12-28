@@ -1,3 +1,4 @@
+import { EvidenceButton } from "../workspace/EvidenceLink";
 import { Picker } from "../design-system/Picker";
 import { useRef, useState } from "react";
 import type { Selection } from "../selection/state";
@@ -123,11 +124,11 @@ function Progress({
   feed: Feed;
 }) {
   const restore = useAction(job.id + job.changed);
-  const update = useAction(job.id + job.changed);
+
   if (job.label === "Source unavailable")
     return (
       <p role="status">
-        Source permission unavailable. Review access in{" "}
+        Source unavailable. Check permissions in{" "}
         <a href="#settings/data">Data</a>.
       </p>
     );
@@ -144,33 +145,7 @@ function Progress({
             Some results are missing. Review sample coverage.
           </span>
         )}
-        {job.actions
-          .filter((a) => a === "cancel" || a === "retry")
-          .map((action) => (
-            <button
-              key={action}
-              disabled={update.busy}
-              onClick={() =>
-                update.start(
-                  action === "cancel"
-                    ? "Requesting cancellation…"
-                    : "Resuming unfinished steps…",
-                  async () => {
-                    await routeRequest({
-                      origin: "server",
-                      command: action,
-                      input: { id: job.id, revision: job.revision },
-                    });
-                    await feed.changed();
-                  },
-                  true,
-                )
-              }
-            >
-              {action === "cancel" ? "Cancel job" : "Retry unfinished work"}
-            </button>
-          ))}
-        {update.status}
+        <Recovery job={job} feed={feed} />
         {job.total != null && job.total > 0 && (
           <progress
             aria-label="Saved steps"
@@ -232,7 +207,7 @@ function Progress({
             <span>Evidence</span>
           </div>
           {job.matches.map((m) => (
-            <ResultLine key={m.step} job={job} row={m} />
+            <ResultLine key={m.step} job={job} row={m} feed={feed} />
           ))}
         </div>
       ) : (
@@ -287,7 +262,42 @@ function Measures({ row }: { row: Match }) {
   );
 }
 
-function ResultLine({ job, row }: { job: Job; row: Match }) {
+function Recovery({ job, feed }: { job: Job; feed: Feed }) {
+  const update = useAction(job.id + job.changed);
+  return (
+    <>
+      {job.actions
+        .filter((a) => a === "cancel" || a === "retry")
+        .map((action) => (
+          <button
+            key={action}
+            disabled={update.busy}
+            onClick={() =>
+              update.start(
+                action === "cancel"
+                  ? "Requesting cancellation…"
+                  : "Resuming unfinished steps…",
+                async () => {
+                  await routeRequest({
+                    origin: "server",
+                    command: action,
+                    input: { id: job.id, revision: job.revision },
+                  });
+                  await feed.changed();
+                },
+                true,
+              )
+            }
+          >
+            {action === "cancel" ? "Cancel job" : "Retry unfinished work"}
+          </button>
+        ))}
+      {update.status}
+    </>
+  );
+}
+
+function ResultLine({ job, row, feed }: { job: Job; row: Match; feed: Feed }) {
   const revision = JSON.stringify([job.changed, job.revision, row.step]);
   const read = useAction(revision);
   const [detail, show] = useState<{ revision: string; data: Match }>();
@@ -322,7 +332,8 @@ function ResultLine({ job, row }: { job: Job; row: Match }) {
             ref={origin}
             aria-haspopup="dialog"
             aria-disabled={read.busy}
-            onClick={() =>
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
               read.start("Checking evidence…", async (signal) => {
                 const data = await evidence(job, row, signal);
                 return () => {
@@ -333,8 +344,8 @@ function ResultLine({ job, row }: { job: Job; row: Match }) {
                   )
                     show({ revision, data });
                 };
-              })
-            }
+              });
+            }}
           >
             Inspect evidence
           </button>
@@ -351,11 +362,31 @@ function ResultLine({ job, row }: { job: Job; row: Match }) {
             {detail.data.source} · {detail.data.date}
           </p>
           <Measures row={detail.data} />
-          <p>
-            <a href={detail.data.evidence} target="_blank" rel="noreferrer">
-              Source record
-            </a>
-          </p>
+          <EvidenceButton
+            title="Analysis Manager"
+            identity={revision}
+            load={(signal) => evidence(job, detail.data, signal)}
+            render={(checked) => (
+              <>
+                <strong>{checked.names.join(" vs ")}</strong>
+                <small>
+                  {checked.source} · {checked.date}
+                </small>
+                <p>
+                  {jobStatus(job.state)}
+                  {job.total != null &&
+                    " · " + job.completed + " of " + job.total + " steps saved"}
+                </p>
+                <Measures row={checked} />
+                <Recovery job={job} feed={feed} />
+                <button onClick={() => void feed.refresh(true)}>
+                  Check progress
+                </button>
+              </>
+            )}
+          >
+            Source record
+          </EvidenceButton>
         </Dialog>
       )}
     </article>

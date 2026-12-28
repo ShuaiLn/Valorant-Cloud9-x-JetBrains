@@ -21,12 +21,16 @@ type Example = Required<Link> & {
   ordinal: number;
   related: string[];
   unit: string;
+  aliases?: string[];
 };
 type Group = {
   r: Input;
   f: Fact;
   examples: Map<string, Example>;
   context: Set<Focus>;
+  direct: Set<Focus>;
+  unavailable?: boolean;
+  earliest?: Example;
   pool?: string;
 };
 const key = JSON.stringify;
@@ -68,7 +72,72 @@ function association(rows: Input[], f: Fact) {
     impact: percent(Math.abs(a - b), result.eligible),
   };
 }
-export async function merge(rows: Input[]) {
+// Multiple deliveries of one round can contain complementary evidence.
+// Keep the original scope, and never count a second delivery as a new trial.
+export function unionRounds(rows: Input[]) {
+  const units = new Map<string, Input>();
+  for (const row of rows) {
+    const id = key([row.sid, row.mapId, row.team, row.round]);
+    const old = units.get(id),
+      c = row.contribution;
+    if (!old?.contribution) {
+      units.set(id, row);
+      continue;
+    }
+    if (!c || old === row) continue;
+    const a = old.contribution;
+    if (
+      old.map !== row.map ||
+      old.side !== row.side ||
+      old.patch !== row.patch ||
+      key(old.lineup?.split("|").sort()) !==
+        key(row.lineup?.split("|").sort()) ||
+      a.start !== c.start
+    )
+      throw Error("stale");
+    const union = <T>(list: T[], by: (x: T) => string) => {
+      const result = new Map<string, T>();
+      for (const x of list) {
+        const k = by(x);
+        if (result.has(k) && key(result.get(k)) !== key(x))
+          throw Error("stale");
+        result.set(k, x);
+      }
+      return [...result.values()];
+    };
+    units.set(id, {
+      ...old,
+      casts: union([...old.casts, ...row.casts], (x) => String(x.index)),
+      contribution: {
+        ...a,
+        eligible: [...new Set([...a.eligible, ...c.eligible])],
+        tested: [...new Set([...a.tested, ...c.tested])],
+        facts: union([...a.facts, ...c.facts], key),
+        marks: union(
+          [...(a.marks ?? []), ...(c.marks ?? [])],
+          (m) => m.eventId,
+        ).sort((a, b) => a.index - b.index),
+      },
+    });
+  }
+  return [...units.values()];
+}
+function normalized(f: Fact) {
+  if (f.family !== "lineup") return f.predicate;
+  const agents: unknown = JSON.parse(f.predicate);
+  if (
+    !Array.isArray(agents) ||
+    agents.length !== 5 ||
+    new Set(agents).size !== 5 ||
+    agents.some((a) => typeof a !== "string" || !a.trim())
+  )
+    throw Error("invalid");
+  return key(agents.sort());
+}
+export async function merge(input: Input[]) {
+  const rows = unionRounds(input);
+  const outcomes = new Map<string, string>(),
+    conflicts = new Set<string>();
   const starts = new Map<string, string>(),
     groups = new Map<string, Group>();
   const pools = new Map<string, Set<string>>(),
@@ -79,7 +148,7 @@ export async function merge(rows: Input[]) {
     map.get(k)!.add(v);
   };
   const families = new Set<string>();
-  const seen = new Set<string>();
+
   for (const r of rows) {
     const c = r.contribution;
     if (!c) continue;
@@ -103,8 +172,7 @@ export async function merge(rows: Input[]) {
       pool === "lineup" ? composition : context;
     const unit = (pool?: string) =>
       key([r.sid, r.mapId, r.team, pool === "lineup" ? null : r.round]);
-    if (seen.has(unit())) continue;
-    seen.add(unit());
+
     if (!strata.has(context)) strata.set(context, []);
     strata.get(context)!.push(r);
     for (const pool of c.eligible)
@@ -112,6 +180,26 @@ export async function merge(rows: Input[]) {
     for (const pool of c.tested)
       remember(tested, key([partition(pool), pool]), unit(pool));
     for (const f of c.facts) {
+      if (
+        !f.subject ||
+        !f.eventId ||
+        !f.predicate ||
+        !f.phrase.trim() ||
+        !Number.isSafeInteger(f.index) ||
+        f.index < 0 ||
+        !/^-?\d+$/.test(f.tick)
+      )
+        continue;
+      const predicate = normalized(f);
+      if (
+        f.family === "lineup" ||
+        (f.family === "opening" && ["true", "false"].includes(predicate)) ||
+        (["death", "trade"].includes(f.family) && f.pool)
+      ) {
+        const k = key([unit(f.family), f.pool ?? f.family, f.subject]);
+        if (outcomes.has(k) && outcomes.get(k) !== predicate) conflicts.add(k);
+        outcomes.set(k, predicate);
+      }
       families.add(f.family);
       const identity = key([
         "grid",
@@ -120,18 +208,45 @@ export async function merge(rows: Input[]) {
         f.family,
         f.subject,
         f.phase,
-        f.predicate,
+        predicate,
       ]);
       let g = groups.get(identity);
       if (!g) {
-        g = { r, f, examples: new Map(), context: new Set() };
+        g = {
+          r,
+          f: { ...f, predicate },
+          examples: new Map(),
+          context: new Set(),
+          direct: new Set(),
+        };
         groups.set(identity, g);
       }
-      if (f.pool) g.pool = key([partition(f.pool), f.pool]);
+      if (f.pool) {
+        const pool = key([partition(f.pool), f.pool]);
+        if (g.pool && g.pool !== pool) throw Error("invalid");
+        g.pool = pool;
+      }
+      f.direct.forEach((tag) => g!.direct.add(tag));
       f.contextual.forEach((tag) => g!.context.add(tag));
       const { index, eventId, tick, ordinal, related } = f;
       const { sid, mapId, round } = r;
-      g.examples.set(key([sid, mapId, round, eventId]), {
+      const ek = key([sid, mapId, round, eventId]);
+      const previous = g.examples.get(ek);
+      if (
+        previous &&
+        (previous.index !== index ||
+          previous.tick !== tick ||
+          previous.ordinal !== ordinal)
+      )
+        throw Error("stale");
+      if (
+        c.marks &&
+        !c.marks.some((m) => m.eventId === eventId && m.index === index)
+      )
+        g.unavailable = true;
+      const aliases = new Set(previous?.aliases);
+      if (previous) for (const a of [g.f.phrase, f.phrase]) aliases.add(a);
+      const example: Example = {
         sid,
         mapId,
         round,
@@ -139,15 +254,32 @@ export async function merge(rows: Input[]) {
         eventId,
         tick,
         ordinal,
-        related,
+        related: previous
+          ? [...new Set([...previous.related, ...related])].sort()
+          : related,
+        ...(aliases.size > 1 && { aliases: [...aliases].sort() }),
         start: starts.get(sid)!,
         unit: unit(f.family === "lineup" ? "lineup" : undefined),
-      });
+      };
+      if (
+        !g.earliest ||
+        chronological(example, g.earliest) < 0 ||
+        (chronological(example, g.earliest) === 0 && f.phrase < g.f.phrase)
+      ) {
+        g.earliest = example;
+        g.f = { ...f, predicate };
+        g.r = r;
+      }
+      g.examples.set(ek, example);
     }
   }
   const finish = async ([identity, g]: [string, Group]) => {
     const { f, r } = g,
-      examples = [...g.examples.values()].sort(chronological),
+      examples = [...g.examples.values()].sort(
+        (a, b) =>
+          chronological(a, b) ||
+          (a.eventId < b.eventId ? -1 : a.eventId > b.eventId ? 1 : 0),
+      ),
       first = examples[0];
     const counts = new Map<string, number>(),
       positive = new Set<string>();
@@ -160,6 +292,11 @@ export async function merge(rows: Input[]) {
     const known = opportunities
       ? [...positive].filter((u) => opportunities.has(u)).length
       : 0;
+    const conflict =
+      conflicts.size > 0 &&
+      examples.some((e) =>
+        conflicts.has(key([e.unit, f.pool ?? f.family, f.subject])),
+      );
     const frequency =
       opportunities && known ? percent(known, opportunities.size) : null;
     const quality =
@@ -173,36 +310,62 @@ export async function merge(rows: Input[]) {
         : null;
     const impact: Ratio | null = matched?.impact ?? null;
     const base = prepare({ impact, evidence, frequency, quality });
-    const when = f.phase ? " " + f.phase : "";
+    // The value screen is independent of the reference weights.
+    const reason = conflict
+      ? "Conflicting observations"
+      : g.unavailable
+        ? "Missing event reference"
+        : f.family === "loadout" || f.family === "position"
+          ? "Recorded context only"
+          : f.family === "lineup" && known < 2
+            ? "Single observed lineup"
+            : f.family === "utility" && !matched && (known < 2 || !f.phase)
+              ? "Isolated cast or unknown phase"
+              : null;
+    const when = f.phase && f.phase !== "during live play" ? " " + f.phase : "";
     const side =
       f.family === "lineup"
         ? ""
         : /^attack/i.test(r.side)
-          ? " on attack"
+          ? " while attacking"
           : /^defen/i.test(r.side)
-            ? " on defense"
+            ? " while defending"
             : "";
     const where =
       positive.size === 1
         ? " in round " + first.round
         : counts.size === 1
           ? " in multiple rounds of one series"
-          : " across several series";
-    const sentence =
-      f.phrase +
-      when +
-      side +
-      " on " +
-      r.map +
-      (f.family === "lineup"
-        ? positive.size === 1
-          ? ""
-          : " across multiple maps"
-        : where) +
-      ".";
+          : " across " + counts.size + " series";
+    const sentence = conflict
+      ? "Records disagree about " +
+        (f.family === "lineup" ? "the lineup" : "the event") +
+        " on " +
+        r.map +
+        "."
+      : f.family === "lineup" && known >= 2 && !conflict
+        ? r.name +
+          " used the same five-agent lineup in " +
+          known +
+          " of " +
+          opportunities!.size +
+          " observed " +
+          r.map +
+          " maps."
+        : f.phrase +
+          when +
+          side +
+          (side ? " " : " on ") +
+          r.map +
+          (f.family === "lineup"
+            ? positive.size === 1
+              ? ""
+              : " across multiple maps"
+            : where) +
+          ".";
     const relation = {
-      direct: f.direct,
-      contextual: [...g.context],
+      direct: [...g.direct].sort(),
+      contextual: [...g.context].sort(),
       classified: !!f.family,
     };
     return {
@@ -213,6 +376,7 @@ export async function merge(rows: Input[]) {
       phase: f.phase,
       family: f.family,
       sentence,
+      reason,
       relation,
       base,
       effective,
@@ -222,6 +386,7 @@ export async function merge(rows: Input[]) {
       opportunities,
       matched,
       recurring:
+        !reason &&
         positive.size >= 3 &&
         counts.size >= 2 &&
         !!frequency &&
@@ -268,10 +433,15 @@ export async function merge(rows: Input[]) {
 export type Merged = Awaited<ReturnType<typeof merge>>;
 export function rank(entries: Merged[number][], focus: Focus) {
   return entries
-    .map((item) => ({
-      ...item,
-      result: score(item.base, relevance(focus, item.relation)),
-    }))
+    .map((item) => {
+      const result = score(item.base, relevance(focus, item.relation));
+      return {
+        ...item,
+        result: item.reason
+          ? { ...result, rankingScore: null, display: null }
+          : result,
+      };
+    })
     .sort(compare)
     .map((item, i) => ({
       ...item,
@@ -283,6 +453,8 @@ export type Page = {
   revision: string;
   final: boolean;
   incomplete?: boolean;
+  ranked?: number;
+  population?: number;
   rows: Row[];
   next: number | null;
 };
@@ -317,6 +489,8 @@ export function validatePage(
     prior &&
     (page.revision !== prior.revision ||
       page.final !== prior.final ||
+      page.ranked !== prior.ranked ||
+      page.population !== prior.population ||
       page.incomplete !== prior.incomplete)
   )
     throw Error("stale");
@@ -331,9 +505,26 @@ export function validatePage(
       (!page.rows.length || page.next !== offset + page.rows.length))
   )
     throw Error("invalid");
-  for (const row of page.rows) {
+  if (page.ranked !== undefined || page.population !== undefined) {
+    const end = offset + page.rows.length;
+    if (
+      page.ranked == null ||
+      page.population == null ||
+      !Number.isSafeInteger(page.ranked) ||
+      !Number.isSafeInteger(page.population) ||
+      page.ranked < 0 ||
+      page.ranked > page.population ||
+      end > page.population ||
+      (!page.final && page.ranked !== 0) ||
+      (end === page.population) !== (page.next === null)
+    )
+      throw Error("invalid");
+  }
+  for (const [index, row] of page.rows.entries()) {
     if (
       !validDigest(row?.id) ||
+      (page.ranked !== undefined &&
+        offset + index < page.ranked !== (row.score !== null)) ||
       seen.has(row.id) ||
       typeof row.sentence !== "string" ||
       !row.sentence.trim() ||

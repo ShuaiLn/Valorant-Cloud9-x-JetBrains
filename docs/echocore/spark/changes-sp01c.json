@@ -1,0 +1,50 @@
+{
+  "frontend/e2e/acceptance33.spec.ts": {
+    "prior": "1c9c212243ea4826c4fd9d7624e840abbfc662ae75d63a1567ebdea0c85bf3d0",
+    "current": "46faa678219bc4e6a23de5680f145717c22aacd7f7fe1e138ed4943638ecffa2"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "a5d00895bfea8366877bb86e3e3f2a0c88a35a27e47d6cfcbe041cc383dc82f6",
+    "current": "8f5ea82e8007c347857ab00a9ca39be21cbca5e2b3d3cfd2394b7cf91acd24a6"
+  },
+  "frontend/src/echocore/app/GridProgress.tsx": {
+    "prior": "6e72188279cf8f99907e83304490e8b5aec8a7b40ba0a1612c347f5c64b9a51d",
+    "current": "503069341ed1b74aff0302d7552639ba8d1607fe7da0e0ca4f18b3cf672e884e"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "ade643b2511856cb124a8c4b05b70cb7cb79d74a36ca21f611f7c6af1b01b6cc",
+    "current": "7b649b5822a5fdcd5033f909bd926bf044f2f758bdf01bd0bb7586b0dbbdfc55"
+  },
+  "frontend/src/echocore/findings/project.ts": {
+    "prior": "b2bcc7cbccf50d720fdeac237729a5fc9f99d7a24661cd0eb57099132b271990",
+    "current": "ef7fe3deb65871733d228f82e17c5ff32deded0a41b11cf178d19b588865b4cd"
+  },
+  "frontend/src/echocore/selection/Context.tsx": {
+    "prior": "b06e6fe9e1af56307a29407cd7f1f6dc09bef897a019cb9c6b924c3bc4e69b22",
+    "current": "916c4848f08bb9432a70573c8eb2bda19661d08accf03598d1f276c0dbb104c7"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "prior": "ec865f02c7b6266b6d6318485ac4e91c666d0fc8daa61e8cf51651a23f63671b",
+    "current": "144a7f067c55436669692b120d329ad84ba62921bf660d164e930b1158118f4d"
+  },
+  "frontend/src/echocore/services/preparation.test.ts": {
+    "prior": "2c243f4d02561a0820116d7f240e52e6e66fb6f34c8f053d617fe0e235e46415",
+    "current": "d6e5f54babd185438e88ea34c76af390b01d87954d3a791d58a5997481171758"
+  },
+  "frontend/src/echocore/services/preparation.ts": {
+    "prior": "1379ab9dd7746caa610f17befcc0e8d76550b0cd4b30d73f3fc6acc7e1a17df9",
+    "current": "74e040152840a4520f4f2d7ab48094cbebfc44cb651557984232ade4e5ba1724"
+  },
+  "frontend/src/echocore/workspace/DeviceEvidence.tsx": {
+    "prior": "ed6037d786cc91423b39992199f9f8d36b41fca6689dc74805781037e5d24201",
+    "current": "5b5c9a592a2bab730d1a78e77639ba4b1b8f6d2abd224ce772a16acf036353a5"
+  },
+  "docs/echocore/spark/checks/grid.cjs": {
+    "prior": "6b65bec84e1d95dd7decf2ad4709c5cb4ba16d6cb4b952102f6f785a92733933",
+    "current": "273d9e6d4fbe699dce6f889c204fb1f0fa629e446d1e681127fbceb30b138f68"
+  },
+  "docs/echocore/spark/checks/retry.cjs": {
+    "prior": null,
+    "current": "7be60eec25dc1d778d6956ef66ad4ee21e02e16c7c005f60c399ef6789e9c50c"
+  }
+}

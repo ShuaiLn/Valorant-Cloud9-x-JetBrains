@@ -71,6 +71,38 @@ def transaction(owner=None):
         yield db
 
 
+def owner_live(db, owner):
+    # Some v1 worker logins only have SELECT on codes. Serialize against
+    # authority changes without granting them UPDATE for a row lock.
+    db.execute("SELECT pg_advisory_xact_lock_shared(hashtextextended(%s,641))", (str(owner),))
+    return db.execute(
+        """SELECT 1 FROM private.codes WHERE id=%s AND NOT revoked
+           AND expires>clock_timestamp()""", (owner,)
+    ).fetchone()
+
+
+def fence_owner(db, owner):
+    db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,641))", (str(owner),))
+
+
+def require_live(db, owner):
+    if not owner_live(db, owner):
+        raise HTTPException(403)
+
+
+@contextmanager
+def owner_write(owner):
+    # Codes are internal-only under RLS. Take the lock before entering the
+    # participant role and expose only the scoped cursor to the caller.
+    with transaction() as db:
+        require_live(db, owner)
+        db.execute(
+            """SELECT set_config('match.internal','off',true),
+                      set_config('match.owner',%s,true)""", (str(owner),)
+        )
+        yield db
+
+
 def origin(request: Request):
     if request.method in {"GET", "HEAD", "OPTIONS"}:
         return
@@ -310,6 +342,7 @@ def issue(days=7, label="Access code", audience: Purpose | Audience = "summary",
     code = secrets.token_urlsafe(24)
     with transaction() as db:
         if replaces:
+            fence_owner(db, replaces)
             if not db.execute(
                 "UPDATE private.codes SET revoked=true WHERE id=%s AND NOT revoked RETURNING id",
                 (replaces,),
@@ -371,6 +404,7 @@ def create(data: CodeOptions, request: Request):
 @router.patch("/admin/access-codes/{key}", dependencies=[Depends(administrator)])
 def edit(key: UUID, data: Change):
     with transaction() as db:
+        fence_owner(db, key)
         row = db.execute(
             """UPDATE private.codes SET label=coalesce(%s,label),
             expires=coalesce(now()+%s::integer*interval '1 day',expires)
@@ -387,6 +421,7 @@ def edit(key: UUID, data: Change):
 @router.delete("/admin/access-codes/{key}", dependencies=[Depends(administrator)])
 def revoke(key: UUID):
     with transaction() as db:
+        fence_owner(db, key)
         row = db.execute(
             "UPDATE private.codes SET revoked=true WHERE id=%s RETURNING id", (key,)
         ).fetchone()

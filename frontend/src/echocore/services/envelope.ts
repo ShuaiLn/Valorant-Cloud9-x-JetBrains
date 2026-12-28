@@ -3,6 +3,24 @@ export function wireBytes(message: unknown) {
   return encoder.encode(JSON.stringify(message)).length;
 }
 
+export function boundedRequest<T>(message: T): T {
+  return boundedReply(message);
+}
+
+export function* eventRequests<T, P extends object>(header: P, events: T[]) {
+  for (let start = 0; start < events.length;) {
+    const page = events.slice(start, start + 100);
+    const meta = { ...header, start, total: events.length };
+    const count = prefixLength(
+      page,
+      () => ({ ...meta, events: [] }),
+      () => null,
+    );
+    yield boundedRequest({ ...meta, events: page.slice(0, count) });
+    start += count;
+  }
+}
+
 export function boundedReply<T>(message: T): T {
   if (wireBytes(message) > 524288) throw Error("storage");
   return message;

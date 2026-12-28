@@ -57,6 +57,12 @@ ANALYSIS_PIN = "28216163f8f6b7de4e28429e216c100ccfe24514549dfc6065da02372b2ea566
 LIFECYCLE_PIN = "23a757f3870ff5648c8508afe70cb1bf2d16fe6cfcaa75ac199a1a957973c050"
 
 
+SP00_PIN = "5950b21e861547c4f25cde28ae8c826e3299108fefeddbbf1b1576d1fe16cef4"
+
+
+SP003_PIN = "dbfd0b55ee558b6b4c3c82ebdb90cbc11bdff99564106a16a679e56402e74521"
+
+
 def checked_predecessor():
     from scripts.revision import sha
 
@@ -101,13 +107,125 @@ def checked_predecessor():
     require(sha(analysis) == ANALYSIS_PIN, "Analysis transition drift")
     lifecycle = delta.with_name("changes-grid-lifecycle-001.json")
     require(sha(lifecycle) == LIFECYCLE_PIN, "Lifecycle transition drift")
+    correction = Path("docs/echocore/spark/changes-sp00-002.json")
+    require(sha(correction) == SP00_PIN, "SP-00 transition drift")
+    latest_sp = correction.with_name("changes-sp00-003.json")
+    require(sha(latest_sp) == SP003_PIN, "SP-00 remediation record drift")
+
+
+    tactical_delivery = latest_sp.with_name("changes-sp06.json")
+    require(sha(tactical_delivery) == "5d403d8aa1eb528cd833d06d8fa1528367ddddcd408b3f2d5e0d93ab047f8e8c", "SP-06 transition drift")
+    tactical_changes = json.loads(tactical_delivery.read_bytes())
+    for name, change in tactical_changes.items():
+        require(sha(name) == change["current"], "SP-06 input drift " + name)
+
+    def before_sp06(path):
+        name = Path(path).as_posix()
+        return tactical_changes[name]["prior"] if name in tactical_changes else sha(path)
+
+    spatial_delivery = latest_sp.with_name("changes-sp05.json")
+    require(sha(spatial_delivery) == "2c51a1e3493e5e08c3a8c6c79098a0285b11262d2b049e92aa1cdaeaf6ce55b8", "SP-05 transition drift")
+    consumer_changes = json.loads(spatial_delivery.read_bytes())
+    for name, change in consumer_changes.items():
+        require(before_sp06(name) == change["current"], "SP-05 input drift " + name)
+
+    def before_sp05(path):
+        name = Path(path).as_posix()
+        return consumer_changes[name]["prior"] if name in consumer_changes else before_sp06(path)
+
+    wall = latest_sp.with_name("changes-sp04-wall.json")
+    require(sha(wall) == "443374fa0c34ad0688a140f9d14a3821cf06639b0fd95995469fd040f08becbe", "SP-04 wall transition drift")
+    wall_changes = json.loads(wall.read_bytes())
+    for name, change in wall_changes.items():
+        require(before_sp05(name) == change["current"], "SP-04 wall input drift " + name)
+
+    def before_wall(path):
+        name = Path(path).as_posix()
+        return wall_changes[name]["prior"] if name in wall_changes else before_sp05(path)
+
+    surface = latest_sp.with_name("changes-sp04.json")
+    require(sha(surface) == "a0e41050bd2787b0f40ba113a42d67168462708f83ea933f16d5a7fd0e4e0755", "SP-04 transition drift")
+    surface_changes = json.loads(surface.read_bytes())
+    for name, change in surface_changes.items():
+        require(before_wall(name) == change["current"], "SP-04 input drift " + name)
+
+    def before_surface(path):
+        name = Path(path).as_posix()
+        return surface_changes[name]["prior"] if name in surface_changes else before_wall(path)
+
+    replay = latest_sp.with_name("changes-sp03.json")
+    require(sha(replay) == "53c4d5acab9d789bdf08304d7be88dad88d7934733c473dac684be551ad21820", "SP-03 transition drift")
+    replay_changes = json.loads(replay.read_bytes())
+    for name, change in replay_changes.items():
+        require(before_surface(name) == change["current"], "SP-03 input drift " + name)
+
+    def before_replay(path):
+        name = Path(path).as_posix()
+        return replay_changes[name]["prior"] if name in replay_changes else before_surface(path)
+
+    dashboard = latest_sp.with_name("changes-sp02.json")
+    require(sha(dashboard) == "845469dcf465c15c5e81e5d0cbdbeb48d9f2767959d1d14650a862fe5d212b2f", "SP-02 transition drift")
+    dashboard_changes = json.loads(dashboard.read_bytes())
+    for name, change in dashboard_changes.items():
+        require(before_replay(name) == change["current"], "SP-02 input drift " + name)
+
+    def before_dashboard(path):
+        name = Path(path).as_posix()
+        return dashboard_changes[name]["prior"] if name in dashboard_changes else before_replay(path)
+
+    intent = latest_sp.with_name("changes-sp01c.json")
+    require(sha(intent) == "58a54ec9662ff1a476949bf2885214e205235453d710564ac5ec0b39ddafd1e7", "SP-01C transition drift")
+    intent_changes = json.loads(intent.read_bytes())
+    for name, change in intent_changes.items():
+        require(before_dashboard(name) == change["current"], "SP-01C input drift " + name)
+
+    def before_intent(path):
+        name = Path(path).as_posix()
+        return intent_changes[name]["prior"] if name in intent_changes else before_dashboard(path)
+
+    intake = latest_sp.with_name("changes-sp01b.json")
+    require(sha(intake) == "ce7c715d5ddd638f74f216ad451ae857cf2285f2b4af2f9834557ba181a0b6e3", "SP-01B transition drift")
+    intake_changes = json.loads(intake.read_bytes())
+    for name, change in intake_changes.items():
+        require(before_intent(name) == change["current"], "SP-01B input drift " + name)
+
+    def before_intake(path):
+        name = Path(path).as_posix()
+        return intake_changes[name]["prior"] if name in intake_changes else before_intent(path)
+
+    capacity = latest_sp.with_name("changes-sp01a.json")
+    require(sha(capacity) == "32101122da3427dbc50348c5f4d8c6603a5482f39733bf36f3b51b9b4b5ccf4f", "SP-01A transition drift")
+    capacity_changes = json.loads(capacity.read_bytes())
+    for name, change in capacity_changes.items():
+        require(before_intake(name) == change["current"], "SP-01A input drift " + name)
+
+    def before_capacity(path):
+        name = Path(path).as_posix()
+        return capacity_changes[name]["prior"] if name in capacity_changes else before_intake(path)
+
+    cleanup = json.loads(latest_sp.read_bytes())
+    for name, change in cleanup.items():
+        require(before_capacity(name) == change["current"], "SP-00 remediation input drift " + name)
+
+    def before_cleanup(path):
+        name = Path(path).as_posix()
+        return cleanup[name]["prior"] if name in cleanup else before_capacity(path)
+
+    signed_ticks = json.loads(correction.read_bytes())
+    for name, change in signed_ticks.items():
+        require(before_cleanup(name) == change["current"], "SP-00 input drift " + name)
+
+    def before_sp00(path):
+        name = Path(path).as_posix()
+        return signed_ticks[name]["prior"] if name in signed_ticks else before_cleanup(path)
+
     lifecycle_changes = json.loads(lifecycle.read_bytes())
     for name, change in lifecycle_changes.items():
-        require(sha(name) == change["current"], "Lifecycle input drift " + name)
+        require(before_sp00(name) == change["current"], "Lifecycle input drift " + name)
 
     def before_lifecycle(path):
         name = Path(path).as_posix()
-        return lifecycle_changes[name]["prior"] if name in lifecycle_changes else sha(path)
+        return lifecycle_changes[name]["prior"] if name in lifecycle_changes else before_sp00(path)
 
     analysis_changes = json.loads(analysis.read_bytes())
     for name, change in analysis_changes.items():

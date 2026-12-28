@@ -1,0 +1,30 @@
+.ec button.ec-evidence-link {
+  color: var(--ec-focus);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+  padding: var(--ec-sm) 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+.ec .ec-evidence-row,
+.ec .ec-evidence-view {
+  display: grid;
+  gap: var(--ec-sm);
+  justify-items: start;
+  overflow-wrap: anywhere;
+  padding-block: var(--ec-md);
+}
+.ec .ec-evidence-row > small {
+  display: block;
+}
+.ec .ec-evidence-view > details {
+  width: 100%;
+  border-top: 1px solid var(--ec-rule);
+  padding-top: var(--ec-sm);
+}

@@ -60,10 +60,6 @@
   overflow-y: auto;
   scrollbar-width: thin;
 }
-.ec-tree-line {
-  display: flex;
-  align-items: center;
-}
 .ec .ec-tree a {
   display: flex;
   align-items: center;
@@ -75,25 +71,10 @@
   font-weight: 600;
   font-size: 0.91rem;
 }
-.ec .ec-tree-line button {
-  min-width: 40px;
-  padding-inline: 6px;
-  background: transparent;
-  transition: transform var(--ec-expand) var(--ec-ease);
-}
-.ec-tree-line button[aria-expanded="true"] {
-  transform: rotate(180deg);
-}
 .ec .ec-tree a[aria-current],
 .ec .ec-score-list button[aria-current] {
   box-shadow: inset 3px 0 var(--ec-red);
   background: color-mix(in srgb, var(--ec-red) 9%, transparent);
-}
-.ec .ec-tree-items a {
-  font-size: 0.86rem;
-  font-weight: 450;
-  padding-left: 12px;
-  color: var(--ec-secondary);
 }
 .ec .ec-score {
   display: flex;
@@ -241,6 +222,18 @@
     --gutter: 22px;
     --top: 12px;
   }
+  .ec.live::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 60px;
+    z-index: var(--ec-global);
+    background: var(--ec-page);
+    pointer-events: none;
+  }
+  .ec.live:has(.ec-score)::before {
+    height: calc(var(--top) + var(--score-height, 76px));
+  }
   .ec .ec-dock {
     position: absolute;
     left: 0;
@@ -266,6 +259,9 @@
     --gutter: 16px;
     --top: 8px;
   }
+  .ec.live:has(.ec-score)::before {
+    height: calc(60px + var(--score-height, 76px));
+  }
   .ec .ec-score {
     top: 60px;
     max-width: calc(100vw - 24px);
@@ -277,9 +273,6 @@
 @media (max-width: 560px) {
   .ec-score-row {
     gap: 3px;
-  }
-  .ec-score-row > span > span:not(.ec-emblem) {
-    display: none;
   }
   .ec .ec-score .ec-match-open {
     padding-inline: 2px;
@@ -309,10 +302,6 @@
   height: 1px;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.ec .ec-series {
-  padding-block: var(--ec-md);
-  border-bottom: 1px solid var(--ec-rule);
 }
 .ec-corner:has(.ec-dock) {
   z-index: calc(var(--ec-global) + 1);
@@ -500,4 +489,34 @@
 .ec .toast.grid-notice {
   animation: none;
   width: min(380px, calc(100% - 2 * var(--corner)));
+}
+
+.ec #grid-stage {
+  position: fixed;
+  top: 6px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  z-index: calc(var(--ec-global) + 1);
+  background: var(--ec-raised);
+  color: var(--ec-ink);
+  padding: 3px 10px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.ec .grid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px 8px;
+}
+.ec .grid-actions button {
+  min-height: 44px;
+  flex: 1 1 160px;
+}
+.ec .grid-resume {
+  position: fixed;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  z-index: var(--ec-global);
 }

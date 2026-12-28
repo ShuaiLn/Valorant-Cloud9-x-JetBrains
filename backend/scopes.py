@@ -11,7 +11,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from . import selection
-from .auth import transaction, visitor
+from .auth import owner_write, transaction, visitor
 from .config import require_starter, settings
 from .fusion import digest, instant, norm
 
@@ -674,7 +674,7 @@ def resolve(q, owner, previous=None):
         "request": request,
         "teams": data,
     }
-    with transaction(owner) as db:
+    with owner_write(owner) as db:
         if not db.execute(
             """INSERT INTO private.analysis_scopes(id,owner,parent,request,snapshot)
            VALUES (%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING""",

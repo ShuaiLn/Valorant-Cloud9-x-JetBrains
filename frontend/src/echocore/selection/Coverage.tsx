@@ -1,3 +1,4 @@
+import { EvidenceLink } from "../workspace/EvidenceLink";
 import type { Selection, Directory } from "./state";
 const name = (catalog: Directory | undefined, id: string) =>
   catalog?.teams.find((t) => t.id === id)?.name || "Selected team";
@@ -31,14 +32,19 @@ export function Samples({ selection }: { selection: Selection }) {
                     {s.selected.length} selected · {s.reason}
                   </p>
                   {s.selected.map((m) => (
-                    <p key={m.id}>
-                      <a href={m.evidence} target="_blank" rel="noreferrer">
-                        {m.date} · {m.names.join(" vs ")}
-                      </a>
+                    <div className="ec-evidence-row" key={m.id}>
+                      <EvidenceLink
+                        scope={scope}
+                        refData={m}
+                        target={{
+                          kind: "coverage",
+                          owner: { team: id, module: key },
+                        }}
+                      />
                       <small>
                         {m.source} · {m.eligibility}
                       </small>
-                    </p>
+                    </div>
                   ))}
                   <details open={s.exclusions.length > 0}>
                     <summary>

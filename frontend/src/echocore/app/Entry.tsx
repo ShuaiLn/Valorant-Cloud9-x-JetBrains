@@ -9,6 +9,20 @@ import { Brand, Appearance, usePalette } from "../design-system/appearance";
 const Participant = lazy(() => import("./Participant"));
 const Management = lazy(() => import("../administration/Management"));
 
+// Document entry never owns a live analysis. Show only public skeletons until
+// the session and the participant shell are ready.
+function SelectionPending() {
+  return (
+    <>
+      <GridProgress />
+      <section className="surface" aria-busy="true" aria-label="Team Selection">
+        <h1>Team Selection</h1>
+        <p role="status">Loading teams…</p>
+      </section>
+    </>
+  );
+}
+
 export function Entry() {
   usePalette();
   const [reduce, setReduce] = useState(
@@ -47,8 +61,7 @@ export function Entry() {
   if (user === undefined)
     return (
       <main className="ec entrance">
-        <GridProgress />
-        <p role="status">Checking access…</p>
+        <SelectionPending />
       </main>
     );
   if (!user) return <SignIn auth={auth} origin={origin} />;
@@ -88,14 +101,7 @@ export function Entry() {
   return (
     <main className="ec live" key={user.binding}>
       {auth.message && <p role="alert">{auth.message}</p>}
-      <Suspense
-        fallback={
-          <>
-            <GridProgress />
-            <p role="status">Opening EchoCore&#8230;</p>
-          </>
-        }
-      >
+      <Suspense fallback={<SelectionPending />}>
         {user.role === "administrator" ? (
           <Management
             header={header}

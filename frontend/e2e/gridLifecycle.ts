@@ -250,7 +250,8 @@ export async function verifyLifecycle(baseURL: string) {
     await damage(page, "corrupt");
     await page.reload();
     await selection();
-    expect(warm.requests).toBe(6);
+    // SP-01B 1134. Corruption invalidates only the damaged pinned file.
+    expect(warm.requests).toBe(2);
     await damage(page, "directory");
     let blocked = 0;
     await context.route("**/git/trees/*", async (route) => {
@@ -263,7 +264,7 @@ export async function verifyLifecycle(baseURL: string) {
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await expect(notice).toHaveCount(1);
     await expect(notice).toContainText(
-      "Your GRID data is no longer available. Reload it to continue analyzing matches.",
+      "Reload the directory to browse private matches.",
     );
     await expect(bar).toHaveCount(0);
     const reload = page.getByRole("button", { name: "Reload GRID" });
@@ -296,7 +297,7 @@ export async function verifyLifecycle(baseURL: string) {
     await expect(reload).toHaveCount(0);
     await page.keyboard.press("Escape");
     await selection();
-    expect(warm.requests).toBe(7);
+    expect(warm.requests).toBe(3);
     await page.evaluate(() => (location.hash = "settings/data"));
     await page.route(
       "**/device/access",
@@ -304,10 +305,11 @@ export async function verifyLifecycle(baseURL: string) {
       { times: 1 },
     );
     await page.getByRole("button", { name: "Renew access" }).click();
-    await expect(notice.getByText("Reconnect", { exact: true })).toBeVisible();
+    await expect(notice).toHaveCount(0);
+    await expect(page.getByRole("button", {name:"Check access"})).toBeVisible();
     await expect.poll(() => page.workers().length).toBe(0);
     // Sign out while a fresh directory connection is in flight.
-    await notice.getByText("Reconnect", { exact: true }).click();
+    await page.getByRole("button", {name:"Check access"}).click();
     let finish!: () => void;
     const pending = new Promise<void>((resolve) => {
       finish = resolve;

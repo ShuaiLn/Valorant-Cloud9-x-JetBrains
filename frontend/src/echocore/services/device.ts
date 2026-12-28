@@ -1,3 +1,10 @@
+import { boundedRequest } from "./envelope";
+import {
+  activeVault,
+  bindVault,
+  retireVault,
+  retireDenied,
+} from "../state/retention";
 import {
   receipt,
   consentMatches,
@@ -9,6 +16,7 @@ import { useEffect, useState, useRef } from "react";
 import { useMemo, useLayoutEffect } from "react";
 import {
   nextInput,
+  sourceId,
   teamOptions,
   resolve,
   linkedScope,
@@ -80,6 +88,7 @@ const reasons: Record<string, string> = {
 };
 class Client {
   stage?: (stage: PreparationStage) => void;
+  units?: (completed: number, total: number) => void;
   first?: { frame: InitialFrame; until: number };
   activeSid?: string;
   cacheDeadline = Infinity;
@@ -89,6 +98,7 @@ class Client {
       type: "module",
     },
   );
+  private readonly releaseHandlers: () => void;
   private next = 0;
   private generation = 0;
   private revision = "";
@@ -119,6 +129,19 @@ class Client {
       ) {
         this.pending.delete(id);
         item.no(Error("cancelled"));
+        return;
+      }
+      if (e.data.units) {
+        const { completed, total } = e.data.units;
+        if (
+          Number.isSafeInteger(completed) &&
+          total === 5 &&
+          completed >= 1 &&
+          completed <= total
+        ) {
+          item.touch();
+          this.units?.(completed, total);
+        }
         return;
       }
       if (
@@ -157,7 +180,8 @@ class Client {
         invalid("expired");
         return;
       }
-      if (item.cmd === "open" && !data.compact) this.activeSid = data.index.sid;
+      if (item.cmd === "open" && !data.compact && !data.swap)
+        this.activeSid = data.index.sid;
       item.yes(data);
     };
     const stopped = (e: Event) => {
@@ -168,6 +192,11 @@ class Client {
     };
     this.worker.addEventListener("error", stopped);
     this.worker.addEventListener("messageerror", stopped);
+    this.releaseHandlers = () => {
+      this.worker.onmessage = null;
+      this.worker.removeEventListener("error", stopped);
+      this.worker.removeEventListener("messageerror", stopped);
+    };
   }
   private abort(id: number, reason = "cancelled") {
     const item = this.pending.get(id);
@@ -185,6 +214,11 @@ class Client {
       if (["open", "connect", "directory", "renew"].includes(item.cmd))
         this.abort(id);
   }
+  localOnly = false;
+  interruptReads() {
+    this.first = undefined;
+    for (const id of this.pending.keys()) this.abort(id);
+  }
   invalidate() {
     this.first = undefined;
     for (const id of this.pending.keys()) this.abort(id);
@@ -199,12 +233,24 @@ class Client {
   }
   close(reason = "cancelled") {
     this.first = undefined;
+    if (this.closed) return;
     this.closed = true;
+    this.releaseHandlers();
     this.worker.terminate();
     for (const p of this.pending.values()) p.no(Error(reason));
     this.pending.clear();
   }
   call<T>(cmd: Command, value: unknown, signal?: AbortSignal) {
+    if (cmd === "swap" && !(value as { drop?: boolean }).drop)
+      return this.dispatch<T>(cmd, value, signal).then((data) => {
+        this.activeSid = (value as { sid: string }).sid;
+        return data;
+      });
+    return this.dispatch<T>(cmd, value, signal);
+  }
+  private dispatch<T>(cmd: Command, value: unknown, signal?: AbortSignal) {
+    if (this.localOnly && (cmd === "connect" || cmd === "open"))
+      value = { ...(value as object), localOnly: true };
     if (cmd === "open" || cmd === "clear") this.first = undefined;
     if (this.closed || signal?.aborted)
       return Promise.reject<T>(Error("cancelled"));
@@ -229,9 +275,13 @@ class Client {
     return new Promise<T>((yes, no) => {
       const abort = () => this.abort(id);
       let timer: number;
+      const deadline = performance.now() + 75000;
       const touch = () => {
         clearTimeout(timer);
-        timer = window.setTimeout(() => this.abort(id, "timeout"), 75000);
+        timer = window.setTimeout(
+          () => this.abort(id, "timeout"),
+          Math.max(0, deadline - performance.now()),
+        );
       };
       const detach = () => {
         clearTimeout(timer);
@@ -253,11 +303,17 @@ class Client {
       });
       signal?.addEventListener("abort", abort, { once: true });
       try {
-        this.worker.postMessage({ cmd, value, id, stamp });
-      } catch {
+        this.worker.postMessage(boundedRequest({ cmd, value, id, stamp }));
+      } catch (error) {
         this.pending.delete(id);
         detach();
-        no(Error("invalid"));
+        no(
+          Error(
+            error instanceof Error && error.message === "storage"
+              ? "storage"
+              : "invalid",
+          ),
+        );
       }
     });
   }
@@ -295,7 +351,9 @@ export function useDevice(
     [query, commit] = useState<Query>(),
     [result, save] = useState<Open>(),
     [reports, record] = useState<Reports>(new Map()),
-    [target, focus] = useState<Partial<Link>>({}),
+    [target, focus] = useState<
+      Partial<Link> & { team?: string; analysisOnly?: boolean }
+    >({}),
     [busy, working] = useState(""),
     [percent, setPercent] = useState(0),
     [notice, tell] = useState(""),
@@ -321,6 +379,11 @@ export function useDevice(
     | "idle"
   >("initializing");
   const [progress, measure] = useState<number>();
+  const [loadingStage, labelStage] = useState("Checking GRID access");
+  const [gridFailure, failGrid] = useState("");
+  const [paused, pauseGrid] = useState(false);
+  const [recovering, interrupt] = useState(false);
+  const reloadOwner = useRef(false);
   const operation = useRef<AbortController | null>(null);
   const selectionVersion = useRef(0);
   const retryAt = useRef(0);
@@ -329,11 +392,19 @@ export function useDevice(
   const renewOwner = useRef<AbortController | null>(null);
   const renewal = useRef<Promise<void> | null>(null);
   const reset = () => {
+    repairOwner.current?.abort();
+    repairOwner.current = null;
+    setRepairing(false);
+    setAutomatic(false);
+    resume.current = undefined;
     operation.current?.abort();
     operation.current = null;
     renewOwner.current?.abort();
     renewOwner.current = null;
     transition("idle");
+    interrupt(false);
+    pauseGrid(false);
+    failGrid("");
     repairs.current = [];
     switching.current?.abort();
     switching.current = null;
@@ -358,7 +429,13 @@ export function useDevice(
     allow(false);
     tell("");
   };
-  const stop = () => {
+  const purge = () => {
+    const tag = activeVault();
+    if (tag) withdrawal.current?.postMessage(tag);
+    return retireVault(tag);
+  };
+  const stop = (remote = false) => {
+    if (!remote) void purge();
     forgetConsent();
     reset();
     enable(false);
@@ -425,11 +502,29 @@ export function useDevice(
     if (operation.current) return;
     const owner = new AbortController();
     operation.current = owner;
+    labelStage("Checking GRID access");
+    failGrid("");
     renewOwner.current?.abort();
     renewOwner.current = null;
-    const signal = AbortSignal.any([owner.signal, AbortSignal.timeout(180000)]);
+    const signal = AbortSignal.any([owner.signal, AbortSignal.timeout(75000)]);
     const version = selectionVersion.current;
     const accepted = mode === "accept" || confirmed;
+    if (
+      query &&
+      mode !== "startup" &&
+      !resume.current &&
+      client.current &&
+      result
+    ) {
+      resume.current = {
+        version,
+        reader: client.current,
+        position: evidence.memory.position,
+        top: window.scrollY,
+        control: document.activeElement?.getAttribute("aria-label"),
+      };
+      document.dispatchEvent(new Event("echocore-pause"));
+    }
     const previous = approved.current;
     const keepDraftDirectory =
       busy === "prepare" && !query && authorized() && !document.hidden;
@@ -478,6 +573,10 @@ export function useDevice(
         ? repairs.current.filter((time) => time > now - 60000)
         : [];
     if (repairs.current.length >= 2) {
+      if (accepted && query) {
+        failGrid("worker");
+        interrupt(true);
+      }
       clearTimeout(conceal);
       operation.current = null;
       setList(undefined);
@@ -504,6 +603,8 @@ export function useDevice(
               grant?.enabled === false &&
               consentMatches(await receipt(binding, grant));
             signal.throwIfAborted();
+            if (!activeVault() && grant?.enabled === false)
+              void retireDenied(grant.namespace);
             if (accepted || previous || remembered) return stop();
             enable(false);
             status("Permission restricted");
@@ -534,14 +635,30 @@ export function useDevice(
             !window.DecompressionStream
           )
             throw Error("browser");
+          await bindVault(grant.namespace, signal);
+          signal.throwIfAborted();
           const reader = createClient();
+          reader.localOnly = mode === "recover" && !!query;
           client.current = reader;
+          labelStage("Checking GRID directory");
+          reader.units = (done, total) => {
+            if (owner === operation.current && reader === client.current) {
+              measure((100 * done) / total);
+              labelStage("Verified GRID files - " + done + " of " + total);
+            }
+          };
           const directory = await directoryFor(reader, grant, signal);
           signal.throwIfAborted();
           measure(undefined);
+          labelStage("Validating GRID data");
           const data: Reports = new Map();
           let opened: Open | undefined;
-          if (query && presets && version === selectionVersion.current) {
+          if (
+            mode !== "startup" &&
+            query &&
+            presets &&
+            version === selectionVersion.current
+          ) {
             // Rebuild only the committed selection. Resolve filters again
             // against the pinned directory before restoring any series.
             const known = new Set(directory.cached ? [directory.cached] : []);
@@ -560,6 +677,7 @@ export function useDevice(
                 stage: () => measure(undefined),
               },
               () => true,
+              target.sid ? { ...target, patch: map?.patch } : undefined,
             );
             opened = frame?.opened;
           }
@@ -568,6 +686,7 @@ export function useDevice(
             throw Error("worker");
           if (Date.now() >= 1000 * Math.min(grant.until, reader.cacheDeadline))
             throw Error("expired");
+          reader.localOnly = false;
           expires.current = grant.until;
           retryAt.current = 0;
           cached.current = new Set(data.keys());
@@ -582,6 +701,11 @@ export function useDevice(
           retain(opened?.retained ?? []);
           setList(directory);
           status("Authorized");
+          if (resume.current?.version === selectionVersion.current) {
+            restoreView(resume.current);
+          }
+          interrupt(false);
+          pauseGrid(false);
           transition("ready");
           return;
         } catch (error) {
@@ -596,6 +720,7 @@ export function useDevice(
             signal.aborted ||
             [
               "quota",
+              "missing",
               "access",
               "purge",
               "browser",
@@ -606,8 +731,12 @@ export function useDevice(
             throw error;
         }
       }
-    } catch {
+    } catch (error) {
       if (owner.signal.aborted) return;
+      const reason = error instanceof Error ? error.message : "";
+      failGrid(reason);
+      if (accepted && query && granted && version === selectionVersion.current)
+        interrupt(true);
       setList(undefined);
       status(granted ? "Directory unavailable" : "Access unavailable");
       transition(granted || accepted ? "unavailable" : "reconnect");
@@ -616,13 +745,165 @@ export function useDevice(
       if (operation.current === owner) operation.current = null;
     }
   }
-  const lifecycle = useRef({ restore, check });
+  const repairOwner = useRef<AbortController | null>(null);
+  const [repairing, setRepairing] = useState(false);
+  const [automatic, setAutomatic] = useState(false);
+  const resume = useRef<
+    | {
+        version: number;
+        reader: Client;
+        position: import("../state/replay").Position | undefined;
+        top: number;
+        control?: string | null;
+      }
+    | undefined
+  >(undefined);
+  function restoreView(context: NonNullable<typeof resume.current>) {
+    evidence.memory.position = context.position;
+    resume.current = undefined;
+    requestAnimationFrame(() => {
+      if (
+        context.version !== selectionVersion.current ||
+        resume.current ||
+        !authorized()
+      )
+        return;
+      if (context.control && document.activeElement === document.body) {
+        const controls = document.querySelectorAll<HTMLElement>(
+          '[aria-label="' + CSS.escape(context.control) + '"]',
+        );
+        if (controls.length === 1) controls[0].focus({ preventScroll: true });
+      }
+      window.scrollTo(0, context.top);
+    });
+  }
+  async function repair(auto = false) {
+    if (
+      repairOwner.current ||
+      operation.current ||
+      !query ||
+      !confirmed ||
+      !approved.current
+    )
+      return;
+    const context = resume.current;
+    const reader = client.current;
+    if (
+      !reader ||
+      reader.stopped ||
+      !context ||
+      context.reader !== reader ||
+      context.version !== selectionVersion.current
+    )
+      return restore(auto ? "recover" : "manual");
+    const owner = new AbortController();
+    const signal = AbortSignal.any([owner.signal, AbortSignal.timeout(75000)]);
+    repairOwner.current = owner;
+    setRepairing(true);
+    setAutomatic(auto);
+    labelStage("Checking GRID access");
+    measure(undefined);
+    try {
+      const grant = await get<Grant>("/device/access", signal);
+      if (reader !== client.current || owner.signal.aborted) return;
+      if (!matches(grant)) return stop();
+      await reader.call("renew", grant, signal);
+      expires.current = grant.until;
+      labelStage("Restoring GRID data");
+      const checked = await reader.call<{ sid: string; version: string }>(
+        "repair",
+        { sid, mapId: map?.mapId, round, localOnly: auto },
+        signal,
+      );
+      signal.throwIfAborted();
+      if (
+        checked.sid !== sid ||
+        checked.version !== result?.index.version ||
+        !authorized() ||
+        reader !== client.current ||
+        selectionVersion.current !== context.version
+      )
+        throw Error("cancelled");
+      // A verified operation ends the consecutive failed-connection window.
+      repairs.current = [];
+      restoreView(context);
+      interrupt(false);
+      pauseGrid(false);
+      failGrid("");
+      transition("ready");
+    } catch (error) {
+      if (owner.signal.aborted || reader !== client.current) return;
+      if (denied(error)) return stop();
+      const reason = error instanceof Error ? error.message : "";
+      if (
+        reason === "expired" ||
+        reason === "worker" ||
+        reader.stopped ||
+        (reason === "missing" && !auto)
+      ) {
+        return restore(auto ? "recover" : "manual");
+      }
+      failGrid(auto && reason === "missing" ? "" : reason || "unavailable");
+      interrupt(true);
+    } finally {
+      if (repairOwner.current === owner) {
+        repairOwner.current = null;
+        setRepairing(false);
+        setAutomatic(false);
+      }
+    }
+  }
+  function lost() {
+    if (
+      repairOwner.current ||
+      operation.current ||
+      recovering ||
+      resume.current
+    )
+      return;
+    const reader = client.current;
+    if (
+      !reader ||
+      !query ||
+      !confirmed ||
+      !result ||
+      reader.stopped ||
+      !authorized()
+    )
+      return void restore();
+    document.dispatchEvent(new Event("echocore-pause"));
+    switching.current?.abort();
+    reader.interruptReads();
+    resume.current = {
+      version: selectionVersion.current,
+      reader,
+      position: evidence.memory.position,
+      top: window.scrollY,
+      control: document.activeElement?.getAttribute("aria-label"),
+    };
+    interrupt(true);
+    pauseGrid(false);
+    failGrid("");
+    void repair(true);
+  }
+  const lifecycle = useRef({ restore, check, lost });
   useLayoutEffect(() => {
-    lifecycle.current = { restore, check };
+    lifecycle.current = { restore, check, lost };
   });
   const lastProbe = useRef(0);
   function check(force = false) {
-    if (operation.current) return;
+    if (approved.current && approved.current.cutoff * 1000 <= Date.now())
+      return stop();
+    if (operation.current || repairOwner.current) return;
+    if (recovering) {
+      if (
+        expires.current &&
+        Date.now() >= expires.current * 1000 &&
+        client.current
+      )
+        void refresh(client.current);
+      return;
+    }
     if (
       force &&
       (phase === "unavailable" ||
@@ -655,16 +936,24 @@ export function useDevice(
     } else if (force || now - lastProbe.current >= 30000) {
       lastProbe.current = now;
       checking.current = true;
+      const version = selectionVersion.current;
       const timeout = AbortSignal.timeout(12000);
       void reader
-        .call<boolean>("health", null, timeout)
+        .call<boolean>("health", { deep: force }, timeout)
         .then((ok) => {
-          if (!ok && reader === client.current)
-            void lifecycle.current.restore();
+          if (
+            !ok &&
+            reader === client.current &&
+            version === selectionVersion.current &&
+            !running.current
+          )
+            lifecycle.current.lost();
         })
         .catch((e) => {
           if (
             reader === client.current &&
+            version === selectionVersion.current &&
+            !running.current &&
             (e.message !== "cancelled" || timeout.aborted || reader.stopped)
           )
             void lifecycle.current.restore();
@@ -682,7 +971,7 @@ export function useDevice(
     withdrawal.current = bus;
     if (bus)
       bus.onmessage = (event) => {
-        if (event.data === "withdraw") stop();
+        if (event.data && event.data === activeVault()) stop(true);
       };
     const resume = () => {
       if (!document.hidden) lifecycle.current.check(true);
@@ -692,6 +981,7 @@ export function useDevice(
     document.addEventListener("visibilitychange", resume);
     void restore("startup");
     const dispose = () => {
+      repairOwner.current?.abort();
       operation.current?.abort();
       renewOwner.current?.abort();
       client.current?.close();
@@ -781,8 +1071,8 @@ export function useDevice(
     return module;
   }, [samples, route, query, scope, target]);
   const ids = [...new Set(assignments.map((a) => a.sid))];
-  const sid = ids.includes(target.sid ?? "")
-    ? target.sid!
+  const sid = target.sid
+    ? target.sid
     : (ids.find((id) => !assignments.some((a) => a.sid === id && a.pending)) ??
       ids[0]);
   const ready = assignments.filter((a) => !a.pending);
@@ -792,8 +1082,9 @@ export function useDevice(
           ready.some((a) => a.sid === sid && a.mapId === m.mapId),
         ) ?? [])
       : [];
-  const map =
-    maps.find((m) => m.mapId === target.mapId && sid === target.sid) ?? maps[0];
+  const map = target.mapId
+    ? maps.find((m) => m.mapId === target.mapId && sid === target.sid)
+    : maps[0];
   const round =
     map?.rounds.find(
       (n) =>
@@ -803,6 +1094,9 @@ export function useDevice(
     if (route === "lab" && reference) return;
     switching.current?.abort();
     selectionVersion.current++;
+    resume.current = undefined;
+    repairOwner.current?.abort();
+    interrupt(false);
     if (list && !frame) client.current?.invalidate();
     pause(undefined);
     cached.current = new Set(reports.keys());
@@ -819,6 +1113,7 @@ export function useDevice(
         : {},
     );
     if (frame && client.current) {
+      repairs.current = [];
       client.current.first = { frame, until: expires.current };
       save(frame.opened);
       retain(frame.opened.retained);
@@ -840,13 +1135,23 @@ export function useDevice(
     () => () => switching.current?.abort(),
     [route, scope?.id, query],
   );
-  async function switchMap(id: string, mapId: string) {
+  async function switchMap(
+    id: string,
+    mapId: string,
+    intent?: AbortSignal,
+    team?: string,
+  ) {
     const reader = client.current;
     if (
       !reader ||
       !authorized() ||
+      recovering ||
+      repairOwner.current ||
+      operation.current ||
       (running.current && !switching.current) ||
-      !ready.some((a) => a.sid === id && a.mapId === mapId)
+      !ready.some(
+        (a) => a.sid === id && a.mapId === mapId && (!team || team === a.team),
+      )
     )
       return false;
     switching.current?.abort();
@@ -855,29 +1160,50 @@ export function useDevice(
     running.current = true;
     working("switch");
     document.dispatchEvent(new Event("echocore-pause"));
-    const { signal } = controller;
+    const signal = intent
+      ? AbortSignal.any([controller.signal, intent])
+      : controller.signal;
+    const revision = selectionVersion.current;
+    const expected = list?.series
+      .find((s) => s.id === id)
+      ?.maps.find((m) => m.mapId === mapId);
     try {
       const opened = await reader.call<Open>(
         "open",
-        { sid: id, compact: false },
+        { sid: id, compact: false, defer: true },
         signal,
       );
       const game = opened.index.maps.find((m) => m.mapId === mapId);
-      if (opened.index.sid !== id || !game) throw Error("Wrong map");
+      if (
+        opened.index.sid !== id ||
+        !game ||
+        !expected ||
+        expected.patch !== game.patch ||
+        expected.name !== game.name ||
+        selectionVersion.current !== revision ||
+        signal.aborted ||
+        !authorized()
+      )
+        throw Error("Wrong map");
       const frame = await stageWindow(reader, opened, game, signal);
-      if (reader !== client.current || signal.aborted || !authorized())
+      if (
+        reader !== client.current ||
+        signal.aborted ||
+        !authorized() ||
+        selectionVersion.current !== revision ||
+        switching.current !== controller
+      )
         return false;
       reader.first = { frame, until: expires.current };
       evidence.memory.position = undefined;
       record((old) => new Map(old).set(id, opened.index.maps));
       retain(opened.retained);
       save(opened);
-      pick({ sid: id, mapId, round: frame.page.roundId });
+      pick({ sid: id, mapId, round: frame.page.roundId, team });
       return true;
     } catch {
       if (!signal.aborted && reader === client.current) {
         if (!authorized()) void lifecycle.current.restore();
-        else tell("Could not open the requested map. Try again.");
       }
       return false;
     } finally {
@@ -892,11 +1218,15 @@ export function useDevice(
     const current = new Client(
       (pct) => {
         if (client.current !== current) return;
-        if (operation.current) measure(pct);
-        else setPercent(pct);
+        if (operation.current || repairOwner.current) {
+          labelStage("Processing GRID events");
+          measure(pct);
+        } else setPercent(pct);
       },
       (error) => {
         if (current !== client.current || operation.current) return;
+        if (["missing", "corrupt"].includes(error))
+          return lifecycle.current.lost();
         if (error === "purge") {
           stop();
           tell(reasons.purge);
@@ -912,7 +1242,23 @@ export function useDevice(
     grant: Grant,
     signal?: AbortSignal,
   ) {
-    const directory = await reader.call<Directory>("connect", grant, signal);
+    const receiptKey = "echocore.allowance." + (await receipt(binding, grant));
+    let existingBudget = false;
+    try {
+      existingBudget = sessionStorage.getItem(receiptKey) === "1";
+    } catch {
+      /* Vault state remains authoritative. */
+    }
+    const directory = await reader.call<Directory>(
+      "connect",
+      { ...grant, existingBudget },
+      signal,
+    );
+    try {
+      sessionStorage.setItem(receiptKey, "1");
+    } catch {
+      /* Restricted storage. */
+    }
     if (
       !Number.isSafeInteger(directory.total) ||
       directory.total <= 0 ||
@@ -920,8 +1266,15 @@ export function useDevice(
     )
       throw Error("missing");
     while (directory.series.length < directory.total) {
-      if (operation.current)
+      if (operation.current && client.current === reader) {
+        labelStage(
+          "Loading GRID series - " +
+            directory.series.length +
+            " of " +
+            directory.total,
+        );
         measure((100 * directory.series.length) / directory.total);
+      }
       if (cancelled.current || reader !== client.current)
         throw Error("cancelled");
       const more = await reader.call<Directory["series"]>(
@@ -939,6 +1292,7 @@ export function useDevice(
     request: Query,
     serverIds: string[],
     run: ReturnType<Preparation<Ready>["begin"]>,
+    preferred?: { team: string; sid: string; mapId?: string },
   ) {
     const reader = client.current;
     if (
@@ -1002,6 +1356,19 @@ export function useDevice(
       run.signal.throwIfAborted();
       const known = new Set(data.keys());
       if (list.cached) known.add(list.cached);
+      const chosen =
+        preferred &&
+        list.series
+          .find((s) => s.id === preferred.sid)
+          ?.maps.find((m) => m.mapId === preferred.mapId);
+      if (
+        preferred &&
+        (!request.teams.includes(preferred.team) ||
+          (preferred.mapId &&
+            (!chosen ||
+              !Object.hasOwn(chosen.sides, sourceId(preferred.team)))))
+      )
+        throw Error("Selection changed");
       const frame = await stageDevice(
         guarded,
         run.signal,
@@ -1014,6 +1381,7 @@ export function useDevice(
         // Start Analysis requests findings across every selected membership.
         // Directory summaries alone cannot establish a tactical opportunity.
         () => true,
+        preferred && { ...preferred, patch: chosen?.patch },
       );
       if (client.current !== reader || !authorized()) throw Error("expired");
       run.signal.throwIfAborted();
@@ -1032,7 +1400,6 @@ export function useDevice(
       if (reader === client.current && !reader.stopped && authorized()) {
         // Keep only completed, permission-bound products for a bounded retry.
         if (data.size > reports.size) record(data);
-        if (reader.activeSid !== result?.index.sid) save(undefined);
         // Restore the old membership in queue order without holding the error UI open.
         void reader.call("scope", previous).catch((e) => {
           if (reader === client.current && e.message === "expired")
@@ -1048,7 +1415,9 @@ export function useDevice(
       }
     }
   }
-  const pick = (value: Partial<Link>) => {
+  const pick = (
+    value: Partial<Link> & { team?: string; analysisOnly?: boolean },
+  ) => {
     if (
       route === "lab" &&
       reference &&
@@ -1058,7 +1427,18 @@ export function useDevice(
     )
       return;
     pause(undefined);
-    focus(value);
+    const team =
+      value.team ?? (value.sid === target.sid ? target.team : undefined);
+    const sameSample =
+      team &&
+      samples.some(
+        (a) =>
+          !a.pending &&
+          a.team === team &&
+          a.sid === value.sid &&
+          a.mapId === value.mapId,
+      );
+    focus({ ...value, team: sameSample ? team : undefined });
     tell("");
   };
   const evidence = useEvidence(
@@ -1079,6 +1459,7 @@ export function useDevice(
     route.startsWith("tactical") ||
     [
       "match",
+      "findings",
       "overview",
       "team",
       "player",
@@ -1086,6 +1467,29 @@ export function useDevice(
       "agents",
       "economy",
     ].includes(route);
+  async function withdraw() {
+    // Settings also offers deletion before the first Worker is connected.
+    // In that case only a fresh, session-bound response identifies the vault.
+    const removal = activeVault()
+      ? purge()
+      : approved.current
+        ? retireDenied(approved.current.namespace)
+        : get<Grant>("/device/access", AbortSignal.timeout(20000))
+            .then((grant) => retireDenied(grant.namespace))
+            .catch(() => false);
+    forgetConsent();
+    reset();
+    status("Consent withdrawn");
+    const removed = await removal;
+    if (client.current || approved.current) return;
+    status("Consent required");
+    tell(
+      removed
+        ? "Device cache deleted for this access code."
+        : "Device cleanup pending. Reconnect and retry.",
+    );
+  }
+
   const command = async (
     cmd: "renew" | "clear" | "open" | "batch" | "search",
     file?: File,
@@ -1102,7 +1506,8 @@ export function useDevice(
       if (client.current) await refresh(client.current, true);
       return;
     }
-    if (cmd !== "clear" && (!approved.current || !list)) return;
+    if (cmd === "clear") return void withdraw();
+    if (!approved.current || !list) return;
     running.current = true;
     cancelled.current = false;
     working(cmd);
@@ -1121,20 +1526,6 @@ export function useDevice(
         throw Error("browser");
       current = client.current ?? createClient();
       client.current = current;
-      if (cmd === "clear") {
-        const grant = await get<Grant>(
-          "/device/access",
-          AbortSignal.timeout(75000),
-        );
-        if (client.current !== current) return;
-        forgetConsent();
-        withdrawal.current?.postMessage("withdraw");
-        await current.call("clear", grant);
-        reset();
-        status(grant.enabled ? "Consent required" : "Permission restricted");
-        tell("Device cache deleted for this access code.");
-        return;
-      }
       if (renewOwner.current) await renewal.current;
       if (client.current !== current) return;
       if (!authorized()) throw Error("expired");
@@ -1169,7 +1560,12 @@ export function useDevice(
         if (current !== client.current) return;
         working(id);
         setPercent(0);
-        await current.call("scope", next);
+        // A replay visit changes the foreground only. Preserve the independent
+        // sample universe that owns Findings, briefings and their return handles.
+        await current.call(
+          "scope",
+          cmd === "open" ? { current: next, universe: samples } : next,
+        );
         if (cancelled.current) throw Error("cancelled");
         const opened = await current.call<Open>("open", {
           sid: id,
@@ -1220,10 +1616,15 @@ export function useDevice(
       }
     }
   };
-  const shouldLoad = fullReplay || (route === "data" && !reports.has(sid));
+  // A historical filter can use a checked compact partition. Only an
+  // explicit replay request should evict the resident full series.
+  const shouldLoad =
+    (fullReplay && !target.analysisOnly) ||
+    (route === "data" && !reports.has(sid));
   useLayoutEffect(() => {
     if (
       !list ||
+      recovering ||
       busy ||
       operation.current ||
       !client.current ||
@@ -1251,6 +1652,7 @@ export function useDevice(
     list,
     assignments,
     sid,
+    recovering,
     busy,
     notice,
     shouldLoad,
@@ -1271,8 +1673,50 @@ export function useDevice(
       location.hash = "analysis/lab";
     },
     phase,
-    loading: ["initializing", "recovering", "loading"].includes(phase),
+    loading:
+      repairing || ["initializing", "recovering", "loading"].includes(phase),
     progress,
+    loadingStage,
+    gridFailure,
+    recovery: recovering && !!query && confirmed,
+    automatic,
+    paused,
+    pauseGrid,
+    async reloadData() {
+      if (
+        reloadOwner.current ||
+        operation.current ||
+        !confirmed ||
+        !query ||
+        !recovering
+      )
+        return;
+      reloadOwner.current = true;
+      try {
+        await repair();
+      } finally {
+        reloadOwner.current = false;
+      }
+    },
+    abandon() {
+      repairOwner.current?.abort();
+      repairOwner.current = null;
+      setRepairing(false);
+      setAutomatic(false);
+      resume.current = undefined;
+      operation.current?.abort();
+      operation.current = null;
+      client.current?.invalidate();
+      selectionVersion.current++;
+      switching.current?.abort();
+      commit(undefined);
+      save(undefined);
+      record(new Map());
+      focus({});
+      interrupt(false);
+      pauseGrid(false);
+      if (confirmed && !list) void restore("startup");
+    },
     reload: () => void restore("manual"),
     decline: () => {
       ask(false);
@@ -1287,13 +1731,7 @@ export function useDevice(
         void restore("accept");
       }
     },
-    withdraw: () => {
-      withdrawal.current?.postMessage("withdraw");
-      forgetConsent();
-      reset();
-      status("Consent withdrawn");
-      void command("clear");
-    },
+    withdraw,
     state,
     list,
     options,
@@ -1307,9 +1745,10 @@ export function useDevice(
     ready,
     apply,
     authorized,
+    evidenceCutoff:()=>Math.min(expires.current,client.current?.cacheDeadline??0)*1000,
     prepare,
     switchMap,
-    pick: (v: Partial<Link>) => {
+    pick: (v: Parameters<typeof pick>[0]) => {
       if (route === "lab" && reference) return;
       if (v.sid !== sid || v.mapId !== map?.mapId || v.round !== round)
         evidence.memory.position = undefined;
@@ -1325,7 +1764,7 @@ export function useDevice(
     reports,
     retained,
     result,
-    client: list ? client.current : null,
+    client: list && !recovering ? client.current : null,
     command,
     busy,
     notice,

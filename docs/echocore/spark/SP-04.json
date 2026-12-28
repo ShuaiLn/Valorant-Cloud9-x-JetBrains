@@ -1,0 +1,769 @@
+{
+  "start": "2026-12-27T18:57:23-08:00",
+  "authority": "Local SP-04 only through G8A, 641 development exception extended. No release.",
+  "base": "HANDOFF-SP-03-G7-001",
+  "dependency": "207e287db8baa18930771f064417555b003bb1af7347493310a23ffa824d78d6",
+  "branch": "celeste-eureka",
+  "api": "v1",
+  "schema": "020",
+  "policy": "SP-00-003 unchanged",
+  "G1": "BLOCKED",
+  "G7": "PASS local",
+  "G8A": "PASS local",
+  "inputs": {
+    "EchoCore 2.0 Spark.md": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+    "2.0 echocore spark.docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "docs/echocore/spark/SP-03.json": "82713c13d772bcb69fd191d48c3e1e179f55067440a92a32cb72c3e73d6101de",
+    "frontend/src/overlay-catalog.json": "369f77e518dcf28168ef98a02653cfa8de407b6cd381d299cd2b1859a3ab3950",
+    "frontend/src/map-changes.json": "2b4a403fc3dc7bae9d64ac59029e8acb3e6ff948a6a413ee4abf363cfee51ee8",
+    "build": "85ce2f1763d5bb2b6868f770a60954fcf323435e3956a6cd2c5d2e5fecf62210",
+    "assets": "da1aad420647ba21cfb71073d1fbe05da890dccc95186d4690263a7ab3bc7f24",
+    "transition": "a0e41050bd2787b0f40ba113a42d67168462708f83ea933f16d5a7fd0e4e0755",
+    "pinReader": "6cf2c25e84510cf1b127cbbe2f955d15fbfcb4db019c43423a20e6bf15827951",
+    "registry": "e188701f12cccc9a90fe8a0a18d3fcc362fa9d143bf4ae20d83a5ce447d7bab5"
+  },
+  "grid": "af2355877299e99b27e247951415e6fb5a40fc82",
+  "requirements": {
+    "REQ-VISION-48-728": {
+      "intent": "Reference Only",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-729": {
+      "intent": "Projection order",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-730": {
+      "intent": "Default overlays",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-731": {
+      "intent": "Stability",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-732": {
+      "intent": "Shared rendering",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-733": {
+      "intent": "Coverage",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-734": {
+      "intent": "Alignment",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-735": {
+      "intent": "Original evidence",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-736": {
+      "intent": "Confidence",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-737": {
+      "intent": "Planning override",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-738": {
+      "intent": "Verified",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-739": {
+      "intent": "Approximate",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-740": {
+      "intent": "Compatible historical",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-741": {
+      "intent": "Estimated",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-742": {
+      "intent": "Native final fallback",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-743": {
+      "intent": "Actual visibility",
+      "test": "AT-PROJECT",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-PROJECT",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-1155": {
+      "intent": "Automatic projection",
+      "test": "AT-AUTO-LAYERS",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-AUTO-LAYERS",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-1156": {
+      "intent": "Mode initialization",
+      "test": "AT-AUTO-LAYERS",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-AUTO-LAYERS",
+      "visual": [
+        "VR-27",
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-744": {
+      "intent": "Colored anchors",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-745": {
+      "intent": "Portraits",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-746": {
+      "intent": "Team marks",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-747": {
+      "intent": "Radial Node Expansion",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-748": {
+      "intent": "Overlap",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-749": {
+      "intent": "Evidence state",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-750": {
+      "intent": "Mode semantics",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-751": {
+      "intent": "Collapse",
+      "test": "AT-MARK",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MARK",
+      "visual": [
+        "VR-04",
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-752": {
+      "intent": "Traversable mask",
+      "test": "AT-WALL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-WALL",
+      "visual": [
+        "VR-07"
+      ]
+    },
+    "REQ-VISION-48-753": {
+      "intent": "Kernel containment",
+      "test": "AT-WALL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-WALL",
+      "visual": [
+        "VR-07"
+      ]
+    },
+    "REQ-VISION-48-754": {
+      "intent": "Missing geometry",
+      "test": "AT-WALL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-WALL",
+      "visual": [
+        "VR-07"
+      ]
+    },
+    "REQ-VISION-47-619": {
+      "intent": "Staged density",
+      "test": "AT-WALL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-WALL",
+      "visual": [
+        "VR-07"
+      ],
+      "scope": "Representative G8A only. SP-05, SP-13 and SP-14 remain outstanding."
+    }
+  },
+  "attempts": [
+    "G7 verified 870 files and archive, 48 original screens / 210 historical keys. Edge 159.0.4402.78 verified 13 public PNGs with 16 requests. Pearl has a duplicate callout. Do not upgrade.",
+    "43 targeted frontend tests passed. 42 Python passed and new import absent from package allowlist. Added explicit paths to both allowlists. Targeted retest passed.",
+    "Narrow Layers initially timed out on the collapsed chapter list. Explicitly opened Browse highlights and all three affected cases passed.",
+    "The initial type check required narrowing the atlas. Narrowed before residual calculation. The standalone fixture compiler also required a union-safe patch lookup. Both type checks passed.",
+    "An out-of-art synthetic Haven point correctly fell back. Used an in-bounds Abyss example for the positive UI case. Kept full inventory and dated Haven checks. Bounded the isolated wall canvas at 200% zoom. Fixed the mock grant expiration to remain immutable across renders.",
+    "A one-channel unstable crop required a settled repeat. Preserved earlier captures and required an identical pair. Used the SVG matrix for CSS target size separately from the stroked bounds in Firefox. WebKit required blob requests to remain local, async hover settlement and resize measurement. Updated the board to measure synchronously on mount, resize and fullscreen. Final wide and narrow runs passed.",
+    "The setup process held its output pipe until the disposable database stopped. The queued duplicate pytest launch then found the stopped database. Used the earlier verified running database for actual pytest and browser work. No application database was changed. Private review helper corrected for a BOM."
+  ],
+  "private": "D:/Temp/Spark-SP04-1857",
+  "browser": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "files": [
+        "Replay-chromium-1440-1798427837628.json",
+        "Layers-chromium-1440-1798427805471.json",
+        "Replay-chromium-360-1798427851419.json",
+        "Layers-chromium-360-1798432858031.json",
+        "Moments-chromium-1440-1798428052721.json",
+        "Routes-chromium-1440-1798427894131.json",
+        "Pace-chromium-1440-1798428118257.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 3968,
+        "reportedCores": 20,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 16.7,
+          "p95": 16.8
+        },
+        "medianFPS": 59.9,
+        "firstOpenMs": 17.3,
+        "firstCachedSeekMs": 21.7,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 16.45,
+          "p95": 18.1
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 16.3,
+          "p95": 18
+        }
+      }
+    },
+    "firefox": {
+      "version": "162.0",
+      "files": [
+        "Replay-firefox-1440-1798427838086.json",
+        "Layers-firefox-1440-1798427805858.json",
+        "Replay-firefox-360-1798427854217.json",
+        "Layers-firefox-360-1798432858550.json",
+        "Moments-firefox-1440-1798428053100.json",
+        "Routes-firefox-1440-1798427894449.json",
+        "Pace-firefox-1440-1798428127149.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 5316,
+        "reportedCores": 20,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 6.06,
+          "p95": 6.06
+        },
+        "medianFPS": 165.0,
+        "firstOpenMs": 12,
+        "firstCachedSeekMs": 22,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 10.0,
+          "p95": 12
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 22.5,
+          "p95": 24
+        }
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "files": [
+        "Replay-webkit-1440-1798427862519.json",
+        "Layers-webkit-1440-1798427817450.json",
+        "Replay-webkit-360-1798427877625.json",
+        "Layers-webkit-360-1798432860946.json",
+        "Moments-webkit-1440-1798428082777.json",
+        "Routes-webkit-1440-1798427946450.json",
+        "Pace-webkit-1440-1798428136464.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 5952,
+        "reportedCores": 8,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 16.0,
+          "p95": 17
+        },
+        "medianFPS": 62.5,
+        "firstOpenMs": 46,
+        "firstCachedSeekMs": 68,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 43.5,
+          "p95": 47
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 49.5,
+          "p95": 52
+        }
+      }
+    }
+  },
+  "visual": {
+    "edge-1440": {
+      "record": "edge-1440-1798432856424.json",
+      "version": "159.0.4402.78",
+      "touch": false,
+      "paired": 7,
+      "maxLeaderCSS": 3.862185423571658e-05,
+      "sizes": [
+        1440,
+        1440,
+        1440,
+        1440,
+        1440,
+        1920,
+        1366,
+        1280,
+        1024,
+        768,
+        390,
+        390,
+        390
+      ]
+    },
+    "edge-360": {
+      "record": "edge-360-1798432866617.json",
+      "version": "159.0.4402.78",
+      "touch": true,
+      "paired": 7,
+      "maxLeaderCSS": 2.939842429200904e-05,
+      "sizes": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        844,
+        360,
+        360,
+        360
+      ]
+    },
+    "firefox-1440": {
+      "record": "firefox-1440-1798432874062.json",
+      "version": "162.0",
+      "touch": false,
+      "paired": 7,
+      "maxLeaderCSS": 0.011789388869349004,
+      "sizes": [
+        1440,
+        1440,
+        1440,
+        1440,
+        1440,
+        1920,
+        1366,
+        1280,
+        1024,
+        768,
+        390,
+        390,
+        390
+      ]
+    },
+    "firefox-360": {
+      "record": "firefox-360-1798432884542.json",
+      "version": "162.0",
+      "touch": false,
+      "paired": 7,
+      "maxLeaderCSS": 0.011793028533118054,
+      "sizes": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        844,
+        360,
+        360,
+        360
+      ]
+    },
+    "webkit-1440": {
+      "record": "webkit-1440-1798427767368.json",
+      "version": "27.2",
+      "touch": false,
+      "paired": 7,
+      "maxLeaderCSS": 3.731362434087035e-05,
+      "sizes": [
+        1440,
+        1440,
+        1440,
+        1440,
+        1440,
+        1920,
+        1366,
+        1280,
+        1024,
+        768,
+        390,
+        390,
+        390
+      ]
+    },
+    "webkit-360": {
+      "record": "webkit-360-1798427781928.json",
+      "version": "27.2",
+      "touch": true,
+      "paired": 7,
+      "maxLeaderCSS": 2.3880148221958025e-05,
+      "sizes": [
+        360,
+        360,
+        360,
+        360,
+        360,
+        844,
+        360,
+        360,
+        360
+      ]
+    }
+  },
+  "audit": {
+    "status": "PASS",
+    "revision5": {
+      "0": 5,
+      "1": 6,
+      "2": 6,
+      "3": 5,
+      "4": 12,
+      "5": 9,
+      "6": 6,
+      "7": 16,
+      "8": 7,
+      "9": 6
+    },
+    "states": {
+      "COMPLETED": 72,
+      "PLANNED": 6
+    },
+    "inventory": 30,
+    "groups": {
+      "AT-PROJECT": 16,
+      "AT-AUTO-LAYERS": 2,
+      "AT-MARK": 8,
+      "AT-WALL": 4
+    },
+    "priorFiles": 870,
+    "changes": 24,
+    "sources": 206,
+    "assets": 27,
+    "index": "85ce2f1763d5bb2b6868f770a60954fcf323435e3956a6cd2c5d2e5fecf62210",
+    "sourceMaps": 0,
+    "legacyMatches": 0,
+    "assetManifest": "da1aad420647ba21cfb71073d1fbe05da890dccc95186d4690263a7ab3bc7f24"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "sdk": "3.12.8",
+    "database": "Private local schema 020, stopped",
+    "power": "Uncontrolled headless Windows, native power profile unverified"
+  },
+  "projection": {
+    "file": "edge-1440-1798432975278-inventory.json",
+    "levels": {
+      "Raw XY": 62,
+      "Approximate": 145,
+      "Estimated": 2,
+      "Approximate \u00b7 historical": 1
+    },
+    "maxForwardCSS": 6.355287432313019e-14,
+    "maxScaledInverseCSS": 1.068158247300941e-13,
+    "keys": 210,
+    "mapCounts": {
+      "abyss": 13,
+      "ascent": 18,
+      "bind": 17,
+      "breeze": 11,
+      "corrode": 9,
+      "fracture": 14,
+      "haven": 30,
+      "icebox": 10,
+      "lotus": 26,
+      "pearl": 24,
+      "split": 26,
+      "summit": 2,
+      "sunset": 10
+    },
+    "real": [
+      {
+        "date": "2026-03-21",
+        "count": 10,
+        "confidence": "Approximate"
+      },
+      {
+        "date": "2026-03-21",
+        "count": 10,
+        "confidence": "Approximate"
+      },
+      {
+        "date": "2026-04-04",
+        "count": 10,
+        "confidence": "Approximate"
+      },
+      {
+        "date": "2026-04-04",
+        "count": 10,
+        "confidence": "Approximate"
+      }
+    ]
+  },
+  "walls": {
+    "file": "edge-1440-1798432975278-walls.json",
+    "cases": 72,
+    "positivePixels": 298026,
+    "leaks": 0,
+    "maxMassError": 4.440892098500626e-16
+  },
+  "commands": [
+    {
+      "cmd": "dashboard engines Layers 1440,360",
+      "exit": 1,
+      "elapsed": 32.87
+    },
+    {
+      "cmd": "dashboard engines Replay 1440,360 --measure",
+      "exit": 0,
+      "elapsed": 56.7
+    },
+    {
+      "cmd": "dashboard engines Routes 1440",
+      "exit": 0,
+      "elapsed": 158.41
+    },
+    {
+      "cmd": "dashboard engines Moments 1440",
+      "exit": 0,
+      "elapsed": 65.07
+    },
+    {
+      "cmd": "dashboard matrix Pace 1440",
+      "exit": 0,
+      "elapsed": 32.7
+    },
+    {
+      "cmd": "dashboard engines Layers 360",
+      "exit": 0,
+      "elapsed": 19.21
+    },
+    {
+      "cmd": "suite foundations33 acceptance33 findings33 preparation33",
+      "exit": 0,
+      "elapsed": 118.09
+    },
+    {
+      "cmd": "suite settings33",
+      "exit": 0,
+      "elapsed": 9.14
+    },
+    {
+      "cmd": "suite grid33",
+      "exit": 0,
+      "elapsed": 45.1
+    }
+  ],
+  "handoff": "HANDOFF-SP-04-G8A-001",
+  "release": "BLOCKED",
+  "status": "SP-04 PASS local",
+  "scope": "Spark 3.5.1. G8A shared renderer and Replay only. The owner extended REQ-VISION-48-641 through SP-04. Exception ends here.",
+  "evidenceGroups": {
+    "AT-PROJECT": "Edge private inventory, public 13.11.00.6022148 catalog, pinned overlay-catalog and map changes. Three representative native anchors per indexed key, both planes, six camera states, independent signed affine, heading and tilt comparison, inverse in scaled CSS units. Fit and 2x pixel and pick assertions on five layers per key. Numeric fullscreen and resize sizes plus actual browser entry on the interactive fixture. Wrong, absent and nearby builds and pin restoration checked. No registration by visual agreement.",
+    "AT-MARK": "Six interactive fixture records plus authenticated Replay. Five players per side on one anchor, matching initials, dated licensed-asset logic with mocked icon and historical logo bytes, rejected later affiliation, missing portraits, state text and fading, 284 breadcrumbs across ten players including interruption, reconstructed life and dead or unknown. Selector, focus, tap, pointer, Enter, Escape, switch, repeat, background, zoom 1x and 8x, Fit and fullscreen. Leaders checked in CSS pixels and all 10 selectable. Independent roster and analysis unchanged.",
+    "AT-WALL": "G8A only. Standard, Death and Utility synthetic source samples. Six geometries, two views and two zooms, independent probes for blocked pixels, neighbor support, source-only picks, mass and floor. Closed divider, diagonal, corridor, hole, island and edge. Mask replacement, no mask, altered digest, patch, expiry, unknown or other floor, revoked previous hits and zero spreading. No approved historical wall masks. Consumer-specific integration remains open.",
+    "AT-AUTO-LAYERS": "Cold and warm Replay, denied and partial paths, incompatible modes, camera snapshots, verified fixture, Approximate, donor, Estimated, failed and pending art, Raw XY, better pins, synchronized tick and explicit route endpoints. New draw and release invalidate prior handles. Spatial, Formation and Heatmap camera preferences are isolated from Replay. No follow-up product accepted.",
+    "AT-CAMERA-REMOVAL": "Compiled source scan, Replay and Layers, native and tilted direct tools, active What-If, fit, keyboard pan, drag, zoom, fullscreen, fallback and small widths. No retired panel or setup. G7 retained for unaffected views."
+  },
+  "acceptance": {
+    "AT-PROJECT": "PASS local",
+    "AT-MARK": "PASS local",
+    "AT-WALL": "PASS local",
+    "AT-AUTO-LAYERS": "PASS local",
+    "AT-CAMERA-REMOVAL": "PASS local"
+  },
+  "visualScope": "VR-04, 07, 13, 14, 27 in Edge Chromium, Firefox and Windows WebKit at 1440 light and 360 dark, paired stable PNG and accessibility evidence. Two additional fallback crops per run. Other sizes 1920, 1366, 1280, 1024, 768, 390 and rotation, zoom 200%, normal and reduced motion. Emulated touch in Chromium and WebKit. Synthetic map and portrait bytes in visual fixtures. Authenticated Replay also verified in bundled Chromium, Firefox and WebKit.",
+  "guidance": "SP-04 supersedes the artwork-only restriction for the shared renderer and Replay. Verify art, source and transform separately. Use the reviewed Lotus 11.00 to 12.05 local transition after ordinary placement, preserve the donor and withhold floor and metric claims. Corrode 12.02 and 12.04 have in-bounds historical screens with preferred signed axes and unit factor but changed routes. Estimate global placement only. Other Corrode keys lack support or conflict. Pearl and Sunset remain native. Native X right and Y up on fixed catalog-derived extent with power-of-two expansion for exceptional points. No inferred walls, adjusted GRID values, or analytical promotion. Use the exact nonspreading point layer without reviewed geometry.",
+  "assets": "16 credential-free reads on the approved version, map, agent and map-image paths. Edge 159.0.4402.78 confirmed all 13 SHA-256 image pins and 1024 square dimensions. Canonical geometry passed 12, Pearl duplicate rejected. Pinned the historical name-to-icon directory of 30 playable Agents. Review changed associations before replacing the pin. Public byte cache remains bounded to 20 requests. No remote match reads or retained artwork.",
+  "tests": {
+    "Unit Test": "PASS 215 Vitest tests across 34 files plus one new expiry and blocked-pick case in the nine-test targeted rerun. 216 distinct checks.",
+    "Integration Test": "PASS 42 targeted Python plus one repaired allowlist check, strict app and fixture TypeScript, Vite production build, graph, source transition and compiled-artifact audit. Existing Rollup chunk and directive warnings, Python dependency warnings.",
+    "E2E Test": "PASS 10 scoped Playwright cases across foundations33, findings33, acceptance33, preparation33, settings33 and grid33. 103 listed. Authenticated dashboard runs and private visual fixtures separately indexed. Earlier density.spec.ts and spatial32 use retired entry surfaces. No full archive claim.",
+    "Real-data Validation": "PASS scoped independent extraction from pinned local JSONL and dated metadata. 40 reported Haven 12.04 points from four events on 21 March and 4 April 2026 agree with direct source-to-screen calculations and rendered pixels. Separate representative anchors on all 210 keys. No survey accuracy claim.",
+    "Model Validation": "NOT_APPLICABLE no analytical model changed.",
+    "Coach Evaluation": "NOT_APPLICABLE no study or coaching benefit claimed."
+  },
+  "capacity": "CAP-02 fixtures READY in e2e/sparkProjection.ts and sparkSurface.tsx. Frozen rosters, gap and tie ticks, ranges, multiple map keys, independent masks, inverse picks and release checks. Actual CAP-02 M/Q NOT_RUN until SP-05. No Worker code, message, storage, or analytical limits changed. Retain 8388608 analytical bytes, 524288 message bytes and 100 events per page. G7 capacity scope unchanged.",
+  "measurement": "120 stationary frame intervals and 20 repeated actions after first open per headless engine at 1440 x 900. Cold journey includes authentication. Results concern local UI only.",
+  "effects": "Display code, browser and numerical fixtures, explicit packaging allowlist and transition reader only. API v1, schema 020, registry, grants, configuration, dependencies, analytical methods and Worker unchanged. No commit, publishing, promotion or production operation.",
+  "buildScope": "Authenticated matrix on e49df08b42a27685e05970e999fcf002804c8d15bdf75b2d8b55b32da4615b3e. Final production build in inputs adds the corrected Spatial coverage paragraph, verified on Edge at 1440 and 360. The mobile chapter disclosure fix, canvas handle release and expiry probes and CAP inputs were checked separately. Staged density code is only exercised by fixtures.",
+  "review": "Independent direct source decoding, trigonometric calculations, geometric negatives and pixel checks by the implementing agent. Local integrity only. Reviewed AGENTS, MASTER_PLAN, DECISIONS, KNOWN_ISSUES, BENCHMARKS and PROGRESS without modifying frozen records. Preserved prior work and assignments. EchoCore ledger last.",
+  "reproduction": "Use the approved SDK with private authorized TEMP and isolated schema 020. See commands, review.py, real.py, start.py and art.cjs in the private directory. Use frontend with the pinned grid-browsers cache. Run node ../docs/echocore/spark/checks/renderer.cjs edge 1440 numeric against authorized pairs, catalog and real JSON inputs. Use edge,firefox,webkit 1440,360 visual for interactive fixtures. Use checks.worker dashboard for authenticated cases. Recheck rights before reusing any private inputs.",
+  "limitations": "No historical Verified registration or independently licensed and reviewed walkability mask. Native Safari BLOCKED on Windows. Physical phone and lower-power testing NOT_RUN. Retain G1 backup and scheduling holds, VERIFY-008 partial, ISSUE-008 and VERIFY-037, owner Preview, judge access and all inherited data, licensing, provider, generation, prediction, export, study and release holds. No release authorization.",
+  "health": {
+    "local": "HEALTHY for tested behavior and declared fallbacks",
+    "historicalGeometry": "BLOCKED for certification pending independent floor, geometry, controls and holdouts",
+    "release": "BLOCKED",
+    "owner": "Owner",
+    "retest": "Changed source, pin, public directory, scope, rights, browser, build or renderer. Retest on the genuine target before clearing any external hold."
+  },
+  "rollback": "Keep G7 and every predecessor. Restore matching readers, configuration and registry privately to an empty target with compatible schema 020. Recheck active grants and expiry before restoring data. No job or provider change.",
+  "recovery": "D:/Temp/Spark-SP04-1857/G8A.zip with inventory, SHA-256 and byte-compared isolated restore. Private evidence, runtime data and settings separate.",
+  "next": "STOP. Under separate owner authorization verify the G8A attestation and CAP-02 inputs before SP-05. Real Standard and Death integration at G8B, Utility at G13, integrated regression at G14.",
+  "stop": "2026-12-27T20:48:01-08:00",
+  "privateEvidence": {
+    "index": "G8A-evidence.json",
+    "sha256": "02cd364dfc770bb64841ff971b7c009c5ff529988fa968029cfd7885d2865bed",
+    "files": 423
+  },
+  "signature": "Ephemeral Ed25519 attestation over canonical sorted JSON without attestation. Local integrity only.",
+  "attestation": {
+    "public": "02353c891ac061ba240fec6907685b409de6148e7774901ea3efeefe958586c7",
+    "signature": "873f6fd215266c5ccc797edbf8d585cd7244f2dac5c98fa09e7196f333b43afa819b24140d92512918e5104c710381f38f132855ac336416833949f57f53df0c"
+  }
+}

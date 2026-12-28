@@ -9,7 +9,7 @@ from psycopg.types.json import Jsonb
 from pydantic import Field
 
 from . import resources
-from .auth import transaction, access_session
+from .auth import transaction, access_session, owner_write
 from .config import settings, GRID_REVISION
 from .forecast import TASKS, card, validated_score, swing
 from .fusion import digest
@@ -178,7 +178,7 @@ def write(edit, session, root=None):
     if bool(edit.parent) != bool(root):
         raise HTTPException(422)
     vid = uuid4()
-    with transaction(owner) as db:
+    with owner_write(owner) as db:
         parent = version(db, owner, edit.parent) if edit.parent else None
         if parent and (
             parent["root"] != str(root) or parent["state"]["reference"] != state["reference"]
@@ -309,7 +309,7 @@ def submit(body: Run, session: Session):
     from .jobs import dispatch
 
     owner = session["owner"]
-    with transaction(owner) as db:
+    with owner_write(owner) as db:
         v = version(db, owner, body.version)
         if v["state"]["remaining"] < body.horizon:
             raise HTTPException(422)

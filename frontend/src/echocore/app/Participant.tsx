@@ -1,5 +1,5 @@
 import { flushSync } from "react-dom";
-import { GridProgress } from "./GridProgress";
+import { GridProgress, GridRecovery } from "./GridProgress";
 import {
   useRef,
   lazy,
@@ -26,7 +26,6 @@ import {
   fragment,
   destinations,
   entry,
-  order,
   paths,
   useNavigation,
   needsWorkspace,
@@ -34,10 +33,10 @@ import {
 } from "../navigation/routes";
 import { useHistory, History } from "../workspace/History";
 import type { Session } from "../state/session";
-import type { Video } from "../replay/publisher";
 const Reports = lazy(() =>
   import("../workspace/Briefing").then((m) => ({ default: m.Reports })),
 );
+import { History as ReplayHistory } from "../replay/Marks";
 const Views = lazy(() => import("../workspace/Views"));
 
 import { FindingProvider } from "../findings/List";
@@ -152,15 +151,13 @@ export default function Participant({
       document.removeEventListener("keydown", escape);
     };
   }, [panel]);
-  const [expanded, expand] = useState<string>();
-  const [bookmarks, save] = useState<Record<string, Video[]>>({});
   const [briefing, remember] = useState("");
   const rows = useHistory(panel === "settings" || path === "settings/history");
   const selected = scope ? entries(scope) : [];
   const count = selected.length + d.ids.length;
   // Route ownership comes from the committed membership, never a particular
   // projection (Findings, current map or route-specific filter).
-  const waiting = !!d.query && !d.list && d.confirmed;
+  const waiting = d.recovery || (!!d.query && !d.list && d.confirmed);
   nav.workspace.current =
     selected.length > 0 || !!(d.query && (d.samples.length || waiting));
   const invalid = needsWorkspace(path) && !nav.workspace.current;
@@ -220,53 +217,15 @@ export default function Participant({
   );
   const outline = (
     <nav className="ec-tree" aria-label="Workspaces">
-      {order
-        .filter((group) => group !== "Settings")
-        .map((group) => {
-          const target =
-            group === "Selection"
-              ? "explorer"
-              : group === "Analysis"
-                ? analysis === "explorer"
-                  ? "overview"
-                  : analysis
-                : "reports";
-          const children = paths.filter(
-            (p) =>
-              destinations[p][0] === group &&
-              p !== "match" &&
-              (p !== "lab" || !!d.reference),
-          );
-          return (
-            <div key={group}>
-              <div className="ec-tree-line">
-                {link(target, group)}
-                {children.length > 1 && (
-                  <button
-                    aria-label={group + " sections"}
-                    aria-expanded={expanded === group}
-                    onClick={() =>
-                      expand(expanded === group ? undefined : group)
-                    }
-                  >
-                    ⌄
-                  </button>
-                )}
-              </div>
-              {expanded === group && (
-                <div className="ec-tree-items">
-                  {children.map((p) => link(p))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+      {link("explorer", "Selection")}
+      {link(analysis === "explorer" ? "overview" : analysis, "Analysis")}
+      {link("reports", "Coach Briefing")}
     </nav>
   );
   const scoreboard =
     !waiting && count > 0 && (area === "Analysis" || area === "Coach Briefing");
   return (
-    <ReplayMemory identity={identity} shared={d.evidence.memory}>
+    <ReplayMemory scope={scope} identity={identity} shared={d.evidence.memory}>
       <FindingProvider
         d={d}
         identity={identity}
@@ -283,7 +242,10 @@ export default function Participant({
         }
       >
         <PracticeProvider local={user.local && user.purpose === "project"}>
-          {d.loading && <GridProgress value={d.progress} />}
+          {d.loading && (
+            <GridProgress value={d.progress} stage={d.loadingStage} />
+          )}
+          <GridRecovery device={d} leave={nav.toSelection} />
           <div className="ec-corner">
             {header}
             <div ref={dock}>
@@ -370,7 +332,25 @@ export default function Participant({
               </button>
             )}
             {d.evidence.bar}
-            <SelectionWorkspace selection={selection} path={path} />
+            {user.purpose !== "summary" &&
+              (d.phase === "revoked" || d.phase === "reconnect") &&
+              route !== "data" && (
+                <p role="status">
+                  {d.phase === "revoked"
+                    ? "Private matches are unavailable."
+                    : "Unable to connect."}{" "}
+                  <button disabled={d.loading} onClick={d.review}>
+                    {d.phase === "revoked"
+                      ? "Check access"
+                      : "Retry connection"}
+                  </button>
+                </p>
+              )}
+            <SelectionWorkspace
+              selection={selection}
+              path={path}
+              localProject={user.local && user.purpose === "project"}
+            />
             {route === "analysis" && (
               <section className="ec-section">
                 <h2>On this device</h2>
@@ -436,16 +416,14 @@ export default function Participant({
                   aria-busy={d.busy === "switch"}
                 >
                   <Suspense fallback={<p role="status">Opening {title}…</p>}>
-                    <Views
-                      route={route}
-                      local={user.local && user.purpose === "project"}
-                      selection={selection}
-                      feed={feed}
-                      bookmarks={bookmarks}
-                      onSave={(id, items) =>
-                        save((old) => ({ ...old, [id]: items }))
-                      }
-                    />
+                    <ReplayHistory.Provider value={selection}>
+                      <Views
+                        route={route}
+                        local={user.local && user.purpose === "project"}
+                        selection={selection}
+                        feed={feed}
+                      />
+                    </ReplayHistory.Provider>
                   </Suspense>
                 </div>
               )}

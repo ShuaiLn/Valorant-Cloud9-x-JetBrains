@@ -263,3 +263,99 @@ Pre-decision restores EchoCore-EC12-20261222-010925 and EchoCore-EC12-20261222-0
 ### HANDOFF-EC-GRID-LIFECYCLE-001 | 2026-12-25 18:42 to 19:09 Pacific
 
 [GRID lifecycle and workspace entry](../docs/echocore/3.3/grid-lifecycle.md) on celeste-eureka 908ece8 plus the [local delta](../docs/echocore/3.3/changes-grid-lifecycle-001.json). Owner-authorized correction after HANDOFF-EC-ANALYSIS-001. Session-scoped consent, bounded renewal and cache repair, independent top progress and Selection-first routing. Exercised local paths HEALTHY across 187 frontend, 42 Python and 23 browser cases including an actual Chromium profile restart. The handoff records earlier failures, verification scope and one blocked temporary profile cleanup. API v1 and schema 020 unchanged. Additive local Worker health command. Historical 72/78, EC-00 plus 12/12 and corrections 9/9 unchanged. Private source-only EC12 recovery and sidecar. Owner target review pending. Preview, live source and Production UNKNOWN. Release BLOCKED. No push, merge, deployment or shared modification.
+
+### HANDOFF-SP-00-001 | Spark 3.5.1 | 2026-12-26T21:47:15-08:00 to 2026-12-26T22:20:02-08:00
+
+**SP-00 FAIL · G1 FAIL · SP-01A BLOCKED · 0/17 Spark phases accepted.** The owner authorized only a local baseline audit on celeste-eureka at 6baee49cd4b99252c736a136cbe5001f1e092470 after HANDOFF-EC-GRID-LIFECYCLE-001. [Audit, compatibility, CAP-01 preparation and G1](../docs/echocore/spark/SP-00.md) · [526-row inventory](../docs/echocore/spark/inventory.csv) · [Verification and failures](../docs/echocore/spark/verification.md) · [Evidence manifest](../docs/echocore/spark/evidence.json).
+
+Seven of nine owner rows PASS at baseline scope. REQ-VISION-48-640 and 641 BLOCKED on full projection and purge evidence. 452 Python, 187 Vitest and 41 current browser tests passed. Six older browser checks failed and one passed. Lint failed with 509 findings. WebKit termination-first recovery and a synthetic sticky overlap remain unresolved. No implementation, schema 020, API v1, dependency, permission, model, hosting or persistent configuration change. Local PostgreSQL stopped. Preserve the untracked plan, earlier ledger, private recovery images, captures and checksums under D:/Temp/Spark-SP00-20261226-2147. Historical 72/78, EC-00 plus 12/12 and corrections 9/9 unchanged. Release BLOCKED including ISSUE-008 and VERIFY-037. No push, merge, deployment or Production activity.
+
+Next task is SP-00 failure review, beginning with the WebKit termination-first trace and independent health detection. Remediation requires separate scope. Reassess G1 before requesting any SP-01A start. CAP-01 and later phases NOT_RUN.
+
+### HANDOFF-SP-00-002 | Spark 3.5.1 | 2026-12-26T22:37:48-08:00 to 2026-12-26T23:11:18-08:00
+
+**SP-00 FAIL · G1 FAIL · SP-01A BLOCKED · 0/17 accepted.** Authorized local remediation of 001 only, celeste-eureka at 6baee49cd4b99252c736a136cbe5001f1e092470. [Decision and blockers](../docs/echocore/spark/SP-00.md#handoff-sp-00-002) · [Verification](../docs/echocore/spark/verification.md#handoff-sp-00-002--remediation-evidence) · [Transition](../docs/echocore/spark/changes-sp00-002.json) · [Evidence](../docs/echocore/spark/evidence.json) · [Ruff](../docs/echocore/spark/ruff.csv).
+
+The Findings collector now accepts signed source ticks and the device Worker retains objective action references within the same guard. Added regressions and an additive pin check. No methodology, limits, API v1, schema 020, dependencies, grant or hosting change. 526 inventory rows reconciled. Seven SP-00 rows PASS, 640 BLOCKED on all-projection assurance and 641 FAIL on physical retention after denial. AT-BASE FAIL. Reference hash unresolved. Local 452 Python, 188 Vitest and 41 current browser tests passed. Same six frozen cases and 509 Ruff findings fail. Worker fault matrix passed, sticky scroll occlusion reproduced. See 002 verification for exact scope, prior attempts and independent review holds.
+
+Private recovery under D:/Temp/Spark-SP00-002-2237. Preserve 001 and both sidecars. Local PostgreSQL stopped. Six root management files reviewed, no historical or contractual updates. Historical 72/78, EC-00 plus 12/12 and corrections 9/9 unchanged. ISSUE-008 and VERIFY-037 remain open. No commit, push, deployment or Production action. Next SP-00 task is to reconcile the authoritative source and establish a verified scope-specific purge path before rechecking 641 and outstanding 640 coverage. CAP-01 validation and SP-01A NOT_RUN. Separate authorization required.
+
+### HANDOFF-SP-00-003 | Spark 3.5.1 | 2026-12-26T23:21:44-08:00 to 2026-12-27T00:45:06-08:00
+
+**SP-00 BLOCKED · G1 BLOCKED · SP-01A BLOCKED · 0/17 accepted.** Local remediation on celeste-eureka at 6baee49cd4b99252c736a136cbe5001f1e092470. The owner explicitly accepted the local 389,512-byte, 2,069-line, 526-requirement Revision 3.5.1, SHA-256 6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0, including the acknowledged 45-byte discrepancy. Investigation stopped and provenance veto removed. Master plan unchanged. Historical 72/78 unchanged.
+
+[Decision](../docs/echocore/spark/SP-00.md#handoff-sp-00-003) · [Lineage, purge and regression](../docs/echocore/spark/verification.md#handoff-sp-00-003) · [Source transition](../docs/echocore/spark/changes-sp00-003.json) · [Evidence](../docs/echocore/spark/evidence.json). 637–640, 642–644 and 1121 PASS within baseline scope. 641 BLOCKED on operational maintenance and backup evidence. AT-BASE BLOCKED. Visual baseline and CAP-01 preparation PASS. No capacity run. Scope covers event anchors, compact eviction, historical clocks, owner write fences, Worker and vault lifecycle, local report and receipt maintenance. API v1, schema 020, dependencies, statistical methods and limits retained.
+
+452 Python, 188 Vitest, 41 current browser cases, 30 Worker cases including six termination-first, 12 cutoff/withdrawal cases and eight additional server scenarios passed. Each original 55-record browser cutoff reached zero through reload. Genuine backup invalidation remains unverified. Preserve 509 historical Ruff diagnostics, six legacy E2E failures and the layout issue. Recovery under D:/Temp/Spark-SP00-003-2321, source ZIP, SHA-256, manifest and fresh extraction separate from private test data. Previous images retained.
+
+**Next task remains SP-00.** Verify the storage owner's authorized dated operational maintenance and backup restore record against the 641 matrix, including A denial and physical cleanup, preserved B and retry after interruption. Reassess G1 before requesting separate SP-01A authorization. No commit, push, merge, deployment or Production change.
+
+### HANDOFF-SP-01A-001 | Spark 3.5.1 | 2026-12-27T00:58:03-08:00
+
+Local SP-01A through SP-01C authorized on celeste-eureka, 6baee49 plus HANDOFF-SP-00-003. G1 and AT-BASE BLOCKED for 641 operational scheduling and genuine backup verification only. Owner defers both to mandatory pre-release checks and authorizes local G2 through G5 independently. No release or SP-02. [Phase trace](../docs/echocore/spark/SP-01.json). Begin G2 with the existing Worker readers, case inventory and SP-00-003 rollback. Private measurements under D:/Temp/Spark-SP01-0058.
+
+#### HANDOFF-SP-01A-002 | 2026-12-27T01:21:58-08:00
+
+**SP-01A and G2 PASS locally.** [52-row trace, measurements, failures, pins and verification](../docs/echocore/spark/SP-01.json) and [transition](../docs/echocore/spark/changes-sp01a.json). Controlled 1/3/5/10/11/25/50 including 12,001 candidates at 50. Offline five-series retained 5,182,602 bytes and reached 7,279,754 with the separate 2 MiB future allocation, leaving 1,108,854 bytes under 8 MiB. Historical exact reproduction, larger real access, native Safari and release remain held. No API, migration, hosting or analytical method changes. Restore G2.zip under D:/Temp/Spark-SP01-0058 with matching readers and ledger. All six management files reviewed, historical counts and mandates unchanged. The G1 owner exception remains local only. Next authorized work is SP-01B, G3.
+
+#### HANDOFF-SP-01B-001 | 2026-12-27T13:44:03-08:00
+
+**SP-01B and G3 PASS locally.** 22 intake, access and recovery requirements. G2 short-record regression passed. [Trace, measurements, attempts and evidence](../docs/echocore/spark/SP-01.json). Recovery under D:/Temp/Spark-SP01-0058/G3.zip with matching sidecar and readers. No public API, schema, dependencies, method, grant, historical counts or release change. Six management files reviewed with current status confined to the Spark overlay. G1 exception remains local. Scheduling and genuine backup verification remain BLOCKED and required before release. Next authorized task is SP-01C and G4.
+
+#### HANDOFF-SP-01C-001 | 2026-12-27T14:03:32-08:00
+
+**SP-01C and G4 PASS locally.** 20 requirements. Cold recovery, 14% interruption and A to B to A checks on three engines. VR-06 uses controlled Fracture because the offline sample has no such map. [Trace, measurements, attempts and evidence](../docs/echocore/spark/SP-01.json). Recovery under D:/Temp/Spark-SP01-0058/G4.zip with matching sidecar and readers. No public API, schema, dependencies, method, grant, historical counts or release change. Six management files reviewed with current status confined to the Spark overlay. G1 exception remains local. Scheduling and genuine backup verification remain BLOCKED and required before release. Next authorized task is independent G5 validation only.
+
+#### HANDOFF-SP-01-G5-001 | 2026-12-27T14:09:49-08:00
+
+**G5 PASS locally.** Separate G5 rerun after G4 recovery. Local SP-01A–C complete. 52 unique requirements, no new access, release or scope. [Trace, measurements, attempts and evidence](../docs/echocore/spark/SP-01.json). Recovery under D:/Temp/Spark-SP01-0058/G5.zip with matching sidecar and readers. No public API, schema, dependencies, method, grant, historical counts or release change. Six management files reviewed with current status confined to the Spark overlay. G1 exception remains local. Scheduling and genuine backup verification remain BLOCKED and required before release. STOP. SP-02 prerequisites satisfied locally only. No SP-02 work without a new assignment.
+
+#### G6-browser-002 | 2026-12-27T15:54:50-08:00
+
+SP-02 in progress. Three engines passed the draft, header, six evidence destinations and mixed-team matrix at both widths. Two regression failures remain under investigation. No promotion. [SP-02 trace](../docs/echocore/spark/SP-02.json). Recovery at D:/Temp/Spark-SP02-1421/G6-browser-002.zip. G1 remains BLOCKED.
+
+#### G6-routes-003 | 2026-12-27T16:04:20-08:00
+
+SP-02 remains in progress. Three engines passed all refresh targets and exact returns. Independent event checks passed on two dates. The five-series peak was 7,279,754 bytes. Recovery and two regression retests are pending. [SP-02 trace](../docs/echocore/spark/SP-02.json). Recovery at D:/Temp/Spark-SP02-1421/G6-routes-003.zip. G1 remains BLOCKED.
+
+#### HANDOFF-SP-02-G6-001 | 2026-12-27T16:13:18-08:00
+
+**SP-02 and G6 PASS locally.** Started 2026-12-27T14:20:57-08:00 from HANDOFF-SP-01-G5-001. Explicit selection, single dashboard, map and evidence identity, refresh, guarded returns and access recovery. All 43 requirements across seven local groups, 13 visual cases and CAP-01 passed after repairs. Worker peak 7,279,754 of 8,388,608 bytes including the simulated reserve. [Signed trace, attempts, evidence and limitations](../docs/echocore/spark/SP-02.json) and [source changes](../docs/echocore/spark/changes-sp02.json). Recovery at D:/Temp/Spark-SP02-1421/G6.zip with source inventory, checksum, isolated restore and separate private evidence index. Retain G5 for rollback.
+
+The six management files were reviewed. Historical counts, API, schema, analytical methods, permissions, dependencies and release restrictions remain unchanged. G1 remains BLOCKED. The local REQ-VISION-48-641 exception covers SP-02 work under this assignment only. Scheduling and genuine backup checks are mandatory before release. Native Safari, real devices, hosted evidence, judge access, owner review and every prior hold remain outstanding. STOP. G6 satisfies the local SP-03 dependency. No SP-03 work without a new assignment.
+
+
+#### HANDOFF-SP-03-G7-001 | 2026-12-27T18:08:49-08:00
+
+**SP-03 and G7 PASS locally.** Started 2026-12-27T16:31:19-08:00 from HANDOFF-SP-02-G6-001. Manual Replay, recording review, isolated What-If and direct map controls. All 21 assigned rows, four local acceptance groups, 30 visual pairs and CAP-01 passed after repairs. Worker peak 7,279,754 of 8,388,608 bytes with the simulated reserve. [Signed evidence, scope and attempts](../docs/echocore/spark/SP-03.json) and [source changes](../docs/echocore/spark/changes-sp03.json). Recovery at D:/Temp/Spark-SP03-1631/G7.zip. Preserve G6 for rollback.
+
+Six management files reviewed. API v1 adds an optional publisher title. Windows WebKit defaults to reduced motion for the visit. Schema 020, methods, limits and historical counts unchanged. G1 and release remain BLOCKED. REQ-VISION-48-641 covers local SP-03 only. Scheduling and genuine backup checks remain required before release. Retain VERIFY-008 partial, native Safari and device gaps, hosted and judge access, owner review and all inherited holds. STOP. G7 satisfies the local SP-04 prerequisite. Only on new authorization, verify G7 pins and G8A inputs before SP-04.
+
+
+#### HANDOFF-SP-04-G8A-001 | 2026-12-27T20:48:01-08:00
+
+**SP-04 and G8A PASS locally.** Started 2026-12-27T18:57:23-08:00 from HANDOFF-SP-03-G7-001. All 30 assigned rows at G8A scope, five acceptance groups and VR-04, 07, 13, 14 and 27. [Signed results and recovery](../docs/echocore/spark/SP-04.json) · [source changes](../docs/echocore/spark/changes-sp04.json). Protected G7 rollback. Source recovery at D:/Temp/Spark-SP04-1857/G8A.zip.
+
+Replay and shared renderer use automatic placement and direct fallback. 210 indexed keys tested with representative anchors. 145 Approximate, one historical reuse, two Estimated, 62 Raw XY. Zero historical certifications. Standard, Death and Utility are fixtures only. 72 containment cases passed. No historical wall mask. CAP-02 fixtures prepared. Six management records reviewed. Historical counts, API v1, schema 020, Worker limits and grants unchanged.
+
+G1 and release remain BLOCKED. REQ-VISION-48-641 local development exception ends at SP-04. Preserve genuine backup and scheduling, owner review, judge access, Safari, physical devices and all remaining holds. STOP. G8A meets the local prerequisite. Only under separate authorization, verify G8A and CAP-02 inputs before SP-05. Retain G8B, G13 and G14 integration obligations.
+
+#### HANDOFF-SP-04-G8A-002 | 2026-12-27T21:23:53-08:00
+
+SP-04 and G8A PASS locally under the 27 December 2026 wall-mask amendment to Spark 3.5.1. [Signed amendment and current requirement oracles](../docs/echocore/spark/SP-04-wall.json) and [source transition](../docs/echocore/spark/changes-sp04-wall.json) supersede conflicting fallback guidance in G8A-001 and the historical inventory. Preserve other results. Recovery at D:/Temp/Spark-SP04-2113/G8A-002.zip.
+
+Use containment with reliable masks. Otherwise allow ordinary diffusion through unverified walls on eligible artwork. Preserve Raw XY direct marks, source-only picks and projection confidence. Standard, Death and Utility fixtures passed both paths with zero masked leakage. No historical mask certification. Exercise both paths in SP-05 and every subsequent density consumer.
+
+G1 and release remain BLOCKED. REQ-VISION-48-641 ends at SP-04. STOP. Under separate owner authorization verify the G8A attestation and CAP-02 inputs before SP-05. Real Standard and Death integration at G8B, Utility at G13, integrated regression at G14.
+
+#### HANDOFF-SP-05-G8B-001 | 2026-12-27T23:25:51-08:00
+
+SP-05 COMPLETED locally from HANDOFF-SP-04-G8A-002. Started 2026-12-27T22:05:00-08:00. [Signed trace and measurements](../docs/echocore/spark/SP-05.json) · [source changes](../docs/echocore/spark/changes-sp05.json). All 54 applicable rows, CAP-02 and G8B passed locally. Historical rounds matched the independent reference on Raw XY. Controlled mounted consumers passed both diffusion paths. No historical mask certification. Retained peak 5,197,644 bytes with zero incremental retention at settled boundaries. Recovery at D:/Temp/Spark-SP05-2205/G8B.zip.
+
+G1 and Production remain BLOCKED. The local REQ-VISION-48-641 exception ends at SP-05. Keep external verification and owner review holds. STOP. Under separate authorization and applicable clearance or extension, verify G8B and CAP-03 inputs before SP-06.
+
+#### HANDOFF-SP-06-G9-001 | 2026-12-28T00:46:29-08:00
+
+SP-06 COMPLETED locally from HANDOFF-SP-05-G8B-001. Started 2026-12-28T00:05:46-08:00. [Signed 23-row trace, attempts and measurements](../docs/echocore/spark/SP-06.json) · [source transition](../docs/echocore/spark/changes-sp06.json). AT-TOP, AT-DETAIL, AT-SCORE, shared checks, CAP-03 and G9 passed locally. Reference-v2 unchanged. Complete eligible order, paged evidence, scoped return and checked briefing verified. Corrected detached return references. Peak analytical retention 5,194,175 bytes. Recovery at D:/Temp/Spark-SP06-0005/G9.zip.
+
+G1 and Production remain BLOCKED. The local REQ-VISION-48-641 extension ends at SP-06. Preserve external verification, access and owner review holds. STOP. Only with separate owner authorization and applicable clearance or extension, verify G9 and the transition before SP-07. No SP-07 work started.

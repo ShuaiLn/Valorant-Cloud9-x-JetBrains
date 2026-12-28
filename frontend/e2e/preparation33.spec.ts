@@ -138,7 +138,7 @@ test("four matches retain selection after an event outage and retry into replay"
   expect(await stats.paired()).toBeTruthy();
   await expect(page).toHaveURL(/#analysis\/replay$/);
   await expect(
-    page.getByRole("button", { name: "Play", exact: true }),
+    page.getByRole("button", { name: /^Chronological events/ }),
   ).toBeVisible();
 });
 
@@ -189,6 +189,7 @@ test("server selection retries the same scope and validates its overview", async
   await access.fill(process.env.COACH_SESSION!);
   await access.press("Enter");
   await chooseReference(page, "opponent", "LOUD");
+  await page.locator(".ec-history-row > button").first().click();
   const statuses: number[] = [];
   page.on("response", (r) => {
     if (
@@ -223,6 +224,7 @@ test("stale resolution is rejected, and a lost session ends preparation", async 
   await access.fill(process.env.COACH_SESSION!);
   await access.press("Enter");
   await chooseReference(page, "opponent", "Team Vitality");
+  await page.locator(".ec-history-row > button").first().click();
   let reads = 0;
   await context.route("**/scopes/resolve", async (r) => {
     if (++reads === 1) await r.fulfill({ json: { id: "stale" } });
@@ -280,6 +282,7 @@ for (const [index, team] of ["LOUD", "Team Vitality", "LOUD"].entries()) {
     if (index === 0) {
       await page.evaluate(() => (location.hash = "selection"));
       await chooseReference(page, "opponent", "Team Vitality");
+      await page.locator(".ec-history-row > button").first().click();
       await page.getByText("Start Analysis", { exact: true }).click();
       await expect(page.locator(".dash")).toContainText("Team Vitality");
     }
@@ -344,9 +347,14 @@ for (const count of [1, 3]) {
     expect(stats.violations + stats.exceptions).toBe(0);
     expect(await stats.paired()).toBeTruthy();
     const replay = page.locator(".ec-replay");
-    const axis = replay.getByRole("slider", { name: "Seek event" });
+    const axis = replay.getByRole("button", { name: /^Chronological events/ });
     await expect(axis).toHaveCount(1);
-    await axis.press("ArrowRight");
+    await axis.press("Enter");
+    await page
+      .getByRole("listbox", { name: "Chronological events" })
+      .getByRole("option")
+      .nth(2)
+      .click();
     await expect(replay).not.toHaveAttribute("data-index", "0");
     await page.evaluate(() => (location.hash = "selection"));
     const start = page.getByRole("button", {

@@ -23,12 +23,14 @@ function text(node: ReactNode): string {
 type Option = { value?: string | number; children: ReactNode };
 export function Picker({
   children,
+  adornment,
   value,
   choose,
   disabled,
   "aria-label": label,
 }: {
   children: ReactNode;
+  adornment?: (index: number) => ReactNode;
   value: string | number | undefined;
   disabled?: boolean;
   "aria-label"?: string;
@@ -65,6 +67,7 @@ export function Picker({
       <Choice
         label={label ?? caption}
         options={options}
+        adornment={adornment ? (key) => adornment(Number(key)) : undefined}
         value={String(Math.max(0, index))}
         disabled={disabled}
         select={(i) => {

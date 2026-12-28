@@ -252,3 +252,62 @@ test("event choices omit order and clocks while preserving player names", async 
     ),
   ).toBe("may2 → Bravo");
 });
+
+test("a missing source clock offers a round without guessing the adjacent event", async () => {
+  const { replayTarget, replayLabel } = await import("./replay/identity");
+  const r = { sid: "s", mapId: "instance", round: 3 };
+  const event = { ...r, index: 12, eventId: "id" };
+  expect(replayTarget(event)).toEqual(r);
+  expect(replayLabel(event)).toMatch(/round only/);
+  expect(replayTarget({ ...event, tick: "1234567890123456789" })).toEqual(
+    event,
+  );
+  expect(replayTarget({ ...r, time: "01:00:00" })).toEqual(r);
+});
+test("bookmark lookup is recording, source, chapter and revision specific", async () => {
+  const { recordingKey, resolveBookmark } = await import("./replay/publisher");
+  const chapter = {
+    round: 2,
+    map: "A",
+    seconds: 5,
+    videoId: "a",
+    publisherMs: 5000,
+  };
+  const v = {
+    id: "a",
+    number: 1,
+    map: "A",
+    mappingRevision: "rev",
+    chapters: [chapter],
+    embed: true,
+  };
+  const key = recordingKey(v, chapter);
+  expect(resolveBookmark([v], key)?.chapter).toEqual(chapter);
+  expect(resolveBookmark([v], recordingKey(v))?.chapter).toBeUndefined();
+  for (const patch of [
+    { id: "b" },
+    { map: "B" },
+    { mappingRevision: "expired" },
+    { chapters: [] },
+  ])
+    expect(resolveBookmark([{ ...v, ...patch }], key)).toBeUndefined();
+  for (const patch of [
+    { publisherMs: 100 },
+    { seconds: -1 },
+    { map: "B" },
+    { videoId: "x" },
+    { seconds: NaN },
+  ])
+    expect(
+      highlights({ ...v, chapters: [{ ...chapter, ...patch }] }, ""),
+    ).toEqual([]);
+});
+test("manual timestamps use relative integer time, independent of video", async () => {
+  const { relativeLabel } = await import("./replay/Rail");
+  const { ticks } = scale([event(0), event(59999), event(60555)]);
+  expect(ticks.map((t) => relativeLabel(ticks[0], t))).toEqual([
+    "0:00",
+    "0:59",
+    "1:00",
+  ]);
+});

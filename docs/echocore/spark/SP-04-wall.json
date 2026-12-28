@@ -1,0 +1,218 @@
+{
+  "start": "2026-12-27T21:13:09-08:00",
+  "base": "HANDOFF-SP-04-G8A-001",
+  "dependency": "55456cd770cb90a37cea08572e9f634dfa952ac0fa6ced1b04c8b7017022d879",
+  "authority": "Owner amendment to Spark 3.5.1 and SP-04, wall-mask fallback only. G1 and release BLOCKED. No later phase integration.",
+  "status": "PASS local amendment",
+  "priorInputs": {
+    "EchoCore 2.0 Spark.md": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+    "2.0 echocore spark.docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "scripts/echocore_pins.py": "6cf2c25e84510cf1b127cbbe2f955d15fbfcb4db019c43423a20e6bf15827951",
+    "EchoCore-Engineering-Specs/Progress.md": "71ecd7477abeef66aed0d90247783eec88530e65dbbda68c03d3e99198d06469",
+    "docs/echocore/spark/SP-04.json": "30a40f22a3fa21983a3f99e9cfba2de6af6ea705ef8e12f5f65ed9a8df4a8270",
+    "docs/echocore/spark/checks/renderer.cjs": "01693c55cdc3ee0485baaa207a47a0b016d7756d31e0a12f9b18b9b75e923237",
+    "frontend/e2e/sparkProjection.ts": "c6d85dc1437692a928e98313af39118041f79baa5e0df50187d1e46999beaf0e",
+    "frontend/e2e/sparkSurface.tsx": "1f2375a2d75949539c8739966cb83999477bc90ea5a98069fb52a8b63dc1d13c",
+    "frontend/src/echocore/spatial/containment.ts": "7f824451cff9f7a636132f8197db7fd683d3a08a94bf4d23a4cf4e25377bf8a9",
+    "frontend/src/echocore/spatial/containment.test.ts": "dfa60ec29f7abdf8f929e9849282d21fb120150478c01431c90ca7e0008e9977",
+    "frontend/src/echocore/spatial/render.ts": "3e23f798b81e7fc4b7ab4567e69ac3bf5d7cd77f2e0dac202f561a4d869296a6",
+    "frontend/src/echocore/spatial/plane.ts": "ee162fc52fa0d26532666116a1dc6e602aa43db62fcb5ef649b9113f6086fc78",
+    "frontend/src/echocore/workspace/Views.tsx": "512288973bd2cce3827f54b0d51adacc6d8b28cadc0f7a9d0a5f2722e14e8915"
+  },
+  "handoff": "HANDOFF-SP-04-G8A-002",
+  "branch": "celeste-eureka",
+  "G8A": "PASS local",
+  "G1": "BLOCKED",
+  "release": "BLOCKED",
+  "inputs": {
+    "pinReader": "3d34c4bd155a5de8b91f4fe2c6a8874513b738ebf431f84545597e5d37175904",
+    "transition": "443374fa0c34ad0688a140f9d14a3821cf06639b0fd95995469fd040f08becbe",
+    "plan": "6fe184aaf1c295124bcaec875edca0478f11d2cb76ac2b8cbd5b252ff66bcd32",
+    "inventory": "6e1ccaef732b0c4f104f20915d655d413ca6e257c67ec714a5691ad32e4b8fac",
+    "catalog": "e0a27b4753931704a38c8e68681862864d88866abf1191a73202adbf4c181fb4"
+  },
+  "scope": "Effective overlay on SP-04.json and the original SP-00 inventory. Replace conflicting wall fallback oracles with audit.requirements below. Preserve all other results and holds. No change to original DOCX, source eligibility, coordinates, projection levels, historical compatibility, grants or analysis.",
+  "contract": "Use wall-aware diffusion with a reliable matched mask. On eligible artwork ignore missing, rejected, mismatched, expired or unverifiable masks and diffuse normally across walls. Label unverified walls. Use original samples for picks. Raw XY remains direct. Keep explicit smoothing settings. No inferred geometry or evidence.",
+  "audit": {
+    "inventory": 526,
+    "graph": {
+      "0": 5,
+      "1": 6,
+      "2": 6,
+      "3": 5,
+      "4": 12,
+      "5": 9,
+      "6": 6,
+      "7": 16,
+      "8": 7,
+      "9": 6
+    },
+    "states": {
+      "COMPLETED": 72,
+      "PLANNED": 6
+    },
+    "requirements": {
+      "REQ-VISION-48-753": {
+        "line": 405,
+        "owner": "SP-04",
+        "intent": "Kernel containment",
+        "oracle_for_comparison": "When a reliable mask is available, use wall-aware diffusion. Exclude walls, holes, voids and disconnected surfaces. Require line and connectivity checks per contribution and clip the final raster. Never blur across the mask.",
+        "test": "AT-WALL",
+        "status": "PASS local G8A fixtures"
+      },
+      "REQ-VISION-48-754": {
+        "line": 406,
+        "owner": "SP-04",
+        "intent": "Missing geometry",
+        "oracle_for_comparison": "On eligible artwork with a missing, unavailable, invalid or unverified wall mask, retain normal heatmap diffusion. Heat may cross walls. Label the field \u201cDensity \u00b7 walls unverified\u201d. Preserve the direct point layer on Raw XY. Withhold affected samples if bounds or floors are unsafe.",
+        "test": "AT-WALL",
+        "status": "PASS local G8A fixtures"
+      },
+      "REQ-VISION-47-619": {
+        "line": 407,
+        "owner": "SP-04 + SP-05 + SP-13 + SP-14",
+        "intent": "Staged density",
+        "oracle_for_comparison": "Verify both masked and unmasked diffusion on representative Standard, Death and Utility fixtures at G8A, real Standard and Death integration at G8B, Utility at G13 and regression at G14.",
+        "test": "AT-WALL",
+        "status": "PASS local G8A fixtures"
+      },
+      "REQ-VISION-48-761": {
+        "line": 437,
+        "owner": "SP-05",
+        "intent": "Integration",
+        "oracle_for_comparison": "Verify real supported Standard and Death products, independent comparison cameras and hotspot links under G8B and CAP-02. Verify reliable masks contain diffusion and unsupported masks retain ordinary diffusion on eligible artwork. Raw XY stays direct.",
+        "test": "AT-HEAT",
+        "status": "NOT_RUN integrated"
+      },
+      "REQ-VISION-48-764": {
+        "line": 440,
+        "owner": "SP-05",
+        "intent": "Geometry failures",
+        "oracle_for_comparison": "Test holes and thin internal barriers independently from disconnected components in actual Standard and Death rendering with reliable masks. Repeat without reliable masks and verify ordinary diffusion across the fixture barriers.",
+        "test": "AT-HEAT",
+        "status": "NOT_RUN integrated"
+      },
+      "REQ-VISION-48-1157": {
+        "line": 441,
+        "owner": "SP-05",
+        "intent": "Heatmap entry",
+        "oracle_for_comparison": "Verify automatic Standard and Death Heatmap initialization with the selected metric, range, eligible evidence, automatic masked or unmasked diffusion under 753\u2013754 and independent comparison views. Keep filters, legend and hotspot actions without legacy setup.",
+        "test": "AT-AUTO-LAYERS",
+        "status": "NOT_RUN integrated"
+      },
+      "REQ-VISION-48-1071": {
+        "line": 1119,
+        "owner": "SP-13",
+        "intent": "Clipping",
+        "oracle_for_comparison": "Clip all heat, hotspots and opacity to the valid plotted region. Apply masked or unmasked diffusion under 753\u2013754.",
+        "test": "AT-GRID",
+        "status": "NOT_RUN integrated"
+      }
+    },
+    "assets": 27,
+    "index": "26f6a57d8461a085838aa2339237189822116a893b968a57fb94c43507270480",
+    "records": {
+      "edge1440": {
+        "file": "edge-1440-1798435152722.json",
+        "version": "159.0.4402.78"
+      },
+      "edge360": {
+        "file": "edge-360-1798435236914.json",
+        "version": "159.0.4402.78"
+      },
+      "firefox1440": {
+        "file": "firefox-1440-1798435239562.json",
+        "version": "162.0"
+      },
+      "firefox360": {
+        "file": "firefox-360-1798435244774.json",
+        "version": "162.0"
+      },
+      "webkit1440": {
+        "file": "webkit-1440-1798435246932.json",
+        "version": "27.2"
+      },
+      "webkit360": {
+        "file": "webkit-360-1798435257558.json",
+        "version": "27.2"
+      }
+    },
+    "wall": {
+      "edge-1440-1798435152722-walls.json": {
+        "masked": 72,
+        "painted": 298026,
+        "leaks": 0,
+        "unmasked": 216,
+        "restored": 72,
+        "maxMassError": 4.440892098500626e-16,
+        "projectionChecks": 24
+      },
+      "firefox-1440-1798435239562-walls.json": {
+        "masked": 72,
+        "painted": 298026,
+        "leaks": 0,
+        "unmasked": 216,
+        "restored": 72,
+        "maxMassError": 4.440892098500626e-16,
+        "projectionChecks": 24
+      },
+      "webkit-1440-1798435246932-walls.json": {
+        "masked": 72,
+        "painted": 298026,
+        "leaks": 0,
+        "unmasked": 216,
+        "restored": 72,
+        "maxMassError": 4.440892098500626e-16,
+        "projectionChecks": 24
+      }
+    },
+    "artwork": {
+      "Approximate": 870,
+      "Estimated": 12,
+      "Approximate \u00b7 historical": 6
+    }
+  },
+  "tests": [
+    "PASS 13 containment cases including invalid input, unavailable digest, expiry, copied mask, floor, patch, mass, source hits, Gaussian and Raw XY.",
+    "PASS AT-WALL and VR-07 shared Standard, Death and Utility fixtures. Per engine 72 masked, 216 unmasked and 72 restored. Two cameras, two zooms, six barriers. Pixel-identical restoration. Paired masked and unmasked snapshots at 1440 and 360, stable and without overflow. Edge pair inspected.",
+    "PASS Edge 888 ordinary diffusion renders on all 148 artwork keys at prior confidence, synthetic center anchors. Each engine also tested 24 cases on four representative keys including Raw XY. No historical mask certification.",
+    "PASS application and browser fixture type checks, isolated Vite build with chunk size warning, source pins, inventory and graph."
+  ],
+  "attempts": [
+    "First Gaussian expectation failed (12/13). Corrected the independent row offset for inverted X from 1.025 to 0.975, checked positive Y separately and reran successfully.",
+    "Edge 1440 wall cases ran before adding malformed-input and unavailable digest guards. Final unit tests and Firefox and WebKit cover the completed code. Edge artwork inventory used the final renderer."
+  ],
+  "commands": [
+    "From frontend with private TEMP on D and the previously verified catalog.",
+    "node_modules/.bin/vitest.cmd run src/echocore/spatial/containment.test.ts",
+    "node_modules/.bin/tsc.cmd --noEmit",
+    "node_modules/.bin/tsc.cmd --noEmit --skipLibCheck --strict --target ES2022 --module ESNext --moduleResolution Bundler --jsx react-jsx --resolveJsonModule e2e/sparkProjection.ts e2e/sparkSurface.tsx",
+    "node_modules/.bin/vite.cmd build --outDir <new private build path>",
+    "node ../docs/echocore/spark/checks/renderer.cjs edge,firefox,webkit 1440,360 wall",
+    "Reuse G8A-001 projection results as wall-keys.json triples [name,patch,confidence] excluding Raw XY. Run node ../docs/echocore/spark/checks/renderer.cjs edge 1440 wall-inventory",
+    "From root with approved SDK run -B -m scripts.validate and private -B finish.py verify."
+  ],
+  "effects": "Shared UI renderer and tests only. Ordinary Gaussian at 320 squared, one 819200-byte Float64 mass buffer per active unmasked field. No worker, 8 MiB cap, message, storage, API v1, schema 020, dependency or service changes.",
+  "acceptance": {
+    "G8A": "PASS local amendment only. Inherit unaffected predecessor results.",
+    "CAP-02": "Fixture preparation retained. Exercise masked and unmasked panels independently in SP-05. Capacity measurement pending.",
+    "G8B": "NOT_RUN actual Standard and Death AT-HEAT and both AT-WALL paths",
+    "G13": "NOT_RUN actual Utility AT-GRID and both AT-WALL paths",
+    "G14": "NOT_RUN AT-FINAL integrated regression of all three populations. Carry both paths into subsequent uses."
+  },
+  "limitations": "Fixture evidence only. Keep all predecessor external obligations, including backup and scheduling, judge access, owner review, Safari and physical devices. REQ-VISION-48-641 exception ends at SP-04. No release, promotion or later integration.",
+  "review": "Frozen AGENTS, MASTER_PLAN, PROGRESS, DECISIONS, KNOWN_ISSUES and BENCHMARKS unchanged. Spark amendment and versioned implementation overlay only. Historical 72/78 unchanged.",
+  "next": "STOP. Under separate owner authorization verify the G8A attestation and CAP-02 inputs before SP-05. Real Standard and Death integration at G8B, Utility at G13, integrated regression at G14.",
+  "rollback": "Use matching predecessor source and management transaction together. Preserve amendment on resumption. Do not revive expired artifacts.",
+  "recovery": "D:/Temp/Spark-SP04-2113/G8A-002.zip",
+  "privateEvidence": {
+    "index": "G8A-002-evidence.json",
+    "sha256": "4f6d3e1cf7559b154b66412bcdd670e1e87377c81fe7ef58d49726d9bc305250"
+  },
+  "signature": "Ephemeral Ed25519 attestation over canonical sorted JSON without attestation. Local integrity only.",
+  "stop": "2026-12-27T21:23:53-08:00",
+  "attestation": {
+    "public": "535dd0307e904102f10e0fdbdf8750c64773e9e4700f852813331b4e4ec2ace7",
+    "signature": "757f6749dbb64e6d3543daae59ed4374304043697185908fef0121e44e513b404748667d5be74af3d6367a0e924520e9e129b21c6b3e0b59b2301450efe5c909"
+  }
+}

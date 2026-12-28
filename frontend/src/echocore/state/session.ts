@@ -1,3 +1,4 @@
+import { lastVault, retireVault, retryCleanup } from "./retention";
 import { forgetConsent } from "./consent";
 import { get, bindSession } from "../../api";
 import { useState, useEffect, useRef } from "react";
@@ -45,6 +46,7 @@ export function useIdentity() {
   function end(expired = true) {
     revision.current++;
     offer(undefined);
+    void retireVault();
     forgetConsent();
     bindSession();
     set(null);
@@ -70,6 +72,8 @@ export function useIdentity() {
     tell("");
   }
   useEffect(() => {
+    retryCleanup();
+    const prior = lastVault();
     const id = ++revision.current;
     let pending = false,
       retry = 0;
@@ -86,6 +90,7 @@ export function useIdentity() {
         if (error instanceof Error && ["401", "403"].includes(error.message)) {
           clearTimeout(retry);
           window.removeEventListener("online", check);
+          if (prior && prior === lastVault()) void retireVault(prior);
           forgetConsent();
         } else {
           if (!retry) {

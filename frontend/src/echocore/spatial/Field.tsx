@@ -1,770 +1,642 @@
-import { overlayLabel } from "../../heat-plane";
-import { Picker } from "../design-system/Picker";
-import { Inspector } from "../replay/Inspector";
-import { Relief } from "./Relief";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  aggregate,
+  metrics,
   intervals,
   resolutions,
-  metrics,
   sampled,
-  lifeLabel,
-  type HeatFilter,
-  type Page as Data,
+  usesLife,
   type Metric,
+  type HeatFilter,
+  type Track,
 } from "../../device-tactics";
-import { Density, drawField, Reference, type usePlane } from "../spatial/Atlas";
-import {
-  appearance,
-  gridCheck,
-  layout,
-  type SpatialMap,
-} from "../../heat-plane";
-import { routeRequest, type Reader } from "../services/transport";
+import type { SpatialMap } from "../../heat-plane";
 import type { Page, ReplayRead } from "../replay/model";
 import type { Tick } from "../replay";
 import type { Link } from "../replay/identity";
-import { additional, tracks, type State } from "./analysis";
-import type { Point } from "../../spatial";
-
-type Input = {
+import { Picker } from "../design-system/Picker";
+import { Inspector } from "../replay/Inspector";
+import { tracks, additional } from "./analysis";
+import { roster } from "./Movement";
+import { Scene, type Common } from "./Scene";
+import { surface } from "./plane";
+import { label, relative, useInterval } from "./Interval";
+import { panels, product } from "./products";
+import type { Mask } from "./containment";
+const percent = (n: number) =>
+  n > 0 && n < 0.0001 ? "<0.01%" : (n * 100).toFixed(2) + "%";
+const units: Record<Metric, string> = {
+  exposure: "supported seconds",
+  occupancy: "supported windows",
+  visits: "distinct player-rounds per cell",
+  observations: "player timestamps",
+  damage: "damage events",
+  kills: "opposing kills",
+  deaths: "victim deaths",
+  casts: "caster activations",
+  plants: "completed plants",
+};
+function MetricChoice({
+  metric,
+  choose,
+}: {
+  metric: Metric;
+  choose: (m: Metric) => void;
+}) {
+  const [open, show] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    show(false);
+    button.current?.focus();
+  };
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) show(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    root.current
+      ?.querySelector<HTMLButtonElement>('[aria-selected="true"]')
+      ?.focus();
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  return (
+    <div
+      ref={root}
+      className="sp-metric"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) show(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          close();
+          return;
+        }
+        if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!open) return show(true);
+        const rows = Array.from(
+          root.current!.querySelectorAll<HTMLButtonElement>('[role="option"]'),
+        );
+        const i = rows.indexOf(document.activeElement as HTMLButtonElement);
+        rows[
+          e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? rows.length - 1
+              : (i + (e.key === "ArrowDown" ? 1 : -1) + rows.length) %
+                rows.length
+        ]?.focus();
+      }}
+    >
+      <button
+        ref={button}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => show(!open)}
+      >
+        Heatmap metric · {metrics[metric]} ▾
+      </button>
+      {open && (
+        <div role="listbox" aria-label="Heatmap metric">
+          {Object.entries(metrics).map(([k, v]) => (
+            <button
+              key={k}
+              role="option"
+              aria-label={v}
+              aria-selected={k === metric}
+              tabIndex={k === metric ? 0 : -1}
+              onClick={() => {
+                choose(k as Metric);
+                close();
+              }}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+type Input = Common & {
   page: Page;
   ticks: Tick[];
-  range: Point;
-  state: State;
-  set: (change: Partial<State>) => void;
-  reference: ReturnType<typeof usePlane>;
   map?: SpatialMap;
-  reader?: Reader;
   read: ReplayRead;
   path: string;
   rounds: number[];
   jump: (r: Link) => void;
-  depth: boolean;
-  setDepth: (v: boolean) => void;
+  mask?: Mask;
 };
-const percent = (n: number) =>
-  n > 0 && n < 0.0001 ? "<0.01%" : (100 * n).toFixed(2) + "%";
-const units: Record<Metric, string> = {
-  exposure: "player-time",
-  occupancy: "sample windows",
-  visits: "player-rounds per cell",
-  observations: "reported timestamps",
-  damage: "damage events",
-  kills: "opposing kills",
-  deaths: "deaths",
-  casts: "caster positions",
-  plants: "plants",
-};
-type Group = Data["groups"][number];
-type Cell = Group["cells"][number];
-function numbers(c: Cell, m: Metric) {
-  return (
-    <>
-      {c.entries != null && (
-        <>
-          {c.entries} confirmed {c.entries === 1 ? "entry" : "entries"} ·{" "}
-        </>
-      )}
-      {c.count} {sampled(m) ? "samples" : units[m]} · {percent(c.share)} of{" "}
-      {units[m]}
-      {sampled(m) && <> · {c.seconds.toFixed(3)} s estimated exposure</>}{" "}
-      {c.reconstructed > 0 && <> · {c.reconstructed} with reconstructed life</>}
-    </>
-  );
-}
-
 export function Field({
-  page,
-  ticks,
-  range,
   state: s,
   set,
   reference,
+  page,
+  ticks,
   map,
-  reader,
   read,
   path,
   rounds,
   jump,
-  depth,
-  setDepth,
+  mask,
 }: Input) {
-  const { filter: f, more, cell, group, page: offset } = s,
+  const { filter: f, more } = s,
     metric = f.metric!,
     size = f.cell!,
-    { matchId: sid, mapId, roundId: round } = page;
-  const [lo, hi] = range;
-  const people = page.participants;
-  const who = (id: string) =>
-    people.find((p) => p.id === id)?.name || "Unknown player";
-  const teams = [
-    ...new Map(
-      people
-        .filter((p) => p.teamId)
-        .map((p) => [
-          p.teamId!,
-          p.team || (p.teamId === people[0]?.teamId ? "Team 1" : "Team 2"),
-        ]),
-    ).entries(),
-  ];
-  const name = (id: string) =>
-    teams.find(([k]) => k === id)?.[1] ?? "Both teams";
-  const rows = useMemo(() => tracks(page, ticks), [ticks, page]);
-  const q = useMemo<HeatFilter>(
-    () => ({
-      ...f,
-      round: more ? 0 : round,
-      range: more || (!lo && hi === ticks.length - 1) ? undefined : [lo, hi],
-    }),
-    [f, more, lo, hi, round, ticks],
-  );
-  const [extra, load] = useState<typeof rows>();
-  const [error, fail] = useState(false);
-  const roundKey = rounds.join(",");
+    timed = sampled(metric),
+    living = usesLife(metric);
+  const teams = roster(page),
+    people = page.participants;
+  const name = (team: string) =>
+    teams.find(([id]) => team === id)?.[1] ?? "Both teams";
+  const change = (patch: Partial<HeatFilter>) =>
+    set({ filter: { ...f, ...patch } });
+  const [extra, load] = useState<{ page: Page; rows?: Track[] }>();
+  const active = useMemo(() => tracks(page, ticks), [page, ticks]);
   useEffect(() => {
-    if (!more || reader) return;
+    if (!more) return;
     const ac = new AbortController();
-    fail(false);
     additional(page, rounds, path, read, ac.signal)
-      .then((v) => {
-        if (!ac.signal.aborted) load(v);
+      .then((rows) => {
+        if (!ac.signal.aborted) load({ page, rows });
       })
       .catch(() => {
-        if (!ac.signal.aborted) fail(true);
+        if (!ac.signal.aborted) load({ page });
       });
     return () => {
       ac.abort();
       load(undefined);
     };
-  }, [more, reader, page, path, read, roundKey]);
-  const local = useMemo(() => {
-    if (more && !extra) return;
+  }, [more, page, rounds.join(), path, read]);
+  const rows = useMemo(
+    () =>
+      !more
+        ? active
+        : extra?.page === page && extra.rows
+          ? [...active, ...extra.rows]
+          : [],
+    [more, active, extra, page],
+  );
+  const plane = useMemo(
+    () =>
+      surface(
+        map?.name ?? "",
+        reference.info,
+        reference.layer.aligned,
+        rows.flatMap((r) => r.events.flatMap((p) => (p.xy ? [p.xy] : []))),
+        page.bounds,
+        reference.layer.error,
+      ),
+    [
+      map?.name,
+      reference.info,
+      reference.layer.aligned,
+      reference.layer.error,
+      page,
+      rows,
+    ],
+  );
+  const ns = useMemo(() => relative(ticks), [ticks]);
+  const support = useMemo(() => {
+    const r = active.find(
+      (r) =>
+        r.valid &&
+        (!f.team || r.team === f.team || r.team === f.compare) &&
+        (!f.pid || r.pid === f.pid) &&
+        (!f.side || r.side === f.side) &&
+        (!f.agent || r.agent === f.agent),
+    );
+    if (!r || !ns.length || (f.phase && f.phase !== "Buy" && r.plant == null))
+      return [];
+    const begin =
+      f.phase === "Post-plant"
+        ? r.plant!
+        : f.includeBuy && (!f.phase || f.phase === "Buy")
+          ? (r.buy ?? 0)
+          : 0;
+    const end =
+      f.phase === "Pre-plant" ? r.plant! : f.phase === "Buy" ? 0 : r.duration;
+    return r.events
+      .filter((p) => p.t >= begin && p.t <= end && begin < end)
+      .map((p) => ns[p.index]);
+  }, [active, ns, f]);
+  const { range, rail } = useInterval(
+    "Heatmap",
+    support,
+    s,
+    set,
+    "No supported round interval.",
+  );
+  const lo = range ? ns.indexOf(range[0]) : -1,
+    hi = range ? ns.lastIndexOf(range[1]) : -1;
+  const [epoch, refresh] = useState(0);
+  useEffect(() => {
+    if (!mask || mask.pin.until <= Date.now()) return;
+    const id = setTimeout(
+      () => refresh((n) => n + 1),
+      Math.min(2147483647, mask.pin.until - Date.now()),
+    );
+    return () => clearTimeout(id);
+  }, [mask, epoch]);
+  const result = useMemo(() => {
+    if (!rows.length || (!more && lo < 0)) return;
+    const query: HeatFilter = {
+      ...f,
+      round: more ? 0 : page.roundId,
+      range: more ? undefined : [lo, hi],
+    };
     try {
-      return aggregate(more ? [...rows, ...extra!] : rows, q, [sid], {
-        sid,
-        mapId,
-      });
+      return [
+        product(rows, query, plane, mask),
+        ...(f.compare
+          ? [product(rows, { ...query, team: f.compare, pid: "" }, plane, mask)]
+          : []),
+      ];
     } catch {
       return null;
     }
-  }, [more, extra, rows, q, sid, mapId]);
-  const [remote, save] = useState<{ q: HeatFilter; data?: Data }>();
-  const fetchPage = useMemo(
-    () =>
-      reader && more
-        ? (offset: number, signal: AbortSignal, branch?: number[]) =>
-            routeRequest(
-              {
-                origin: "device",
-                client: reader,
-                command: "tactics",
-                input: { sid, mapId, filter: q, offset, branch },
-              },
-              signal,
-            )
-        : undefined,
-    [reader, more, q, sid, mapId],
+  }, [rows, f, more, lo, hi, plane, page, mask, epoch]);
+  const fields = useMemo(
+    () => result && panels(result, size, s.smooth ? s.radius : 0, s.scale),
+    [result, size, s.smooth, s.radius, s.scale],
   );
-  useEffect(() => {
-    if (!fetchPage) return;
-    const ac = new AbortController();
-    fetchPage(0, ac.signal)
-      .then((data) => {
-        if (!ac.signal.aborted) save({ q, data });
-      })
-      .catch(() => {
-        if (!ac.signal.aborted) save({ q });
-      });
-    return () => ac.abort();
-  }, [fetchPage]);
-  const data = useMemo(
-    () => (local ? local(0) : remote?.q === q ? remote.data : undefined),
-    [local, remote, q],
-  );
-  const broken =
-    local === null ||
-    (more && ((!reader && error) || (remote?.q === q && !remote.data)));
-  const { info, layer } = reference;
-  const style = useMemo(
-    () => ({
-      full: true,
-      smooth: true,
-      radius: 0,
-      scale: s.scale,
-      context: true,
-      markers: s.markers,
-      opacity: 0,
-    }),
-    [s.scale, s.markers],
-  );
-  const charts = useMemo(() => {
-    if (!data) return;
-    const checks = data.groups.map((g) =>
-      gridCheck(
-        info,
-        g,
-        size,
-        g.cellCount === g.density.length &&
-          g.contextCount === g.landmarks.length,
-        true,
-      ),
-    );
-    const check = checks.find((v) => v.reason) ?? checks[0];
-    const art = !layer.aligned || check.reason ? undefined : layer.art;
-    const planes = data.groups.map((g) =>
-      layout(g, data.groups, size, art ? info?.atlas : undefined, true),
-    );
-    const tone = appearance(planes.map((p) => p.boxes));
-    const panels = planes.map((p) => drawField(p, style, tone));
-    const grid = planes.map((p) =>
-      drawField(p, { ...style, smooth: false }, tone),
-    );
-    return {
-      check,
-      art,
-      tone,
-      panels,
-      rawPeak: Math.max(...grid.map((v) => v.maximum)),
-      peak: Math.max(...panels.map((v) => v.maximum)),
-    };
-  }, [data, info, layer.art, layer.aligned, size, style]);
-  const chosen = useMemo(
-    () =>
-      data?.groups.map((g) =>
-        cell
-          ? g.density.findIndex(([x, y]) => cell[0] === x && cell[1] === y)
-          : -1,
-      ),
-    [data, cell],
-  );
-  const [details, show] = useState<{
-    chosen: typeof chosen;
-    offset: number;
-    group: number;
-    groups?: Group[];
-  }>();
-  useEffect(() => {
-    if (!chosen || !cell) return;
-    const ac = new AbortController();
-    Promise.all(
-      chosen.map(async (i, j) => {
-        const start = i < 0 ? offset : i;
-        const branch = i >= 0 && j === group ? [j, i, offset] : undefined;
-        return (
-          local
-            ? local(start, branch)
-            : await fetchPage!(start, ac.signal, branch)
-        ).groups[j];
-      }),
-    )
-      .then((groups) => {
-        if (!ac.signal.aborted) show({ chosen, offset, group, groups });
-      })
-      .catch(() => {
-        if (!ac.signal.aborted) show({ chosen, offset, group });
-      });
-    return () => ac.abort();
-  }, [chosen, group, offset, local, fetchPage, cell]);
-  const current =
-    details?.chosen === chosen &&
-    details?.offset === offset &&
-    details?.group === group
-      ? details
-      : undefined;
-  const change = (patch: Partial<HeatFilter>) =>
-    set({
-      filter: { ...f, ...patch },
-      page: 0,
-      ...("cell" in patch || "compare" in patch
-        ? { cell: null, group: 0 }
-        : {}),
-    });
-  const origin = useRef<HTMLElement | null>(null);
-  const branch = useRef<HTMLElement>(null);
-  const close = () => {
-    set({ cell: null, page: 0 });
-    const parent = origin.current?.closest("details");
-    if (parent) parent.open = true;
-    if (origin.current?.isConnected) origin.current.focus();
-    else
-      branch.current
-        ?.closest(".ec-columns")
-        ?.querySelector<HTMLElement>("canvas[tabindex]")
-        ?.focus();
-  };
-  function pin(i: number, x: number, y: number) {
-    if (!cell || !branch.current?.contains(document.activeElement))
-      origin.current = document.activeElement as HTMLElement;
-    set({ cell: [x, y], group: i, page: 0 });
-    requestAnimationFrame(() =>
-      branch.current?.focus({ preventScroll: window.innerWidth > 900 }),
+  const options = useMemo(() => {
+    const abilities = new Set<string>(),
+      items = new Set<string>();
+    for (const r of rows)
+      for (const p of r.events) {
+        if (p.ability) abilities.add(p.ability);
+        if (p.item) items.add(p.item);
+        if (p.held) items.add("Operator");
+      }
+    return { abilities: [...abilities].sort(), items: [...items].sort() };
+  }, [rows]);
+  function field(
+    title: string,
+    value: string | number,
+    values: (string | number)[],
+    onChange: (v: string) => void,
+    reason = "",
+    all = "",
+  ) {
+    return (
+      <label>
+        {title}
+        <Picker
+          aria-label={title}
+          value={value}
+          choose={onChange}
+          disabled={!!reason}
+        >
+          {all && <option value="">{all}</option>}
+          {values.map((v) => (
+            <option key={v} value={v}>
+              {v}
+            </option>
+          ))}
+        </Picker>
+        {reason && <small>{reason}</small>}
+      </label>
     );
   }
-  const options = (values: string[], label: string) => (
-    <>
-      <option value="">{label}</option>
-      {[...new Set(values.filter(Boolean))].map((v) => (
-        <option key={v}>{v}</option>
-      ))}
-    </>
-  );
-  const main = current?.groups?.[group];
-  const [table, turn] = useState(0);
-  useEffect(() => turn(0), [q]);
   return (
-    <div
-      className="ec-field"
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && cell) {
-          e.stopPropagation();
-          close();
-        }
-      }}
-    >
+    <div className="ec-field">
       <div className="ec-columns">
         <div>
           <div className="ec-field-maps">
-            {data && charts ? (
-              data.groups.map((g, i) => (
-                <div key={i}>
-                  <strong>
-                    {name(g.team)} ·{" "}
-                    {charts.art
-                      ? overlayLabel(info)
-                      : layer.art
-                        ? "Reference"
-                        : layer.pending
-                          ? "Loading map"
-                          : "Raw XY"}
-                  </strong>
-                  <Density
-                    {...{ style, depth, setDepth }}
-                    plan={charts.panels[i].plan}
-                    smooth={s.smooth}
-                    view={s.view}
-                    move={(view) => set({ view })}
-                    label={name(g.team) + " density"}
-                    tone={charts.tone}
-                    art={layer.art}
-                    referenceOnly={
-                      layer.pending || (!!layer.art && !charts.art)
-                    }
-                    peak={s.smooth ? charts.peak : charts.rawPeak}
-                    smoothPeak={charts.peak}
-                    selected={chosen?.[i] ?? -1}
-                    inspect={(j) => pin(i, g.density[j][0], g.density[j][1])}
-                  />
-                  {g.cellCount > g.density.length && (
-                    <small>Showing the strongest 4,096 cells.</small>
-                  )}
-                </div>
-              ))
+            {result && fields ? (
+              result.map(
+                ({ anchors, summary: g, cells, total, withheld }, i) => {
+                  const input = fields[i],
+                    opportunities =
+                      metric === "exposure"
+                        ? g.requested
+                        : metric === "occupancy"
+                          ? g.expected
+                          : !living && metric !== "observations"
+                            ? g.eligibleActions
+                            : undefined;
+                  const shown = +total.toFixed(4);
+                  return (
+                    <Scene
+                      key={i}
+                      {...{ state: s, set, reference, plane, input }}
+                      panel={input.mode + i}
+                      title={
+                        name(g.team) +
+                        " · " +
+                        (metric === "deaths"
+                          ? "Death Heatmap"
+                          : metrics[metric])
+                      }
+                      describe={(id) => {
+                        const p = anchors.find((v) => v.id === id)!,
+                          bin = cells.get(p.cell)!;
+                        return (
+                          <>
+                            <strong>
+                              {+bin.value.toFixed(4)} {units[metric]} ·{" "}
+                              {percent(bin.value / total)}
+                            </strong>
+                            <span>
+                              {bin.count}{" "}
+                              {bin.count === 1 ? "sample" : "samples"} ·{" "}
+                              {name(p.team)} ·{" "}
+                              {people.find((v) => v.id === p.pid)?.name ||
+                                "Unknown player"}{" "}
+                              · Round {p.round} · {label(p.time)}
+                              {living &&
+                                (p.state === 2
+                                  ? " · Exact life"
+                                  : " · Reconstructed life")}
+                            </span>
+                            <button
+                              onClick={() =>
+                                jump({
+                                  sid: page.matchId,
+                                  mapId: page.mapId,
+                                  round: p.round,
+                                  index: p.index,
+                                  eventId: p.eventId,
+                                })
+                              }
+                            >
+                              View Replay
+                            </button>
+                          </>
+                        );
+                      }}
+                    >
+                      <div className="sp-legend">
+                        <strong>{input.prepared.label}</strong>
+                        <span>
+                          {units[metric]} · {shown} · {anchors.length} located{" "}
+                          {anchors.length === 1 ? "sample" : "samples"}
+                        </span>
+                        {opportunities != null ? (
+                          <span>
+                            {opportunities
+                              ? percent(total / opportunities) +
+                                " of " +
+                                +opportunities.toFixed(4)
+                              : "No qualifying opportunities"}{" "}
+                            {metric === "exposure"
+                              ? "roster seconds including dead and unknown"
+                              : metric === "occupancy"
+                                ? "roster windows"
+                                : "eligible events"}
+                          </span>
+                        ) : (
+                          <span>
+                            {g.fresh} reported positions across {g.events}{" "}
+                            player records · {g.rounds} rounds
+                          </span>
+                        )}
+                        {(cells.size > 4096 || anchors.length > 512) && (
+                          <small>
+                            Rendered in batches · all contributions included
+                          </small>
+                        )}
+                        {!anchors.length && (
+                          <span>
+                            {!g.rounds || g.excluded
+                              ? "Evidence unavailable for this selection."
+                              : opportunities
+                                ? "No located contributions."
+                                : "No matching samples."}
+                          </span>
+                        )}
+                        {!!(
+                          g.excluded ||
+                          g.conflicts ||
+                          withheld ||
+                          g.gaps
+                        ) && (
+                          <small>
+                            Partial support · unsupported observations excluded.
+                          </small>
+                        )}
+                        {!!total && (
+                          <>
+                            <div className="sp-ramp" />
+                            <span>
+                              0 – {percent(input.peak)} · {s.scale} · located
+                              weight
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </Scene>
+                  );
+                },
+              )
             ) : (
-              <>
-                {layer.art && (
-                  <div className="ec-density-plane">
-                    <Relief
-                      art={layer.art}
-                      raised={depth}
-                      lose={() => setDepth(false)}
-                    />
-                  </div>
-                )}
-                <p role="status">
-                  {broken
-                    ? "Evidence unavailable. Narrow the scope or renew access."
-                    : "Reading permitted observations…"}
-                </p>
-              </>
+              <p role="status">
+                {more && extra?.page !== page
+                  ? "Reading permitted rounds…"
+                  : "Evidence unavailable for this selection."}
+              </p>
             )}
           </div>
-          <a href="#analysis/limits">Limitations</a>
+          {!more && rail}
+          <details>
+            <summary>Limitations</summary>Shading represents the distribution of
+            located evidence. Unverified walls may allow spread. Each team has
+            its own denominator. Select a location or use the arrow keys for
+            individual samples. <a href="#analysis/limits">All limitations</a>
+          </details>
         </div>
         <Inspector
-          label="Cell inspection"
-          branch={branch}
+          label="Heatmap controls"
           tools={
-            <>
-              <div className="ec-field-tools">
-                <Picker
-                  aria-label="Heatmap metric"
-                  value={metric}
-                  choose={(picked, position) =>
-                    change({ metric: picked as Metric })
-                  }
-                >
-                  {Object.entries(metrics).map(([k, v]) => (
-                    <option key={k} value={k}>
-                      {v}
-                    </option>
-                  ))}
-                </Picker>
-                <Picker
-                  aria-label="Heatmap team"
-                  value={f.team}
-                  choose={(picked, position) =>
-                    change({ team: picked, pid: "", compare: "" })
-                  }
-                >
-                  <option value="">Both teams</option>
-                  {teams.map(([id, n]) => (
-                    <option key={id} value={id}>
-                      {n}
-                    </option>
-                  ))}
-                </Picker>
-                <Picker
-                  aria-label="Heatmap player"
-                  value={f.pid}
-                  choose={(picked, position) =>
-                    change({ pid: picked, compare: "" })
-                  }
-                >
-                  <option value="">All players</option>
-                  {people
-                    .filter((p) => !f.team || f.team === p.teamId)
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                </Picker>
-                {teams.length === 2 && (
-                  <button
-                    aria-pressed={!!f.compare}
-                    onClick={() =>
-                      change({
-                        team: f.compare ? "" : teams[0][0],
-                        compare: f.compare ? "" : teams[1][0],
-                        pid: "",
-                      })
-                    }
-                  >
-                    Compare teams
-                  </button>
-                )}
-                <button
-                  aria-pressed={s.smooth}
-                  onClick={() => set({ smooth: !s.smooth })}
-                >
-                  {s.smooth ? "Smoothed" : "Raw grid"}
-                </button>
-                <button
-                  aria-pressed={more}
-                  onClick={() => set({ more: !more, cell: null, page: 0 })}
-                >
-                  {more ? "Return to interval" : "More · full map"}
-                </button>
-              </div>
-              <details className="ec-field-options">
-                <summary>
-                  Filters &amp; layers · {f.side || "Both sides"} ·{" "}
-                  {f.phase || (f.includeBuy ? "Including buy" : "Live round")}
-                </summary>
-                <div className="ec-field-tools">
-                  <label>
-                    Side
-                    <Picker
-                      value={f.side}
-                      choose={(picked, position) => change({ side: picked })}
-                    >
-                      {options(["attacker", "defender"], "Either")}
-                    </Picker>
-                  </label>
-                  <label>
-                    Phase
-                    <Picker
-                      value={f.phase}
-                      choose={(picked, position) =>
-                        change({
-                          phase: picked,
-                          includeBuy: picked === "Buy",
-                        })
-                      }
-                    >
-                      {options(["Buy", "Pre-plant", "Post-plant"], "All")}
-                    </Picker>
-                  </label>
-                  {!f.phase && (
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={!!f.includeBuy}
-                        onChange={() => change({ includeBuy: !f.includeBuy })}
-                      />{" "}
-                      Include buy
-                    </label>
-                  )}
-                  <label>
-                    Agent
-                    <Picker
-                      value={f.agent}
-                      choose={(picked, position) => change({ agent: picked })}
-                    >
-                      {options(
-                        people.map((p) => p.agent || ""),
-                        "All",
-                      )}
-                    </Picker>
-                  </label>
-                  <label>
-                    Ability
-                    <Picker
-                      value={f.ability}
-                      choose={(picked, position) => change({ ability: picked })}
-                    >
-                      {options(data?.ability ?? [f.ability], "All")}
-                    </Picker>
-                  </label>
-                  <label>
-                    Item
-                    <Picker
-                      value={f.item}
-                      choose={(picked, position) => change({ item: picked })}
-                    >
-                      {options(data?.item ?? [f.item], "All")}
-                    </Picker>
-                  </label>
-                  <label>
-                    Cell width
-                    <Picker
-                      value={size}
-                      choose={(picked, position) => change({ cell: +picked })}
-                    >
-                      {resolutions.map((n) => (
-                        <option key={n}>{n}</option>
-                      ))}
-                    </Picker>
-                  </label>
-                  {sampled(metric) && (
-                    <label>
-                      Interval (ms)
-                      <Picker
-                        value={f.step}
-                        choose={(picked, position) => change({ step: +picked })}
-                      >
-                        {intervals.map((n) => (
-                          <option key={n}>{n}</option>
-                        ))}
-                      </Picker>
-                    </label>
-                  )}
-                  {(sampled(metric) || metric === "visits") && (
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={f.layer === "exact"}
-                        onChange={() =>
-                          change({
-                            layer: f.layer === "exact" ? "living" : "exact",
-                          })
-                        }
-                      />{" "}
-                      Exact life only
-                    </label>
-                  )}
-                  <label>
-                    Scale
-                    <Picker
-                      value={s.scale}
-                      choose={(picked, position) =>
-                        set({ scale: picked as State["scale"] })
-                      }
-                    >
-                      {["Auto", "Linear", "Square root", "Logarithmic"].map(
-                        (v) => (
-                          <option key={v}>{v}</option>
-                        ),
-                      )}
-                    </Picker>
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={s.markers}
-                      onChange={() => set({ markers: !s.markers })}
-                    />{" "}
-                    Evidence points
-                  </label>
-                </div>
-                {map && info && charts && (
-                  <Reference
-                    info={info}
-                    map={map}
-                    layer={layer}
-                    check={charts.check}
-                  />
-                )}
-              </details>
-            </>
+            <MetricChoice
+              metric={metric}
+              choose={(metric) =>
+                change({ metric, ability: metric === "casts" ? f.ability : "" })
+              }
+            />
           }
         >
-          <div className="ec-line">
-            <h3>{cell ? "Cell " + cell.join(", ") : "Spatial evidence"}</h3>
-            {cell && <button onClick={close}>Close</button>}
-          </div>
-          <small>
-            {more
-              ? "All eligible rounds in this map instance"
-              : "Round " +
-                round +
-                " · " +
-                ticks[lo].time +
-                " – " +
-                ticks[hi].time}{" "}
-            · {f.side || "Both sides"} ·{" "}
-            {f.phase || (f.includeBuy ? "All phases" : "Live round")}
-          </small>
-          {current && !current.groups && (
-            <p role="alert">
-              Cell evidence unavailable. Review access or narrow the scope.
-            </p>
-          )}
-          {metric === "casts" && (
-            <p>Attributed caster position only. Landing unknown.</p>
-          )}
-          {metric === "visits" && (
-            <p>
-              One contribution per player, round and cell. Repeat entries
-              unknown.
-            </p>
-          )}
-          {cell &&
-            data?.groups.map((g, i) => {
-              const c = current?.groups?.[i]?.cells[0];
-              const present =
-                c && c.x === cell[0] && c.y === cell[1] ? c : undefined;
-              return (
-                <div key={i} className="ec-cell-values">
-                  <button
-                    disabled={(chosen?.[i] ?? -1) < 0}
-                    aria-pressed={i === group}
-                    onClick={() => set({ group: i, page: 0 })}
-                  >
-                    {name(g.team)}
-                  </button>
-                  {present ? (
-                    <>
-                      <p>{numbers(present, metric)}</p>
-                      <strong>
-                        {present.presence
-                          ? "Present in " +
-                            present.presence.hits +
-                            " of " +
-                            present.presence.total +
-                            " observable rounds (" +
-                            present.presence.percent.toFixed(1) +
-                            "%)"
-                          : "Round frequency unavailable"}
-                      </strong>
-                    </>
-                  ) : (
-                    <p>
-                      {!current
-                        ? "Reading cell…"
-                        : g.observable &&
-                            g.cellCount === g.density.length &&
-                            chosen?.[i] === -1
-                          ? "Present in 0 of " +
-                            g.observable +
-                            " observable rounds (0%)"
-                          : "No supported observation"}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          {cell && main?.moments && (
-            <>
-              {main.cells[0]?.presence?.links.length ? (
-                <details>
-                  <summary>Matching observable rounds</summary>
-                  {main.cells[0].presence.links.map((v) => (
-                    <button key={v.round} onClick={() => jump(v)}>
-                      Round {v.round} · {v.time}
-                    </button>
-                  ))}
-                </details>
-              ) : null}
-              <h4>Supporting observations</h4>
-              {main.moments.map((m, i) => (
-                <div className="ec-moment" key={i}>
-                  <strong>
-                    {who(m.pid)} · {m.agent}
-                  </strong>
-                  <small>
-                    {m.role} · {m.side} · {lifeLabel(m.state)} · XY{" "}
-                    {m.xy.join(", ")}
-                  </small>
-                  <button
-                    onClick={() =>
-                      jump({
-                        sid: m.sid,
-                        mapId: m.mapId,
-                        round: m.round,
-                        index: m.index,
-                        eventId: m.eventId,
-                      })
-                    }
-                  >
-                    Round {m.round} · #{m.index + 1} · {m.time}
-                  </button>
-                </div>
+          <div className="sp-shortcuts">
+            <Picker
+              aria-label="Heatmap team"
+              value={f.team}
+              choose={(team) => change({ team, pid: "", compare: "" })}
+            >
+              <option value="">Both teams</option>
+              {teams.map(([id, n]) => (
+                <option key={id} value={id}>
+                  {n}
+                </option>
               ))}
-              {offset > 0 && (
-                <button onClick={() => set({ page: offset - 20 })}>
-                  Previous observations
-                </button>
-              )}
-              {offset + 20 < (main.momentCount ?? 0) && (
-                <button onClick={() => set({ page: offset + 20 })}>
-                  More observations
-                </button>
-              )}
-            </>
-          )}
-          {!cell && (
-            <p>
-              Select a source cell for players, timing and replay. Shading
-              between samples has no evidence of its own.
-            </p>
-          )}
-          <button onClick={() => change({ metric: "deaths" })}>
-            Death Heatmap
-          </button>
-          <details open={!cell}>
-            <summary>Evidence table</summary>
-            {data?.groups.map((g, i) => (
-              <table key={i}>
-                <caption>{name(g.team)}</caption>
-                <thead>
-                  <tr>
-                    <th>Raw cell</th>
-                    <th>Share</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {g.density.slice(table, table + 20).map(([x, y, v]) => (
-                    <tr key={x + "," + y}>
-                      <td>
-                        <button onClick={() => pin(i, x, y)}>
-                          {x}, {y}
-                        </button>
-                      </td>
-                      <td>{percent(v)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ))}
-            {table > 0 && (
-              <button onClick={() => turn(table - 20)}>Previous cells</button>
+            </Picker>
+            <Picker
+              aria-label="Heatmap player"
+              value={f.pid}
+              choose={(pid) => change({ pid, compare: "" })}
+            >
+              <option value="">All players</option>
+              {people
+                .filter((p) => !f.team || p.teamId === f.team)
+                .map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+            </Picker>
+            {teams.length === 2 && (
+              <button
+                aria-pressed={!!f.compare}
+                onClick={() =>
+                  change({
+                    team: f.compare ? "" : f.team || teams[0][0],
+                    compare: f.compare
+                      ? ""
+                      : teams.find(
+                          ([id]) =>
+                            id !== f.team && id !== (f.team || teams[0][0]),
+                        )![0],
+                    pid: "",
+                  })
+                }
+              >
+                Compare teams
+              </button>
             )}
-            {data?.groups.some((g) => g.density.length > table + 20) && (
-              <button onClick={() => turn(table + 20)}>More cells</button>
+            <label>
+              <input
+                type="checkbox"
+                checked={!!plane.atlas && s.smooth}
+                disabled={!plane.atlas}
+                onChange={() => set({ smooth: !s.smooth })}
+              />{" "}
+              Smoothing{!plane.atlas && " · artwork required"}
+            </label>
+            {field(
+              "Interval (ms)",
+              f.step!,
+              intervals,
+              (step) => change({ step: +step }),
+              timed ? "" : "Sampled metrics only",
             )}
+            {field(
+              "Life",
+              f.layer === "exact"
+                ? "Exact life"
+                : "Exact + reconstructed alive",
+              ["Exact life", "Exact + reconstructed alive"],
+              (v) => change({ layer: v === "Exact life" ? "exact" : "living" }),
+              living ? "" : "Independent of life",
+            )}
+            {rounds.length > 1 && (
+              <button
+                aria-pressed={more}
+                onClick={() => set({ more: !more, inspect: undefined })}
+              >
+                {more ? "Return to round interval" : "All rounds on this map"}
+              </button>
+            )}
+          </div>
+          <details
+            className="ec-field-options"
+            open={s.filtersOpen}
+            onToggle={(e) => {
+              if (e.currentTarget.open !== s.filtersOpen)
+                set({ filtersOpen: e.currentTarget.open });
+            }}
+          >
+            <summary>
+              Filters &amp; layers{" "}
+              {[f.side, f.phase, f.agent, f.item, f.ability]
+                .filter(Boolean)
+                .join(" · ")}
+            </summary>
+            <div className="sp-grid">
+              {field(
+                "Side",
+                f.side,
+                ["attacker", "defender"],
+                (side) => change({ side }),
+                "",
+                "Either",
+              )}
+              {field(
+                "Phase",
+                f.phase,
+                ["Buy", "Pre-plant", "Post-plant"],
+                (phase) => change({ phase, includeBuy: phase === "Buy" }),
+                "",
+                "All",
+              )}
+              {!f.phase && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={!!f.includeBuy}
+                    onChange={() => change({ includeBuy: !f.includeBuy })}
+                  />{" "}
+                  Include buy
+                </label>
+              )}
+              {field(
+                "Agent",
+                f.agent,
+                [...new Set(people.flatMap((p) => (p.agent ? [p.agent] : [])))],
+                (agent) => change({ agent }),
+                people.some((p) => p.agent) ? "" : "No agents recorded",
+                "All",
+              )}
+              {field(
+                "Ability",
+                f.ability,
+                options.abilities,
+                (ability) => change({ ability }),
+                metric !== "casts"
+                  ? "Casts only"
+                  : !options.abilities.length
+                    ? "No casts recorded"
+                    : "",
+                "All",
+              )}
+              {field(
+                "Item",
+                f.item,
+                options.items,
+                (item) => change({ item }),
+                !options.items.length ? "No items recorded" : "",
+                "All",
+              )}
+              {field("Cell width", size, resolutions, (cell) =>
+                change({ cell: +cell }),
+              )}
+              {field(
+                "Scale",
+                s.scale,
+                ["Raw bands", "Linear", "Square root", "Log"],
+                (scale) => set({ scale }),
+              )}
+              {field(
+                "Radius (cells)",
+                s.radius,
+                [1, 2, 3, 4, 5, 6],
+                (radius) => set({ radius: +radius }),
+                !s.smooth || !plane.atlas ? "Requires smoothing" : "",
+              )}
+              <label>
+                Opacity · {s.opacity}%
+                <input
+                  type="range"
+                  min="1"
+                  max="100"
+                  value={s.opacity}
+                  onChange={(e) => set({ opacity: +e.target.value })}
+                />
+              </label>
+            </div>
           </details>
         </Inspector>
       </div>

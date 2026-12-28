@@ -6,6 +6,8 @@ import {
   sorted,
   resultRow,
   toggle,
+  shortcut,
+  unavailable,
   type Draft,
   type Row,
   type Sample,
@@ -134,11 +136,51 @@ export function Teams({
     </div>
   );
 }
+export type HistoryAccess = {
+  device: boolean;
+  authorized: boolean;
+  localProject: boolean;
+  indexed?: string;
+};
+function Capabilities({ row, access }: { row: Row; access: HistoryAccess }) {
+  const allowed =
+    !unavailable(row) &&
+    (access.device
+      ? access.authorized
+      : access.localProject && row.source === "GRID Starter");
+  const status = row.coverage?.features.positions;
+  const readiness =
+    access.device && row.id === access.indexed
+      ? "Indexed on device"
+      : status === "Available"
+        ? "Positions recorded"
+        : status === "Missing"
+          ? "No positions"
+          : row.source === "VCT Reference"
+            ? "Summary only"
+            : "Positions unverified";
+  return (
+    <small className="ec-match-capabilities">
+      <span>
+        {row.source} · {readiness}
+      </span>
+      <span>Replay and Heatmap · {allowed ? "Permitted" : "Unavailable"}</span>
+      <span>
+        What-If ·{" "}
+        {allowed && access.device
+          ? "Permitted on eligible frames"
+          : "Unavailable"}
+      </span>
+    </small>
+  );
+}
 export function MatchRows({
+  access,
   rows,
   s,
   change,
 }: {
+  access?: HistoryAccess;
   rows: Row[];
   s: Sample;
   change: (v: Sample) => void;
@@ -147,41 +189,59 @@ export function MatchRows({
     <Windowed
       rows={rows}
       label="Historical series"
-      render={(r) => (
-        <div className="ec-history-row">
-          <button
-            aria-pressed={s.series.includes(r.id)}
-            onClick={() => change(toggle(s, r.id))}
-          >
-            <small>
-              {r.date} · {r.event || r.source}
-            </small>
-            {r.names.join(" vs ")} {r.score}
-          </button>
-          <div>
-            {r.maps.map((g, i) => (
-              <button
-                key={g.id}
-                aria-label={
-                  resultRow(g, r.names).label +
-                  " · Map " +
-                  (i + 1) +
-                  " · " +
-                  r.date
-                }
-                aria-pressed={
-                  s.series.includes(r.id) &&
-                  (!s.instances[r.id] || s.instances[r.id].includes(g.id))
-                }
-                onClick={() => change(toggle(s, r.id, g.id))}
-              >
-                <Mark item={thumbnail(r.source, g)} name="" />
-                <small>{resultRow(g, r.names).label}</small>
-              </button>
-            ))}
+      render={(r) => {
+        const reason = unavailable(r);
+        const checked = s.series.includes(r.id);
+        return (
+          <div className="ec-history-row">
+            <button
+              disabled={!!reason}
+              aria-pressed={checked}
+              onClick={() => change(toggle(s, r.id))}
+            >
+              <small>
+                {r.date} · {r.event || r.source}
+              </small>
+              <span>
+                {r.names.join(" vs ")} {r.score}
+              </span>
+              {reason && <small>{reason}</small>}
+            </button>
+            <div>
+              {r.maps.map((g, i) => {
+                const result = resultRow(g, r.names);
+                const duplicate = r.maps.some(
+                  (other, j) => i !== j && other.name === g.name,
+                );
+                return (
+                  <button
+                    key={g.id || i}
+                    disabled={!!reason}
+                    aria-label={
+                      result.label + " · Game " + (i + 1) + " · " + r.date
+                    }
+                    aria-pressed={
+                      checked &&
+                      (!s.instances[r.id] || s.instances[r.id].includes(g.id))
+                    }
+                    onClick={() => change(toggle(s, r.id, g.id, r.maps))}
+                  >
+                    <Mark item={thumbnail(r.source, g)} name="" />
+                    {result.title || "Map unknown"}
+                    {duplicate && " · Game " + (i + 1)}
+                    {result.score && (
+                      <small>
+                        {result.names.join(" " + result.score + " ")}
+                      </small>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            {access && <Capabilities row={r} access={access} />}
           </div>
-        </div>
-      )}
+        );
+      }}
     />
   );
 }
@@ -211,6 +271,8 @@ export function Dates({
   );
 }
 export function Matches({
+  access,
+  inline,
   d,
   s,
   change,
@@ -219,6 +281,8 @@ export function Matches({
   blocked,
   busy,
 }: {
+  access: HistoryAccess;
+  inline?: boolean;
   d: Draft;
   s: Sample;
   change: (v: Sample) => void;
@@ -228,9 +292,24 @@ export function Matches({
   busy: boolean;
 }) {
   const [term, search] = useState("");
-  const [custom, set] = useState(![1, 3, 5, 10].includes(s.recent));
+  const [custom, set] = useState(false);
+  const [count, number] = useState("");
+  const [checkedOnly, filter] = useState(false);
+  const [issue, warn] = useState("");
+  function recent(n: number) {
+    const chosen = shortcut(s, visible, n);
+    if (!chosen) {
+      warn(
+        "Choose 1 to 500 series within an available result set. Unavailable matches cannot be skipped automatically.",
+      );
+      return;
+    }
+    warn("");
+    change(chosen);
+  }
   const visible = rows.filter(
     (r) =>
+      (!checkedOnly || s.series.includes(r.id)) &&
       (!s.from || r.date >= s.from) &&
       (!s.through || r.date <= s.through) &&
       [r.date, r.event, ...r.names, ...r.maps.map((g) => g.name)].some((v) =>
@@ -247,8 +326,8 @@ export function Matches({
       : undefined;
   return (
     <div className="ec-picker">
-      <div className="ec-pick-head">
-        <Dates s={s} change={change} />
+      <div className="ec-search-line">
+        {!inline && <Dates s={s} change={change} />}
         {d.own && d.opponent && (
           <div>
             <button
@@ -261,58 +340,87 @@ export function Matches({
                 ? "Use independent histories"
                 : "Find direct encounters"}
             </button>
+            {blocked && (
+              <small>Direct encounters require a shared source.</small>
+            )}
           </div>
         )}
+        <label>
+          Search matches
+          <input
+            type="search"
+            placeholder="Competition, participant or map"
+            value={term}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
       </div>
-      <label>
-        Search matches
-        <input
-          type="search"
-          placeholder="Competition, participant or map"
-          value={term}
-          onChange={(e) => search(e.target.value)}
-        />
-      </label>
       <div className="ec-pick-head">
-        <span>Recent</span>
-        <Switch
-          label="Recent series"
-          items={["1", "3", "5", "10", "Custom"]}
-          selected={s.series.length ? "" : custom ? "Custom" : String(s.recent)}
-          name={(v) => v}
-          choose={(v) => {
-            set(v === "Custom");
-            change({
-              ...s,
-              series: [],
-              instances: {},
-              recent: v === "Custom" ? s.recent : Number(v),
-            });
-          }}
-        />
-        {custom && !s.series.length && (
-          <label>
-            Custom series count
-            <input
-              type="number"
-              min={1}
-              max={500}
-              value={s.recent || ""}
-              onChange={(e) => change({ ...s, recent: Number(e.target.value) })}
-            />
-          </label>
+        <div className="ec-shortcuts">
+          <span>Recent</span>
+          <Switch
+            label="Recent series"
+            items={["1", "3", "5", "10", "Custom"]}
+            selected={custom ? "Custom" : ""}
+            name={(v) => v}
+            choose={(v) => {
+              set(v === "Custom");
+              if (v !== "Custom") recent(Number(v));
+            }}
+          />
+        </div>
+        {custom && (
+          <div>
+            <label>
+              Custom series count{" "}
+              <input
+                type="number"
+                min={1}
+                max={500}
+                value={count}
+                onChange={(e) => number(e.target.value)}
+              />
+            </label>
+            <button onClick={() => recent(Number(count))}>Apply count</button>
+          </div>
         )}
-        {!!s.series.length && (
-          <button onClick={() => change({ ...s, series: [], instances: {} })}>
-            Clear {s.series.length} selected
+        <div>
+          <button
+            aria-pressed={checkedOnly}
+            disabled={!s.series.length && !checkedOnly}
+            onClick={() => filter(!checkedOnly)}
+          >
+            {s.series.length} selected
           </button>
-        )}
+          <button
+            disabled={!s.series.length}
+            onClick={() => {
+              filter(false);
+              warn("");
+              set(false);
+              change({
+                ...s,
+                series: [],
+                instances: {},
+                foreground: undefined,
+              });
+            }}
+          >
+            Clear
+          </button>
+        </div>
       </div>
+      {issue && <p role="alert">{issue}</p>}
       {busy ? (
-        <p role="status">Loading history…</p>
+        <div aria-busy="true" className="ec-history-skeleton">
+          <p role="status">Loading history…</p>
+          <div />
+          <div />
+        </div>
       ) : visible.length ? (
         <MatchRows
-          key={term + s.from + s.through + rows.length}
+          access={access}
+          key={term + s.from + s.through + rows.length + String(checkedOnly)}
           s={s}
           change={change}
           rows={visible}
@@ -322,9 +430,19 @@ export function Matches({
           {d.direct
             ? "No direct encounters in this search."
             : "No series in this search."}
+          <button
+            onClick={() => {
+              search("");
+              filter(false);
+              warn("");
+              change({ ...s, from: "", through: "", filters: {} });
+            }}
+          >
+            Reset filters
+          </button>
         </p>
       )}
-      {nearest && (
+      {nearest && !checkedOnly && !unavailable(nearest) && (
         <button
           onClick={() => {
             search("");
@@ -333,6 +451,7 @@ export function Matches({
               from: nearest.date,
               through: nearest.date,
               series: [nearest.id],
+              foreground: undefined,
               instances: {},
             });
           }}

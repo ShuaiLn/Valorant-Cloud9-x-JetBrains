@@ -1,17 +1,17 @@
 import { flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
-import { Plus, SlidersHorizontal, CalendarDays } from "lucide-react";
+import { Plus, SlidersHorizontal } from "lucide-react";
 import {
   entries,
   type Selection,
   type Scope,
   type Team,
 } from "../selection/state";
-import { Device } from "../workspace/DeviceEvidence";
+import { Focus } from "./Focus";
 import { catalog as agentCatalog } from "../../heat-plane";
 import { resolve, type Query } from "../../device-scope";
 import { get } from "../../api";
-import { Choice, Dialog } from "../design-system/controls";
+import { Dialog } from "../design-system/controls";
 import {
   Preparation,
   preparationFailure,
@@ -39,11 +39,11 @@ import {
 import {
   blank,
   device,
-  focuses,
   fresh,
   keys,
   localRows,
-  present,
+  explicitDraft,
+  preferredGame,
   query,
   restored,
   sourceId,
@@ -58,19 +58,23 @@ type Proposal = {
   server?: Query;
   local?: Query;
   dates: string[];
-  preview: Record<string, Row[]>;
   empty: boolean;
   draft: Draft;
 };
 export function SelectionWorkspace({
   selection: x,
+  localProject = false,
   path,
 }: {
   selection: Selection;
+  localProject?: boolean;
   path: string;
 }) {
   const { device: w, catalog, scope } = x;
   const [d, set] = useState(blank);
+  const snapshot = useRef<{ draft: Draft; team: string } | undefined>(
+    undefined,
+  );
   const [panel, show] = useState<Panel>();
   const [target, point] = useState("");
   const [history, store] = useState<Record<string, Row[]>>({});
@@ -114,8 +118,20 @@ export function SelectionWorkspace({
         r.participants?.includes(active === d.own ? d.opponent : d.own),
       )
     : current;
-  const close = () => show(undefined);
+  const close = () => {
+    snapshot.current = undefined;
+    show(undefined);
+  };
+  const cancel = () => {
+    if (snapshot.current) {
+      set(snapshot.current.draft);
+      point(snapshot.current.team);
+      fail("");
+    }
+    close();
+  };
   const open = (id: string, p: Panel) => {
+    snapshot.current = id ? { draft: d, team: active } : undefined;
     point(id);
     show(id ? p : "opponent");
   };
@@ -227,16 +243,22 @@ export function SelectionWorkspace({
     return () => ac.abort();
   }, [active, panel, history, s.series[0]]);
   const loaded = ids.every((id) => !!history[id]);
+  const checked = explicitDraft(d, history);
+  const access = {
+    device: device(active),
+    authorized: w.authorized(),
+    localProject,
+    indexed: w.result?.index.sid,
+  };
   useEffect(() => {
     const ac = new AbortController();
     propose(undefined);
-    if (!catalog || !d.opponent || !loaded || (!selectionPath && !panel))
-      return;
+    if (loaded) fail("");
+    if (!catalog || !checked || (!selectionPath && !panel)) return;
     const timer = setTimeout(async () => {
       try {
         const server = query(d, false),
           local = query(d, true),
-          preview: Record<string, Row[]> = {},
           dates: string[] = [];
         let empty = false;
         if (server) {
@@ -246,27 +268,30 @@ export function SelectionWorkspace({
             ac.signal,
           );
           server.revision = response.revision;
+          if (
+            server.teams.some(
+              (team) =>
+                !response.samples[team] ||
+                !Object.keys(response.samples[team]).length,
+            )
+          )
+            empty = true;
           for (const [team, modules] of Object.entries(response.samples)) {
             for (const [name, group] of Object.entries(modules)) {
               if (!group.selected.length) empty = true;
-              preview[team] ??= group.selected.flatMap((entry) => {
-                const row = history[team].find((r) => r.id === entry.id);
-                return row
-                  ? [
-                      {
-                        ...row,
-                        maps: row.maps.filter((m) => entry.maps.includes(m.id)),
-                      },
-                    ]
-                  : [];
-              });
               const label = selected(team)?.name + " · " + name;
               dates.push(
                 label + " · " + group.selected.map((r) => r.date).join(", "),
               );
               if (
                 server.cohorts?.[team].seriesIds?.length &&
-                group.selected.length !== group.requested
+                (group.selected.length !== group.requested ||
+                  group.selected.length !==
+                    server.cohorts[team].seriesIds.length ||
+                  group.selected.some(
+                    (entry, i) =>
+                      entry.id !== server.cohorts![team].seriesIds![i],
+                  ))
               )
                 empty = true;
             }
@@ -293,19 +318,6 @@ export function SelectionWorkspace({
                 (a) => a.team === sourceId(team) && a.module === name,
               );
               const unique = [...new Set(members.map((a) => a.sid))];
-              preview[team] ??= unique.flatMap((id) => {
-                const row = history[team].find((r) => r.id === id);
-                return row
-                  ? [
-                      {
-                        ...row,
-                        maps: row.maps.filter((m) =>
-                          members.some((a) => a.sid === id && a.mapId === m.id),
-                        ),
-                      },
-                    ]
-                  : [];
-              });
               const label = selected(team)?.name + " · " + name;
               dates.push(
                 label +
@@ -323,7 +335,7 @@ export function SelectionWorkspace({
           }
         }
         if (!ac.signal.aborted) {
-          propose({ server, local, preview, dates, empty, draft: d });
+          propose({ server, local, dates, empty, draft: d });
           fail("");
         }
       } catch {
@@ -339,7 +351,9 @@ export function SelectionWorkspace({
     };
   }, [d, history, catalog, w.reports, retry, selectionPath || !!panel]);
   const ready =
-    proposal?.draft === d && ((w.list && !w.loading) || !ids.some(device))
+    checked &&
+    proposal?.draft === d &&
+    ((w.list && !w.loading && access.authorized) || !ids.some(device))
       ? proposal
       : undefined;
   function cancelSearch() {
@@ -372,10 +386,13 @@ export function SelectionWorkspace({
   async function start() {
     if (!ready || activeRead.current || busy || w.busy || ready.empty) return;
     const { server, local } = ready;
+    const preferred = preferredGame(s, active);
+    const localTarget = device(active) ? preferred : undefined;
+    const serverTarget = !device(active) ? preferred : undefined;
     const key = JSON.stringify({
       ...d,
       focus: undefined,
-      revision: server?.revision,
+      revision: catalog?.revision,
     });
     const previous = committed.current;
     if (
@@ -389,7 +406,7 @@ export function SelectionWorkspace({
       close();
       if (selectionPath)
         location.hash =
-          x.activeMatch?.round || w.map
+          x.activeMatch?.round || (!x.activeMatch && w.map)
             ? "analysis/replay"
             : "analysis/overview";
       return;
@@ -456,14 +473,21 @@ export function SelectionWorkspace({
       const request = local && { ...local, search_id: id };
       if (request) run.stage("device.scope");
       const frame = request
-        ? await w.prepare(request, serverIds, run)
+        ? await w.prepare(request, serverIds, run, localTarget)
         : undefined;
       if (!request) {
         run.resolve([...serverIds, "projection"]);
         serverIds.forEach(run.record);
       }
       const target = next
-        ? await stageServer(next, run.signal, !frame, undefined, run.stage)
+        ? await stageServer(
+            next,
+            run.signal,
+            !frame || !!serverTarget,
+            undefined,
+            run.stage,
+            serverTarget,
+          )
         : undefined;
       if (!request) run.record("projection");
       else if (next) run.record("serverProjection");
@@ -485,7 +509,9 @@ export function SelectionWorkspace({
       close();
       if (selectionPath)
         location.hash =
-          frame || target ? "analysis/replay" : "analysis/overview";
+          target?.round || (!target && frame)
+            ? "analysis/replay"
+            : "analysis/overview";
     } catch (error) {
       if (activeRead.current?.signal === signal) {
         preparation.current.cancel();
@@ -597,10 +623,23 @@ export function SelectionWorkspace({
         {x.failed && <button onClick={x.reload}>Retry</button>}
       </p>
     );
-  const previewRows =
-    selectionPath && loaded && active
-      ? (ready?.preview[active] ?? present(rows, s))
-      : [];
+  const matches = (
+    <Matches
+      key={active + String(d.direct)}
+      s={s}
+      d={d}
+      rows={rows}
+      busy={!loaded && !problem}
+      access={access}
+      inline={panel !== "matches"}
+      blocked={
+        device(d.own) !== device(d.opponent) ||
+        selected(d.own)?.source !== selected(d.opponent)?.source
+      }
+      switchMode={() => set({ ...d, direct: !d.direct })}
+      change={change}
+    />
+  );
   const title =
     panel === "filters"
       ? "Advanced Filters"
@@ -670,7 +709,17 @@ export function SelectionWorkspace({
                       : "Opponent · Required"}
                   </small>
                   {t?.name ?? "Select team"}
-                  {t?.region && <small>{t.region}</small>}
+                  {t && (
+                    <small>
+                      {[
+                        t.region,
+                        t.source,
+                        t.count != null && t.count + " series",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </small>
+                  )}
                 </span>
               </button>
             );
@@ -680,6 +729,11 @@ export function SelectionWorkspace({
         <section className="ec-history">
           <div className="ec-selection-line">
             <h2>Match history</h2>
+            {!!ids.length && (
+              <button id="maps" onClick={() => open(active, "matches")}>
+                Edit matches and maps
+              </button>
+            )}
             <button id="filters" onClick={() => open(active, "filters")}>
               <SlidersHorizontal size={17} /> Advanced Filters
             </button>
@@ -690,25 +744,23 @@ export function SelectionWorkspace({
               className="ec-start"
               onClick={() => show("opponent")}
             >
-              <CalendarDays /> Choose an opponent to browse historical matches
-              and maps
+              Choose an opponent to browse historical matches and maps
             </button>
           ) : (
             <>
-              {tabs}
-              <div className="ec-selection-line">
-                <button id="matches" onClick={() => open(active, "matches")}>
-                  <CalendarDays size={18} />
-                  {s.series.length
-                    ? s.series.length + " selected"
-                    : "Recent " + s.recent}{" "}
-                  · {s.from || "First record"} – {s.through || "Latest"}
-                </button>
-                <button id="maps" onClick={() => open(active, "matches")}>
-                  Choose matches and maps
-                </button>
-              </div>
-              {!loaded && !problem && <p role="status">Loading history…</p>}
+              {panel !== "matches" && panel !== "filters" && (
+                <>
+                  {tabs}
+                  {matches}
+                  {!checked && loaded && (
+                    <small role="status">
+                      {!d.opponent
+                        ? "Choose an opponent."
+                        : "Select at least one available match for each team."}
+                    </small>
+                  )}
+                </>
+              )}
             </>
           )}
           {ready?.empty && (
@@ -722,59 +774,18 @@ export function SelectionWorkspace({
         <div className="ec-selection-line ec-selection-action">
           <div>
             Analysis Focus
-            <Choice<Draft["focus"]>
-              label="Analysis Focus"
-              id="focus"
-              value={d.focus}
-              options={focuses}
-              select={(focus) => {
-                set({ ...d, focus });
-                x.setFocus(focus);
-              }}
-            />
+            {selectionPath && (
+              <Focus
+                value={d.focus}
+                select={(focus) => {
+                  set({ ...d, focus });
+                  x.setFocus(focus);
+                }}
+              />
+            )}
           </div>
           {panel !== "review" && action}
         </div>
-        {previewRows.length > 0 &&
-          (!device(active) ||
-            !w.ids.length ||
-            requestKey !== attempt.current.key) && (
-            <section>
-              <h2>Selected Historical Series</h2>
-              {previewRows.slice(0, 3).map((r) => (
-                <button
-                  className="ec-series"
-                  key={r.id}
-                  onClick={() => open(active, "matches")}
-                >
-                  <small>
-                    {r.date}
-                    <br />
-                    {r.event || r.source}
-                  </small>
-                  <span>{r.names.join(" vs ")}</span>
-                  <span>
-                    {r.maps
-                      .filter(
-                        (m) =>
-                          !s.instances[r.id] ||
-                          s.instances[r.id].includes(m.id),
-                      )
-                      .map((g) => (
-                        <Mark
-                          key={g.id}
-                          item={thumbnail(r.source, g)}
-                          name={g.name}
-                        />
-                      ))}
-                  </span>
-                </button>
-              ))}
-            </section>
-          )}
-        {selectionPath && w.list && !!w.ids.length && (
-          <Device d={w} route="explorer" />
-        )}
         {scope &&
           Object.values(scope.teams).some((t) =>
             Object.values(t.modules).some((m) => m.canExpand),
@@ -805,12 +816,8 @@ export function SelectionWorkspace({
       {panel && !busy && !failure && (
         <Dialog
           title={title}
-          close={() => {
-            close();
-          }}
-          closeLabel={
-            panel === "matches" || panel === "filters" ? "Done" : "Close"
-          }
+          close={cancel}
+          closeLabel={panel === "matches" || panel === "filters" ? "" : "Close"}
         >
           {panel === "own" || panel === "opponent" ? (
             <Teams
@@ -848,16 +855,7 @@ export function SelectionWorkspace({
             <>
               {tabs}
               {panel === "matches" ? (
-                <Matches
-                  key={active + String(d.direct)}
-                  s={s}
-                  d={d}
-                  rows={rows}
-                  busy={!loaded}
-                  blocked={device(d.own) !== device(d.opponent)}
-                  switchMode={() => set({ ...d, direct: !d.direct })}
-                  change={change}
-                />
+                matches
               ) : (
                 <Filters
                   key={active}
@@ -872,7 +870,13 @@ export function SelectionWorkspace({
                 />
               )}
               {alert}
-              {!selectionPath && action}
+              <div className="ec-editor-actions">
+                <button onClick={cancel}>Cancel</button>
+                <button className="primary" onClick={close}>
+                  Done
+                </button>
+                {!selectionPath && action}
+              </div>
             </>
           )}
         </Dialog>

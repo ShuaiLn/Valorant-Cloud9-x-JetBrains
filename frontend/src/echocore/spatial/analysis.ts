@@ -31,25 +31,23 @@ export const initialFilter: HeatFilter = {
 };
 export const spatialState = {
   filter: initialFilter,
-  view: home,
+  cameras: {} as Record<
+    string,
+    { key: string; view: typeof home; depth: boolean }
+  >,
+  ranges: {} as Record<string, [number, number, number]>,
+  inspect:undefined as {panel:string;key:string;id:string}|undefined,
+  filtersOpen:false,
   smooth: true,
-  markers: true,
-  scale: "Auto" as import("../../heat-plane").Scale,
-  cell: null as Point | null,
-  group: 0,
-  page: 0,
+  radius: 3,
+  opacity: 85,
+  scale: "Square root",
   more: false,
   formation: false,
-  team: "",
+  teams: undefined as string[] | undefined,
+  team: undefined as string | undefined,
   pids: [] as string[],
-  event: -1,
-  route: "",
   exact: false,
-
-  transitionPage: 0,
-  history: false,
-  historyPage: 0,
-  edge: "",
 };
 export type State = typeof spatialState;
 export function tracks(p: Page, events: Mark[], round = p.roundId) {
@@ -122,6 +120,7 @@ export type Observation = {
   pid: string;
   state: number;
   cell: string;
+  floor?: string;
 };
 export function routes(
   ticks: Tick[],
@@ -129,12 +128,25 @@ export function routes(
   [start, end]: Point,
   exact: boolean,
 ) {
+  const links: [Observation, Observation][] = [];
   const points: Observation[] = [],
     transitions = new Map<
       string,
       { a: Observation; b: Observation; ms: number }[]
     >();
   const last = new Map<string, Observation>();
+  // Conflicting measurements of the same instant invalidate both endpoints.
+  const invalid = new Set<string>();
+  const seen = new Map<string, string>();
+  for (const t of ticks)
+    for (const id of ids) {
+      const xy = exactXY(t.samples?.[id]?.position);
+      if (!xy) continue;
+      const k = JSON.stringify([id, t.tickNs]),
+        value = JSON.stringify([xy, (t.lifeSupport?.[id]?.[0] ?? 0) > 0]);
+      if (seen.has(k) && seen.get(k) !== value) invalid.add(k);
+      seen.set(k, value);
+    }
   let cuts = 0;
   for (let i = start; i <= end; i++) {
     const t = ticks[i];
@@ -156,13 +168,29 @@ export function routes(
         if (state <= 0 || t.paused || t.order === "Conflicting") continue;
       }
       const xy = exactXY(t.samples?.[pid]?.position);
-      if (!xy || (exact && state !== 2)) continue;
+      if (
+        !xy ||
+        (exact && state !== 2) ||
+        invalid.has(JSON.stringify([pid, t.tickNs])) ||
+        (t.role === "Elimination" && t.action.target === pid)
+      ) {
+        if (last.delete(pid)) cuts++;
+        continue;
+      }
+      const measure = t.samples?.[pid]?.floor;
+      const floor = measure?.[2] === "Exact" ? String(measure[0]) : undefined;
       const cell = xy.map(origin).join(", ");
-      const b = { i, xy, pid, state, cell };
+      const b = { i, xy, pid, state, cell, floor };
       points.push(b);
       const a = last.get(pid);
       if (a) {
         const ms = Number(BigInt(t.tickNs) - BigInt(ticks[a.i].tickNs)) / 1e6;
+        if (a.floor !== floor) {
+          cuts++;
+          last.set(pid, b);
+          continue;
+        }
+        if (ms > 0 && ms <= 3000) links.push([a, b]);
         if (ms > 0 && ms <= 3000 && cell !== a.cell) {
           const key = a.cell + " → " + cell;
           const list = transitions.get(key) ?? [];
@@ -185,6 +213,7 @@ export function routes(
   const sorted = [...transitions].sort((a, b) => b[1].length - a[1].length);
   return {
     points,
+    links,
     sorted,
     cuts,
     total: sorted.reduce((n, [, v]) => n + v.length, 0),

@@ -112,11 +112,13 @@ export function Evidence({
 export function Dialog({
   title,
   closeLabel = terms.close,
+  descriptionId,
   children,
   close,
 }: {
   title: string;
   closeLabel?: string;
+  descriptionId?: string;
   children: ReactNode;
   close: () => void;
 }) {
@@ -132,8 +134,9 @@ export function Dialog({
     dialog.showModal();
     const release = registerLayer(dialog, () => onDismiss.current());
     const first =
-      dialog.querySelector<HTMLElement>("[data-initial-focus]") ??
-      dialog.querySelector("h2");
+      dialog.querySelector<HTMLElement>(
+        "[data-initial-focus]:not(:disabled)",
+      ) ?? dialog.querySelector("h2");
     first?.focus({ preventScroll: true });
     return () => {
       release();
@@ -146,6 +149,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={id}
+      aria-describedby={descriptionId}
       onCancel={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -156,13 +160,16 @@ export function Dialog({
         {title}
       </h2>
       {children}
-      <button type="button" onClick={close}>
-        {closeLabel}
-      </button>
+      {closeLabel && (
+        <button type="button" onClick={close}>
+          {closeLabel}
+        </button>
+      )}
     </dialog>
   );
 }
 export function Choice<T extends string>({
+  adornment,
   label,
   options,
   value,
@@ -175,6 +182,7 @@ export function Choice<T extends string>({
   options: Record<T, string>;
   value: T;
   select: (key: T) => void;
+  adornment?: (key: T) => ReactNode;
   id?: string;
 }) {
   const [open, show] = useState(false);
@@ -257,6 +265,7 @@ export function Choice<T extends string>({
                   choose(key);
                 }}
               >
+                {adornment?.(key)}
                 {options[key]}{" "}
                 {value === key && <span aria-hidden="true">✓</span>}
               </div>

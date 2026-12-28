@@ -295,3 +295,113 @@ test("late cancellation from an older run never cancels the active retry", () =>
   next.commit(1);
   expect(state.displayed).toBe(1);
 });
+
+test("AT-RACE uses the full restored game and round, even with an identically named warm map", async () => {
+  const history = ["B", "A"].flatMap((sid) =>
+    (sid === "B" ? ["b"] : ["a1", "a2", "a3"]).map((mapId) => ({
+      sid,
+      mapId,
+      team: "T",
+      module: "Economy",
+      pending: false,
+    })),
+  );
+  const state = new Preparation<Ready>();
+  const calls: string[] = [];
+  const reports = new Map();
+  const reader: Reader = {
+    async call<T>(cmd: string, value: unknown) {
+      if (cmd === "scope") return [] as T;
+      if (cmd === "view") {
+        calls.push("view");
+        return {
+          scopeId: "device",
+          matchId: "A",
+          mapId: "a3",
+          roundId: 6,
+          start: 0,
+          mask: "verified",
+          total: 1,
+          events: [
+            {
+              eventId: "last",
+              action: {},
+              tickNs: "300",
+              lanes: {},
+              type: "round-started",
+            },
+          ],
+        } as T;
+      }
+      const { sid, compact } = value as { sid: string; compact: boolean };
+      calls.push(sid);
+      return {
+        compact,
+        index: {
+          sid,
+          maps: history
+            .filter((a) => a.sid === sid)
+            .map((a) => ({
+              mapId: a.mapId,
+              name: "Fracture",
+              patch: "12.04",
+              rounds: [1, 6],
+              participants: Array(10),
+            })),
+        },
+      } as T;
+    },
+  };
+  const restore = (mapId = "a3", patch = "12.04", round = 6) => {
+    const run = state.begin(
+      "same",
+      () => true,
+      () => {},
+    );
+    return stageDevice(
+      reader,
+      run.signal,
+      () => history,
+      reports,
+      [],
+      run,
+      () => true,
+      { sid: "A", mapId, patch, round },
+    );
+  };
+  const frame = await restore();
+  expect(frame?.page).toMatchObject({ matchId: "A", mapId: "a3", roundId: 6 });
+  expect(calls).toEqual(["B", "A", "view"]);
+  await expect(restore("b")).rejects.toThrow("Selection changed");
+  await expect(restore("a3", "other")).rejects.toThrow("Selection changed");
+  await expect(restore("a3", "12.04", 999)).rejects.toThrow(
+    "Selection changed",
+  );
+  expect(calls.filter((c) => c === "view")).toHaveLength(1);
+});
+
+test("AT-START obsolete 14 percent stages cannot advance or erase the latest retry", () => {
+  const state = new Preparation<string>(),
+    stages: string[] = [],
+    counts: number[] = [];
+  const begin = () =>
+    state.begin(
+      "same",
+      () => true,
+      (p) => counts.push(p),
+      (stage) => stages.push(stage),
+    );
+  const members = ["A", "B", "C", "D", "projection"];
+  const old = begin();
+  old.resolve(members);
+  expect(counts.at(-1)).toBe(14);
+  const fresh = begin();
+  fresh.resolve(members);
+  fresh.stage("device.open");
+  expect(() => old.stage("commit")).toThrow();
+  old.cancel();
+  members.forEach(fresh.record);
+  fresh.commit("A");
+  expect(stages).toEqual(["device.open"]);
+  expect(state.displayed).toBe("A");
+});

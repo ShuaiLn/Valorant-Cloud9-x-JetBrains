@@ -122,13 +122,6 @@
 .ec .ec-field .heat-tools button {
   padding-inline: 6px;
 }
-.ec .ec-observation {
-  cursor: pointer;
-}
-.ec .ec-observation:hover {
-  stroke-width: 5;
-  opacity: 1;
-}
 .ec .ec-plane .ec-map-tools {
   flex-wrap: wrap;
 }

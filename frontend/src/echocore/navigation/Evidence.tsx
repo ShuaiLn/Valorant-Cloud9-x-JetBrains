@@ -34,6 +34,7 @@ export type ServerMoment = {
 };
 type Frame = {
   resume?: () => void;
+  fromDetail?: boolean;
   server?: ServerMoment;
   vertical: number[];
   route: string;
@@ -88,7 +89,6 @@ export function useEvidence(
     stack.current = [];
     nested.current = undefined;
     memory.current.position = undefined;
-    delete (memory.current as { footage?: unknown }).footage;
     views.current.clear();
     warn("");
   }, [scope, client]);
@@ -111,6 +111,14 @@ export function useEvidence(
       pause(previous.reference);
     }
     previous.resume?.();
+    // Finding Detail owns its selected evidence, scroll and focus restoration.
+    // Do not retain the old navigation frame in a second DOM observer.
+    if (previous.resume && previous.fromDetail && previous.route === replay) {
+      const frame = requestAnimationFrame(() =>
+        window.scrollTo(0, previous.top),
+      );
+      return () => cancelAnimationFrame(frame);
+    }
     // A cold return may replace the evidence list as the window and details resolve.
     // Keep following the origin only while the user has not moved elsewhere.
     let restored: HTMLElement | undefined;
@@ -202,6 +210,7 @@ export function useEvidence(
     const frame = {
       server,
       resume: finding?.resume,
+      fromDetail: !!active?.closest(".ec-inspect"),
       vertical,
       route,
       target,
@@ -240,6 +249,7 @@ export function useEvidence(
         if (active !== document.activeElement) return;
         if (finding) {
           if (finding.valid()) {
+            from(null);
             finding.leave();
             commit(frame, verified);
           }
@@ -308,7 +318,10 @@ export function useEvidence(
       pick({
         ...previous.target,
         ...(previous.position
-          ? { index: previous.position.index, eventId: undefined }
+          ? {
+              index: previous.position.index,
+              eventId: previous.position.eventId,
+            }
           : {}),
       });
     pause(previous.reference);

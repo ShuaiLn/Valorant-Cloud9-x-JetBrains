@@ -1,0 +1,142 @@
+{
+  ".vercelignore": {
+    "prior": "9d17fe7368940fdf3a9fd3bf15e3dda272a006c8716e95c9d367faf2d26f8288",
+    "current": "796d805d93a7b6a97441282aec0cc9f35230471ded20d6713c65a6fada33aeec"
+  },
+  "frontend/e2e/foundations33.spec.ts": {
+    "prior": "d571e4d6313db6d49c7ff12d5588c6f436b9f518f1bc5c0023649764ba0e5aa4",
+    "current": "c51cf93ecf173bdb0138feaac86ae1bfc5a192e9625f7901feead173e3c191cc"
+  },
+  "frontend/e2e/preparation33.spec.ts": {
+    "prior": "afed5dc1af05ae6a378f146e0c0757e81b01a526e24cc3bd878498a47a1a38bb",
+    "current": "14a2238dff74108cbe811193df9ca18e982d273ce5fd485d74a791518a078b4d"
+  },
+  "frontend/src/device-tactics.ts": {
+    "prior": "e7e1dabdd03c261bcfe77a87cb13325c407f8e75e85083f9ee58db0a0d4950bb",
+    "current": "a605faeb3c545cd20684ddaccf9b830e50703744c16fee5fd7d6f33603068708"
+  },
+  "frontend/src/echocore/replay/Board.tsx": {
+    "prior": "df7df02e6cef3d56c5e3c200164b19a744b22a7c651a32f7a24e9bdbb9b1853d",
+    "current": "d817d86b7dd0a4845895a9474f53cb6832e1495f0c7ea854e70778e66959c263"
+  },
+  "frontend/src/echocore/replay/Footage.tsx": {
+    "prior": "8f8bc9a00f352bbf7ff6fb0fdec40a2a45d52cd981adf0563065782853e7569a",
+    "current": "b0a564c0e1146fcd49161a83476bb42bb46c2b1858089a76b7e04903767687b1"
+  },
+  "frontend/src/echocore/replay/Inspection.tsx": {
+    "prior": "37872cfcb7e501abc663edb5465def80e66fc4e04cda29bb16705450b1f4ba5a",
+    "current": "f1f958698a02dbf35597956a984be680bb22e3e991ddb29ee757ca5e36a31b12"
+  },
+  "frontend/src/echocore/replay/Lanes.tsx": {
+    "prior": "2a7f52e963068c09251a5659107f7b801ba1cfe117554041e1e14ebe8852f484",
+    "current": "febc93e455d318ae22ef282f8e56bb67b098be2d48efdcf8c6628c44efe28cb8"
+  },
+  "frontend/src/echocore/replay/Rail.tsx": {
+    "prior": "d795971baeee4d686cb96503e9d325fca9233e7e779dc57de5410696b4d8ae46",
+    "current": "e354cf3e46b81595b861e0af358c3d0ce4ee6f47d716cdaac2a06de684e54e23"
+  },
+  "frontend/src/echocore/replay/Window.tsx": {
+    "prior": "ba70a7b098d4551fecdd29ab50dfa9f2a3b2ab563700f658c36315aefe3b7fa3",
+    "current": "bd6a4d00f7d31adac3c758885563c794309a9c5e18268d6bd91b026a0e011d42"
+  },
+  "frontend/src/echocore/replay/Workspace.tsx": {
+    "prior": "e39dff3c080d0761a4df211bc770909d8e6c7c1d28ecae040ff66be082613410",
+    "current": "394f2e59db2482d02ab0f1469a54a6fea4f12a5e590126b4b4ef4b24a5e5cb34"
+  },
+  "frontend/src/echocore/replay/model.ts": {
+    "prior": "511a90f101c67fb84b5acbb9ab3e0c020184516e3842dc1a5a5e5b5fd094a55b",
+    "current": "53087239c91183da11b3a3d94958d753a4c15467b8723aa465bc48eda84bd223"
+  },
+  "frontend/src/echocore/replay/workspace.css": {
+    "prior": "d44e6110bc84bd05b39ab1c4d9c39adcdd93f2137f5255346601bef9dfdfd645",
+    "current": "8b51ca13b2828b5e90633f97f4b2f6b90624ecd96988a546df8a55cb2560f25e"
+  },
+  "frontend/src/echocore/spatial/Atlas.tsx": {
+    "prior": "0569a5465b925a3ec973b3d7783ada1a2f0c73feef14d3c9cb6176631a999bee",
+    "current": "53cd62c08428cde01e7531fe4cd19882abbe468fb2a07ce8818a855c93f81abd"
+  },
+  "frontend/src/echocore/spatial/Field.tsx": {
+    "prior": "80494b0a1d3caea0eea7c2cae219d042cf465f286c48b5e3b78f18a1c7a044e1",
+    "current": "cdc366461666426f797f894ca3773bc81d86e0bc0deca1d654644cf4522a05f4"
+  },
+  "frontend/src/echocore/spatial/Movement.tsx": {
+    "prior": "2b368418db66bfec18b68af51f9803474f1a2fdad5ee502c18db112274b78dde",
+    "current": "a6a5afd621eee587b7bc22ecabd30d9b8663b4e912318407cc57fd25ad031f7b"
+  },
+  "frontend/src/echocore/spatial/analysis.ts": {
+    "prior": "b6b340c3b4c5633a09dd5bc330f3431c5cc7ae7a3c1ae0517aac6d6d874db8e1",
+    "current": "6e25450820ddf306e2d6018179665d44bb59fd13e6a2f2d2f467c71181552b96"
+  },
+  "frontend/src/echocore/spatial/spatial.css": {
+    "prior": "9b44b80e7dc0230008e5da7eaffd33174f488bee84fbe7f53c2fd3924b3dd893",
+    "current": "050f2e030cfe103fe66ca51e477f70f0862d0ac18da48f6faea40545f8e39661"
+  },
+  "frontend/src/echocore/workspace/DeviceEvidence.tsx": {
+    "prior": "3ee900b46c8eaf56d18aa6c4787262ae93a4f8978edb93a96cd73679fdeeb6dc",
+    "current": "5220a3f00589fd71066e3b01638dd4073301d553d9c5e96c98ab9de476c54f3d"
+  },
+  "scripts/package.py": {
+    "prior": "58dd39770da089e94cd5cbb85d6a53a2938bfdbc8ded695721efced447c274f8",
+    "current": "3d2026749c0f30430a155e3061fa90701d56d70c72ac84ef368e16404b2e017b"
+  },
+  "docs/echocore/spark/checks/cap-ui.cjs": {
+    "prior": "129d8069bd553d6c644df541937225bb799647ed12add7b4680eae0eb50e1679",
+    "current": "13bfcebd54f085195b31cf42fe8365cb8486eec5f4043e328c3955633eaf3f45"
+  },
+  "docs/echocore/spark/checks/cap.cjs": {
+    "prior": "a1856a313b8f42dfeaa1d9e71d9c79721354c3ab2c88ba0cd7c7d39c5943fb64",
+    "current": "a28a43f3284d332b67bfaed03ce8d375317c923e55621c92666cf56c2b7aae09"
+  },
+  "docs/echocore/spark/checks/grid.cjs": {
+    "prior": "0492a4e8ec088a641b25874eb5e83aa77ca2d532f4e9fee4dc18140f0c2e0fce",
+    "current": "e19fa5b05d6100a7693c74433d5e00c40b0b72a6b66b86c64afd276713571721"
+  },
+  "frontend/e2e/sparkRoutes.ts": {
+    "prior": "a461013a4fafc8024c2c374ec6d713db7d0a1c460cb5640072a8989d4c2340b1",
+    "current": "e275ffe84137798664db42c4a5059747073c7bf22485b1add772d122da5cb68c"
+  },
+  "frontend/e2e/sparkReplay.ts": {
+    "prior": "0891924856ad63bbb5836e5cd4d33dc33ed528e6b366eb7a48dfbed593cdcce0",
+    "current": "006698d0b5f3025b0e51b67fc61e5673746a16a68ecc4d684664fe30dc72fe96"
+  },
+  "frontend/src/echocore/spatial/render.ts": {
+    "prior": "a48ab4d4d89a1d2245ac0c18160ecfe6896272fd1103099f710ee06e42c7b707",
+    "current": "cb4fa6f502f4d742f6b900504508da25f4ef4aa0b1be07770d7a18ef35981b2e"
+  },
+  "frontend/src/echocore/spatial/containment.ts": {
+    "prior": "06c55633b51478467c59be83f0783dffed4f1979558ec1b9797cdb87efb780bc",
+    "current": "a1259c017d995af139bb040241c319a701a7d1a998d27035bbfba3c8eae1966e"
+  },
+  "frontend/src/echocore/spatial/Scene.tsx": {
+    "prior": null,
+    "current": "2b89639a1e2bdd61f4015a267b72b91f1d61224ce9f4364530cb152146897a97"
+  },
+  "frontend/src/echocore/spatial/Interval.tsx": {
+    "prior": null,
+    "current": "82be62186ad2bed7919619940b028f407de3a7909699e14ee48a275eb18c73db"
+  },
+  "frontend/src/echocore/spatial/products.ts": {
+    "prior": null,
+    "current": "4fbf2136bfea0b8a3ecc1ead657bbf502fd4f130372a065472cff45216205daa"
+  },
+  "frontend/src/echocore/spatial/products.test.ts": {
+    "prior": null,
+    "current": "72be869e5c009d476ebb6ba2483f7946bb77157fddb0d35626d8b2b039943009"
+  },
+  "frontend/src/echocore/spatial/scene.css": {
+    "prior": null,
+    "current": "2a9cc80927b06b9c76844ab21549020202dcddbf7b16bb1704a24f8d16f9c400"
+  },
+  "frontend/e2e/sparkSpatial.tsx": {
+    "prior": null,
+    "current": "fc9bf55ec2797817f516395019cc00b45f7c0a29fca1cf4f811560cd83c12f71"
+  },
+  "docs/echocore/spark/checks/consumers.cjs": {
+    "prior": null,
+    "current": "88bf8b3f0ad79a4ecd931594047f114297a91164d7def93bab03fb0729b4fa92"
+  },
+  "docs/echocore/spark/checks/spatial.cjs": {
+    "prior": null,
+    "current": "65513e0d3d64a44601279c5aa79dad69b156e55587515c080b38d887d44317ec"
+  }
+}

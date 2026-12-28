@@ -124,7 +124,9 @@ test("session draft and authorized practice copies", async ({
   await page.emulateMedia({ media: "screen" });
   const second = await page.context().newPage();
   await second.goto("/#briefing");
+  // The entry script normalizes the URL before the authenticated shell mounts.
   await expect(second).toHaveURL(/#selection$/);
+  await expect(second.locator(".ec-selection")).toBeVisible();
   await expect(second.locator(".ec-paper")).toHaveCount(0);
   await second.evaluate(() => (location.hash = "settings/reports"));
   await second.getByRole("button", { name: /Restore sample/ }).click();

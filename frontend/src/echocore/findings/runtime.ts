@@ -8,9 +8,14 @@ import {
   type Input,
   type Row,
 } from "./merge";
-import { chronological, type Focus } from "./reference";
+import {
+  chronological,
+  prepare,
+  type Components,
+  type Focus,
+} from "./reference";
+import { Capacity, pack, unpack, cost } from "./capacity";
 const bytes = new TextEncoder();
-const indexLimit = 8 * 1024 * 1024;
 export type Request = {
   observations?: boolean;
   snapshot?: string;
@@ -20,86 +25,94 @@ export type Request = {
   id?: string;
   offset?: number;
 };
-// Keep large indexes lossless in Worker RAM. Never persist them or relax the
-// independent wire cap. Only a new focus, detail or projection needs expansion.
-type Index = {
-  key: string;
-  size: number;
-  items?: Merged;
-  packed?: Uint8Array[];
+// Intern the shared eligibility sets once. First is the first chronological
+// evidence reference and can be recovered without storing it twice.
+type Index = { key: string; dictionary: Uint8Array; blocks: Uint8Array[] };
+type Compact = Omit<
+  Merged[number],
+  "opportunities" | "first" | "positive" | "base"
+> & {
+  components: Components;
+  pool?: number;
 };
-async function retain(
-  key: string,
-  items: Merged,
-  base: number,
-  ensure: () => void,
-): Promise<Index> {
-  let size = base;
-  const encode = (_k: string, v: unknown) =>
-    typeof v === "bigint"
-      ? { $integer: String(v) }
-      : v instanceof Set
-        ? { $set: [...v] }
-        : v;
-  const packed: Uint8Array[] = [];
-  for (let i = 0; i < items.length; i += 128) {
-    const chunk = bytes.encode(JSON.stringify(items.slice(i, i + 128), encode));
-    size += chunk.length;
-    if (size > indexLimit / 2) break;
-  }
-  if (size <= indexLimit / 2) return { key, size, items };
-  size = base;
-  for (let i = 0; i < items.length; i += 256) {
-    ensure();
-    const chunk = JSON.stringify(items.slice(i, i + 256), encode);
-    const stream = new Blob([chunk])
-      .stream()
-      .pipeThrough(new CompressionStream("gzip"));
-    const block = new Uint8Array(await new Response(stream).arrayBuffer());
-    size += block.byteLength;
-    if (size > indexLimit) throw Error("storage");
-    packed.push(block);
-  }
-  ensure();
-  return { key, size, packed };
-}
-async function restore(index: Index, ensure: () => void) {
-  if (index.items) return index.items;
-  const items: Merged[number][] = [];
-  for (const block of index.packed!) {
-    ensure();
-    const stream = new Blob([block.slice()])
-      .stream()
-      .pipeThrough(new DecompressionStream("gzip"));
-    const text = await new Response(stream).text();
-    items.push(
-      ...JSON.parse(text, (_k, v) =>
-        v?.$integer !== undefined
-          ? BigInt(v.$integer)
-          : v?.$set
-            ? new Set(v.$set)
-            : v,
-      ),
-    );
-  }
-  ensure();
-  return items;
-}
-export function runtime() {
-  let projection: { key: string; parts: ReturnType<typeof pages> } | undefined;
+export function runtime(meter = new Capacity()) {
+  let projection:
+    | { scope: string; final: boolean; key: string; parts: Uint8Array[] }
+    | undefined;
   let contributions: Index | undefined;
   let ranking:
     | {
+        final: boolean;
+        incomplete: boolean;
         revision: string;
-        summary: Row[];
-        size: number;
-        items?: ReturnType<typeof rank>;
+        summary: Uint8Array[];
+        count: number;
+        ranked: number;
       }
     | undefined;
-  function invalidateFindings() {
+  function discardProjection() {
     projection = undefined;
+    meter.set("projection", 0);
+  }
+  function invalidateFindings() {
+    discardProjection();
     contributions = undefined;
     ranking = undefined;
+    for (const owner of ["ranking", "dictionary", "contributions"])
+      meter.set(owner, 0);
+  }
+  async function retain(key: string, items: Merged, ensure: () => void) {
+    const pools = new Map<Set<string>, number>();
+    const blocks: Uint8Array[] = [];
+    try {
+      for (let i = 0; i < items.length; i += 256) {
+        ensure();
+        const chunk = items
+          .slice(i, i + 256)
+          .map(({ first, opportunities, positive, base, ...row }) => {
+            if (opportunities && !pools.has(opportunities))
+              pools.set(opportunities, pools.size);
+            return {
+              ...row,
+              components: base.components,
+              pool: opportunities && pools.get(opportunities),
+            };
+          });
+        blocks.push(await pack(chunk, meter, true));
+        ensure();
+        meter.set("contributions", cost(key, blocks));
+      }
+      const dictionary = await pack([...pools.keys()], meter, true);
+      ensure();
+      meter.set("dictionary", dictionary.length);
+      if (!blocks.length) meter.set("contributions", cost(key, blocks));
+      return { key, dictionary, blocks };
+    } catch (error) {
+      invalidateFindings();
+      throw error;
+    }
+  }
+  async function restore(index: Index, ensure: () => void) {
+    const pools = await unpack<Set<string>[]>(index.dictionary, meter, true);
+    const items: Merged[number][] = [];
+    for (const block of index.blocks) {
+      ensure();
+      for (const { pool, components, ...row } of await unpack<Compact[]>(
+        block,
+        meter,
+        true,
+      )) {
+        items.push({
+          ...row,
+          first: row.examples[0],
+          positive: new Set(row.examples.map((e) => e.unit)),
+          base: prepare(components),
+          opportunities: pool === undefined ? undefined : pools[pool],
+        });
+      }
+    }
+    ensure();
+    return items;
   }
   async function read(
     value: Request,
@@ -123,7 +136,16 @@ export function runtime() {
       ].includes(value.focus)
     )
       throw Error("invalid");
-    const incomplete = rows.some((r) => !r.contribution);
+    if (
+      (contributions && contributions.key !== key) ||
+      (projection && projection.scope !== key)
+    )
+      invalidateFindings();
+    meter.set("evidence", indexBytes());
+    const incomplete =
+      !rows.length && contributions?.key === key && ranking
+        ? ranking.incomplete
+        : rows.some((r) => !r.contribution);
     if (incomplete) final = false;
     const offset = value.offset ?? 0;
     if (offset && !(value.observations ? value.snapshot : value.revision))
@@ -140,13 +162,7 @@ export function runtime() {
       ]);
       ensure();
       if (offset && value.snapshot !== snapshot) throw Error("cancelled");
-      const batch = project(
-        snapshot,
-        [],
-        contributions?.key === key
-          ? (ranking?.size ?? contributions.size)
-          : indexBytes(),
-      );
+      const batch = await project(snapshot, []);
       const observations: typeof batch & {
         snapshot: string;
         final: boolean;
@@ -155,24 +171,33 @@ export function runtime() {
       } = { ...batch, snapshot, final };
       return observations;
     }
-    function project(
-      binding: string,
-      items: ReturnType<typeof rank>,
-      size: number,
-    ) {
-      if (!rows.length) throw Error("evidence");
+    async function project(binding: string, items: ReturnType<typeof rank>) {
       if (projection?.key !== binding) {
-        projection = undefined;
-        const parts = pages(analyze(rows, items, value.analysis!, final));
-        for (const part of parts) {
-          size += bytes.encode(JSON.stringify(part)).length;
-          if (size > indexLimit) throw Error("storage");
+        if (!rows.length) throw Error("evidence");
+        discardProjection();
+        const parts: Uint8Array[] = [];
+        try {
+          for (const part of pages(
+            analyze(rows, items, value.analysis!, final),
+          )) {
+            parts.push(await pack(part, meter));
+            ensure();
+            meter.set(
+              "projection",
+              cost(binding, parts) +
+                (contributions?.key === key ? 0 : cost(key, [])),
+            );
+          }
+          projection = { key: binding, parts, scope: key, final };
+        } catch (error) {
+          discardProjection();
+          throw error;
         }
-        ensure();
-        projection = { key: binding, parts };
       }
-      const batch = projection.parts[offset];
-      if (!batch) throw Error("invalid");
+      const part = projection.parts[offset];
+      if (!part) throw Error("invalid");
+      const batch = await unpack<ReturnType<typeof pages>[number]>(part, meter);
+      ensure();
       return batch;
     }
     const revision = await digest(["reference-v2", key, value.focus, final]);
@@ -182,8 +207,7 @@ export function runtime() {
     if (value.analysis) {
       if (value.revision !== revision) throw Error("expired");
       if (projection?.key === binding) {
-        const batch = projection.parts[offset];
-        if (!batch) throw Error("invalid");
+        const batch = await project(binding, []);
         return { ...batch, rows: undefined, revision };
       }
     }
@@ -192,15 +216,16 @@ export function runtime() {
       invalidateFindings();
       const items = await merge(rows);
       ensure();
-      contributions = await retain(key, items, indexBytes(), ensure);
+      contributions = await retain(key, items, ensure);
       merged = items;
     }
-    let items = ranking?.revision === revision ? ranking.items : undefined;
-    if (
-      ranking?.revision !== revision ||
-      ((value.id || value.analysis) && !items)
-    ) {
-      if (ranking?.revision !== revision) projection = undefined;
+    let items: ReturnType<typeof rank> | undefined;
+    if (ranking?.revision !== revision || value.id || value.analysis) {
+      if (ranking?.revision !== revision) {
+        discardProjection();
+        ranking = undefined;
+        meter.set("ranking", 0);
+      }
       items = rank(
         merged ?? (await restore(contributions, ensure)),
         value.focus,
@@ -212,25 +237,39 @@ export function runtime() {
             (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
         );
       if (ranking?.revision !== revision) {
-        const summary = items.map((x) => ({
-          id: x.id,
-          sentence: x.sentence,
-          score: final ? x.result.display : null,
-        }));
-        const size =
-          contributions.size + bytes.encode(JSON.stringify(summary)).length;
-        if (size > indexLimit) throw Error("storage");
-        ensure();
-        ranking = {
-          revision,
-          summary,
-          size,
-          items: contributions.packed ? undefined : items,
-        };
+        const summary: Uint8Array[] = [];
+        try {
+          for (let i = 0; i < items.length; i += 256) {
+            summary.push(
+              await pack(
+                items.slice(i, i + 256).map((x) => ({
+                  id: x.id,
+                  sentence: x.sentence,
+                  score: final ? x.result.display : null,
+                })),
+                meter,
+              ),
+            );
+            ensure();
+            meter.set("ranking", cost(revision, summary));
+          }
+          meter.set("ranking", cost(revision, summary));
+          ranking = {
+            revision,
+            summary,
+            count: items.length,
+            ranked: final ? items.filter((i) => i.rank !== null).length : 0,
+            final,
+            incomplete,
+          };
+        } catch (error) {
+          meter.set("ranking", 0);
+          throw error;
+        }
       }
     }
     if (value.analysis) {
-      const batch = project(binding, items!, ranking.size);
+      const batch = await project(binding, items!);
       return { ...batch, rows: undefined, revision };
     }
     if (value.id) {
@@ -268,8 +307,18 @@ export function runtime() {
         throw Error("storage");
       return detail;
     }
-    const rowsPage = ranking.summary.slice(offset, offset + 100);
-    const total = ranking.summary.length;
+    const total = ranking.count;
+    const rowsPage: Row[] = [];
+    for (let i = offset; i < Math.min(offset + 100, total);) {
+      const block = await unpack<Row[]>(
+        ranking.summary[Math.floor(i / 256)],
+        meter,
+      );
+      ensure();
+      const slice = block.slice(i % 256, (i % 256) + 100 - rowsPage.length);
+      rowsPage.push(...slice);
+      i += slice.length;
+    }
     const next = (n: number) => (offset + n < total ? offset + n : null);
     const n = prefixLength(
       rowsPage,
@@ -277,6 +326,8 @@ export function runtime() {
         envelope({
           revision,
           final,
+          ranked: ranking!.ranked,
+          population: total,
           ...(incomplete ? { incomplete: true } : {}),
           rows: [],
           next: next(count),
@@ -286,10 +337,55 @@ export function runtime() {
     return {
       revision,
       final,
+      ranked: ranking.ranked,
+      population: total,
       ...(incomplete ? { incomplete: true } : {}),
       rows: rowsPage.slice(0, n),
       next: next(n),
     };
   }
-  return { read, invalidateFindings };
+  // Paged reads must not decompress all selected series for each continuation.
+  // Callers recheck the grant, content versions and membership before lookup.
+  function cached(
+    value: Request,
+    key: string,
+    ensure: () => void,
+    indexBytes: () => number,
+    envelope?: (data: unknown) => unknown,
+  ) {
+    ensure();
+    if (value.id) return;
+    if (value.analysis) {
+      if (projection?.scope !== key) return;
+      if (value.observations) {
+        if (
+          !value.snapshot ||
+          projection.key !== value.snapshot ||
+          !value.offset
+        )
+          return;
+      } else if (
+        !value.revision ||
+        projection.key !== JSON.stringify([value.revision, value.analysis])
+      )
+        return;
+      return read(
+        value,
+        key,
+        projection.final,
+        [],
+        ensure,
+        indexBytes,
+        envelope,
+      );
+    }
+    if (
+      !value.observations &&
+      contributions?.key === key &&
+      ranking?.revision === value.revision &&
+      ranking
+    )
+      return read(value, key, ranking.final, [], ensure, indexBytes, envelope);
+  }
+  return { read, cached, invalidateFindings, meter, discardProjection };
 }

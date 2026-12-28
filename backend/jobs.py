@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict
 from analytics.windows import window
 
 from . import advanced, resources
-from .auth import digest, transaction, visitor
+from .auth import digest, owner_live, owner_write, transaction, visitor
 from .config import settings
 from .metrics import audit, measurement
 from .updates import updates
@@ -46,7 +46,7 @@ def dispatch():
 @router.post("/jobs", status_code=202)
 def submit(body: Submission, owner: Owner):
     steps = advanced.plan(body.scope_id, owner) if body.scope_id else []
-    with transaction(owner) as db:
+    with owner_write(owner) as db:
         row = db.execute(
             """INSERT INTO private.jobs AS j(owner,request_key,source_version,scope_id,restricted)
             SELECT %s,%s,coalesce(%s, (SELECT revision FROM private.sample)),%s,%s
@@ -109,6 +109,8 @@ def claim():
         job = db.execute("""WITH candidate AS (
           SELECT id FROM private.jobs j WHERE tries<3 AND
           ((state IN ('QUEUED','WAITING_RETRY','PAUSED_BUDGET') AND due<=now()) OR (state='PROCESSING' AND lease<now()))
+          AND EXISTS (SELECT FROM private.codes c WHERE c.id=j.owner AND NOT c.revoked
+                      AND c.expires>clock_timestamp())
           AND private.worker_slot(j.owner)
           ORDER BY created FOR UPDATE SKIP LOCKED LIMIT 1)
           UPDATE private.jobs j SET state='PROCESSING',attempts=attempts+1,tries=tries+1,token=gen_random_uuid(),
@@ -197,6 +199,7 @@ def compute(job, m):
 
 def finish(job, value, m):
     with transaction() as db:
+        authorized = owner_live(db, job["owner"])
         if not db.execute(
             """SELECT id FROM private.jobs WHERE id=%s AND state='PROCESSING'
             AND token=%s AND lease>=now() FOR UPDATE""",
@@ -208,6 +211,15 @@ def finish(job, value, m):
             VALUES(%s,%s,%s,%s,%s,%s)""",
             (job["id"], job["attempts"], m["cpu_s"], m["elapsed_s"], m["rss_bytes"], m["bytes"]),
         )
+        if not authorized:
+            if job["source_version"] == "coach-ai-1":
+                from .coach_work import cancel as release_request
+
+                release_request(db, job["id"])
+            db.execute("""UPDATE private.jobs SET state='CANCELLED',token=NULL,lease=NULL,
+                       changed=clock_timestamp() WHERE id=%s""", (job["id"],))
+            resources.reconcile(db, job, None, m)
+            return True
         if job.get("source_version") == "scenario-1":
             from .coach_work import active
             if not active(db, job):

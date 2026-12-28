@@ -322,6 +322,7 @@ def export(rid: UUID, body: Export, owner: Owner):
     enabled()
     job = review.key if review else uuid4()
     with transaction() as db:
+        coach_work.require_version(db, owner, rid)
         db.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("pdf:" + str(owner),))
         if review:
             prior = db.execute(
@@ -436,7 +437,9 @@ def download(receipt: UUID, owner: Owner):
     with transaction() as db:
         if not db.execute(
             """SELECT 1 FROM private.codes c JOIN private.export_receipts e ON e.owner=c.id
-            WHERE e.id=%s AND NOT c.revoked AND c.expires>now() AND e.expires>now()""",
+            JOIN private.report_versions v ON v.id=e.version AND v.owner=e.owner
+            WHERE e.id=%s AND NOT c.revoked AND c.expires>clock_timestamp()
+            AND e.expires>clock_timestamp() AND v.expires>clock_timestamp()""",
             (receipt,),
         ).fetchone():
             raise HTTPException(403)

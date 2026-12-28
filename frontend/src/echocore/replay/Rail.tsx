@@ -1,23 +1,14 @@
+import { atTime } from "../spatial/Interval";
 import { Picker } from "../design-system/Picker";
-import { resolveFragment } from "../navigation/routes";
-import { memo, useState, useLayoutEffect, useRef, useMemo } from "react";
-import {
-  label,
-  category,
-  clusters,
-  nearest,
-  type Tick,
-  type scale,
-} from "./index";
+import { useState, useLayoutEffect, useRef, useMemo } from "react";
+import { label, category, clusters, type Tick, type scale } from "./index";
 import { Face, type People, type Portraits } from "./Inspection";
 import { Dialog } from "../design-system/controls";
 import type { Position } from "../state/replay";
 type Props = {
-  wanted: number;
-  pause: () => void;
   axis: ReturnType<typeof scale>;
   index: number;
-  seek: (n: number) => void;
+  select: (t: Tick) => void;
   people: People;
   icons: Portraits;
   selected?: number;
@@ -26,8 +17,6 @@ type Props = {
   filter: string;
   setFilter: (s: string) => void;
   mode: NonNullable<Position["mode"]>;
-  range: [number, number];
-  change: (r: [number, number]) => void;
 };
 const percent = (x: number) => 100 * x + "%";
 export function describe(t: Tick, people: People) {
@@ -38,123 +27,17 @@ export function describe(t: Tick, people: People) {
     return (actor || "Unknown") + " → " + (target || "Unknown");
   return [label(t), actor, target].filter(Boolean).join(" · ");
 }
-function Axis({
-  axis,
-  index,
-  wanted,
-  seek,
-  compact = false,
-}: Pick<Props, "wanted" | "axis" | "index" | "seek" | "people"> & {
-  compact?: boolean;
-}) {
-  const { ticks, ordered, phases } = axis;
-  const ref = useRef<HTMLDivElement>(null);
-  const [hover, at] = useState<number>();
-  const current = ticks[index];
-  const pointer = (x: number) => {
-    const box = ref.current!.getBoundingClientRect();
-    return Math.min(1, Math.max(0, (x - box.left) / box.width));
-  };
-  return (
-    <div className="ec-axis" ref={ref}>
-      {phases.map((p, i) => {
-        const end = phases[i + 1]?.start ?? 1;
-        const active =
-          hover != null &&
-          hover >= p.start &&
-          (hover < end || i === phases.length - 1);
-        const played = Math.min(
-          1,
-          Math.max(0, (current.fraction - p.start) / (end - p.start || 1)),
-        );
-        return (
-          <div
-            className={"ec-segment" + (active ? " active" : "")}
-            key={p.start}
-            style={{
-              left: percent(p.start),
-              width: percent(end - p.start),
-              background:
-                "linear-gradient(to right,var(--ec-red) " +
-                percent(played) +
-                ",var(--ec-remaining) " +
-                percent(played) +
-                ")",
-            }}
-          >
-            {active && (
-              <span
-                className="ec-phase"
-                style={p.start > 0.75 ? { right: 0 } : undefined}
-              >
-                {p.name}
-              </span>
-            )}
-          </div>
-        );
-      })}
-      <i style={{ left: percent(current.fraction) }} />
-      <input
-        type="range"
-        min={0}
-        max={ticks.length - 1}
-        value={index}
-        disabled={!ordered}
-        aria-label={compact ? "Compact replay" : "Seek event"}
-        aria-valuetext={
-          current.time + " · " + (index + 1) + " · " + label(current)
-        }
-        onFocus={() => at(current.fraction)}
-        onBlur={() => at(undefined)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            at(undefined);
-            return;
-          }
-          if (e.metaKey || e.altKey || e.ctrlKey) return;
-          const delta =
-            e.key === "ArrowRight" || e.key === "ArrowUp"
-              ? 1
-              : e.key === "ArrowDown" || e.key === "ArrowLeft"
-                ? -1
-                : 0;
-          if (delta && wanted !== index) {
-            e.preventDefault();
-            seek(wanted + delta);
-          }
-        }}
-        onChange={(ev) => {
-          const i = Number(ev.target.value);
-          seek(i);
-          at(ticks[i].fraction);
-        }}
-        onPointerDown={(e) => {
-          if (!ordered) return;
-          e.preventDefault();
-          e.currentTarget.focus({ preventScroll: true });
-          e.currentTarget.setPointerCapture(e.pointerId);
-          const x = pointer(e.clientX);
-          at(x);
-          seek(nearest(ticks, x));
-        }}
-        onPointerMove={(e) => {
-          const x = pointer(e.clientX);
-          at(x);
-          if (e.currentTarget.hasPointerCapture(e.pointerId))
-            seek(nearest(ticks, x));
-        }}
-        onPointerLeave={() => at(undefined)}
-        onPointerCancel={() => at(undefined)}
-        onLostPointerCapture={() => at(undefined)}
-      />
-    </div>
-  );
+export function relativeLabel(start: Tick, t: Tick) {
+  const elapsed = BigInt(t.tickNs) - BigInt(start.tickNs);
+  if (elapsed < 0n) return "—";
+  const seconds = elapsed / 1000000000n;
+  return String(seconds / 60n) + ":" + String(seconds % 60n).padStart(2, "0");
 }
 export function Rail(props: Props) {
   const {
     axis,
     index,
-    seek,
+    select,
     people,
     icons,
     selected,
@@ -163,14 +46,11 @@ export function Rail(props: Props) {
     filter,
     setFilter,
     mode,
-    range,
-    change,
   } = props;
   const { ticks, ordered } = axis;
   const ref = useRef<HTMLDivElement>(null);
   const [width, resize] = useState(0),
     [group, open] = useState<Tick[]>();
-  const [choice, pick] = useState<number>();
   const [origin, remember] = useState<number>();
   const selectedRef = useRef(selected);
   useLayoutEffect(() => {
@@ -187,6 +67,7 @@ export function Rail(props: Props) {
     () => (filter ? ticks.filter((t) => category(t) === filter) : ticks),
     [ticks, filter],
   );
+  const choice = items.some((t) => t.index === index) ? index : undefined;
   const visible = useMemo(
     () =>
       filter
@@ -210,43 +91,14 @@ export function Rail(props: Props) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [mode]);
-  if (mode !== "Replay")
-    return (
-      <div className="ec-range">
-        <strong>
-          {mode === "Heatmap"
-            ? "Statistical observation window"
-            : "Movement range"}
-        </strong>
-        {range.map((n, i) => (
-          <label key={i}>
-            {i ? "Through" : "From"} · #{n + 1} · {ticks[n].time}
-            <input
-              type="range"
-              min={i ? range[0] : 0}
-              max={i ? ticks.length - 1 : range[1]}
-              value={n}
-              onChange={(e) =>
-                change(
-                  i
-                    ? [range[0], Number(e.target.value)]
-                    : [Number(e.target.value), range[1]],
-                )
-              }
-            />
-          </label>
-        ))}
-      </div>
-    );
   const choose = (t: Tick) => {
     open(undefined);
-    if (items.includes(t)) pick(t.index);
+    select(t);
     inspect(t);
   };
   return (
     <>
       <div className="ec-rail" ref={ref}>
-        <Axis {...props} />
         {ordered ? (
           <div className="ec-marks">
             {groups.map(({ winner: t, items: list }) => {
@@ -262,7 +114,7 @@ export function Rail(props: Props) {
                   aria-label={
                     describe(t, people) +
                     " · " +
-                    t.time +
+                    atTime(ticks, t.index) +
                     (list.length > 1 ? " · " + list.length + " events" : "")
                   }
                   title={describe(t, people)}
@@ -270,7 +122,6 @@ export function Rail(props: Props) {
                   onClick={() => {
                     remember(t.index);
                     if (list.length > 1) {
-                      props.pause();
                       open(list);
                     } else choose(t);
                   }}
@@ -287,7 +138,7 @@ export function Rail(props: Props) {
                     )}
                   </span>
                   {list.length > 1 && <b>{list.length}</b>}
-                  <small>{t.time.slice(11, 19)}</small>
+                  <small>{atTime(ticks, t.index)}</small>
                 </button>
               );
             })}
@@ -301,7 +152,6 @@ export function Rail(props: Props) {
           aria-label="Filter highlights"
           value={filter}
           choose={(picked, position) => {
-            pick(undefined);
             setFilter(picked);
           }}
         >
@@ -314,13 +164,13 @@ export function Rail(props: Props) {
           aria-label="Chronological events"
           value={choice ?? ""}
           choose={(picked, position) =>
-            pick(picked === "" ? undefined : Number(picked))
+            picked !== "" && select(ticks[Number(picked)])
           }
         >
           <option value="">{items.length} observations · Choose event</option>
           {items.map((t) => (
             <option key={t.index} value={t.index}>
-              {describe(t, people)}
+              {atTime(ticks, t.index)} · {describe(t, people)}
             </option>
           ))}
         </Picker>
@@ -334,8 +184,12 @@ export function Rail(props: Props) {
       {group && (
         <Dialog title="Events at this marker" close={() => open(undefined)}>
           {group.map((t) => (
-            <button key={t.eventId} onClick={() => choose(t)}>
-              {describe(t, people)}
+            <button
+              data-tick={t.index}
+              key={t.eventId}
+              onClick={() => choose(t)}
+            >
+              {atTime(ticks, t.index)} · {describe(t, people)}
             </button>
           ))}
         </Dialog>

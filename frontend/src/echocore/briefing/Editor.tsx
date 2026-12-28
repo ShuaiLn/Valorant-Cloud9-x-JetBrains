@@ -199,9 +199,6 @@ export function Editor({
           {status}
         </div>
         <div className="ec-findings" aria-label="Briefing findings" ref={body}>
-          {draft.items.some((x) => x.row) && (
-            <div className="ec-score-label">Reference score</div>
-          )}
           {!draft.items.length && (
             <p>Add a note or choose a finding in Analysis to begin.</p>
           )}
@@ -239,9 +236,16 @@ export function Editor({
                       </small>
                     )}
                     {row && current?.final ? (
-                      <FindingLink row={row} revision={current.revision} />
+                      <FindingLink
+                        row={row}
+                        revision={current.revision}
+                        saved={x.evidence}
+                      />
                     ) : (
                       <p>Evidence unavailable in this ranking.</p>
+                    )}
+                    {row && current?.final && x.evidence && (
+                      <small>{x.evidence.qualifier}.</small>
                     )}
                     {changed && (
                       <button onClick={() => state.add(row)}>

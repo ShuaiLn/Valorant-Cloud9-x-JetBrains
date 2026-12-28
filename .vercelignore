@@ -66,6 +66,7 @@
 !frontend/src/echocore/findings/
 !frontend/src/echocore/findings/List.tsx
 !frontend/src/echocore/findings/list.css
+!frontend/src/echocore/findings/capacity.ts
 !frontend/src/echocore/findings/merge.ts
 !frontend/src/echocore/findings/observations.ts
 !frontend/src/echocore/findings/project-worker.ts
@@ -124,6 +125,7 @@
 !frontend/src/echocore/state/
 !frontend/src/echocore/state/session.ts
 !frontend/src/echocore/state/consent.ts
+!frontend/src/echocore/state/retention.ts
 !frontend/src/echocore/workspace/
 !frontend/src/echocore/workspace/Findings.tsx
 !frontend/src/echocore/workspace/History.tsx
@@ -162,6 +164,15 @@
 !frontend/src/echocore/spatial/Relief.tsx
 !frontend/src/echocore/spatial/analysis.ts
 !frontend/src/echocore/spatial/projection.ts
+!frontend/src/echocore/spatial/render.ts
+!frontend/src/echocore/spatial/containment.ts
+!frontend/src/echocore/spatial/plane.ts
+!frontend/src/echocore/spatial/Scene.tsx
+!frontend/src/echocore/spatial/Interval.tsx
+!frontend/src/echocore/spatial/scene.css
+!frontend/src/echocore/spatial/products.ts
+!frontend/src/echocore/replay/marks.css
+!frontend/src/echocore/replay/Marks.tsx
 !frontend/src/echocore/spatial/samples.ts
 !frontend/src/echocore/spatial/spatial.css
 !frontend/src/echocore/administration/operations.ts
@@ -176,6 +187,7 @@
 !frontend/src/echocore/replay/Board.tsx
 !frontend/src/echocore/replay/Deaths.tsx
 !frontend/src/echocore/replay/Footage.tsx
+!frontend/src/echocore/replay/footage.css
 !frontend/src/echocore/replay/Inspector.tsx
 !frontend/src/echocore/replay/Observations.tsx
 !frontend/src/echocore/replay/Round.tsx
@@ -212,3 +224,9 @@
 !frontend/src/echocore/briefing/Review.tsx
 !frontend/src/echocore/briefing/draft.ts
 !frontend/src/echocore/briefing/editor.css
+!frontend/src/echocore/selection/inventory.ts
+!frontend/src/echocore/selection/header.css
+!frontend/src/echocore/selection/Focus.tsx
+!frontend/src/echocore/services/evidence.ts
+!frontend/src/echocore/workspace/EvidenceLink.tsx
+!frontend/src/echocore/workspace/evidence.css

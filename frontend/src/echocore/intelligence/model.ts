@@ -1,5 +1,5 @@
 import { retrieval } from "../simulation/history";
-import type { Input, rank } from "../findings/merge";
+import { unionRounds, type Input, type rank } from "../findings/merge";
 import type { Mark } from "../findings/observations";
 import type { Link } from "../replay/identity";
 import { player, style, rate, composition, finding } from "../../scouting";
@@ -32,6 +32,14 @@ function moment(r: Input, m: Mark) {
     index: m.index,
     eventId: m.eventId,
     time: m.time?.slice(11, 23),
+    ...(m.tick !== undefined && {
+      sourceTime: m.time,
+      tick: m.tick,
+      ordinal: m.ordinal,
+      sequence: m.sequence,
+      session: m.session,
+      precisionNs: m.precisionNs,
+    }),
     seconds: m.offset,
     actor: m.actorName ?? person(m.actor)?.name,
     player: person(m.actor)?.id,
@@ -71,7 +79,15 @@ export function inspect(
 ) {
   const map = x.family === "lineup";
   const lookup = new Map(
-    rows.filter((r) => r.team === x.team).map((r) => [unit(r, false), r]),
+    unionRounds(rows)
+      .filter((r) => r.team === x.team)
+      .sort(
+        (a, b) =>
+          a.date.localeCompare(b.date) ||
+          game(a).localeCompare(game(b)) ||
+          a.round - b.round,
+      )
+      .map((r) => [unit(r, false), r]),
   );
   function example(
     r: Input,
@@ -93,6 +109,15 @@ export function inspect(
       : undefined;
     return {
       ...context(r),
+      opponent: rows.find(
+        (other) =>
+          other.sid === r.sid &&
+          other.mapId === r.mapId &&
+          other.team === r.opponent,
+      )?.name,
+      sid: r.sid,
+      mapId: r.mapId,
+      round: r.round,
       moments,
       equipment,
       phrase,
@@ -104,7 +129,15 @@ export function inspect(
   const support = x.examples.slice(offset, offset + 8).map((e) => {
     const r = lookup.get(key([e.sid, e.mapId, x.team, e.round]));
     if (!r) throw Error("expired");
-    return example(r, e.eventId, e.related, x.subject);
+    const fact = r.contribution?.facts.find(
+      (f) =>
+        f.eventId === e.eventId &&
+        f.subject === x.subject &&
+        f.family === x.family &&
+        f.phase === x.phase &&
+        (map || f.predicate === x.predicate),
+    );
+    return example(r, e.eventId, e.related, x.subject, fact?.phrase);
   });
   const contrary: typeof support = [];
   const visited = new Set<string>();
@@ -120,7 +153,7 @@ export function inspect(
         (f.subject === x.subject || !["death", "trade"].includes(x.family)),
     );
     const mark = marks(r)[0];
-    if (!alt && !mark) continue;
+    if (!alt && !mark) throw Error("evidence");
     visited.add(id);
     if (visited.size > offset && contrary.length < 8)
       contrary.push(
@@ -129,10 +162,37 @@ export function inspect(
           alt?.eventId ?? mark.eventId,
           alt?.related ?? [],
           alt?.subject ?? r.team,
-          alt?.phrase ?? "Eligible round without this pattern",
+          alt?.phrase ??
+            "The pattern was absent in this comparable " +
+              (map ? "map" : "round"),
         ),
       );
   }
+  const shared = (other: Item) => {
+    if (
+      !final ||
+      other.rank === null ||
+      other.team !== x.team ||
+      other.id === x.id
+    )
+      return false;
+    if (other.family === x.family && other.predicate === x.predicate)
+      return true;
+    if (other.subject !== x.subject || other.phase !== x.phase) return false;
+    return other.examples.some(
+      (e) =>
+        x.positive.has(e.unit) ||
+        (x.opportunities?.has(e.unit) &&
+          (other.family === x.family ||
+            (["trade", "death"].includes(x.family) &&
+              ["trade", "death"].includes(other.family)))),
+    );
+  };
+  const summaries = new Set([x.sentence]);
+  const value = (v: readonly [bigint, bigint] | null) =>
+    v ? Number(v[0]) / Number(v[1]) : null;
+  const components = { ...x.base.components, relevance: x.result.relation };
+  const reasons = { ...x.base.reasons, relevance: x.result.reason };
   const dates = [
     ...new Set(
       x.examples.map(
@@ -150,16 +210,130 @@ export function inspect(
     family: x.family,
     phase: x.phase,
     series: new Set(x.examples.map((e) => e.sid)).size,
+    maps: new Set(x.examples.map(game)).size,
+    rounds: new Set(x.examples.map((e) => key([game(e), e.round]))).size,
+    reason: x.reason,
+    observation: reviewObservation(x, lookup),
+    audit: {
+      components: (Object.keys(components) as (keyof typeof components)[]).map(
+        (name) => ({
+          name,
+          value: value(components[name]),
+          reason: reasons[name],
+        }),
+      ),
+      lower: value(x.result.lower),
+      upper: value(x.result.upper),
+      complete: 100 - x.result.missing,
+    },
     events: x.examples.length,
     dates: [...new Set([dates[0], dates.at(-1)])].join(" – "),
     recurring: x.recurring,
     related: items
-      .filter(
-        (i) => i.team === x.team && i.family === x.family && i.id !== x.id,
-      )
+      .filter((i) => {
+        if (!shared(i) || summaries.has(i.sentence)) return false;
+        summaries.add(i.sentence);
+        return true;
+      })
       .slice(0, 4)
       .map((i) => summary(i, final)),
   };
+}
+// Detail uses the registered opportunity for each sentence. Never infer
+// purchases from possession, or per-cast outcomes from a team-round rate.
+function reviewObservation(x: Item, lookup: Map<string, Input>) {
+  if (
+    x.reason === "Conflicting observations" ||
+    x.reason === "Missing event reference"
+  )
+    return null;
+  const anchor = lookup.get(
+    key([x.first.sid, x.first.mapId, x.team, x.first.round]),
+  )!;
+  const person = anchor.people.find((p) => p.id === x.subject)?.name;
+  const known = x.opportunities
+    ? [...x.positive].filter((id) => x.opportunities!.has(id)).length
+    : 0;
+  const total = x.opportunities?.size;
+  if (x.family === "utility") {
+    const windows = x.examples
+      .map(
+        (e) =>
+          lookup
+            .get(key([e.sid, e.mapId, x.team, e.round]))
+            ?.casts.find(
+              (c) =>
+                c.index === e.index &&
+                c.player === x.subject &&
+                c.ability === x.predicate,
+            )?.windows[0],
+      )
+      .filter((v) => typeof v === "boolean");
+    if (windows.length)
+      return (
+        "A team kill followed " +
+        windows.filter(Boolean).length +
+        " of " +
+        windows.length +
+        " eligible casts within three seconds."
+      );
+  }
+  if (x.family === "operator" && x.predicate === "held" && person) {
+    const purchases = [...x.positive].reduce(
+      (n, id) =>
+        n +
+        (lookup
+          .get(id)
+          ?.contribution?.history?.changes?.filter(
+            ([player, action, item]) =>
+              player === x.subject &&
+              action === "Purchase" &&
+              item?.toLowerCase() === "operator",
+          ).length ?? 0),
+      0,
+    );
+    return (
+      person +
+      " held an Operator in " +
+      x.positive.size +
+      (x.positive.size === 1 ? " observed round." : " observed rounds.") +
+      (purchases
+        ? " Confirmed purchases in those rounds · " + purchases + "."
+        : "")
+    );
+  }
+  if (!total || !known) return null;
+  const fraction = known + " of " + total;
+  if (
+    x.family === "opening" &&
+    x.predicate === "false" &&
+    person &&
+    /^attack/i.test(anchor.side)
+  )
+    return (
+      person +
+      " was the first player eliminated in " +
+      fraction +
+      " comparable attack rounds."
+    );
+  if (x.family === "retake" && x.predicate === "Defused" && person)
+    return (
+      person +
+      " defused the Spike in " +
+      fraction +
+      " observed defending post-plants."
+    );
+  if (x.family === "trade" && person)
+    return (
+      "Teammates traded " + fraction + " classifiable deaths of " + person + "."
+    );
+  if (x.family === "convergence")
+    return (
+      "Two teammates converged within two seconds in " +
+      fraction +
+      " comparable rounds."
+    );
+  return null;
 }
 export function factors(rows: Input[], id?: string) {
   if (id) {

@@ -1,0 +1,50 @@
+{
+  ".vercelignore": {
+    "prior": "d7b8995d2cf62c7059c2d15aafb375e28d706af615b0c6bcf1a2aa9d8f731f90",
+    "current": "40add51bfce0b4ead12c3fe5b319526b4e2078753420913e2faa6161551a3c76"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "8b679a624cf9ba2820152aa5ff4f14167c1775fddf3e8c2dffce2525c8107ab2",
+    "current": "0a21299fcae49d4cec1850eb4000a5fc1ae87b660366db1928c6ff7ec6288f22"
+  },
+  "frontend/src/echocore/findings/project-worker.ts": {
+    "prior": "0e3d617eaac7802bd6d334476d7e068fa8dd2bf1c79e78591eb49d6dc4897344",
+    "current": "1b109583c1043a2958e08ba08919ac327a61c6e524da0623b49427ca93a9570c"
+  },
+  "frontend/src/echocore/findings/project.ts": {
+    "prior": "44c0bf56c9d3d13ce4f85fa537465cd1dbacdd044393ea84021156c82dc6b48d",
+    "current": "b2bcc7cbccf50d720fdeac237729a5fc9f99d7a24661cd0eb57099132b271990"
+  },
+  "frontend/src/echocore/findings/runtime.ts": {
+    "prior": "e2c59ddbc41bd5ace18a8fda82c6ffe77ddfe55be374a70d8011a7a318df43ed",
+    "current": "aab0162798a5d7db01853d915f6f74ff1ee7fd06616ebd80ba7e149867f3cce7"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "prior": "263f808ee16d4bffb02568abcf2c9da8cae0b77e415d0f3f9256cb085d9b0420",
+    "current": "804b0e84ed687d49d5ec1b4ca7d55f485205e4b331dc898de0fc1f202dc7b769"
+  },
+  "frontend/src/echocore/services/envelope.ts": {
+    "prior": "4980da12b1cb3015d07f6f212231ce19e252685a0bd1827fa58c40d3ed34a048",
+    "current": "a0bca12fb75e0a2defdcc0d701c6ac1ffe7569b7c9105889904efb8a8d661ecf"
+  },
+  "frontend/src/echocore/simulation/Editor.tsx": {
+    "prior": "9097e337518fa755672033159f582b6b76bd37f73547cee9bd7d5f88108c7a3f",
+    "current": "474343d1f877e29f5b43d0eddcef773fc62a5af7c73f4b188ccede5b06039500"
+  },
+  "frontend/src/echocore/simulation/timing-worker.ts": {
+    "prior": "945d5f5622ebe3c2c5f52567b182c04506c0f523add336e5ad7e8e091ffd05a5",
+    "current": "803addc9fac26673bf93c5f3a13d72af6e917127ec0f002ff9296898e8d65de1"
+  },
+  "scripts/package.py": {
+    "prior": "8d252a9a525bb0ccbbfa93bcdadf6fb6a2e877cf25fa37a32a450a78107edf03",
+    "current": "90a687649454302fa24cb3b46cc7bad199fa028db7df7132888f7887726dd384"
+  },
+  "frontend/src/echocore/findings/capacity.ts": {
+    "prior": null,
+    "current": "a30049dbc44b1a057c8e0050ed50f9798c6fdf496558486fdb0f7ccc665f1013"
+  },
+  "frontend/src/echocore/findings/capacity.test.ts": {
+    "prior": null,
+    "current": "e82d282737ff708f55308724bd1e1a1cf732b05afdaabb58755b5542f0ac40e2"
+  }
+}

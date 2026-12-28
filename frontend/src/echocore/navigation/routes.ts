@@ -111,7 +111,8 @@ export function useNavigation() {
     let last: Route = "explorer";
     const original = history.scrollRestoration;
     history.scrollRestoration = "manual";
-    const known = new Set<number>();
+    const known = new Map<number, string>();
+    const instance = crypto.randomUUID();
     const change = (event?: HashChangeEvent) => {
       // The participant shell is mounted only after authentication.
       const requested = event ? resolveFragment(location.hash) : "explorer";
@@ -119,8 +120,13 @@ export function useNavigation() {
         history.replaceState(history.state, "", "#" + fragment(last));
         return;
       }
+      const prior = history.state;
+      const owned = prior?.document === instance && known.has(prior.ec);
+      const stale =
+        prior?.ec != null &&
+        (!owned || known.get(prior.ec) !== current.current);
       const path =
-        needsWorkspace(requested) && !workspace.current
+        needsWorkspace(requested) && (!workspace.current || stale)
           ? "explorer"
           : requested;
       if (locked.current && path !== "lab") {
@@ -132,13 +138,15 @@ export function useNavigation() {
         document.getElementById("exit-what-if")?.focus();
         return;
       }
-      const id = known.has(history.state?.ec)
-        ? Number(history.state.ec)
-        : ++next;
-      known.add(id);
-      if (known.size > 64) known.delete(known.values().next().value!);
+      const id = owned && !stale ? prior.ec : ++next;
+      known.set(id, current.current);
+      if (known.size > 64) known.delete(known.keys().next().value!);
       history.replaceState(
-        { ec: id },
+        {
+          ec: id,
+          document: instance,
+          ...(owned && !stale && prior.finding ? { finding: true } : {}),
+        },
         "",
         location.pathname + location.search + "#" + fragment(path),
       );

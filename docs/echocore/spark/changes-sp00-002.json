@@ -1,0 +1,14 @@
+{
+  "frontend/src/device-worker.ts": {
+    "current": "8a3d6141dae10ac70fccc39d338069c5e0f0de5746a5e7464471b4800b36b0b8",
+    "prior": "99f28d6e303a4f8d43cf4be7e7caee8f344ce2409ff25549ecc0bec0e61f8fb9"
+  },
+  "frontend/src/echocore/findings/observations.ts": {
+    "current": "cef02f6954ad504ebcdc69716bce1aec198243fb961513196fbc56db2a3e24db",
+    "prior": "716ff9c6799228efa73b7c2a33e636854044fc710fbd3349e9030025302df77c"
+  },
+  "frontend/src/echocore/findings/reference.test.ts": {
+    "current": "75a872eb40b72bc8e36f92648abcb1fab6bd4d2810f9689d6a88c4c187f4550f",
+    "prior": "f248ff2f4e0549ed49588de5dffd2b524a78b1d5f87136eb8dbf78b19c578a6a"
+  }
+}

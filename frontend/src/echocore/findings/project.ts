@@ -1,3 +1,4 @@
+import { boundedRequest, eventRequests } from "../services/envelope";
 import { readProjection, type Query, type Batch } from "../intelligence/model";
 import { validDigest } from "./merge";
 import { get } from "../../api";
@@ -35,6 +36,8 @@ type Window = {
 export class ProjectReader {
   private worker?: Worker;
   private manifest?: Manifest;
+  private preparing?: Manifest;
+  private completed = new Set<string>();
   private controller = new AbortController();
   private pending: Promise<unknown> = Promise.resolve();
   private timer?: number;
@@ -46,7 +49,11 @@ export class ProjectReader {
     clearTimeout(this.timer);
     this.controller.abort();
     this.worker?.terminate();
-    this.manifest = undefined;
+    this.manifest = this.preparing = undefined;
+    this.completed.clear();
+  }
+  get cutoff() {
+    return (this.manifest?.until ?? 0) * 1000;
   }
   get valid() {
     return (
@@ -62,7 +69,7 @@ export class ProjectReader {
       return;
     const code = error instanceof Error ? error.message : "invalid";
     if (
-      !this.manifest ||
+      (!this.manifest && !this.preparing) ||
       ["expired", "401", "403", "404", "409", "worker", "timeout"].includes(
         code,
       )
@@ -103,9 +110,13 @@ export class ProjectReader {
       worker.addEventListener("messageerror", stopped);
       worker.onerror = stopped;
       try {
-        worker.postMessage(payload);
-      } catch {
-        fail("worker");
+        worker.postMessage(boundedRequest(payload));
+      } catch (error) {
+        fail(
+          error instanceof Error && error.message === "storage"
+            ? "storage"
+            : "worker",
+        );
       }
     });
   }
@@ -121,26 +132,42 @@ export class ProjectReader {
       typeof value.final !== "boolean" ||
       !Number.isFinite(value.until) ||
       Date.now() >= value.until * 1000 ||
-      (this.manifest && this.manifest.binding !== value.binding)
+      (this.manifest && this.manifest.binding !== value.binding) ||
+      (this.preparing &&
+        (this.preparing.binding !== value.binding ||
+          this.preparing.until * 1000 <= Date.now()))
     )
       throw Error("expired");
+    if (this.manifest)
+      this.manifest.until = Math.min(this.manifest.until, value.until);
     return value;
   }
   private async load() {
     const manifest = await this.validate();
-    this.worker = new Worker(new URL("./project-worker.ts", import.meta.url), {
-      type: "module",
-    });
-    this.timer = window.setTimeout(
-      () => {
-        this.close();
-        this.expire("expired");
-      },
-      Math.min(2147483647, manifest.until * 1000 - Date.now()),
-    );
+    if (!this.worker) {
+      this.preparing = manifest;
+      this.worker = new Worker(
+        new URL("./project-worker.ts", import.meta.url),
+        {
+          type: "module",
+        },
+      );
+      this.timer = window.setTimeout(
+        () => {
+          this.close();
+          this.expire("expired");
+        },
+        Math.min(2147483647, manifest.until * 1000 - Date.now()),
+      );
+    }
+    manifest.until = Math.min(manifest.until, this.preparing!.until);
+    manifest.final = manifest.final && this.preparing!.final;
+    this.preparing = manifest;
     for (const game of manifest.maps) {
       const member = Object.values(game.members)[0];
       for (const round of game.rounds) {
+        const cursor = JSON.stringify([game.sid, game.mapId, round]);
+        if (this.completed.has(cursor)) continue;
         const events: Window["events"] = [];
         let page: Window;
         let binding: string | undefined;
@@ -166,16 +193,23 @@ export class ProjectReader {
           events.push(...page.events);
           if (events.length > 30000) throw Error("storage");
         } while (events.length < page.total);
-        if (events.length && events.length === page.total)
-          await this.send({
-            game: { ...game, participants: page.participants },
+        if (events.length && events.length === page.total) {
+          for (const packet of eventRequests(
+            {
+              game: { ...game, participants: page.participants },
+              round,
+              until: manifest.until,
+            },
             events,
-            round,
-            until: manifest.until,
-          });
+          ))
+            await this.send(packet);
+          this.completed.add(cursor);
+        }
       }
     }
     this.manifest = manifest;
+    this.preparing = undefined;
+    this.completed.clear();
   }
   private async window(
     game: Game,
@@ -267,12 +301,16 @@ export class ProjectReader {
       if (!this.manifest) await this.load();
       const live = await this.validate();
       signal?.throwIfAborted();
-      return this.send<T>({
+      const result = await this.send<T>({
         request,
         binding: live.binding,
         until: live.until,
         final: this.manifest!.final,
       });
+      signal?.throwIfAborted();
+      await this.validate();
+      signal?.throwIfAborted();
+      return result;
     });
     this.pending = run.catch((e) => this.fail(e));
     return run;

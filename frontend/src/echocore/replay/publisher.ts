@@ -28,6 +28,8 @@ export type Chapter = {
 };
 export type Video = {
   id: string;
+  title?: string;
+  verified?: boolean;
   map: string | null;
   number: number;
   embed: boolean | null;
@@ -41,6 +43,11 @@ export function highlights(video: Video, filter: string) {
       (c) =>
         Number.isFinite(c.seconds) &&
         c.seconds >= 0 &&
+        (!c.videoId || c.videoId === video.id) &&
+        (c.publisherMs == null ||
+          (Number.isSafeInteger(c.publisherMs) &&
+            c.publisherMs === Math.round(c.seconds * 1000))) &&
+        (!video.map || c.map === video.map) &&
         (!filter || kind(c) === filter),
     )
     .sort(
@@ -135,4 +142,30 @@ export function mapped(
     }
   }
   return target;
+}
+
+// Only keep a locator. A new discovery must still authorize the recording and anchor.
+export function recordingKey(video: Video, chapter?: Chapter) {
+  return JSON.stringify([
+    video.id,
+    video.number,
+    video.map,
+    video.mappingRevision,
+    chapter && [
+      chapter.highlightId,
+      chapter.sourceRevision,
+      chapter.map,
+      chapter.round,
+      chapter.kill,
+      chapter.seconds,
+      chapter.anchor,
+    ],
+  ]);
+}
+export function resolveBookmark(videos: Video[], key: string) {
+  for (const [index, v] of videos.entries()) {
+    if (recordingKey(v) === key) return { index, chapter: undefined };
+    const chapter = highlights(v, "").find((c) => recordingKey(v, c) === key);
+    if (chapter) return { index, chapter };
+  }
 }

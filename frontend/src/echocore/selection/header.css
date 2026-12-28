@@ -1,0 +1,116 @@
+/* Keep the score centered even with a one-sided sample switch. */
+.ec .ec-score[data-switch] {
+  --reserve: 0px;
+  display: grid;
+  grid-template-columns: var(--reserve) 44px minmax(0, 1fr) 44px var(--reserve);
+  align-items: center;
+}
+.ec .ec-score[data-switch="true"] {
+  --reserve: 46px;
+}
+.ec .ec-score[data-switch] > button {
+  grid-row: 1;
+}
+.ec .ec-score[data-switch] > button:first-child {
+  grid-column: 2;
+}
+.ec .ec-score[data-switch] > button.ec-match-open {
+  grid-column: 3;
+  min-width: 0;
+}
+.ec .ec-score[data-switch] > button.ec-switch-team {
+  grid-column: 5;
+  justify-self: end;
+}
+.ec .ec-score[data-switch] > button[aria-label="Next match or map"] {
+  grid-column: 4;
+}
+.ec .ec-score[data-switch] > span:is([role="status"], [role="alert"]) {
+  position: static;
+  grid-column: 1 / -1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: transparent;
+}
+.ec .ec-score-row {
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  line-height: 1.25;
+}
+.ec .ec-score-row > span {
+  justify-content: flex-start;
+  flex-direction: row-reverse;
+  text-align: end;
+  align-self: start;
+}
+.ec .ec-score-row > span:nth-child(2) {
+  flex-direction: row;
+  text-align: start;
+}
+.ec .ec-score-row > span > span:not(.ec-emblem) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+.ec .ec-score-row b {
+  align-self: start;
+  line-height: 30px;
+}
+.ec .ec-match-open small {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ec .ec-score-list section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ec .ec-score-list h3 {
+  margin: 0 0 0.25rem;
+  line-height: 1.25;
+}
+.ec .ec-score-list h3 > span {
+  max-width: 100%;
+}
+.ec .ec-score-list section > small {
+  display: block;
+  color: var(--ec-secondary);
+  margin-bottom: 0.4rem;
+}
+.ec .ec-score-list section > button {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .ec .ec-score[data-switch] {
+    width: min(28rem, calc(100vw - 24px));
+  }
+  .ec .ec-score[data-switch="true"] {
+    --reserve: 44px;
+  }
+  .ec .ec-score[data-switch] .ec-score-row {
+    gap: 3px;
+    font-size: 0.9375rem;
+  }
+  .ec .ec-score-row > span:nth-child(n) {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+  .ec .ec-score-row > span > span:not(.ec-emblem) {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    max-width: 100%;
+  }
+}
+@media (max-width: 335px) {
+  .ec .ec-score[data-switch="true"] {
+    --reserve: 0px;
+  }
+  .ec .ec-score[data-switch] > button.ec-switch-team {
+    grid-row: 2;
+    grid-column: 3;
+    justify-self: center;
+  }
+}

@@ -205,6 +205,7 @@ def associate(match, item):
         return None
     return {
         "id": vid,
+        "title": title,
         "map": match["maps"][number - 1] if number else None,
         "number": number,
         "embed": bool(item["status"]["embeddable"]),

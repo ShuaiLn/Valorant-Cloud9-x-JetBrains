@@ -1,0 +1,632 @@
+{
+  "start": "2026-12-27T16:31:19-08:00",
+  "authority": "Owner local SP-03 through G7 only, 641 extended, G1 BLOCKED",
+  "base": "6baee49 + HANDOFF-SP-02-G6-001",
+  "dependency": "8578267cb726d32d9b55cea1c1e55dd73a7ab9173337d80e8ecf8b43f4ff423c",
+  "drift": [],
+  "inputs": {
+    "EchoCore 2.0 Spark.md": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+    "2.0 echocore spark.docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "docs/echocore/spark/SP-02.json": "88e922cdddf582c9bb6ec5cb4287bee07b695b48b18b43bafd336753fac5b40a",
+    "build": "31f2db4c246709004a57e5cc3b06020213dfd91b15de4c88c1584eccc1d05bea",
+    "assets": "9e83610b19dcb5703c5ce4c79df6152b0c1bf14d6791930015f2b87ad6335ffe",
+    "transition": "53c4d5acab9d789bdf08304d7be88dad88d7934733c473dac684be551ad21820",
+    "pinReader": "3bec7cef558909078d90592c4311f9f3a416cbe5ff3d0e10ab0da4af76f007ab",
+    "registry": "28796bc8d3f0629a5ed1129dccd6874d0ce1de6d39d63b3b377101e017867cc1",
+    "grid": "af2355877299e99b27e247951415e6fb5a40fc82"
+  },
+  "branch": "celeste-eureka",
+  "api": "v1",
+  "schema": "020",
+  "policy": "SP-00-003 unchanged",
+  "G1": "BLOCKED",
+  "G6": "PASS local",
+  "G7": "PASS local",
+  "requirements": {
+    "REQ-VISION-48-710": {
+      "intent": "Timeline player",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": [
+        "VR-10"
+      ]
+    },
+    "REQ-VISION-48-711": {
+      "intent": "Main modes",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": [
+        "VR-13"
+      ]
+    },
+    "REQ-VISION-48-712": {
+      "intent": "Position key",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": [
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-713": {
+      "intent": "Manual inspection",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": [
+        "VR-10"
+      ]
+    },
+    "REQ-VISION-48-714": {
+      "intent": "Death evidence",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": []
+    },
+    "REQ-VISION-48-715": {
+      "intent": "Watch Replay",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": []
+    },
+    "REQ-VISION-48-716": {
+      "intent": "Return",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": []
+    },
+    "REQ-VISION-48-717": {
+      "intent": "Replay return",
+      "test": "AT-MANUAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-MANUAL",
+      "visual": []
+    },
+    "REQ-VISION-48-718": {
+      "intent": "Repeated bottom links",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": [
+        "VR-11"
+      ]
+    },
+    "REQ-VISION-48-719": {
+      "intent": "YouTube access",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": [
+        "VR-10",
+        "VR-12"
+      ]
+    },
+    "REQ-VISION-48-720": {
+      "intent": "Recording controls",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": [
+        "VR-12"
+      ]
+    },
+    "REQ-VISION-48-721": {
+      "intent": "Synchronization",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-722": {
+      "intent": "Highlight round trip",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-723": {
+      "intent": "What-If",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-724": {
+      "intent": "Generation hold",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-725": {
+      "intent": "Video size",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": [
+        "VR-12"
+      ]
+    },
+    "REQ-VISION-48-726": {
+      "intent": "Missing synchronization",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-727": {
+      "intent": "Scenario exit",
+      "test": "AT-VIDEO",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-VIDEO",
+      "visual": []
+    },
+    "REQ-VISION-48-1152": {
+      "intent": "Camera & Layers",
+      "test": "AT-CAMERA-REMOVAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-CAMERA-REMOVAL",
+      "visual": [
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-1153": {
+      "intent": "Direct interaction",
+      "test": "AT-CAMERA-REMOVAL",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-CAMERA-REMOVAL",
+      "visual": [
+        "VR-13",
+        "VR-14"
+      ]
+    },
+    "REQ-VISION-48-1154": {
+      "intent": "Replay entry",
+      "test": "AT-AUTO-LAYERS",
+      "status": "PASS local",
+      "evidence": "evidenceGroups/AT-AUTO-LAYERS",
+      "visual": [
+        "VR-13",
+        "VR-14"
+      ]
+    }
+  },
+  "browser": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "files": [
+        "Replay-chromium-1440-1798423493072.json",
+        "Replay-chromium-360-1798423509534.json",
+        "Layers-chromium-1440-1798419229383.json",
+        "Moments-chromium-1440-1798419070448.json",
+        "Routes-chromium-1440-1798419289562.json",
+        "Pace-chromium-1440-1798422828746.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 6722,
+        "reportedCores": 20,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 16.7,
+          "p95": 16.8
+        },
+        "medianFPS": 59.9,
+        "firstOpenMs": 17.6,
+        "firstCachedSeekMs": 24.8,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 17.15,
+          "p95": 18.9
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 16.5,
+          "p95": 17.8
+        }
+      }
+    },
+    "firefox": {
+      "version": "162.0",
+      "files": [
+        "Replay-firefox-1440-1798423493594.json",
+        "Replay-firefox-360-1798423514486.json",
+        "Layers-firefox-1440-1798419229805.json",
+        "Moments-firefox-1440-1798419070796.json",
+        "Routes-firefox-1440-1798419289891.json",
+        "Pace-firefox-1440-1798422841594.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 6607,
+        "reportedCores": 20,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 6.06,
+          "p95": 6.06
+        },
+        "medianFPS": 165.0,
+        "firstOpenMs": 16,
+        "firstCachedSeekMs": 34,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 14.0,
+          "p95": 17
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 28.0,
+          "p95": 37
+        }
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "files": [
+        "Replay-webkit-1440-1798423523342.json",
+        "Replay-webkit-360-1798423541334.json",
+        "Layers-webkit-1440-1798419231537.json",
+        "Moments-webkit-1440-1798423660035.json",
+        "Routes-webkit-1440-1798423560864.json",
+        "Pace-webkit-1440-1798423459611.json"
+      ],
+      "performance": {
+        "coldJourneyMs": 6888,
+        "reportedCores": 8,
+        "stationaryFrameMs": {
+          "n": 120,
+          "median": 16.0,
+          "p95": 17
+        },
+        "medianFPS": 62.5,
+        "firstOpenMs": 64,
+        "firstCachedSeekMs": 80,
+        "repeatOpenMs": {
+          "n": 20,
+          "median": 61.5,
+          "p95": 84
+        },
+        "repeatCachedSeekMs": {
+          "n": 20,
+          "median": 62.0,
+          "p95": 77
+        }
+      }
+    }
+  },
+  "CAP-01": {
+    "status": "PASS",
+    "limit": 8388608,
+    "peak": 7279754,
+    "controlledPeak": 3430592,
+    "headroom": 1108854,
+    "future": 2097152,
+    "runs": [
+      {
+        "series": 1,
+        "warm": false,
+        "cycles": 1,
+        "ms": 3985,
+        "events": 1,
+        "peak": 2795066,
+        "wire": 189203,
+        "encrypted": 9030318,
+        "retained": [
+          697914,
+          697914
+        ]
+      },
+      {
+        "series": 1,
+        "warm": true,
+        "cycles": 20,
+        "ms": 2263,
+        "events": 0,
+        "peak": 2795066,
+        "wire": 189203,
+        "encrypted": 9030318,
+        "retained": [
+          697914,
+          697914
+        ]
+      },
+      {
+        "series": 5,
+        "warm": false,
+        "cycles": 1,
+        "ms": 24842,
+        "events": 5,
+        "peak": 7279754,
+        "wire": 172696,
+        "encrypted": 10614856,
+        "retained": [
+          5182602,
+          5182602
+        ]
+      }
+    ],
+    "scope": "Seven controlled sizes with cold and split identity parity. One and five pinned series, twenty warm returns. Worker accounting includes the simulated allocation. Unchanged projection, rights, scheduler and Q baselines from G5 and G6. No hosted estimate."
+  },
+  "real": {
+    "status": "PASS",
+    "checks": {
+      "chromium": 6,
+      "firefox": 6,
+      "webkit": 6
+    },
+    "dates": [
+      "2026-03-21",
+      "2026-04-04"
+    ],
+    "series": 2,
+    "method": "Independent dated metadata and ordered JSONL event scan against original local blob pins, exact game, round, event ID and ordinal.",
+    "death": {
+      "date": "2026-09-01",
+      "ns": 2285000000,
+      "round": 2,
+      "response": [
+        61,
+        66
+      ],
+      "status": "PASS"
+    }
+  },
+  "environment": "Windows 11 10.0.26300 / Core i7-13700H / 20 logical processors / 16494648 KiB visible / power state unmeasured. Approved D: Python 3.12.8, disposable local schema 020, HTTPS loopback and offline provider routes. Vite 7.3.8.",
+  "objective": "Separate manual historical inspection from publisher media and explicitly isolated What-If. Keep the current renderer until G8A.",
+  "handoff": "HANDOFF-SP-03-G7-001",
+  "release": "BLOCKED",
+  "effects": "Replay and saved return identity, markers, death navigation, Findings and Intelligence entry, video room, board, filters, CSS and packaging. API v1 adds the optional publisher title from already accepted metadata. No migrations, persistent settings, access, formula, dependency, policy or budget changes. No live providers or external writes.",
+  "resumption": "Owner resumed the G7 review at 17:52 Pacific. Confirmed build and pending source hashes against the existing D-drive records and resumed the isolated schema 020 cluster. Retained the G6 image and all prior work. Six WebKit moment returns matched the earlier independently checked trace exactly. Stopped the isolated cluster after verification and suppressed the duplicate test queue pending in the original startup shell.",
+  "evidenceGroups": {
+    "AT-MANUAL": "Replay, Moments and Routes across Chromium, Firefox and WebKit. Cluster, individual filter, precise manual click, stationary scroll and resize, Inspect, elimination, death to response and back, round clearing, exact finding and player returns and refresh. replay.test.ts, intelligence/model.test.ts and test_deaths.py cover absent primary points, 4999, 5000, 5001 ms, simultaneous, damage and discontinuities. Source recheck on 1 September confirmed 2285 ms and both team and killer identities.",
+    "AT-VIDEO": "Replay and Layers. Explicit private-match abstention, separately selected public Seoul final, full broadcast and five maps from the local official-link registry. Blocked iframe API, no index, official fallback, re-resolved bookmark, exact paused return, manual Delay edit and zero generation. Synthetic embed exercises approved seek, mismatch rejection, stale saved reference, player cleanup and publisher refusal. No live timing claim.",
+    "AT-CAMERA-REMOVAL": "Source, compiled output and DOM inventory, current spatial consumers and controls. Real fallback with zoom, keyboard pan, ten positions restored by Fit, fullscreen, Players and direct position and trail selections. Layers uses the current renderer with a controlled eligible plane and unavailable states. Inspected focus, bounds and crops. Retired historical fixtures remain outside application bundles.",
+    "AT-AUTO-LAYERS": "Replay and Layers. Automatic raw frame with ten positions, isolated test art, loading, reference with no marks, eligible 2D and 2.5D transforms, inverse pick and keyboard displacement, explicit scenario entry and restored anchors. Projection qualification and later consumers remain at their assigned gates."
+  },
+  "acceptance": {
+    "AT-MANUAL": "PASS local",
+    "AT-VIDEO": "PASS local",
+    "AT-CAMERA-REMOVAL": "PASS local",
+    "AT-AUTO-LAYERS": "PASS local"
+  },
+  "visual": {
+    "cases": [
+      "VR-10",
+      "VR-11",
+      "VR-12",
+      "VR-13",
+      "VR-14"
+    ],
+    "status": "PASS",
+    "method": "Each case in each engine at 1440 x 900 light and 360 x 800 dark reduced motion, with paired settled pixel crops, DOM bounds and accessible snapshots. 30/30 exact pairs. Narrow touch emulation on Chromium and WebKit. Additional recording size and centering assertions from 360 to 1920 CSS px and after orientation changes. No external player pixels loaded."
+  },
+  "attempts": [
+    {
+      "id": "batch-1798418437",
+      "case": "dashboard chromium Replay 1440 --measure",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798418484",
+      "case": "dashboard chromium Replay 1440 --measure",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798418509",
+      "case": "dashboard chromium Replay 360",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798418563",
+      "case": "dashboard chromium Replay 1440,360 --measure",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798418617",
+      "case": "dashboard chromium Replay 1440,360 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798418654",
+      "case": "suite foundations33 acceptance33 findings33",
+      "exit": 2
+    },
+    {
+      "id": "batch-1798418756",
+      "case": "cap chromium",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798418814",
+      "case": "dashboard chromium Replay 1440 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798418878",
+      "case": "dashboard chromium Layers 1440",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798418902",
+      "case": "suite foundations33",
+      "exit": 2
+    },
+    {
+      "id": "batch-1798418938",
+      "case": "dashboard engines Replay 1440,360 --measure",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798419018",
+      "case": "suite foundations33",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419038",
+      "case": "dashboard chromium Replay 360 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419051",
+      "case": "dashboard webkit Replay 360 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419068",
+      "case": "dashboard engines Moments 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419167",
+      "case": "dashboard engines Replay 1440,360 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419226",
+      "case": "dashboard engines Layers 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419236",
+      "case": "cap-ui chromium 5 20",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419265",
+      "case": "cap-ui chromium 1 20",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798419287",
+      "case": "dashboard engines Routes 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798422822",
+      "case": "dashboard matrix Pace 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798422868",
+      "case": "suite preparation33",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798422911",
+      "case": "suite grid33",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798422961",
+      "case": "dashboard chromium Filter 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798422991",
+      "case": "dashboard webkit Pace 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423053",
+      "case": "dashboard webkit Sample 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423094",
+      "case": "dashboard webkit Control 1440",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798423112",
+      "case": "dashboard webkit Control 1440",
+      "exit": 1
+    },
+    {
+      "id": "batch-1798423157",
+      "case": "dashboard webkit Control 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423202",
+      "case": "dashboard webkit Control 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423244",
+      "case": "dashboard webkit Control 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423394",
+      "case": "dashboard webkit Motion 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423456",
+      "case": "dashboard webkit Pace 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423490",
+      "case": "dashboard engines Replay 1440,360 --measure",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423558",
+      "case": "dashboard webkit Routes 1440",
+      "exit": 0
+    },
+    {
+      "id": "batch-1798423657",
+      "case": "dashboard webkit Moments 1440",
+      "exit": 0
+    }
+  ],
+  "corrections": [
+    "Initial pytest path was absent. Used test_phase3_video.py and the full targeted group. The default browser cache lacked the project build. Used the recorded D-drive engine cache.",
+    "Scoped the fixture network exception to an empty discovery POST for the explicit public final. Opened the collapsed mobile chapter disclosure, settled focus before crops and checked the committed frame while responsive labels reflowed.",
+    "Fixed the pinned rail extending 14 px past the viewport. Scoped the last event option to its own listbox. The throttled Edge inspector and 20 cached seeks then passed.",
+    "Added the missing actor action in the isolated renderer fixture. Round one had no qualifying response. Bounded search found the first eligible response in round two. Retained unsuccessful attempts and corrected DOM index types and viewport count in the evidence reader.",
+    "Windows WebKit 27.2 exceeded 20 ms p95 at 30 ms even after settling. Switching decorations off after entry left 29 to 30 ms gaps. G6 showed 30 ms. After correcting a fixture export and a blank-page storage setup error, the blank control measured 17 ms before a single transition or animation and 29 to 30 ms after. Starting with reduced motion restored 17 ms. All attempts retained."
+  ],
+  "motion": "Windows WebKit defaults to the existing per-visit Reduce motion control before paint in main.tsx. Atlas respects reduced motion. No stored preference written. Users can override this default and frame gaps may recur. The six Replay runs check both system preferences in three engines.",
+  "performanceMethod": "Headless 1440 x 900. Cold local journey including authentication reported separately. 120 stationary animation frame intervals, first open and cached seek, then 20 repeated actions with state checks. Default motion preference on the final WebKit retest. No uncached workload or physical low-power claim.",
+  "buildScope": "G6 inventory of 865 files includes local work beyond 6baee49. Preserved incremental evidence from BD80A25E for unaffected consumers, D86FD899 before optional title metadata and 9a6496ff before motion correction. Final build in inputs. Rechecked affected video tests, type checking, build, inventory and compiled assets, all Replay pairs and Windows WebKit performance, Routes and Moments. Unchanged rights, job and capacity baselines carried forward.",
+  "regression": "11 scoped Playwright cases across foundations33, acceptance33, findings33, preparation33 and grid33 including the repaired Edge inspector and 20 cached seeks. Dashboard drivers recorded separately. Use the private evidence index for attempts including failed setup and diagnostics.",
+  "tests": {
+    "Unit Test": "PASS 207 Vitest cases across 33 files, including 50 in the five named suites run separately.",
+    "Integration Test": "PASS 51 targeted Python cases and five video retests, metadata fixture, type checking, build, local authenticated routes, graph and package audit. Existing Rollup directive and chunk warnings and Python dependency warnings retained.",
+    "E2E Test": "PASS scoped Playwright suites and browser drivers listed in attempts and browser. 103 cases enumerated. Archived and unrelated suites excluded.",
+    "Real-data Validation": "PASS independent original-source reconciliation on three dates, 18 exact returns and one qualifying trade across all engines. See real.",
+    "Model Validation": "NOT_APPLICABLE no changed model or forecast.",
+    "Coach Evaluation": "NOT_APPLICABLE no study or impact claim."
+  },
+  "reproduction": "Approved SDK 3.12.8 and isolated localhost schema 020. Use scripts.validate, pytest for spatial_support, replay, production_auth, phase3_video, deaths and lab, frontend tsc, five named Vitest files, npm test, npm run build and Playwright inventory. Loopback benchmarks.integration with the affected foundations33, findings33, acceptance33, preparation33 and grid33 cases. Run docs.echocore.spark.checks.worker for the dashboard, cap and cap-ui arguments in attempts. Use private TEMP and the pinned grid-browsers directory. Require authorized local inputs before use.",
+  "limitations": "All holds in SP-01.json and its predecessors continue, including 641 scheduling and genuine backup verification before release. Genuine Safari BLOCKED on Windows. Physical phone and lower-power validation NOT_RUN. Live providers, hosted performance, external approval, user studies and source-specific historical cases without pins remain unverified. Preserve VERIFY-008 partial, ISSUE-008, VERIFY-037, owner Preview and judge access, prediction, generation, storage, export, study and licensing holds. No public readiness. The local 641 exception ends at SP-03. Publisher titles, verified offsets and successful iframe playback exercised with controlled inputs only. No replay calibration or field performance inferred from synthetic geometry or headless browsers.",
+  "review": "Local implementation review and independent source calculation by the implementing agent. No external approval. Six management files reviewed without revising frozen planning, assignments, decisions, issues or benchmarks. EchoCore ledger updated last.",
+  "health": {
+    "local": "HEALTHY for tested G7 behavior within the specified grants and local configuration",
+    "release": "BLOCKED",
+    "owner": "Owner",
+    "retest": "Changed scope, access, policy, source, renderer or browser. Retest genuine Safari, native devices, hosted access, provider eligibility and independent release gates on their actual targets."
+  },
+  "rollback": "Retain the G6 allowlist and all sidecars. Restore to an empty directory with compatible readers, registry, schema 020 and policy. Revalidate current rights, expiry, appearance and access isolation before restoring private results.",
+  "next": "STOP. G7 satisfies the local SP-04 dependency. Under separate authorization, check the signed G7 pins and G8A projection prerequisites. No SP-04 changes or release activity.",
+  "recovery": "D:/Temp/Spark-SP03-1631/G7.zip with SHA-256, inventory and byte-compared isolated restore. Private browser and analytical evidence held separately.",
+  "signature": "Ephemeral Ed25519 local integrity attestation over canonical sorted JSON without attestation. No external approval.",
+  "stop": "2026-12-27T18:08:49-08:00",
+  "privateEvidence": {
+    "index": "G7-evidence.json",
+    "sha256": "82b8b1e9659b92e8d099b8e24a8a11ab3cbda4a57f86f010a4ccbb0d4c9b3a33",
+    "files": 439
+  },
+  "attestation": {
+    "public": "20e94ef1ace23e80a8a0a1147402312af206abb856f741b824dbd5c1d096a91a",
+    "signature": "87e0210184dd888894a3da2b346f24e81c61af80410e586a75c10ed79ebf76fb10d0b0c318fdc355dcbaa86190d696779ad10199ee29aef20549278eced3db06"
+  }
+}

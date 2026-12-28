@@ -1,495 +1,380 @@
-import { Inspector } from "../replay/Inspector";
-import { Picker } from "../design-system/Picker";
-import { routeRequest, type Reader } from "../services/transport";
-import type { ReplayRead } from "../replay/model";
-import { playerTip, type Link } from "../replay/identity";
-import { routeHistory } from "../../device-tactics";
-import { tracks, additional, initialFilter } from "./analysis";
-import { useState, useEffect, useMemo } from "react";
-import { formation, routes, type State } from "./analysis";
+import { useMemo } from "react";
 import type { Tick } from "../replay";
-import { ReplayBoard, type Camera } from "../replay/Board";
 import type { Page } from "../replay/model";
+import { AgentIcon } from "../replay/Board";
+import { ink } from "../replay/Marks";
+import { norm } from "../../device-scope";
 import type { SpatialMap } from "../../heat-plane";
-import type { usePlane } from "../spatial/Atlas";
-import { lifeLabel } from "../../device-tactics";
-import { change as boundary, type Point } from "../../spatial";
+import { Inspector } from "../replay/Inspector";
+import { routes, formation } from "./analysis";
+import { surface } from "./plane";
+import type { Input, Mark } from "./render";
+import { Scene, type Common } from "./Scene";
+import { useInterval, relative, label } from "./Interval";
 
+export function hull(points: Mark[]) {
+  const sorted = [
+    ...new Map(points.map((p) => [p.xy.join(), p])).values(),
+  ].sort((a, b) => a.xy[0] - b.xy[0] || a.xy[1] - b.xy[1]);
+  if (points.length === 2) return points;
+  function half(rows: Mark[]) {
+    const out: Mark[] = [];
+    for (const m of rows) {
+      while (out.length >= 2) {
+        const a = out.at(-2)!.xy,
+          b = out.at(-1)!.xy,
+          c = m.xy;
+        if ((b[0] - a[0]) * (c[1] - a[1]) > (b[1] - a[1]) * (c[0] - a[0]))
+          break;
+        out.pop();
+      }
+      out.push(m);
+    }
+    return out.slice(0, -1);
+  }
+  const result = half(sorted).concat(half(sorted.reverse()));
+  return result.length >= 3 ? result : [];
+}
+export function roster(page: Page) {
+  return [
+    ...new Map(
+      page.participants
+        .filter((p) => p.teamId)
+        .map((p) => [
+          p.teamId!,
+          p.team ||
+            "Team " + (page.participants[0].teamId === p.teamId ? 1 : 2),
+        ]),
+    ).entries(),
+  ];
+}
 export function Movement({
   page,
   ticks,
-  range,
   state: s,
   set,
-  map,
   reference,
-  camera,
-  update,
+  map,
   jump,
-  read,
-  reader,
-  path,
-  rounds,
-  visit,
-  player,
-  select,
-}: {
+  activeTeam,
+}: Common & {
+  activeTeam?: string;
+  map?: SpatialMap;
   page: Page;
   ticks: Tick[];
-  range: Point;
-  state: State;
-  set: (patch: Partial<State>) => void;
-  map?: SpatialMap;
-  reference: ReturnType<typeof usePlane>;
-  camera: Camera;
-  update: (v: Camera) => void;
   jump: (i: number) => void;
-  read: ReplayRead;
-  reader?: Reader;
-  path: string;
-  rounds: number[];
-  visit?: (link: Link) => void;
-  player: string;
-  select: (id: string) => void;
 }) {
   const people = page.participants,
-    [lo, hi] = range;
-  const teams = [
-    ...new Map(
-      people.filter((p) => p.teamId).map((p) => [p.teamId!, p.team]),
-    ).entries(),
-  ];
-  const team = s.team || (s.formation ? teams[0]?.[0] : "");
-  const ids = useMemo(
+    teams = roster(page),
+    first = teams.find(([id]) => id === activeTeam)?.[0] ?? teams[0]?.[0],
+    active = s.team ?? first,
+    selected = s.teams ?? (first ? [first] : []);
+  const form = s.formation,
+    mode = form ? "Formation" : "Routes";
+  const ns = useMemo(() => relative(ticks), [ticks]);
+  const track = useMemo(
     () =>
-      people
-        .filter(
-          (p) =>
-            (!team || team === p.teamId) &&
-            (s.formation || !s.pids.length || s.pids.includes(p.id)),
-        )
-        .map((p) => p.id),
-    [people, team, s.pids, s.formation],
+      routes(
+        ticks,
+        people.map((p) => p.id),
+        [0, ticks.length - 1],
+        !form && s.exact,
+      ),
+    [ticks, people, form, s.exact],
   );
-  const request = useMemo(
-    () => ({ ids, exact: s.exact, offset: s.historyPage }),
-    [ids, s.exact, s.historyPage],
-  );
-  const [past, publish] = useState<{
-    request: typeof request;
-    data?: ReturnType<ReturnType<typeof routeHistory>>;
-  }>();
-  const history = s.history && !s.formation && !!visit;
-  const roundKey = rounds.join(",");
-  const [local, cache] = useState<ReturnType<typeof tracks>>();
-  useEffect(() => {
-    if (!history) return;
-    const ac = new AbortController();
-    const load = async () => {
-      if (reader) {
-        const result = await routeRequest(
-          {
-            origin: "device",
-            client: reader,
-            command: "tactics",
-            input: {
-              sid: page.matchId,
-              mapId: page.mapId,
-              filter: {
-                ...initialFilter,
-                layer: request.exact ? "exact" : "living",
-                transitions: request.ids,
-              },
-              offset: request.offset,
-            },
-          },
-          ac.signal,
-        );
-        return result.history;
-      }
-      const rows = local ?? [
-        ...tracks(page, ticks),
-        ...(await additional(page, rounds, path, read, ac.signal)),
-      ];
-      ac.signal.throwIfAborted();
-      if (!local) cache(rows);
-      return routeHistory(rows, request.ids, request.exact)(request.offset);
-    };
-    load()
-      .then((data) => {
-        if (!ac.signal.aborted) publish({ request, data });
-      })
-      .catch(() => {
-        if (!ac.signal.aborted) publish({ request });
-      });
-    return () => ac.abort();
-  }, [request, history, page, reader, path, read, roundKey, ticks]);
-  const pastData = past?.request === request ? past.data : undefined;
-  const r = useMemo(
-    () => routes(ticks, ids, [lo, hi], s.exact),
-    [ticks, ids, lo, hi, s.exact],
-  );
-  const who = (id: string) =>
-    people.find((p) => p.id === id)?.name || "Unknown player";
-  const index =
-    s.event >= lo && s.event <= hi ? s.event : (r.points.at(-1)?.i ?? hi);
-  const t = ticks[index],
-    snapshot = formation(r.points, index);
-  const prev = r.points.filter((p) => p.i < index).at(-1)?.i;
-  const previous =
-    prev == null ||
-    BigInt(t.tickNs) - BigInt(ticks[prev].tickNs) > 3000000000n ||
-    ticks
-      .slice(prev + 1, index + 1)
-      .some((row, i) => boundary(ticks[prev + i], row)?.stop)
-      ? null
-      : formation(r.points, prev);
-  const active = r.sorted.find(([key]) => key === s.route);
-  const landmarks = useMemo(
-    () => new Set(active?.[1].flatMap((v) => [v.a, v.b])),
-    [active],
-  );
-  const dots = useMemo(
+  const plane = useMemo(
     () =>
-      r.points
-        .filter((p) => !s.formation || p.i === index)
-        .map((p) => ({
-          ...p,
-          active: active ? landmarks.has(p) : p.i === index || p.pid === player,
-          label: playerTip(people.find((person) => person.id === p.pid)),
-        })),
-    [r, index, player, active, s.formation, people],
+      surface(
+        map?.name ?? "",
+        reference.info,
+        reference.layer.aligned,
+        track.points.map((p) => p.xy),
+        page.bounds,
+        reference.layer.error,
+      ),
+    [
+      track,
+      page,
+      map?.name,
+      reference.info,
+      reference.layer.aligned,
+      reference.layer.error,
+    ],
   );
-  const inspectPoint = (i: number, id: string) => {
-    set({ event: i });
-    select(id);
-  };
-  const change = (patch: Partial<State>) =>
-    set({
-      event: -1,
-      route: "",
-      transitionPage: 0,
-      historyPage: 0,
-      edge: "",
-      ...patch,
+  const person = (id: string) => people.find((p) => p.id === id)!;
+  const side = (pid: string) => person(pid).teamId;
+  const ids = people
+    .filter((p) => !active || p.teamId === active)
+    .map((p) => p.id);
+  const picks = s.pids.filter((pid) => ids.includes(pid));
+  const frames = useMemo(() => {
+    const out = new Map<number, typeof track.points>();
+    for (const p of track.points) {
+      if (!(ns[p.i] >= 0)) continue;
+      const at = out.get(p.i) ?? [];
+      at.push(p);
+      out.set(p.i, at);
+    }
+    return out;
+  }, [track, ns]);
+  const valid = new Map<number, number>();
+  for (const [i, list] of frames) {
+    if (
+      form
+        ? selected.length &&
+          selected.every(
+            (id) => list.filter((p) => side(p.pid) === id).length >= 2,
+          )
+        : list.some((p) => (picks.length ? picks : ids).includes(p.pid))
+    ) {
+      if (!valid.has(ns[i])) valid.set(ns[i], i);
+    }
+  }
+  const { range, rail } = useInterval(
+    mode,
+    [...valid.keys()],
+    s,
+    set,
+    !ns.length
+      ? "Round start unavailable."
+      : form
+        ? selected.length
+          ? "No common instant with two supported players per team."
+          : "Choose a team."
+        : "No supported observations.",
+  );
+  const [lo, hi, time] = range ?? [0, -1, -1],
+    index = valid.get(time) ?? -1;
+  const frame = frames.get(index) ?? [];
+  const data = useMemo(() => {
+    const visible = (p: (typeof track.points)[number]) =>
+      picks.includes(p.pid) && ns[p.i] >= lo && ns[p.i] <= hi;
+    function mark(p: (typeof track.points)[number]) {
+      const alternate = side(p.pid) === teams[1]?.[0];
+      return {
+        ...p,
+        id: JSON.stringify([p.pid, p.i]),
+        tick: ticks[p.i].tickNs,
+        alternate,
+        ink: form
+          ? alternate
+            ? "#f585ab"
+            : "#36c2ff"
+          : ink(people.indexOf(person(p.pid))),
+      };
+    }
+    const groups = selected.map((id) => {
+      const result = formation(
+        frame.filter((p) => side(p.pid) === id),
+        index,
+      );
+      const members = people.filter((p) => p.teamId === id);
+      const shape = hull(result.group.map(mark));
+      return { id, shape, ...result, members };
     });
-  const where = r.points.filter((p) => !player || p.pid === player);
+    const marks = (
+      form ? groups.flatMap((g) => g.group) : track.points.filter(visible)
+    ).map(mark);
+    const input: Input = form
+      ? {
+          mode: "Formation",
+          positions: marks,
+          tick: ticks[index]?.tickNs ?? "",
+          outlines: groups.map((g) => g.shape),
+        }
+      : {
+          mode: "Routes",
+          endpoints: marks,
+          links: track.links
+            .filter(([a, b]) => visible(a) && visible(b))
+            .map(([a, b]) => [mark(a), mark(b)]),
+        };
+    return { input, groups, marks };
+  }, [
+    track,
+    form,
+    picks.join(),
+    selected.join(),
+    lo,
+    hi,
+    index,
+    ns,
+    people,
+    plane,
+  ]);
   return (
     <div className="ec-columns ec-movement">
-      <div className="ec-plane">
-        <ReplayBoard
-          {...{ map, reference, camera, update, select, inspectPoint }}
-          selected={player}
-          participants={people}
-          row={{
-            ...t,
-            lanes: Object.fromEntries(
-              snapshot.group.map((p) => [p.pid, t.samples?.[p.pid] ?? {}]),
-            ),
+      <div>
+        <Scene
+          {...{ reference, state: s, set, plane }}
+          panel={mode}
+          input={data.input}
+          title={form ? "Formation" : "Historical Routes"}
+          describe={(id) => {
+            const m = data.marks.find((p) => p.id === id)!;
+            return (
+              <>
+                <strong>
+                  {person(m.pid).name} · {label(ns[m.i])}
+                </strong>{" "}
+                {m.state === 2 ? "Exact life" : "Reconstructed life"}{" "}
+                <button onClick={() => jump(m.i)}>View Replay</button>
+              </>
+            );
           }}
-          frame={page.frame ?? undefined}
-          bounds={page.bounds}
-          history={[]}
-          trailPoints={dots}
-        />
-        <small>
-          Round {page.roundId} · #{index + 1} · {t.time} · {r.cuts} support
-          breaks. Dots show observations only.{" "}
-          <a href="#analysis/limits">Limitations</a>
-        </small>
+        >
+          {!form && !picks.length ? (
+            <p>Choose players to show their routes.</p>
+          ) : (
+            !data.marks.length && <p>No eligible positions in this interval.</p>
+          )}
+        </Scene>
+        {rail}
+        <details>
+          <summary>Limitations</summary>Lines join consecutive observations
+          only. Gaps, missing positions and life changes interrupt links. The
+          path between samples and wider coverage are unknown. Outlines describe
+          one simultaneous sample.{" "}
+          <a href="#analysis/limits">All limitations</a>
+        </details>
       </div>
       <Inspector
-        label="Movement evidence"
+        label="Spatial analysis"
         tools={
-          <>
-            <div className="ec-line">
-              {["Historical Routes", "Formation"].map((label, i) => (
-                <button
-                  aria-pressed={s.formation === !!i}
-                  key={label}
-                  onClick={() => change({ formation: !!i })}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <Picker
-              aria-label="Movement team"
-              value={team}
-              choose={(picked, position) => change({ team: picked, pids: [] })}
-            >
-              {!s.formation && <option value="">Both teams</option>}
-              {teams.map(([id, n]) => (
-                <option key={id} value={id}>
-                  {n}
-                </option>
-              ))}
-            </Picker>
-            <label>
-              <input
-                type="checkbox"
-                checked={s.exact}
-                onChange={() => change({ exact: !s.exact })}
-              />{" "}
-              Exact life only
-            </label>
-            {!s.formation && (
-              <details>
-                <summary>
-                  {s.pids.length
-                    ? s.pids.length + " selected"
-                    : "Compare players"}
-                </summary>
-                {people
-                  .filter((p) => !team || p.teamId === team)
-                  .map((p) => (
-                    <label key={p.id}>
-                      <input
-                        type="checkbox"
-                        checked={s.pids.includes(p.id)}
-                        onChange={() =>
-                          change({
-                            pids: s.pids.includes(p.id)
-                              ? s.pids.filter((id) => id !== p.id)
-                              : [...s.pids, p.id],
-                          })
-                        }
-                      />
-                      {p.name} · {p.agent}
-                    </label>
-                  ))}
-              </details>
-            )}
-          </>
+          <div className="ec-line">
+            {["Historical Routes", "Formation"].map((text, i) => (
+              <button
+                key={text}
+                aria-pressed={form === !!i}
+                onClick={() => set({ formation: !!i, inspect: undefined })}
+              >
+                {text}
+              </button>
+            ))}
+          </div>
         }
       >
-        {!s.exact && <small>Open dots use reconstructed life.</small>}
-        {s.formation ? (
+        {form ? (
           <>
-            <h3>Recorded spacing</h3>
-            <p>
-              {snapshot.group.length} players at event #{index + 1}.{" "}
-              {snapshot.mean == null
-                ? "No synchronized pair."
-                : "Mean pair separation " +
-                  snapshot.mean.toFixed(1) +
-                  " XY units."}
-            </p>
-            {previous && prev != null && (
-              <button onClick={() => set({ event: prev })}>
-                Previous group · #{prev + 1} · {previous.group.length} players{" "}
-                {previous.mean != null &&
-                  " · " + previous.mean.toFixed(1) + " XY"}
-              </button>
-            )}
-            {snapshot.pairs.map(({ a, b, gap }) => {
-              const old = previous?.pairs.find(
-                (p) => p.a.pid === a.pid && p.b.pid === b.pid,
-              );
+            {!selected.length && <p>Choose a team.</p>}
+            {teams.map(([id, name], i) => {
+              const g = data.groups.find((x) => x.id === id);
               return (
-                <div className="ec-line" key={a.pid + "|" + b.pid}>
-                  <span>
-                    {who(a.pid)} / {who(b.pid)}
-                  </span>
-                  <strong>
-                    {gap.toFixed(1)}
-                    {old && " (Δ " + (gap - old.gap).toFixed(1) + ")"}
-                  </strong>
-                </div>
-              );
-            })}
-            <button onClick={() => jump(index)}>Replay this observation</button>
-          </>
-        ) : (
-          <>
-            {visit && (
-              <details
-                open={history}
-                onToggle={(e) => {
-                  if (e.currentTarget.open !== history)
-                    set({ history: e.currentTarget.open });
-                }}
-              >
-                <summary>Compare across rounds</summary>
-                {history && (
-                  <>
-                    <p>
-                      Entire live rounds on this map · same players and life
-                      filter. Counts describe recorded changes only.
-                    </p>
-                    {pastData ? (
-                      <>
-                        {pastData.count} transitions · {pastData.distinct}{" "}
-                        distinct pairs
-                        {pastData.items.map((edge) => (
-                          <div key={edge.key}>
-                            <button
-                              aria-pressed={edge.key === s.edge}
-                              onClick={() =>
-                                set({
-                                  edge: s.edge === edge.key ? "" : edge.key,
-                                  route: r.sorted.some(([k]) => k === edge.key)
-                                    ? edge.key
-                                    : "",
-                                })
-                              }
-                            >
-                              {edge.key} · {edge.count}/{pastData.count} ·{" "}
-                              {edge.rounds} rounds
-                            </button>
-                            {edge.key === s.edge &&
-                              edge.examples.map((v) => (
-                                <div key={v.round} className="ec-moment">
-                                  <strong>
-                                    Round {v.round} · {who(v.pid)} · {v.side} ·{" "}
-                                    {v.ms} ms apart
-                                  </strong>
-                                  <button
-                                    onClick={() =>
-                                      visit({
-                                        sid: v.sid,
-                                        mapId: v.mapId,
-                                        round: v.round,
-                                        index: v.start,
-                                      })
-                                    }
-                                  >
-                                    From #{v.start + 1}
-                                  </button>
-                                  <button
-                                    onClick={() =>
-                                      visit({
-                                        sid: v.sid,
-                                        mapId: v.mapId,
-                                        round: v.round,
-                                        index: v.index,
-                                        eventId: v.eventId,
-                                      })
-                                    }
-                                  >
-                                    To #{v.index + 1} · {v.time}
-                                  </button>
-                                </div>
-                              ))}
-                          </div>
-                        ))}
-                        {!!s.historyPage && (
-                          <button
-                            onClick={() =>
-                              set({ historyPage: s.historyPage - 12 })
-                            }
-                          >
-                            Previous pairs
-                          </button>
-                        )}
-                        {s.historyPage + 12 < pastData.distinct && (
-                          <button
-                            onClick={() =>
-                              set({ historyPage: s.historyPage + 12 })
-                            }
-                          >
-                            More pairs
-                          </button>
-                        )}
-                      </>
-                    ) : past?.request === request ? (
-                      "Round comparison unavailable."
-                    ) : (
-                      "Checking selected rounds…"
-                    )}
-                  </>
-                )}
-              </details>
-            )}
-            <h3>Observed transitions</h3>
-            <small>
-              Changes between 200-unit cells · {r.total} recorded in round{" "}
-              {page.roundId}. Endpoint order only.
-            </small>
-            {!r.total && (
-              <p>
-                No supported cell changes in this interval. Inspect individual
-                observations below.
-              </p>
-            )}
-            {r.sorted
-              .slice(s.transitionPage, s.transitionPage + 12)
-              .map(([key, list]) => (
-                <div key={key}>
+                <div className="sp-team" key={id}>
                   <button
-                    aria-pressed={key === s.route}
+                    aria-pressed={!!g}
                     onClick={() =>
                       set({
-                        route: s.route === key ? "" : key,
-                        event: list[0].b.i,
+                        teams: g
+                          ? selected.filter((v) => v !== id)
+                          : [...selected, id],
                       })
                     }
                   >
-                    {key} · {list.length}/{r.total}
+                    {i ? "■" : "●"} {name}
                   </button>
-                  {active?.[0] === key &&
-                    list.map(({ a, b, ms }) => (
-                      <div key={b.pid + b.i} className="ec-moment">
-                        <strong>
-                          {who(b.pid)} · {ms} ms apart
-                        </strong>
-                        <button onClick={() => jump(a.i)}>
-                          From #{a.i + 1} · {ticks[a.i].time}
-                        </button>
-                        <button onClick={() => jump(b.i)}>
-                          To #{b.i + 1} · {ticks[b.i].time}
-                        </button>
-                      </div>
+                  {g &&
+                    (g.mean === null ? (
+                      <p>No simultaneous pair available.</p>
+                    ) : (
+                      <p>
+                        {g.group.length} of {g.members.length} observed together
+                        at {label(time)} ·{" "}
+                        {g.group.length === 2
+                          ? "pair"
+                          : g.shape.length
+                            ? "outer boundary of " + g.shape.length + " players"
+                            : "aligned or overlapping positions"}
+                        . Mean spacing {+g.mean.toFixed(2)} source units.
+                        Nearest pair {person(g.pairs[0].a.pid).name} and{" "}
+                        {person(g.pairs[0].b.pid).name},{" "}
+                        {+g.pairs[0].gap.toFixed(2)} units apart.{" "}
+                        {g.members.length > g.group.length &&
+                          "Missing " +
+                            g.members
+                              .filter(
+                                (p) => !g.group.some((m) => m.pid === p.id),
+                              )
+                              .map((p) => p.name)
+                              .join(", ") +
+                            ". "}
+                        Relative concentration and wider coverage unknown.
+                      </p>
                     ))}
                 </div>
-              ))}
-            {s.transitionPage > 0 && (
-              <button
-                onClick={() => set({ transitionPage: s.transitionPage - 12 })}
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <div className="sp-row">
+              <select
+                aria-label="Movement team"
+                value={active}
+                onChange={(e) => set({ team: e.target.value })}
               >
-                Previous transitions
-              </button>
-            )}
-            {s.transitionPage + 12 < r.sorted.length && (
-              <button
-                onClick={() => set({ transitionPage: s.transitionPage + 12 })}
-              >
-                More transitions
-              </button>
-            )}
+                {teams.map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+                <option value="">Both teams</option>
+              </select>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={s.exact}
+                  onChange={() => set({ exact: !s.exact })}
+                />{" "}
+                Exact life only
+              </label>
+            </div>
+            {people.map((p, i) => {
+              if (!ids.includes(p.id)) return null;
+              const checked = s.pids.includes(p.id),
+                enabled = track.points.some(
+                  (m) => m.pid === p.id && ns[m.i] >= 0,
+                );
+              return (
+                <button
+                  className="sp-person"
+                  key={p.id}
+                  aria-pressed={checked}
+                  disabled={!enabled}
+                  onClick={() =>
+                    set({
+                      pids: checked
+                        ? s.pids.filter((v) => v !== p.id)
+                        : [...s.pids, p.id],
+                    })
+                  }
+                >
+                  <span style={{ color: ink(i) }}>
+                    {side(p.id) === teams[1]?.[0] ? "■" : "●"}
+                  </span>
+                  <svg
+                    aria-hidden
+                    width="36"
+                    height="36"
+                    viewBox="-18 -18 36 36"
+                  >
+                    <AgentIcon
+                      name={p.agent || "?"}
+                      url={reference.data?.portraits?.[norm(p.agent)]}
+                    />
+                  </svg>
+                  <span>
+                    {p.name}
+                    <small>
+                      {p.agent || "Unknown agent"} · {p.team}
+                      {!enabled && " · No supported position"}
+                    </small>
+                  </span>
+                </button>
+              );
+            })}
           </>
         )}
-        <details open={!!player}>
-          <summary>
-            {player ? who(player) : "Position evidence"} · {where.length}
-          </summary>
-          {player && <button onClick={() => select("")}>Show everyone</button>}
-          {where
-            .filter((p) => p.i === index)
-            .map((p) => (
-              <button key={p.pid} onClick={() => jump(index)}>
-                {who(p.pid)} · XY {p.xy.join(", ")} · {lifeLabel(p.state)} · #
-                {index + 1}
-              </button>
-            ))}
-          <Picker
-            aria-label="Recorded position"
-            value=""
-            choose={(picked, position) => {
-              if (!picked) return;
-              const p = where[+picked];
-              if (p) inspectPoint(p.i, p.pid);
-            }}
-          >
-            <option value="">Choose an observation</option>
-            {where.map((p, i) => (
-              <option key={i} value={i}>
-                {who(p.pid)} · #{p.i + 1} · {ticks[p.i].time} ·{" "}
-                {p.xy.join(", ")}
-              </option>
-            ))}
-          </Picker>
-        </details>
       </Inspector>
     </div>
   );

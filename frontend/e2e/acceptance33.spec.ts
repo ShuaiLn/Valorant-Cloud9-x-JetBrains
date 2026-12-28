@@ -103,30 +103,31 @@ test("five-series evidence, repeated inspection and coherent map return", async 
   const storage = await page.evaluate(
     async () => (await navigator.storage.estimate()).usage,
   );
-  const play = replay.getByRole("button", { name: "Play", exact: true });
-  const pause = replay.getByRole("button", { name: "Pause", exact: true });
-  await replay.getByRole("button", { name: /Playback speed/ }).click();
-  await page.getByRole("option", { name: /^8×/ }).click();
-  await play.click();
-  await expect(pause).toBeVisible({ timeout: 3000 });
+  await expect(
+    replay.getByRole("button", { name: /^(Play|Pause|Playback speed)$/ }),
+  ).toHaveCount(0);
   const timing = await replay.evaluate(async (el) => {
     const gaps: number[] = [];
     const ticks = new Set<string | null>();
     let last = await new Promise<number>(requestAnimationFrame);
     for (let i = 0; i < 120; i++) {
       const now = await new Promise<number>(requestAnimationFrame);
-      // Deliberately continue through recorded breaks using the visible control.
-      el.querySelector<HTMLButtonElement>(
-        'button[aria-label="Play"]:enabled',
-      )?.click();
+      if (i % 20 === 0)
+        el.querySelector<HTMLButtonElement>(
+          '[aria-label^="Chronological events"]',
+        )!.click();
+      if (i % 20 === 2)
+        el.querySelectorAll<HTMLElement>('[role="option"]')[
+          1 + ((((i / 20) | 0) + 1) % 2)
+        ].click();
       gaps.push(now - last);
       ticks.add(el.getAttribute("data-index"));
       last = now;
       const index = el.getAttribute("data-index");
       if (
         el.querySelector(".ec-plane")?.getAttribute("data-index") !== index ||
-        el.querySelector<HTMLInputElement>('[aria-label="Seek event"]')
-          ?.value !== index ||
+        el.querySelector(".ec-timeline")?.getAttribute("data-index") !==
+          index ||
         el.querySelector(".ec-inspector")?.getAttribute("data-index") !== index
       )
         throw Error("Mixed frame");
@@ -138,7 +139,7 @@ test("five-series evidence, repeated inspection and coherent map return", async 
       ticks.size,
     ];
   });
-  if (await pause.count()) await pause.press("Enter");
+
   console.log(
     "EC12 median FPS, p95 frame ms, ticks, origin bytes",
     ...timing,
@@ -151,7 +152,7 @@ test("five-series evidence, repeated inspection and coherent map return", async 
     await groups.nth(i).locator("button").first().click();
     await expect(picker).toBeEnabled();
     await expect(
-      page.getByRole("slider", { name: "Seek event" }),
+      page.getByRole("button", { name: /^Chronological events/ }),
     ).toBeVisible();
     switches.push(Date.now() - then);
     expect(await stats.paired()).toBeTruthy();
@@ -196,9 +197,33 @@ test("five-series evidence, repeated inspection and coherent map return", async 
             body: new ArrayBuffer(1),
             iv: new Uint8Array(12),
           });
-        const count = store.count();
+        const keys = store.getAllKeys();
         return await new Promise<number>((resolve, reject) => {
-          tx.oncomplete = () => resolve(count.result);
+          tx.oncomplete = () => {
+            if (replace) return resolve(keys.result.length);
+            const inventory = keys.result.map(String);
+            const required = [
+              "tree",
+              "LICENSE.md",
+              "meta/games.csv",
+              "meta/rosters.csv",
+              "val/series.csv",
+            ];
+            // All five original directory records must survive. The transfer
+            // ledger and one independently pinned compressed input are separate.
+            const raw = inventory.filter((k) => /^raw\/[0-9a-f]{40}$/.test(k));
+            if (
+              !inventory.includes("directory/transfer-v1") ||
+              raw.length !== 1 ||
+              required.some((name) => !inventory.includes("directory/" + name))
+            )
+              return resolve(-1);
+            resolve(
+              inventory.filter(
+                (k) => k !== "directory/transfer-v1" && k !== raw[0],
+              ).length,
+            );
+          };
           tx.onabort = () => reject(Error("Store transaction failed"));
         });
       } finally {

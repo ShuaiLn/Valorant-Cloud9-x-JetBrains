@@ -1,6 +1,8 @@
+import { atTime } from "../spatial/Interval";
 import { describe } from "./Rail";
 import { Inspector } from "./Inspector";
 import { useState } from "react";
+import { ink } from "./Marks";
 import { lifeLabel, teamSpread } from "../../device-tactics";
 import {
   Face,
@@ -101,7 +103,6 @@ export function Lanes({
   index,
   read,
   path,
-  playing,
   evidence,
   jump,
 }: {
@@ -114,7 +115,6 @@ export function Lanes({
   index: number;
   read: ReplayRead;
   path: string;
-  playing: boolean;
   evidence: Evidence;
   jump: (index: number) => void;
 }) {
@@ -148,13 +148,14 @@ export function Lanes({
             <details className="ec-stem" key={i + ":" + title}>
               <summary>{title}</summary>
               <button onClick={() => jump(i)}>
-                Show observation · {ticks[i].time}
+                Show observation · {atTime(ticks, i)}
               </button>
               {i !== evidence.sample?.index && (
                 <button
                   onClick={() => evidence.sample && jump(evidence.sample.index)}
                 >
-                  Death · {evidence.sample?.at.event.time}
+                  Death ·{" "}
+                  {evidence.sample && atTime(ticks, evidence.sample.index)}
                 </button>
               )}
             </details>
@@ -169,7 +170,9 @@ export function Lanes({
             {value(lane.loadoutValue)} · Operator {value(lane.possession)}
           </p>
           <p>
-            XY {value(lane.position)} · Orientation {value(lane.orientation)}
+            Position{" "}
+            {lane.position?.[2] === "Exact" ? "reported" : "unavailable"} ·
+            Orientation {value(lane.orientation)}
           </p>
           {recent.map((t) => (
             <button key={t.index} onClick={() => jump(t.index)}>
@@ -178,9 +181,7 @@ export function Lanes({
           ))}
           <details open={detail} onToggle={(e) => expand(e.currentTarget.open)}>
             <summary>Equipment, abilities and field clocks</summary>
-            {detail && !playing && (
-              <Detail key={path} path={path} read={read} />
-            )}
+            {detail && <Detail key={path} path={path} read={read} />}
           </details>
         </div>
       )}
@@ -234,6 +235,11 @@ export function Lanes({
                           onClick={() => select(player === p.id ? "" : p.id)}
                           aria-describedby={tooltip ? "moment-tip" : undefined}
                         >
+                          <i
+                            aria-hidden
+                            className="roster-ink"
+                            style={{ background: ink(people.indexOf(p)) }}
+                          />
                           <Face person={p} icons={icons} />
                           <span>
                             {p.name}
@@ -267,7 +273,7 @@ export function Lanes({
       <details>
         <summary>Event details · {label(row)}</summary>
         <p>
-          {row.time} · {row.order} order
+          {atTime(ticks, index)} · {row.order} order
         </p>
         {row.clockSeconds != null && <p>Round clock · {row.clockSeconds} s</p>}
         {row.elapsedMs != null && <p>Since freeze end · {row.elapsedMs} ms</p>}
@@ -286,7 +292,11 @@ export function Lanes({
         })}
         {row.lastSpikeEvent && (
           <p>
-            {row.lastSpikeEvent.action} · {row.lastSpikeEvent.time}{" "}
+            {row.lastSpikeEvent.action} ·{" "}
+            {atTime(
+              ticks,
+              ticks.findIndex((t) => t.eventId === row.lastSpikeEvent?.eventId),
+            )}{" "}
             {people.find((p) => p.id === row.lastSpikeEvent?.actor)?.name}
           </p>
         )}

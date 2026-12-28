@@ -106,7 +106,9 @@ test("one start reaches the initial authorized device window", async ({
     session
       .send("Runtime.getHeapUsage")
       .then((v) => Math.round(v.usedSize / 1048576));
-  await expect(page.getByRole("slider", { name: "Seek event" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Chronological events/ }),
+  ).toBeVisible();
   expect(await stats.paired()).toBeTruthy();
   // EC-05 prepares each selected membership once before the final ranking.
   expect(stats.events).toBe(3);
@@ -149,7 +151,9 @@ test("one start reaches the initial authorized device window", async ({
   const warm = performance.now();
   await options.nth(1).click();
   await expect(picker).toBeEnabled();
-  await expect(page.getByRole("slider", { name: "Seek event" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Chronological events/ }),
+  ).toBeVisible();
   console.log(
     "EC06 click to ready / action with browser waits ms",
     await page.evaluate(() =>
@@ -167,7 +171,9 @@ test("one start reaches the initial authorized device window", async ({
   await picker.click();
   await expect(options.last()).toHaveAttribute("aria-current", "true");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("slider", { name: "Seek event" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Chronological events/ }),
+  ).toBeVisible();
   console.log("EC06 switch ms", Math.round(performance.now() - started));
   console.log(
     "EC06 page JS heap MiB after start and series switch",
@@ -292,6 +298,7 @@ test("glass, gestures, role and signed selection", async ({
   await expect(policy).toBeFocused();
   await expect(page.locator("dialog[open]")).toHaveCount(1);
   await page.keyboard.press("Escape");
+  await page.locator(".ec-history-row > button").first().click();
   const focus = page.locator("#focus");
   await focus.click();
   await page.keyboard.press("End");
@@ -432,6 +439,16 @@ test("two team histories, independent dates, direct search and return", async ({
   await access.press("Enter");
   await chooseReference(page, "opponent", "Team Vitality");
   await chooseReference(page, "own", "LOUD");
+  await page.locator(".ec-history-row > button").first().click();
+  await page
+    .locator(".ec-choices")
+    .getByRole("button", { name: "Team Vitality", exact: true })
+    .click();
+  await page.locator(".ec-history-row > button").first().click();
+  await page
+    .locator(".ec-choices")
+    .getByRole("button", { name: "LOUD", exact: true })
+    .click();
   const matches = page.locator("#maps");
   await matches.click();
   const dialog = page.locator("dialog[open]");
@@ -498,7 +515,7 @@ test("historical playback, one rail and synchronized spatial inspector", async (
     expect(replay).toHaveAttribute("data-index", String(n));
   const button = (name: string) =>
     replay.getByRole("button", { name, exact: true });
-  const axis = replay.getByRole("slider", { name: "Seek event" });
+  const axis = replay.getByRole("button", { name: /^Chronological events/ });
   const cdp = await context.newCDPSession(page);
   await cdp.send("Performance.enable");
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 2 });
@@ -548,19 +565,25 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   expect(scroll.out.every((x) => x[1] === 0)).toBeTruthy();
   expect(scroll.out.slice(2, 7).every((x) => x[0] === 1)).toBeTruthy();
   await replay.locator(".ec-timeline").scrollIntoViewIfNeeded();
-  await button("Next event").click();
-  await at(1);
-  await button("Previous event").click();
-  await at(0);
-  await button("Last event").click();
-  await at(Number(await axis.getAttribute("max")));
-  await button("First event").click();
-  await at(0);
-  for (const speed of ["0.25", "0.5", "1", "2", "4", "8"]) {
-    await replay.getByRole("button", { name: /Playback speed/ }).click();
-    await page
-      .getByRole("option", { name: new RegExp("^" + speed + "×") })
-      .click();
+  await expect(replay.getByRole("slider")).toHaveCount(0);
+  for (const name of [
+    "Play",
+    "Pause",
+    "First event",
+    "Last event",
+    "Next event",
+    "Previous event",
+    "Playback speed",
+  ])
+    await expect(button(name)).toHaveCount(0);
+  for (const n of [1, 0, -1, 0]) {
+    await axis.click();
+    const options = page
+      .getByRole("listbox", { name: "Chronological events" })
+      .getByRole("option");
+    const index = n < 0 ? (await options.count()) - 2 : n;
+    await options.nth(index + 1).click();
+    await at(index);
   }
   const seeks = await replay.evaluate(async (el) => {
     const times: number[] = [];
@@ -568,8 +591,10 @@ test("historical playback, one rail and synchronized spatial inspector", async (
       const start = performance.now();
       const next = i % 2 === 0;
       el.querySelector<HTMLButtonElement>(
-        next ? '[aria-label="Next event"]' : '[aria-label="Previous event"]',
+        '[aria-label^="Chronological events"]',
       )!.click();
+      await new Promise(requestAnimationFrame);
+      el.querySelectorAll<HTMLElement>('[role="option"]')[next ? 2 : 1].click();
       await new Promise<void>((r) =>
         requestAnimationFrame(() => requestAnimationFrame(() => r())),
       );
@@ -579,8 +604,7 @@ test("historical playback, one rail and synchronized spatial inspector", async (
         el.querySelector(".ec-plane")?.getAttribute("data-index") !== tick ||
         el.querySelector(".ec-inspector")?.getAttribute("data-index") !==
           tick ||
-        el.querySelector<HTMLInputElement>('[aria-label="Seek event"]')
-          ?.value !== tick
+        el.querySelector(".ec-timeline")?.getAttribute("data-index") !== tick
       )
         return null;
       times.push(performance.now() - start);
@@ -615,9 +639,9 @@ test("historical playback, one rail and synchronized spatial inspector", async (
       ticks: new Set(states).size,
     };
   });
-  await button("Play").click();
+
   const measured = await frames;
-  if (await button("Pause").count()) await button("Pause").click();
+  expect(measured?.ticks).toBe(1);
   expect(measured).not.toBeNull();
   const end = await metric();
   console.log(
@@ -626,8 +650,7 @@ test("historical playback, one rail and synchronized spatial inspector", async (
     Math.round((end.TaskDuration - cpu.TaskDuration) * 1000),
     Math.round(end.JSHeapUsedSize / 1048576),
   );
-  if (await button("First event").isEnabled())
-    await button("First event").click();
+  expect(seeks!).toBeLessThanOrEqual(200);
   await at(0);
   // Post-C8 replaced the modal with direct controls.
   await expect(button("Map display")).toHaveCount(0);
@@ -653,17 +676,20 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   await expect(
     panel.getByRole("button", { name: /Heatmap metric/ }),
   ).toBeVisible();
-  const cell = panel.locator("tbody button").first();
+  const cell = replay.locator(".sp-plot > canvas");
   await expect(cell).toBeVisible({ timeout: 15000 });
   console.log(
-    "EC07 heatmap through first evidence ms",
+    "SP05 heatmap through first evidence ms",
     Math.round(performance.now() - heatStarted),
   );
-  await cell.click();
-  await expect(panel.getByRole("heading", { name: /^Cell / })).toBeVisible();
+  await cell.press("ArrowRight");
+  await expect(
+    replay.locator(".sp-value").getByText("View Replay"),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(cell).toBeFocused();
-  await button("Smoothed").click();
+  await expect(panel.locator("tbody")).toHaveCount(0);
+  await expect(panel.getByLabel(/Smoothing/)).toBeDisabled();
   await expect(replay.locator('[data-field="raw"]')).toBeVisible();
   await button("Compare teams").click();
   await expect(replay.locator('[data-field="raw"]')).toHaveCount(2);
@@ -777,6 +803,7 @@ test("direct analysis preserves both participants through briefing and return", 
   const dialog = page.locator("dialog[open]");
   await dialog.getByRole("switch").click();
   await expect(dialog.locator(".ec-history-row").first()).toBeVisible();
+  await dialog.locator(".ec-history-row > button").first().click();
   await dialog.getByText("Done", { exact: true }).click();
   await page.getByRole("button", { name: "Start Analysis" }).click();
   const picker = page.locator(".ec-match-open");

@@ -30,6 +30,17 @@ export const initialCamera = {
 };
 export type Camera = typeof initialCamera;
 
+export function replayTarget(m: Link & { time?: string; tick?: string }) {
+  const { sid, mapId, round, index, eventId } = m;
+  return (m.time || m.tick) && index != null && eventId
+    ? { sid, mapId, round, index, eventId }
+    : { sid, mapId, round };
+}
+export function replayLabel(m?: Link & { time?: string; tick?: string }) {
+  return m && replayTarget(m).eventId
+    ? "View Replay"
+    : "View Replay · round only (event time unavailable)";
+}
 export type Link = {
   sid: string;
   mapId: string;

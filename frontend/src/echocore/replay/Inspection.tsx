@@ -1,3 +1,4 @@
+import { atTime } from "../spatial/Interval";
 import { separation } from "../../device-tactics";
 import { useEffect, useState } from "react";
 import { Patterns, type Case, type Link } from "../replay/Deaths";
@@ -183,7 +184,8 @@ export function Facts({
   return (
     <section aria-label="Kill comparison">
       <small>
-        {s.at.event.time} · {s.at.event.type.replaceAll("-", " ")}
+        {atTime(evidence.ticks, s.index)} ·{" "}
+        {s.at.event.type.replaceAll("-", " ")}
       </small>
       {[
         [d.actor, "Killer"],
@@ -227,9 +229,7 @@ export function Facts({
               </strong>
               {tick ? (
                 <>
-                  <small>
-                    {tick.offsetMs} ms · #{tick.index + 1}
-                  </small>
+                  <small>{tick.offsetMs} ms</small>
                   {[d.actor, d.target].map((id, i) => {
                     const l = tick.event.lanes[id] ?? {};
                     return (
@@ -335,8 +335,8 @@ export function Trade({
         <>
           <div role="region" aria-label="Kill evidence">
             <p>
-              {name(d.actor)} → {name(d.target)} · {s.at.event.time} ·{" "}
-              <strong>{d.trade}</strong>{" "}
+              {name(d.actor)} → {name(d.target)} ·{" "}
+              {atTime(evidence.ticks, s.index)} · <strong>{d.trade}</strong>{" "}
               {!d.followUp && " · Incomplete or ambiguous window."}
             </p>
           </div>
@@ -386,7 +386,7 @@ export function Trade({
             ))}
             {d.movement.map((a) => (
               <button key={a.index} onClick={() => jump(a.index)}>
-                XY {a.xy.join(", ")} · {a.offsetMs} ms
+                Recorded position · {a.offsetMs} ms
               </button>
             ))}
           </details>

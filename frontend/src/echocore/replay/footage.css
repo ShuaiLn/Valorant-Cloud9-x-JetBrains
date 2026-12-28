@@ -1,0 +1,50 @@
+.ec dialog:has(.ec-footage) {
+  width: min(96vw, 1300px);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 32px);
+}
+.ec .ec-footage {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.ec .ec-footage :is(nav, form, .ec-video-source) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ec .ec-footage :is(label, input, button, .ec-picker-field) {
+  max-width: 100%;
+  min-width: 0;
+}
+.ec .ec-footage > button {
+  justify-self: start;
+}
+.ec .ec-footage .ec-player {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  text-align: center;
+}
+.ec .ec-footage .frame {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--ec-rule);
+}
+.ec .ec-footage .frame iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.ec .ec-footage .ec-player p {
+  font-size: var(--ec-label);
+  margin-block: 6px;
+}
+.ec .ec-footage nav button[aria-pressed="true"] {
+  outline: 2px solid var(--ec-selected);
+  outline-offset: -2px;
+}

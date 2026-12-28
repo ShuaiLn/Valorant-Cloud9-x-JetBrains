@@ -1,0 +1,675 @@
+{
+  "start": "2026-12-27T14:20:57-08:00",
+  "branch": "celeste-eureka",
+  "base": "6baee49 + HANDOFF-SP-01-G5-001",
+  "authority": "Owner local SP-02 only. No publication or SP-03.",
+  "G1": "BLOCKED. 641 exception extended through local SP-02 only. Scheduling and genuine backup verification required before release.",
+  "G4": "PASS local",
+  "G5": "PASS local",
+  "G6": "PASS local",
+  "inputs": {
+    "G5.zip": "0be65adfe4c2ca64155de3222220c90a8efeffc9227d439cf3890706e47c29cc",
+    "SP-01.json": "537799aeaba81bb1f633f9ac4dba1fe385f20beaba90f66a5463a46eaf39f59e",
+    "2.0 echocore spark.docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "EchoCore 2.0 Spark.md": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+    "build2": "25272F8F396D9ABFA73BF555B2CD61E5DD37ADA73D9E7BF91C02D1EC425C547E",
+    "build4": "1EAD21627D2677EFC7EBD0D9B3D66FC0E22B0EE842D5DDF60130F0CB40A62C97",
+    "build6": "58196275825b4354c7806f253918e6abd917458aacb124742d4703b1c8b699df",
+    "final": "eee41b31c48061506a31f1cead11a0d7336bc29709ed110f02e689c5989f5892",
+    "transition": "845469dcf465c15c5e81e5d0cbdbeb48d9f2767959d1d14650a862fe5d212b2f",
+    "pinReader": "46e34ec499ae19560d1bf8806513c008995d206d54da724bc02961c8f11db31b",
+    "grid": "af2355877299e99b27e247951415e6fb5a40fc82"
+  },
+  "api": "v1",
+  "schema": "020",
+  "policy": "SP-00-003 unchanged",
+  "requirements": {
+    "REQ-VISION-48-676": {
+      "intent": "Expanded navigation",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-677": {
+      "intent": "Green-boxed affordance",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-678": {
+      "intent": "Calendar",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-679": {
+      "intent": "History",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-680": {
+      "intent": "Active choice",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-681": {
+      "intent": "Recent 3 default",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-682": {
+      "intent": "Selected Historical Series",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-683": {
+      "intent": "Analysis Focus",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-684": {
+      "intent": "Unselected and disabled",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-685": {
+      "intent": "Team layout",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-686": {
+      "intent": "Keyboard focus",
+      "test": "AT-MENU",
+      "status": "PASS",
+      "evidence": "AT-MENU in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-687": {
+      "intent": "History tools",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-688": {
+      "intent": "Toggle rules",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-689": {
+      "intent": "One shell",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-690": {
+      "intent": "Six tabs",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-691": {
+      "intent": "Sources",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-692": {
+      "intent": "Partial support",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-693": {
+      "intent": "Spike Intelligence",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-694": {
+      "intent": "Refilter",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-695": {
+      "intent": "Tab persistence",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-696": {
+      "intent": "Mixed origin",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-697": {
+      "intent": "Capabilities",
+      "test": "AT-SELECT",
+      "status": "PASS",
+      "evidence": "AT-SELECT in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1143": {
+      "intent": "Full refresh",
+      "test": "AT-REFRESH",
+      "status": "PASS",
+      "evidence": "AT-REFRESH in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1144": {
+      "intent": "First visible page",
+      "test": "AT-REFRESH",
+      "status": "PASS",
+      "evidence": "AT-REFRESH in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1145": {
+      "intent": "Reuse after refresh",
+      "test": "AT-REFRESH",
+      "status": "PASS",
+      "evidence": "AT-REFRESH in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1146": {
+      "intent": "Route validation",
+      "test": "AT-ROUTE-GUARD",
+      "status": "PASS",
+      "evidence": "AT-ROUTE-GUARD in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1147": {
+      "intent": "Invalid destination",
+      "test": "AT-ROUTE-GUARD",
+      "status": "PASS",
+      "evidence": "AT-ROUTE-GUARD in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1148": {
+      "intent": "Intentional navigation",
+      "test": "AT-ROUTE-GUARD",
+      "status": "PASS",
+      "evidence": "AT-ROUTE-GUARD in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1149": {
+      "intent": "Device access ended",
+      "test": "AT-LEGACY-ACCESS-REMOVAL",
+      "status": "PASS",
+      "evidence": "AT-LEGACY-ACCESS-REMOVAL in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1150": {
+      "intent": "No reappearance",
+      "test": "AT-LEGACY-ACCESS-REMOVAL",
+      "status": "PASS",
+      "evidence": "AT-LEGACY-ACCESS-REMOVAL in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-1151": {
+      "intent": "Access guidance",
+      "test": "AT-LEGACY-ACCESS-REMOVAL",
+      "status": "PASS",
+      "evidence": "AT-LEGACY-ACCESS-REMOVAL in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-698": {
+      "intent": "Team displacement",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-699": {
+      "intent": "Intermittent map list",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-700": {
+      "intent": "A loads B",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-701": {
+      "intent": "Map labels",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-702": {
+      "intent": "Stable center",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-703": {
+      "intent": "Partial maps",
+      "test": "AT-HEADER",
+      "status": "PASS",
+      "evidence": "AT-HEADER in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-704": {
+      "intent": "Players and series evidence",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-705": {
+      "intent": "Direct encounters",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-706": {
+      "intent": "Video & Highlights",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-707": {
+      "intent": "Data Coverage",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-708": {
+      "intent": "Analysis Manager",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    },
+    "REQ-VISION-48-709": {
+      "intent": "Storage",
+      "test": "AT-LINKS",
+      "status": "PASS",
+      "evidence": "AT-LINKS in evidenceGroups and private evidence index"
+    }
+  },
+  "VR": [
+    1,
+    2,
+    3,
+    5,
+    16,
+    17,
+    18,
+    19,
+    20,
+    26,
+    27,
+    28,
+    29
+  ],
+  "shared": [
+    "CAP-01 regression, 8 MiB hard",
+    "Access restore, recovery and separation",
+    "Lifecycle, wire and removal register",
+    "Three engines, responsive and independent evidence",
+    "All SP-01 limitations carried forward"
+  ],
+  "next": "STOP after SP-02. G6 local dependency satisfied. SP-03 not started and requires separate assignment.",
+  "privateRoot": "D:\\Temp\\Spark-SP02-1421",
+  "checkpoint": "G6",
+  "implementation": "Explicit independent histories and inline focus, fixed direct menu, one six-tab dashboard, linked per-map state, guarded source readings, checked recovery and Selection-first navigation. Current local functionality accepted within the recorded validation boundaries.",
+  "attempts": [
+    "Disposable PostgreSQL bootstrap did not resolve the account name. Used Windows SID for the same user ACL. Isolated schema 020 ready.",
+    "First targeted Python 32/33. New imports require allowlist, added explicit paths. Prior validator detects G5 drift until transition pinned.",
+    "Initial header reference type correction. Initial mock direct encounters used identical rows, spurious directory and icon requests, text encoding and narrow name display corrected.",
+    "Initial Chromium warm routing PASS. Initial 1440 and 360 header PASS before explicit intent update. Recheck affected cases.",
+    "Fixed repeated Lotus request ordering, pending session guard, evidence return and focus across history, mobile identity and expired controls. Server and static traces separate. Static harness failures in route fallback and crop stabilization corrected.",
+    "Findings and saved report second tab need correction. Preserve all original assertions.",
+    "Browser matrix forwarding of static arguments corrected. Replaced background layer on compact layouts to stop content showing through score and toolbar. Earlier build captures retained separately.",
+    "Chromium failure paused in injected stall. Disposed isolated unresponsive test after 110 s. Added stage watchdog. Firefox and WebKit eviction passed. All wide denials passed.",
+    "Analysis-only historical reads now select checked retained partitions without replacing full Replay. Second tab waits for authenticated Selection after hash normalization. Original assertions retained.",
+    "Transition audit identified missing grid.cjs delta. Added and checked G5 continuity.",
+    "The first second-tab retest passed. Removing redundant downloads exposed a second regression. Returning from a temporary analysis of another game could leave the source Finding unmounted. Restored the checked game and paused frame before reopening its dialog. The focused Edge test then passed, with the original link focused. Diagnostic logging removed and test bytes checked against G5.",
+    "Chromium eviction rerun in isolation passed. Six denials across two layouts passed. Initial static matrix used the HTTPS server because its child arguments omitted --static. Corrected propagation and re-captured with the intended build. Temporary findings diagnostics introduced CRLF. Verified logical equality and preserved exact original bytes.",
+    "Early evidence dry run saw only the cold sample while warm cycles were still running. Checked complete output after exit. No warm event downloads, no unsettled requests and unchanged retained bytes across 20 cycles."
+  ],
+  "tests": {
+    "Unit Test": "PASS 204 tests in 33 suites including 47 independently invoked reference, intelligence, spatial, replay and scouting tests.",
+    "Integration Test": "PASS 33 Python tests (two dependency warnings), TypeScript, Vite, authenticated loopback routes and package audit. Existing Rollup directive and size warnings remain.",
+    "E2E Test": "PASS 41 distinct affected Playwright regression cases after repairs plus Spark checks. Edge and Playwright engines. 103 registered tests in 33 files. Unaffected archived suites NOT_RUN. The retired scopebar flow in density.spec.ts is NOT_APPLICABLE to this shell. No live provider or hosted tests.",
+    "Real-data Validation": "PASS 18/18 independent moment matches across three browser engines. Offline pinned historical events only.",
+    "Model Validation": "NOT_APPLICABLE no model change",
+    "Coach Evaluation": "NOT_APPLICABLE no study or impact claim"
+  },
+  "docx": "P1/4/8/12/286/289\u2013292/303\u2013309/438\u2013441/449/592 and S18 reviewed. Master amendment controls refresh and access.",
+  "updated": "2026-12-27T16:13:18-08:00",
+  "environment": "Windows 11 10.0.26300 / Core i7-13700H / 20 logical processors / 16494648 KiB visible / power state unmeasured. Approved D: Python 3.12.8, disposable local schema 020, HTTPS loopback and offline provider routes. Vite 7.3.8.",
+  "CAP-01": {
+    "controlled": "14 controlled runs / cap-chromium-1798415038235.json",
+    "actual": "ui-chromium-5-1798416000809.json",
+    "limit": 8388608,
+    "peak": 7279754,
+    "headroom": 1108854,
+    "future": 2097152,
+    "highWaterWithoutFuture": 5182602,
+    "wire": 172696,
+    "encrypted": 10614856,
+    "received": 14025455,
+    "attempts": 10,
+    "transfers": 5,
+    "status": "PASS",
+    "coldWarm": [
+      {
+        "warm": false,
+        "samples": 111,
+        "cycles": 1,
+        "ms": 5848,
+        "eventDownloads": 1,
+        "peak": 2795066,
+        "retained": [
+          697914,
+          697914
+        ],
+        "worker": {
+          "created": 1,
+          "retired": 0,
+          "requests": 53,
+          "maxWire": 723,
+          "peak": 2,
+          "settled": 0,
+          "errors": [
+            "cancelled"
+          ],
+          "decode": 1,
+          "feedback": [
+            4.400000000372529
+          ]
+        }
+      },
+      {
+        "warm": true,
+        "samples": 79,
+        "cycles": 20,
+        "ms": 2898,
+        "eventDownloads": 0,
+        "peak": 2795066,
+        "retained": [
+          697914,
+          697914
+        ],
+        "worker": {
+          "created": 1,
+          "retired": 0,
+          "requests": 73,
+          "maxWire": 723,
+          "peak": 2,
+          "settled": 0,
+          "errors": [
+            "cancelled"
+          ],
+          "decode": 0,
+          "feedback": [
+            4.400000000372529
+          ]
+        }
+      }
+    ],
+    "controlledPeak": 3430592,
+    "scope": "Cold and split order at 1, 3, 5, 10, 11, 25 and 50 controlled series. Authorized pinned five-series acquisition plus simulated 2 MiB allocation. Reuses G5 reference evaluation on the same population with the same Worker and analytical methods. No increased capacity claim."
+  },
+  "verified": {
+    "status": "PASS",
+    "revision5": {
+      "0": 5,
+      "1": 6,
+      "2": 6,
+      "3": 5,
+      "4": 12,
+      "5": 9,
+      "6": 6,
+      "7": 16,
+      "8": 7,
+      "9": 6
+    },
+    "states": {
+      "COMPLETED": 72,
+      "PLANNED": 6
+    },
+    "inventory": 43,
+    "groups": {
+      "AT-MENU": 11,
+      "AT-SELECT": 11,
+      "AT-REFRESH": 3,
+      "AT-ROUTE-GUARD": 3,
+      "AT-LEGACY-ACCESS-REMOVAL": 3,
+      "AT-HEADER": 6,
+      "AT-LINKS": 6
+    },
+    "priorFiles": 849,
+    "changes": 51,
+    "sources": 200,
+    "assets": 27,
+    "index": "eee41b31c48061506a31f1cead11a0d7336bc29709ed110f02e689c5989f5892",
+    "sourceMaps": 0,
+    "legacyMatches": 0,
+    "assetManifest": "6a54ac821d77dfc695eb4e78418f5fefbfe9b6ec864623357f9f9de6eb1422f3"
+  },
+  "browser": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "framesMs": {
+        "n": 100,
+        "median": 16.7,
+        "p95": 16.7
+      },
+      "responseMs": {
+        "n": 20,
+        "median": 16.95,
+        "p95": 18.1
+      },
+      "reflow": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          640,
+          360
+        ]
+      ]
+    },
+    "firefox": {
+      "version": "162.0",
+      "framesMs": {
+        "n": 100,
+        "median": 6.06,
+        "p95": 6.06
+      },
+      "responseMs": {
+        "n": 20,
+        "median": 6.0,
+        "p95": 7
+      },
+      "reflow": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          640,
+          360
+        ]
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "framesMs": {
+        "n": 100,
+        "median": 16.0,
+        "p95": 16
+      },
+      "responseMs": {
+        "n": 20,
+        "median": 16.0,
+        "p95": 16
+      },
+      "reflow": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          640,
+          360
+        ]
+      ]
+    },
+    "Edge": "159.0.4402.78",
+    "peak": 3430592
+  },
+  "independent": {
+    "status": "PASS",
+    "checks": {
+      "chromium": 6,
+      "firefox": 6,
+      "webkit": 6
+    },
+    "dates": [
+      "2026-03-21",
+      "2026-04-04"
+    ],
+    "series": 2,
+    "method": "Independent dated metadata and ordered JSONL event scan against original local blob pins, exact game, round, event ID and ordinal."
+  },
+  "scope": "SP-02 local participant application only. No changes to API, schema, services, source permissions, dependencies, methods, release settings, frozen ledgers or G1. Reviewed AGENTS, MASTER_PLAN, PROGRESS, DECISIONS, KNOWN_ISSUES and BENCHMARKS with status confined to this overlay. ADR-084 and all prior exceptions and limits retained.",
+  "verificationOrder": "G4 and G5 predecessor checks and DOCX comparison, requirements register, implementation, controlled and real local reviews, CAP-01 regression, corrected browser regressions, independent event and source checks, local G6. See checkpoint timestamps and per-run files.",
+  "regression": {
+    "preparation33": "12 PASS 1798415285",
+    "foundations33 and settings33": "13 PASS 1798415355",
+    "acceptance33": "1 PASS 1798415463",
+    "briefing33": "1 PASS 1798416266 after second-tab timing correction",
+    "findings33": "2 PASS 1798416266 and 1798416496 after compact map and return fixes",
+    "grid33": "12 PASS 1798416033",
+    "tool": "Private batch-<epoch>.json files. Targeted npm run e2e under the isolated integration harness for the last Findings retest. Browser-first tests use disposable identities and allowlisted pinned local inputs. No production browser or external calls."
+  },
+  "visual": {
+    "screens": "Chromium, Firefox and WebKit at 1440x900 light normal motion and 360x800 dark reduced motion. Edge at 1366. Additional reflow sizes in browser table including rotated 844x390 and 640x360 equivalent 200% desktop layout. Mouse, Enter, arrows, Tab, Escape and emulated touch where supported. Saved and system themes covered by settings and briefing.",
+    "captures": "01 Menu/Routes, 02/03/05 Draft, 16/26/27/28/29 Header, 17 Mixed, 18/19/20 Links. Each private capture includes accessible tree and bounds in its run record. Checked stable fixed crops and inspected actual renders. Retested compact header and scrolled evidence on build6. Filter uses final build. No external pixel masks.",
+    "method": "Static controlled history, long names, partial pages, same-name Lotus and stale links. Real local server and browser Worker for mixed histories, routes, access, filter and replay jumps. Injected response delays, interruption, denial and vault loss are controlled faults. Presentation and access assertions do not establish production availability.",
+    "performance": "Selection response to next animation frame with 20 toggles and 100 frame intervals per engine. Cold/warm UI ms include entry and preparation, not a latency distribution. Headless timing and viewport emulation only. No new workload or unmeasured power and device claims."
+  },
+  "gates": {
+    "G1": "BLOCKED",
+    "G4": "PASS local predecessor",
+    "G5": "PASS local predecessor",
+    "G6": "PASS local",
+    "CAP-01": "PASS local",
+    "release": "BLOCKED"
+  },
+  "access": "Disposable identities and isolated database. No provider requests, production access, shared state mutations or external release. Includes simulated 401/403, genuine local session and grant lifecycle, offline loss, revocation, cache corruption and recovery. No claim of external or real hosted expiry. The five-series trace records one cancelled command with no pending request at completion.",
+  "holds": "All holds in SP-01.json and its predecessors continue, including 641 scheduling and genuine backup verification before release. Genuine Safari BLOCKED on Windows. Physical phone and lower-power validation NOT_RUN. Live providers, hosted performance, external approval, user studies and source-specific historical cases without pins remain unverified. Preserve VERIFY-008 partial, ISSUE-008, VERIFY-037, owner Preview and judge access, prediction, generation, storage, export, study and licensing holds. No public readiness.",
+  "handoff": "HANDOFF-SP-02-G6-001",
+  "stop": "2026-12-27T16:13:18-08:00",
+  "rollback": "Preserve G5.zip and all intermediate archives. Restore verified allowlist in an empty directory with matching readers, schema 020, registry and policy. Do not restore private data or credentials from source. Verify current authorization, retention and isolation before use.",
+  "reproduction": "Use approved SDK with isolated schema 020 and loopback ports free. scripts.validate, targeted pytest, frontend tsc, Vitest, npm run build, Playwright inventory and offline integration suites. Run docs.echocore.spark.checks.worker dashboard ENGINE Draft,Header,Links,Mixed,Menu,Filter 1440,360 and Routes,Moments 1440. Run grid ENGINE dist denied or eviction with optional --narrow and cap-ui chromium 5 20 or 1 20. Use private D: TEMP. Auth and GRID pins required. Recheck permissions before any replay.",
+  "evidenceGroups": {
+    "AT-MENU": "Draft checks keyboard, touch, defaults, entry count and reset. Routes tests missing context. Menu exercises direct valid links. Batches 1798415120, 1798415580 and 1798416360.",
+    "AT-SELECT": "Draft, Mixed, Moments, Filter and preparation33. Six tabs retained, Spike state independent, eligible nonspatial summaries and isolated team membership. Three reads through filtering and one on deliberate load. Focus refilter and origin return in 1798416496.",
+    "AT-HEADER": "Header VR-16,26,27,28,29 in 1798415120 and final compact captures. Checked four maps, paged partial/retry, repeated Corrode and Icebox, competing Lotus reads, historical logos and score 10-13. Scenario fixture only. Filter and dated event cross-check supplement.",
+    "AT-LINKS": "Links VR-18,19,20 in 1798415120 and build6-shots. Six destinations times pointer/Enter times success, stale and denied. Checked scoped responses, Back focus, no endpoint navigation or command.",
+    "AT-REFRESH": "Routes 1798415580. Ten reloads per engine including all tabs, pending briefing, paused Replay, Settings and Selection. Delayed session. Pending Selection to ready Selection only. No dialog, transient Analysis or redundant event downloads.",
+    "AT-ROUTE-GUARD": "Routes and Moments 1798415580, source-review.json and final Filter runs. Twenty dependent route entries plus new tabs per engine, Back/Forward, six origins, exact event and scope return.",
+    "AT-LEGACY-ACCESS-REMOVAL": "audit.json, grid33 and grid denial/eviction. Worker restart, missing and corrupt bytes, repeated failed and successful recovery, network interruption, valid access, explicit exit and revoked access. No retired component or text. Independent notification dismissal remains."
+  },
+  "acceptance": {
+    "AT-MENU": "PASS",
+    "AT-SELECT": "PASS",
+    "AT-HEADER": "PASS",
+    "AT-LINKS": "PASS",
+    "AT-REFRESH": "PASS",
+    "AT-ROUTE-GUARD": "PASS",
+    "AT-LEGACY-ACCESS-REMOVAL": "PASS"
+  },
+  "review": "Independent metadata and event reconciliation, byte comparison, browser rerun and local graph audit by the implementing agent. No external certification. Explicitly separate local results from release.",
+  "health": {
+    "local": "HEALTHY for SP-02 within tested grant and inputs",
+    "release": "BLOCKED",
+    "owner": "Owner review and separate release checks",
+    "retest": "Changed selection, access, scope, inventory, history, source pins, browser or recovery dependencies require affected checks. No historical promotion."
+  },
+  "privateEvidence": {
+    "index": "G6-evidence.json",
+    "count": 503,
+    "captures": 225,
+    "sha256": "acb1f65553bb2a26463c6c8d45c6a02610f3f94e3ccd75d9cd7bc653d1605ae7"
+  },
+  "recovery": "D:/Temp/Spark-SP02-1421/G6.zip with .json and .sha256 sidecars and G6-restore. Separate private G6-evidence.json. 865 source files.",
+  "signature": "Ephemeral Ed25519 local integrity attestation over canonical sorted JSON without attestation. No external approval.",
+  "attestation": {
+    "public": "9dab0b6bccbbcd29909c4dd18aba758a782d58e876fd429b2dcb59235a447205",
+    "signature": "90520efcedf9beceb0660e0791e2b67163a3694ea871e78a955811e6e0aaa76560821a0c3edf29e68a73761ffa5628cd753aab47d304da6dc13ec2abc05c3e05"
+  }
+}

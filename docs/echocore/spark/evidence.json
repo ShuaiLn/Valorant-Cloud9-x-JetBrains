@@ -1,0 +1,5940 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "sdk": "3.12.8",
+  "python": {
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.7.0",
+    "anyio": "4.13.0",
+    "certifi": "2026.2.25",
+    "click": "8.3.1",
+    "colorama": "0.4.6",
+    "duckdb": "1.5.6",
+    "fastapi": "0.168.0",
+    "filelock": "3.25.2",
+    "greenlet": "3.4.0",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "idna": "3.11",
+    "iniconfig": "2.3.1",
+    "opentelemetry-api": "1.46.1",
+    "orjson": "3.13.0",
+    "packaging": "26.0",
+    "pluggy": "1.7.0",
+    "psutil": "7.2.2",
+    "psycopg": "3.3.10",
+    "psycopg-binary": "3.3.10",
+    "pydantic": "2.13.1",
+    "pydantic-core": "2.46.1",
+    "pygments": "2.20.0",
+    "pytest": "9.2.0",
+    "python-dotenv": "1.2.2",
+    "ruff": "0.17.7",
+    "sqlalchemy": "2.0.36",
+    "starlette": "1.10.0",
+    "typing-extensions": "4.15.0",
+    "typing-inspection": "0.4.2",
+    "tzdata": "2025.3",
+    "uvicorn": "0.56.0",
+    "zstandard": "0.26.0",
+    "msgspec": "0.23.0"
+  },
+  "npm": {
+    "node_modules/@esbuild/win32-x64": "0.28.2",
+    "node_modules/@jridgewell/sourcemap-codec": "1.6.0",
+    "node_modules/@playwright/test": "1.66.0",
+    "node_modules/@rollup/rollup-win32-x64-gnu": "4.70.2",
+    "node_modules/@rollup/rollup-win32-x64-msvc": "4.70.2",
+    "node_modules/@standard-schema/spec": "1.1.0",
+    "node_modules/@types/chai": "5.2.3",
+    "node_modules/@types/deep-eql": "4.0.2",
+    "node_modules/@types/estree": "1.0.11",
+    "node_modules/@types/node": "24.19.5",
+    "node_modules/@types/pngjs": "6.0.5",
+    "node_modules/@types/react": "19.3.3",
+    "node_modules/@types/react-dom": "19.3.0",
+    "node_modules/@vitest/expect": "4.1.12",
+    "node_modules/@vitest/mocker": "4.1.12",
+    "node_modules/@vitest/pretty-format": "4.1.12",
+    "node_modules/@vitest/runner": "4.1.12",
+    "node_modules/@vitest/snapshot": "4.1.12",
+    "node_modules/@vitest/spy": "4.1.12",
+    "node_modules/@vitest/utils": "4.1.12",
+    "node_modules/assertion-error": "2.0.1",
+    "node_modules/chai": "6.3.0",
+    "node_modules/convert-source-map": "2.0.0",
+    "node_modules/csstype": "3.2.4",
+    "node_modules/echarts": "6.1.0",
+    "node_modules/es-module-lexer": "2.3.2",
+    "node_modules/esbuild": "0.28.2",
+    "node_modules/estree-walker": "3.0.3",
+    "node_modules/expect-type": "1.4.0",
+    "node_modules/fdir": "6.5.0",
+    "node_modules/fzstd": "0.1.1",
+    "node_modules/lucide-react": "1.91.0",
+    "node_modules/magic-string": "0.30.21",
+    "node_modules/nanoid": "3.3.20",
+    "node_modules/obug": "2.2.1",
+    "node_modules/pathe": "2.0.3",
+    "node_modules/picocolors": "1.1.1",
+    "node_modules/picomatch": "4.0.7",
+    "node_modules/playwright": "1.66.0",
+    "node_modules/playwright-core": "1.66.0",
+    "node_modules/pngjs": "7.0.0",
+    "node_modules/postcss": "8.5.35",
+    "node_modules/prettier": "3.10.2",
+    "node_modules/react": "19.3.1",
+    "node_modules/react-dom": "19.3.1",
+    "node_modules/rollup": "4.70.2",
+    "node_modules/scheduler": "0.28.0",
+    "node_modules/siginfo": "2.0.0",
+    "node_modules/source-map-js": "1.3.0",
+    "node_modules/stackback": "0.0.2",
+    "node_modules/std-env": "4.3.0",
+    "node_modules/tinybench": "2.9.0",
+    "node_modules/tinyexec": "1.5.1",
+    "node_modules/tinyglobby": "0.2.17",
+    "node_modules/tinyrainbow": "3.2.1",
+    "node_modules/tslib": "2.3.0",
+    "node_modules/typescript": "5.9.3",
+    "node_modules/undici-types": "7.24.6",
+    "node_modules/vite": "7.3.8",
+    "node_modules/vitest": "4.1.12",
+    "node_modules/why-is-node-running": "2.3.0",
+    "node_modules/zrender": "6.1.0"
+  },
+  "mismatches": [],
+  "allowlist": 192,
+  "dist": {
+    "index.html": "b725562e53931c47120804bc22812842d58801460cf37735a681c9cfc006f9fe",
+    "Briefing-CddSaUIq.js": "7c9e745f5e68db63303e6504f1c2e1bbf496bcc91301d2d6e32eb2b9df19bf5c",
+    "Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+    "Chart-qbsjCMwr.js": "6c94088a6abb7353c91cf163a827ef90f6df755591181331d7f608d9f933de6b",
+    "Credits-BVoi42iZ.js": "2c6d9250f67b00b6dee60204767daee4ee29a6f93a70501a0000ba8ab89132e1",
+    "device-worker-DKBb2oEn.js": "b76e34e53483939cae7d27a7a72b5286b54ab0e4056904097d1924b869d4791a",
+    "Findings-BySxYma3.js": "aacda6222253714aa63dc5e69989570501b4d4f96a9e7b00f2d4e7d5d00f4b35",
+    "index-BsODRguv.css": "ae6ab1b8ae61432037fabdaf28eb92cc4ddcfccbb606c9e4cc153d7030f592c1",
+    "index-Cx0rMuuh.js": "74a1b0f6f78fda540a658c7a75dcd9cb8371caa4a386c8fab6660170a2ccea63",
+    "LocalHistory-Du1YNNwR.js": "3d6ef4558a96201dc6316fc5b67b1c9bd17c691733344bde24c78dea95044be0",
+    "Management-C6LlOEEs.js": "7f8ee17238673a7e156d75232d357985d927f822179d51bf6b4b86a0ede86e1f",
+    "Participant-BiK8e4aH.css": "420d982942c7a1aa8c4710c1dba5431c10ff6ab4588cbb89e0aad2349b9f827f",
+    "Participant-CFD81W-r.js": "c151d63b714ddd6a47e627f44da1c9771d692a97eab7796b9117f51dc27c2732",
+    "project-worker-BpWUaOQz.js": "08b0c1cb4b2b5cd371b82cb618e7ceb08310f61e7dae5934a444ae457ae5a976",
+    "Rehearsal-CrDRmGJf.js": "1b2b15f8a3882af8256f0174242c281b9785b52c8cff3dfb87dcfb1c69118477",
+    "settings-n2RglUQ7.js": "4b55ae2c6bd29c46360b61a7879f8477aeda88cfa32c7450dcb781c386d073f6",
+    "Storage-C8tHznFe.js": "7aab683350f55b916e312b6f35d5ecbf60c22d10d95983aabc2879ff728763bc",
+    "Telemetry-C2wSQYHX.js": "5223c34b6b76e8a860dc6cc0bf33087ac7bf18c7811db56240c36510d7f5f8c9",
+    "timing-worker-BFEbn2UY.js": "c0b89beb4c0912a8f55a1cfe6cd439c40631a8409472f0535c1981c5d172ba3b",
+    "Views-FvIFheFZ.js": "220f6b445c1d32d940dd724a8cb59d0d553fa826695acd48bba8bf9039e0dd07",
+    "echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+    "echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+    "echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+    "echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+    "echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+    "echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+    "echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+  },
+  "maps": 0,
+  "pattern_hits": 0,
+  "phaseSizes": {
+    "0": 5,
+    "1": 6,
+    "2": 6,
+    "3": 5,
+    "4": 12,
+    "5": 9,
+    "6": 6,
+    "7": 16,
+    "8": 7,
+    "9": 6
+  },
+  "phasesComplete": {
+    "5": 9,
+    "7": 16,
+    "1": 6,
+    "4": 12,
+    "0": 5,
+    "8": 7,
+    "3": 5,
+    "6": 6,
+    "2": 6
+  },
+  "ec": 13,
+  "head": "6baee49cd4b99252c736a136cbe5001f1e092470",
+  "baseline": {
+    "AGENTS.md": "1da987ab0ed954500ae36bd7853352eb63d538f24cc8c4f475801626527effa8",
+    "EchoCore-Engineering-Specs/Progress.md": "ac90d7503a3ae8942d0289e332bc09361ed54437e8c1ede0ea49464da1a46747",
+    "frontend/package-lock.json": "706563402c94957acbb9a5808abf7a9478e9264e48dafda50f7db9dbc3e56db9",
+    "frontend/package.json": "696788d09997a0a273c4febcdd3812d9b74b8fe6c49308bf4184d0f0791affb3",
+    "logo.png": "e106ac8ba2b06bbf155dd1689cd367d3131754dc5f7b3e9a6097dbd5322bf4ee",
+    "requirements-dev.txt": "509db8a92d6f5499270a22c6c0b73c4e3d5733491e8af46d7f26794efebcbf01",
+    "requirements.txt": "91134ffc01a81a567e44cf2edd14e5af1cd72a8cfa2275798c2215c1b22c672c",
+    "EchoCore 2.0 Spark.md": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0"
+  },
+  "fixtureSizes": [
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    5
+  ],
+  "docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+  "baselineArchive": "f94b574c228d0321faf21799eee463daa6b8fc34763b68fd66ae6d5f91c2d70c",
+  "checks": [
+    {
+      "id": 0,
+      "cwd": ".",
+      "cmd": "uv pip check --python D:\\envs\\env\\Scripts\\python.exe",
+      "exit": 0,
+      "seconds": 0.17,
+      "lines": [
+        "Checked 125 packages in 36ms",
+        "All installed packages are compatible"
+      ]
+    },
+    {
+      "id": 1,
+      "cwd": ".",
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m scripts.validate",
+      "exit": 0,
+      "seconds": 1.19,
+      "lines": [
+        "Verified 78 packages and legacy projection. **Revision 5.0 | Phase 6 accepted \u00b7 Phase 7 accepted under P7.1 | 72/78 (92.31%) | Last completed 8F | HANDOFF-8F-002 | 8F COMPLETED**"
+      ]
+    },
+    {
+      "id": 2,
+      "cwd": ".",
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m ruff check . --statistics",
+      "exit": 1,
+      "seconds": 0.85,
+      "lines": [
+        "241\tC408   \t[ ] unnecessary-collection-call",
+        "Found 509 errors."
+      ]
+    },
+    {
+      "id": 3,
+      "cwd": ".",
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m pytest -q tests/test_spatial_support.py tests/test_replay.py tests/test_production_auth.py --tb=no",
+      "exit": 0,
+      "seconds": 13.15,
+      "lines": [
+        "33 passed, 2 warnings in 11.09s"
+      ]
+    },
+    {
+      "id": 4,
+      "cwd": ".",
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m pytest -q --tb=no",
+      "exit": 0,
+      "seconds": 99.63,
+      "lines": [
+        "452 passed, 2 warnings in 98.33s (0:01:38)"
+      ]
+    },
+    {
+      "id": 5,
+      "cwd": "frontend",
+      "cmd": "npm.cmd ls --all --offline",
+      "exit": 0,
+      "seconds": 1.85,
+      "lines": []
+    },
+    {
+      "id": 6,
+      "cwd": "frontend",
+      "cmd": ".\\node_modules\\.bin\\tsc.cmd --noEmit",
+      "exit": 0,
+      "seconds": 5.01,
+      "lines": []
+    },
+    {
+      "id": 7,
+      "cwd": "frontend",
+      "cmd": ".\\node_modules\\.bin\\vitest.cmd run src/echocore/findings/reference.test.ts src/echocore/intelligence/model.test.ts src/echocore/spatial.test.ts src/echocore/replay.test.ts src/scouting.test.ts",
+      "exit": 0,
+      "seconds": 2.35,
+      "lines": [
+        "Test Files  5 passed (5)",
+        "Tests  46 passed (46)"
+      ]
+    },
+    {
+      "id": 8,
+      "cwd": "frontend",
+      "cmd": "npm.cmd test",
+      "exit": 0,
+      "seconds": 3.15,
+      "lines": [
+        "Test Files  29 passed (29)",
+        "Tests  187 passed (187)"
+      ]
+    },
+    {
+      "id": 9,
+      "cwd": "frontend",
+      "cmd": "npm.cmd run build",
+      "exit": 0,
+      "seconds": 10.74,
+      "lines": [
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+        "\u2713 built in 4.93s"
+      ]
+    },
+    {
+      "id": 10,
+      "cwd": "frontend",
+      "cmd": ".\\node_modules\\.bin\\playwright.cmd test --list",
+      "exit": 0,
+      "seconds": 1.35,
+      "lines": [
+        "Total: 103 tests in 33 files"
+      ]
+    },
+    {
+      "id": 11,
+      "cwd": ".",
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m scripts.startup",
+      "exit": 0,
+      "seconds": 2.61,
+      "lines": [
+        "{\"wall\": 1.5378037999907974, \"body_bytes\": 1259, \"api\": {\"cpu\": 1.09375, \"peak_sum_bytes\": 117227520, \"rss_bytes\": 117227520}, \"vite\": {\"cpu\": 1.046875, \"peak_sum_bytes\": 143163392, \"rss_bytes\": 129560576}, \"dist_bytes\": 1672395, \"runtime_packages\": 26, \"npm_packages\": 112}"
+      ]
+    },
+    {
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration grid33",
+      "exit": 0,
+      "seconds": 162.67,
+      "summary": [
+        "grid33.spec.ts:6:3",
+        "grid33.spec.ts:6:3",
+        "grid33.spec.ts:6:3",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:183:5",
+        "grid33.spec.ts:312:1",
+        "  12 passed (2.7m)"
+      ]
+    },
+    {
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration preparation33",
+      "exit": 0,
+      "seconds": 64.86,
+      "summary": [
+        "preparation33.spec.ts:10:1",
+        "preparation33.spec.ts:40:1",
+        "preparation33.spec.ts:83:1",
+        "preparation33.spec.ts:145:1",
+        "preparation33.spec.ts:179:1",
+        "preparation33.spec.ts:213:1",
+        "preparation33.spec.ts:243:3",
+        "preparation33.spec.ts:243:3",
+        "preparation33.spec.ts:243:3",
+        "preparation33.spec.ts:290:3",
+        "preparation33.spec.ts:290:3",
+        "preparation33.spec.ts:374:1",
+        "  12 passed (1.0m)"
+      ]
+    },
+    {
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration foundations33 settings33 briefing33",
+      "exit": 0,
+      "seconds": 82.38,
+      "summary": [
+        "briefing33.spec.ts:3:1",
+        "foundations33.spec.ts:6:1",
+        "foundations33.spec.ts:28:1",
+        "foundations33.spec.ts:96:1",
+        "foundations33.spec.ts:182:1",
+        "foundations33.spec.ts:382:1",
+        "foundations33.spec.ts:421:1",
+        "foundations33.spec.ts:488:1",
+        "foundations33.spec.ts:730:1",
+        "foundations33.spec.ts:761:1",
+        "settings33.spec.ts:38:3",
+        "settings33.spec.ts:99:1",
+        "settings33.spec.ts:172:1",
+        "settings33.spec.ts:222:1",
+        "  14 passed (1.3m)"
+      ]
+    },
+    {
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration findings33 acceptance33",
+      "exit": 0,
+      "seconds": 78.79,
+      "summary": [
+        "acceptance33.spec.ts:4:1",
+        "findings33.spec.ts:3:1",
+        "findings33.spec.ts:310:1",
+        "  3 passed (1.3m)"
+      ]
+    }
+  ],
+  "supplement": {
+    "analysisStates": {
+      "cmd": "node --input-type=module",
+      "exit": 0,
+      "seconds": 2.49,
+      "counts": [],
+      "markers": []
+    },
+    "intelligenceVisual": {
+      "cmd": "node --input-type=module",
+      "exit": 0,
+      "seconds": 7.65,
+      "counts": [],
+      "markers": []
+    },
+    "simulationVisual": {
+      "cmd": "node --input-type=module",
+      "exit": 0,
+      "seconds": 4.58,
+      "counts": [],
+      "markers": []
+    },
+    "spatial32": {
+      "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration spatial32 replay32 selection32 evidence32 activity32",
+      "exit": 1,
+      "seconds": 200.09,
+      "counts": [
+        "6 failed",
+        "1 passed"
+      ],
+      "markers": [
+        "activity32.spec.ts:8:1",
+        "evidence32.spec.ts:9:3",
+        "evidence32.spec.ts:9:3",
+        "evidence32.spec.ts:162:1",
+        "replay32.spec.ts:8:1",
+        "selection32.spec.ts:7:1",
+        "spatial32.spec.ts:8:1",
+        "activity32.spec.ts:8:1",
+        "TimeoutError:",
+        "Timeout 25000ms",
+        "activity32.spec.ts:29:47",
+        "evidence32.spec.ts:9:3",
+        "evidence32.spec.ts:22:28",
+        "evidence32.spec.ts:9:3",
+        "evidence32.spec.ts:22:28",
+        "replay32.spec.ts:8:1",
+        "TimeoutError:",
+        "Timeout 25000ms",
+        "replay32.spec.ts:139:56",
+        "selection32.spec.ts:7:1",
+        "TimeoutError:",
+        "Timeout 25000ms",
+        "selection32.spec.ts:58:49",
+        "selection32.spec.ts:62:3",
+        "spatial32.spec.ts:8:1",
+        "spatial32.spec.ts:102:51",
+        "activity32.spec.ts:8:1",
+        "evidence32.spec.ts:9:3",
+        "evidence32.spec.ts:9:3",
+        "replay32.spec.ts:8:1",
+        "selection32.spec.ts:7:1",
+        "spatial32.spec.ts:8:1",
+        "CalledProcessError:"
+      ]
+    }
+  },
+  "access": {
+    "control": [
+      200,
+      200,
+      200
+    ],
+    "second": [
+      404,
+      404,
+      404,
+      404,
+      404
+    ],
+    "scope": [
+      404,
+      404,
+      404,
+      404,
+      404
+    ],
+    "policy": [
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "grant": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ]
+  },
+  "captures": {
+    "chromium-1798351102068": {
+      "version": "160.0.8195.19",
+      "status": "PASS",
+      "shots": 47,
+      "overflow": 0,
+      "errors": {
+        "error": 4,
+        "request": 14
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 171,
+          "firstSelection": 936,
+          "lastTime": 4772,
+          "lastRoute": "#analysis/replay"
+        },
+        "refresh": {
+          "firstCheck": 29,
+          "firstSelection": 369,
+          "lastTime": 539,
+          "lastRoute": "#selection"
+        }
+      }
+    },
+    "firefox-1798351131399": {
+      "version": "162.0",
+      "status": "PASS",
+      "shots": 47,
+      "overflow": 0,
+      "errors": {
+        "request": 3,
+        "error": 3
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 153,
+          "firstSelection": 722,
+          "lastTime": 6111,
+          "lastRoute": "#analysis/replay"
+        },
+        "refresh": {
+          "firstCheck": 81,
+          "firstSelection": 444,
+          "lastTime": 744,
+          "lastRoute": "#selection"
+        }
+      }
+    },
+    "loss-chromium-1798351887609": {
+      "version": "160.0.8195.19",
+      "status": "PASS",
+      "shots": 5,
+      "overflow": 0,
+      "errors": {
+        "error": 5,
+        "request": 14
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 179,
+          "firstSelection": 923,
+          "lastTime": 4917,
+          "lastRoute": "#analysis/replay"
+        },
+        "loss": {
+          "firstCheck": 179,
+          "firstSelection": 923,
+          "lastTime": 7574,
+          "lastRoute": "#analysis/replay"
+        },
+        "detail-refresh": {
+          "firstCheck": 30,
+          "firstSelection": 363,
+          "lastTime": 545,
+          "lastRoute": "#selection"
+        }
+      }
+    },
+    "loss-firefox-1798351900702": {
+      "version": "162.0",
+      "status": "PASS",
+      "shots": 5,
+      "overflow": 0,
+      "errors": {
+        "request": 5,
+        "error": 5
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 164,
+          "firstSelection": 711,
+          "lastTime": 5984,
+          "lastRoute": "#analysis/replay"
+        },
+        "loss": {
+          "firstCheck": 164,
+          "firstSelection": 711,
+          "lastTime": 9123,
+          "lastRoute": "#analysis/replay"
+        },
+        "detail-refresh": {
+          "firstCheck": 72,
+          "firstSelection": 428,
+          "lastTime": 708,
+          "lastRoute": "#selection"
+        }
+      }
+    },
+    "loss-webkit-1798351912850": {
+      "version": "27.2",
+      "status": "FAIL",
+      "shots": 3,
+      "overflow": 0,
+      "errors": {
+        "error": 10,
+        "request": 2
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": null,
+      "timings": {
+        "cold": {
+          "firstCheck": 141,
+          "firstSelection": 855,
+          "lastTime": 13286,
+          "lastRoute": "#analysis/replay"
+        }
+      }
+    },
+    "loss-webkit-1798351986189": {
+      "version": "27.2",
+      "status": "PASS",
+      "shots": 5,
+      "overflow": 0,
+      "errors": {
+        "error": 10,
+        "request": 5
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 264,
+          "firstSelection": 1240,
+          "lastTime": 13257,
+          "lastRoute": "#analysis/replay"
+        },
+        "loss": {
+          "firstCheck": 264,
+          "firstSelection": 1240,
+          "lastTime": 17117,
+          "lastRoute": "#analysis/replay"
+        },
+        "detail-refresh": {
+          "firstCheck": 92,
+          "firstSelection": 555,
+          "lastTime": 1153,
+          "lastRoute": "#selection"
+        }
+      }
+    },
+    "summary-chromium-1798351212980": {
+      "version": "160.0.8195.19",
+      "status": "PASS",
+      "shots": 8,
+      "overflow": 0,
+      "errors": {
+        "console": 3,
+        "local-failed": 1,
+        "external-blocked": 2
+      },
+      "http": {},
+      "sourceCounters": null,
+      "timings": {}
+    },
+    "summary-firefox-1798351221883": {
+      "version": "162.0",
+      "status": "PASS",
+      "shots": 8,
+      "overflow": 0,
+      "errors": {
+        "external-blocked": 2,
+        "console": 2
+      },
+      "http": {},
+      "sourceCounters": null,
+      "timings": {}
+    },
+    "summary-webkit-1798351231281": {
+      "version": "27.2",
+      "status": "FAIL",
+      "shots": 1,
+      "overflow": 0,
+      "errors": {
+        "console": 1
+      },
+      "http": {},
+      "sourceCounters": null,
+      "timings": {}
+    },
+    "summary-webkit-1798351820686": {
+      "version": "27.2",
+      "status": "PASS",
+      "shots": 10,
+      "overflow": 0,
+      "errors": {
+        "console": 1,
+        "external-blocked": 2
+      },
+      "http": {},
+      "sourceCounters": null,
+      "timings": {}
+    },
+    "webkit-1798351162502": {
+      "version": "27.2",
+      "status": "FAIL",
+      "shots": 1,
+      "overflow": 0,
+      "errors": {
+        "error": 7
+      },
+      "http": {
+        "401": 1,
+        "503": 6
+      },
+      "sourceCounters": null,
+      "timings": {}
+    },
+    "webkit-1798351774463": {
+      "version": "27.2",
+      "status": "PASS",
+      "shots": 47,
+      "overflow": 0,
+      "errors": {
+        "error": 10,
+        "request": 3
+      },
+      "http": {
+        "401": 1,
+        "503": 9
+      },
+      "sourceCounters": [
+        15,
+        7,
+        1,
+        0,
+        0
+      ],
+      "timings": {
+        "cold": {
+          "firstCheck": 262,
+          "firstSelection": 1585,
+          "lastTime": 10858,
+          "lastRoute": "#analysis/replay"
+        },
+        "refresh": {
+          "firstCheck": 121,
+          "firstSelection": 619,
+          "lastTime": 1213,
+          "lastRoute": "#selection"
+        }
+      }
+    }
+  },
+  "fixturesDigest": "a50129936f9189eafaeeef2bdbaee7839ead0581cd0c3c53862df27332db083c",
+  "inventoryDigest": "6e1ccaef732b0c4f104f20915d655d413ca6e257c67ec714a5691ad32e4b8fac",
+  "captureManifest": "56a016d4cd32ffe03b9fe386e4b24754c43cdc3c9d4294b65dc068b6027f7c68",
+  "tools": {
+    "boundary.py": "7df32fe6a45905fc3883a77b09537dde24ed9131aefe6b6e185dfbd1b06afcd0",
+    "checks.py": "dcc3cd149d41872a687209dd12c996837d872cfa663f36f926bb7018e1da58d3",
+    "extend.py": "6c1d426dfa3c657264765dfe2238f89bd585c4539c4ac06d900c6af1b19a7859",
+    "freeze.py": "365fdba2c24943e97b1231b55757ed8b7480b17b147471c494bd9e2d712da063",
+    "inventory.py": "560c332991feeb1e5576f7a1c235d7e6851fb9ef09a7f9e5821e265099a1d963",
+    "loss.cjs": "a699ebd074c35380df8a7a7fd273c4f56cc18415ee8c1cabbfbf79157cc9238e",
+    "loss.py": "f0245b7b33b24fa2136510b46f3eaac1e180ec5f9989dca6fc3877fc7c7aa4f7",
+    "loss2.cjs": "f5d09fed86a5df45734de1c2a7ec359bbd9f59a9e4f31bb8ff1843a1ac8d339a",
+    "loss2.py": "8d64f6e0bb6aebc1bfa2cbd1b4b904c1566ff55bf2922a80d01bd05c32b62f80",
+    "match.cjs": "a92cb78a8464c68b8fae5ac23eab6696dca86e5c75ff1ea6b7ff4b84ee6ece79",
+    "metadata.py": "bea18abccbac12913d642dd3fa4e0d0a504ce974149dbd2f3730d27ad62cb9e9",
+    "parity.cjs": "1080d05c5b9ea20c8216c9299be66be69f16b45e52bbe12d7b9b4d1d8bb0f9d2",
+    "probe.cjs": "741ab9cb2da1366f47afd2dfb46dc483741b37144728c9ec859270892061eb7c",
+    "probe2.cjs": "1e8bd73d2eddfde22910f19ef2625895ff41a5096b1eae953a003c8d6e35db2b",
+    "reconcile.py": "0ee7aad2a45bb4dfc92a2082b114697ead372cff5c08148991eee0578a92dbde",
+    "review.py": "db6a1ab8a1a8a6b556a5bef05d7cb247f7209cda41d3f953f5b07d09e32434f3",
+    "suites.py": "b17657f5f399242c9200e45e850fbb2ef8e2a760f68aa11600005c6b76194f71",
+    "summary.cjs": "656f53a2f8354f30536c57fbe1698511eb613dc25edffc23e9591e1582f7d4d0",
+    "summary.py": "2b743cd5bac81e68b2d4efcbb4475bec7f28afde8bd70c4e374360b9819d8881",
+    "summary2.cjs": "8c7cd531b915c433dccf57491feaf3023ad417a3d847abcb65474f7e4528df19",
+    "summary2.py": "4fd75f015039e94d78ba1f6cada205c206a3cfdfb85dab2e6d297ac32d49239f",
+    "supplement.py": "efb4b52b1b3e174ac8965b1e717606116f587e9d051bc72be19bc192c7eb7909",
+    "visual.py": "dba80ab08ad52b33a57c7408d7355420e41177d80fe6cfcbe6f579add03688ee",
+    "visual2.py": "2685c4b4836e2ed25cb664b24a64416d0e8c375c13d27f0e6d9d014693a831c1"
+  },
+  "browserInventory": {
+    "acceptance33.spec.ts": {
+      "PASS": 1
+    },
+    "access.spec.ts": {
+      "NOT_APPLICABLE": 9
+    },
+    "activity.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "activity32.spec.ts": {
+      "FAIL": 1
+    },
+    "briefing33.spec.ts": {
+      "PASS": 1
+    },
+    "coach.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "dashboard.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "density.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "entry.spec.ts": {
+      "NOT_APPLICABLE": 12
+    },
+    "evidence32.spec.ts": {
+      "FAIL": 2,
+      "PASS": 1
+    },
+    "explorer.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "findings33.spec.ts": {
+      "PASS": 2
+    },
+    "foundations33.spec.ts": {
+      "PASS": 9
+    },
+    "grid33.spec.ts": {
+      "PASS": 12
+    },
+    "history.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "integration.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "isolation.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "lab.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "lifecycle.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "manager.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "observations.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "preparation33.spec.ts": {
+      "PASS": 12
+    },
+    "profiles.spec.ts": {
+      "NOT_APPLICABLE": 2
+    },
+    "quality.spec.ts": {
+      "NOT_APPLICABLE": 3
+    },
+    "replay.spec.ts": {
+      "NOT_APPLICABLE": 3
+    },
+    "replay32.spec.ts": {
+      "FAIL": 1
+    },
+    "selection32.spec.ts": {
+      "FAIL": 1
+    },
+    "settings33.spec.ts": {
+      "PASS": 4
+    },
+    "shell.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "spatial32.spec.ts": {
+      "FAIL": 1
+    },
+    "study.spec.ts": {
+      "NOT_APPLICABLE": 1
+    },
+    "tracks.spec.ts": {
+      "NOT_APPLICABLE": 3
+    },
+    "video.spec.ts": {
+      "BLOCKED": 2
+    }
+  },
+  "handoff": "HANDOFF-SP-00-001",
+  "gate": "FAIL",
+  "schema": "020",
+  "api": "v1",
+  "planRevision": "3.5.1",
+  "start": "2026-12-26T21:47:15-08:00",
+  "edgeInstalled": "159.0.4402.78",
+  "policy": "docs/phase-5-authorization.json",
+  "policyDigest": "407c6123fabae59c29529c8566b2c749f1352b2f3fe52c64238180f41443e116",
+  "readers": {
+    "EchoCore-Engineering-Specs/Delivery-Graph.json": "f20b8a4a0d942360032ab6f49e0bfc3c6b90ab0a83322418fde530b92980a4a7",
+    "EchoCore-Engineering-Specs/EchoCore.openapi.json": "6064c97fe56e8ec37d85a784378fb44a9d4c14faefd135ffb0267ff4bfda1d17",
+    "EchoCore-Engineering-Specs/EchoCore.schema.json": "f0b02337262c16155bd65e86de51406e837e2ddc4f388f4e9c835752e59b2398",
+    "EchoCore-Engineering-Specs/SHA256SUMS.txt": "42595364ff17f19215f32c825f30548555421818efe1871c6b1f727a9eafb0bb",
+    "EchoCore-Engineering-Specs/Verification.txt": "b71607d7349cede50dac66f576b9564ac8e8ae1073e3b6d65104d5db70d65529",
+    "EchoCore-Engineering-Specs/Worker.schema.json": "2e5d3281fa5bafd1164da119b026cb0c959048de31454035d5f80719d53c89aa",
+    "EchoCore-Engineering-Specs/checks/generate.py": "853ee623a51da5208303e097ad06650ba4ad8e4497b7598ef8422d10a14c1de1",
+    "EchoCore-Engineering-Specs/checks/rank.ts": "e76e95ae9c16d02ced9895a1329b8293da7a69b3a6005b4e61dad7e6ee8f129f",
+    "EchoCore-Engineering-Specs/checks/spec-ci.yml": "1634ccf8615cf59a17a9b51cc882fd55eb16b072f30a3d405cec3e7c07d88b40",
+    "EchoCore-Engineering-Specs/checks/verify.py": "4cdcde9c425d61ca73c3bfbf11e0d242524d3f64a8f5e1124a479de026f02437",
+    "EchoCore-Engineering-Specs/contracts/Service.py": "93e7a67be76f5b38729e0f7b7931a30f1792cc023d1a108f96e31e9583b4c9dc",
+    "EchoCore-Engineering-Specs/contracts/Service.ts": "04d3cf4cd6469af9db61e751c62c38deed0dc3948c64b01709cb593f744bb624",
+    "EchoCore-Engineering-Specs/contracts/Worker.py": "12c9aa7c691dd20ae66747822d0dba2d458b1a7bde0b46a74f309b54768b867d",
+    "EchoCore-Engineering-Specs/contracts/Worker.ts": "8ff9aaaf08d319eea347d60d39d2d6ca111b581e5f8104f9230bb9a2f685565f",
+    "EchoCore-Engineering-Specs/metrics.json": "a99d7a9b39187401a41cf593b1370314ce9315cb45dc05a58afa42a4b5fdaa90",
+    "EchoCore-Engineering-Specs/verify_revision31.py": "df1032870889928f8dfc6bb5db7a5f9e42fdafe49fb7112d69782e22acfaaa45",
+    "EchoCore-Engineering-Specs/verify_revision32.py": "81ee3d26bf4503176d54554e792ca23bad69401aad49b46f4075dbdafa005ad1",
+    "analytics/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "analytics/ability_sample.py": "77d9b56bfd3feaa371cf3fb70209dc3405275d6df8bca44084ccdb1ab3db989d",
+    "analytics/ability_study.py": "88ebf46fc707da32d11f0d38af13a85acad08138ee685b659daa92b091513318",
+    "analytics/cohort.py": "46a23fa386648e89d4bed7f028f36e3a6f963142781f3c9e86566be32fb044c9",
+    "analytics/components.py": "7ae00399cb0261214c2a16823bfb705177aec80cd8d543c0a0b14ac029681143",
+    "analytics/conditional.py": "e1fd77867a695ce8dec3f2eb49a15a4e8f0fa14c1e594bf96b30e361586cc134",
+    "analytics/continuations.py": "d803d98270c12fdc22a14ef1853acf76c09c01bff5d8accd369bc2f1ffce5d35",
+    "analytics/coverage.py": "2f0b0e0de0eb4f472991e63a1baca73b9425af15650bc45a61e7559030e90bd9",
+    "analytics/coverage_study.py": "b78e1c47b5ba022d483de807ed30edffa5c4fd6df9ce4097a1311b0248c77ded",
+    "analytics/deaths.py": "bae78783d513a71e42aaf9cb81c1b98b569f4972c4e93ba6f2265855bbdd0d19",
+    "analytics/feeds.py": "406e684f3c57cc2d91fd9c87e38cbfe187c7951ed9fe01390d76c9aeffff74c1",
+    "analytics/frames.py": "3d7a8412966ad72e3686b9ec26ef3edc1e33d83179d1502dc3d047763f914c70",
+    "analytics/index.py": "33d3fb4d951474f18c0afb086284059fec1016984ac12d95cb2313cb68aa7853",
+    "analytics/lifecycle.py": "0dc7af6f015e505bf1fd010e50f877d1280d43d93297be2886b384f06082c18d",
+    "analytics/movement.py": "41fa9be4cc6197a57a6883739147c6a966290d32e592f09bdcba1c91cc7bd7b2",
+    "analytics/observed_routes.py": "d2680a86ab34d756900e71f95b9fb5defcfde5746d7c864c4702a09ed5f642c7",
+    "analytics/population.py": "dfdb494f82558aea8e94f34a9628166127eb749ab48db98ad3996a3769e39b97",
+    "analytics/practice.py": "24b55e9b8b5fbf5311c8450efc0fff8ed8b96dfece24b9d3031b26ba859862bd",
+    "analytics/prefixes.py": "cc62a881d2a211c582d363ffd8c08780f7f1bf87cc8b3e497720bf3b9ca9dfee",
+    "analytics/profiles.py": "b70b149a4a4dddd6a697985c6888ff54f15c6e7ee53cafab107a953a309c5d8c",
+    "analytics/quality.py": "ed46a6656f4fc74285f8138ae3d96f2ef2c71a8dcd7fb3bf54f2db382fbb6b20",
+    "analytics/replay.py": "b368910bf445cdb25fd6ae8506478b809631ca44bed12dc66879ea1048ec8ed1",
+    "analytics/rollout.py": "023aa62f8bb62ae7a43583e8826c8064a116f55836aff86fb45593e4b184d95c",
+    "analytics/schema.py": "122c781189c69ccab6589ea563cc1ce5bdedd5708e70f43eda3cbc7be8e71aad",
+    "analytics/store.py": "71316f5a584aa576eda7f01bbfef61ac62e7a16766eb445dc7f34429187f07fa",
+    "analytics/stream.py": "cbe6875013f5b64e274770f19e72666142b5b6be87d235ace80946b688015a12",
+    "analytics/timeline.py": "3c360f7300dfe9bc3bb17bd8deac03581d602be53364483ca73929271db45ac5",
+    "analytics/windows.py": "e8da3380e0aa0b6da3c6bd547d3fcd64f13c4a9a9f065dfc2d7d477feb60772f",
+    "api/index.py": "46e33d65800fb70cbc174e088db079b74b6bd4a4e9a15eea2751793f2b28ef9a",
+    "backend/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "backend/advanced.py": "879f86e08daf5c0063ae9efe7a9c8fec90ac82dd88e7da1a6a0739ac4b28fca4",
+    "backend/ai.py": "31ccadfe9a63fc55d14a87df255a8999f2b5e431f8c6820511a8f9b9ef8513d9",
+    "backend/app.py": "7388c9027db4b54288e2762dd2472724856b8f24f385973b95f1fece8646adab",
+    "backend/auth.py": "96531f1fea866c8077afe107e83f1faf5c6769b06b0a2049b6fda473795a696c",
+    "backend/cache.py": "4e2f1ddd68a6f047617b4921461bd613ee69b6d230a666eb1644d281935b0d24",
+    "backend/calibration.py": "b2aa5ebcf3bb901c8f82a836e4afe53ed423a475d4cdb6156096e0011c229942",
+    "backend/coach_work.py": "e2145e6cd5deb3ebaa05d790f4251d682874e7e61c593f269088662e6bf341fc",
+    "backend/config.py": "5341653a6dfec425ce842ff93c3523000fb11fc5d6334a5d68006e9bc34dac5d",
+    "backend/credentials.py": "e12cc8b1c8347709a5583c7a772b12390f02c18b94e9365b8bd3954f1875e24c",
+    "backend/dashboard.py": "d590743fec4f9f735bdcad44aa8d919f520b0f2d75124e94fe04aa237345f734",
+    "backend/document.py": "fe703030cf7474a2e336a0215a23963dfdf560238f084cae724013173ba46382",
+    "backend/findings.py": "948e4ab2aa222b099eae3007cf128fea5fcfea1f02cf868aa42f2d263b9caeb0",
+    "backend/forecast.py": "9621c5595a649a2d3ef1922d8412c21780540ef9387435dbbcbbab53a9126020",
+    "backend/fusion.py": "15ba37419ac15ec51bac6e49a88b7bd7fbc191d864696a001a7b6a0e39632a93",
+    "backend/history.py": "209cccae202cd6cdfecb54cd842eef53cc4337ba8d6a09c15d27cc2ddc3fad5d",
+    "backend/jobs.py": "6fc8105c65efd0391fb8dd7d981e98815b5f313e6bb711a23bd4414663f73ea1",
+    "backend/lab.py": "c8fc683a3e34a298702e440b5027f5c25956c6c25ced16e8f9df866efab1f9a8",
+    "backend/management.py": "9e587d065fd82c6c87ad393c9b7874eb9e1182c96bcdf88fd08eab7a8220814e",
+    "backend/metrics.py": "bfc5241d8cc82391d97ae6b8f0f047113d890c6a334f3fb33a706a80f293a0fc",
+    "backend/observations.py": "b7c4dbe61827c7f7637a888b6303eb6558dcbe947ccf01ad1c69470e02c1d0a9",
+    "backend/practice.py": "a08c441157bf5d7e3df31f872cbf4b3de6704bba6738f4d53e3de1e418c2bad4",
+    "backend/preview_metrics.py": "6c109107469fc224974bc70567838fc30f70743cbc912f6938db3893c614356c",
+    "backend/print-font.json": "8dc6560c19f1fc6c29fccd554b50db86ac5d6c535765b304f95910627938b73b",
+    "backend/printing.py": "38a9ef581fef1c58917f5f4aec7077069f5c43a86661125a24d81a80faac4a36",
+    "backend/profiles.py": "ba65345d853d28d22ce269e5f3450a4c485e1f632b3b524198ec880aa69e41f9",
+    "backend/providers.py": "93ce36db96fdbb2857731ba51e298384c1cb408c2e1fa2d88ec751e5660d0922",
+    "backend/reports.py": "bea7e659ef5b545e3c83607a0afe732d6394231f21dcf10a358a7cdcb287115b",
+    "backend/resources.py": "257257ef24416cff7b073333770c820f4414bbf3431c50a034077d474c4cf4d1",
+    "backend/scopes.py": "474c38590a3b74bf0bcf0f8a7074ae820a447ac3603d618810bdc08543c1328e",
+    "backend/scouting.py": "1cfdc6c9f86e2c04a0030c088ab7bef3762b4da6fee11777b351e1e3e9558ac2",
+    "backend/selection.py": "485e3d2ef50dc81af9519b0c1bf865476b46cfd41b2600b4229d4620da98b58f",
+    "backend/simulation.py": "a491644e17d747c825871197da08ddf1fd90c1c0172c20c3015340e159b3fa48",
+    "backend/sync.py": "5db79cac77569eaf4162a13bd892488b85ca131a16752f17344e9cef40b08d9e",
+    "backend/tactics.py": "9b4d00272113648a46029294bdd0e9da41e05555cd6f2fe37a20325c9ba8dc81",
+    "backend/team_catalog.py": "111e7218040b05c3a8ff683ad14890d03e136cd57e168c15a5c2473213aea157",
+    "backend/telemetry.py": "db5c39681723d324cf69c90289618f6365cd0018cda7a4270d835eb338a885b1",
+    "backend/tracks.py": "a6ee903af141a42a4d64e2d7778570e51162d6426b0b5e8332fcd9e1a693a5c8",
+    "backend/updates.py": "c940c752b840e987ed06d5ed6ba6ff86718780051255bd6f388c77e869df2140",
+    "backend/video.py": "589e2844eca8904500dd97ab835ad3af69d06b1e286ba5c45403d4d92823c173",
+    "database/001.down.sql": "fbac0abd5b21833a42349657b5cf052f140455e183ec58997fd68ae5ea806b5a",
+    "database/001.up.sql": "6805feb25c2d2b1679512907f94fc532cbfbfa524071c49e80f67dcd061ca43c",
+    "database/002.down.sql": "726b1407d478d0f88a6fb0a560c97733fa32784fa3906f67bb70724aba03320f",
+    "database/002.up.sql": "6542f21abfa1ea8e034af904292e8c075f8f4eee6570f143fe8ddfbb0ee6888e",
+    "database/003.down.sql": "5e188513cc1cb93d1bb0e3807d62b202907628dddcd7272a5440c82e273d2693",
+    "database/003.up.sql": "d4ee4955fe510278eda31c72511b26d6422c42cf57fe9125d56fb214b97f1e0f",
+    "database/004.down.sql": "a8bb70f825ffedfef5d5374d18a4792fa68dec41f9711bd5a5896a02fc881952",
+    "database/004.up.sql": "ed1bfa85939990e8102cdec5a3fe4a0dd6a408001a9619e7afcc177b5f591d25",
+    "database/005.down.sql": "d678ea2ba66a3e40cf6725477908ecb7f424b908f264a7f9f4574acafda4dd8d",
+    "database/005.up.sql": "d270b201ada4ad7ea70dd47f126657d4f2524144a67d2994a297c567ca40812f",
+    "database/006.down.sql": "b70827e64752546750e546e175d8457fd024a1764801b0b3856271a677a3d03b",
+    "database/006.up.sql": "4ce4f2c5829a46f8cefe9a95914fc54897150f45063e8932f9ee9d1e7fd7a261",
+    "database/007.down.sql": "cbae999ae1f630ed05266f8c9d1f170e79baf4d45989c3c4ff52f0500d1b2f76",
+    "database/007.up.sql": "a6b66f730a1fdeb22f80a240d60c0e14e73efc707d0497e9c35204c499df1f73",
+    "database/008.down.sql": "dd0a65ab7ecc6d800cef3236ba41c4ccf0e3e0004a0c6d0b801d648b48a117ea",
+    "database/008.up.sql": "eecb20b775d4231b49a3cfe3472d4f5cd4b7cd2c3b1a550e3dd82dcbff886230",
+    "database/009.down.sql": "e3143649ffd4cdb1010bbcb41b731ffab20e333e97b5acb50e084b9673df1c18",
+    "database/009.up.sql": "cb5ff15d261fc0cc118262ea74b760c9020d74417a811df16dc4acda3ace7496",
+    "database/010.down.sql": "d1a5fbe13defb478807e44dbcd35a7c03df33de3d2cb37ee57e84e48a6d503e2",
+    "database/010.up.sql": "bf7f42659b86646a153703db9ed9a2081d979a81e7a112811a9d4b0f7a50f63b",
+    "database/011.down.sql": "3e1a8b7d48d72aaef97e8c4090952a0b12766ee2b87d244052fb3762f6885143",
+    "database/011.up.sql": "4e729a480c0b00da83d2b65ad09de0b65d10d5f5753f33f3b01f7ae49e9c8bfc",
+    "database/012.down.sql": "00e0cca9f8647c4b417d1791ad249e6252b7730243859a19c08f82493e02b0e7",
+    "database/012.up.sql": "081c8f8cfeaaaf3328f6bf75b3083bfbfd749cc980e1c9af0a7121fe60f7668b",
+    "database/013.down.sql": "5b24d5b2005b0e875659217e780569e3e953321b5f47835e46bce510896ba6c7",
+    "database/013.up.sql": "27ba6c53319eb409850f34104dfe6428ce98f96dd95d93aad500442e5960c1a3",
+    "database/014.down.sql": "4d4ddd78ca45046a0848004bf2b7b933a4ba5da8953251254515f92e8fda5401",
+    "database/014.up.sql": "b19dba5b81cf5c0aa91044df38b9cb125ab1b4caccdf0842010e718d1caeec32",
+    "database/015.down.sql": "9f50d33600a3e7072ca6c2631f7e3309604f21a709760ba25f6fb7aace5cac35",
+    "database/015.up.sql": "51f3408f72ec74d4b2454b50e3035a0fd56de73e0d2142460093ecd1b3bc8732",
+    "database/016.down.sql": "ff9389bf695277e70e026878a61a44fd6bdc9d550be19f348fa4220d1dedb49b",
+    "database/016.up.sql": "6a46d0e5c2f25a345a13db05566383d2127ddf40450e4958314a22affcd20a89",
+    "database/017.down.sql": "476c51311b1a29e0024962f833aaa671dcbcda2d8cea733112dc559eacbb0b7c",
+    "database/017.up.sql": "4a99133a17aced93711c4682ab0dd1a4901c01e8bfc53afa50a1b16545532a95",
+    "database/018.down.sql": "f35e21486350323c50c1e065d5a5e4e187557ecb021f12aa62cd29ed48c06d0e",
+    "database/018.up.sql": "6488b4406d4ba298220d5f349881dd8222a7dfa8484d4aaa2aade8455e8d2d62",
+    "database/019.down.sql": "40efe7cab7c0dd6034171907832be008016a355785253a9d683da1cff6a7215b",
+    "database/019.up.sql": "a119903cd73a33578e826160d0319beac873d2acc4cddd614b37a7fd85a51db4",
+    "database/020.down.sql": "55aae76b0acc4159b4edbe0b579060793724498020a6273acbd082d4836669e1",
+    "database/020.up.sql": "53bf6f60381e11a1008081d5891290dd45685e820867a0f42fca94ebd79d716c",
+    "database/phase2_preview.sql": "34fcadaa1e7410d0fc94e7f0453a8009aa6ad58d17dcadd22c10e3d87f6106be",
+    "database/preview.sql": "8b3ec368689c0d46d7224757191b0aae0d1380a5e16e87e17c05290b29c42684",
+    "database/preview_bootstrap.sql": "3b3153c9970bc219fa58f744e443a668d76f74a1e4a14d981adff0723be42389",
+    "database/preview_policies.sql": "4f82d55ffeee9e5e025907cc624ce40a202d2b89b13ad0ebd7668970d2a9b4b5",
+    "database/preview_workload.sql": "50158ac6e5240a66d335a09a102625f043da56eec38d8f45d7e61862f8aa4a6b",
+    "database/worker_enable.psql": "1358d804b788c3961d0c103db270a06ed6437fb16319f32d5ecd0b4a626ef128",
+    "database/worker_hosted.sql": "d14399ec43c9caf9a6880bdb9e86dd93c34d4b82774aae9bd8b2a8e30185543f",
+    "database/worker_install.psql": "965c14a7a4b7ab7d37b43bafcb98c538e3e89a1df1200b8277185908d1476bce",
+    "database/worker_roles.sql": "c58c4f402d7040a4c34a790f1cbba3c92fed81a74a47ef5bc9c79c728fd743c3",
+    "frontend/src/Access.tsx": "3870125456cdb05602c0084311c8c8bb5a7432043104d7aae2c7a53c9f5ac2f4",
+    "frontend/src/Activity.tsx": "febab6b6e8c596b338229f4c2638c21072e654b34d25b6f84f07d39047011ae8",
+    "frontend/src/Device.tsx": "a18ddf6effd7b90d0566bfd88fd51cfeed939f639070c0b07a9f269adb43c52e",
+    "frontend/src/Explorer.tsx": "a88a26648a470d26410dfc920085e1b28931995afd74775c83a3bb9ce81710d2",
+    "frontend/src/Heatmap.tsx": "577d553d2b939f7e4c8ac2f4b50d4737843939d87a795b7d23177f65bc16ae8d",
+    "frontend/src/Lab.tsx": "441dd164725bda9c23cf2c0745657968da3ae764cdb4e21e90d03cae23ea1474",
+    "frontend/src/Practice.tsx": "799ca632fd5e62a175b4fa322220107d6bc4ba0f9eee739388c274114b8ea67d",
+    "frontend/src/PracticePanel.tsx": "147647d400db44c2f4380a37365c0b2d5c8860727b3e2a496744598c1896ada2",
+    "frontend/src/Replay.tsx": "0246d989349114d5b265da0954badbebf3f4af7f880b0feb4901d4586219d161",
+    "frontend/src/Shell.tsx": "5f46ca99f9b9923332934908fe03f2a6cb34e2bcdc50621f8f33b6fa3b10398e",
+    "frontend/src/api.ts": "83d577e9dcb6f018243dcf155cedec606c98db5b22e3186033703f73f71f33d5",
+    "frontend/src/buy.ts": "8dbab6ba1be025afc93508690d13b7ca0f1692eb3eb55b7844fe7e6a01bc83ed",
+    "frontend/src/deaths.ts": "9b1cd7f86d6063fdbbc90f9ce8afcc4f8c4ea98f7ecda542246508bdc69776f0",
+    "frontend/src/device-index.ts": "3d54dcf7c827b65e9beb67a958a1b9f51bb82a466c5e28a84dc9531f0e78194a",
+    "frontend/src/device-quality.ts": "e8424455cb0c3d6fcf93c58380ac6224729a03d837939be145ebacd9fb67b109",
+    "frontend/src/device-scope.ts": "b2c90a5bf17c9bb2271d5b856a2bc8e745701c85a384e423b7f3e7745afb8b74",
+    "frontend/src/device-source.ts": "fa26b3ea690c7ccdcde9535d79ffb49c967c5862ecc884f5d6ed8c451c8c600f",
+    "frontend/src/device-tactics.ts": "4a06122b18cc51bef1f48e11aa8e16bef08f00396fa626978cffb53decbc951b",
+    "frontend/src/device-worker.ts": "99f28d6e303a4f8d43cf4be7e7caee8f344ce2409ff25549ecc0bec0e61f8fb9",
+    "frontend/src/echocore/administration/Management.tsx": "77251da7db7b60e02ab5b7b808d2f346d8f397126bd4b7403e87bd730dc425fd",
+    "frontend/src/echocore/administration/Review.tsx": "3477e62d6a7fac63ce42c7a0984daf7a8277df5496eaedef6f12fc2764ca285d",
+    "frontend/src/echocore/administration/operations.ts": "4f34746cd7bbff82baceb6b23c1a7c63541aea9d084f714a1d55195e58e9477a",
+    "frontend/src/echocore/app/Entry.tsx": "dc75a6e3ce82656c2d3be0114d3f4e1d192a73f2d28c0f1664fa85ae51494916",
+    "frontend/src/echocore/app/GridProgress.tsx": "5945e479d912d071e0f4c33c9ad4e6b121d456030c2d2aab1d07fdb47fcaab13",
+    "frontend/src/echocore/app/Participant.tsx": "57fbf29469ef8433ae2d545b0c96c338452d7ae4763a6cad0401b29d4432aa46",
+    "frontend/src/echocore/authentication/Consent.tsx": "7aa6a890be636961d01cd0f70b9e7b864ca4e981ad8c36dba3d5d75afd8b67ee",
+    "frontend/src/echocore/authentication/Grant.tsx": "44ace30243462ac39e33e9f993c253b5cf6ab5587af7a831522e147287412589",
+    "frontend/src/echocore/authentication/SignIn.tsx": "8c196736a083c3df8914e95eed00635c56b51bbb050e3155f67189ba976a1dc2",
+    "frontend/src/echocore/authentication/errors.ts": "c392c38ce68902b386301ae7d36f40a092afd2772ed9989872f6d8a22303939b",
+    "frontend/src/echocore/briefing/Editor.tsx": "91060699abc04e864ab38971c6ba2095ad163eb06303e2873d4937c335704140",
+    "frontend/src/echocore/briefing/Review.tsx": "73f8292e19ae2d420b005a2966c5ce5c1207001c8301de831eab6c8dc761891a",
+    "frontend/src/echocore/briefing/draft.ts": "7620193b2c0bba4fa3f4af09b15d633062d31adbd2842759d165e9fdab80a7f7",
+    "frontend/src/echocore/design-system/Chart.tsx": "77d8f322e7664b4c067f652db3bd25c609bc4db7cdebdc7b810df3df9b515c12",
+    "frontend/src/echocore/design-system/Data.tsx": "cf6c236da6175bbc3250f5d34b51d27dc8ccc3ea14a053290f6c98b5ba6d9949",
+    "frontend/src/echocore/design-system/Picker.tsx": "341e0c9d242817a407ef3870f8c42c1afaa18176978bdb9d7487f386290caf30",
+    "frontend/src/echocore/design-system/appearance.tsx": "3e64f6b61a368b880f0b65cacafc4fb0f5b8d3a6fdfc2b17611148f56f292dcd",
+    "frontend/src/echocore/design-system/content.ts": "3b38df042e0a86ed4f317670ab55984dc70acf760dba5ddacd59000dfb244b64",
+    "frontend/src/echocore/design-system/controls.tsx": "2a77413a82705a71c27a367ac7972e679cc26ccd9392a87bcc24b2b3c6006d2a",
+    "frontend/src/echocore/design-system/layers.ts": "3efa1e6f05c35986c514b2483fb6e3dbf2968c0acabd25b1b15f5405491293ca",
+    "frontend/src/echocore/design-system/motion.ts": "7df7f12aeb075622d51bb30f3d309b4383ca578d1b1d2f741153edcf6fa87bc5",
+    "frontend/src/echocore/findings/List.tsx": "ade643b2511856cb124a8c4b05b70cb7cb79d74a36ca21f611f7c6af1b01b6cc",
+    "frontend/src/echocore/findings/merge.ts": "c7ea5009dddf53e47d87485a961712bd59466a5830cfe645d36430dfd3c607a9",
+    "frontend/src/echocore/findings/observations.ts": "716ff9c6799228efa73b7c2a33e636854044fc710fbd3349e9030025302df77c",
+    "frontend/src/echocore/findings/project-worker.ts": "0e3d617eaac7802bd6d334476d7e068fa8dd2bf1c79e78591eb49d6dc4897344",
+    "frontend/src/echocore/findings/project.ts": "44c0bf56c9d3d13ce4f85fa537465cd1dbacdd044393ea84021156c82dc6b48d",
+    "frontend/src/echocore/findings/reference.ts": "385db4c9fb7ef4fcf39a38a1ed541d7176793fcc288c36c1228eb999f3cd2e40",
+    "frontend/src/echocore/findings/runtime.ts": "e2c59ddbc41bd5ace18a8fda82c6ffe77ddfe55be374a70d8011a7a318df43ed",
+    "frontend/src/echocore/intelligence/Details.tsx": "57486cc01dca3fa17856a2dd32ff7ae47d367ca4189a58a49975c36b20d5f97e",
+    "frontend/src/echocore/intelligence/Intelligence.tsx": "d31adb0d3de2eff35357099a1691344650d06c80360e7b066687e765a9e9da56",
+    "frontend/src/echocore/intelligence/Ledger.tsx": "05a06253a57da5409ec4717c4532c81bfc702537ed58c8f81450ff4d66ff4ed2",
+    "frontend/src/echocore/intelligence/Plots.tsx": "4ad4c95f0abee8f7e4819f7f6b56ec625140aaa9b181878de4515d08aa995fd4",
+    "frontend/src/echocore/intelligence/model.ts": "79ae1c0f025f08708fd4feae9bc099bc5834dbbe3ea982cb331f95b1b647e2c1",
+    "frontend/src/echocore/navigation/Evidence.tsx": "ad8be316eaac0f8709306c0033b5aed3bb3494fc8bd8186315bb098221c97b62",
+    "frontend/src/echocore/navigation/routes.ts": "285f37537e48da9e4d1d2b157858485c4289f56f550242354ce580de5ac13291",
+    "frontend/src/echocore/replay/Board.tsx": "54202d4fe15b949cc880a1f5cb01b835989fa7e22b5227cb85960f960ebbc49d",
+    "frontend/src/echocore/replay/Deaths.tsx": "ce1931e8f4b499729c547b8eb1abbf6fae311c4510ea4991fc374d5eadb180e3",
+    "frontend/src/echocore/replay/Detail.tsx": "b02bc15f030041745b28a9a56da28e227231fb14cbb02eef0d8de49932f64233",
+    "frontend/src/echocore/replay/Footage.tsx": "4bb9f7b904c09c0ba8a620984882013943fed74739eff6263f4418fe848e7c62",
+    "frontend/src/echocore/replay/Inspection.tsx": "37872cfcb7e501abc663edb5465def80e66fc4e04cda29bb16705450b1f4ba5a",
+    "frontend/src/echocore/replay/Inspector.tsx": "0b96153d5eda3a95857178be7a3ade3f006e901c7c3532e97ab6b8752df7105e",
+    "frontend/src/echocore/replay/Lanes.tsx": "0037fe1d7973eefa64d9965d9d6b6af39000a6e1e14d65d9ae4ec623fb06c88b",
+    "frontend/src/echocore/replay/Observations.tsx": "5fa95448a366a45fb83ab3d4411e83696c8d8618fb61684cec673146082e3aec",
+    "frontend/src/echocore/replay/Rail.tsx": "78efd7ce95fe247fc81ad8f5d82d4b74598f2aa863dc6621779ff2957a29b5fd",
+    "frontend/src/echocore/replay/Round.tsx": "0f9d54e2b34030982c84eee569e56b22de4bfb7a72cb83fd2d5ff9637e6a8ec9",
+    "frontend/src/echocore/replay/Swing.tsx": "f9b3ab334f1363658bab8bec6673f8c6f67df309d7bf818b18654bf30c17a4d3",
+    "frontend/src/echocore/replay/Window.tsx": "aeab12b28cce6b550cf71ca8e657bed0e7085da4130bef64ff13fa3d0da2858e",
+    "frontend/src/echocore/replay/Workspace.tsx": "8fada41cd2376e78937b7b51df2f12ed69a6c2fe742a860b1ffb0c919bbd4668",
+    "frontend/src/echocore/replay/clock.ts": "e1bd5172a4b370310fd9f7dee6ece77ea79721c72f0ff2a0f10fa11c82856552",
+    "frontend/src/echocore/replay/identity.ts": "d46cd05574df5239a0059228bb06d6c65f3b8cca20d2f52cb0a452ceffaa334e",
+    "frontend/src/echocore/replay/index.ts": "57b58d7d80bfd4389e54f3982ddf662af6e576e02df98b7c6341446301c4176d",
+    "frontend/src/echocore/replay/model.ts": "511a90f101c67fb84b5acbb9ab3e0c020184516e3842dc1a5a5e5b5fd094a55b",
+    "frontend/src/echocore/replay/pin.ts": "73b1a489780658422aee50cae56871f926e9419f4a24557ccf3e8a398f38bb48",
+    "frontend/src/echocore/replay/prepareAxis.ts": "e5616f392dbc7f5a07eb50809bd3a452f57b34448aef93b9035310bfe34597e2",
+    "frontend/src/echocore/replay/publisher.ts": "fa40ea31e4d24d1b5924ce267b5c41db723eec44f9d3b273d2cfc9237c9a5032",
+    "frontend/src/echocore/selection/Assets.tsx": "1035b560615b1705054382e5cf57a9bdd1634e478105f4f9be7a721fb5d87d1a",
+    "frontend/src/echocore/selection/Context.tsx": "b06e6fe9e1af56307a29407cd7f1f6dc09bef897a019cb9c6b924c3bc4e69b22",
+    "frontend/src/echocore/selection/Coverage.tsx": "316063836f8e3eff96a45f38ac75cdb29232efe5294135e1709c3f1beddc15ad",
+    "frontend/src/echocore/selection/Directory.tsx": "7b27380a247299ef5fef551bd0dae46e55295bde4b1cd842279e53e68dfbdd72",
+    "frontend/src/echocore/selection/Filters.tsx": "be2bff25478800e1f4b501c7331bc887b2e4cfed83abf3e709b4e3255a3051bf",
+    "frontend/src/echocore/selection/Selection.tsx": "7fb67e93da9e7d6d68782195943deb2ddc6eb86718a35129bb97c69dd043cfed",
+    "frontend/src/echocore/selection/model.ts": "92c549489a77dd06304fe3d13da687b1e128e2226468674cb29f80a6e52e2965",
+    "frontend/src/echocore/selection/state.ts": "13da1f19fae7b2784fd5e3d35cc072f7e24a33fd17573023b43e0aa97414ae5a",
+    "frontend/src/echocore/services/Manager.tsx": "64678f4d036ee407622ce7d80ae58540cc39417d077385ff98b2f546581afadf",
+    "frontend/src/echocore/services/Notifications.tsx": "806e8b1984073e59f1af7aeac3e60d79a55d5a47994d8b423a6307f8633b04b7",
+    "frontend/src/echocore/services/activity.tsx": "bef128872c2999ecaabdffc05a189a4cf77b1439825abeaadcd0e3f6be9f0172",
+    "frontend/src/echocore/services/device.ts": "85fec7881582825194a9884ebbbca46320ddf701dd152c6cee1f1960c0fd0d07",
+    "frontend/src/echocore/services/envelope.ts": "4980da12b1cb3015d07f6f212231ce19e252685a0bd1827fa58c40d3ed34a048",
+    "frontend/src/echocore/services/preparation.ts": "92140155cf4f6643126f934f0ff5ce5d70a330bdca1e3245b1da2de09a684898",
+    "frontend/src/echocore/services/transport.ts": "b3838b6bc37e63dcc068ce70e1df4911a81e6983c27afeb5bd5069dc767153a7",
+    "frontend/src/echocore/services/updates.ts": "8564af4ac7a806ee4e51ea3418158afc79e60348570e2724e12de021f1784149",
+    "frontend/src/echocore/simulation/Economy.tsx": "29dc13c558b0ca61a5873d58fa8f9f7a9b702a5ef5c1af9d429dab75fc8312a5",
+    "frontend/src/echocore/simulation/Editor.tsx": "9097e337518fa755672033159f582b6b76bd37f73547cee9bd7d5f88108c7a3f",
+    "frontend/src/echocore/simulation/history.ts": "bdeb760ebfd7188ffa777ad72a7a155e2296aed8376f55db74af118c17fac693",
+    "frontend/src/echocore/simulation/timing-worker.ts": "945d5f5622ebe3c2c5f52567b182c04506c0f523add336e5ad7e8e091ffd05a5",
+    "frontend/src/echocore/simulation/timing.ts": "73603eed6019bdb54165205f3cc43f3afadc1a9b979100548372ff879f700db8",
+    "frontend/src/echocore/spatial/Atlas.tsx": "87916607bf6b3c60e58943bd7cdc6d5cd7f1ecf56f1e7334ce3c4e5a91c4f92a",
+    "frontend/src/echocore/spatial/Field.tsx": "531ef3a4dd5f95c22c30fa1db72d91966918a092139a991f7eb164451b0e2b7d",
+    "frontend/src/echocore/spatial/Movement.tsx": "f0f820263d87e2c9edb655e5df55d53451d52641027a85757aae6e2edb14b9a2",
+    "frontend/src/echocore/spatial/Relief.tsx": "f475db0d48a6a514476126a597761098443eb927d94d461a6325a1face1eef8e",
+    "frontend/src/echocore/spatial/Tracks.tsx": "50b276019882bf8c701a1b661b59f41acabb8e20fa6d98255704e5238c29b542",
+    "frontend/src/echocore/spatial/analysis.ts": "b6b340c3b4c5633a09dd5bc330f3431c5cc7ae7a3c1ae0517aac6d6d874db8e1",
+    "frontend/src/echocore/spatial/projection.ts": "6243b5e381ed55e5a9ee40943967fa8ca9ee7c421fbea4036b7b82a571d7c006",
+    "frontend/src/echocore/spatial/samples.ts": "4395435fdba23ded019da0d608eb9213f0a713d820c3d2c5cb6d0b304ffc8bbf",
+    "frontend/src/echocore/state/consent.ts": "4e76d5d8da9cf82261acc6c0c087e4336fdafb74ee7bdf4cb29caab00581abe3",
+    "frontend/src/echocore/state/practice.tsx": "01aa04c1b879400b69d39b1723da0936f5f981704efd9ea9d3ea43b226674c17",
+    "frontend/src/echocore/state/replay.tsx": "01c278974c43b2ee058976ffc1f5c975a64a70f6bd65e6cddcffd5dadf322e85",
+    "frontend/src/echocore/state/session.ts": "c55bef92e844688a8f5fd537392dbe07a9a57fe5e30b0fc7223c54370127b804",
+    "frontend/src/echocore/workspace/Briefing.tsx": "003a80a0784221fdcd06da808dd99d59a694a203274623e1c64e72633f76bb83",
+    "frontend/src/echocore/workspace/Buys.tsx": "68bcb029ffe449723b65ec229f7b0e8a5241012c6a5e5c91594a2a112286d15e",
+    "frontend/src/echocore/workspace/Credits.tsx": "9da53d35c3c99d9a5ec3efb03e2dc547f24ed37f26d3c0c29e0d8abc501853b5",
+    "frontend/src/echocore/workspace/DeviceEvidence.tsx": "ed6037d786cc91423b39992199f9f8d36b41fca6689dc74805781037e5d24201",
+    "frontend/src/echocore/workspace/Economy.tsx": "430a333b75b63560345443238b789b0ca099b01f1cee4d28b8ea8ccf2626b68a",
+    "frontend/src/echocore/workspace/Exercises.tsx": "46e0da6290be645aa9b2ba86462f3d3ef2f914db68537de148717d42bd082957",
+    "frontend/src/echocore/workspace/Findings.tsx": "8a9a29eb196d711af53e59650242dc767157dbce4f93fff8ae4de4c1991b0897",
+    "frontend/src/echocore/workspace/Form.tsx": "caed20fa1c14a145b5947c98129e000a34add84bd0dbc831ccf78a962b806f00",
+    "frontend/src/echocore/workspace/History.tsx": "3ed1f4224ecf5070b2f7459d7e1a9eeafb8b1c81aa0d7224134d122c384d1342",
+    "frontend/src/echocore/workspace/Lifecycle.tsx": "1fb12cc441657671588bdbee7d2462dfde8e82b4a47f4b96f90326497ed8360f",
+    "frontend/src/echocore/workspace/LocalHistory.tsx": "e38b1d1df2c30162e2f75b189910a7ae02ea22c00ba13b09a43e9f17924388e1",
+    "frontend/src/echocore/workspace/Notebook.tsx": "0b92d61b0ed2c8a616437bd3a7faa19bf78095ffac7fbe3b5f93cb13654ec1e9",
+    "frontend/src/echocore/workspace/Profiles.tsx": "63a2e0a6b8ab8ba4b384ddce41f323f73cafd1e58b4b9cae36a266f886dbd844",
+    "frontend/src/echocore/workspace/Purchases.tsx": "b13bef54c8349971a6aa158c6f3dddb4214416c5fcca0d9f89ca538eac56afc0",
+    "frontend/src/echocore/workspace/Rehearsal.tsx": "b29f563a1929b9b43eb731b86bfba12201c3ec2802fc19bc0a4f2d7085a89376",
+    "frontend/src/echocore/workspace/Sources.tsx": "5b73c08a9bbe61b507c4c088fb7a4b3f45b3436966170f858f99b21fc6cc75ee",
+    "frontend/src/echocore/workspace/Storage.tsx": "3256c6e188f6b084ebb05838a6abde52ee3bd9b2af2be2310bd63ab209460dae",
+    "frontend/src/echocore/workspace/Telemetry.tsx": "1d39077ee0dbca4989bf04867db6e7dfb5ba50840c9c38e8f9f7935b81d1c80b",
+    "frontend/src/echocore/workspace/Views.tsx": "4cdbc31f42e147f7bf730054e99041f52e647aeffe102b224354841810820a41",
+    "frontend/src/economy.ts": "75840d15ce0c8c78bd536252eebddf447ca1eea73811341b06ab6b1bb6a7549b",
+    "frontend/src/heat-plane.ts": "59131ecdaa48bb01f64aa478c15c54ff7e5ff8062b2f6cd9615579413c1b1233",
+    "frontend/src/main.tsx": "864587c34f600414a7405ab089340e6678a12c72983b40747c7b200a32907c47",
+    "frontend/src/map-changes.json": "2b4a403fc3dc7bae9d64ac59029e8acb3e6ff948a6a413ee4abf363cfee51ee8",
+    "frontend/src/matching.ts": "f26ea6d374a7c9fd4741fa1e16024876ec4c930777d3ce1e24e27fafce45a148",
+    "frontend/src/moments.ts": "f317f3fc7af9685bb7d0ccf06511eb586a410bc9c46cca72630370cc46678bb6",
+    "frontend/src/observed.ts": "6710eb4a417b1833fdf7ee5a1beff371bd05321e8755b8c16ecf69eab82449da",
+    "frontend/src/overlay-catalog.json": "369f77e518dcf28168ef98a02653cfa8de407b6cd381d299cd2b1859a3ab3950",
+    "frontend/src/phase7.ts": "986ca59e3fb30bb6d3a70c829c5cac5df23b0e6d8cfb568ccb3b7e7d85b871d1",
+    "frontend/src/practice-data.ts": "32dbbb9418d064a1afb5c601e3a5cfaf19364239e92ebcecf42ab94875d9fc8f",
+    "frontend/src/price-data.ts": "017ea37a464b64a1ca34a9494ca71c5b75e0019703d0b5a50b5f3028e50c7159",
+    "frontend/src/prices.ts": "bfad3b0bc888f0997d0c7794d4adbf5f7a4f2ad89702ed7e0b7d8e806899eb89",
+    "frontend/src/purchases.ts": "1795bbb966e1eaacc9df2fa6c4a5f934ba76ab642f777821bbd1d0f978deb9e8",
+    "frontend/src/scouting.ts": "b0dc136d0595905443fe8708c9a8be03697c0ef5d349238d1b5ab8defe2967dd",
+    "frontend/src/spatial.ts": "9df4e98731e96518e126d52794dfa68942f1c99f1de7d4e0cbb1407623616e96"
+  },
+  "remediation002": {
+    "handoff": "HANDOFF-SP-00-002",
+    "start": "2026-12-26T22:37:48-08:00",
+    "evidenceTime": "2026-12-26T23:11:10-08:00",
+    "predecessorArchive": "a6258cf00277a10089c025ca64a27716de2c3c40df797a4b9846daa73da9155e",
+    "predecessorManifest": "5247701bc0b784a51e63f6af1adb236dbf3c27d88cc2c98ffe6fe7816ad72da2",
+    "head": "6baee49cd4b99252c736a136cbe5001f1e092470",
+    "branch": "celeste-eureka",
+    "privateDirectory": "D:/Temp/Spark-SP00-002-2237",
+    "localEvidenceSHA256": {
+      "after-plan.json": "7364406f7b6a4602b7bef4db9f266dc87adf02d75e5ee5076814ad2e121874f2",
+      "analysis-check-1440.png": "a64ec3838aa2ccbf00950303f387b9333b571280b13a4540401c42d674fb29e8",
+      "analysis-check-360.png": "50e31960cdf1e4b7ef2aef5867043778c6ac3e9e9b19106a4d1f3d8368adc432",
+      "brief.json": "d71a898da787f24dbbacb1731937669312aee23f8e5a89c9dea8fcb34fad099a",
+      "brief.py": "8e9b4a20e236554cb9fd270a3c03d6e043bd6c6f9a1416a5a4e6708971642b13",
+      "browser.py": "06e748435b0440e1a342212465faf48e1bebca3f5d777dba20ea411224dbec3c",
+      "check0.json": "95606ddc6bd5c1a7f3adc2c7d1b120f1a9da7ac5d9cf0f66e94dc4e5230b5b09",
+      "check1.json": "ac2a481c93702dcbd958ba1c4e5d0c9e5c5efad685143a0014d362070ad56160",
+      "check10.json": "4614e6eb14fe73f406dbcb3176214f86191c7692304acf3c230637ef84759db0",
+      "check11.json": "0bac12332be9adbe0740a098a91535582f4a2dcf357a4d88d82ec6cf3e90e3aa",
+      "check2.json": "7da585d7d52e0170b08ccf6b795ed73b8434306af1cd4257fe38244982b0c149",
+      "check3.json": "e368820f84dc6e60bb5a9de558f91c7098fe3afb258736d0d60f0d17fa0fb699",
+      "check4.json": "68a50392f792e7d58c351e38dfec2fbeaf2cdc89339c502a6d40c6d090ce4ad4",
+      "check5.json": "1464e62c39f81d4104185deb8a0f057fa9733a8b010b9b56702c2c77cd8d1883",
+      "check6.json": "49f9c813e341abe3bc489c4d1036d0cc0c7407d028e0bc2f560c2f0a175e4d18",
+      "check7.json": "f1a3e5f1c8afa6eab63e2315e1a702264d0ddbca3905d9fcbc1df8326fd1dd10",
+      "check8.json": "e53fda0d930d56dc3b111c50d670b2e2743cbafdd76f9f471a772ee9fa10597b",
+      "check9.json": "2dbf1e4b58b5cf47a8d30f06649c09f1f782a32ddb774d6ac4743fbb6f3afb8c",
+      "checks.py": "dcc3cd149d41872a687209dd12c996837d872cfa663f36f926bb7018e1da58d3",
+      "chromium-error-first.json": "251e89d8e5e61b59f1b5401447dfb92d080d4da0656e86bc2aba1d9a0803cbe7",
+      "chromium-message.json": "c91c5a5e452ae61c78b824f2a651d0b965d6aeeb287397269e0043175815762c",
+      "chromium-repeat.json": "cd1ec9e7a04ed9bc4e80dc594329a93afcaec4a32ff58fc0de48d8449b8b2361",
+      "chromium-silent.json": "0f3787ff93899a9f7845d1f886522b6b135a29200585aa1d53ae1b2e7a613f67",
+      "chromium-terminate-first.json": "924f089718ad659bbef69d6d87c88cedcb8b77e637f751d57e9a12c3b2248176",
+      "compatibility.py": "09feedf762b3248b44a9cd6cf8956e544892211f690ba8d494382e9a066d3565",
+      "cut-chromium-expire.json": "6b86a331ecf0d2798587ec4816016d60e916db90de12197724734782f223a0db",
+      "cut-chromium-revoke.json": "a317417be8af1782feee83a515893fb68e9c395d6fcf40589c29a6a730e212ef",
+      "cut-firefox-expire.json": "ae49a76494c58fe0c30d96b5b7c2766f6f1eacf1b732d281df4ea36ae254a135",
+      "cut-firefox-revoke.json": "da4f1a2541fd0b1a35d11db98c7b0e58559864cfde46041157cee65815540f17",
+      "cut-webkit-revoke.json": "96edcb2925fbdde554aab7c85ac761a6599705e651a4d5883af8b2c9e99da4ce",
+      "cut.cjs": "48204689328ff3fb8be924664c74fb4d84c26edc56d91ecfa1586926a638ce8d",
+      "cut.py": "dbae293d1e82116f5e227bf6f24aae7556feae7721c9eec07520984a8bb52b39",
+      "deliver.py": "efc5e47cd58fc20cc72de59bf68a001d181bb9990a7f4f9dfadde25181d0a064",
+      "extra.cjs": "0bdc01e72c186a371c0204defbaabf27d60421bc51aa4ccc100a56ad95830a98",
+      "extra.cjschromium.json": "f9f4c5a7140cad275d90c040a3b5772bfdcb9753456dcaac367e1fa8518b649f",
+      "extra.cjsfirefox.json": "cfdbb2321fa2ab58e11997e2464e3cbaf2a0e2e433a04b249ab16fb87c794231",
+      "extra.cjswebkit.json": "293085071db6f80330578cfffd657dda98bcc8649d2f966eba1dc30574c54de6",
+      "fenced-webkit-expire.json": "3873c4ab9e11584916f3a9021f28e965f224b93a3ba4b1751e692fa7fba8615f",
+      "fenced-webkit-revoke.json": "c0cf1d6ddf3aca290b0877c7a19ebf4134677e9ce53066fe2e09b5f141a7ca81",
+      "fenced.cjs": "f9a86266f59106cc8d24e7d5bb9557b055a1964612c7c090094a70071415a0f7",
+      "fenced.py": "0605e6b23b440dc63de5a5ea8b6f726f4e55a35764daa815fd242370debdbd40",
+      "final-pytest.txt": "eefb5349b16e7f999891c857bf82325857248f4ccb1406a33fc1ea4586c61c79",
+      "finish.py": "03999f04cc080fffce31dfaaafa640ac5e32a39f67f030e8ca247ebf13859233",
+      "firefox-error-first.json": "29016fe895ab73b542eaf3d6dacb14277e6b2b73c3c20a583d1fecca1091caef",
+      "firefox-message.json": "4cf956e3d01e3adfd7c5ed742b3d78b599eb3f9c40e89cc2e3cef25b8d5737f7",
+      "firefox-repeat.json": "e57049f1726ce184356a3206e8748d16eefbaeee2716584c4863f6de8cf9be24",
+      "firefox-silent.json": "4a7f6e8c243c8d1eb8ebd308dbe40e5ab041141651e0bafed466aa21f3035262",
+      "firefox-terminate-first.json": "5bf92d6243efb13858b0031e59d08f7481dea8019850f73ed9cec0d68b5fd387",
+      "fixtures.json": "a50129936f9189eafaeeef2bdbaee7839ead0581cd0c3c53862df27332db083c",
+      "freeze.py": "2f7769bad7e06c3ee9779337daac4fd3d6811491e0420ddacdede9560f27bef3",
+      "geometry.js": "d1755ceff640f911a3f466b82194c3dce320e4c122e7615d1ae6ff1281cf2e65",
+      "grid.cjs": "ca54953efaf28f1ab161f95416575049db6093f7c991bb7c62393c3a26f017ff",
+      "input.js": "a77d77a35bfcd469b6d1b88377c6528aabc4e55a562e5a4094b6f421ed1c8997",
+      "keyboard.json": "c5704914d433a0288c6244084505064fb206714d339728edeab0e02acdd5a48a",
+      "keyboard.py": "46db0f96eba901a74e0221d55e6b56647eb9cfc2ddcb3e08debc2013c509ca05",
+      "legacy.cjs": "a07cefa6ef91e6a8b8510941501cd112425ea827b74a0e6453b53590ca75e110",
+      "legacy.cjs.json": "f0b4259854f7e199c167092f56015b5ad32ebc0bc61ab386cd3c38f646633f34",
+      "legacy2.cjs": "90f7177caa49629a165615f7441934cbf2ab964d5d29ea5a5d26ac36b87a1b52",
+      "legacy2.cjs.json": "116fb5d5ed84db2cff4f242399b686fec9e4353d1c2983fe2e7484cd2d391ccb",
+      "lineage.cjs": "457f92ed0e694325c308db3e233723d72991bcd9ef59f1698e87abb76e7aa0d9",
+      "lineage.json": "162f3b11c5ad735c659250ca748c79a85dde84ece674fb88719f6712f7dfa38a",
+      "lint.py": "8280c8994a511f6391627176913bca3d671d874b7aae00e3ddb8d3434202db36",
+      "listed.txt": "1d94584705613a8dcd35d005b93c62ad5fc9b8000191e7a451802e68f05c1a87",
+      "metadata.json": "f81eae1a1ad67de0efe2cd24f9eac7296916c29c4d95c25d9e96a9fe1201fdf2",
+      "metadata.py": "dc4cd0dc5560b6f92fe73086925cc84c42429fd32b2a438dae2d021300e26418",
+      "pins.py": "ff0a6a25bc7dbcd53f35bc9c60b6b42e8c85df6d14487354dc65b535f1a37f1a",
+      "plan-after.py": "1deec7211122034ebc9b24826c1ea6713f20353238a7834f4e72769c46efe995",
+      "plan-final.json": "7364406f7b6a4602b7bef4db9f266dc87adf02d75e5ee5076814ad2e121874f2",
+      "plan-final.py": "3453da010d99068be53d8e1a769b0ec7e769d8155e18d1d29e161222545849cb",
+      "plan.json": "7364406f7b6a4602b7bef4db9f266dc87adf02d75e5ee5076814ad2e121874f2",
+      "plan.py": "91ba0df832c3cb3e7aacec3e96b6addee75f6e1ff1b572d48ef1842da9f26651",
+      "producer-after.cjs": "8abed232a90c5a28343b08f84e7f191081d233840416777549b35ba83be5e643",
+      "producer-after.json": "bc89481eba254ed7c99c926e694cc139b6d24cc4d1e90637e0675b247d38e664",
+      "producer-final.cjs": "0021b0b97ee8ae5240907853db525e024652823b09c34603181991429b65cfa3",
+      "producer-final.json": "324acef95a60c02703846b2db00491140b86f68118760a9b1974376a5eb28811",
+      "producer-summary.txt": "b32816eeac84f45855b09a4208595b283ea96b1d2bc14d2ae75e206340dcd821",
+      "producer.cjs": "11018a5af48fe07475c034d0b8e884199c9fd53b75e82a37f83d0828c7e59e6b",
+      "producer.json": "449e129d0f7ef33308381084658b43e5b197995c9a43ba53805d8336bf2d23a6",
+      "recovery-chromium-terminate-first-1798355434333.json": "9f775c764e8c913b823471e4c5538545f3dda58f0fe12ad0c77da4c9be2f71b8",
+      "recovery-firefox-terminate-first-1798355441520.json": "aada0408ab14c43de0fb19637a404a36ee27ee348c55d531345c5b4c536ae879",
+      "recovery-webkit-terminate-first-1798355342161.json": "2393e1fd32cb0a498fa3560f77a96f3e954a413533594d0f157d78f3406f86ce",
+      "recovery.json": "4c55821d5eb007daf23654e077c268e08d21eef4c90a2e1cf157d096d007f769",
+      "red.txt": "0eef42f8d151c1d045e388eac777d07b4c85811ad1cd879b3f82f1b6b964627a",
+      "ruff-after.json": "342a80c9705cc096957c0c55b7d534913b50cef4d95670c3734608bf6b10e8ea",
+      "ruff-final.json": "342a80c9705cc096957c0c55b7d534913b50cef4d95670c3734608bf6b10e8ea",
+      "ruff.json": "342a80c9705cc096957c0c55b7d534913b50cef4d95670c3734608bf6b10e8ea",
+      "server.json": "13e4224726a953606f57e1dc3b10cc1e68fd1ede6827620b1eea9ff3818cb192",
+      "server.py": "89387eb4072208eccb41044f4ec1dda9b26e3bfcfa300cd1df2037a411bf32b9",
+      "source.json": "f0cf4dd59d29ca7a80f23b7f8f692d6d07c213fdc9a7787d28e30ebe70c8cc26",
+      "source.py": "01f95c32d802741743a5b3c4fda9b94cf0a95e8c220f3cc77207541a0ba4c327",
+      "spatial32.json": "328dd6e458c27759b560c9d368324bddc8da8fb56c75f4a9d37514719ae35ac7",
+      "suite0.json": "5be5e25cbea0c693749d962ec0674b3422ead39208af875ea7e4919828a64637",
+      "suite1.json": "6d6bf5b2121653de852aec39d3d33744d566f1037d6caed3bed8f3618876c647",
+      "suite2.json": "c59143e9256c76c2d6ee9754ba4412c564457e885c6af3cbeb29a689764d3333",
+      "suite3.json": "36cae7f2ec15bfb28ceb83795d25cfc9ed2bd435d3f252b83f4f10abf128226a",
+      "suites.py": "b17657f5f399242c9200e45e850fbb2ef8e2a760f68aa11600005c6b76194f71",
+      "summary.py": "1a2d30d4b26b9fd799e5eb32b5227021aec561b748ad4216b7b5fbf7b044ac4d",
+      "synthetic.json": "bcf16e35e1a84ec2d4786ada24ee0e0295b440bf0e0d85140d68a907fe802f92",
+      "synthetic.py": "ea2e95e38c303ba76e58b592b9fd5656e5eb853592915bf09803d55ef33ec168",
+      "tests.py": "cc92ef40c6d1281be50675e3982b1f66e231b8af4e3dda5f2c83e3cebd685dc6",
+      "webkit-error-first.json": "78e55d8015adf0fb6ae16279bc9f84080d84e39c1d07fa49a4f9a6e9688399d3",
+      "webkit-message.json": "a3c517b6e684bf2df2b5c6a3855f10043a2422cc3166f71ea3758d2f2a998c62",
+      "webkit-repeat.json": "00b2a6d0c295e43bee3b6a7eacf06a31d6aa82f7df2b079eeebdca55cc3733ef",
+      "webkit-silent.json": "50e058a31ab87631cfea7716acac509918a8a543efa8169a681ffd02a6e04c13",
+      "webkit-terminate-first.json": "9bb20705abb640e4c1800945a707eb5f3e0eaad5b0c2f5567ef7a8ed35bdb13e",
+      "worker.py": "f52e7aef7f4d4d7ca33881bf0758caaf7730ea560872bb415353523ad2f483ef",
+      "keyboard/analysis-check-1440.png": "a64ec3838aa2ccbf00950303f387b9333b571280b13a4540401c42d674fb29e8",
+      "keyboard/analysis-check-360.png": "50e31960cdf1e4b7ef2aef5867043778c6ac3e9e9b19106a4d1f3d8368adc432"
+    },
+    "sourceSHA256": {
+      "docs/echocore/spark/SP-00.md": "6b93207845243386ba6fee01cba8ef45300534387c17b9ff0fec7f688c5cbb00",
+      "docs/echocore/spark/verification.md": "5794260fd82ef1b11552117f94aad0340a7483ea93958f07f6113e985c2c90cd",
+      "docs/echocore/spark/changes-sp00-002.json": "5950b21e861547c4f25cde28ae8c826e3299108fefeddbbf1b1576d1fe16cef4",
+      "docs/echocore/spark/ruff.csv": "6143e3414a7d6a75826cd1033074ebd3f6378a32a4215084a15de229b99e8c3d",
+      "docs/echocore/spark/inventory.csv": "6e1ccaef732b0c4f104f20915d655d413ca6e257c67ec714a5691ad32e4b8fac",
+      "docs/echocore/spark/checks/worker.py": "f52e7aef7f4d4d7ca33881bf0758caaf7730ea560872bb415353523ad2f483ef",
+      "docs/echocore/spark/checks/worker.cjs": "854002466a396e1ead620d7a7600b2917b8fdcd43425a7134b596550dbdaecb0",
+      "docs/echocore/spark/checks/lineage.cjs": "d91a1fa30b6fb59e38908e2e319401257feee5db0fb58fbc100759090b42a1f1",
+      "scripts/echocore_pins.py": "1b6abf8410e2e5ad41d9d19662afa89db09d8b388a45e395ca709ca4172f4a93",
+      "frontend/src/device-worker.ts": "8a3d6141dae10ac70fccc39d338069c5e0f0de5746a5e7464471b4800b36b0b8",
+      "frontend/src/echocore/findings/observations.ts": "cef02f6954ad504ebcdc69716bce1aec198243fb961513196fbc56db2a3e24db",
+      "frontend/src/echocore/findings/reference.test.ts": "75a872eb40b72bc8e36f92648abcb1fab6bd4d2810f9689d6a88c4c187f4550f"
+    },
+    "ownerPlanSHA256": "4c272a1f69554ef9aaaafa033d6468ddfbd5827fb387bc0f2a9b0e3c7a1b529a",
+    "plan": {
+      "bytes": 389512,
+      "lf": 2069,
+      "cr": 0,
+      "lines": 2069,
+      "hash": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+      "amendments": [
+        1121,
+        1122,
+        1123,
+        1124,
+        1125,
+        1126,
+        1127,
+        1128,
+        1129,
+        1130,
+        1131,
+        1132,
+        1133,
+        1134,
+        1135,
+        1136,
+        1137,
+        1138,
+        1139,
+        1140,
+        1141,
+        1142,
+        1143,
+        1144,
+        1145,
+        1146,
+        1147,
+        1148,
+        1149,
+        1150,
+        1151,
+        1152,
+        1153,
+        1154,
+        1155,
+        1156,
+        1157,
+        1158,
+        1159,
+        1160,
+        1161
+      ],
+      "revised": [
+        657,
+        663,
+        664,
+        671,
+        675,
+        677,
+        712,
+        716,
+        758,
+        1062
+      ],
+      "cases": 60,
+      "conflicts": 23,
+      "phases": 17,
+      "rows": 526,
+      "flags": []
+    },
+    "structure": {
+      "docx": [
+        10392130,
+        798,
+        10,
+        166,
+        166,
+        29
+      ],
+      "headers": [
+        26,
+        69
+      ],
+      "tables": 66,
+      "widthErrors": [],
+      "ui": 203,
+      "status": {
+        "F / N / P / NR": 438,
+        "K / C-U / P / NR": 9,
+        "K / C-T / P / NR": 10,
+        "K / C-V / P / NR": 4,
+        "K / C-D / P / NR": 4,
+        "K / C-S / P / NR": 8,
+        "K / C-G / P / NR": 2,
+        "K / C-B / P / NR": 3,
+        "K / C-W / P / NR": 11,
+        "K / C-A / P / NR": 3,
+        "K / C-E / P / NR": 6,
+        "K / C-L / P / NR": 3,
+        "K / C-R / P / NR": 1,
+        "K / C-H / P / NR": 1,
+        "K / C-Q / P / NR": 2,
+        "K / C-M / P / NR": 2,
+        "K / C-I / P / NR": 7,
+        "K / C-C / P / NR": 2,
+        "K / C-K / P / NR": 3,
+        "K / C-J / P / NR": 2,
+        "K / C-P / P / NR": 1,
+        "K / C-F / P / NR": 2,
+        "K / C-N / P / NR": 1,
+        "K / C-O / P / NR": 1
+      },
+      "matrix": [
+        438,
+        88
+      ],
+      "uiFlags": [],
+      "coverageGroups": 27,
+      "atomic": 526,
+      "wordSlices": 12,
+      "fences": 2,
+      "end": true,
+      "normalizations": {
+        "bom": 389515,
+        "crlf": 391581,
+        "withoutFinalLF": 389511,
+        "trailingWhitespace": 0
+      }
+    },
+    "sourceIdentity": "BLOCKED",
+    "node": "22.12.0",
+    "npm": "10.9.0",
+    "build": {
+      "index.html": "67225712ecb2fa64665607c392bb4bd55a681c8444d53b71b65148712b8d8ae5",
+      "Briefing-6lCL_APO.js": "8a40fa494ecc5486bf1f892c6e2a77a517d035aa8eab924a5c894137c9d54674",
+      "Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+      "Chart-B6EY3kOA.js": "0167527a6eb3cf7f2c31360b9c23cd3e18b1728068471e2fab20e90d5a6402bc",
+      "Credits-DEqVDNJf.js": "594e5178e319a465112b566dacbd2858e799d0668f9e8f0987b75ebbb85b5b72",
+      "device-worker-COFJTiMi.js": "53b015f9395aa4592d440caf3f8b28c271782c968d3ec93a684d1a9d473b6f8e",
+      "Findings-CZj1KH0P.js": "bfad5895d6bdb0dd3eb2d22a2e9a60f36b0e7c7238cb86c94c426a553757aa60",
+      "index-BsODRguv.css": "ae6ab1b8ae61432037fabdaf28eb92cc4ddcfccbb606c9e4cc153d7030f592c1",
+      "index-oivOpxwE.js": "e7301414f3b8c68f7c257ba957245d2ac85ee262894a79b3c5d862468a14dbf4",
+      "LocalHistory-Dy30r6mr.js": "66f5bef424ccb4f01d9c13f6a78352ece2248e2049f6058d2d2995d766ff92ec",
+      "Management-BtCURbO-.js": "cb99e9631566882ec47b6cf3fd66aa6d126e1d4015f5b7d9bd0b6bc015927291",
+      "Participant-BiK8e4aH.css": "420d982942c7a1aa8c4710c1dba5431c10ff6ab4588cbb89e0aad2349b9f827f",
+      "Participant-DtQKHhsp.js": "146f725d64e14ef41bb20553801447c1503909722d8453dea8d4dfe322e48169",
+      "project-worker-BA2OkMXT.js": "d44ef463fa6d4951226267e7c0445afc15d56a035ba0290324bb24f193f08cf6",
+      "Rehearsal-wlk6g1lS.js": "2b20d922f488eaeae1cdd7c26c032112bc03d29a3c1c0d2a17d210ebcda2ef1c",
+      "settings-Dzvfc5C4.js": "6f1ef477e2bd304b59a30eb086ee064dda942ce4f6e48276b6a29a807a254899",
+      "Storage-BQJje9bS.js": "fe04d7fc2a248b6538b626c70564c70286d2eb4b7f2ecfc8c6798e97b61962c2",
+      "Telemetry-eSdtIFWN.js": "64a26bde079f09264f7ec9172b8f3217b15c67a89f87aba859b9b68d743470f0",
+      "timing-worker-BFEbn2UY.js": "c0b89beb4c0912a8f55a1cfe6cd439c40631a8409472f0535c1981c5d172ba3b",
+      "Views-CJgUSgee.js": "50d3bc2a6802c5b48f457855212ae023178d2d61ab9d740bc46444e4f60e0664",
+      "echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+      "echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+      "echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+      "echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+      "echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+      "echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+      "echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+    },
+    "bundleScan": {
+      "maps": 0,
+      "hits": 0,
+      "allowlist": 192
+    },
+    "initialChecks": [
+      {
+        "id": 0,
+        "cwd": ".",
+        "cmd": "uv pip check --python D:\\envs\\env\\Scripts\\python.exe",
+        "exit": 0,
+        "seconds": 0.2,
+        "lines": [
+          "Checked 125 packages in 33ms",
+          "All installed packages are compatible"
+        ]
+      },
+      {
+        "id": 1,
+        "cwd": ".",
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m scripts.validate",
+        "exit": 1,
+        "seconds": 0.14,
+        "lines": [
+          "ValueError: Analysis input drift frontend/src/echocore/findings/observations.ts"
+        ]
+      },
+      {
+        "id": 2,
+        "cwd": ".",
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m ruff check . --statistics",
+        "exit": 1,
+        "seconds": 0.2,
+        "lines": [
+          "241\tC408   \t[ ] unnecessary-collection-call",
+          "Found 509 errors."
+        ]
+      },
+      {
+        "id": 3,
+        "cwd": ".",
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m pytest -q tests/test_spatial_support.py tests/test_replay.py tests/test_production_auth.py --tb=no",
+        "exit": 0,
+        "seconds": 7.86,
+        "lines": [
+          "33 passed, 2 warnings in 6.76s"
+        ]
+      },
+      {
+        "id": 4,
+        "cwd": ".",
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m pytest -q --tb=no",
+        "exit": 0,
+        "seconds": 92.54,
+        "lines": [
+          "452 passed, 2 warnings in 91.29s (0:01:31)"
+        ]
+      },
+      {
+        "id": 5,
+        "cwd": "frontend",
+        "cmd": "npm.cmd ls --all --offline",
+        "exit": 0,
+        "seconds": 1.78,
+        "lines": []
+      },
+      {
+        "id": 6,
+        "cwd": "frontend",
+        "cmd": ".\\node_modules\\.bin\\tsc.cmd --noEmit",
+        "exit": 0,
+        "seconds": 5.61,
+        "lines": []
+      },
+      {
+        "id": 7,
+        "cwd": "frontend",
+        "cmd": ".\\node_modules\\.bin\\vitest.cmd run src/echocore/findings/reference.test.ts src/echocore/intelligence/model.test.ts src/echocore/spatial.test.ts src/echocore/replay.test.ts src/scouting.test.ts",
+        "exit": 0,
+        "seconds": 1.85,
+        "lines": [
+          "Test Files  5 passed (5)",
+          "Tests  47 passed (47)"
+        ]
+      },
+      {
+        "id": 8,
+        "cwd": "frontend",
+        "cmd": "npm.cmd test",
+        "exit": 0,
+        "seconds": 3.27,
+        "lines": [
+          "Test Files  29 passed (29)",
+          "Tests  188 passed (188)"
+        ]
+      },
+      {
+        "id": 9,
+        "cwd": "frontend",
+        "cmd": "npm.cmd run build",
+        "exit": 0,
+        "seconds": 11.75,
+        "lines": [
+          "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.",
+          "\u2713 built in 5.24s"
+        ]
+      },
+      {
+        "id": 10,
+        "cwd": "frontend",
+        "cmd": ".\\node_modules\\.bin\\playwright.cmd test --list",
+        "exit": 0,
+        "seconds": 2.03,
+        "lines": [
+          "Total: 103 tests in 33 files"
+        ]
+      },
+      {
+        "id": 11,
+        "cwd": ".",
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m scripts.startup",
+        "exit": 0,
+        "seconds": 2.45,
+        "lines": [
+          "{\"wall\": 1.5687586999993073, \"body_bytes\": 1259, \"api\": {\"cpu\": 1.21875, \"peak_sum_bytes\": 117424128, \"rss_bytes\": 117424128}, \"vite\": {\"cpu\": 0.953125, \"peak_sum_bytes\": 141676544, \"rss_bytes\": 139128832}, \"dist_bytes\": 1672366, \"runtime_packages\": 26, \"npm_packages\": 112}"
+        ]
+      }
+    ],
+    "validationRetest": {
+      "command": "python -B -m scripts.validate",
+      "exit": 0
+    },
+    "finalPytest": {
+      "command": "python -B -m pytest -q --tb=no",
+      "exit": 0,
+      "passed": 452
+    },
+    "integration": [
+      {
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration grid33",
+        "exit": 0,
+        "seconds": 220.94,
+        "summary": [
+          "grid33.spec.ts:6:3",
+          "grid33.spec.ts:6:3",
+          "grid33.spec.ts:6:3",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:183:5",
+          "grid33.spec.ts:312:1",
+          "  12 passed (3.6m)"
+        ]
+      },
+      {
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration preparation33",
+        "exit": 0,
+        "seconds": 91.4,
+        "summary": [
+          "preparation33.spec.ts:10:1",
+          "preparation33.spec.ts:40:1",
+          "preparation33.spec.ts:83:1",
+          "preparation33.spec.ts:145:1",
+          "preparation33.spec.ts:179:1",
+          "preparation33.spec.ts:213:1",
+          "preparation33.spec.ts:243:3",
+          "preparation33.spec.ts:243:3",
+          "preparation33.spec.ts:243:3",
+          "preparation33.spec.ts:290:3",
+          "preparation33.spec.ts:290:3",
+          "preparation33.spec.ts:374:1",
+          "  12 passed (1.5m)"
+        ]
+      },
+      {
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration foundations33 settings33 briefing33",
+        "exit": 0,
+        "seconds": 104.03,
+        "summary": [
+          "briefing33.spec.ts:3:1",
+          "foundations33.spec.ts:6:1",
+          "foundations33.spec.ts:28:1",
+          "foundations33.spec.ts:96:1",
+          "foundations33.spec.ts:182:1",
+          "foundations33.spec.ts:382:1",
+          "foundations33.spec.ts:421:1",
+          "foundations33.spec.ts:488:1",
+          "foundations33.spec.ts:730:1",
+          "foundations33.spec.ts:761:1",
+          "settings33.spec.ts:38:3",
+          "settings33.spec.ts:99:1",
+          "settings33.spec.ts:172:1",
+          "settings33.spec.ts:222:1",
+          "  14 passed (1.7m)"
+        ]
+      },
+      {
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration findings33 acceptance33",
+        "exit": 0,
+        "seconds": 113.56,
+        "summary": [
+          "acceptance33.spec.ts:4:1",
+          "findings33.spec.ts:3:1",
+          "findings33.spec.ts:310:1",
+          "  3 passed (1.8m)"
+        ]
+      }
+    ],
+    "diagnostics": {
+      "server.json": {
+        "revoked": {
+          "before": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "denial": [
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "clone": [
+            1,
+            2,
+            2,
+            30,
+            0,
+            2,
+            2
+          ],
+          "stale": [
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "cleanup": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "expired": {
+          "before": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "denial": [
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "clone": [
+            1,
+            2,
+            2,
+            30,
+            0,
+            2,
+            2
+          ],
+          "stale": [
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "cleanup": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "receipt": {
+          "before": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "expiredReceipt": 404,
+          "after": [
+            1,
+            1,
+            1,
+            15,
+            0,
+            2,
+            2
+          ],
+          "clone": [
+            1,
+            2,
+            2,
+            30,
+            0,
+            2,
+            2
+          ],
+          "stale": [
+            404,
+            404,
+            404,
+            404,
+            404
+          ],
+          "cleanup": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "brief.json": {
+        "revocation": {
+          "before": 1,
+          "read": 401,
+          "after": 1,
+          "cleanup": 0
+        },
+        "expiry": {
+          "before": 1,
+          "read": 401,
+          "after": 1,
+          "cleanup": 0
+        }
+      },
+      "legacy.cjs.json": [
+        {
+          "n": 0,
+          "stage": "confirm",
+          "errors": 0,
+          "compare": 0,
+          "opponent": {
+            "legacy": 0,
+            "focus": true
+          },
+          "own": {
+            "legacy": 0,
+            "focus": true
+          },
+          "dashboard": true,
+          "status": "PASS"
+        },
+        {
+          "n": 1,
+          "stage": "jump",
+          "errors": 0,
+          "oldRegion": 0,
+          "picker": "BUTTON",
+          "before": 1,
+          "deaths": true,
+          "status": "FAIL",
+          "reason": "Error",
+          "line": "legacy.cjs:44",
+          "dom": [
+            "#analysis/heatmap",
+            0,
+            1,
+            1,
+            1,
+            0,
+            5,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "stage": "jump",
+          "errors": 0,
+          "oldRegion": 0,
+          "picker": "BUTTON",
+          "before": 2,
+          "events1": 3,
+          "events0": 4,
+          "sameCell": true,
+          "deaths": true,
+          "status": "FAIL",
+          "reason": "Error",
+          "line": "legacy.cjs:44",
+          "dom": [
+            "#analysis/heatmap",
+            0,
+            1,
+            1,
+            1,
+            0,
+            4,
+            2
+          ]
+        }
+      ],
+      "legacy2.cjs.json": [
+        {
+          "n": 1,
+          "stage": "appearance",
+          "errors": 0,
+          "oldRegion": 0,
+          "picker": "BUTTON",
+          "before": 1,
+          "deaths": true,
+          "returnFocus": true,
+          "exact": true,
+          "legacyAppearance": 0,
+          "events": 1,
+          "violations": 0,
+          "status": "PASS"
+        },
+        {
+          "n": 2,
+          "stage": "appearance",
+          "errors": 0,
+          "oldRegion": 0,
+          "picker": "BUTTON",
+          "before": 2,
+          "events1": 3,
+          "events0": 4,
+          "sameCell": true,
+          "deaths": true,
+          "returnFocus": true,
+          "exact": true,
+          "legacyAppearance": 0,
+          "events": 4,
+          "violations": 0,
+          "status": "PASS"
+        }
+      ],
+      "keyboard.json": [
+        {
+          "width": 1440,
+          "selector": "summary",
+          "focused": true,
+          "hit": true,
+          "top": 500.59375,
+          "bottom": 546.890625,
+          "navBottom": 259.09375
+        },
+        {
+          "width": 1440,
+          "selector": ".ec-pair button",
+          "focused": true,
+          "hit": true,
+          "top": 502.390625,
+          "bottom": 546.390625,
+          "navBottom": 138
+        },
+        {
+          "width": 360,
+          "selector": "summary",
+          "focused": true,
+          "hit": true,
+          "top": 521.59375,
+          "bottom": 567.890625,
+          "navBottom": 228.09375
+        },
+        {
+          "width": 360,
+          "selector": ".ec-pair button",
+          "focused": true,
+          "hit": true,
+          "top": 523.421875,
+          "bottom": 567.421875,
+          "navBottom": 180
+        }
+      ],
+      "synthetic.json": [
+        {
+          "width": 1440,
+          "height": 900,
+          "block": "center",
+          "score": [
+            18,
+            80,
+            true,
+            true
+          ],
+          "nav": [
+            80,
+            138,
+            true,
+            true
+          ],
+          "heading": [
+            -110,
+            -64,
+            false,
+            false
+          ],
+          "radar": [
+            350,
+            699,
+            true,
+            false
+          ],
+          "button": [
+            303,
+            347,
+            true,
+            false
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "block": "start",
+          "score": [
+            18,
+            80,
+            true,
+            true
+          ],
+          "nav": [
+            80,
+            138,
+            true,
+            true
+          ],
+          "heading": [
+            -312,
+            -266,
+            false,
+            false
+          ],
+          "radar": [
+            148,
+            497,
+            true,
+            false
+          ],
+          "button": [
+            101,
+            145,
+            false,
+            true
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "block": "heading",
+          "score": [
+            18,
+            80,
+            true,
+            true
+          ],
+          "nav": [
+            80,
+            138,
+            true,
+            true
+          ],
+          "heading": [
+            148,
+            194,
+            true,
+            false
+          ],
+          "radar": [
+            608,
+            957,
+            true,
+            false
+          ],
+          "button": [
+            561,
+            605,
+            true,
+            false
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "block": "focus",
+          "score": [
+            18,
+            80,
+            true,
+            true
+          ],
+          "nav": [
+            80,
+            138,
+            true,
+            true
+          ],
+          "heading": [
+            148,
+            194,
+            true,
+            false
+          ],
+          "radar": [
+            608,
+            957,
+            true,
+            false
+          ],
+          "button": [
+            561,
+            605,
+            true,
+            false
+          ],
+          "focused": true,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "height": 900,
+          "block": "center",
+          "score": [
+            60,
+            122,
+            true,
+            true
+          ],
+          "nav": [
+            122,
+            180,
+            true,
+            true
+          ],
+          "heading": [
+            66,
+            112,
+            false,
+            true
+          ],
+          "radar": [
+            412,
+            678,
+            true,
+            false
+          ],
+          "button": [
+            741,
+            785,
+            true,
+            false
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "height": 900,
+          "block": "start",
+          "score": [
+            60,
+            122,
+            true,
+            true
+          ],
+          "nav": [
+            122,
+            180,
+            true,
+            true
+          ],
+          "heading": [
+            -156,
+            -110,
+            false,
+            false
+          ],
+          "radar": [
+            190,
+            456,
+            true,
+            false
+          ],
+          "button": [
+            519,
+            563,
+            true,
+            false
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "height": 900,
+          "block": "heading",
+          "score": [
+            60,
+            122,
+            true,
+            true
+          ],
+          "nav": [
+            122,
+            180,
+            true,
+            true
+          ],
+          "heading": [
+            190,
+            236,
+            true,
+            false
+          ],
+          "radar": [
+            536,
+            802,
+            true,
+            false
+          ],
+          "button": [
+            865,
+            909,
+            true,
+            false
+          ],
+          "focused": false,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "height": 900,
+          "block": "focus",
+          "score": [
+            60,
+            122,
+            true,
+            true
+          ],
+          "nav": [
+            122,
+            180,
+            true,
+            true
+          ],
+          "heading": [
+            85,
+            131,
+            false,
+            true
+          ],
+          "radar": [
+            431,
+            697,
+            true,
+            false
+          ],
+          "button": [
+            760,
+            804,
+            true,
+            false
+          ],
+          "focused": true,
+          "overflow": 0
+        }
+      ],
+      "producer.json": {
+        "positive": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw1",
+              1
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ],
+            [
+              "raw1",
+              "1767225601000000000",
+              12,
+              "utility"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "negative": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              null
+            ],
+            [
+              "raw1",
+              null
+            ],
+            [
+              "raw2",
+              null
+            ]
+          ],
+          "facts": [],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "conflict": {
+          "actions": 1,
+          "casts": 1,
+          "clean": false,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "flags": {
+          "signed": "FAIL",
+          "objective": "FAIL"
+        }
+      },
+      "producer-after.json": {
+        "positive": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw1",
+              1
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ],
+            [
+              "raw1",
+              "1767225601000000000",
+              12,
+              "utility"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "negative": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw1",
+              1
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "-31536000000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "-31535998000000000",
+              13,
+              "spike"
+            ],
+            [
+              "raw1",
+              "-31535999000000000",
+              12,
+              "utility"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "conflict": {
+          "actions": 1,
+          "casts": 1,
+          "clean": false,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "flags": {
+          "signed": "PASS",
+          "objective": "FAIL"
+        }
+      },
+      "producer-final.json": {
+        "positive": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw1",
+              1
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ],
+            [
+              "raw1",
+              "1767225601000000000",
+              12,
+              "utility"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "negative": {
+          "actions": 1,
+          "casts": 1,
+          "clean": true,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw1",
+              1
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "-31536000000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "-31535998000000000",
+              13,
+              "spike"
+            ],
+            [
+              "raw1",
+              "-31535999000000000",
+              12,
+              "utility"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "conflict": {
+          "actions": 1,
+          "casts": 1,
+          "clean": false,
+          "marks": [
+            [
+              "raw0",
+              0
+            ],
+            [
+              "raw2",
+              2
+            ]
+          ],
+          "facts": [
+            [
+              "raw0",
+              "1767225600000000000",
+              11,
+              "lineup"
+            ],
+            [
+              "raw2",
+              "1767225602000000000",
+              13,
+              "spike"
+            ]
+          ],
+          "eligible": [
+            "lineup"
+          ],
+          "tested": [
+            "lineup",
+            "loadout",
+            "opening",
+            "plant",
+            "defuse",
+            "casts"
+          ]
+        },
+        "flags": {
+          "signed": "PASS",
+          "objective": "PASS"
+        }
+      },
+      "recovery.json": [
+        {
+          "engine": "chromium",
+          "mode": "terminate-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 5,
+          "renew": 28,
+          "ready": 571
+        },
+        {
+          "engine": "chromium",
+          "mode": "terminate-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 9,
+          "renew": 19,
+          "ready": 564
+        },
+        {
+          "engine": "chromium",
+          "mode": "error-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 10,
+          "renew": 20,
+          "ready": 590
+        },
+        {
+          "engine": "chromium",
+          "mode": "error-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 4,
+          "renew": 18,
+          "ready": 549
+        },
+        {
+          "engine": "chromium",
+          "mode": "message",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 5,
+          "renew": 15,
+          "ready": 404
+        },
+        {
+          "engine": "chromium",
+          "mode": "message",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 3,
+          "renew": 11,
+          "ready": 397
+        },
+        {
+          "engine": "chromium",
+          "mode": "silent",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            27190
+          ],
+          "bar": 39195,
+          "renew": 39204,
+          "ready": 39613
+        },
+        {
+          "engine": "chromium",
+          "mode": "silent",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            787
+          ],
+          "bar": 12789,
+          "renew": 12800,
+          "ready": 13349
+        },
+        {
+          "engine": "chromium",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 3,
+          "health": [],
+          "bar": 2,
+          "renew": 10,
+          "ready": 579
+        },
+        {
+          "engine": "chromium",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 3,
+          "renew": 10,
+          "ready": 576
+        },
+        {
+          "engine": "chromium",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 3,
+          "health": [],
+          "bar": 4,
+          "renew": 14,
+          "ready": 535
+        },
+        {
+          "engine": "chromium",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 14,
+          "renew": 17,
+          "ready": 597
+        },
+        {
+          "engine": "firefox",
+          "mode": "terminate-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 4,
+          "renew": 27,
+          "ready": 847
+        },
+        {
+          "engine": "firefox",
+          "mode": "terminate-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 4,
+          "renew": 23,
+          "ready": 892
+        },
+        {
+          "engine": "firefox",
+          "mode": "error-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 6,
+          "renew": 27,
+          "ready": 907
+        },
+        {
+          "engine": "firefox",
+          "mode": "error-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 6,
+          "renew": 24,
+          "ready": 892
+        },
+        {
+          "engine": "firefox",
+          "mode": "message",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 7,
+          "renew": 37,
+          "ready": 949
+        },
+        {
+          "engine": "firefox",
+          "mode": "message",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 4,
+          "renew": 22,
+          "ready": 868
+        },
+        {
+          "engine": "firefox",
+          "mode": "silent",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            25994
+          ],
+          "bar": 38006,
+          "renew": 38019,
+          "ready": 38875
+        },
+        {
+          "engine": "firefox",
+          "mode": "silent",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            29078
+          ],
+          "bar": 41091,
+          "renew": 41098,
+          "ready": 41891
+        },
+        {
+          "engine": "firefox",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 3,
+          "health": [],
+          "bar": 4,
+          "renew": 22,
+          "ready": 874
+        },
+        {
+          "engine": "firefox",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 4,
+          "renew": 13,
+          "ready": 861
+        },
+        {
+          "engine": "firefox",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 3,
+          "health": [],
+          "bar": 4,
+          "renew": 23,
+          "ready": 780
+        },
+        {
+          "engine": "firefox",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 3,
+          "renew": 10,
+          "ready": 808
+        },
+        {
+          "engine": "webkit",
+          "mode": "terminate-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            469
+          ],
+          "bar": 12512,
+          "renew": 12569,
+          "ready": 14091
+        },
+        {
+          "engine": "webkit",
+          "mode": "terminate-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            27510
+          ],
+          "bar": 39556,
+          "renew": 39598,
+          "ready": 40992
+        },
+        {
+          "engine": "webkit",
+          "mode": "error-first",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 25,
+          "renew": 59,
+          "ready": 1415
+        },
+        {
+          "engine": "webkit",
+          "mode": "error-first",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 10,
+          "renew": 115,
+          "ready": 1428
+        },
+        {
+          "engine": "webkit",
+          "mode": "message",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 40,
+          "renew": 79,
+          "ready": 1779
+        },
+        {
+          "engine": "webkit",
+          "mode": "message",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 25,
+          "renew": 55,
+          "ready": 1566
+        },
+        {
+          "engine": "webkit",
+          "mode": "silent",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            26061
+          ],
+          "bar": 38119,
+          "renew": 38152,
+          "ready": 39489
+        },
+        {
+          "engine": "webkit",
+          "mode": "silent",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 0,
+          "health": [
+            27426
+          ],
+          "bar": 39478,
+          "renew": 39533,
+          "ready": 41117
+        },
+        {
+          "engine": "webkit",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 10,
+          "renew": 54,
+          "ready": 1521
+        },
+        {
+          "engine": "webkit",
+          "mode": "repeat",
+          "warm": false,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 8,
+          "renew": 52,
+          "ready": 1367
+        },
+        {
+          "engine": "webkit",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 1,
+          "deliveries": 1,
+          "health": [],
+          "bar": 25,
+          "renew": 52,
+          "ready": 1387
+        },
+        {
+          "engine": "webkit",
+          "mode": "repeat",
+          "warm": true,
+          "fault": 2,
+          "deliveries": 1,
+          "health": [],
+          "bar": 21,
+          "renew": 48,
+          "ready": 1462
+        }
+      ],
+      "spatial32.json": {
+        "cmd": "D:\\envs\\env\\Scripts\\python.exe -B -m benchmarks.integration spatial32 replay32 selection32 evidence32 activity32",
+        "exit": 1,
+        "seconds": 214.65,
+        "counts": [
+          "6 failed",
+          "1 passed"
+        ],
+        "markers": [
+          "activity32.spec.ts:8:1",
+          "evidence32.spec.ts:9:3",
+          "evidence32.spec.ts:9:3",
+          "evidence32.spec.ts:162:1",
+          "replay32.spec.ts:8:1",
+          "selection32.spec.ts:7:1",
+          "spatial32.spec.ts:8:1",
+          "activity32.spec.ts:8:1",
+          "TimeoutError:",
+          "Timeout 25000ms",
+          "activity32.spec.ts:29:47",
+          "evidence32.spec.ts:9:3",
+          "evidence32.spec.ts:22:28",
+          "evidence32.spec.ts:9:3",
+          "evidence32.spec.ts:22:28",
+          "replay32.spec.ts:8:1",
+          "TimeoutError:",
+          "Timeout 25000ms",
+          "replay32.spec.ts:139:56",
+          "selection32.spec.ts:7:1",
+          "TimeoutError:",
+          "Timeout 25000ms",
+          "selection32.spec.ts:58:49",
+          "selection32.spec.ts:62:3",
+          "spatial32.spec.ts:8:1",
+          "spatial32.spec.ts:102:51",
+          "activity32.spec.ts:8:1",
+          "evidence32.spec.ts:9:3",
+          "evidence32.spec.ts:9:3",
+          "replay32.spec.ts:8:1",
+          "selection32.spec.ts:7:1",
+          "spatial32.spec.ts:8:1",
+          "CalledProcessError:"
+        ]
+      },
+      "extra.cjschromium.json": {
+        "engine": "chromium",
+        "stage": "restart",
+        "geometry": [
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "center",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              93,
+              139,
+              false,
+              true
+            ],
+            "radar": [
+              353,
+              701,
+              true,
+              false
+            ],
+            "button": [
+              313,
+              357,
+              true,
+              false
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "start",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -106,
+              -60,
+              false,
+              false
+            ],
+            "radar": [
+              154,
+              502,
+              true,
+              false
+            ],
+            "button": [
+              114,
+              158,
+              false,
+              true
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              84,
+              130,
+              false,
+              true
+            ],
+            "radar": [
+              344,
+              692,
+              true,
+              false
+            ],
+            "button": [
+              304,
+              348,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              350,
+              true,
+              false
+            ],
+            "radar": [
+              784,
+              1132,
+              false,
+              false
+            ],
+            "button": [
+              744,
+              788,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              350,
+              true,
+              false
+            ],
+            "radar": [
+              784,
+              1132,
+              false,
+              false
+            ],
+            "button": [
+              744,
+              788,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "center",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              69,
+              116,
+              false,
+              true
+            ],
+            "radar": [
+              416,
+              682,
+              true,
+              false
+            ],
+            "button": [
+              772,
+              816,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "start",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -150,
+              -103,
+              false,
+              false
+            ],
+            "radar": [
+              197,
+              463,
+              true,
+              false
+            ],
+            "button": [
+              553,
+              597,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -150,
+              -103,
+              false,
+              false
+            ],
+            "radar": [
+              197,
+              463,
+              true,
+              false
+            ],
+            "button": [
+              553,
+              597,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              394,
+              true,
+              false
+            ],
+            "radar": [
+              694,
+              960,
+              true,
+              false
+            ],
+            "button": [
+              1050,
+              1094,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              394,
+              true,
+              false
+            ],
+            "radar": [
+              694,
+              960,
+              true,
+              false
+            ],
+            "button": [
+              1050,
+              1094,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          }
+        ],
+        "errors": 0,
+        "before": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "seed": {
+          "records": 56,
+          "rounds": 44,
+          "expiredSentinel": true
+        },
+        "rescan": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            365,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            764,
+            "terminate",
+            1
+          ],
+          [
+            782,
+            "send",
+            2,
+            "clear",
+            0
+          ],
+          [
+            790,
+            "terminate",
+            2
+          ]
+        ],
+        "restart": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "finalUI": [
+          "#selection",
+          false,
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "extra.cjsfirefox.json": {
+        "engine": "firefox",
+        "stage": "restart",
+        "geometry": [
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "center",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -128,
+              -81,
+              false,
+              false
+            ],
+            "radar": [
+              353,
+              701,
+              true,
+              false
+            ],
+            "button": [
+              313,
+              357,
+              true,
+              false
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "start",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -326,
+              -279,
+              false,
+              false
+            ],
+            "radar": [
+              154,
+              503,
+              true,
+              false
+            ],
+            "button": [
+              115,
+              159,
+              false,
+              true
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              125,
+              172,
+              true,
+              false
+            ],
+            "radar": [
+              606,
+              954,
+              true,
+              false
+            ],
+            "button": [
+              566,
+              610,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              351,
+              true,
+              false
+            ],
+            "radar": [
+              784,
+              1133,
+              false,
+              false
+            ],
+            "button": [
+              745,
+              789,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              351,
+              true,
+              false
+            ],
+            "radar": [
+              784,
+              1133,
+              false,
+              false
+            ],
+            "button": [
+              745,
+              789,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "center",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              69,
+              115,
+              false,
+              true
+            ],
+            "radar": [
+              415,
+              682,
+              true,
+              false
+            ],
+            "button": [
+              772,
+              816,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "start",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -150,
+              -103,
+              false,
+              false
+            ],
+            "radar": [
+              197,
+              463,
+              true,
+              false
+            ],
+            "button": [
+              553,
+              597,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -150,
+              -103,
+              false,
+              false
+            ],
+            "radar": [
+              197,
+              463,
+              true,
+              false
+            ],
+            "button": [
+              553,
+              597,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              394,
+              true,
+              false
+            ],
+            "radar": [
+              694,
+              960,
+              true,
+              false
+            ],
+            "button": [
+              1050,
+              1094,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              394,
+              true,
+              false
+            ],
+            "radar": [
+              694,
+              960,
+              true,
+              false
+            ],
+            "button": [
+              1050,
+              1094,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          }
+        ],
+        "errors": 0,
+        "before": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "seed": {
+          "records": 56,
+          "rounds": 44,
+          "expiredSentinel": true
+        },
+        "rescan": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            431,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            1002,
+            "terminate",
+            1
+          ],
+          [
+            1017,
+            "send",
+            2,
+            "clear",
+            0
+          ],
+          [
+            1104,
+            "terminate",
+            2
+          ]
+        ],
+        "restart": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "finalUI": [
+          "#selection",
+          false,
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "extra.cjswebkit.json": {
+        "engine": "webkit",
+        "stage": "restart",
+        "geometry": [
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "center",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -100,
+              -52,
+              false,
+              false
+            ],
+            "radar": [
+              382,
+              731,
+              true,
+              false
+            ],
+            "button": [
+              342,
+              386,
+              true,
+              false
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "start",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -334,
+              -286,
+              false,
+              false
+            ],
+            "radar": [
+              148,
+              497,
+              true,
+              false
+            ],
+            "button": [
+              108,
+              152,
+              false,
+              true
+            ],
+            "focused": false,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              -138,
+              -90,
+              false,
+              false
+            ],
+            "radar": [
+              344,
+              693,
+              true,
+              false
+            ],
+            "button": [
+              304,
+              348,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              352,
+              true,
+              false
+            ],
+            "radar": [
+              786,
+              1135,
+              false,
+              false
+            ],
+            "button": [
+              746,
+              790,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              18,
+              86,
+              true,
+              true
+            ],
+            "nav": [
+              86,
+              144,
+              true,
+              true
+            ],
+            "heading": [
+              304,
+              352,
+              true,
+              false
+            ],
+            "radar": [
+              786,
+              1135,
+              false,
+              false
+            ],
+            "button": [
+              746,
+              790,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "center",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              34,
+              82,
+              true,
+              false
+            ],
+            "radar": [
+              382,
+              648,
+              true,
+              false
+            ],
+            "button": [
+              738,
+              782,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "start",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -157,
+              -109,
+              false,
+              false
+            ],
+            "radar": [
+              191,
+              457,
+              true,
+              false
+            ],
+            "button": [
+              547,
+              591,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              -157,
+              -109,
+              false,
+              false
+            ],
+            "radar": [
+              191,
+              457,
+              true,
+              false
+            ],
+            "button": [
+              547,
+              591,
+              true,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "heading",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              395,
+              true,
+              false
+            ],
+            "radar": [
+              695,
+              961,
+              true,
+              false
+            ],
+            "button": [
+              1051,
+              1095,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          },
+          {
+            "width": 360,
+            "height": 900,
+            "block": "focus",
+            "score": [
+              60,
+              129,
+              true,
+              true
+            ],
+            "nav": [
+              129,
+              187,
+              true,
+              true
+            ],
+            "heading": [
+              347,
+              395,
+              true,
+              false
+            ],
+            "radar": [
+              695,
+              961,
+              true,
+              false
+            ],
+            "button": [
+              1051,
+              1095,
+              false,
+              false
+            ],
+            "focused": true,
+            "overflow": 0
+          }
+        ],
+        "errors": 0,
+        "before": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "seed": {
+          "records": 56,
+          "rounds": 44,
+          "expiredSentinel": true
+        },
+        "rescan": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            586,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            1477,
+            "terminate",
+            1
+          ],
+          [
+            1580,
+            "send",
+            2,
+            "clear",
+            0
+          ],
+          [
+            1594,
+            "terminate",
+            2
+          ]
+        ],
+        "restart": {
+          "records": 0,
+          "rounds": 0,
+          "expiredSentinel": false
+        },
+        "finalUI": [
+          "#selection",
+          false,
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "cut-chromium-expire.json": {
+        "engine": "chromium",
+        "mode": "expire",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1161,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            1696,
+            "send",
+            1,
+            "health",
+            1
+          ],
+          [
+            2126,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            4968,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            4988,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      },
+      "cut-chromium-revoke.json": {
+        "engine": "chromium",
+        "mode": "revoke",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1120,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            1657,
+            "send",
+            1,
+            "health",
+            1
+          ],
+          [
+            1987,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            4866,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            4886,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      },
+      "cut-firefox-expire.json": {
+        "engine": "firefox",
+        "mode": "expire",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1576,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            2937,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            5881,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            5898,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      },
+      "cut-firefox-revoke.json": {
+        "engine": "firefox",
+        "mode": "revoke",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1723,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            3086,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            6198,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            6597,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            6623,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      },
+      "cut-webkit-revoke.json": {
+        "engine": "webkit",
+        "mode": "revoke",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1386,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            2944,
+            "send",
+            1,
+            "health",
+            1
+          ],
+          [
+            3477,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            6445,
+            "send",
+            1,
+            "health",
+            3
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "reason": "AssertionError",
+        "line": "cut.cjs:59"
+      },
+      "fenced-webkit-expire.json": {
+        "engine": "webkit",
+        "mode": "expire",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1500,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            3081,
+            "send",
+            1,
+            "health",
+            1
+          ],
+          [
+            3591,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            7083,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            7202,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      },
+      "fenced-webkit-revoke.json": {
+        "engine": "webkit",
+        "mode": "revoke",
+        "stage": "reload",
+        "errors": 0,
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "shutdown": [
+          [
+            1405,
+            "send",
+            1,
+            "connect",
+            0
+          ],
+          [
+            3003,
+            "send",
+            1,
+            "health",
+            1
+          ],
+          [
+            3444,
+            "send",
+            1,
+            "open",
+            2
+          ],
+          [
+            6886,
+            "send",
+            1,
+            "health",
+            3
+          ],
+          [
+            6998,
+            "terminate",
+            1
+          ]
+        ],
+        "after": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "restored": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "ui": [
+          false,
+          false,
+          false
+        ],
+        "events": 1,
+        "violations": 0,
+        "access": "PASS",
+        "purge": "FAIL"
+      }
+    },
+    "rebuiltRecovery": [
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "warm": false,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 393
+      },
+      {
+        "engine": "chromium",
+        "version": "160.0.8195.19",
+        "warm": true,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 393
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "warm": false,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 638
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0",
+        "warm": true,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 635
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "warm": false,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 40122
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "warm": true,
+        "mode": "terminate-first",
+        "status": "PASS",
+        "elapsedMs": 40358
+      }
+    ],
+    "ruff": {
+      "existing": 509,
+      "introduced": 0,
+      "byRule": {
+        "I001": 38,
+        "S102": 1,
+        "C408": 241,
+        "RUF059": 3,
+        "FURB167": 15,
+        "UP007": 159,
+        "RUF007": 8,
+        "RUF017": 15,
+        "C401": 7,
+        "B023": 4,
+        "C413": 1,
+        "FURB163": 1,
+        "B008": 1,
+        "SIM102": 1,
+        "PERF102": 1,
+        "RUF100": 1,
+        "UP017": 1,
+        "SIM905": 6,
+        "PLW1510": 1,
+        "BLE001": 2,
+        "RUF015": 2
+      }
+    },
+    "ownerRows": {
+      "REQ-VISION-48-637": "PASS",
+      "REQ-VISION-48-638": "PASS",
+      "REQ-VISION-48-639": "PASS",
+      "REQ-VISION-48-640": "BLOCKED",
+      "REQ-VISION-48-641": "FAIL",
+      "REQ-VISION-48-642": "PASS",
+      "REQ-VISION-48-643": "PASS",
+      "REQ-VISION-48-644": "PASS",
+      "REQ-VISION-48-1121": "PASS"
+    },
+    "otherRows": {
+      "NOT_RUN": 517
+    },
+    "acceptance": {
+      "AT-BASE": "FAIL",
+      "Shared visual inspection": "PASS",
+      "Shared visual quality": "FAIL",
+      "CAP-01 preparation": "PASS",
+      "CAP-01": "NOT_RUN",
+      "G1": "FAIL",
+      "SP-01A": "BLOCKED"
+    }
+  }
+,
+  "remediation003": {
+    "handoff": "HANDOFF-SP-00-003",
+    "branch": "celeste-eureka",
+    "head": "6baee49cd4b99252c736a136cbe5001f1e092470",
+    "start": "2026-12-26T23:21:44-08:00",
+    "recorded": "2026-12-27T00:45:05-08:00",
+    "ownerDecision": {
+      "date": "2026-12-27",
+      "authoritativeLocalSha256": "6e5b465c9a97ff207c8e834258815750a1468e0f331d7d9fc40e2ea98a197ba0",
+      "bytes": 389512,
+      "lines": 2069,
+      "requirements": 526,
+      "discrepancy": "Owner accepted 45-byte discrepancy. Investigation stopped. G1 provenance veto removed.",
+      "status": "PASS"
+    },
+    "predecessorArchive": "c6601dbe4f49e94e51ac9b30319fe4e5dfc5cbf3fe526808f5795843a0a3e97d",
+    "sourceSHA256": {
+      ".vercelignore": "d7b8995d2cf62c7059c2d15aafb375e28d706af615b0c6bcf1a2aa9d8f731f90",
+      "backend/auth.py": "f45b8120de381aedc49280e923f5d48f878c021e294bc478567efe9c46cde278",
+      "backend/coach_work.py": "618927d980a2b0925cf2eb1749cd74e9faf42387eac240fce596a33caabd8f70",
+      "backend/jobs.py": "17236137f4acf5522d4d984d72e5ca6b83de3d5a017e37fd5972802a16a90d6a",
+      "backend/lab.py": "6ed09e71bcb576757fff90cb2651c3815f16dbe9fbc43c30c374632a9192976d",
+      "backend/printing.py": "109a9d1edf682b73b5772c29054e30155cc5210ad22d50cb6acdf6e210ce3d04",
+      "backend/reports.py": "94f2dded1fc3fda3b1698e5064b8757c5de131a16c4520b16d5e1c53d1644891",
+      "backend/scopes.py": "d6752b4e246a5dc432f9e35d9a089c50561ee5d7fbe74e5b6ea4ed1081e98795",
+      "docs/echocore/spark/changes-sp00-003.json": "dbfd0b55ee558b6b4c3c82ebdb90cbc11bdff99564106a16a679e56402e74521",
+      "docs/echocore/spark/checks/cutoff.cjs": "78d214c7327e3c077009a77163c88df25eba8803ed60acb3417bc93fa114b195",
+      "docs/echocore/spark/checks/cutoff.py": "b7ed633ec215cf7c60fa6e78f78cef6d8897ab8b3af86d5821a0985ee86970b3",
+      "docs/echocore/spark/checks/disposable.py": "0bfb5becbb0051a3429f5d639f3d94ee4528809bcbf15b739960483594f3d8ab",
+      "docs/echocore/spark/checks/isolated.cjs": "29d05d7ae6464b9c080b19609a102133db81cb80c32e7eeb46cacb485a5f3d95",
+      "docs/echocore/spark/checks/projections.cjs": "108a9c6d05b57fb6ec45dfd6d06e6fd9e14d6570fc962cc010b1686237389cba",
+      "docs/echocore/spark/checks/retention.py": "65593d31f7c86538c938c440eb5de772630e6252308dab5aa5d95b59c3401990",
+      "frontend/src/device-tactics.ts": "e7e1dabdd03c261bcfe77a87cb13325c407f8e75e85083f9ee58db0a0d4950bb",
+      "frontend/src/device-worker.ts": "8b679a624cf9ba2820152aa5ff4f14167c1775fddf3e8c2dffce2525c8107ab2",
+      "frontend/src/echocore/findings/observations.ts": "92782adf3044da9de918331d7bf7ac0e1c573b8dfbca6033f7ae7dd1beb17e12",
+      "frontend/src/echocore/intelligence/model.ts": "ad1eff8f7d1eb9ab67eaa5fc85e5a206e0516d3cdcbb65caab189b60a999dcc7",
+      "frontend/src/echocore/services/device.ts": "263f808ee16d4bffb02568abcf2c9da8cae0b77e415d0f3f9256cb085d9b0420",
+      "frontend/src/echocore/simulation/history.ts": "026a557cbe4ecf32bddf45ffb97fead17c5590c369d85eb55ca97711be9f6bfd",
+      "frontend/src/echocore/state/retention.ts": "a8e019ce814777848af6c6eec1ca8ccea30b18d97685d97a647c51cb8f04a418",
+      "frontend/src/echocore/state/session.ts": "81e2f678e207fd67e76ce01ca581f368e0fa95facb82f08526b97f4e70fe5e2d",
+      "scripts/echocore_pins.py": "0cb8de28aac36db47aeb93e598e728bb9f226b06a675c2b790ea9e6acd51a3ad",
+      "scripts/package.py": "8d252a9a525bb0ccbbfa93bcdadf6fb6a2e877cf25fa37a32a450a78107edf03",
+      "scripts/retention.py": "368b4fe7cd78236f9285f0c40829c72a0dc19d4972877d166dbb8d0643672179"
+    },
+    "evidenceRoot": "D:/Temp/Spark-SP00-003-2321",
+    "privateSHA256": {
+      "metadata.json": "ccf93a1a832997af4eb966c4656c3828d58fca7b639a5452b2e51094b91cb3d8",
+      "fixtures.json": "a50129936f9189eafaeeef2bdbaee7839ead0581cd0c3c53862df27332db083c",
+      "server.json": "a735eace01c3080239e6c8b4ca0ab28c2725bfafc77799f131373236927d072e",
+      "server-8.json": "3e1598f538e712f857292e47e6847b02be59503cd34935e957cfb734366cc816",
+      "storage-final.log": "756e36778d33ecd061bdb445f808f1c4f9d7d9a8931fd74bac21a38fb7b8d94a",
+      "local-final.log": "050b129dabed89c83e2b427faf8d7dc26762daa0566275be005ff08e323047b8",
+      "projpre.log": "a245b6393720e9da0da82817f7db50dc409749c4bb3785a4b3f99743e671935b",
+      "projections-final2.log": "0ada945387351247aeab0d07fe70218065e64da4bf81fc0bb346bb5ed2986755",
+      "lineage-final.log": "bbbd1a9e3fde48f4ce69f34cda49fe4c29bb6caa03f7b6cdf90e03d03ee5cb3a",
+      "match-final.log": "b0d5b8f8113c62481163a4e9be1ad8bd852df732af1c2749d12c7fb35733bc2a",
+      "parity-final.log": "2cd09e8bdafd76a8d75c29dafb6b6048fd057d4507f89460c03982546b9c9ca5",
+      "testfinal.log": "40b7c207cc96aeb1cd7ea8198ee4d4ae9565038556364a6571419194767530ab",
+      "tsfinal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "build5.log": "fe15ff0984aa896ecddabe35eb96a562b8c97c347728f025b5aef9d99d9f365e",
+      "valfinal.log": "961fe9754c1b347274ad76eeb04b7a8b04665c67d1c374d5c99356deda91b354",
+      "pytest5.log": "f870832fafadb2df0005c123c5316ddd1951160581b0b9e0ce0e617294b06d14",
+      "ruff5.json": "c49cdba184e3a5df425e76e8f3a96da14e2d1dd96b683ec7b00d373baeef0820",
+      "suites.log": "bda48a3750b22ff3d28f45bbfac6995ec88946e382a3585a964cd4e046f6296f",
+      "suites4.log": "6fbbebbe29e93e1d48a98f15761d8fb24205c73185b09922c0dae0bd1a45b73b",
+      "suites5.log": "5a521f7a59adb55e45cd1d88e5728c1e578d63a8f7610e7d171e9873811aabd9",
+      "worker5.log": "af22859b2c986c5939662b47e01c25937bf8f80b918a447b6758488d8b216433",
+      "runs.log": "faa241988b530e481924aeebdab14360e25d370e5b0df8398054df1830e55bb0",
+      "isolated.py": "2cbdaecceac638990072d32fffed75e266e2b96a4927984b71b4df9339a6d175",
+      "signed.py": "b518ccc1ba7d0db9e36a7f76f4af3d611955fcfcb52a1325b0489dcb500ee7af",
+      "suites.py": "083f130ad1655515de263079eba6a0bcabb9069c82aab4d06227a259912ed433",
+      "recovery-chromium-error-first-1798358582935.json": "fccca11631cc97facb2874992af7d0db7fd4fcb50096d4c3356158a3776794d7",
+      "recovery-chromium-message-1798358649366.json": "3e55460ee4ff13852197c36ac2d3c65e0b22db7446f7c18e23842575e225acee",
+      "recovery-chromium-repeat-1798358702890.json": "ae0d2f6ef764d3bcebbad67afd4672020c7956da0e5a2a343199606d52e5b00b",
+      "recovery-chromium-silent-1798358834211.json": "f46b680937a963e284835e38d3174ec0b2100b772c75682a980d388696bc83ce",
+      "recovery-chromium-terminate-first-1798358534190.json": "968a15f6d955d9915518d41b5599ce13d1588b7df4518de65236271c7924090c",
+      "recovery-firefox-error-first-1798358596126.json": "d94d8f02eec50acebcfb837c54ccfa0d034c09f76f74988f2b3d496719c98dd8",
+      "recovery-firefox-message-1798358662138.json": "3dc67bc5e3e50d727f0bdf655883f0b9e9de3c1d7c989d678e3fa22f8d7dee0c",
+      "recovery-firefox-repeat-1798358716832.json": "aea975c37b24500494a56eaf45d74485e608e114d3e8c010b39937d11a84cf26",
+      "recovery-firefox-silent-1798358929970.json": "59bde04d228e6bde235ac17fc6162a7b9832a9813810d97c9ab4639ca6a0211b",
+      "recovery-firefox-terminate-first-1798358544873.json": "ef9a02bcbb68f9d3c89ac1dc260642d07dd41c1843b3b12b2f97c0f73e93ad1e",
+      "recovery-webkit-error-first-1798358561899.json": "0e61c963cd4b93b9e8d883b890ece7af4b565db0673749326444799b3e2d594b",
+      "recovery-webkit-message-1798358613068.json": "a4e14b4a713af0faaf9a7eabd3e2b6d2fb2505a8937cc73209dc94144e93fd2d",
+      "recovery-webkit-repeat-1798358678217.json": "925cf50470d1a94c44a0062cccc4b1112f95ba613cb94969a9bb9d5a0063bff5",
+      "recovery-webkit-silent-1798358738250.json": "617b2685d6a2fa53e53f656c6c75e4dff07491c994075ca43e5531038cb15332",
+      "recovery-webkit-terminate-first-1798358435793.json": "69d488d024078193935f62b9f42d0e8b7560f3580260b890ad0eedee34082469",
+      "cut-chromium-consent.json": "5b6d445a4a828ba1e246682779663788b2caf7c13d51d0ead5f4af35963e4311",
+      "cut-chromium-expire.json": "23a110af8eb5277509cc0a1cf90028c7a62c2705fafe742f080f388672fcdc6d",
+      "cut-chromium-policy.json": "375676cf1c9adbd33cc5a4ce07c333e2080088091af7c78425b48b987ddb6454",
+      "cut-chromium-revoke.json": "f619fde351c22326559f415855010d7929fb7b8fb8dfe8f0919f5895f0a7906e",
+      "cut-firefox-consent.json": "d60a7f23d287caa8bb5d130470b0743ae184a6c1ea6bfdfec2f78f6b8727c9eb",
+      "cut-firefox-expire.json": "247076617670d9cabf274bce58c110e202faaca5c0a2bce611a539398e2213f1",
+      "cut-firefox-policy.json": "c7ac3948de9f018c934693402a466fc61b185f88b0ea2b3d0dfb6e01ec939ba5",
+      "cut-firefox-revoke.json": "49b4d562a2679e984d08d4c146c8b959df3bdb4abd9d94765a43e0e186371b16",
+      "cut-webkit-consent.json": "0c3e1d7c93bd7614cba3b832ec86c41ef19b467ddff37815ba4cdada3f5e4e31",
+      "cut-webkit-expire.json": "7384fc7a8131538453584db5806c814a79454c110012839bf1ffe440f690ea51",
+      "cut-webkit-policy.json": "3b5d0ea5d03fc17afeede0caefc12cc35520a7c3f2377ff8c17d944360d484c1",
+      "cut-webkit-revoke.json": "7af1124d41f617e8f3d7bd0cd4a923bc72c05daa9db33520e732463bd3e0ef74"
+    },
+    "groups": [
+      {
+        "command": "python -B D/isolated.py module benchmarks.integration grid33",
+        "exit": 0,
+        "passed": 12,
+        "seconds": 180.27
+      },
+      {
+        "command": "python -B D/isolated.py module benchmarks.integration preparation33",
+        "exit": 0,
+        "passed": 12,
+        "seconds": 70.31
+      },
+      {
+        "command": "python -B D/isolated.py module benchmarks.integration foundations33 settings33 briefing33",
+        "exit": 0,
+        "passed": 14,
+        "seconds": 85.29
+      },
+      {
+        "command": "python -B D/isolated.py module benchmarks.integration findings33 acceptance33",
+        "exit": 0,
+        "passed": 3,
+        "seconds": 89.94
+      }
+    ],
+    "worker": {
+      "chromium/error-first/cold": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/error-first/warm": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/message/cold": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/message/warm": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/repeat/cold": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/repeat/warm": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/silent/cold": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/silent/warm": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/terminate-first/cold": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "chromium/terminate-first/warm": {
+        "version": "160.0.8195.19",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/error-first/cold": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/error-first/warm": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/message/cold": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/message/warm": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/repeat/cold": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/repeat/warm": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/silent/cold": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/silent/warm": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/terminate-first/cold": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "firefox/terminate-first/warm": {
+        "version": "162.0",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/error-first/cold": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/error-first/warm": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/message/cold": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/message/warm": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/repeat/cold": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/repeat/warm": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "repeated-replacement",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/silent/cold": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/silent/warm": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/terminate-first/cold": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 1,
+        "violations": 0,
+        "status": "PASS"
+      },
+      "webkit/terminate-first/warm": {
+        "version": "27.2",
+        "errors": 0,
+        "stage": "verify",
+        "events": 0,
+        "violations": 0,
+        "status": "PASS"
+      }
+    },
+    "cutoffs": {
+      "cut-chromium-consent": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 75,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-chromium-expire": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 69,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-chromium-policy": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 415,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-chromium-revoke": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 57,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-firefox-consent": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 65,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-firefox-expire": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 99,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-firefox-policy": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 498,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-firefox-revoke": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 104,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-webkit-consent": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 67,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-webkit-expire": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 275,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-webkit-policy": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 822,
+        "errors": 0,
+        "purge": "PASS"
+      },
+      "cut-webkit-revoke": {
+        "pre": {
+          "records": 55,
+          "rounds": 43,
+          "expiredSentinel": false
+        },
+        "after": {
+          "records": 0
+        },
+        "restored": {
+          "records": 0
+        },
+        "ms": 201,
+        "errors": 0,
+        "purge": "PASS"
+      }
+    },
+    "serverColumnOrder": [
+      "scope",
+      "report",
+      "version",
+      "section",
+      "briefing",
+      "receipt"
+    ],
+    "server": {
+      "revoked": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "denied": [
+          401,
+          401,
+          401
+        ],
+        "ms": 13.41,
+        "restoredOffline": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expired": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "denied": [
+          401,
+          401,
+          401
+        ],
+        "ms": 12.83,
+        "restoredOffline": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "receipt": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ]
+      },
+      "policy": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "version": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "edges": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ]
+      },
+      "race": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pending": {
+        "before": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          2
+        ],
+        "control": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          15,
+          1,
+          1
+        ]
+      }
+    },
+    "browserIsolation": "PASS",
+    "syntheticRestore": "PASS",
+    "operationalBackups": "BLOCKED",
+    "sourceMaps": 0,
+    "exposurePatternHits": 0,
+    "dist": {
+      "index.html": "43d0089765c9db697247b62e00582c448962200efebd7ada29880dc5ff020397",
+      "Briefing-DrJ57oax.js": "be6565764e1832e0f5f7c891a278260ef45adba368c135af38f22a7e3ff9c985",
+      "Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+      "Chart-CPE426Se.js": "a85e5583264f0d3a8114bab5c19b09a71c74461282de3226228975ba82c88643",
+      "Credits-XAFClhAJ.js": "f72543768e58a3f485d38d7d495a936a3fb049eb9d19dc4de23e76227952fb7c",
+      "device-worker-Cn7e3ycK.js": "307064872a671d0550d0a0462c3d0a42baafe88152f5b148abf21f976c2ca478",
+      "Findings-D6CI7TLO.js": "8aa4647f4f106a25a669b75db852b7aa1c20aed6b0b196b723390f7ca0012992",
+      "index-B6haOVIx.js": "a5fa510b4cfb1394a35c0551e67d9ec84f8c478dea1ce2474fc3ddf1cb31e813",
+      "index-BsODRguv.css": "ae6ab1b8ae61432037fabdaf28eb92cc4ddcfccbb606c9e4cc153d7030f592c1",
+      "LocalHistory-qKE99we-.js": "112a01cb3005cd06901cee124d2ae4e81d515733baed1a88bdd4e519dfe1e90d",
+      "Management-DexYwyC7.js": "b1d100d7eed0c3074d368c1c73368bad012b1d586021421bab7cbe166a481229",
+      "Participant-BiK8e4aH.css": "420d982942c7a1aa8c4710c1dba5431c10ff6ab4588cbb89e0aad2349b9f827f",
+      "Participant-CTOD9k0s.js": "f13d89ef1731c0c3627f71d41f3d770b3932859879fd52e857f87d7ad953a02d",
+      "project-worker-DlxQcezm.js": "f5dd0c89e6d275a9bc59bb31c2c2efdd131fae007fc7ada487995423259a6ac6",
+      "Rehearsal-DSO43JLL.js": "90dba4157a1956ff0cc9188cb3824648dab277753c130529f7e7d3f458d7609b",
+      "settings-B-uOcOSi.js": "724145a95adfd10cefdb6abea56a187180151c90da21b3bc2f1689361d183e96",
+      "Storage-CDghbrsc.js": "1d63d06b6c0ca585dc9928525a20f6eca9d13fe97dfa3be89f72034d22065e96",
+      "Telemetry-Cm88uOqk.js": "e3bfc3ee6f3a132ea9bf389046de0b846ac5b9fe119314a50d1f5868d59b687a",
+      "timing-worker-BFEbn2UY.js": "c0b89beb4c0912a8f55a1cfe6cd439c40631a8409472f0535c1981c5d172ba3b",
+      "Views-BXsE8KHz.js": "610fd955c8fa5f4e1cfeb78e5fd64afcbed35ccf4cff6cc0b00c425edf20261f",
+      "echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+      "echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+      "echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+      "echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+      "echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+      "echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+      "echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+    },
+    "scope": {
+      "python": 452,
+      "vitest": 188,
+      "currentBrowsers": 41,
+      "worker": 30,
+      "terminationFirstSubset": 6,
+      "browserCutoffs": 12,
+      "additionalServerScenarios": 8,
+      "legacyFailuresPreserved": 6,
+      "ruff": 509
+    },
+    "requirements": {
+      "637": "PASS",
+      "638": "PASS",
+      "639": "PASS",
+      "640": "PASS",
+      "641": "BLOCKED",
+      "642": "PASS",
+      "643": "PASS",
+      "644": "PASS",
+      "1121": "PASS"
+    },
+    "status": {
+      "AT-BASE": "BLOCKED",
+      "visualBaseline": "PASS",
+      "visualQuality": "FAIL",
+      "CAP-01 preparation": "PASS",
+      "CAP-01": "NOT_RUN",
+      "SP-00": "BLOCKED",
+      "G1": "BLOCKED",
+      "SP-01A": "BLOCKED"
+    }
+  }
+}

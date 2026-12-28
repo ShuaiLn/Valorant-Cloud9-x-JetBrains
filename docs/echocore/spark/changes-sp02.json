@@ -1,0 +1,206 @@
+{
+  ".vercelignore": {
+    "prior": "40add51bfce0b4ead12c3fe5b319526b4e2078753420913e2faa6161551a3c76",
+    "current": "5adf61599f29df402ea02ddfc5fa6174d126ebad50dfb3257703e87e7b35dc08"
+  },
+  "frontend/e2e/briefing33.spec.ts": {
+    "prior": "76638dbf573f9a3b678c33632670557f7f4bbec66e5a99a6b281bf8bdd4d4d32",
+    "current": "7cbcb361aea9c1957eb8351ca3b881cd9136ef68383b119046f7d42d0063800a"
+  },
+  "frontend/e2e/deviceJourney.ts": {
+    "prior": "517ae50106ed7d21d3d39f75620cbf20f0f6aa40d35646f992e8cbbc75450d80",
+    "current": "51cf3bca96950a89bcd975d0fb400d62e62bb5efb16343689b7f4dba661d45cb"
+  },
+  "frontend/e2e/foundations33.spec.ts": {
+    "prior": "90f54936b97d0f1f925f930548318105c4309d6c03912b14d662c7bcb4077e2f",
+    "current": "53f0d8ea442296f660482a4bac6ca47b88ae5f1fb01e6b13c2825b5270da0c97"
+  },
+  "frontend/e2e/gridLifecycle.ts": {
+    "prior": "facd9e62a111315251d41a3e8d18f5147b44b63e2442f7c765f7b2fa00882a09",
+    "current": "fa19d3c4315cbfac7dcfc0db8ca6fbe21867eadd7617ce01405fa1780c0a8c0a"
+  },
+  "frontend/e2e/preparation33.spec.ts": {
+    "prior": "276a88e761e0cf9aaba21ca5f6286dd4c452f0cd7fd9637791464c486e525efb",
+    "current": "56e0e2dea45e3d01de9b042e16b6672df8465636ad6affea95aee8d991570842"
+  },
+  "frontend/src/echocore/app/Entry.tsx": {
+    "prior": "dc75a6e3ce82656c2d3be0114d3f4e1d192a73f2d28c0f1664fa85ae51494916",
+    "current": "ab9df3a53c5537a6a0b1a0fc7cc30d551cf6eba03dbed942a21f4495a2b1e5f7"
+  },
+  "frontend/src/echocore/app/Participant.tsx": {
+    "prior": "cf49d998893c8b922e00ebfd134e31ceb5f59cd214c0d78b1e2e2dc88dff7e4a",
+    "current": "03a9e9026437894897000222745c6781b52a74ed1b4631e33053e20915fdc65f"
+  },
+  "frontend/src/echocore/app/shell.css": {
+    "prior": "74055f5b33daf167dc2cdc8d11f6fdc8f6317b5919a3fd61f373f908f287dda1",
+    "current": "2b1b33fb42340f510d23a77c87382895d9bf6ea9e496446dce3f8e004e0fb7a0"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "7b649b5822a5fdcd5033f909bd926bf044f2f758bdf01bd0bb7586b0dbbdfc55",
+    "current": "5da605ee4a4829245e38112ab8cb10e16d78d4b42272a85e299fb27787f49d77"
+  },
+  "frontend/src/echocore/intelligence/Details.tsx": {
+    "prior": "57486cc01dca3fa17856a2dd32ff7ae47d367ca4189a58a49975c36b20d5f97e",
+    "current": "fd8cb4456891d2833dce91757068b262f5e2f8a466e93df629a7ce5be7d43931"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": "d31adb0d3de2eff35357099a1691344650d06c80360e7b066687e765a9e9da56",
+    "current": "0f274e72831485bc79d67c32b5b00fd1e11babd5a8f4d17efc60a49a966b843a"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": "8dc0e4a6871f5dcc39e6390ac1c353e48844c62143185c241680d8e2dd4ec0a0",
+    "current": "a20a875370781ed6088b33aad831f4abbc5790a59fdd5078c705587b6eca0e81"
+  },
+  "frontend/src/echocore/navigation/routes.ts": {
+    "prior": "285f37537e48da9e4d1d2b157858485c4289f56f550242354ce580de5ac13291",
+    "current": "a6bbef4177a950973574a258e94dd75f9badd2e39163340625d15eee0aebcb27"
+  },
+  "frontend/src/echocore/replay/Footage.tsx": {
+    "prior": "4bb9f7b904c09c0ba8a620984882013943fed74739eff6263f4418fe848e7c62",
+    "current": "f7477b18977360375baa76c4c62d9141fd7ac55942796d960ff92bedb6cfcf10"
+  },
+  "frontend/src/echocore/selection/Context.tsx": {
+    "prior": "916c4848f08bb9432a70573c8eb2bda19661d08accf03598d1f276c0dbb104c7",
+    "current": "1059c534fe80aad2cf683031f044eb73eab08d04f58afe8be972199cba51c5f4"
+  },
+  "frontend/src/echocore/selection/Coverage.tsx": {
+    "prior": "316063836f8e3eff96a45f38ac75cdb29232efe5294135e1709c3f1beddc15ad",
+    "current": "3e5232f3717f709b2eb91e19150579c3ac5188a5b70f6be975016f0b274054e8"
+  },
+  "frontend/src/echocore/selection/Directory.tsx": {
+    "prior": "7b27380a247299ef5fef551bd0dae46e55295bde4b1cd842279e53e68dfbdd72",
+    "current": "4b016ec5d3e8643cd4756de1c7b679e540fadfc9217237bb54ee06fdbde368cf"
+  },
+  "frontend/src/echocore/selection/Selection.tsx": {
+    "prior": "7fb67e93da9e7d6d68782195943deb2ddc6eb86718a35129bb97c69dd043cfed",
+    "current": "1b94c7d57d1dbd0935cc4ce61e4131c3a57a6c06661ba8c52108904ef81a387c"
+  },
+  "frontend/src/echocore/selection/model.ts": {
+    "prior": "92c549489a77dd06304fe3d13da687b1e128e2226468674cb29f80a6e52e2965",
+    "current": "60f1cef7414c2dfc46c67f34d830fd3acdf68f356f08e40c696fbb8d250512f6"
+  },
+  "frontend/src/echocore/selection/selection.css": {
+    "prior": "f3016f53b582cb7e047056adc9af264483fd868f915ef5fe2fc2bcd298b74014",
+    "current": "93ee8d4fd0c24ab5d53ca6dc88f45a899ef482e161b78d2f7d0f3bf1d4f8d256"
+  },
+  "frontend/src/echocore/selection/state.ts": {
+    "prior": "13da1f19fae7b2784fd5e3d35cc072f7e24a33fd17573023b43e0aa97414ae5a",
+    "current": "5c89ad6d8425f961961b7e39ac56bf86c163876add3dbce5e77a7e8e4a3c2ceb"
+  },
+  "frontend/src/echocore/services/Manager.tsx": {
+    "prior": "64678f4d036ee407622ce7d80ae58540cc39417d077385ff98b2f546581afadf",
+    "current": "0dd82bfb2558e3fd49d04ebf19b0c5bd548ee3abe19562a56df3d9eda1d2584a"
+  },
+  "frontend/src/echocore/services/Notifications.tsx": {
+    "prior": "a593c9cd64804031375c60f3c0a75c3b287092ef8899b341fed57c7c5952387d",
+    "current": "e50d5241c8be22834f21f4cd900989e817674e9327404c919856f3e284b03b9b"
+  },
+  "frontend/src/echocore/services/activity.tsx": {
+    "prior": "bef128872c2999ecaabdffc05a189a4cf77b1439825abeaadcd0e3f6be9f0172",
+    "current": "60ae396675603ccf0016fda60eefc803be777693caf29bc729bb051435fe7b18"
+  },
+  "frontend/src/echocore/services/device.ts": {
+    "prior": "144a7f067c55436669692b120d329ad84ba62921bf660d164e930b1158118f4d",
+    "current": "504901220e7bdd6a91e864c9cf30b16a4b12e93c91e6528137245a12df7cde19"
+  },
+  "frontend/src/echocore/services/preparation.ts": {
+    "prior": "74e040152840a4520f4f2d7ab48094cbebfc44cb651557984232ade4e5ba1724",
+    "current": "c88201d2c81f26deee185fec00e71d3947b8a331e58d442fedc815d6c46fa9ea"
+  },
+  "frontend/src/echocore/spatial/Field.tsx": {
+    "prior": "531ef3a4dd5f95c22c30fa1db72d91966918a092139a991f7eb164451b0e2b7d",
+    "current": "a0c926c2bae74e88d1d009202827dec1bea242b768ef19908fdfa8eb4e598e4f"
+  },
+  "frontend/src/echocore/workspace/DeviceEvidence.tsx": {
+    "prior": "5b5c9a592a2bab730d1a78e77639ba4b1b8f6d2abd224ce772a16acf036353a5",
+    "current": "3ee900b46c8eaf56d18aa6c4787262ae93a4f8978edb93a96cd73679fdeeb6dc"
+  },
+  "frontend/src/echocore/workspace/Form.tsx": {
+    "prior": "caed20fa1c14a145b5947c98129e000a34add84bd0dbc831ccf78a962b806f00",
+    "current": "19f38f8cd3949934f3e817fd9047798767a822dc9e25a11834b48bfbb31be543"
+  },
+  "frontend/src/echocore/workspace/Storage.tsx": {
+    "prior": "3256c6e188f6b084ebb05838a6abde52ee3bd9b2af2be2310bd63ab209460dae",
+    "current": "1ae562104bf7aa2cd5e89034496a7db2b9fcf0df0bc1a401f0fdc4713dbefcbe"
+  },
+  "frontend/src/echocore/workspace/Telemetry.tsx": {
+    "prior": "1d39077ee0dbca4989bf04867db6e7dfb5ba50840c9c38e8f9f7935b81d1c80b",
+    "current": "3e5d9fc35e677f6cfd4ef1270e7af3a20717afb16591819e5598871a06f03de4"
+  },
+  "frontend/src/echocore/workspace/Views.tsx": {
+    "prior": "4cdbc31f42e147f7bf730054e99041f52e647aeffe102b224354841810820a41",
+    "current": "bd416ac0e0820e596d136422334ec85baa1dc90deb9b5a328475a8f3b5e92a49"
+  },
+  "frontend/src/main.tsx": {
+    "prior": "864587c34f600414a7405ab089340e6678a12c72983b40747c7b200a32907c47",
+    "current": "1a491aed9bfea67b48c8b6c1788b036ff67e4d173ea525f940e86224b88d65c1"
+  },
+  "scripts/package.py": {
+    "prior": "90a687649454302fa24cb3b46cc7bad199fa028db7df7132888f7887726dd384",
+    "current": "d8ed43dc6d2c2951c302dbd7109f0d9be2adf1b7d67dc313879393a5e39404bc"
+  },
+  "docs/echocore/spark/checks/worker.py": {
+    "prior": "f52e7aef7f4d4d7ca33881bf0758caaf7730ea560872bb415353523ad2f483ef",
+    "current": "af244bd81a17f97779d03b7d74ba928804e5fc1f7f0df8db7a1018b8c0507ad5"
+  },
+  "docs/echocore/spark/checks/grid.cjs": {
+    "prior": "273d9e6d4fbe699dce6f889c204fb1f0fa629e446d1e681127fbceb30b138f68",
+    "current": "e84ae780aaa41c493a79dc960859a2f944ec4f993f578df42d91648a43d6b0e1"
+  },
+  "frontend/src/echocore/selection/Focus.tsx": {
+    "prior": null,
+    "current": "7eafe9c1cbcda6c817028ae24882c2fd5faebfb061825b71122ad4390d72d2a2"
+  },
+  "frontend/src/echocore/selection/draft.test.ts": {
+    "prior": null,
+    "current": "fb8c985ef3888494b4ff2b788c8873730f3b2f603964d6f014d350b33482505f"
+  },
+  "frontend/src/echocore/selection/header.css": {
+    "prior": null,
+    "current": "704151a01066b1c49077c856b6ebb0514bf5088a6bd6f03f8c5885b75bcf8b74"
+  },
+  "frontend/src/echocore/selection/inventory.ts": {
+    "prior": null,
+    "current": "cdb528137f7d11cc78079ce70c66f8f5f8d7fe3ce64c00ffe8109a07eba23673"
+  },
+  "frontend/src/echocore/selection/inventory.test.ts": {
+    "prior": null,
+    "current": "8dd5a637cbb4e6fecc407566144207aeb6e3e568607123d993077d0c3de5a89d"
+  },
+  "frontend/src/echocore/services/evidence.test.ts": {
+    "prior": null,
+    "current": "d001d18d2b6833dc28173a8aa67264d793c6f6331eeb7568652a18a22e099405"
+  },
+  "frontend/src/echocore/services/evidence.ts": {
+    "prior": null,
+    "current": "8eadfba98e9fb7ad5884fe13e9648471716d46375aa2feab10bb55b472d6612a"
+  },
+  "frontend/src/echocore/workspace/EvidenceLink.tsx": {
+    "prior": null,
+    "current": "b46469618d27711b8c1096c648724b310cb1979a2e78211eb539dab69e1eb5c9"
+  },
+  "frontend/src/echocore/workspace/evidence.css": {
+    "prior": null,
+    "current": "b9aea0fb5247c35632d30d68a50ef9ab175ca1bf0b95d9c56c73a4dec79c7f79"
+  },
+  "frontend/e2e/sparkDraft.ts": {
+    "prior": null,
+    "current": "7fe84a09cdbda2c87cf439a477e2bcb8d4ffb004ce3d7c4f8db2d99288526922"
+  },
+  "frontend/e2e/sparkLinks.ts": {
+    "prior": null,
+    "current": "f2555c0f39fce3dddbe0421ecdd6a2c229e1a07fb0435bf03ceade1b43823534"
+  },
+  "frontend/e2e/sparkRoutes.ts": {
+    "prior": null,
+    "current": "fc8996c0eeecbbf6ea464c74eb3948e42ae692cb712310d65b3aa4cc7b3a4e60"
+  },
+  "frontend/e2e/sparkHeader.ts": {
+    "prior": null,
+    "current": "e72f1c082332e99ad55dedee4cb2a8c43b11e0c14657cc53b3fb0ae1ef5e60aa"
+  },
+  "docs/echocore/spark/checks/dashboard.cjs": {
+    "prior": null,
+    "current": "053ba372b7be0102dfb4ecf8d7f0df2fc53bb5d8eed4da93bea5b345d2a79e2e"
+  }
+}

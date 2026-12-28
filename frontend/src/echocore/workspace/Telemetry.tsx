@@ -1,3 +1,4 @@
+import { EvidenceLink } from "./EvidenceLink";
 import { Picker } from "../design-system/Picker";
 import { useEffect, useState } from "react";
 import { Replay } from "../replay/Round";
@@ -68,6 +69,8 @@ type Report = {
   evidenceIds: string[];
 };
 type Links = {
+  id: string;
+  scopeId: string;
   parents: { date: string; target: string; version: string }[];
   limitations: string;
 };
@@ -110,6 +113,7 @@ export function Quality({
     return (
       <section aria-label="Telemetry quality">
         <Inspect
+          scope={scope}
           workspace={workspace}
           active={active}
           scopeId={scope.id}
@@ -188,6 +192,7 @@ export function Quality({
       </div>
       {entry ? (
         <Inspect
+          scope={scope}
           workspace={workspace}
           key={[scope.id, team, module, entry.id].join("/")}
           scopeId={scope.id}
@@ -203,6 +208,7 @@ export function Quality({
 }
 
 function Inspect({
+  scope,
   active,
   workspace,
   scopeId,
@@ -214,6 +220,7 @@ function Inspect({
   workspace?: Workspace;
   topic?: string;
   scopeId: string;
+  scope: Scope;
   filters: Record<string, string>;
   completed?: number;
 }) {
@@ -274,6 +281,8 @@ function Inspect({
       ac.signal,
     )
       .then((r) => {
+        if (r.scopeId !== scopeId || r.id !== report.evidenceIds[0])
+          throw Error("409");
         if (!ac.signal.aborted) setLinks(r);
       })
       .catch(() => {
@@ -602,14 +611,32 @@ function Inspect({
               </button>
               {inspect &&
                 links &&
-                links.parents.map((p) => (
-                  <p key={p.target}>
-                    <a href={p.target} target="_blank" rel="noreferrer">
-                      Source record · {p.date}
-                    </a>{" "}
-                    · revision {p.version.slice(0, 12)}
-                  </p>
-                ))}
+                links.parents.map((p) => {
+                  const entry = scope.teams[filters.team]?.modules[
+                    filters.module
+                  ]?.selected.find((row) => row.id === filters.matchId);
+                  return (
+                    entry && (
+                      <EvidenceLink
+                        key={p.target}
+                        scope={scope}
+                        refData={{
+                          ...entry,
+                          date: p.date,
+                          version: p.version,
+                          evidence: p.target,
+                        }}
+                        target={{
+                          kind: "coverage",
+                          owner: { team: filters.team, module: filters.module },
+                          limitations: links.limitations,
+                        }}
+                      >
+                        Source record · {p.date}
+                      </EvidenceLink>
+                    )
+                  );
+                })}
             </>
           )}
         </>
