@@ -44,17 +44,32 @@ export type Catalog = {
   portraits?: Record<string, string>;
 };
 let cached: Promise<Catalog> | undefined;
-let requests = 0;
 const media = "https://media.valorant-api.com/";
 const uuidPattern = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
 const assets = new Map<string, Promise<Uint8Array<ArrayBuffer>>>();
-// Share only bounded, public catalog bytes. No GRID identifiers or payloads
-// are ever accepted as URLs. The same request budget covers art and metadata.
+// Keep the map download budget independent of portrait encoding and resolution.
+async function readMapBytes(body: ReadableStream<Uint8Array>) {
+  const reader = body.getReader(),
+    data = new Uint8Array(1048576);
+  let length = 0;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (length + value.length > data.length) throw Error();
+      data.set(value, length);
+      length += value.length;
+    }
+  } finally {
+    await reader.cancel();
+  }
+  return data.slice(0, length);
+}
+// Only public catalog URLs are accepted. Never use GRID identifiers or payloads.
 function png(url: string, agent: boolean) {
   const known = assets.get(url);
   if (known) return known;
   const job = (async () => {
-    if (++requests > 20) throw Error("quota");
     const res = await fetch(url, {
       credentials: "omit",
       redirect: "error",
@@ -62,36 +77,25 @@ function png(url: string, agent: boolean) {
       signal: AbortSignal.timeout(10000),
     });
     if (!res.ok || !res.body) throw Error();
-    const reader = res.body.getReader(),
-      data = new Uint8Array(agent ? 262144 : 1048576);
-    let length = 0;
-    try {
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        if (length + value.length > data.length) throw Error();
-        data.set(value, length);
-        length += value.length;
-      }
-    } finally {
-      await reader.cancel();
-    }
+    const data = agent
+      ? new Uint8Array(await res.arrayBuffer())
+      : await readMapBytes(res.body);
     const header = new DataView(data.buffer);
     if (
-      length < 33 ||
+      data.length < 33 ||
       header.getUint32(0) !== 0x89504e47 ||
       header.getUint32(4) !== 0x0d0a1a0a ||
+      header.getUint32(8) !== 13 ||
       header.getUint32(12) !== 0x49484452 ||
       header.getUint32(16) !== header.getUint32(20) ||
-      !header.getUint32(16) ||
-      header.getUint32(16) > (agent ? 512 : 2048)
+      header.getInt32(16) <= 0 ||
+      (!agent && header.getUint32(16) > 2048)
     )
       throw Error();
-    return data.slice(0, length);
+    return data;
   })();
   assets.set(url, job);
   // A transient network failure may be retried by an explicit toggle.
-  // Every attempt still consumes the shared public request allowance.
   void job.catch(() => assets.delete(url));
   return job;
 }
@@ -142,7 +146,6 @@ export async function canPlace(reference: MapReference) {
 }
 export function catalog() {
   const read = async (path: string, cap: number) => {
-    if (++requests > 20) throw Error("quota");
     const res = await fetch("https://valorant-api.com/v1/" + path, {
       credentials: "omit",
       referrerPolicy: "no-referrer",

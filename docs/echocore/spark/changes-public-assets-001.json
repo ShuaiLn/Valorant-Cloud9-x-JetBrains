@@ -1,0 +1,18 @@
+{
+  "frontend/overlay-check.mjs": {
+    "prior": "ac51358d03fc6a2f2df853dc4230179565aedee66719724535748b170b93cdaa",
+    "current": "47d52dc4c84125d5008beabe3ccfab47ce970f396f923d94a631330238296634"
+  },
+  "frontend/src/echocore/spatial/Atlas.tsx": {
+    "prior": "b92642999bcc8303abdf9f73417da5a7da8a569f411b39f2b842dc0601efc45c",
+    "current": "c1fe7bc3275bd3407a56a5258cba5b04fe3f4f8ec31c8d329d2034326c924c11"
+  },
+  "frontend/src/heat-plane.ts": {
+    "prior": "6fdeb4f6fed642b3722c2274b15056e7ceeb6b2509935bde4b5b2f3a346d1f7e",
+    "current": "844479aed25f7ef863606461685223d7770a677d7aca24885c22a230eff18e5e"
+  },
+  "frontend/src/spatial.test.ts": {
+    "prior": "a33eeb252417c0bd59fdc8b620dc36232954dd59a54474b5a334a3323227ef04",
+    "current": "c44511b1748be8bc4984f82cc439423b0a0135a1c4dfa05da51897defa6e220f"
+  }
+}

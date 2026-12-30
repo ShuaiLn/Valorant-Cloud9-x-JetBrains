@@ -1,4 +1,4 @@
-// Optional public-only browser check. No account, event input, saved image or app server.
+// Decode the live public portraits and pinned maps through the application loaders.
 import { chromium, expect } from "@playwright/test";
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
@@ -9,10 +9,16 @@ const { outputFiles } = await build({
   stdin: {
     resolveDir: dir,
     contents: `
-      import { catalog, referenceFor, overlayArt, deviceMap, canPlace } from "./src/heat-plane";
+      import { catalog, portrait, referenceFor, overlayArt, deviceMap, canPlace } from "./src/heat-plane";
       import pins from "./src/overlay-catalog.json";
       window.check = async () => {
         const current = await catalog();
+        const icons = [...new Set(Object.values(current.portraits ?? {}))];
+        if (icons.length !== 30) throw Error("Expected 30 verified agent portraits");
+        for (const icon of icons) {
+          const image = await createImageBitmap(await portrait(icon));
+          image.close();
+        }
         const maps = [];
         for (const pin of pins.maps) {
           if (pin.name==="lotus") {
@@ -41,7 +47,8 @@ const { outputFiles } = await build({
             maps.push(pin.name);
           }
         }
-        return {build:current.version, maps};
+        for (const icon of icons) await portrait(icon);
+        return {build:current.version, maps, portraits: icons.length};
       };
     `,
   },
@@ -63,13 +70,12 @@ try {
         body: "<!doctype html>",
       });
     if (
-      seen.size >= 20 ||
       seen.has(url) ||
       r.method() !== "GET" ||
       r.headers().referer ||
       r.headers().cookie ||
       r.headers().authorization ||
-      !/^https:\/\/(valorant-api\.com\/v1\/(maps|agents|version)|media\.valorant-api\.com\/maps\/[a-f0-9-]{36}\/displayicon\.png)$/.test(
+      !/^https:\/\/(valorant-api\.com\/v1\/(maps|agents|version)|media\.valorant-api\.com\/(maps\/[a-f0-9-]{36}\/displayicon|agents\/[a-f0-9-]{36}\/displayicon(small)?)\.png)$/.test(
         url,
       )
     ) {
@@ -83,14 +89,17 @@ try {
   await page.addScriptTag({ content: outputFiles[0].text });
   const checked = await page.evaluate(() => window.check());
   expect(violations).toEqual([]);
-  expect(seen.size).toBe(3 + checked.maps.length);
+  expect(new Set(checked.maps).size).toBe(13);
+  expect(seen.size).toBe(3 + checked.maps.length + checked.portraits);
   console.log(
     "Edge",
     browser.version(),
     checked.build,
     checked.maps.join(", "),
+    checked.portraits,
+    "live portraits",
     seen.size,
-    "public requests",
+    "distinct requests",
   );
 } finally {
   await browser.close();

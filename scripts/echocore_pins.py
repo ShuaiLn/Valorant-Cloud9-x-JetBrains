@@ -113,15 +113,31 @@ def checked_predecessor():
     require(sha(latest_sp) == SP003_PIN, "SP-00 remediation record drift")
 
 
+    assets = latest_sp.with_name("changes-public-assets-001.json")
+    require(sha(assets) == "92a2accfa469f78e5fda64289bd918aa01ec2907d54a3c0ac121692a7c6d7426", "Public asset transition drift")
+    asset_changes = json.loads(assets.read_bytes())
+    portraits = assets.with_name("changes-public-assets-002.json")
+    require(sha(portraits) == "03f34208b88ada9e5437c3f26615ab6530e5803b0460d31ab683a5bbae79c37a", "Portrait transition drift")
+    portrait_changes = json.loads(portraits.read_bytes())
+    for name, change in portrait_changes.items():
+        require(asset_changes[name]["current"] == change["prior"], "Portrait predecessor drift " + name)
+    for name, change in asset_changes.items():
+        expected = portrait_changes.get(name, change)["current"]
+        require(sha(name) == expected, "Public asset input drift " + name)
+
+    def before_assets(path):
+        name = Path(path).as_posix()
+        return asset_changes[name]["prior"] if name in asset_changes else sha(path)
+
     integrated_delivery = latest_sp.with_name("changes-sp14.json")
     require(sha(integrated_delivery) == "3b81d8d0de878604cc34dedecfb6608546227d7168507968426018d5723ec64a", "SP-14 transition drift")
     integrated_changes = json.loads(integrated_delivery.read_bytes())
     for name, change in integrated_changes.items():
-        require(sha(name) == change["current"], "SP-14 input drift " + name)
+        require(before_assets(name) == change["current"], "SP-14 input drift " + name)
 
     def before_integrated(path):
         name = Path(path).as_posix()
-        return integrated_changes[name]["prior"] if name in integrated_changes else sha(path)
+        return integrated_changes[name]["prior"] if name in integrated_changes else before_assets(path)
 
     interface_delivery = latest_sp.with_name("changes-sp13.json")
     require(sha(interface_delivery) == "9abd9524f365a2beb0da08200a3e263a3a8e7c12c748eb292d36cbb6de4e96d4", "SP-13 transition drift")

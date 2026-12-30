@@ -1,4 +1,5 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+import { PNG } from "pngjs";
 import pins from "./overlay-catalog.json";
 import {
   geometry,
@@ -15,6 +16,7 @@ import {
   residuals,
   portrait,
   mapArt,
+  catalog as loadCatalog,
   canPlace,
   deviceMap,
   type Atlas,
@@ -394,6 +396,98 @@ test("local metadata inherits confirmation only within the identical retained se
 test("images reject arbitrary urls before a request", async () => {
   await expect(portrait("https://invalid.example/icon")).rejects.toThrow();
   await expect(mapArt(atlas.displayIcon + "?other")).rejects.toThrow();
+});
+test.each([512, 1024])(
+  "caches a large valid %i px portrait intact",
+  async (size) => {
+    const icon = `https://media.valorant-api.com/agents/00000000-0000-0000-0000-${String(size).padStart(12, "0")}/displayicon.png`;
+    const bytes = PNG.sync.write(new PNG({ width: size, height: size }), {
+      deflateLevel: 0,
+    });
+    expect(bytes.length).toBeGreaterThan(256 * 1024);
+    const read = vi.fn(async () => new Response(new Uint8Array(bytes)));
+    vi.stubGlobal("fetch", read);
+    try {
+      const [first, second] = await Promise.all([
+        portrait(icon),
+        portrait(icon),
+      ]);
+      expect(first.type).toBe("image/png");
+      expect(Buffer.from(await first.arrayBuffer()).equals(bytes)).toBe(true);
+      expect(second.size).toBe(bytes.length);
+      expect((await portrait(icon)).size).toBe(bytes.length);
+      expect(read).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+test("portrait retries after upstream throttling and invalid PNGs", async () => {
+  const icon = `https://media.valorant-api.com/agents/${uuid}/displayicon.png`;
+  const png = (width: number) =>
+    new Uint8Array(PNG.sync.write(new PNG({ width, height: 1 })));
+  const read = vi
+    .fn(async () => new Response(png(1)))
+    .mockResolvedValueOnce(new Response(null, { status: 429 }))
+    .mockResolvedValueOnce(new Response(png(1).slice(0, 24)))
+    .mockResolvedValueOnce(new Response(new Uint8Array(64)))
+    .mockResolvedValueOnce(new Response(png(2)));
+  vi.stubGlobal("fetch", read);
+  try {
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      await expect(portrait(icon)).rejects.toThrow();
+      expect(read).toHaveBeenCalledTimes(attempt);
+    }
+    await expect(portrait(icon)).resolves.toBeInstanceOf(Blob);
+    expect(read).toHaveBeenCalledTimes(5);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+test("public images and catalog share in-flight reads and retry failures after 20 requests", async () => {
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+    "base64",
+  );
+  const fetchAsset = vi.fn(async (url: string) => {
+    if (url.endsWith(".png")) return new Response(png);
+    const data = url.endsWith("/version")
+      ? { version: pins.version }
+      : url.endsWith("/maps")
+        ? [atlas]
+        : [{ displayName: "Jett", role: { displayName: "Duelist" } }];
+    return Response.json({ data });
+  });
+  const limited = async () => new Response(null, { status: 429 });
+  vi.stubGlobal("fetch", fetchAsset);
+  try {
+    const icons = Array.from(
+      { length: 22 },
+      (_, i) =>
+        `https://media.valorant-api.com/agents/00000000-0000-0000-0000-${String(i).padStart(12, "0")}/displayiconsmall.png`,
+    );
+    for (const icon of icons) {
+      const [a, b] = await Promise.all([portrait(icon), portrait(icon)]);
+      expect([a.size, b.size]).toEqual([png.length, png.length]);
+    }
+    fetchAsset.mockImplementationOnce(limited);
+    await expect(loadCatalog()).rejects.toThrow();
+    const [first, second] = await Promise.all([loadCatalog(), loadCatalog()]);
+    expect(second).toBe(first);
+    expect(first.maps).toEqual([atlas]);
+    expect(first.roles.jett).toBe("Duelist");
+    fetchAsset.mockImplementationOnce(limited);
+    await expect(mapArt(atlas.displayIcon)).rejects.toThrow();
+    const bitmap = { width: 1, height: 1 };
+    vi.stubGlobal("createImageBitmap", async () => bitmap);
+    await expect(mapArt(atlas.displayIcon)).resolves.toBe(bitmap);
+    for (const icon of icons.reverse()) await portrait(icon);
+    await mapArt(atlas.displayIcon);
+    expect(await loadCatalog()).toBe(first);
+    expect(fetchAsset).toHaveBeenCalledTimes(icons.length + 4 + 2);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 test("framing limits an isolated location without altering source samples or shared scales", () => {
   const points: Point[] = Array.from({ length: 15 }, (_, i) => [

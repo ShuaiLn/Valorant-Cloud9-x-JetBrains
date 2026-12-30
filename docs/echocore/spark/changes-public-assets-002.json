@@ -1,0 +1,14 @@
+{
+  "frontend/overlay-check.mjs": {
+    "prior": "47d52dc4c84125d5008beabe3ccfab47ce970f396f923d94a631330238296634",
+    "current": "c4eb5157f613be7490995b991265808b85185d88fcc1bfd7b1307725ab3c1047"
+  },
+  "frontend/src/heat-plane.ts": {
+    "prior": "844479aed25f7ef863606461685223d7770a677d7aca24885c22a230eff18e5e",
+    "current": "d991c43fec912a5dc80abfdee27392619f63c84c096f1855a41f0132b8cc910b"
+  },
+  "frontend/src/spatial.test.ts": {
+    "prior": "c44511b1748be8bc4984f82cc439423b0a0135a1c4dfa05da51897defa6e220f",
+    "current": "6f28fd499ee62cde9658cec704887d646676554b502b3d00d842792bc1a2f209"
+  }
+}

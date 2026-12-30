@@ -628,13 +628,11 @@ function useOverlay(
         set({
           ref,
           error:
-            reason === "quota"
-              ? "The public asset request limit was reached."
-              : reason === "Catalog geometry changed"
-                ? "Could not verify the catalog geometry. The reviewed layout differs."
-                : reason === "Catalog image changed"
-                  ? "Could not verify the image. Its digest differs from the reviewed artwork."
-                  : "Could not verify or load the map image. The request failed or the file was invalid.",
+            reason === "Catalog geometry changed"
+              ? "Could not verify the catalog geometry. The reviewed layout differs."
+              : reason === "Catalog image changed"
+                ? "Could not verify the image. Its digest differs from the reviewed artwork."
+                : "Could not verify or load the map image. The request failed or the file was invalid.",
         });
       });
     return () => {
