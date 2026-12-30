@@ -1,6 +1,6 @@
 import { prepareAxis, stagedAxis } from "./prepareAxis";
 import { useState, useMemo, useRef, useEffect, useLayoutEffect } from "react";
-import { trailTail } from "../../spatial";
+import { change, trailTail } from "../../spatial";
 import { scale, validatePage } from "./index";
 import type { Page, Props, ReplayRead } from "./model";
 import type { Position } from "../state/replay";
@@ -10,6 +10,8 @@ export function useClock(
   read: ReplayRead,
   saved?: Position,
 ) {
+  const [playing, play] = useState(false),
+    [speed, rate] = useState(saved?.speed ?? 1);
   const [version, retry] = useState(0),
     [failure, fail] = useState(false);
   const [seed] = useState(() =>
@@ -62,6 +64,7 @@ export function useClock(
       (error instanceof Error && /^5\d\d$/.test(error.message));
     retryPoint.current = temporary ? confirmed.current : undefined;
     if (!temporary) confirmed.current = undefined;
+    play(false);
     fail(true);
     cache([]);
     open(undefined);
@@ -72,8 +75,9 @@ export function useClock(
   const last = (base?.total ?? 0) - 1;
   const seek = (n: number) => {
     if (n < 0 || n > last || !Number.isSafeInteger(n)) return;
-    if (n !== wantedRef.current) inFlight.current?.abort();
+    if (n !== wantedRef.current && !playing) inFlight.current?.abort();
     wantedRef.current = n;
+    play(false);
     request(n);
     if (pages.some((p) => contains(p, n))) commit(n);
   };
@@ -128,7 +132,12 @@ export function useClock(
     return () => ac.abort();
   }, [path, version]);
   const end = page ? page.start + page.events.length : 0;
-  const needed = wanted !== index ? wanted : -1;
+  const needed =
+    wanted !== index
+      ? wanted
+      : playing && page?.nextCursor && !pages.some((p) => contains(p, end))
+        ? end
+        : -1;
   const cursor = needed === end ? page?.nextCursor : null;
   useEffect(() => {
     if (!base || !axis || needed < 0 || pages.some((p) => contains(p, needed)))
@@ -176,6 +185,8 @@ export function useClock(
       ac.abort();
     };
   }, [base, axis, needed, cursor, path, wanted === index]);
+  const nextPage = pages.find((p) => contains(p, index + 1));
+  const delta = change(row, nextPage?.events[index + 1 - nextPage.start]);
   const history = useMemo(() => {
     if (!page) return [];
     const prev = pages.find((p) => p.start + p.events.length === page.start);
@@ -187,6 +198,45 @@ export function useClock(
       ),
     ];
   }, [page, index, pages]);
+  // Anchor deadlines to elapsed time. A late paint cannot skip a source ordinal.
+  const deadline = useRef(0);
+  useLayoutEffect(() => {
+    if (!playing || wanted !== index) {
+      deadline.current = 0;
+      return;
+    }
+    if (index === last || delta?.stop || !axis) {
+      play(false);
+      return;
+    }
+    if (!delta) {
+      deadline.current = 0;
+      return;
+    }
+    const due = (deadline.current || performance.now()) + delta.ms / speed;
+    let id = 0;
+    function advance(now: number) {
+      if (now < due) {
+        id = requestAnimationFrame(advance);
+        return;
+      }
+      deadline.current = due;
+      wantedRef.current = index + 1;
+      request(index + 1);
+      commit(index + 1);
+    }
+    id = requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(id);
+  }, [playing, index, wanted, speed, delta?.ms, delta?.stop, axis]);
+  useEffect(() => {
+    const pause = () => play(false);
+    document.addEventListener("visibilitychange", pause);
+    document.addEventListener("echocore-pause", pause);
+    return () => {
+      document.removeEventListener("visibilitychange", pause);
+      document.removeEventListener("echocore-pause", pause);
+    };
+  }, []);
   return {
     wanted,
     row,
@@ -195,10 +245,18 @@ export function useClock(
     history,
     index,
     last,
+    delta,
+    playing,
+    play,
+    speed,
+    rate: (v: number) => {
+      deadline.current = 0;
+      rate(v);
+    },
     seek,
     query,
     root,
-    busy: wanted !== index,
+    busy: wanted !== index || !!(playing && !delta && index < last),
     failure,
     reload: () => {
       fail(false);

@@ -13,6 +13,10 @@ import {
   displayReferences,
   type Registration,
 } from "../../heat-plane";
+import * as registration from "../../heat-plane";
+import { input, make } from "../../../e2e/operatorSample";
+import { weaponRecord } from "../intelligence/weapons";
+import { advanced } from "../intelligence/advanced";
 import type { Point } from "../../spatial";
 
 const uuid = "00000000-0000-0000-0000-000000000008";
@@ -330,4 +334,245 @@ test("unmasked edge normalization, width and truncated Gaussian in native units"
     1,
   );
   expect(edge.unmasked!.mass.reduce((a, b) => a + b, 0)).toBeCloseTo(14, 10);
+});
+
+// Synthetic controls exercise the gate. No fixture enters the historical registry.
+test("AT-TEND requires reviewed interiors and independent historical registration", async () => {
+  const a = {
+    ...atlas,
+    callouts: proof.controls.map(([x, y]) => ({ location: { x, y } })),
+  };
+  const survey: NonNullable<Registration["survey"]> = {
+    atlas: a,
+    geometry: registration.geometry(a)!,
+    art: proof.sha256,
+    evidence: "Fixture only",
+    zones: [
+      {
+        name: "Test interior",
+        interiors: [
+          [
+            [0.5, 0.5],
+            [0.625, 0.625],
+          ],
+        ],
+      },
+    ],
+  };
+  const record = { ...proof, survey };
+  const read = registration.positionSurvey;
+  expect(read(map)).toBeUndefined();
+  for (const invalid of [
+    { ...record, units: false },
+    { ...record, floor: "" },
+    { ...record, version: "1.01.bad" },
+    { ...record, holdouts: record.controls.slice(0, 1) },
+    {
+      ...record,
+      holdouts: [[4, 6, 0.5625, 0.562502]] as Registration["holdouts"],
+    },
+    { ...record, survey: { ...survey, art: "b".repeat(64) } },
+    { ...record, survey: { ...survey, geometry: "changed" } },
+  ])
+    expect(read(map, [invalid])).toBeUndefined();
+  for (const bad of [
+    { patch: "1.02" },
+    { revision: "other" },
+    { quality: { patchVerified: false } },
+    { name: "Different" },
+  ])
+    expect(read({ ...map, ...bad }, [record])).toBeUndefined();
+  expect(read(map, [record, record])).toBeUndefined();
+  const zone = read(map, [record])!;
+  expect(zone.locate([4, 6])).toBe("Test interior");
+  for (const xy of [
+    [5, 6],
+    [4, 7],
+    [4, 7 - 1e-7],
+    [NaN, 6],
+    [0, 0],
+  ] as Point[])
+    expect(zone.locate(xy)).toBeUndefined();
+  expect(
+    read(map, [
+      {
+        ...record,
+        survey: {
+          ...survey,
+          zones: [...survey.zones, { ...survey.zones[0], name: "Overlap" }],
+        },
+      },
+    ])?.locate([4, 6]),
+  ).toBeUndefined();
+  const mock = vi
+    .spyOn(registration, "positionSurvey")
+    .mockImplementation((m) => read(m, [record]));
+  try {
+    const round = (n: number, prior = false, precision = "Exact", op = 1) => {
+      const x = input(op, n, prior);
+      x.map.name = map.name;
+      x.map.patch = map.patch!;
+      x.ledger.observedPatch = map.patch;
+      const freeze = x.frames.findIndex(
+        (f) => f.event.type === "round-ended-freezetime",
+      );
+      x.frames[freeze].event.lanes.p0.position = [[4, 6], 0, precision, freeze];
+      const r = make(x, weaponRecord);
+      r.date = prior ? "2026-01-01" : "2026-01-03";
+      r.contribution = {
+        start: String(BigInt(Date.parse(r.date)) * 1000000n),
+        seriesEnd: Date.parse(r.date) + 3600000,
+        facts: [],
+        tested: [],
+        eligible: [],
+      };
+      return r;
+    };
+    const phases = input(6, 1);
+    phases.map.name = map.name;
+    phases.map.patch = map.patch!;
+    phases.ledger.observedPatch = map.patch;
+    for (const [index, frame] of phases.frames.entries())
+      frame.event.lanes.p0.position = [[4, 6], 0, "Exact", index];
+    const events = () =>
+      make(phases, weaponRecord).weapon!.positions?.map((e) => [
+        e.phase,
+        e.index,
+        e.seconds,
+      ]);
+    expect(events()).toEqual([
+      ["Freeze end", 1, 0],
+      ["Live play", 2, 1],
+    ]);
+    phases.frames[2].event.action.objective = "Planted";
+    expect(events()).toEqual([
+      ["Freeze end", 1, 0],
+      ["Post-plant", 3, 2],
+    ]);
+    phases.frames[3].event.lifeSupport = { p0: [0, null] };
+    expect(events()).toEqual([["Freeze end", 1, 0]]);
+    phases.ledger.observedPatch = undefined;
+    expect(events()).toBeUndefined();
+    const q = {
+      module: "tendencies" as const,
+      sid: "A",
+      mapId: "M",
+      team: "T",
+      player: "p0",
+    };
+    const a1 = round(1),
+      a2 = round(2),
+      b1 = round(1, true);
+    const calculate = async (rows: (typeof a1)[], final = true) => {
+      const out = await advanced(rows, q, final);
+      if (out.kind !== "tendencies") throw Error("module");
+      return { positions: out.data.positions, refs: out.refs };
+    };
+    const result = await calculate([a1, a2, b1, b1]);
+    expect(result.positions).toEqual([
+      {
+        zone: "Test interior",
+        side: "Defense",
+        agent: "Jett",
+        phase: "Freeze end",
+        floor: "A",
+        series: 2,
+        refs: [0, 1, 2],
+      },
+    ]);
+    expect(
+      result.refs.map((r) => [
+        r.sid,
+        r.mapId,
+        r.round,
+        r.player,
+        r.team,
+        r.eventId,
+        r.index,
+        r.tick,
+        r.seconds,
+      ]),
+    ).toEqual(
+      [b1, a1, a2].map((r) => [
+        r.sid,
+        r.mapId,
+        r.round,
+        "p0",
+        "T",
+        "e1",
+        1,
+        "1000000000",
+        0,
+      ]),
+    );
+    for (const extra of [
+      round(3),
+      round(1, true, "Coincident"),
+      round(1, true, "Exact", 12),
+      round(1, true, "Exact", 9),
+      {
+        ...b1,
+        people: b1.people.map((p, j) => (j ? p : { ...p, id: "another" })),
+      },
+      {
+        ...b1,
+        weapon: {
+          ...b1.weapon!,
+          positions: b1.weapon!.positions!.map((e) => ({
+            ...e,
+            registration: "stale",
+          })),
+        },
+      },
+      {
+        ...b1,
+        weapon: {
+          ...b1.weapon!,
+          positions: b1.weapon!.positions!.map((e) => ({ ...e, player: "p1" })),
+        },
+      },
+      round(13, true),
+      { ...b1, team: "other" },
+      { ...b1, map: "other" },
+      { ...b1, patch: "1.02" },
+      { ...b1, lineup: "other" },
+      { ...b1, round: 4 },
+      { ...b1, side: "Unknown" },
+      { ...b1, clean: false },
+      { ...b1, weapon: { ...b1.weapon!, observedPatch: "1.02" } },
+    ]) {
+      expect((await calculate([a1, a2, extra])).positions).toEqual([]);
+    }
+    expect((await calculate([a1, b1, b1])).positions).toEqual([]);
+    expect((await calculate([a1, a2, b1], false)).refs).toEqual([]);
+    mock.mockRestore();
+    expect((await calculate([a1, a2, b1])).positions).toBeNull();
+  } finally {
+    mock.mockRestore();
+  }
+});
+
+test("G13 utility native cell counts survive connected region splits, mask removal and camera changes", async () => {
+  const { mask } = await fixture((x) => x === 5);
+  const left = sample([4, 5]),
+    right = { ...sample([6, 5]), id: "other" };
+  for (const raised of [true, false]) {
+    const view = cameraPlane(scene, home, raised, 320);
+    const clipped = density("Utility", [left, right], view, "A", mask, 3, 1);
+    expect(clipped.maximum).toBe(2);
+    expect(clipped.support(left)).toEqual([left]);
+    expect(clipped.support(right)).toEqual([right]);
+    expect(clipped.pick(view.at(right.xy)!, 12, view)).toEqual([right]);
+    const normal = density(
+      "Utility",
+      [left, right],
+      view,
+      "A",
+      undefined,
+      3,
+      1,
+    );
+    expect(normal.support(left)).toEqual([left, right]);
+    expect(normal.unmasked?.at([5, 5])).toBeGreaterThan(0);
+  }
 });

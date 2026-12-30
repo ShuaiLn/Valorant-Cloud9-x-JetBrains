@@ -24,9 +24,11 @@ type Props = {
   max?: number;
   select?: (index: number) => void;
   radar: boolean;
+  gold?: boolean[];
 };
 export default function Chart({
   labels,
+  gold,
   series,
   radar,
   line,
@@ -37,11 +39,13 @@ export default function Chart({
   const ready = series.some((s) => s.values.some((x) => x != null));
   const callback = useRef(select);
   callback.current = select;
-  const signature = JSON.stringify({ labels, series, radar, line, max });
+  const signature = JSON.stringify({ labels, series, radar, line, max, gold });
   useEffect(() => {
     if (!el.current || !ready) return;
-    const chart = init(el.current, undefined, { renderer: "svg" });
+    const node = el.current;
+    let chart: ReturnType<typeof init> | undefined;
     const draw = () => {
+      if (!chart) return;
       const css = getComputedStyle(document.documentElement);
       const token = (k: string) => css.getPropertyValue("--" + k).trim();
       const ink = token("color-text-primary"),
@@ -85,7 +89,19 @@ export default function Chart({
             series: series.map((s, i) => ({
               name: s.name,
               type: "line",
-              data: s.values,
+              data:
+                gold && !i
+                  ? s.values.map((value, j) =>
+                      gold[j] && value != null
+                        ? {
+                            value,
+                            symbolSize: 14,
+                            itemStyle: { color: token("ec-gold") || "#a27212" },
+                          }
+                        : value,
+                    )
+                  : s.values,
+              showAllSymbol: gold ? true : "auto",
               symbol: i ? "diamond" : "circle",
               symbolSize: 10,
               connectNulls: false,
@@ -114,6 +130,7 @@ export default function Chart({
                 data: series.map((s, i) => ({
                   value: s.values,
                   name: s.name,
+                  showAllSymbol: gold ? true : "auto",
                   symbol: i ? "diamond" : "circle",
                   lineStyle: { width: 3, type: i ? "dashed" : "solid" },
                 })),
@@ -153,15 +170,23 @@ export default function Chart({
           true,
         );
     };
-    chart.on("click", (e) => callback.current?.(e.dataIndex));
-    draw();
+    // Wait for actual dimensions. Transient or hidden panels need no SVG tree.
     const stop = watchPalette(draw);
-    const resize = new ResizeObserver(() => chart.resize());
-    resize.observe(el.current);
+    const resize = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (!width || !height) return;
+      if (!chart) {
+        chart = init(node, undefined, { renderer: "svg", width, height });
+        chart.on("click", (e) => callback.current?.(e.dataIndex));
+        draw();
+      } else if (chart.getWidth() !== width || chart.getHeight() !== height)
+        chart.resize({ width, height });
+    });
+    resize.observe(node);
     return () => {
       resize.disconnect();
       stop();
-      chart.dispose();
+      chart?.dispose();
     };
   }, [signature, ready]);
   return ready ? (

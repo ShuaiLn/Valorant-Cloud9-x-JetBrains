@@ -283,6 +283,8 @@ export default function Views({
       )}
       {route === "limits" && (
         <section>
+          <h3>Team Kill Rate</h3>
+          <p>Utility follow-up 1.0 counts a cast once per window when a team kill follows it within 3, 5 or 10 seconds. Each window requires complete continuous evidence or a verified natural round end. Interrupted windows remain unknown. Several casts may share a kill. Timing alone cannot establish impact.</p>
           <h3>Spatial coverage</h3>
           <p>
             Replay uses the first eligible map projection. Verified Overlay

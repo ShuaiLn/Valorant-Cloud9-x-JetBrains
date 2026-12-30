@@ -1,0 +1,86 @@
+{
+  ".vercelignore": {
+    "prior": "c5d250551732d09076faf1489ea689901bf0b686fa3a7b974f70f7a77f518595",
+    "current": "0fff7b00a6d2f7da0ae1cf9942a5c4005bc6efdcfd34e6817fb55a20f6ed10b0"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "ac721780d913cf96c837af7b949e82afc30ac897746ca30a804c75a12aa9ac48",
+    "current": "f21ab13f0203c8bbb5cd7414110c34ab8420f73c836e9e8404a6f0843cfaecd7"
+  },
+  "frontend/src/echocore/findings/observations.ts": {
+    "prior": "92782adf3044da9de918331d7bf7ac0e1c573b8dfbca6033f7ae7dd1beb17e12",
+    "current": "0f2930c237e6045551b998d213daf73a0a013287f745040cfee0be45a5b724fe"
+  },
+  "frontend/src/echocore/findings/project-worker.ts": {
+    "prior": "4ef3bd868352b5ac2a49d605f1662c4cbc96e13f3088ff62779dc91bafcbc57c",
+    "current": "9f0b70a41080ba69a37eb05bf328dd6bb1095ba16540cc0330578cabf9aee408"
+  },
+  "frontend/src/echocore/findings/runtime.ts": {
+    "prior": "13e2d16a0fe47bbe437835dae4aa0324ba43cb5a1e87c6e2ace50188d6e7d2e7",
+    "current": "7bea2dc28306d5d1e0a4a0cc62d31cb3dbac8b0e26d52d8b6ffd39987a0389e6"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": "c952c8a57cb4b7a2c8c44507601bd6baf2175b58b0a3474c6cb13f2865c25da3",
+    "current": "7c7e6867e923a181d599c935063aa57158ea183a08de3d79a005dc7d64b13bdb"
+  },
+  "frontend/src/echocore/intelligence/Ledger.tsx": {
+    "prior": "866943a09ee7f699ae912ea9f6996ad5bc74d019eb17bf5142bdfd514f3b5e31",
+    "current": "12332faa933c5eb59b9447f6389b74594d148390430bebda9b9bb537d971b7d8"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": "897ae9655597bdda5eac571c04431700387e701468af1359734e3c26723c878a",
+    "current": "08b563e70c544b4ad78570efef96401c1766186fb4a948f51b40feba20bafd22"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": "df22a2d90b068e1b03af916793eff7d9edab00050ea18cb4afe2314225bd20a5",
+    "current": "b50222f063b5c1846be24dccce40fa1293a4429a9b1e69992529e0ad31f7f884"
+  },
+  "frontend/src/observed.ts": {
+    "prior": "7338d2600a9ddb39b494e49598b3158f585c310519b4a39cfc567f363f53ce0a",
+    "current": "cb62a6acff75efc71f3db141d9a1036158457e1e80d20e5de0094dbf45f4f127"
+  },
+  "scripts/package.py": {
+    "prior": "4c2c0c764e2d48bac1311244b2c71f7eeba37f3af112d0de236aebe8bd1de78d",
+    "current": "d72ce56b56f350841ea87098b35e8e9ffd72bee9e3757044f8794266b0072e60"
+  },
+  "docs/echocore/spark/checks/cap-ui.cjs": {
+    "prior": "b11be6cca27511a483cb37ea240eb465035a8f28515ce1619603cfa17a97e2dc",
+    "current": "982bae31faa09e04d08bb4eee419ec1a35f3b2a652f9c66ad6563ac9a0ff422a"
+  },
+  "docs/echocore/spark/checks/cap.cjs": {
+    "prior": "81bf28e1a7cd5f12b21c72301d4924cba0fd58d39064699b20bbc483af53a801",
+    "current": "dd381ae8b073227105fc1282293b9f9270e9578937f1d000309761368ed0e1c2"
+  },
+  "docs/echocore/spark/SP-12.json": {
+    "prior": null,
+    "current": "4772c649ab200851685db7e44838dc0a0241886c0d295a9dad8ed21709cf2108"
+  },
+  "docs/echocore/spark/checks/utility-device.cjs": {
+    "prior": null,
+    "current": "2642d53815cfa069cc09da430107e7d591876dcc27fd8c999ee99697c92619fd"
+  },
+  "docs/echocore/spark/checks/utility-worker.ts": {
+    "prior": null,
+    "current": "9c2a434de76f330bcdc6d1479ebc2128bbcffa4ba06400685068238698029e93"
+  },
+  "docs/echocore/spark/checks/utility.cjs": {
+    "prior": null,
+    "current": "f0670692e0faf18c6f8df66e26eeed507492ad00c05a3e8ca1f5e16e03dfd727"
+  },
+  "frontend/e2e/utilitySample.ts": {
+    "prior": null,
+    "current": "1318e5777608f0b0545a38595238ce1a9878ecc454001253768057b8afdba1fa"
+  },
+  "frontend/src/echocore/intelligence/associations.ts": {
+    "prior": null,
+    "current": "c48017c5c03db359bc9c540316c2078f0fe697211d1caf53c0175b78e69e378c"
+  },
+  "frontend/src/echocore/intelligence/followup.ts": {
+    "prior": null,
+    "current": "8916c1db1ff5a60b8845a14794cbb76ef374ae732ed1b5ccbe13017d4aaf10c5"
+  },
+  "frontend/src/echocore/intelligence/followup.test.ts": {
+    "prior": null,
+    "current": "7f9e76117ebef25173e27d28af4203c9b8826b4b1e326bfe0361215b73fbb02f"
+  }
+}

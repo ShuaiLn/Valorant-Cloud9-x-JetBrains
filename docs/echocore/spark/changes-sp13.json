@@ -1,0 +1,98 @@
+{
+  ".vercelignore": {
+    "prior": "0fff7b00a6d2f7da0ae1cf9942a5c4005bc6efdcfd34e6817fb55a20f6ed10b0",
+    "current": "7a5bf1853dec0e13f181e2e0ba14828ef060396c0f6aeeb43b95bc7a7b50a0f8"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": "7c7e6867e923a181d599c935063aa57158ea183a08de3d79a005dc7d64b13bdb",
+    "current": "ec4c1e9a1e1a4277dc1cbe53196b1decbb1682a648e11a68c0f89514b9977074"
+  },
+  "frontend/src/echocore/intelligence/Ledger.tsx": {
+    "prior": "12332faa933c5eb59b9447f6389b74594d148390430bebda9b9bb537d971b7d8",
+    "current": "cea210760a94c0d249201d00832ceeea54b85b42662042f6b55f7ae3668d042d"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": "08b563e70c544b4ad78570efef96401c1766186fb4a948f51b40feba20bafd22",
+    "current": "2cf27e3410dd403201b9b0b25e1280fd40c78745b71bafed5327bfef45871e44"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": "b50222f063b5c1846be24dccce40fa1293a4429a9b1e69992529e0ad31f7f884",
+    "current": "7d8a2e0ae3cf27c68846fdd3302a60537595c5bb9284dc7c5384ee12ef0f4abd"
+  },
+  "frontend/src/echocore/selection/state.ts": {
+    "prior": "b890c6ea8bf5aa36962a98c786ff95f7d2a94c9ca52c77ab3a362befc5b26ca5",
+    "current": "8b6ac8ad510f732c79e7049be1c1849b2be88f9b439003a4d6de8447c2d12978"
+  },
+  "frontend/src/echocore/workspace/Views.tsx": {
+    "prior": "4cd3223e4d22b2bd311d4939215a68680d7045a08707c8e2ab5a236492311984",
+    "current": "215d8871fc654f70a9b803eae661c5170e2ce5c69e028e6c4174ffbfe6805ab5"
+  },
+  "scripts/package.py": {
+    "prior": "d72ce56b56f350841ea87098b35e8e9ffd72bee9e3757044f8794266b0072e60",
+    "current": "599443956d93ff3273b53f00fcc8d1889ad88eeaa965156fd6281c474066e95d"
+  },
+  "frontend/e2e/sparkRoutes.ts": {
+    "prior": "2584d649ad3b184760d86729d25d9dc51e12aecb137bdfd5a00f2d7ea8fd31bd",
+    "current": "91183baa1d402455ce0feea3950f0406906faf4504f06ce5d496b7ea52f18215"
+  },
+  "frontend/src/echocore/spatial/containment.ts": {
+    "prior": "a1259c017d995af139bb040241c319a701a7d1a998d27035bbfba3c8eae1966e",
+    "current": "01c3772901f49ca1b064543df3931d70142fef18c4ef3ca9c8d61c296c431bde"
+  },
+  "frontend/src/echocore/spatial/containment.test.ts": {
+    "prior": "ad46c3e5530590d01a1faccb98d0a35f927eadea2b7ba46e16716abab0c41b10",
+    "current": "ecd2635a2b57ad229c0df6e4e9832d555284fc5803376ac22de23275c90cab03"
+  },
+  "frontend/src/echocore/spatial/Scene.tsx": {
+    "prior": "911210906f02c473e6ce7af100ff6091f47e07ddfaf013be214e89691ce87561",
+    "current": "9b89d1236bddacee63f5c54e452c0826f66fd8f1eba3b127aad25fbb745791c2"
+  },
+  "frontend/e2e/sparkSpatial.tsx": {
+    "prior": "fc9bf55ec2797817f516395019cc00b45f7c0a29fca1cf4f811560cd83c12f71",
+    "current": "59e31c0bc8ff00bddbb234cafa6c5e1339a73fdf6f49dc40d3015d6c0e9892ff"
+  },
+  "docs/echocore/spark/checks/consumers.cjs": {
+    "prior": "e7f36ec14a901476efeb9adb494fb2572f60e323b9d9d5f56047a63a8e25e872",
+    "current": "542ad3f689fc954b0d458fc574faedc34f6998214f3806368d39ba5d50cba289"
+  },
+  "docs/echocore/spark/checks/utility-device.cjs": {
+    "prior": "2642d53815cfa069cc09da430107e7d591876dcc27fd8c999ee99697c92619fd",
+    "current": "f5b6f43532be2a6117a9eface2ac19a8569a57c282e8977149bfd97859da9f3b"
+  },
+  "docs/echocore/spark/checks/utility-worker.ts": {
+    "prior": "9c2a434de76f330bcdc6d1479ebc2128bbcffa4ba06400685068238698029e93",
+    "current": "1004edb11f386f190c69510b4ef3ab3f06fec7a1db69bbb03b7b539c1fd7ccfd"
+  },
+  "docs/echocore/spark/SP-13.json": {
+    "prior": null,
+    "current": "a9054136c2f063608b6ee0ddebf8dc50eaf9f1746cdb233287c249c5a1df787b"
+  },
+  "docs/echocore/spark/checks/utility-interface.cjs": {
+    "prior": null,
+    "current": "8fe48a890769f5afcdbc2e448d56d39c30e12c3e34770e82517210cc8fbd0099"
+  },
+  "frontend/e2e/utilityGraph.ts": {
+    "prior": null,
+    "current": "bdbe70a203d51e011669e29f515b9c5a4d95afb513a13b61d5ea220aa4a2455d"
+  },
+  "frontend/src/echocore/intelligence/Utility.tsx": {
+    "prior": null,
+    "current": "d55d4ceee88808a19f8209d958415d5bf95bb5482342f97c6f846ab51c2f033c"
+  },
+  "frontend/src/echocore/intelligence/sequences.ts": {
+    "prior": null,
+    "current": "1fe41915b01cee6af78e20b95b89b7e270b9305f78451ca24df2463f5f5a86f8"
+  },
+  "frontend/src/echocore/intelligence/sequences.test.ts": {
+    "prior": null,
+    "current": "ed1e4f1d950ffdc131e7b69e1623f3a297b92690b6388b5f9718cf696708f2a5"
+  },
+  "frontend/src/echocore/intelligence/CastDensity.tsx": {
+    "prior": null,
+    "current": "d5f8fb9a1bb9dbe773cfa0a37b1886cff4e2ff55984fb7bbc2a6cf04a1f2d8ed"
+  },
+  "frontend/src/echocore/intelligence/utility.css": {
+    "prior": null,
+    "current": "e86fd41db97fb0413e39daeb9a90b92a874a5cb2b80b1929aa302925cc4e8b60"
+  }
+}

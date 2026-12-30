@@ -212,15 +212,42 @@ export function Movement({
           title={form ? "Formation" : "Historical Routes"}
           describe={(id) => {
             const m = data.marks.find((p) => p.id === id)!;
-            return (
-              <>
-                <strong>
-                  {person(m.pid).name} · {label(ns[m.i])}
-                </strong>{" "}
-                {m.state === 2 ? "Exact life" : "Reconstructed life"}{" "}
-                <button onClick={() => jump(m.i)}>View Replay</button>
-              </>
-            );
+            const player = person(m.pid);
+            const group = form
+              ? data.groups.find((g) => g.id === player.teamId)
+              : undefined;
+            return {
+              identity: (
+                <>
+                  <strong>{player.name}</strong>
+                  {player.team}
+                </>
+              ),
+              observation: (
+                <>
+                  <strong>
+                    Round {page.roundId} · {label(ns[m.i])}
+                  </strong>
+                  {m.state === 2 ? "Exact life" : "Reconstructed life"}
+                </>
+              ),
+              statistic: group ? (
+                <>
+                  <strong>
+                    {group.group.length} of {group.members.length} together
+                  </strong>
+                  {group.mean !== null && (
+                    <>Mean spacing {+group.mean.toFixed(2)} source units</>
+                  )}
+                </>
+              ) : (
+                <>
+                  <strong>Route samples</strong>
+                  {data.marks.filter((p) => p.pid === m.pid).length} in range
+                </>
+              ),
+              replay: () => jump(m.i),
+            };
           }}
         >
           {!form && !picks.length ? (

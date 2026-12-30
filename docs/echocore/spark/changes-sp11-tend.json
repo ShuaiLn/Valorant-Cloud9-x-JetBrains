@@ -1,0 +1,38 @@
+{
+  "frontend/src/heat-plane.ts": {
+    "prior": "fc1122cb90d034349294fb10a9294b5f8d9dd285f1221f5fe60d7cd1aacf601e",
+    "current": "6fdeb4f6fed642b3722c2274b15056e7ceeb6b2509935bde4b5b2f3a346d1f7e"
+  },
+  "frontend/src/echocore/spatial/containment.test.ts": {
+    "prior": "38b5c7f1fa4fe4e84828c6ec321cf2c58d3911d767d5bc6f0873beaf1700b507",
+    "current": "ad46c3e5530590d01a1faccb98d0a35f927eadea2b7ba46e16716abab0c41b10"
+  },
+  "frontend/src/echocore/intelligence/weapons.ts": {
+    "prior": "695d4e7183e1d2a4daf4c06d106e432618619b6407a5d431f7a830fe4deee05b",
+    "current": "be6f82063969f1f8d4a5cf6ec2c7c99ffcebe51a102ec090fa2ec349e77616e9"
+  },
+  "frontend/src/echocore/intelligence/advanced.ts": {
+    "prior": "1f090773011c53fe9d2b2decf4c957457e425d6869fd2ca75b81293b95d5460b",
+    "current": "2689a3a21be5f7ee1d51dde6f00540930ea5f2e0438d05e9cdd58065ebf5504c"
+  },
+  "frontend/src/echocore/intelligence/AdvancedPanels.tsx": {
+    "prior": "b3f6f32577ae8ff31ddeda8ec5b833438f815eda847cb0f10bfdfd39dcb00ebf",
+    "current": "606b056f587188c866215205a56a3d0f46024fe5578a05c693d914094a21f235"
+  },
+  "frontend/src/echocore/intelligence/advanced.test.ts": {
+    "prior": "c3de573013e38aee15060b93df4bca7797e0188bc10a1c6a369b14e2cdec2180",
+    "current": "2e271e7cb289cde3453a2fc0bdf0c23891603b107101336bb9409f10b2bdd3fc"
+  },
+  "docs/echocore/spark/checks/advanced.cjs": {
+    "prior": "c203cc88804c543203f173cdb09e2d1c6b2b2fe01d58fc91b65b0fd90dcf4170",
+    "current": "3913beaa52b130fcd20a8fde52251fe1dc09aa613ccf43eee64abd410345d26a"
+  },
+  "docs/echocore/spark/SP-11.json": {
+    "prior": "a5bc9d8bd8037595f57724fa226944c80dd7a11fdcb52c27a8581f4fe224b9b4",
+    "current": "bbd4f92e94f53a2688ff9e3d2debb890c9be54af25f616cda7ce82e83bb1e1e8"
+  },
+  "docs/echocore/spark/checks/tend_positions.py": {
+    "prior": null,
+    "current": "997ca511eb2e18d9ccdf3b68cb4274d3094d5b64f90056b9e7b40aaacd2f6bf1"
+  }
+}

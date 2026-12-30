@@ -97,7 +97,7 @@ function MetricChoice({
         aria-expanded={open}
         onClick={() => show(!open)}
       >
-        Heatmap metric · {metrics[metric]} ▾
+        Heatmap metric · {metrics[metric]}
       </button>
       {open && (
         <div role="listbox" aria-label="Heatmap metric">
@@ -336,39 +336,45 @@ export function Field({
                       describe={(id) => {
                         const p = anchors.find((v) => v.id === id)!,
                           bin = cells.get(p.cell)!;
-                        return (
-                          <>
-                            <strong>
-                              {+bin.value.toFixed(4)} {units[metric]} ·{" "}
-                              {percent(bin.value / total)}
-                            </strong>
-                            <span>
-                              {bin.count}{" "}
-                              {bin.count === 1 ? "sample" : "samples"} ·{" "}
-                              {name(p.team)} ·{" "}
-                              {people.find((v) => v.id === p.pid)?.name ||
-                                "Unknown player"}{" "}
-                              · Round {p.round} · {label(p.time)}
+                        return {
+                          identity: (
+                            <>
+                              <strong>
+                                {people.find((v) => v.id === p.pid)?.name ||
+                                  "Unknown player"}
+                              </strong>
+                              {name(p.team)}
+                            </>
+                          ),
+                          statistic: (
+                            <>
+                              <strong>
+                                {+bin.value.toFixed(4)} {units[metric]}
+                              </strong>
+                              {percent(bin.value / total)} · {bin.count}{" "}
+                              {bin.count === 1 ? "sample" : "samples"}
+                            </>
+                          ),
+                          observation: (
+                            <>
+                              <strong>
+                                Round {p.round} · {label(p.time)}
+                              </strong>
                               {living &&
                                 (p.state === 2
-                                  ? " · Exact life"
-                                  : " · Reconstructed life")}
-                            </span>
-                            <button
-                              onClick={() =>
-                                jump({
-                                  sid: page.matchId,
-                                  mapId: page.mapId,
-                                  round: p.round,
-                                  index: p.index,
-                                  eventId: p.eventId,
-                                })
-                              }
-                            >
-                              View Replay
-                            </button>
-                          </>
-                        );
+                                  ? "Exact life"
+                                  : "Reconstructed life")}
+                            </>
+                          ),
+                          replay: () =>
+                            jump({
+                              sid: page.matchId,
+                              mapId: page.mapId,
+                              round: p.round,
+                              index: p.index,
+                              eventId: p.eventId,
+                            }),
+                        };
                       }}
                     >
                       <div className="sp-legend">

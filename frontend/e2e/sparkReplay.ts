@@ -34,15 +34,13 @@ export async function verifyReplay(
   };
   const clean = async () => {
     await expect(
-      page.getByText(
-        /Camera & Layers|Position key|Playback speed|Video & Highlights/i,
-      ),
+      page.getByText(/Camera & Layers|Position key|Video & Highlights/i),
     ).toHaveCount(0);
     await expect(
       replay.getByRole("button", {
         name: /^(Play|Pause|First event|Next event|Previous event|Last event)$/,
       }),
-    ).toHaveCount(0);
+    ).toHaveCount((await timeline.count()) ? 5 : 0);
   };
   await expect(timeline).toBeVisible();
   const motion = await page.evaluate(() => ({
@@ -56,7 +54,9 @@ export async function verifyReplay(
   expect(motion.reduced === "true").toBe(motion.windowsKit);
   await expect(replay).toHaveAttribute("data-index", "0");
   await clean();
-  await expect(replay.getByRole("slider")).toHaveCount(0);
+  await expect(replay.getByRole("slider", { name: "Seek event" })).toHaveCount(
+    1,
+  );
   await expect(
     replay.getByRole("button", { name: /Replay round.*Round 1/ }),
   ).toBeVisible();

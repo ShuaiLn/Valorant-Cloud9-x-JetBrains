@@ -123,6 +123,9 @@ export function useEvidence(
     // Keep following the origin only while the user has not moved elsewhere.
     let restored: HTMLElement | undefined;
     let done = false;
+    // A deep branch can mount before the content below it. The browser clamps
+    // scrollTo until the restored document can contain the original viewport.
+    let sizing: ResizeObserver | undefined;
     const restore = () => {
       if (
         done ||
@@ -148,6 +151,19 @@ export function useEvidence(
       }
       window.scrollTo(0, previous.top);
       el.focus({ preventScroll: true });
+      const operator = !!el.closest(".op-breakdown, .oa-panel");
+      if (operator || (el.closest(".ec-events") && scrollY < previous.top)) {
+        sizing?.disconnect();
+        sizing = new ResizeObserver(() => {
+          if (done || !el.isConnected || document.activeElement !== el) {
+            sizing?.disconnect();
+            return;
+          }
+          window.scrollTo(0, previous.top);
+          if (!operator && scrollY === previous.top) sizing?.disconnect();
+        });
+        sizing.observe(document.body);
+      }
     };
     const observer = new MutationObserver(restore);
     observer.observe(document.body, { childList: true, subtree: true });
@@ -155,6 +171,7 @@ export function useEvidence(
     const stop = () => {
       done = true;
       observer.disconnect();
+      sizing?.disconnect();
     };
     const timeout = setTimeout(stop, 12000);
     window.addEventListener("wheel", stop);
@@ -251,6 +268,17 @@ export function useEvidence(
           if (finding.valid()) {
             from(null);
             finding.leave();
+            // The combined workspace may already have the Replay fragment.
+            // Give the visible Overview tab its own return address before
+            // committing a verified branch, preserving the router's owner.
+            if (route === replay && active?.closest(".ec-events")) {
+              frame.route = "overview";
+              history.replaceState(
+                history.state,
+                "",
+                "#" + fragment("overview"),
+              );
+            }
             commit(frame, verified);
           }
         } else inspect({ frame, link: verified, map, selection });

@@ -87,7 +87,10 @@ function useList(
   useEffect(() => {
     if (!active) {
       set(undefined);
-      if (draft.items.some((x) => x.row || x.comparison) || draft.revision)
+      if (
+        draft.items.some((x) => x.row || x.comparison || x.counter) ||
+        draft.revision
+      )
         edit(empty(scope));
       expand("");
       showFacts("");
@@ -344,6 +347,42 @@ function useList(
     },
     factsOpen,
     toggleFacts: () => showFacts(factsOpen ? "" : scope),
+    addCounter: (id: string, team: string, text: string, rounds: Moment[]) => {
+      const until = reader ? reader.cutoff : d.evidenceCutoff();
+      if (
+        !current?.final ||
+        !revision ||
+        revision !== live.current ||
+        scope !== ownership.current ||
+        !authorized() ||
+        until <= Date.now() ||
+        !rounds.length
+      )
+        return;
+      edit((d) =>
+        d.scope !== scope || d.items.some((x) => x.id === id)
+          ? d
+          : {
+              ...d,
+              dirty: true,
+              items: [
+                ...d.items,
+                {
+                  id,
+                  manual: true,
+                  counter: { team, text, rounds },
+                  evidence: {
+                    scope,
+                    revision,
+                    until,
+                    anchor: rounds[0],
+                    qualifier: "Operator preparation hypothesis",
+                  },
+                },
+              ],
+            },
+      );
+    },
     add: (row: Row, hypothesis?: string, anchor?: Moment, qualifier = "") => {
       const until = reader ? reader.cutoff : d.evidenceCutoff();
       if (
@@ -601,8 +640,12 @@ function dismissFinding(
 export function FindingLink({
   row,
   revision,
+  scoreLabel,
   saved,
+  active,
 }: {
+  active?: { sid: string; mapId: string; rounds: number[] };
+  scoreLabel?: boolean;
   row: Row;
   revision: string;
   saved?: import("../briefing/draft").Entry["evidence"];
@@ -667,37 +710,45 @@ export function FindingLink({
         throw Error("invalid");
       let index = 0,
         related = 0;
-      if (saved) {
+      if (saved || active) {
         // A briefing may point at a contrary observation or a later event in a sequence.
         // Resolve it against the current revision even when only the focus changed.
-        const target = saved.anchor;
+        const target = saved?.anchor;
         for (;;) {
           const list = [...data.support, ...data.contrary];
-          const slot = list.findIndex((ex) =>
-            ex.moments.some(
-              (m) =>
-                m.sid === target.sid &&
-                m.mapId === target.mapId &&
-                m.round === target.round &&
-                m.eventId === target.eventId &&
-                m.index === target.index &&
-                m.tick === target.tick,
-            ),
-          );
+          const slot = target
+            ? list.findIndex((ex) =>
+                ex.moments.some(
+                  (m) =>
+                    m.sid === target.sid &&
+                    m.mapId === target.mapId &&
+                    m.round === target.round &&
+                    m.eventId === target.eventId &&
+                    m.index === target.index &&
+                    m.tick === target.tick,
+                ),
+              )
+            : data.support.findIndex(
+                (ex) =>
+                  ex.sid === active!.sid &&
+                  ex.mapId === active!.mapId &&
+                  active!.rounds.includes(ex.round),
+              );
           if (slot >= 0) {
             index =
               slot < data.support.length
                 ? slot
                 : data.support.length - slot - 1;
-            related = list[slot].moments.findIndex(
-              (m) => m.eventId === target.eventId && m.index === target.index,
-            );
+            if (target)
+              related = list[slot].moments.findIndex(
+                (m) => m.eventId === target.eventId && m.index === target.index,
+              );
             break;
           }
           if (
             data.more === null ||
             !state.authorized() ||
-            Date.now() >= saved.until
+            (saved && Date.now() >= saved.until)
           )
             throw Error("stale");
           const page = await state.client!.call<Detail>(
@@ -715,7 +766,7 @@ export function FindingLink({
           data.contrary.push(...page.contrary);
           data.links.push(...page.links);
         }
-        if (!state.authorized() || Date.now() >= saved.until)
+        if (!state.authorized() || (saved && Date.now() >= saved.until))
           throw Error("expired");
       }
       if (
@@ -781,7 +832,12 @@ export function FindingLink({
         onClick={open}
       >
         <span>{row.sentence}</span>
-        {row.score !== null && <strong>{row.score}/100</strong>}
+        {row.score !== null && (
+          <strong>
+            {scoreLabel && "Score "}
+            {row.score}/100
+          </strong>
+        )}
       </button>
       {error && (
         <p role="alert">The evidence has changed. Reopen the selection.</p>

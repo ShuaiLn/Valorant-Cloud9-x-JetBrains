@@ -178,7 +178,10 @@ export async function verifyLinks(
       ["matches/" + rows[0].id + "/vods/discover"]: {
         status: "Available",
         index: "No publisher index",
-        videos: [{ id: "fixture1234", chapters: [], embed: false }],
+        videos: [
+          { id: "unconfirmed", chapters: [], embed: false },
+          { id: "fixture1234", chapters: [], embed: false, verified: true },
+        ],
         message: "Recorded broadcast",
       },
     };
@@ -250,11 +253,13 @@ export async function verifyLinks(
           await expect(panel).toContainText(rows[0].date);
           if (title === "Direct encounter")
             await expect(panel).toContainText("Opponent · NRG");
-          if (title === "Video & Highlights")
+          if (title === "Video & Highlights") {
+            await expect(panel.getByRole("link")).toHaveCount(1);
             await expect(panel.getByRole("link")).toHaveAttribute(
               "href",
               "https://www.youtube.com/watch?v=fixture1234",
             );
+          }
           if (title === "Series evidence") {
             await panel.locator("summary").click();
             await expect(panel).toContainText("13 – 10");

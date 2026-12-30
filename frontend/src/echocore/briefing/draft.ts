@@ -16,6 +16,7 @@ export type Entry = {
   note?: string;
   hypothesis?: string;
   report?: { version: string; expires: number; section: string };
+  counter?: { team: string; text: string; rounds: Moment[] };
   comparison?: { moment: Moment; team: string; text: string };
 };
 export type Draft = {

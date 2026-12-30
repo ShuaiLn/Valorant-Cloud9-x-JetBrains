@@ -270,7 +270,17 @@ export function Dates({
     </div>
   );
 }
+export type Browsing = {
+  term?: string;
+  mode?: string;
+  count?: string;
+  checkedOnly?: boolean;
+};
 export function Matches({
+  browsing,
+  edit,
+  apply,
+  done,
   access,
   inline,
   d,
@@ -282,6 +292,10 @@ export function Matches({
   busy,
 }: {
   access: HistoryAccess;
+  browsing: Browsing;
+  edit: (p: Browsing) => void;
+  apply: (sample: Sample) => void;
+  done?: () => void;
   inline?: boolean;
   d: Draft;
   s: Sample;
@@ -291,12 +305,12 @@ export function Matches({
   blocked: boolean;
   busy: boolean;
 }) {
-  const [term, search] = useState("");
-  const [custom, set] = useState(false);
-  const [count, number] = useState("");
-  const [checkedOnly, filter] = useState(false);
+  const { term = "", mode = "", count = "", checkedOnly = false } = browsing;
+  const custom = mode === "Custom";
+  const search = (term: string) => edit({ term });
+  const filter = (checkedOnly: boolean) => edit({ checkedOnly });
   const [issue, warn] = useState("");
-  function recent(n: number) {
+  function recent(n: number, shortcutMode = false) {
     const chosen = shortcut(s, visible, n);
     if (!chosen) {
       warn(
@@ -305,7 +319,10 @@ export function Matches({
       return;
     }
     warn("");
-    change(chosen);
+    if (shortcutMode) {
+      edit({ mode: String(n) });
+      apply(chosen);
+    } else change(chosen);
   }
   const visible = rows.filter(
     (r) =>
@@ -361,11 +378,11 @@ export function Matches({
           <Switch
             label="Recent series"
             items={["1", "3", "5", "10", "Custom"]}
-            selected={custom ? "Custom" : ""}
+            selected={mode}
             name={(v) => v}
             choose={(v) => {
-              set(v === "Custom");
-              if (v !== "Custom") recent(Number(v));
+              if (v === "Custom") edit({ mode: v });
+              else recent(Number(v), true);
             }}
           />
         </div>
@@ -378,7 +395,7 @@ export function Matches({
                 min={1}
                 max={500}
                 value={count}
-                onChange={(e) => number(e.target.value)}
+                onChange={(e) => edit({ count: e.target.value })}
               />
             </label>
             <button onClick={() => recent(Number(count))}>Apply count</button>
@@ -397,7 +414,7 @@ export function Matches({
             onClick={() => {
               filter(false);
               warn("");
-              set(false);
+              edit({ mode: "" });
               change({
                 ...s,
                 series: [],
@@ -408,6 +425,15 @@ export function Matches({
           >
             Clear
           </button>
+          {done && inline && (custom || mode === "Manual") && (
+            <button
+              className="primary"
+              onClick={done}
+              disabled={!s.series.length}
+            >
+              Done
+            </button>
+          )}
         </div>
       </div>
       {issue && <p role="alert">{issue}</p>}
@@ -422,7 +448,10 @@ export function Matches({
           access={access}
           key={term + s.from + s.through + rows.length + String(checkedOnly)}
           s={s}
-          change={change}
+          change={(next) => {
+            if (!custom) edit({ mode: "Manual" });
+            change(next);
+          }}
           rows={visible}
         />
       ) : (

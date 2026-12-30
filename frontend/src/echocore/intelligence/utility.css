@@ -1,0 +1,251 @@
+.uc {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ec .uc section {
+  min-width: 0;
+  margin-block: 24px;
+}
+.ec .uc h3 {
+  margin: 0 0 10px;
+  font-size: var(--ec-section);
+}
+.ec .uc-chart,
+.ec .uc-detail {
+  background: var(--ec-raised);
+  border: 1px solid var(--ec-rule);
+  border-radius: var(--ec-radius);
+  padding: clamp(10px, 2vw, 24px);
+  box-shadow: 0 2px 0 var(--ec-rule);
+}
+.ec .uc-chart button {
+  border-radius:0;
+  contain:layout style;
+  display: grid;
+  position: relative;
+  width: 100%;
+  grid-template-columns: 34px minmax(0, 1fr) 62px 18px;
+  align-items: center;
+  background: none;
+  color: var(--ec-ink);
+  border: 0;
+  padding: 0;
+  font-size: var(--ec-label);
+  text-align: center;
+}
+.ec .uc-chart button:hover,
+.ec .uc-chart button:focus-visible {
+  background: color-mix(in srgb, var(--ec-red) 8%, transparent);
+}
+.uc-track {
+  contain:strict;
+  height: 18px;
+  display: block;
+  background:
+    repeating-linear-gradient(90deg, var(--ec-rule) 0 1px, transparent 1px 25%),
+    var(--ec-page);
+  border-radius: 0;
+  overflow: hidden;
+}
+.uc-track span {
+  display: block;
+  background: var(--ec-red);
+  height: 100%;
+  border-radius: 0;
+}
+.uc-chart:has([aria-pressed="true"]) [aria-pressed="false"] .uc-track span {
+  background: var(--ec-secondary);
+}
+.ec .uc-chart [aria-pressed="true"] {
+  color: var(--ec-selected);
+}
+.uc-chart [aria-pressed="true"] .uc-track span {
+  background: #b50928;
+  outline: 1px solid var(--ec-selected);
+  outline-offset:-1px;
+}
+.uc-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 68px 0 24px;
+  font-size: 12px;
+  color: var(--ec-secondary);
+}
+.ec .uc-chart p,
+.uc-legend,
+.uc-density > p,
+.uc-match,
+.uc-detail small {
+  color: var(--ec-secondary);
+  font-size: var(--ec-label);
+  margin: 8px 0;
+  display: block;
+}
+.ec .uc-chart p,
+.uc-legend,
+.uc-match {
+  text-align: center;
+}
+.uc-legend span {
+  display: inline-block;
+  height: 10px;
+  width: 20px;
+}
+.ec .uc .uc-tip {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-inline-size: 260px;
+  pointer-events: none;
+  border: 1px solid var(--ec-rule);
+  padding: 10px;
+  overflow: auto;
+  background: var(--ec-raised);
+  color: var(--ec-ink);
+  font-size: var(--ec-label);
+  font-weight: 400;
+  line-height: 1.42;
+  box-sizing: border-box;
+  box-shadow: 0 6px 22px #0003;
+  border-radius: 8px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.uc-tip div {
+  font-weight: 600;
+  margin-top: 4px;
+}
+.uc-detail {
+  overflow-anchor: none;
+}
+.uc-detail h3 {
+  min-height: 2.6em;
+}
+.uc-slider,
+.uc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.uc-meta {
+  min-height: 42px;
+  flex-wrap: wrap;
+  font-size: var(--ec-label);
+}
+.ec .uc-slider button {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+.ec .uc-slider input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--ec-selected);
+  padding: 0;
+  cursor: pointer;
+}
+.uc-tree {
+  overflow: auto;
+  background: var(--ec-page);
+  height: clamp(300px, 44vh, 480px);
+  border-radius: 0;
+  overscroll-behavior: contain;
+  position: relative;
+}
+.uc-tree svg {
+  color: var(--ec-selected);
+  display: block;
+}
+.uc-tree text {
+  font-size: 13px;
+  fill: var(--ec-ink);
+
+}
+.ec .uc-tree .uc-node {
+  position: absolute;
+  width: min(174px, var(--card-width, 174px));
+  box-sizing: border-box;
+  transform: translateX(-50%);
+  background: var(--ec-raised);
+  color: var(--ec-ink);
+  box-shadow: 0 2px 0 var(--ec-rule);
+  border-radius: var(--ec-radius);
+  border: 1px solid var(--ec-rule);
+  border-top: 3px solid var(--ec-red);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--ec-label);
+  overflow-wrap: anywhere;
+}
+.ec .uc-tree .uc-node[aria-pressed="true"] {
+  outline: 2px solid var(--ec-selected);
+}
+.ec .uc-tree .uc-node:focus-visible,
+.ec .uc :focus-visible {
+  outline: 3px solid var(--ec-focus);
+  outline-offset: 3px;
+}
+.uc-node span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ec-selected);
+  font-weight: 600;
+}
+.uc-node b {
+  font-size: var(--ec-body);
+}
+.uc-evidence {
+  min-height: 44px;
+}
+.ec .uc-detail > p[role="status"] {
+  min-height: calc(clamp(300px, 44vh, 480px) + 100px);
+}
+.uc-density .sp-plot {
+  width: min(100%, 620px, 70dvh);
+}
+.ec .uc .uc-density .sp-plot .uc-tip {
+  pointer-events: auto;
+}
+.uc-density .sp-glass {
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .ec .uc-chart button {
+    grid-template-columns: 26px minmax(0, 1fr) 52px 16px;
+  }
+  .uc-axis {
+    margin: 0 56px 0 18px;
+    font-size: 11px;
+  }
+}
+
+.uc-tree {
+  contain: layout paint;
+}
+.ec .uc .uc-node,
+.ec .uc .uc-chart button {
+  transition: none;
+}
+
+.uc-detail {
+  contain: layout style;
+}
+.uc-slider,
+.uc-meta {
+  contain: layout;
+}
+.uc-tree {
+  isolation: isolate;
+
+}

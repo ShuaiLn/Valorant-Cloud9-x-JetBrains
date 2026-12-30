@@ -3,6 +3,7 @@ import type { Link } from "./echocore/replay/identity";
 import type { Decision } from "./matching";
 type Event = Record<string, any>;
 export type Cast = {
+  proof?: import("./echocore/intelligence/followup").Coverage;
   priorReady?: boolean;
   player: string;
   ability: string;
@@ -17,6 +18,10 @@ export type Cast = {
   decision?: Decision;
 };
 export type Life = Participant & {
+  // Round-local indices into the existing ordered Replay events. Keep the
+  // scouting and trade counters independent of profile attribution.
+  performance?: [number[], number[], number[]];
+  incompleteKda?: boolean;
   kills: number;
   deaths: number;
   assists: number;
@@ -156,6 +161,34 @@ export function observe(
         e.break === "Clock reversal",
     );
   const kills = rows.filter((e) => e.type === "player-killed-player");
+  const recorded = new Map<string, number>();
+  const conflicts = new Set<string>();
+  rows.forEach((event, index) => {
+    if (
+      event.role !== "Elimination" &&
+      event.role !== "Assist" &&
+      event.type !== "player-killed-player"
+    )
+      return;
+    const key = event.eventId;
+    if (!key || event.paused || event.order === "Conflicting") {
+      conflicts.add(key);
+      return;
+    }
+    const first = recorded.get(key);
+    if (first === undefined) recorded.set(key, index);
+    else {
+      const prior = rows[first];
+      if (
+        prior.type !== event.type ||
+        prior.role !== event.role ||
+        prior.tickNs !== event.tickNs ||
+        prior.action.actor !== event.action.actor ||
+        prior.action.target !== event.action.target
+      )
+        conflicts.add(key);
+    }
+  });
   const opener =
     clean && kills[0] && kills[0].tickNs !== kills[1]?.tickNs
       ? kills[0]
@@ -194,6 +227,34 @@ export function observe(
     const byId = new Map(people.map((p) => [p.id, p]));
     const responses: TeamRound["responses"] = [];
     const opposingIds = new Set(other.map((p) => p.id));
+    for (const index of recorded.values()) {
+      const e = rows[index];
+      if (conflicts.has(e.eventId)) continue;
+      const { actor, target } = e.action;
+      const source = byId.get(actor),
+        victim = byId.get(target);
+      function link(life: Life, field: 0 | 1 | 2) {
+        (life.performance ??= [[], [], []])[field].push(index);
+      }
+      if (
+        e.type === "player-killed-player" &&
+        source &&
+        opposingIds.has(target)
+      )
+        link(source, 0);
+      if (e.role === "Elimination" && victim) link(victim, 1);
+      if (e.role === "Assist" && source) link(source, 2);
+      if (
+        (e.type === "player-killed-player" &&
+          source &&
+          !victim &&
+          !opposingIds.has(target)) ||
+        (e.role === "Assist" && !actor) ||
+        (e.role === "Elimination" && !target)
+      )
+        for (const life of people) life.incompleteKda = true;
+    }
+    if (conflicts.size) for (const life of people) life.incompleteKda = true;
     const casts: Cast[] = [],
       actions: TeamRound["actions"] = [];
     let phase = "Unknown",
@@ -286,6 +347,9 @@ export function observe(
         }
       }
     });
+    for (const life of people)
+      if (life.kills || life.deaths || life.assists)
+        life.performance ??= [[], [], []];
     for (const c of casts)
       c.competing = casts.filter(
         (o) =>

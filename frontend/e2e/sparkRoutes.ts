@@ -15,6 +15,7 @@ function monitor() {
     states: [] as string[],
     calls: [] as string[],
     moments: [] as any[],
+    events: [] as any[],
     history: [] as string[],
     dialogs: 0,
   });
@@ -56,6 +57,25 @@ function monitor() {
     constructor(url: string | URL, opts?: WorkerOptions) {
       super(url, opts);
       this.addEventListener("message", ({ data }) => {
+        const batch = data.data;
+        if (batch?.head && Array.isArray(batch.rounds)) log.events = [];
+        for (const r of Array.isArray(batch?.rounds) ? batch.rounds : [])
+          for (const f of Array.isArray(r?.facts) ? r.facts : []) {
+            if (f.event && ["opening", "retake", "spike"].includes(f.family)) {
+              for (const m of [
+                f.event,
+                ...(f.family === "retake" ? (f.related ?? []) : []),
+              ]) {
+                if (m?.tick != null)
+                  log.events.push({
+                    round: m.round,
+                    index: m.index,
+                    tick: m.tick,
+                    session: m.session,
+                  });
+              }
+            }
+          }
         if (data.error) log.calls.push("failure:" + data.error);
       });
       const send = this.postMessage.bind(this);
@@ -211,19 +231,46 @@ export async function verifyMoments(page: Page, capture: Snap) {
     const before = await page.evaluate(
       () => (window as any).guard.moments.length,
     );
-    const action = finding
-      ? dialog.getByText("View Replay", { exact: true })
-      : intel
-          .locator(".ec-chosen button")
-          .filter({ hasText: "View Replay" })
-          .first();
-    const index = Number(
-      (
-        await (
-          finding ? dialog : intel.locator(".ec-chosen").first()
-        ).innerText()
-      ).match(/Event (\d+)/)?.[1],
-    );
+    const direct = tag === "Match Overview";
+    const operator = tag === "Operator Profiler";
+    const utility = tag === "Utility Analysis";
+    const action = utility
+      ? intel.locator(".uc-evidence button")
+      : operator
+        ? intel.locator(".op-breakdown header button")
+        : direct
+          ? intel.locator(".ec-branches button").first()
+          : finding
+            ? dialog.getByText("View Replay", { exact: true })
+            : intel
+                .locator(".ec-chosen button")
+                .filter({ hasText: "View Replay" })
+                .first();
+    const index =
+      utility || operator
+        ? Number(await action.getAttribute("data-index")) + 1
+        : direct
+          ? await page.evaluate(() => {
+              const events = (window as any).guard.events.filter(
+                (m: any) => m.tick != null,
+              );
+              return (
+                events.sort(
+                  (a: any, b: any) =>
+                    a.round - b.round ||
+                    a.session - b.session ||
+                    Number(BigInt(a.tick) - BigInt(b.tick)) ||
+                    a.index - b.index,
+                )[0].index + 1
+              );
+            })
+          : Number(
+              (
+                await (
+                  finding ? dialog : intel.locator(".ec-chosen").first()
+                ).innerText()
+              ).match(/Event (\d+)/)?.[1],
+            );
     expect(index).toBeGreaterThan(0);
     await action.press("Enter");
     await expect(page).toHaveURL(/#analysis\/replay$/);
@@ -288,11 +335,13 @@ export async function verifyMoments(page: Page, capture: Snap) {
   await expect(tabs).toHaveText(labels);
   for (const [name, i] of [
     ["Round history", 0],
-    ["Cast history", 3],
-    ["Operator observations", 4],
+    ["Sequence detail", 3],
+    ["Operator record", 4],
   ] as const) {
     await tabs.nth(i).click();
-    await expect(intel.locator(".ec-kicker")).toBeVisible();
+    await expect(
+      intel.locator(i === 4 ? ".op-card" : ".ec-kicker"),
+    ).toBeVisible();
     const mark = intel
       .getByRole("region", { name, exact: true })
       .locator("button[title]")
@@ -318,17 +367,30 @@ export async function verifyMoments(page: Page, capture: Snap) {
       );
       await capture("spike");
       await spike.click();
-      for (let i = 0; i < 6 && !(await mark.count()); i++) {
-        await page.getByRole("button", { name: "Next match or map" }).click();
-        await expect(page.locator(".ec-score")).toHaveAttribute(
-          "aria-busy",
-          "false",
-        );
-        await expect(intel.locator(".ec-kicker")).toBeVisible();
-      }
+      await expect(intel.locator(".op-breakdown header button")).toBeEnabled();
     }
-    await mark.press("Enter");
+    if (i === 3) {
+      await expect(
+        intel.locator(".ec-chosen,.ec-density,[aria-label='Cast history']"),
+      ).toHaveCount(0);
+      await intel.locator(".uc-chart button").last().press("Enter");
+      await expect(intel.locator(".uc-chart button").last()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await intel.locator(".uc-node").first().press("Enter");
+    }
     await jump(labels[i], "analysis/overview");
+    if (i === 3) {
+      await expect(intel.locator(".uc-node[aria-pressed=true]")).toHaveCount(1);
+      await expect(intel.locator(".uc-chart button").last()).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await intel.getByRole("link", { name: "Video & Highlights" }).click();
+      await expect(page).toHaveURL(/#analysis\/vod$/);
+      await page.goBack();
+    }
     await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
   }
   expect(stats.exceptions + stats.violations).toBe(0);
@@ -472,4 +534,162 @@ export async function verifyFilter(page: Page, capture: Snap) {
   expect(stats.events).toBeLessThanOrEqual(reads + 1);
   expect(stats.exceptions + stats.violations).toBe(0);
   return { reads, after: stats.events };
+}
+
+// A failed ranking and unavailable art must not remove unranked observations.
+export async function verifyOperator(page: Page, capture: Snap) {
+  await page.addInitScript(monitor);
+  await page.addInitScript(() => {
+    const w = window as any;
+    w.suppressRank = true;
+    window.Worker = class extends Worker {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options);
+        const send = this.postMessage.bind(this);
+        this.postMessage = (m, ...args: any[]) => {
+          if (w.suppressRank && m.cmd === "findings" && !m.value?.analysis) {
+            queueMicrotask(() =>
+              this.dispatchEvent(
+                new MessageEvent("message", {
+                  data: { id: m.id, stamp: m.stamp, error: "timeout" },
+                }),
+              ),
+            );
+            return;
+          }
+          send(m, args[0]);
+        };
+      }
+    };
+  });
+  const stats = await deviceJourney(page.context(), page, base, 1);
+  const intel = page.locator(".ec-intel"),
+    tabs = intel.getByRole("tab"),
+    card = intel.locator(".op-card"),
+    tiles = card.locator(".op-tiles button"),
+    metrics = card.locator(".op-metrics strong");
+  await page.evaluate(() => (location.hash = "analysis/overview"));
+  await tabs.nth(4).click();
+  await expect(card).toBeVisible();
+  await expect(card.locator(".op-chooser button")).toHaveCount(5);
+  await expect(card.getByText("Retry Findings")).toBeVisible();
+  const reads = stats.events;
+  const actions = async () =>
+    page.evaluate(
+      () =>
+        (window as any).guard.calls.filter((v: string) => v === "observations")
+          .length,
+    );
+  const before = await actions();
+  const change = async (label: string, n: number) => {
+    await intel.locator('button[aria-label^="' + label + ' ·"]').click();
+    await page.getByRole("dialog").getByRole("option").nth(n).click();
+  };
+  const all = await tiles.count();
+  await change("Side", 1);
+  expect(await tiles.count()).toBeLessThan(all);
+  const sections = card.locator(".oa-title");
+  await expect(card.locator("[data-section]")).toHaveCount(0);
+  for (const avatar of await card.locator(".op-chooser button").all()) {
+    await avatar.evaluate((e) =>
+      e.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await avatar.focus();
+    expect(
+      await avatar.evaluate((e) => {
+        const rect = e.getBoundingClientRect();
+        const top = Math.max(
+          ...[".ec-score", ".ec-local"].map(
+            (s) =>
+              document.querySelector(s)?.getBoundingClientRect().bottom ?? 0,
+          ),
+        );
+        return (
+          rect.top >= top &&
+          e.contains(
+            document.elementFromPoint(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2,
+            ),
+          )
+        );
+      }),
+    ).toBe(true);
+  }
+  await sections.filter({ hasText: "Historical Comparison" }).click();
+  await change("Analysis Scope", 2);
+  await expect(card.getByText("Retry Historical Comparison")).toBeVisible();
+  await card.getByText("Operator Rounds", { exact: true }).click();
+  const prior = await metrics.allTextContents();
+  await tiles.first().press("Enter");
+  expect(await metrics.allTextContents()).toEqual(prior);
+  await change("Side", 0);
+  await tiles.last().press("Enter");
+  await card.locator(".op-breakdown summary").click();
+  await card.getByText("Retry portraits").click();
+  expect(await actions()).toBe(before);
+  await page.evaluate(() => ((window as any).suppressRank = false));
+  await card.getByText("Retry Findings").click();
+  await expect(
+    page.locator(".ec-findings[aria-label] .ec-finding-link").first(),
+  ).toBeVisible();
+  await expect(card.getByText("Retry Findings")).toHaveCount(0);
+  await card.getByText("Retry Historical Comparison").click();
+  await expect(card.locator(".oa-table").first()).toBeVisible();
+  await expect(card.locator(".op-breakdown details")).toHaveAttribute(
+    "open",
+    "",
+  );
+  await expect(tiles.last()).toHaveAttribute("aria-pressed", "true");
+  await expect(card.locator(".switch button").last()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const watch = card.locator(".op-breakdown header button");
+  await watch.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  await watch.focus();
+  const read = () =>
+    page.evaluate(() => [
+      scrollY,
+      document.querySelector(".op-rail")?.scrollLeft,
+    ]);
+  const position = await read();
+  const idx = await watch.getAttribute("data-index");
+  await watch.press("Enter");
+  await expect(page.locator(".ec-replay")).toHaveAttribute("data-index", idx!);
+  await page
+    .getByRole("button", { name: /^Return to / })
+    .first()
+    .press("Enter");
+  await expect(watch).toBeFocused();
+  await expect.poll(read).toEqual(position);
+  await expect(card.locator(".op-breakdown details")).toHaveAttribute(
+    "open",
+    "",
+  );
+  await expect(
+    card.getByRole("button", { name: /Analysis Scope/ }),
+  ).toContainText("Historical");
+  await expect(tiles.last()).toHaveAttribute("aria-pressed", "true");
+  await expect(card.locator(".switch button").last()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  const clearance = await intel.evaluate((node) => {
+    const score = document.querySelector(".ec-score")!.getBoundingClientRect();
+    const mask = getComputedStyle(node, "::before");
+    return {
+      covered: parseFloat(mask.height) >= score.bottom,
+      fixed: mask.position === "fixed",
+      opaque: mask.backgroundColor !== "rgba(0, 0, 0, 0)",
+    };
+  });
+  expect(clearance).toEqual({ covered: true, fixed: true, opaque: true });
+  await capture("operator-return");
+  await tabs.nth(5).click();
+  await expect(intel.locator(".ec-kicker")).toBeVisible();
+  await expect(intel.locator(".op-card")).toHaveCount(0);
+  expect(stats.events).toBe(reads);
+  expect(stats.violations + stats.exceptions).toBe(0);
+  return { all, before, reads, position, index: Number(idx) };
 }

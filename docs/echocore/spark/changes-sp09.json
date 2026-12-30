@@ -1,0 +1,90 @@
+{
+  "frontend/e2e/findings33.spec.ts": {
+    "prior": "e2b330e7f203f6302986c5472a4c18eeeb622678e6771e6775d9d1e1ad795dec",
+    "current": "72a11d379f41c2a43295e941a66eb41caf71b1dbceb529862d5659d3cc6b226b"
+  },
+  "frontend/src/echocore/findings/List.tsx": {
+    "prior": "6a752e5f5d6315b1db48436bd1178b59dd5c826f7564fbc62e8a269707a07de2",
+    "current": "a19a1c40c370641b5b6b1a48e3959b46f70b2b1a16b80737220be0fb97783dbd"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": "b89aa42dd0c1cc79bbd39475b4aabcab42c3391c64a887ba7e2ae6a7c25c54ae",
+    "current": "f44fec080cc48c60c99689f08a1ee15c93ed15cef0b3bdee60b637b638a6b788"
+  },
+  "frontend/src/echocore/intelligence/Ledger.tsx": {
+    "prior": "f8f030531f83dc14b89804ccd242b0a393cf6b703a8d9e25cb61b7e0b4897da0",
+    "current": "f563f72aff47e30197cb0739a88ab85708cefed1dcfb90a0119b7071faf9d69f"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": "474583aaa8185f20e69c7321ee7adf1a3916d5cd6d0b91b390fa5787d2031ea0",
+    "current": "cb7730acb1791269077aa8f570a217d24414f662360967e33d5d94c97357ccb3"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": "e7d01c96fc8800437d6065d6c37f6ceb770ee66ffd568438c09de93ccb0ca3d6",
+    "current": "0a9fb93a852982d59efb203201c8fa809af6112b356a5d4a171d5f3e2f245c1e"
+  },
+  "frontend/src/echocore/navigation/Evidence.tsx": {
+    "prior": "fbd416282ba5e69f071d888cfb1604f765c62c728e4e1c9e1d204f4634b3d81c",
+    "current": "32fc1760ffa4de61c0e8c78e20d887d76d7780a6b179d6fae862974ed33db494"
+  },
+  "frontend/src/echocore/selection/state.ts": {
+    "prior": "269cf9e8e5d0a09eb99fe1bcb94ec756c3f17f3718fca9c87b803a1cf9245bc6",
+    "current": "0ca6c8e9e4a31942ed14a1203b9573ad414b57922a8fd6c9183cc045aeb46c4e"
+  },
+  "frontend/src/echocore/workspace/Form.tsx": {
+    "prior": "19f38f8cd3949934f3e817fd9047798767a822dc9e25a11834b48bfbb31be543",
+    "current": "8b39bda5d96986c493cdf1a343f061c19f8f35260a6bc46d9c8623763ee90680"
+  },
+  "frontend/src/scouting.ts": {
+    "prior": "b0dc136d0595905443fe8708c9a8be03697c0ef5d349238d1b5ab8defe2967dd",
+    "current": "c7ddf55cc342a003bf1e1d55d43d3ca2a7bda4a858370466e8202d1bb60b6504"
+  },
+  "docs/echocore/spark/checks/cap-ui.cjs": {
+    "prior": "b6fe14838f2b6b91017c95226cea42388751ef1c0f69d752787673bee284fb08",
+    "current": "217994aa28ef6fa9fdda808df3480dfc27f30aec67cf89a03ac9da9f2867a3bb"
+  },
+  "docs/echocore/spark/checks/cap-worker.ts": {
+    "prior": "0b34aaf547b967d999f69b896a8f11adf8688c513324dfdc2cf5d791968de085",
+    "current": "875f7bf2ccb0e040d8a14dad13e02ca9b3c12074b3cd2bbcda1e5cf351092f81"
+  },
+  "docs/echocore/spark/checks/cap.cjs": {
+    "prior": "c6d98e65e30310c966c70983d086c39fa5e7402072ee3574188447b0023c7530",
+    "current": "17cdc7da37e3045e1cd417572d216365d565a3a591e797978cc0c67b45f09970"
+  },
+  "frontend/e2e/sparkRoutes.ts": {
+    "prior": "e275ffe84137798664db42c4a5059747073c7bf22485b1add772d122da5cb68c",
+    "current": "92ac75a7bdeaee3080bab727fbfaf55d4d0b62b40bb5934ef1429ef40dcafa31"
+  },
+  "docs/echocore/spark/checks/radar-device.cjs": {
+    "prior": "c8ed89953d9dfc9aec650a9b57667828ffd307d45db52244a3fe0bfaf62cc242",
+    "current": "a726ac364be83defc66bc689b9e833e93627c5afa6d20a7aeb762fa833286278"
+  },
+  "frontend/src/echocore/intelligence/RoundStrip.tsx": {
+    "prior": "d4dd75ab97d2abf9d0b00d36e9d39f2c752768c275bdabf806b06a51640ac594",
+    "current": "eba667ae86f1f7d18f0bd8a340b5c31b2ef5f095699a22ab41fec40d6e312297"
+  },
+  "docs/echocore/spark/checks/profile-device.cjs": {
+    "prior": "086d20ddbc95888dc3b2cf335d2264fc5977e1928ca15c6d34d232f2264f1ade",
+    "current": "d319fd2264a7a562ee428165399bd1d7244d1ceaf66e36e7beba96b000f0303c"
+  },
+  "frontend/src/echocore/intelligence/Match.tsx": {
+    "prior": null,
+    "current": "01e6c0327fecbdead5837a779fe2eebd395771add5df2e2f5f3308f8f7752417"
+  },
+  "frontend/src/echocore/intelligence/Match.test.ts": {
+    "prior": null,
+    "current": "87ad97cabdc7bd5dd4919ef17db84eb97ed92396a16ca16a272c354473ee64ae"
+  },
+  "docs/echocore/spark/checks/match-device.cjs": {
+    "prior": null,
+    "current": "383694cb1561b30d7a8f3e3749bddb25966b3626a92faa308f9dcef065ae00ff"
+  },
+  "docs/echocore/spark/checks/match.cjs": {
+    "prior": null,
+    "current": "6952a861885015ffd4cd044ae1635953498dd3a0fad0218e6646a357d99dbd74"
+  },
+  "docs/echocore/spark/SP-09.json": {
+    "prior": null,
+    "current": "1c2b07a7236b054a7516ea8725ec73a84bbb1c6352600c94c1b71bd108badb3e"
+  }
+}

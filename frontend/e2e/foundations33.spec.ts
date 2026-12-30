@@ -565,17 +565,21 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   expect(scroll.out.every((x) => x[1] === 0)).toBeTruthy();
   expect(scroll.out.slice(2, 7).every((x) => x[0] === 1)).toBeTruthy();
   await replay.locator(".ec-timeline").scrollIntoViewIfNeeded();
-  await expect(replay.getByRole("slider")).toHaveCount(0);
+  await expect(replay.getByRole("slider", { name: "Seek event" })).toHaveCount(
+    1,
+  );
   for (const name of [
     "Play",
-    "Pause",
     "First event",
     "Last event",
     "Next event",
     "Previous event",
-    "Playback speed",
   ])
-    await expect(button(name)).toHaveCount(0);
+    await expect(button(name)).toHaveCount(1);
+  await expect(button("Pause")).toHaveCount(0);
+  await expect(
+    replay.getByRole("button", { name: /^Playback speed/ }),
+  ).toHaveCount(1);
   for (const n of [1, 0, -1, 0]) {
     await axis.click();
     const options = page
@@ -753,6 +757,61 @@ test("historical playback, one rail and synchronized spatial inspector", async (
   expect(stats.events).toBe(1);
 });
 
+test("delayed selection preview preserves newer choices and manual navigation", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.route("**/*", (r) =>
+    new URL(r.request().url()).origin === baseURL ? r.continue() : r.abort(),
+  );
+  await page.goto("/#explorer");
+  const access = page.getByLabel("Access code");
+  await access.fill(process.env.COACH_SESSION!);
+  await access.press("Enter");
+  await chooseReference(page, "opponent", "Team Vitality");
+  await chooseReference(page, "own", "LOUD");
+  const h = page.locator(".ec-history");
+  const button = (name: string) => h.getByRole("button", { name, exact: true });
+  await h.locator(".ec-history-row").first().waitFor();
+  await button("1").click();
+  await expect(button("Team Vitality")).toHaveAttribute("aria-pressed", "true");
+  let release!: () => void;
+  const wait = new Promise<void>((resolve) => (release = resolve));
+  let held = false,
+    returned = false;
+  await page.route(
+    "**/selection/preview",
+    async (route) => {
+      if (new URL(route.request().url()).origin !== baseURL)
+        return route.abort();
+      const response = await route.fetch({ maxRedirects: 0 });
+      held = true;
+      await wait;
+      await route.fulfill({ response });
+      returned = true;
+    },
+    { times: 1 },
+  );
+  await button("1").click();
+  await expect.poll(() => held).toBe(true);
+  await button("3").click();
+  await expect(button("3 selected")).toBeVisible();
+  await button("LOUD").click();
+  await expect(
+    page.getByRole("button", { name: "Start Analysis" }),
+  ).toBeEnabled();
+  release();
+  await expect.poll(() => returned).toBe(true);
+  await expect(button("LOUD")).toHaveAttribute("aria-pressed", "true");
+  await expect(button("1 selected")).toBeVisible();
+  await button("Team Vitality").click();
+  await expect(button("3 selected")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Start Analysis" }),
+  ).toBeEnabled();
+});
+
 test("mixed histories keep the private match on the device", async ({
   page,
   context,
@@ -775,12 +834,19 @@ test("mixed histories keep the private match on the device", async ({
   );
   await compare.click();
   await expect(
-    page.getByRole("complementary", { name: "Indexed map filters" }),
+    page.getByRole("table", { name: "Device round evidence" }),
   ).toBeVisible();
-  await expect(
-    page.locator(".ec-indexed-comparison .density").first(),
-  ).toBeVisible();
-  await compare.click();
+  // SP-05 routes indexed comparisons to the shared analytical map.
+  await page.getByRole("link", { name: "Open Heatmap" }).click();
+  const filters = page.getByRole("complementary", { name: "Heatmap controls" });
+  await expect(filters).toBeVisible();
+  await expect(filters.getByLabel("Heatmap team")).toBeVisible();
+  await expect(page.locator(".sp-scene .sp-ramp")).toBeVisible();
+  await filters.getByRole("button", { name: "Compare teams" }).click();
+  await expect(page.locator(".sp-scene canvas[role=application]")).toHaveCount(
+    2,
+  );
+  await expect(page.locator(".sp-scene .sp-legend")).toHaveCount(2);
   expect(stats.violations + stats.exceptions).toBe(0);
   expect(stats.events).toBe(1);
 });

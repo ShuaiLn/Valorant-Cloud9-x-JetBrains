@@ -223,6 +223,7 @@ export async function verifyDraft(
   await button("Done").click();
   await expect(checked).toHaveCount(1);
   await choose("own", "Horizon");
+  await expect(row).toHaveCount(5);
   await expect(start).toBeDisabled();
   await expect(checked).toHaveCount(0);
   await button("3").click();

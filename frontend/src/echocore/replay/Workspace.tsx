@@ -9,7 +9,17 @@ import { Movement } from "../spatial/Movement";
 import { Field } from "../spatial/Field";
 import { spatialState, type State } from "../spatial/analysis";
 import { useState, useMemo, useLayoutEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  SkipBack,
+  SkipForward,
+  StepBack,
+  StepForward,
+  Play,
+  Pause,
+  RotateCcw,
+} from "lucide-react";
 import { get } from "../../api";
 import { usePlane } from "../spatial/Atlas";
 import { deviceMap } from "../../heat-plane";
@@ -51,7 +61,22 @@ export function Workspace(props: Props) {
     memory?.position?.key === key ? memory.position : undefined,
   );
   const c = useClock(props, read, saved);
-  const { row, page, axis, history, index, last, seek, query, root } = c;
+  const {
+    row,
+    page,
+    axis,
+    history,
+    index,
+    last,
+    delta,
+    playing,
+    play,
+    speed,
+    rate,
+    seek,
+    query,
+    root,
+  } = c;
   const findings = useContext(Context);
   const findingPoint = findings?.highlight;
   const participants =
@@ -208,6 +233,9 @@ export function Workspace(props: Props) {
     watch(false);
   }, [c.failure, memory]);
   const [video, watch] = useState(false);
+  useLayoutEffect(() => {
+    if (video || preview || mode !== "Replay") play(false);
+  }, [video, preview, mode, play]);
   const pin = useRef<HTMLDivElement>(null);
   const [draft, edit] = useState<{
     key: string;
@@ -341,6 +369,7 @@ export function Workspace(props: Props) {
         overlayKey: reference.layer.selection,
         eventId: row.eventId,
         tickNs: row.tickNs,
+        speed,
         player,
         anchor,
         patterns,
@@ -355,6 +384,7 @@ export function Workspace(props: Props) {
     row,
     index,
     camera,
+    speed,
     analysis,
     reference.layer.selection,
     player,
@@ -420,6 +450,14 @@ export function Workspace(props: Props) {
     seek(t.index);
     queue({ eventId: t.eventId, index: t.index });
   };
+  const toggle = () =>
+    index === last ? seek(0) : delta?.stop ? seek(index + 1) : play(!playing);
+  const actions = [
+    ["First event", SkipBack, 0],
+    ["Previous event", StepBack, c.wanted - 1],
+    ["Next event", StepForward, c.wanted + 1],
+    ["Last event", SkipForward, last],
+  ] as const;
   const previous = page.kills?.filter((k) => k.index < index).at(-1);
   const next = page.kills?.find((k) => k.index > index);
   const linked = evidence.data?.converted;
@@ -435,6 +473,11 @@ export function Workspace(props: Props) {
       aria-label="Historical replay"
       data-index={index}
       tabIndex={0}
+      aria-keyshortcuts={
+        mode === "Replay" && !active
+          ? "Space ArrowRight ArrowLeft Home End"
+          : undefined
+      }
       onKeyDown={(e) => {
         if (active) return;
         if (
@@ -444,6 +487,25 @@ export function Workspace(props: Props) {
           !document.querySelector("dialog[open]")
         )
           select("");
+        if (
+          video ||
+          mode !== "Replay" ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey ||
+          (e.target as Element).closest(
+            "select,input,textarea,button,a,summary,dialog,[role=button],svg",
+          )
+        )
+          return;
+        if (e.key === " ") {
+          if (!e.repeat) toggle();
+        } else if (e.key === "ArrowRight") seek(c.wanted + 1);
+        else if (e.key === "ArrowLeft") seek(c.wanted - 1);
+        else if (e.key === "Home") seek(0);
+        else if (e.key === "End") seek(last);
+        else return;
+        e.preventDefault();
       }}
     >
       <div className="ec-pin" ref={pin}>
@@ -498,6 +560,7 @@ export function Workspace(props: Props) {
                 </button>
               </div>
               {mode === "Replay" &&
+                !playing &&
                 !c.busy &&
                 (!findings || findings.authorized()) &&
                 !row.paused &&
@@ -709,13 +772,60 @@ export function Workspace(props: Props) {
             >
               <header className="ec-line">
                 {mode === "Replay" && (
-                  <button className="ec-youtube" onClick={() => watch(true)}>
+                  <button
+                    className="ec-youtube"
+                    onClick={() => {
+                      play(false);
+                      watch(true);
+                    }}
+                  >
                     YouTube
                   </button>
                 )}
                 <h3>Timeline &amp; Highlights</h3>
+                <div className="ec-controls" data-glass="control">
+                  <button
+                    className="ec-play"
+                    aria-label={
+                      playing ? "Pause" : index === last ? "Restart" : "Play"
+                    }
+                    disabled={c.busy}
+                    onClick={toggle}
+                  >
+                    {playing ? (
+                      <Pause />
+                    ) : index === last ? (
+                      <RotateCcw />
+                    ) : (
+                      <Play />
+                    )}
+                  </button>
+                  {actions.map(([title, Icon, n]) => (
+                    <button
+                      key={title}
+                      title={title}
+                      aria-label={title}
+                      disabled={n < 0 || n > last || c.wanted === n}
+                      onClick={() => seek(n)}
+                    >
+                      <Icon />
+                    </button>
+                  ))}
+                  <Picker
+                    aria-label="Playback speed"
+                    value={speed}
+                    choose={(picked, position) => rate(+picked)}
+                  >
+                    {[0.25, 0.5, 1, 2, 4, 8].map((n) => (
+                      <option key={n} value={n}>
+                        {n}×
+                      </option>
+                    ))}
+                  </Picker>
+                </div>
+
                 {mode === "Replay" && (
-                  <output aria-label="Recorded event">
+                  <output className="ec-recorded" aria-label="Recorded event">
                     {c.busy ? (
                       "Loading observation…"
                     ) : (
@@ -728,6 +838,9 @@ export function Workspace(props: Props) {
                 )}
               </header>
               <Rail
+                wanted={c.wanted}
+                seek={seek}
+                pause={() => play(false)}
                 select={accept}
                 {...{
                   axis,

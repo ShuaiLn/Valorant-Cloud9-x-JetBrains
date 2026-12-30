@@ -14,7 +14,10 @@ import {
 import { utility } from "../../scouting";
 import type { Link } from "../replay/identity";
 
-export type Input = TeamRound & { contribution?: Contribution };
+export type Input = TeamRound & {
+  weapon?: import("../intelligence/weapons").Book;
+  contribution?: Contribution;
+};
 type Example = Required<Link> & {
   start: string;
   tick: string;

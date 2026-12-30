@@ -99,7 +99,7 @@ async function main() {
         page.on("pageerror", () => result.errors++);
         await page.addInitScript(
           (v) => localStorage.setItem("appearance", v),
-          width < 800 ? "dark" : "light",
+          name === "Final" ? "system" : width < 800 ? "dark" : "light",
         );
         const capture = async (tag) => {
           await page.evaluate(() => document.fonts.ready);
@@ -264,7 +264,7 @@ async function main() {
         try {
           const check = req(
             "./e2e/spark" +
-              (["Mixed", "Moments", "Menu", "Filter"].includes(name)
+              (["Mixed", "Moments", "Menu", "Filter","Operator"].includes(name)
                 ? "Routes"
                 : name === "Pace"
                   ? "Replay"

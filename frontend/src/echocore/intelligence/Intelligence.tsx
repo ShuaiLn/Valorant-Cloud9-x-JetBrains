@@ -9,7 +9,9 @@ import {
 } from "react";
 import { Context, FindingLink } from "../findings/List";
 import { Choice, Switch } from "../design-system/controls";
-import { catalog } from "../../heat-plane";
+import { usePlane } from "../spatial/Atlas";
+import { Utility, type UtilityView } from "./Utility";
+import { catalog, deviceMap } from "../../heat-plane";
 import { resultRow } from "../selection/model";
 import { norm } from "../../device-scope";
 import { AgentIcon } from "../replay/Board";
@@ -23,7 +25,10 @@ import {
 import { describe } from "./Details";
 import { Performance, percent, Plot } from "./Plots";
 import { Related } from "../simulation/Economy";
+import { Match, MatchLinks, FormResults } from "./Match";
+import { Operator, sideName, type OperatorView } from "./Operator";
 import { Ledger } from "./Ledger";
+import { RecordedPerformance, type RoundSelection } from "./RoundStrip";
 import type { Selection } from "../selection/state";
 import { type Route } from "../navigation/routes";
 
@@ -146,12 +151,45 @@ export default function Intelligence({
       : Math.max(0, routes.indexOf(route)),
   );
   const routeOwner = useRef(route);
+  const performance = useRef<RoundSelection | undefined>(
+    savedView?.game === mapKey ? savedView.performance : undefined,
+  );
+  const outcomes = useRef<RoundSelection | undefined>(
+    savedView?.game === mapKey ? savedView.outcomes : undefined,
+  );
+  const op = useRef<OperatorView | undefined>(
+    savedView?.game === mapKey ? savedView.operator : undefined,
+  );
+  const utility = useRef<UtilityView | undefined>(
+    savedView?.game === mapKey ? savedView.utility : undefined,
+  );
+  const [cleared, notice] = useState(false);
   const priorBranch = useRef<typeof branch>(undefined);
   useLayoutEffect(() => {
-    if (memory && !state.highlight)
-      memory.current = { owner: state.scope, game: mapKey, tab, spike, query };
+    if (state.highlight) return;
+    if (utility.current?.game !== mapKey)
+      utility.current =
+        utility.current?.cameras && savedView
+          ? { game: mapKey, window: null, cameras: utility.current.cameras }
+          : undefined;
+    if (op.current?.game !== mapKey) op.current = undefined;
+    if (outcomes.current?.game !== mapKey) outcomes.current = undefined;
+    if (performance.current?.game !== mapKey) performance.current = undefined;
+    if (memory)
+      memory.current = {
+        owner: state.scope,
+        game: mapKey,
+        tab,
+        spike,
+        query,
+        performance: performance.current,
+        outcomes: outcomes.current,
+        operator: op.current,
+        utility: utility.current,
+      };
   }, [state.scope, mapKey, tab, spike, query, state.highlight]);
   const [ready, show] = useState(false);
+  const [portraits, retryPortraits] = useState(0);
   const [icons, assign] = useState<Record<string, string>>();
   const [data, load] = useState<{
     key: string;
@@ -168,8 +206,15 @@ export default function Intelligence({
   const [extra, expand] = useState(false);
   const root = useSticky();
   const [sync, refresh] = useState(0);
-  const view = JSON.stringify([state.scope, reference, query]);
-  const key = JSON.stringify([view, revision, sync]);
+  const projection: Query =
+    tab === 4
+      ? { team: query.team, sid: query.sid, mapId: query.mapId, operator: true }
+      : tab === 3
+        ? { ...query, utility: true, family: undefined, page: 0 }
+        : query;
+  const ranking = tab === 4 ? undefined : revision;
+  const view = JSON.stringify([state.scope, reference, projection]);
+  const key = JSON.stringify([view, ranking, sync]);
   // Retain compatible unranked charts while their linked patterns arrive.
   const a =
     available &&
@@ -222,6 +267,7 @@ export default function Intelligence({
     } else {
       const { sid, mapId } = targetMatch ?? {};
       if (savedView?.game !== mapKey) {
+        notice(tab === 3 && !!query.ability);
         set({ sid, mapId, team });
         if (!savedView) toggleSpike(false);
       }
@@ -251,7 +297,11 @@ export default function Intelligence({
       },
       "analysis" in client ? 120000 : 30000,
     );
-    const request = { focus: state.focus, revision, analysis: query };
+    const request = {
+      focus: state.focus,
+      revision: ranking,
+      analysis: projection,
+    };
     const read = () =>
       "analysis" in client
         ? client.analysis(request, signal)
@@ -259,7 +309,7 @@ export default function Intelligence({
             request,
             (offset, snapshot) =>
               client.call<Batch & { revision?: string; snapshot?: string }>(
-                revision ? "findings" : "observations",
+                ranking ? "findings" : "observations",
                 { ...request, offset, snapshot },
                 signal,
               ),
@@ -269,7 +319,7 @@ export default function Intelligence({
       .then((a) => {
         if (!state.authorized()) throw Error("expired");
         if (!signal.aborted)
-          load({ a, key, view, revision, owner: state.scope });
+          load({ a, key, view, revision: ranking, owner: state.scope });
       })
       .catch((e) => {
         if (!signal.aborted)
@@ -295,7 +345,7 @@ export default function Intelligence({
       void catalog()
         .then((c) => assign(c.portraits))
         .catch(() => {});
-  }, [ready, available]);
+  }, [ready, available, portraits]);
   const target = tab === 6 || tab === 8 ? 1 : tab === 7 ? 4 : tab;
   const names = labels.map((n, i) =>
     i === target
@@ -313,19 +363,46 @@ export default function Intelligence({
     mode(false);
     highlight(undefined);
     filter(undefined);
-    if (q !== query || query.player || query.family || query.page)
+    if (
+      q !== query ||
+      query.ability ||
+      query.player ||
+      query.family ||
+      query.page ||
+      (t === 0 && query.side)
+    )
       set({
         ...q,
         page: 0,
-        player: q === query ? q.player : undefined,
+        player: q === query && t !== 0 && t !== 2 ? q.player : undefined,
+        ability: t === 3 ? q.ability : undefined,
+        side: t === 0 ? undefined : q.side,
         family: undefined,
       });
     requestAnimationFrame(align);
   }
   const update = (q: Partial<Query>) => {
-    set({ ...query, ...q, page: 0 });
+    notice(false);
+    set({
+      ...query,
+      ability: tab === 3 ? query.ability : undefined,
+      ...q,
+      page: 0,
+    });
     highlight(undefined);
   };
+  useLayoutEffect(() => {
+    if (
+      tab === 3 &&
+      a &&
+      query.ability &&
+      !a.abilities.includes(query.ability)
+    ) {
+      notice(true);
+      set({ ...query, ability: undefined });
+      highlight(undefined);
+    }
+  }, [a, tab, query.ability]);
   const activeRound =
     state.target?.sid === a?.sid && state.target?.mapId === a?.mapId
       ? state.target?.round
@@ -349,6 +426,16 @@ export default function Intelligence({
     data.a.sid === (query.sid ?? data.a.sid) &&
     data.a.mapId === (query.mapId ?? data.a.mapId) &&
     (!query.team || data.a.context.team === query.team);
+  // Retain the reviewed artwork across same-game projection requests. Only
+  // the current checked observations can supply marks or receive picks.
+  const source =
+    tab === 3 && available ? (a ?? (sameMap ? data?.a : undefined)) : undefined;
+  const utilityMap = source
+    ? game && assigned?.sid === source.sid && assigned.mapId === source.mapId
+      ? deviceMap(game)
+      : { name: source.context.map, patch: source.context.patch }
+    : undefined;
+  const utilityReference = usePlane(utilityMap);
   const roster = available
     ? (a?.roster ??
       (sameMap ? data?.a?.roster : undefined) ??
@@ -449,6 +536,59 @@ export default function Intelligence({
   const other = a?.teams.find(([id]) => id !== currentTeam);
   const scope = a?.context;
   const saved = branch?.back;
+  const matchRevision =
+    data?.revision === revision && state.current?.final ? revision : undefined;
+  const teamIndex = game?.participantIds?.indexOf(currentTeam!) ?? -1;
+  function winner(m: NonNullable<typeof game>, id: string) {
+    const ids = m.participantIds ?? [
+      ...new Set(m.participants.map((p) => p.teamId)),
+    ];
+    return ids.includes(id) && ids.includes(m.winner) && new Set(ids).size === 2
+      ? m.winner === id
+      : null;
+  }
+  const official =
+    game && a && assigned?.sid === a.sid && assigned.mapId === a.mapId
+      ? {
+          won: winner(game, currentTeam!),
+          score:
+            teamIndex >= 0 &&
+            game.scores?.every(
+              (v) => v != null && Number.isSafeInteger(v) && v >= 0,
+            )
+              ? [game.scores[teamIndex], game.scores[1 - teamIndex]].join(" – ")
+              : "",
+        }
+      : undefined;
+  const recent = tab === 0 && device?.query && device.list && a && (
+    <section aria-label="Recent form">
+      <h3>Recent form</h3>
+      {a.teams.map(([id, name]) => {
+        const selected = new Set(
+          device.ready
+            .filter((v) => v.team === id)
+            .map((v) => JSON.stringify([v.sid, v.mapId])),
+        );
+        const rows = device.list!.series.flatMap((s) =>
+          s.maps
+            .filter((m) => selected.has(JSON.stringify([s.id, m.mapId])))
+            .map((m) => ({
+              date: s.date,
+              label: m.name + " · " + (m.names?.join(" vs ") || s.teams),
+              won: winner(m, id),
+            })),
+        );
+        return (
+          rows.length > 0 && (
+            <div key={id}>
+              <h4>{name} · Selected maps</h4>
+              <FormResults rows={rows} />
+            </div>
+          )
+        );
+      })}
+    </section>
+  );
   return (
     <section
       ref={root}
@@ -457,58 +597,47 @@ export default function Intelligence({
     >
       <h2>Detailed Analysis</h2>
 
-      <div className="ec-players ec-scroll" aria-label="Players">
-        {!players.length && (
-          <span role="status">
-            {available && (!ready || data?.key !== key)
-              ? "Loading players…"
-              : "No verified roster for this selection."}
-          </span>
-        )}
-        {players.map((p) => (
-          <button
-            key={p.id}
-            data-linked={
-              branch?.moment === point && !!point && point.player === p.id
-            }
-            aria-pressed={subject?.id === p.id}
-            data-holder={
-              tab === 4 &&
-              a?.rounds.some(
-                (r) =>
-                  (!point || point.round === r.round) &&
-                  r.facts.some(
-                    (f) =>
-                      f.family === "operator" &&
-                      f.subject === p.id &&
-                      f.phrase.includes("held an Operator"),
-                  ),
-              )
-            }
-            onClick={() => {
-              if (namesOnly) {
-                mark(listed === p.id ? undefined : p.id);
-                return;
+      {tab !== 4 && (
+        <div className="ec-players ec-scroll" aria-label="Players">
+          {!players.length && (
+            <span role="status">
+              {available && (!ready || data?.key !== key)
+                ? "Loading players…"
+                : "No verified roster for this selection."}
+            </span>
+          )}
+          {players.map((p) => (
+            <button
+              key={p.id}
+              data-linked={
+                branch?.moment === point && !!point && point.player === p.id
               }
-              update({
-                player: p.id === query.player ? undefined : p.id,
-                family: undefined,
-              });
-              filter(undefined);
-              if ([0, 2, 7].includes(tab)) select(1);
-            }}
-          >
-            {p.agent ? (
-              <Portrait agent={p.agent} icons={icons} />
-            ) : (
-              <span className="ec-initial" aria-hidden>
-                {p.name.slice(0, 1)}
-              </span>
-            )}
-            <span>{p.name}</span>
-          </button>
-        ))}
-      </div>
+              aria-pressed={subject?.id === p.id}
+              onClick={() => {
+                if (namesOnly) {
+                  mark(listed === p.id ? undefined : p.id);
+                  return;
+                }
+                update({
+                  player: p.id === query.player ? undefined : p.id,
+                  family: undefined,
+                });
+                filter(undefined);
+                if ([0, 2, 7].includes(tab)) select(1);
+              }}
+            >
+              {p.agent ? (
+                <Portrait agent={p.agent} icons={icons} />
+              ) : (
+                <span className="ec-initial" aria-hidden>
+                  {p.name.slice(0, 1)}
+                </span>
+              )}
+              <span>{p.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="ec-local" data-glass="control">
         <Switch
           tabs
@@ -605,7 +734,7 @@ export default function Intelligence({
                     "Team performance",
                     "Composition changes",
                     "Cast timing",
-                    "Operator observations",
+                    "Operator record",
                     "Economy timeline",
                     "Player performance",
                     "Spike timeline",
@@ -613,6 +742,13 @@ export default function Intelligence({
                   ][tab]
                 }
               </h3>
+              {tab === 4 && available && data?.key !== key && (
+                <div className="op-skeleton" aria-hidden>
+                  <div />
+                  <div />
+                  <div />
+                </div>
+              )}
               {!available ? (
                 <p role="status">
                   Round evidence is unavailable for this selection.
@@ -631,8 +767,43 @@ export default function Intelligence({
                   label="Team"
                   value={currentTeam!}
                   options={Object.fromEntries(a.teams)}
-                  select={(team) => void chooseGame(team)}
+                  select={(team) => {
+                    const shared = device?.ready.some(
+                      (g) =>
+                        g.team === team &&
+                        g.sid === a.sid &&
+                        g.mapId === a.mapId,
+                    );
+                    void chooseGame(
+                      team,
+                      shared ? a.sid : undefined,
+                      shared ? a.mapId : undefined,
+                    );
+                  }}
                 />
+                {(tab === 4 || tab === 3) && (
+                  <Choice
+                    label="Match"
+                    value={a.sid}
+                    options={Object.fromEntries(
+                      a.maps.map((t) => [
+                        t.sid,
+                        gameLabel(t).split(" · ")[0] +
+                          " · " +
+                          (device?.list?.series.find((s) => s.id === t.sid)
+                            ?.teams ||
+                            entries
+                              .find((e) => e.id === t.sid)
+                              ?.names?.join(" vs ") ||
+                            t.map),
+                      ]),
+                    )}
+                    select={(sid) => {
+                      const t = a.maps.find((m) => m.sid === sid)!;
+                      void chooseGame(currentTeam!, sid, t.mapId);
+                    }}
+                  />
+                )}
                 <Choice
                   label="Historical map"
                   value={String(
@@ -641,42 +812,71 @@ export default function Intelligence({
                     ),
                   )}
                   options={Object.fromEntries(
-                    a.maps.map((t, i) => [i, gameLabel(t)]),
+                    a.maps.flatMap((t, i) =>
+                      (tab !== 4 && tab !== 3) || t.sid === a.sid
+                        ? [[i, gameLabel(t)]]
+                        : [],
+                    ),
                   )}
                   select={(i) => {
                     const t = a.maps[Number(i)];
                     void chooseGame(currentTeam!, t.sid, t.mapId);
                   }}
                 />
-                <Choice
-                  label="Side"
-                  value={query.side ?? ""}
-                  options={Object.fromEntries(
-                    ["", ...a.sides].map((s) => [s, s || "Both sides"]),
-                  )}
-                  select={(side) => update({ side })}
-                />
+                {tab !== 0 && (
+                  <Choice
+                    label="Side"
+                    value={query.side ?? ""}
+                    options={Object.fromEntries(
+                      ["", ...a.sides].map((s) => [
+                        s,
+                        s ? (tab === 4 ? sideName(s) : s) : "Both sides",
+                      ]),
+                    )}
+                    select={(side) => update({ side })}
+                  />
+                )}
+                {tab === 3 && (
+                  <Choice
+                    label="Ability"
+                    value={query.ability ?? ""}
+                    options={Object.fromEntries([
+                      ["", "All abilities"],
+                      ...a.abilities.map((v) => [v, v]),
+                    ])}
+                    select={(ability) =>
+                      update({ ability: ability || undefined })
+                    }
+                  />
+                )}
                 {other && [1, 8].includes(tab) && (
                   <button onClick={() => void chooseGame(other[0])}>
                     Switch to {other[1]}
                   </button>
                 )}
               </div>
-              <p className="ec-kicker">
-                {scope?.name} · {scope?.date} · {scope?.map} {scope?.patch} ·{" "}
-                {a.rounds.length} rounds
-                {!revision
-                  ? " · Ranked findings unavailable"
-                  : !state.current?.final
-                    ? " · Partial history"
-                    : ""}
-              </p>
-              {subject && (
+              {tab !== 4 && (
+                <p className="ec-kicker">
+                  {scope?.name} · {scope?.date} · {scope?.map} {scope?.patch} ·{" "}
+                  {a.rounds.length} rounds
+                  {!revision
+                    ? " · Ranked findings unavailable"
+                    : !state.current?.final
+                      ? " · Partial history"
+                      : ""}
+                </p>
+              )}
+              {tab !== 4 && subject && (
                 <h3>
                   {subject.name} · {subject.agent}
                 </h3>
               )}
-              {point && (
+              {point && tab === 0 && (
+                <button onClick={() => state.jump(point, currentTeam!)}>
+                  View round {point.round} in Replay
+                </button>
+              )}
+              {point && tab !== 0 && tab !== 3 && tab !== 4 && tab !== 6 && (
                 <div className="ec-actions ec-chosen" aria-live="polite">
                   <span>
                     Round {point.round} · Event {point.index + 1} ·{" "}
@@ -694,8 +894,13 @@ export default function Intelligence({
               {compact && (
                 <>
                   <Performance
+                    key={JSON.stringify([
+                      mapKey,
+                      query.team,
+                      query.side,
+                      query.player,
+                    ])}
                     a={a}
-                    inspect={highlight}
                     compact
                     open={inspect}
                   />
@@ -739,7 +944,7 @@ export default function Intelligence({
                       choose={(v) => mode(v === "Style")}
                     />
                   )}
-                  {style ? (
+                  {style && tab !== 6 ? (
                     <details open>
                       <summary>Cast distribution</summary>
                       <Plot
@@ -771,9 +976,23 @@ export default function Intelligence({
                       </p>
                     </details>
                   ) : (
-                    <Performance a={a} inspect={highlight} open={inspect} />
+                    <Performance
+                      key={JSON.stringify([
+                        mapKey,
+                        query.team,
+                        query.side,
+                        query.player,
+                      ])}
+                      a={a}
+                      open={inspect}
+                    />
                   )}
                 </>
+              )}
+              {tab === 3 && cleared && (
+                <p role="status">
+                  Ability selection reset to All abilities for this scope.
+                </p>
               )}
               {tab === 3 && (
                 <button
@@ -783,15 +1002,136 @@ export default function Intelligence({
                   General
                 </button>
               )}
-              <Ledger
-                a={a}
-                tab={tab}
-                point={tab === 5 ? relatedPoint : point}
-                select={highlight}
-                jump={(m) => state.jump(m, currentTeam!, [subject?.id])}
-                portrait={(name) => <Portrait agent={name} icons={icons} />}
-              />
-              {revision &&
+              {tab === 0 ? (
+                <Match
+                  a={a}
+                  key={JSON.stringify([
+                    mapKey,
+                    a.sid,
+                    a.mapId,
+                    a.context.team,
+                    query.side,
+                  ])}
+                  game={mapKey}
+                  saved={outcomes.current}
+                  remember={(next) => {
+                    if (state.highlight) return;
+                    outcomes.current = next;
+                    if (memory?.current?.game === mapKey)
+                      memory.current.outcomes = next;
+                  }}
+                  revision={matchRevision}
+                  form={recent}
+                  official={official}
+                  jump={(m) => state.jump(m, currentTeam!)}
+                  select={highlight}
+                />
+              ) : tab === 3 ? (
+                <Utility
+                  key={mapKey}
+                  game={mapKey}
+                  a={a}
+                  saved={
+                    utility.current?.game === mapKey
+                      ? utility.current
+                      : undefined
+                  }
+                  remember={(v) => {
+                    if (state.highlight) return;
+                    utility.current = v;
+                    if (memory?.current?.game === mapKey)
+                      memory.current.utility = v;
+                  }}
+                  reference={utilityReference}
+                  map={utilityMap}
+                  select={highlight}
+                  jump={(m) => state.jump(m, currentTeam!, [m.player])}
+                  revision={matchRevision}
+                />
+              ) : tab === 4 ? (
+                <Operator
+                  a={a}
+                  game={mapKey}
+                  key={mapKey}
+                  player={query.player}
+                  side={query.side}
+                  score={
+                    official?.score ||
+                    (!device?.query
+                      ? resultRow(
+                          entry?.maps?.find((v) => v.id === a.mapId) ?? {
+                            id: a.mapId,
+                            name: a.context.map,
+                          },
+                          entry?.names,
+                        ).score
+                      : "")
+                  }
+                  initialRound={point?.round}
+                  saved={op.current}
+                  remember={(v) => {
+                    if (state.highlight) return;
+                    op.current = v;
+                    if (memory?.current?.game === mapKey)
+                      memory.current.operator = v;
+                  }}
+                  pick={(player) => update({ player, family: undefined })}
+                  portrait={(name) => (
+                    <Portrait key={portraits} agent={name} icons={icons} />
+                  )}
+                  retry={() => {
+                    assign(undefined);
+                    retryPortraits((x) => x + 1);
+                  }}
+                  findings={
+                    state.error ? (
+                      <button onClick={state.retry}>Retry Findings</button>
+                    ) : !revision ? (
+                      <span>Findings unavailable</span>
+                    ) : undefined
+                  }
+                  jump={(m, id) => state.jump(m, currentTeam!, [id])}
+                />
+              ) : tab === 6 ? (
+                a.profile && subject ? (
+                  <RecordedPerformance
+                    game={mapKey}
+                    sid={a.sid}
+                    mapId={a.mapId}
+                    profile={a.profile}
+                    revision={
+                      data?.revision === revision && state.current?.final
+                        ? revision
+                        : undefined
+                    }
+                    saved={performance.current}
+                    remember={(next) => {
+                      if (state.highlight) return;
+                      performance.current = next;
+                      if (memory?.current?.game === mapKey)
+                        memory.current.performance = next;
+                    }}
+                  />
+                ) : (
+                  <p role="status">
+                    Select a player to view recorded performance.
+                  </p>
+                )
+              ) : (
+                <Ledger
+                  a={a}
+                  tab={tab}
+                  point={tab === 5 ? relatedPoint : point}
+                  select={highlight}
+                  jump={(m) => state.jump(m, currentTeam!, [subject?.id])}
+                  portrait={(name) => <Portrait agent={name} icons={icons} />}
+                />
+              )}
+              {tab === 2 && (
+                <MatchLinks a={a} revision={matchRevision} lineup />
+              )}
+              {![0, 2, 3, 4, 6].includes(tab) &&
+                revision &&
                 data?.revision === revision &&
                 (a.total > 0 || family) && (
                   <details
@@ -840,7 +1180,7 @@ export default function Intelligence({
           )}
         </div>
       </div>
-      {a && (
+      {a && tab !== 4 && (
         <Related
           revision={revision}
           a={a}
@@ -849,16 +1189,19 @@ export default function Intelligence({
           jump={(m, team) => state.jump(m, team)}
         />
       )}
+      {a && tab === 3 && <a href="#analysis/vod">Video &amp; Highlights</a>}
       <nav className="quick">
         <a href="#analysis/limits">Limitations</a>
       </nav>
-      <details onToggle={(e) => expand(e.currentTarget.open)}>
-        <summary>Source reports</summary>
-        {extra &&
-          children?.(
-            tab === 7 ? "tactical/operator-profiler" : (routes[tab] ?? route),
-          )}
-      </details>
+      {tab !== 4 && tab !== 3 && (
+        <details onToggle={(e) => expand(e.currentTarget.open)}>
+          <summary>Source reports</summary>
+          {extra &&
+            children?.(
+              tab === 7 ? "tactical/operator-profiler" : (routes[tab] ?? route),
+            )}
+        </details>
+      )}
     </section>
   );
 }

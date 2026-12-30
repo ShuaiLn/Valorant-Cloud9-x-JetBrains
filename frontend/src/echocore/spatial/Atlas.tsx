@@ -823,7 +823,6 @@ export function Reference({
       {(layer.error || (layer.art && !info.basis)) && (
         <a href="#analysis/limits">Limitations</a>
       )}
-      {layer.art && <Attribution />}
       {active && layer.art && info.atlas && (
         <CatalogMap key={info.icon} info={info} bitmap={layer.art} />
       )}

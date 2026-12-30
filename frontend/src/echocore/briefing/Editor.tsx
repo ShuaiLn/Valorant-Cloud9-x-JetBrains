@@ -104,13 +104,15 @@ export function Editor({
   const label = (x: Entry) =>
     x.report
       ? "Report evidence"
-      : x.comparison
-        ? "Comparison"
-        : x.row
-          ? x.manual
-            ? "Bookmark"
-            : "Finding"
-          : "Coaching note";
+      : x.counter
+        ? "Operator counter"
+        : x.comparison
+          ? "Comparison"
+          : x.row
+            ? x.manual
+              ? "Bookmark"
+              : "Finding"
+            : "Coaching note";
   return (
     <div className="ec-paper">
       <nav aria-label="Briefing outline">
@@ -215,6 +217,25 @@ export function Editor({
                 tabIndex={-1}
               >
                 {x.report && renderReport(x)}
+                {x.counter &&
+                  (current?.final &&
+                  x.evidence?.revision === current.revision &&
+                  x.evidence.until > Date.now() ? (
+                    <>
+                      <strong>Operator counter · Preparation hypothesis</strong>
+                      <p>{x.counter.text}</p>
+                      {x.counter.rounds.map((m, j) => (
+                        <button
+                          key={j}
+                          onClick={() => state.jump(m, x.counter!.team)}
+                        >
+                          {m.sid} · {m.mapId} · R{m.round}
+                        </button>
+                      ))}
+                    </>
+                  ) : (
+                    <p>Counter evidence unavailable in this scope.</p>
+                  ))}
                 {x.comparison && current?.final && (
                   <>
                     <small>Historical comparison · Exploratory</small>

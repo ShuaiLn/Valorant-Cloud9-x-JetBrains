@@ -118,6 +118,7 @@ test("global tactical findings and exact evidence", async ({
   await expect(dialog.getByText("Finding Detail")).toBeVisible();
   expect(stats.events).toBe(before);
   await expect(page.locator(".ec-replay")).toHaveAttribute("data-index", tick!);
+  const openingSentence = await one.locator("span").innerText();
   const breakdown = await dialog.locator("dd").allTextContents();
   expect(
     Number(breakdown[0]) >= Number(breakdown[1]) &&
@@ -140,7 +141,14 @@ test("global tactical findings and exact evidence", async ({
   await expect(section.locator(".ec-players button").first()).toBeVisible({
     timeout: 15000,
   });
-  await expect(section.getByText(/Same-family findings/)).toBeVisible();
+  // A lineup opens its scoped composition links. Check the actual evidence.
+  await expect(
+    section.getByRole("tab", { name: "Agent Composition" }),
+  ).toHaveAttribute("aria-selected", "true");
+  const scoped = section.getByRole("region", { name: "Linked Findings" });
+  await expect(
+    scoped.getByRole("link").filter({ hasText: openingSentence }),
+  ).toBeVisible();
   await tabs.first().focus();
   await page.keyboard.press("End");
   await expect(tabs.last()).toBeFocused();
@@ -149,15 +157,17 @@ test("global tactical findings and exact evidence", async ({
   await expect(section.getByText(/Round history/)).toBeVisible();
   const results = await section
     .getByRole("region", { name: "Round history" })
-    .locator("tbody tr td:nth-child(3)")
+    .locator(".ec-round-strip button:not(:first-child) b")
     .allTextContents();
-  const wins = results.filter((v) => v === "Win").length;
-  const known = wins + results.filter((v) => v === "Loss").length;
+  const wins = results.filter((v) => v === "W").length;
+  const known = wins + results.filter((v) => v === "L").length;
   expect(known > 0).toBe(true);
   for (const i of [2, 3, 4, 5, 1]) {
     await tabs.nth(i).click();
     await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
-    await expect(section.locator(".ec-kicker")).toBeVisible();
+    await expect(
+      section.locator(i === 4 ? ".op-card" : ".ec-kicker"),
+    ).toBeVisible();
     if (i === 5) {
       const economy = section.locator(".ec-economics");
       const points = economy.locator(".ec-curve button");
@@ -230,16 +240,10 @@ test("global tactical findings and exact evidence", async ({
     }
   }
   await expect(section.locator(".ec-radar")).toBeVisible();
-  const ratio = await section
-    .locator(".ec-pair tbody tr")
-    .first()
-    .locator("td")
-    .first()
-    .innerText();
-  expect(
-    ratio.endsWith(wins + "/" + known) &&
-      Math.abs(parseFloat(ratio) - (100 * wins) / known) < 0.051,
-  ).toBe(true);
+  const winMarker = section.locator('.ec-radar [data-marker="0-0"]');
+  await expect(winMarker).toHaveAccessibleName(
+    "Current Match · Win · " + ((100 * wins) / known).toFixed(1) + "% (" + wins + "/" + known + ")",
+  );
   console.log(
     "EC08 round outcome reconciliation passed, detail rate present",
     !!breakdown[3],

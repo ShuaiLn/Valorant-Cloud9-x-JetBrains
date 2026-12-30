@@ -1,0 +1,6261 @@
+{
+  "handoff": "HANDOFF-SP-14-G14-001",
+  "branch": "celeste-eureka",
+  "start": "2026-12-29T16:41:47-08:00",
+  "base": "d1eb8e836987dfe1b345ca8a22d9df17e36e644f",
+  "authority": "EchoCore 2.0 Spark Revision 3.5.1 with applied owner amendments. Local SP-14 only.",
+  "localProgression": {
+    "SP-00": "PASS — Owner Accepted with Exceptions",
+    "SP-11": "PASS — Owner Accepted with Exceptions",
+    "REQ-VISION-48-641": "Existing local exception extended by owner through SP-14 only. Ends at this stop.",
+    "holds": "Preserve SP-00.md, SP-11.json and HANDOFF-SP-11-AT-TEND-002 including all prior technical findings, review obligations, unresolved historical registration, WebKit, similarity and independent access evidence. G1 and Production BLOCKED."
+  },
+  "inputs": {
+    "predecessor": "HANDOFF-SP-13-G13-001",
+    "archive": "72a5151d8599d50b086d48d4ff96e17f8a1ace3b701dfdacd29ce7b1fc711a1b",
+    "members": 958,
+    "verification": "Matched sidecar, CRC, source bytes and 958 source pins before changes. Predecessor retained with isolated restore and existing user modifications.",
+    "plan": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+    "word": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "history": "af2355877299e99b27e247951415e6fb5a40fc82",
+    "graph": {
+      "packages": 78,
+      "edges": 278,
+      "completed": 72,
+      "phases": [
+        5,
+        6,
+        6,
+        5,
+        12,
+        9,
+        6,
+        16,
+        7,
+        6
+      ]
+    }
+  },
+  "environment": {
+    "os": "Windows 10.0.26300",
+    "cpu": "13th Gen Intel Core i7-13700H",
+    "power": "AC online during run. Standard class. Frequency, battery drain and OS power profile unavailable.",
+    "runtime": "Approved CPython 3.12.8, Node 22.12, Vite production, isolated loopback PostgreSQL schema 020 and FastAPI v1. No public endpoints, new grants, roles, migrations, settings, dependencies or API changes.",
+    "source": "Temporary least-privilege sessions on loopback. Pinned local compressed events, participant or judge scope only. Requests intercepted offline. Separate controlled fixtures, generated data, forced faults and instrumented actual producers. No protected media retrieval, hosted probes or private transfer.",
+    "inputs": "Headless on Windows. Real desktop browser engines. Emulated viewport, touch, rotation, zoom and motion preferences. Keyboard and mouse. Edge installed. No native mobile or Safari evidence."
+  },
+  "files": [
+    "EchoCore-Engineering-Specs/Progress.md",
+    "docs/echocore/spark/SP-14.json",
+    "docs/echocore/spark/changes-sp14.json",
+    "docs/echocore/spark/checks/access.cjs",
+    "docs/echocore/spark/checks/advanced.cjs",
+    "docs/echocore/spark/checks/cap-worker.ts",
+    "docs/echocore/spark/checks/cap.cjs",
+    "docs/echocore/spark/checks/corrective.cjs",
+    "docs/echocore/spark/checks/dashboard.cjs",
+    "docs/echocore/spark/checks/final.py",
+    "docs/echocore/spark/checks/grid.cjs",
+    "docs/echocore/spark/checks/lineage.cjs",
+    "frontend/e2e/briefing33.spec.ts",
+    "frontend/e2e/deviceJourney.ts",
+    "frontend/e2e/findings33.spec.ts",
+    "frontend/e2e/sparkDraft.ts",
+    "frontend/e2e/sparkFinal.ts",
+    "frontend/e2e/sparkLinks.ts",
+    "frontend/src/echocore/design-system/controls.tsx",
+    "frontend/src/echocore/intelligence/RoundStrip.tsx",
+    "scripts/echocore_pins.py"
+  ],
+  "trace": {
+    "requirements": {
+      "REQ-VISION-48-1110": {
+        "test": "AT-ACCESS",
+        "intent": "Visual system",
+        "evidence": "Access, Menu, Header, Profile, Operator, Utility Interface"
+      },
+      "REQ-VISION-48-1111": {
+        "test": "AT-ACCESS",
+        "intent": "Reflow",
+        "evidence": "Draft, Header, Replay, Layers, Links, responsive host bounds"
+      },
+      "REQ-VISION-48-1112": {
+        "test": "AT-ACCESS",
+        "intent": "Independent states",
+        "evidence": "Retry, GRID, Draft, Access, constrained storage"
+      },
+      "REQ-VISION-48-1113": {
+        "test": "AT-ACCESS",
+        "intent": "Accessibility",
+        "evidence": "Access, Draft, corrective, Final, Replay, Utility Interface"
+      },
+      "REQ-VISION-48-1114": {
+        "test": "AT-FINAL",
+        "intent": "Verification",
+        "evidence": "Unit, isolated server, analytical comparisons, dashboard matrix"
+      },
+      "REQ-VISION-48-1115": {
+        "test": "AT-FINAL",
+        "intent": "Browser truth",
+        "evidence": "Engine reports, native holds"
+      },
+      "REQ-VISION-48-1116": {
+        "test": "AT-FINAL",
+        "intent": "Local boundary",
+        "evidence": "Branch and recovery manifest"
+      },
+      "REQ-VISION-48-1117": {
+        "test": "AT-FINAL",
+        "intent": "Recovery boundary",
+        "evidence": "Backend interruption and spending tests, GRID, two-code and purge, G13 recovery"
+      },
+      "REQ-VISION-48-1118": {
+        "test": "AT-FINAL",
+        "intent": "Production build",
+        "evidence": "Build inventory and clean allowlist comparison"
+      },
+      "REQ-VISION-48-1119": {
+        "test": "AT-FINAL",
+        "intent": "Environment labeling",
+        "evidence": "Environment and engine reports"
+      },
+      "REQ-VISION-48-1120": {
+        "test": "AT-FINAL",
+        "intent": "Report",
+        "evidence": "Source transition, CAP-09, historical and release record"
+      },
+      "REQ-VISION-48-1161": {
+        "test": "AT-FINAL",
+        "intent": "Integrated regression",
+        "evidence": "UI-001, transitions, amendment cases and browser evidence"
+      },
+      "REQ-VISION-47-619": {
+        "test": "AT-WALL / AT-GRID / AT-HEAT / AT-PROJECT / AT-FINAL",
+        "intent": "Architectural containment and ordinary diffusion",
+        "evidence": "consumers.cjs plus final.py, 72 distinct checks per engine"
+      }
+    },
+    "acceptance": {
+      "AT-BASE": {
+        "owner": "SP-00",
+        "regression": "G13 predecessor manifest and SP-00.md holds",
+        "requirements": "637–644, 1121",
+        "limit": "SP-00 exception. G1 remains BLOCKED."
+      },
+      "AT-BUDGET": {
+        "owner": "SP-01A",
+        "regression": "cap, cap-recovery, constrained, backend resource budget",
+        "requirements": "645–653, 1122"
+      },
+      "AT-ACQUIRE": {
+        "owner": "SP-01B",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "654–662"
+      },
+      "AT-ACCESS-RESTORE": {
+        "owner": "SP-01B",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "1123–1125"
+      },
+      "AT-ACCESS-SEPARATION": {
+        "owner": "SP-01B",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "1126–1128"
+      },
+      "AT-GRID-PROGRESS": {
+        "owner": "SP-01B",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "1129–1132"
+      },
+      "AT-GRID-RELOAD": {
+        "owner": "SP-01B, SP-01C",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "1133–1135, 1141–1142"
+      },
+      "AT-RACE": {
+        "owner": "SP-01C",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "663–668"
+      },
+      "AT-RETRY": {
+        "owner": "SP-01C",
+        "regression": "retry and grid, findings oracle",
+        "requirements": "669–672"
+      },
+      "AT-START": {
+        "owner": "SP-01C",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "673–675"
+      },
+      "AT-GRID-LOSS": {
+        "owner": "SP-01C",
+        "regression": "acquire, isolated, lineage, grid eviction/warm/denied/multi/manyWarm and cutoff traces",
+        "requirements": "1136–1140"
+      },
+      "AT-MENU": {
+        "owner": "SP-02",
+        "regression": "Menu, Draft, Header, Links, Mixed",
+        "requirements": "676–686"
+      },
+      "AT-SELECT": {
+        "owner": "SP-02",
+        "regression": "Menu, Draft, Header, Links, Mixed",
+        "requirements": "687–697"
+      },
+      "AT-HEADER": {
+        "owner": "SP-02",
+        "regression": "Menu, Draft, Header, Links, Mixed",
+        "requirements": "698–703"
+      },
+      "AT-LINKS": {
+        "owner": "SP-02",
+        "regression": "Menu, Draft, Header, Links, Mixed",
+        "requirements": "704–709"
+      },
+      "AT-REFRESH": {
+        "owner": "SP-02",
+        "regression": "Routes, Menu, grid, cutoffs, Access",
+        "requirements": "1143–1145"
+      },
+      "AT-ROUTE-GUARD": {
+        "owner": "SP-02",
+        "regression": "Routes, Menu, grid, cutoffs, Access",
+        "requirements": "1146–1148"
+      },
+      "AT-LEGACY-ACCESS-REMOVAL": {
+        "owner": "SP-02",
+        "regression": "Routes, Menu, grid, cutoffs, Access",
+        "requirements": "1149–1151"
+      },
+      "AT-MANUAL": {
+        "owner": "SP-03",
+        "regression": "Replay, Links, Moments, Final",
+        "requirements": "710–717"
+      },
+      "AT-VIDEO": {
+        "owner": "SP-03",
+        "regression": "Replay, Links, Moments, Final",
+        "requirements": "718–727"
+      },
+      "AT-CAMERA-REMOVAL": {
+        "owner": "SP-03, SP-04, SP-05, SP-13",
+        "regression": "Layers, renderer, consumers, utility-interface, Final",
+        "requirements": "1152–1153"
+      },
+      "AT-AUTO-LAYERS": {
+        "owner": "SP-03, SP-04, SP-05, SP-13",
+        "regression": "Layers, renderer, consumers, utility-interface, Final",
+        "requirements": "1154–1160"
+      },
+      "AT-PROJECT": {
+        "owner": "SP-04",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "728–743",
+        "limit": "Historical registration remains unresolved. Check authorized tiers and fallbacks only."
+      },
+      "AT-MARK": {
+        "owner": "SP-04",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "744–751"
+      },
+      "AT-WALL": {
+        "owner": "SP-04",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "619, 752–754"
+      },
+      "AT-HEAT": {
+        "owner": "SP-05",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "755–764"
+      },
+      "AT-ROUTE": {
+        "owner": "SP-05",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "765–774"
+      },
+      "AT-FORM": {
+        "owner": "SP-05",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "775–782"
+      },
+      "AT-TIME": {
+        "owner": "SP-05",
+        "regression": "renderer, consumers, Layers, spatial, Final",
+        "requirements": "783–789"
+      },
+      "AT-MAP-NODES": {
+        "owner": "SP-05",
+        "regression": "corrective UI-001, Layers, spatial",
+        "requirements": "1162"
+      },
+      "AT-CLEAN": {
+        "owner": "SP-05",
+        "regression": "corrective UI-001, Layers, spatial",
+        "requirements": "790–804"
+      },
+      "AT-TOP": {
+        "owner": "SP-06",
+        "regression": "Findings oracle and 20 cycles, Filter, Moments, Final, CAP-09",
+        "requirements": "805–811"
+      },
+      "AT-DETAIL": {
+        "owner": "SP-06",
+        "regression": "Findings oracle and 20 cycles, Filter, Moments, Final, CAP-09",
+        "requirements": "812–826"
+      },
+      "AT-SCORE": {
+        "owner": "SP-06",
+        "regression": "Findings oracle and 20 cycles, Filter, Moments, Final, CAP-09",
+        "requirements": "827"
+      },
+      "AT-RADAR": {
+        "owner": "SP-07",
+        "regression": "radar, profile, Operator",
+        "requirements": "828–836"
+      },
+      "AT-RADIAL": {
+        "owner": "SP-07",
+        "regression": "radar, profile, Operator",
+        "requirements": "837–841"
+      },
+      "AT-STRIP": {
+        "owner": "SP-08",
+        "regression": "profile, corrective, Operator",
+        "requirements": "842–855"
+      },
+      "AT-KDA": {
+        "owner": "SP-08",
+        "regression": "profile, corrective, Operator",
+        "requirements": "856–866"
+      },
+      "AT-OUTCOME": {
+        "owner": "SP-09",
+        "regression": "match, match-ot, Match application",
+        "requirements": "867–874",
+        "limit": "SP-11 WebKit exception retained."
+      },
+      "AT-BRANCH": {
+        "owner": "SP-09",
+        "regression": "match, match-ot, Match application",
+        "requirements": "875–887"
+      },
+      "AT-LINEUP": {
+        "owner": "SP-09",
+        "regression": "match, match-ot, Match application",
+        "requirements": "888–897"
+      },
+      "AT-PROFILE": {
+        "owner": "SP-10",
+        "regression": "operator, operator-ot, Operator dashboard",
+        "requirements": "898–921",
+        "limit": "SP-11 WebKit exception retained."
+      },
+      "AT-TILES": {
+        "owner": "SP-10",
+        "regression": "operator, operator-ot, Operator dashboard",
+        "requirements": "922–937"
+      },
+      "AT-WEAPON": {
+        "owner": "SP-10",
+        "regression": "operator, operator-ot, Operator dashboard",
+        "requirements": "938–948"
+      },
+      "AT-TEND": {
+        "owner": "SP-11",
+        "regression": "advanced, positions, advanced application, SP-11 controls",
+        "requirements": "949–967",
+        "limit": "SP-11 owner exception. Keep independent evidence veto."
+      },
+      "AT-INSIGHT": {
+        "owner": "SP-11",
+        "regression": "advanced, positions, advanced application, SP-11 controls",
+        "requirements": "968–978"
+      },
+      "AT-HISTORY": {
+        "owner": "SP-11",
+        "regression": "advanced, positions, advanced application, SP-11 controls",
+        "requirements": "979–985"
+      },
+      "AT-SIMILAR": {
+        "owner": "SP-11",
+        "regression": "advanced, positions, advanced application, SP-11 controls",
+        "requirements": "986–992",
+        "limit": "SP-11 owner exception. No newly established historical sufficiency."
+      },
+      "AT-PROGRESS": {
+        "owner": "SP-11",
+        "regression": "advanced, positions, advanced application, SP-11 controls",
+        "requirements": "993–999"
+      },
+      "AT-CARDS": {
+        "owner": "SP-12",
+        "regression": "utility, utility-worker, utility-device, unit references",
+        "requirements": "1000–1003"
+      },
+      "AT-WINDOW": {
+        "owner": "SP-12",
+        "regression": "utility, utility-worker, utility-device, unit references",
+        "requirements": "1004–1011"
+      },
+      "AT-MIGRATE": {
+        "owner": "SP-12",
+        "regression": "utility, utility-worker, utility-device, unit references",
+        "requirements": "1012"
+      },
+      "AT-BARS": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1013–1033"
+      },
+      "AT-TREE": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1034–1049"
+      },
+      "AT-MERGE": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1050–1060"
+      },
+      "AT-GRID": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1061–1072"
+      },
+      "AT-TIP": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1073–1083"
+      },
+      "AT-ABSENT": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1084–1093"
+      },
+      "AT-UTILITY": {
+        "owner": "SP-13",
+        "regression": "utility-interface, consumers, historical and controlled Utility, Final, unit references",
+        "requirements": "1094–1109"
+      },
+      "AT-ACCESS": {
+        "owner": "SP-14",
+        "regression": "Access, Final, all suites, M and Q, environment and holds",
+        "requirements": "1110–1113"
+      },
+      "AT-FINAL": {
+        "owner": "SP-14",
+        "regression": "Access, Final, all suites, M and Q, environment and holds",
+        "requirements": "1114–1120, 1161",
+        "limit": "Local scope only. Native and release checks held."
+      }
+    },
+    "screenCases": {
+      "VR-01": {
+        "source": "S01",
+        "area": "Dashboard",
+        "checks": "AT-MENU"
+      },
+      "VR-02": {
+        "source": "S02",
+        "area": "Dashboard",
+        "checks": "AT-MENU"
+      },
+      "VR-03": {
+        "source": "S03",
+        "area": "Dashboard",
+        "checks": "AT-MENU"
+      },
+      "VR-04": {
+        "source": "S04",
+        "area": "Map players, avatars and logos",
+        "checks": "AT-MARK"
+      },
+      "VR-05": {
+        "source": "S05",
+        "area": "Dashboard",
+        "checks": "AT-MENU, AT-SELECT"
+      },
+      "VR-06": {
+        "source": "S06",
+        "area": "Retry and loading recovery",
+        "checks": "AT-RETRY"
+      },
+      "VR-07": {
+        "source": "S07",
+        "area": "Containment infrastructure, Standard and Death Heatmaps",
+        "checks": "AT-WALL, AT-HEAT"
+      },
+      "VR-08": {
+        "source": "S08",
+        "area": "Radar Chart",
+        "checks": "AT-RADAR"
+      },
+      "VR-09": {
+        "source": "S09",
+        "area": "Standard and Death Heatmaps",
+        "checks": "AT-HEAT"
+      },
+      "VR-10": {
+        "source": "S10",
+        "area": "Replay and YouTube",
+        "checks": "AT-MANUAL, AT-VIDEO"
+      },
+      "VR-11": {
+        "source": "S11",
+        "area": "Replay and YouTube",
+        "checks": "AT-VIDEO"
+      },
+      "VR-12": {
+        "source": "S12",
+        "area": "Replay and YouTube",
+        "checks": "AT-VIDEO"
+      },
+      "VR-13": {
+        "source": "S13",
+        "area": "Map players, avatars and logos, Replay and YouTube",
+        "checks": "AT-MANUAL, AT-MARK"
+      },
+      "VR-14": {
+        "source": "S14",
+        "area": "Map players, avatars and logos, Replay and YouTube",
+        "checks": "AT-MANUAL, AT-MARK"
+      },
+      "VR-15": {
+        "source": "S15",
+        "area": "Operator core",
+        "checks": "AT-PROFILE"
+      },
+      "VR-16": {
+        "source": "S16",
+        "area": "Advanced Operator, Radar Chart, Screenshot defects and safe navigation",
+        "checks": "AT-RADAR, AT-PROGRESS, AT-HEADER"
+      },
+      "VR-17": {
+        "source": "S17",
+        "area": "Dashboard, Match Overview",
+        "checks": "AT-SELECT, AT-OUTCOME"
+      },
+      "VR-18": {
+        "source": "S18",
+        "area": "Screenshot defects and safe navigation",
+        "checks": "AT-LINKS"
+      },
+      "VR-19": {
+        "source": "S19",
+        "area": "Screenshot defects and safe navigation",
+        "checks": "AT-LINKS"
+      },
+      "VR-20": {
+        "source": "S20",
+        "area": "Screenshot defects and safe navigation",
+        "checks": "AT-LINKS"
+      },
+      "VR-21": {
+        "source": "S21",
+        "area": "Operator core, Team Intelligence and Player Profile",
+        "checks": "AT-STRIP, AT-KDA, AT-TILES, AT-PROFILE"
+      },
+      "VR-22": {
+        "source": "S22",
+        "area": "Standard and Death Heatmaps",
+        "checks": "AT-HEAT"
+      },
+      "VR-23": {
+        "source": "S23",
+        "area": "Standard and Death Heatmaps",
+        "checks": "AT-HEAT"
+      },
+      "VR-24": {
+        "source": "S24",
+        "area": "Standard and Death Heatmaps",
+        "checks": "AT-HEAT"
+      },
+      "VR-25": {
+        "source": "S25",
+        "area": "Standard and Death Heatmaps",
+        "checks": "AT-HEAT"
+      },
+      "VR-26": {
+        "source": "S26",
+        "area": "Screenshot defects and safe navigation",
+        "checks": "AT-HEADER"
+      },
+      "VR-27": {
+        "source": "S27",
+        "area": "Projection and historical compatibility, Screenshot defects and safe navigation",
+        "checks": "AT-HEADER, AT-PROJECT"
+      },
+      "VR-28": {
+        "source": "S28",
+        "area": "Dashboard, Screenshot defects and safe navigation",
+        "checks": "AT-HEADER, AT-SELECT"
+      },
+      "VR-29": {
+        "source": "S29",
+        "area": "Screenshot defects and safe navigation",
+        "checks": "AT-HEADER"
+      }
+    },
+    "transitions": [
+      {
+        "scenario": "Refresh on Selection",
+        "tests": "AT-REFRESH",
+        "requirements": "1143–1145"
+      },
+      {
+        "scenario": "Refresh on Replay",
+        "tests": "AT-REFRESH",
+        "requirements": "1143–1145"
+      },
+      {
+        "scenario": "Refresh on Detailed Analysis",
+        "tests": "AT-REFRESH",
+        "requirements": "1143–1145"
+      },
+      {
+        "scenario": "Refresh on Coach Briefing",
+        "tests": "AT-REFRESH",
+        "requirements": "1143–1145"
+      },
+      {
+        "scenario": "Direct `#analysis/replay` without context",
+        "tests": "AT-ROUTE-GUARD",
+        "requirements": "1146–1147"
+      },
+      {
+        "scenario": "Other invalid Analysis destination",
+        "tests": "AT-ROUTE-GUARD",
+        "requirements": "1146–1147"
+      },
+      {
+        "scenario": "Valid internal Replay navigation",
+        "tests": "AT-ROUTE-GUARD",
+        "requirements": "715–717, 1148"
+      },
+      {
+        "scenario": "Initial GRID work begins",
+        "tests": "AT-GRID-PROGRESS",
+        "requirements": "1129–1132"
+      },
+      {
+        "scenario": "Valid cached GRID data",
+        "tests": "AT-ACCESS-SEPARATION, AT-GRID-RELOAD",
+        "requirements": "1128, 1134"
+      },
+      {
+        "scenario": "Required GRID input disappears during Analysis",
+        "tests": "AT-GRID-LOSS",
+        "requirements": "1133, 1136–1140"
+      },
+      {
+        "scenario": "GRID reload succeeds",
+        "tests": "AT-GRID-RELOAD",
+        "requirements": "1134–1135, 1141–1142"
+      },
+      {
+        "scenario": "Temporary Worker failure",
+        "tests": "AT-ACCESS-RESTORE, AT-GRID-LOSS",
+        "requirements": "1124, 1138"
+      },
+      {
+        "scenario": "Valid access after refresh",
+        "tests": "AT-ACCESS-RESTORE",
+        "requirements": "1123–1125"
+      },
+      {
+        "scenario": "Cached data expires with valid access",
+        "tests": "AT-ACCESS-SEPARATION, AT-GRID-RELOAD",
+        "requirements": "1126–1128, 1134"
+      },
+      {
+        "scenario": "Authorization genuinely revoked",
+        "tests": "AT-ACCESS-RESTORE, AT-LEGACY-ACCESS-REMOVAL",
+        "requirements": "1125, 1151"
+      },
+      {
+        "scenario": "Enter Replay",
+        "tests": "AT-AUTO-LAYERS",
+        "requirements": "1154–1156"
+      },
+      {
+        "scenario": "Enter Heatmap",
+        "tests": "AT-AUTO-LAYERS",
+        "requirements": "1155–1157"
+      },
+      {
+        "scenario": "Legacy Camera & Layers",
+        "tests": "AT-CAMERA-REMOVAL",
+        "requirements": "1152–1153"
+      },
+      {
+        "scenario": "Legacy Device access ended interface",
+        "tests": "AT-LEGACY-ACCESS-REMOVAL",
+        "requirements": "1149–1151"
+      }
+    ],
+    "amendments": [
+      "AT-ACCESS-RESTORE",
+      "AT-ACCESS-SEPARATION",
+      "AT-AUTO-LAYERS",
+      "AT-CAMERA-REMOVAL",
+      "AT-GRID-LOSS",
+      "AT-GRID-PROGRESS",
+      "AT-GRID-RELOAD",
+      "AT-LEGACY-ACCESS-REMOVAL",
+      "AT-REFRESH",
+      "AT-ROUTE-GUARD"
+    ],
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "scope": "AT and VR rows reference the SP-14 regressions and corresponding pinned owner records. Each transition and amendment maps to its AT evidence per required engine. Inherited investigations remain closed. Cross-reference verdicts and restrictions before use.",
+    "outcomes": {
+      "REQ-VISION-48-1110": {
+        "status": "PASS local scope",
+        "evidence": "Access, Menu, Header, Profile, Operator, Utility Interface"
+      },
+      "REQ-VISION-48-1111": {
+        "status": "PASS local scope",
+        "evidence": "Draft, Header, Replay, Layers, Links, responsive host bounds"
+      },
+      "REQ-VISION-48-1112": {
+        "status": "PASS local scope",
+        "evidence": "Retry, GRID, Draft, Access, constrained storage"
+      },
+      "REQ-VISION-48-1113": {
+        "status": "PASS local scope",
+        "evidence": "Access, Draft, corrective, Final, Replay, Utility Interface"
+      },
+      "REQ-VISION-48-1114": {
+        "status": "PASS local scope",
+        "evidence": "Unit, isolated server, analytical comparisons, dashboard matrix",
+        "exceptions": "Preserve SP-00 and SP-11 findings including failed WebKit frame checks."
+      },
+      "REQ-VISION-48-1115": {
+        "status": "PASS local scope",
+        "evidence": "Engine reports, native holds"
+      },
+      "REQ-VISION-48-1116": {
+        "status": "PASS local scope",
+        "evidence": "Branch and recovery manifest"
+      },
+      "REQ-VISION-48-1117": {
+        "status": "PASS local scope",
+        "evidence": "Backend interruption and spending tests, GRID, two-code and purge, G13 recovery",
+        "exceptions": "No hosted purge or backup evidence. Preserve 641."
+      },
+      "REQ-VISION-48-1118": {
+        "status": "PASS local scope",
+        "evidence": "Build inventory and clean allowlist comparison"
+      },
+      "REQ-VISION-48-1119": {
+        "status": "PASS local scope",
+        "evidence": "Environment and engine reports"
+      },
+      "REQ-VISION-48-1120": {
+        "status": "PASS local scope",
+        "evidence": "Source transition, CAP-09, historical and release record"
+      },
+      "REQ-VISION-48-1161": {
+        "status": "PASS local scope",
+        "evidence": "UI-001, transitions, amendment cases and browser evidence",
+        "nativeSafari": "BLOCKED"
+      },
+      "REQ-VISION-47-619": {
+        "status": "PASS local scope",
+        "evidence": "consumers.cjs plus final.py, 72 distinct checks per engine"
+      }
+    }
+  },
+  "management": "Review of AGENTS.md, MASTER_PLAN.md, PROGRESS.md, DECISIONS.md, KNOWN_ISSUES.md and BENCHMARKS.md. No historical edits. Decision, findings, owner exceptions and benchmark recorded here. Registry, roles, migrations and architecture remain unchanged. Only the EchoCore implementation ledger advances.",
+  "rollback": "Preserve protected G13 archive and sidecars. Use committed boundaries, original readers, role policies, registry and matching schema and ledger. Keep settings, reservations, encrypted sources and captures separate. Recheck rights and earliest expiry before restored use. Verify isolation, eligible results and appearance.",
+  "releaseHolds": {
+    "statement": {
+      "gate": "HANDOFF-SP-14-G14-001",
+      "G1": "BLOCKED",
+      "Production": "BLOCKED",
+      "release": "BLOCKED",
+      "scope": {
+        "SP-00": "PASS — Owner Accepted with Exceptions",
+        "SP-11": "PASS — Owner Accepted with Exceptions",
+        "REQ-VISION-48-641": "Existing local exception extended by owner through SP-14 only. Ends at this stop.",
+        "holds": "Preserve SP-00.md, SP-11.json and HANDOFF-SP-11-AT-TEND-002 including all prior technical findings, review obligations, unresolved historical registration, WebKit, similarity and independent access evidence. G1 and Production BLOCKED."
+      },
+      "obligations": [
+        "Preserve SP-00.md and verification.md. No new investigation of the accepted 45-byte discrepancy. Preserve six retired-suite failures and 509 historical Ruff findings. Require independent maintenance, purge, backup expiry and trusted restore/revocation evidence. A disconnected or older vault is not proven erased.",
+        "Preserve SP-11.json and HANDOFF-SP-11-AT-TEND-002. AT-TEND independent historical registration and AT-SIMILAR coverage remain limited. No inferred landing or upgraded historical map. Keep every WebKit finding, including rapid replacements, separate from native Safari.",
+        "Genuine Safari on macOS BLOCKED. Native phone and lower-power performance NOT_RUN. Independent judging, owner review, issue ISSUE-008, VERIFY-037, scheduling, provider and hosting evidence remain outstanding. Preserve all grant cutoffs, model and prediction vetoes, study and export restrictions.",
+        "Stop locally. No further exception, push, merge, release, deployment, promotion, Production modification or subsequent stage authorized."
+      ]
+    },
+    "method": "Ed25519 over sorted compact UTF-8 JSON of statement. Ephemeral local evidence integrity signature only. Owner, judge and release signatures remain outstanding.",
+    "publicKeyHex": "783bc346a6605c167403fd805bb9df5b4925d5733a42a92e26ca167ea7b5e97c",
+    "signatureHex": "f1b2f6a0cb33acb1fa2a41bfd71fa6af033d24f2f03ab825356d9bf00be8d053581961a2d43e13f222903854376cd798ce28d8b0a31c667e4b7942135a812403"
+  },
+  "implementation": [
+    "Choice now focuses the invoking control without scrolling before the dialog captures its origin. Reset type-ahead on each open. Escape and selection return to the actual trigger even after a WebKit tap.",
+    "RecordedPerformance reuses totals and tile elements for the same immutable round rows. Selection, scroll, round identity, compatibility and Findings continue to update independently. No change to calculation, method, eligibility, payload or persistence.",
+    "Added three-engine access and integrated tests, dated aggregate checks and final workload mode. Fixed asynchronous lineage reader, Draft readiness, playback pause race, verified video fixture and distinct position trace. Refresh cycles reuse the same intercepted session and cumulative counters."
+  ],
+  "journeys": [
+    "Draft empty and partial, S28 versus S29 and deliberate source changes. Header and Links late replies, Mixed selection and guard checks.",
+    "Final exact life, range, Formation, Heatmap, keyboard cell, Finding Detail, add to briefing, precise Replay, unavailable chapters and two returns. Findings oracle and contrary return separately.",
+    "Match, Profile and Operator. Sparse, mixed, 28-round OT and lineup, historical holder and advanced return. Preserve unknown and excluded classifications.",
+    "Final changes ability twice, checks three bar totals, detail, reset, hotspot and cursor, system palette and orientation. Utility interface, Filter and Routes supply repeated normalization, map and re-entry checks.",
+    "GRID, constraints, isolated access and cutoff suite, interruption, recovery holds and CAP-09. No cross-code reuse.",
+    "Routes warm refresh and invalid context, new tab, Back, guarded return, delayed navigation, Moments and Filter origins.",
+    "GRID loss and restoration, missing partition, Worker retirement, late results, failed reload, explicit exit and denial. Chrome-family growth loop adds 21 retries and 21 refresh entries.",
+    "Layers, renderer, consumers, spatial, corrective UI-001 and Utility. Mask pair checks at six anchors on two widths for each of three populations. Native evidence and camera/Replay identity checked separately."
+  ],
+  "application": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "minContrast": {
+        "text": 5.125,
+        "focus": 6.784
+      },
+      "corrective": [
+        "opponent only and initial",
+        "recent 1 3 5 10 both orders",
+        "custom done, inline edits, both complete and manual navigation",
+        "transport, speed, seek, synchronization, round",
+        "Routes range",
+        "Routes radial replay",
+        "Formation range",
+        "Formation radial replay",
+        "Heatmap range",
+        "Heatmap radial replay"
+      ],
+      "dashboard": {
+        "Draft": {
+          "1440": 6,
+          "360": 6,
+          "1920": 6,
+          "1366": 6,
+          "1280": 6,
+          "1024": 6,
+          "768": 6,
+          "390": 6
+        },
+        "Links": {
+          "1440": 9,
+          "360": 9,
+          "1920": 9,
+          "1366": 9,
+          "1280": 9,
+          "1024": 9,
+          "768": 9,
+          "390": 9
+        },
+        "Header": {
+          "1440": 5,
+          "360": 5,
+          "1920": 5,
+          "1366": 5,
+          "1280": 5,
+          "1024": 5,
+          "768": 5,
+          "390": 5
+        },
+        "Menu": {
+          "1440": 1,
+          "360": 1
+        },
+        "Filter": {
+          "1440": 1,
+          "360": 1
+        },
+        "Operator": {
+          "1440": 1,
+          "360": 1
+        },
+        "Routes": {
+          "1440": 3
+        },
+        "Moments": {
+          "1440": 1,
+          "360": 1
+        },
+        "Mixed": {
+          "1440": 2,
+          "360": 2
+        },
+        "Replay": {
+          "1440": 5,
+          "360": 5
+        },
+        "Layers": {
+          "1440": 0,
+          "360": 0
+        },
+        "Final": {
+          "1440": 2,
+          "360": 2
+        }
+      },
+      "journeys": {
+        "1440": {
+          "count": 3,
+          "cursor": "0",
+          "target": 15,
+          "original": 197,
+          "graphs": 91,
+          "windows": [
+            {
+              "successes": 24,
+              "eligible": 215
+            },
+            {
+              "successes": 24,
+              "eligible": 175
+            },
+            {
+              "successes": 18,
+              "eligible": 113
+            }
+          ],
+          "changed": true,
+          "visits": 4,
+          "returned": 5,
+          "events": 5
+        },
+        "360": {
+          "count": 1,
+          "cursor": "0",
+          "target": 74,
+          "original": 312,
+          "graphs": 127,
+          "windows": [
+            {
+              "successes": 26,
+              "eligible": 162
+            },
+            {
+              "successes": 35,
+              "eligible": 132
+            },
+            {
+              "successes": 25,
+              "eligible": 77
+            }
+          ],
+          "changed": false,
+          "visits": 1,
+          "returned": 1,
+          "events": 1
+        }
+      }
+    },
+    "firefox": {
+      "version": "162.0",
+      "minContrast": {
+        "text": 5.125,
+        "focus": 6.784
+      },
+      "corrective": [
+        "opponent only and initial",
+        "recent 1 3 5 10 both orders",
+        "custom done, inline edits, both complete and manual navigation",
+        "transport, speed, seek, synchronization, round",
+        "Routes range",
+        "Routes radial replay",
+        "Formation range",
+        "Formation radial replay",
+        "Heatmap range",
+        "Heatmap radial replay"
+      ],
+      "dashboard": {
+        "Draft": {
+          "1440": 6,
+          "360": 6,
+          "1920": 6,
+          "1366": 6,
+          "1280": 6,
+          "1024": 6,
+          "768": 6,
+          "390": 6
+        },
+        "Links": {
+          "1440": 9,
+          "360": 9,
+          "1920": 9,
+          "1366": 9,
+          "1280": 9,
+          "1024": 9,
+          "768": 9,
+          "390": 9
+        },
+        "Header": {
+          "1440": 5,
+          "360": 5,
+          "1920": 5,
+          "1366": 5,
+          "1280": 5,
+          "1024": 5,
+          "768": 5,
+          "390": 5
+        },
+        "Menu": {
+          "1440": 1,
+          "360": 1
+        },
+        "Filter": {
+          "1440": 1,
+          "360": 1
+        },
+        "Operator": {
+          "1440": 1,
+          "360": 1
+        },
+        "Routes": {
+          "1440": 3
+        },
+        "Moments": {
+          "1440": 1,
+          "360": 1
+        },
+        "Mixed": {
+          "1440": 2,
+          "360": 2
+        },
+        "Replay": {
+          "1440": 5,
+          "360": 5
+        },
+        "Layers": {
+          "1440": 0,
+          "360": 0
+        },
+        "Final": {
+          "1440": 2,
+          "360": 2
+        }
+      },
+      "journeys": {
+        "1440": {
+          "count": 3,
+          "cursor": "0",
+          "target": 15,
+          "original": 197,
+          "graphs": 91,
+          "windows": [
+            {
+              "successes": 24,
+              "eligible": 215
+            },
+            {
+              "successes": 24,
+              "eligible": 175
+            },
+            {
+              "successes": 18,
+              "eligible": 113
+            }
+          ],
+          "changed": true,
+          "visits": 4,
+          "returned": 5,
+          "events": 5
+        },
+        "360": {
+          "count": 1,
+          "cursor": "0",
+          "target": 74,
+          "original": 312,
+          "graphs": 127,
+          "windows": [
+            {
+              "successes": 26,
+              "eligible": 162
+            },
+            {
+              "successes": 35,
+              "eligible": 132
+            },
+            {
+              "successes": 25,
+              "eligible": 77
+            }
+          ],
+          "changed": false,
+          "visits": 1,
+          "returned": 1,
+          "events": 1
+        }
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "minContrast": {
+        "text": 5.125,
+        "focus": 6.784
+      },
+      "corrective": [
+        "opponent only and initial",
+        "recent 1 3 5 10 both orders",
+        "custom done, inline edits, both complete and manual navigation",
+        "transport, speed, seek, synchronization, round",
+        "Routes range",
+        "Routes radial replay",
+        "Formation range",
+        "Formation radial replay",
+        "Heatmap range",
+        "Heatmap radial replay"
+      ],
+      "dashboard": {
+        "Draft": {
+          "1440": 6,
+          "360": 6,
+          "1920": 6,
+          "1366": 6,
+          "1280": 6,
+          "1024": 6,
+          "768": 6,
+          "390": 6
+        },
+        "Links": {
+          "1440": 9,
+          "360": 9,
+          "1920": 9,
+          "1366": 9,
+          "1280": 9,
+          "1024": 9,
+          "768": 9,
+          "390": 9
+        },
+        "Header": {
+          "1440": 5,
+          "360": 5,
+          "1920": 5,
+          "1366": 5,
+          "1280": 5,
+          "1024": 5,
+          "768": 5,
+          "390": 5
+        },
+        "Menu": {
+          "1440": 1,
+          "360": 1
+        },
+        "Filter": {
+          "1440": 1,
+          "360": 1
+        },
+        "Operator": {
+          "1440": 1,
+          "360": 1
+        },
+        "Routes": {
+          "1440": 3
+        },
+        "Moments": {
+          "1440": 1,
+          "360": 1
+        },
+        "Mixed": {
+          "1440": 2,
+          "360": 2
+        },
+        "Replay": {
+          "1440": 5,
+          "360": 5
+        },
+        "Layers": {
+          "1440": 0,
+          "360": 0
+        },
+        "Final": {
+          "1440": 2,
+          "360": 2
+        }
+      },
+      "journeys": {
+        "1440": {
+          "count": 3,
+          "cursor": "0",
+          "target": 15,
+          "original": 197,
+          "graphs": 91,
+          "windows": [
+            {
+              "successes": 24,
+              "eligible": 215
+            },
+            {
+              "successes": 24,
+              "eligible": 175
+            },
+            {
+              "successes": 18,
+              "eligible": 113
+            }
+          ],
+          "changed": true,
+          "visits": 4,
+          "returned": 5,
+          "events": 5
+        },
+        "360": {
+          "count": 1,
+          "cursor": "0",
+          "target": 74,
+          "original": 312,
+          "graphs": 127,
+          "windows": [
+            {
+              "successes": 26,
+              "eligible": 162
+            },
+            {
+              "successes": 35,
+              "eligible": 132
+            },
+            {
+              "successes": 25,
+              "eligible": 77
+            }
+          ],
+          "changed": false,
+          "visits": 1,
+          "returned": 1,
+          "events": 1
+        }
+      }
+    }
+  },
+  "performance": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "startupThroughSelectionMs": 5396,
+      "frames": {
+        "n": 120,
+        "median": 16.7,
+        "p95": 16.7,
+        "max": 16.8,
+        "fps": 59.88
+      },
+      "firstFeedbackMs": {
+        "n": 21,
+        "median": 24.3,
+        "p95": 27.8,
+        "max": 28.6
+      },
+      "coherentMs": {
+        "n": 21,
+        "median": 37.8,
+        "p95": 45,
+        "max": 46.5
+      },
+      "utility": {
+        "coldMs": {
+          "n": 6,
+          "median": 16,
+          "p95": 18.1,
+          "max": 18.1
+        },
+        "frames": {
+          "n": 360,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8,
+          "fps": 59.88
+        },
+        "responseMs": {
+          "n": 120,
+          "median": 16.6,
+          "p95": 17.9,
+          "max": 18.1
+        },
+        "settledMs": {
+          "n": 160,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "growth": {
+          "Documents": {
+            "first": 1,
+            "last": 1,
+            "n": 5,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "JSEventListeners": {
+            "first": 193,
+            "last": 193,
+            "n": 5,
+            "median": 193,
+            "p95": 193,
+            "max": 193
+          },
+          "Nodes": {
+            "first": 199,
+            "last": 199,
+            "n": 5,
+            "median": 199,
+            "p95": 199,
+            "max": 199
+          },
+          "JSHeapUsedSize": {
+            "first": 6415892,
+            "last": 6557300,
+            "n": 5,
+            "median": 6487688,
+            "p95": 6557300,
+            "max": 6557300
+          }
+        }
+      },
+      "radar": {
+        "responseMs": {
+          "n": 80,
+          "median": 16.700000001117587,
+          "p95": 17.90000000037253
+        },
+        "frames": {
+          "n": 220,
+          "median": 16.69999999999891,
+          "p95": 16.799999999999272
+        },
+        "fps": 59.880239520962,
+        "growth": {
+          "nodes": {
+            "first": 76,
+            "last": 76,
+            "n": 20,
+            "median": 76,
+            "p95": 76,
+            "max": 76
+          },
+          "svg": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "heap": {
+            "first": 13179250,
+            "last": 13320601,
+            "n": 20,
+            "median": 13179250,
+            "p95": 13901297,
+            "max": 14028456
+          },
+          "animations": {
+            "first": 2,
+            "last": 2,
+            "n": 20,
+            "median": 2,
+            "p95": 2,
+            "max": 2
+          }
+        }
+      },
+      "advanced": {
+        "open": {
+          "dom": {
+            "first": 683,
+            "last": 683,
+            "n": 20,
+            "median": 683,
+            "p95": 683,
+            "max": 683
+          },
+          "heap": {
+            "first": 22237796,
+            "last": 29690377,
+            "n": 20,
+            "median": 26335976,
+            "p95": 32517501,
+            "max": 35368441
+          },
+          "requests": {
+            "first": 27,
+            "last": 122,
+            "n": 20,
+            "median": 72,
+            "p95": 117,
+            "max": 122
+          }
+        },
+        "closed": {
+          "dom": {
+            "first": 249,
+            "last": 249,
+            "n": 20,
+            "median": 249,
+            "p95": 249,
+            "max": 249
+          },
+          "heap": {
+            "first": 25088478,
+            "last": 26502078,
+            "n": 20,
+            "median": 25689248,
+            "p95": 33268253,
+            "max": 36122493
+          },
+          "requests": {
+            "first": 22,
+            "last": 117,
+            "n": 20,
+            "median": 67,
+            "p95": 112,
+            "max": 117
+          }
+        }
+      },
+      "match": {
+        "coldMs": {
+          "n": 20,
+          "median": 63.4,
+          "p95": 79.1,
+          "max": 93.2
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 28.1,
+          "p95": 29.5,
+          "max": 31.3
+        },
+        "frames": {
+          "n": 361,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8,
+          "fps": 59.88
+        },
+        "growth": {
+          "dom": {
+            "first": 496,
+            "last": 496,
+            "n": 20,
+            "median": 496,
+            "p95": 496,
+            "max": 496
+          },
+          "heap": {
+            "first": 18815266,
+            "last": 18156426,
+            "n": 20,
+            "median": 17843593,
+            "p95": 18156426,
+            "max": 18815266
+          },
+          "Documents": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "JSEventListeners": {
+            "first": 253,
+            "last": 253,
+            "n": 20,
+            "median": 253,
+            "p95": 253,
+            "max": 253
+          },
+          "Nodes": {
+            "first": 783,
+            "last": 783,
+            "n": 20,
+            "median": 783,
+            "p95": 783,
+            "max": 783
+          },
+          "JSHeapUsedSize": {
+            "first": 11351700,
+            "last": 11701372,
+            "n": 20,
+            "median": 11573356,
+            "p95": 11691436,
+            "max": 11701372
+          }
+        },
+        "rapidP95": null
+      },
+      "profile": {
+        "coldMs": {
+          "n": 20,
+          "median": 28.9,
+          "p95": 30,
+          "max": 30.5
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 30,
+          "p95": 30.9,
+          "max": 31.2
+        },
+        "frames": {
+          "n": 280,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8,
+          "fps": 59.88
+        },
+        "growth": {
+          "dom": {
+            "first": 160,
+            "last": 160,
+            "n": 20,
+            "median": 160,
+            "p95": 160,
+            "max": 160
+          },
+          "heap": {
+            "first": 20385406,
+            "last": 13988557,
+            "n": 20,
+            "median": 13875097,
+            "p95": 13988557,
+            "max": 20385406
+          },
+          "Documents": {
+            "first": 2,
+            "last": 2,
+            "n": 20,
+            "median": 2,
+            "p95": 2,
+            "max": 2
+          },
+          "JSEventListeners": {
+            "first": 233,
+            "last": 233,
+            "n": 20,
+            "median": 233,
+            "p95": 233,
+            "max": 233
+          },
+          "Nodes": {
+            "first": 436,
+            "last": 436,
+            "n": 20,
+            "median": 436,
+            "p95": 436,
+            "max": 436
+          },
+          "JSHeapUsedSize": {
+            "first": 8005796,
+            "last": 8199744,
+            "n": 20,
+            "median": 8105992,
+            "p95": 8199744,
+            "max": 8206364
+          }
+        },
+        "rapidP95": null
+      },
+      "operator": {
+        "coldMs": {
+          "n": 20,
+          "median": 25.8,
+          "p95": 27.5,
+          "max": 27.6
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 28.1,
+          "p95": 29.7,
+          "max": 30.2
+        },
+        "frames": {
+          "n": 543,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 16.8,
+          "fps": 59.88
+        },
+        "growth": {
+          "dom": {
+            "first": 265,
+            "last": 265,
+            "n": 20,
+            "median": 265,
+            "p95": 265,
+            "max": 265
+          },
+          "heap": {
+            "first": 24178986,
+            "last": 14002659,
+            "n": 20,
+            "median": 13998163,
+            "p95": 14174795,
+            "max": 24178986
+          },
+          "Documents": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "JSEventListeners": {
+            "first": 238,
+            "last": 238,
+            "n": 20,
+            "median": 238,
+            "p95": 238,
+            "max": 238
+          },
+          "Nodes": {
+            "first": 482,
+            "last": 482,
+            "n": 20,
+            "median": 482,
+            "p95": 482,
+            "max": 482
+          },
+          "JSHeapUsedSize": {
+            "first": 8006224,
+            "last": 8211868,
+            "n": 20,
+            "median": 8072900,
+            "p95": 8200164,
+            "max": 8211868
+          }
+        },
+        "rapidP95": 16.700000000000728
+      }
+    },
+    "firefox": {
+      "version": "162.0",
+      "startupThroughSelectionMs": 7063,
+      "frames": {
+        "n": 120,
+        "median": 6.06,
+        "p95": 6.06,
+        "max": 6.06,
+        "fps": 165.02
+      },
+      "firstFeedbackMs": {
+        "n": 21,
+        "median": 17,
+        "p95": 25,
+        "max": 27
+      },
+      "coherentMs": {
+        "n": 21,
+        "median": 27,
+        "p95": 38,
+        "max": 40
+      },
+      "utility": {
+        "coldMs": {
+          "n": 6,
+          "median": 7,
+          "p95": 16,
+          "max": 16
+        },
+        "frames": {
+          "n": 360,
+          "median": 6.06,
+          "p95": 6.06,
+          "max": 6.06,
+          "fps": 165.02
+        },
+        "responseMs": {
+          "n": 120,
+          "median": 6,
+          "p95": 7,
+          "max": 10
+        },
+        "settledMs": {
+          "n": 160,
+          "median": 6.06,
+          "p95": 6.06,
+          "max": 6.06
+        },
+        "growth": null
+      },
+      "radar": {
+        "responseMs": {
+          "n": 80,
+          "median": 8,
+          "p95": 12
+        },
+        "frames": {
+          "n": 220,
+          "median": 6.059999999999491,
+          "p95": 6.06000000000131
+        },
+        "fps": 165.0165016501789,
+        "growth": {
+          "nodes": {
+            "first": 76,
+            "last": 76,
+            "n": 20,
+            "median": 76,
+            "p95": 76,
+            "max": 76
+          },
+          "svg": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "animations": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          }
+        }
+      },
+      "advanced": {
+        "open": {
+          "dom": {
+            "first": 683,
+            "last": 683,
+            "n": 20,
+            "median": 683,
+            "p95": 683,
+            "max": 683
+          },
+          "requests": {
+            "first": 27,
+            "last": 122,
+            "n": 20,
+            "median": 72,
+            "p95": 117,
+            "max": 122
+          }
+        },
+        "closed": {
+          "dom": {
+            "first": 249,
+            "last": 249,
+            "n": 20,
+            "median": 249,
+            "p95": 249,
+            "max": 249
+          },
+          "requests": {
+            "first": 22,
+            "last": 117,
+            "n": 20,
+            "median": 67,
+            "p95": 112,
+            "max": 117
+          }
+        }
+      },
+      "match": {
+        "coldMs": {
+          "n": 20,
+          "median": 49,
+          "p95": 91,
+          "max": 131
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 8,
+          "p95": 12,
+          "max": 14
+        },
+        "frames": {
+          "n": 878,
+          "median": 6.06,
+          "p95": 12.12,
+          "max": 36.34,
+          "fps": 165.02
+        },
+        "growth": {
+          "dom": {
+            "first": 496,
+            "last": 496,
+            "n": 20,
+            "median": 496,
+            "p95": 496,
+            "max": 496
+          }
+        },
+        "rapidP95": null
+      },
+      "profile": {
+        "coldMs": {
+          "n": 20,
+          "median": 9,
+          "p95": 10,
+          "max": 10
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 9,
+          "p95": 10,
+          "max": 11
+        },
+        "frames": {
+          "n": 475,
+          "median": 6.06,
+          "p95": 6.06,
+          "max": 6.06,
+          "fps": 165.02
+        },
+        "growth": {
+          "dom": {
+            "first": 160,
+            "last": 160,
+            "n": 20,
+            "median": 160,
+            "p95": 160,
+            "max": 160
+          }
+        },
+        "rapidP95": null
+      },
+      "operator": {
+        "coldMs": {
+          "n": 20,
+          "median": 10,
+          "p95": 12,
+          "max": 15
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 7,
+          "p95": 9,
+          "max": 11
+        },
+        "frames": {
+          "n": 1035,
+          "median": 6.06,
+          "p95": 6.06,
+          "max": 18.16,
+          "fps": 165.02
+        },
+        "growth": {
+          "dom": {
+            "first": 265,
+            "last": 265,
+            "n": 20,
+            "median": 265,
+            "p95": 265,
+            "max": 265
+          }
+        },
+        "rapidP95": 12.119999999998981
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "startupThroughSelectionMs": 5719,
+      "frames": {
+        "n": 120,
+        "median": 16,
+        "p95": 17,
+        "max": 47,
+        "fps": 62.5
+      },
+      "firstFeedbackMs": {
+        "n": 21,
+        "median": 46,
+        "p95": 49,
+        "max": 54
+      },
+      "coherentMs": {
+        "n": 21,
+        "median": 47,
+        "p95": 51,
+        "max": 51
+      },
+      "utility": {
+        "coldMs": {
+          "n": 6,
+          "median": 16,
+          "p95": 31,
+          "max": 31
+        },
+        "frames": {
+          "n": 360,
+          "median": 15,
+          "p95": 16,
+          "max": 31,
+          "fps": 66.67
+        },
+        "responseMs": {
+          "n": 120,
+          "median": 16,
+          "p95": 17,
+          "max": 30
+        },
+        "settledMs": {
+          "n": 160,
+          "median": 15,
+          "p95": 16,
+          "max": 17
+        },
+        "growth": null
+      },
+      "radar": {
+        "responseMs": {
+          "n": 80,
+          "median": 16,
+          "p95": 31
+        },
+        "frames": {
+          "n": 220,
+          "median": 16,
+          "p95": 16
+        },
+        "fps": 62.5,
+        "growth": {
+          "nodes": {
+            "first": 76,
+            "last": 76,
+            "n": 20,
+            "median": 76,
+            "p95": 76,
+            "max": 76
+          },
+          "svg": {
+            "first": 1,
+            "last": 1,
+            "n": 20,
+            "median": 1,
+            "p95": 1,
+            "max": 1
+          },
+          "animations": {
+            "first": 2,
+            "last": 2,
+            "n": 20,
+            "median": 2,
+            "p95": 2,
+            "max": 2
+          }
+        }
+      },
+      "advanced": {
+        "open": {
+          "dom": {
+            "first": 683,
+            "last": 683,
+            "n": 20,
+            "median": 683,
+            "p95": 683,
+            "max": 683
+          },
+          "requests": {
+            "first": 27,
+            "last": 122,
+            "n": 20,
+            "median": 72,
+            "p95": 117,
+            "max": 122
+          }
+        },
+        "closed": {
+          "dom": {
+            "first": 249,
+            "last": 249,
+            "n": 20,
+            "median": 249,
+            "p95": 249,
+            "max": 249
+          },
+          "requests": {
+            "first": 22,
+            "last": 117,
+            "n": 20,
+            "median": 67,
+            "p95": 112,
+            "max": 117
+          }
+        }
+      },
+      "match": {
+        "coldMs": {
+          "n": 20,
+          "median": 20,
+          "p95": 27,
+          "max": 32
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 24,
+          "p95": 26,
+          "max": 27
+        },
+        "frames": {
+          "n": 483,
+          "median": 15,
+          "p95": 25,
+          "max": 50,
+          "fps": 66.67
+        },
+        "growth": {
+          "dom": {
+            "first": 497,
+            "last": 497,
+            "n": 20,
+            "median": 497,
+            "p95": 497,
+            "max": 497
+          }
+        },
+        "rapidP95": null
+      },
+      "profile": {
+        "coldMs": {
+          "n": 20,
+          "median": 23,
+          "p95": 24,
+          "max": 30
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 27,
+          "p95": 29,
+          "max": 30
+        },
+        "frames": {
+          "n": 379,
+          "median": 14,
+          "p95": 19,
+          "max": 21,
+          "fps": 71.43
+        },
+        "growth": {
+          "dom": {
+            "first": 160,
+            "last": 160,
+            "n": 20,
+            "median": 160,
+            "p95": 160,
+            "max": 160
+          }
+        },
+        "rapidP95": null
+      },
+      "operator": {
+        "coldMs": {
+          "n": 20,
+          "median": 21,
+          "p95": 29,
+          "max": 39
+        },
+        "warmMs": {
+          "n": 60,
+          "median": 25,
+          "p95": 38,
+          "max": 39
+        },
+        "frames": {
+          "n": 853,
+          "median": 14,
+          "p95": 19,
+          "max": 31,
+          "fps": 71.43
+        },
+        "growth": {
+          "dom": {
+            "first": 266,
+            "last": 266,
+            "n": 20,
+            "median": 266,
+            "p95": 266,
+            "max": 266
+          }
+        },
+        "rapidP95": 32
+      }
+    },
+    "edge": {
+      "version": "159.0.4402.78",
+      "startupThroughSelectionMs": 6968,
+      "frames": {
+        "n": 120,
+        "median": 6.1,
+        "p95": 6.2,
+        "max": 7.4,
+        "fps": 163.93
+      },
+      "firstFeedbackMs": {
+        "n": 21,
+        "median": 23.4,
+        "p95": 29.3,
+        "max": 35.1
+      },
+      "coherentMs": {
+        "n": 21,
+        "median": 32,
+        "p95": 45.8,
+        "max": 54.4
+      }
+    }
+  },
+  "measurements": {
+    "controlled": {
+      "final": [
+        {
+          "series": 1,
+          "evicted": 0,
+          "baseline": 3125,
+          "delta": 35404,
+          "settled": 38529,
+          "headroom": 8350079,
+          "peak": 38529,
+          "scratchPeak": 191650,
+          "request": 207,
+          "reply": 41042,
+          "coldMs": {
+            "load": 8.799999998882413,
+            "ranking": 23.09999999962747,
+            "pages": 2.300000000745058,
+            "detailOracleProjection": 75.19999999925494,
+            "warm": 1.800000000745058
+          },
+          "splitMs": {
+            "load": 4.800000000745058,
+            "ranking": 18,
+            "pages": 2.199999999254942,
+            "detailOracleProjection": 71.5,
+            "warm": 2
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s0": 3125,
+            "contributions": 13254,
+            "dictionary": 109,
+            "ranking": 10507,
+            "projection": 11534
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1203731,
+            "p95": 1348643,
+            "max": 1348643
+          },
+          "elapsed": {
+            "load": {
+              "first": 8.799999998882413,
+              "last": 4.800000000745058,
+              "n": 4,
+              "median": 4.8,
+              "p95": 8.8,
+              "max": 8.8
+            },
+            "ranking": {
+              "first": 23.09999999962747,
+              "last": 18,
+              "n": 4,
+              "median": 19.1,
+              "p95": 23.1,
+              "max": 23.1
+            },
+            "pages": {
+              "first": 2.300000000745058,
+              "last": 2.199999999254942,
+              "n": 4,
+              "median": 2.3,
+              "p95": 2.4,
+              "max": 2.4
+            },
+            "detailOracleProjection": {
+              "first": 75.19999999925494,
+              "last": 71.5,
+              "n": 4,
+              "median": 71.5,
+              "p95": 75.2,
+              "max": 75.2
+            },
+            "warm": {
+              "first": 1.800000000745058,
+              "last": 2,
+              "n": 4,
+              "median": 1.8,
+              "p95": 2.2,
+              "max": 2.2
+            }
+          }
+        },
+        {
+          "series": 3,
+          "evicted": 0,
+          "baseline": 9375,
+          "delta": 82294,
+          "settled": 91669,
+          "headroom": 8296939,
+          "peak": 91698,
+          "scratchPeak": 205899,
+          "request": 208,
+          "reply": 41153,
+          "coldMs": {
+            "load": 7.099999999627471,
+            "ranking": 62.5,
+            "pages": 7.099999999627471,
+            "detailOracleProjection": 414,
+            "warm": 3.5
+          },
+          "splitMs": {
+            "load": 24.90000000037253,
+            "ranking": 33.30000000074506,
+            "pages": 5.299999998882413,
+            "detailOracleProjection": 383.7000000011176,
+            "warm": 3.799999998882413
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3125,
+            "core/s0": 3125,
+            "core/s2": 3125,
+            "contributions": 39526,
+            "dictionary": 191,
+            "ranking": 31045,
+            "projection": 11532
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1543859,
+            "p95": 1747763,
+            "max": 1747763
+          },
+          "elapsed": {
+            "load": {
+              "first": 7.099999999627471,
+              "last": 24.90000000037253,
+              "n": 4,
+              "median": 7.8,
+              "p95": 24.9,
+              "max": 24.9
+            },
+            "ranking": {
+              "first": 62.5,
+              "last": 33.30000000074506,
+              "n": 4,
+              "median": 33.3,
+              "p95": 62.5,
+              "max": 62.5
+            },
+            "pages": {
+              "first": 7.099999999627471,
+              "last": 5.299999998882413,
+              "n": 4,
+              "median": 5.6,
+              "p95": 8,
+              "max": 8
+            },
+            "detailOracleProjection": {
+              "first": 414,
+              "last": 383.7000000011176,
+              "n": 4,
+              "median": 366.3,
+              "p95": 414,
+              "max": 414
+            },
+            "warm": {
+              "first": 3.5,
+              "last": 3.799999998882413,
+              "n": 4,
+              "median": 3.1,
+              "p95": 3.8,
+              "max": 3.8
+            }
+          }
+        },
+        {
+          "series": 5,
+          "evicted": 0,
+          "baseline": 15625,
+          "delta": 129237,
+          "settled": 144862,
+          "headroom": 8243746,
+          "peak": 144904,
+          "scratchPeak": 209094,
+          "request": 208,
+          "reply": 41305,
+          "coldMs": {
+            "load": 12.799999998882413,
+            "ranking": 72.10000000149012,
+            "pages": 13.399999998509884,
+            "detailOracleProjection": 734.5,
+            "warm": 5.600000001490116
+          },
+          "splitMs": {
+            "load": 28.799999998882413,
+            "ranking": 53.40000000037253,
+            "pages": 11.599999999627471,
+            "detailOracleProjection": 622.9000000003725,
+            "warm": 5.300000000745058
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3125,
+            "core/s3": 3125,
+            "core/s0": 3125,
+            "core/s2": 3125,
+            "core/s4": 3125,
+            "contributions": 65801,
+            "dictionary": 268,
+            "ranking": 51627,
+            "projection": 11541
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1327079,
+            "p95": 1850619,
+            "max": 1850619
+          },
+          "elapsed": {
+            "load": {
+              "first": 12.799999998882413,
+              "last": 28.799999998882413,
+              "n": 4,
+              "median": 14.7,
+              "p95": 28.8,
+              "max": 28.8
+            },
+            "ranking": {
+              "first": 72.10000000149012,
+              "last": 53.40000000037253,
+              "n": 4,
+              "median": 66.8,
+              "p95": 72.1,
+              "max": 72.1
+            },
+            "pages": {
+              "first": 13.399999998509884,
+              "last": 11.599999999627471,
+              "n": 4,
+              "median": 13.4,
+              "p95": 16.1,
+              "max": 16.1
+            },
+            "detailOracleProjection": {
+              "first": 734.5,
+              "last": 622.9000000003725,
+              "n": 4,
+              "median": 688.9,
+              "p95": 780.9,
+              "max": 780.9
+            },
+            "warm": {
+              "first": 5.600000001490116,
+              "last": 5.300000000745058,
+              "n": 4,
+              "median": 5.1,
+              "p95": 5.6,
+              "max": 5.6
+            }
+          }
+        },
+        {
+          "series": 10,
+          "evicted": 0,
+          "baseline": 31255,
+          "delta": 246727,
+          "settled": 277982,
+          "headroom": 8110626,
+          "peak": 278023,
+          "scratchPeak": 215154,
+          "request": 209,
+          "reply": 41667,
+          "coldMs": {
+            "load": 19.800000000745058,
+            "ranking": 129.89999999850988,
+            "pages": 30.700000001117587,
+            "detailOracleProjection": 1582.0999999996275,
+            "warm": 9
+          },
+          "splitMs": {
+            "load": 49.70000000111759,
+            "ranking": 137.09999999962747,
+            "pages": 33,
+            "detailOracleProjection": 1751.4000000003725,
+            "warm": 9.299999998882413
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3125,
+            "core/s3": 3125,
+            "core/s5": 3126,
+            "core/s7": 3126,
+            "core/s9": 3126,
+            "core/s0": 3125,
+            "core/s2": 3125,
+            "core/s4": 3125,
+            "core/s6": 3126,
+            "core/s8": 3126,
+            "contributions": 131531,
+            "dictionary": 449,
+            "ranking": 103189,
+            "projection": 11558
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1639791,
+            "p95": 1856431,
+            "max": 1856431
+          },
+          "elapsed": {
+            "load": {
+              "first": 19.800000000745058,
+              "last": 49.70000000111759,
+              "n": 4,
+              "median": 19.8,
+              "p95": 49.7,
+              "max": 49.7
+            },
+            "ranking": {
+              "first": 129.89999999850988,
+              "last": 137.09999999962747,
+              "n": 4,
+              "median": 116.6,
+              "p95": 137.1,
+              "max": 137.1
+            },
+            "pages": {
+              "first": 30.700000001117587,
+              "last": 33,
+              "n": 4,
+              "median": 30.7,
+              "p95": 33,
+              "max": 33
+            },
+            "detailOracleProjection": {
+              "first": 1582.0999999996275,
+              "last": 1751.4000000003725,
+              "n": 4,
+              "median": 1582.1,
+              "p95": 1751.4,
+              "max": 1751.4
+            },
+            "warm": {
+              "first": 9,
+              "last": 9.299999998882413,
+              "n": 4,
+              "median": 8.3,
+              "p95": 9.3,
+              "max": 9.3
+            }
+          }
+        },
+        {
+          "series": 11,
+          "evicted": 1,
+          "baseline": 34401,
+          "delta": 270200,
+          "settled": 304601,
+          "headroom": 8084007,
+          "peak": 304670,
+          "scratchPeak": 217299,
+          "request": 209,
+          "reply": 41740,
+          "coldMs": {
+            "load": 28.200000001117587,
+            "ranking": 130.09999999962747,
+            "pages": 29.59999999962747,
+            "detailOracleProjection": 2202.5,
+            "warm": 9.699999999254942
+          },
+          "splitMs": {
+            "load": 58.59999999962747,
+            "ranking": 157.59999999962747,
+            "pages": 36.70000000111759,
+            "detailOracleProjection": 2600.7999999988824,
+            "warm": 11.800000000745058
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s3": 3125,
+            "core/s5": 3126,
+            "core/s7": 3126,
+            "core/s9": 3126,
+            "core/s0": 3125,
+            "core/s2": 3125,
+            "core/s4": 3125,
+            "core/s6": 3126,
+            "core/s8": 3126,
+            "index/s1": 3138,
+            "core/s10": 3133,
+            "contributions": 144592,
+            "dictionary": 496,
+            "ranking": 113545,
+            "projection": 11567
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1289431,
+            "p95": 1501339,
+            "max": 1501339
+          },
+          "elapsed": {
+            "load": {
+              "first": 28.200000001117587,
+              "last": 58.59999999962747,
+              "n": 4,
+              "median": 28.2,
+              "p95": 58.6,
+              "max": 58.6
+            },
+            "ranking": {
+              "first": 130.09999999962747,
+              "last": 157.59999999962747,
+              "n": 4,
+              "median": 130.1,
+              "p95": 157.6,
+              "max": 157.6
+            },
+            "pages": {
+              "first": 29.59999999962747,
+              "last": 36.70000000111759,
+              "n": 4,
+              "median": 31.8,
+              "p95": 36.7,
+              "max": 36.7
+            },
+            "detailOracleProjection": {
+              "first": 2202.5,
+              "last": 2600.7999999988824,
+              "n": 4,
+              "median": 2258.1,
+              "p95": 2600.8,
+              "max": 2600.8
+            },
+            "warm": {
+              "first": 9.699999999254942,
+              "last": 11.800000000745058,
+              "n": 4,
+              "median": 10.4,
+              "p95": 11.8,
+              "max": 11.8
+            }
+          }
+        },
+        {
+          "series": 25,
+          "evicted": 15,
+          "baseline": 78451,
+          "delta": 598619,
+          "settled": 677070,
+          "headroom": 7711538,
+          "peak": 677088,
+          "scratchPeak": 234383,
+          "request": 209,
+          "reply": 42763,
+          "coldMs": {
+            "load": 103.09999999962747,
+            "ranking": 364.7999999988824,
+            "pages": 93.90000000037253,
+            "detailOracleProjection": 9399.599999999627,
+            "warm": 34.5
+          },
+          "splitMs": {
+            "load": 107.5,
+            "ranking": 321.5,
+            "pages": 85.5,
+            "detailOracleProjection": 8018.5999999996275,
+            "warm": 21.300000000745058
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3138,
+            "index/s3": 3138,
+            "index/s5": 3139,
+            "index/s7": 3139,
+            "index/s9": 3139,
+            "index/s11": 3146,
+            "core/s6": 3126,
+            "index/s13": 3147,
+            "core/s8": 3126,
+            "index/s15": 3147,
+            "core/s10": 3133,
+            "index/s17": 3147,
+            "core/s12": 3133,
+            "index/s19": 3147,
+            "core/s14": 3133,
+            "index/s21": 3146,
+            "core/s16": 3133,
+            "index/s23": 3147,
+            "core/s18": 3133,
+            "index/s0": 3138,
+            "core/s20": 3134,
+            "index/s2": 3138,
+            "core/s22": 3133,
+            "index/s4": 3138,
+            "core/s24": 3133,
+            "contributions": 327877,
+            "dictionary": 1072,
+            "ranking": 258059,
+            "projection": 11611
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 993823,
+            "p95": 1568651,
+            "max": 1568651
+          },
+          "elapsed": {
+            "load": {
+              "first": 103.09999999962747,
+              "last": 107.5,
+              "n": 4,
+              "median": 100.8,
+              "p95": 107.5,
+              "max": 107.5
+            },
+            "ranking": {
+              "first": 364.7999999988824,
+              "last": 321.5,
+              "n": 4,
+              "median": 335.5,
+              "p95": 364.8,
+              "max": 364.8
+            },
+            "pages": {
+              "first": 93.90000000037253,
+              "last": 85.5,
+              "n": 4,
+              "median": 85.5,
+              "p95": 93.9,
+              "max": 93.9
+            },
+            "detailOracleProjection": {
+              "first": 9399.599999999627,
+              "last": 8018.5999999996275,
+              "n": 4,
+              "median": 8336.3,
+              "p95": 9399.6,
+              "max": 9399.6
+            },
+            "warm": {
+              "first": 34.5,
+              "last": 21.300000000745058,
+              "n": 4,
+              "median": 23,
+              "p95": 34.5,
+              "max": 34.5
+            }
+          }
+        },
+        {
+          "series": 50,
+          "evicted": 40,
+          "baseline": 157120,
+          "delta": 1185221,
+          "settled": 1342341,
+          "headroom": 7046267,
+          "peak": 1342614,
+          "scratchPeak": 265980,
+          "request": 209,
+          "reply": 44596,
+          "coldMs": {
+            "load": 195.90000000037253,
+            "ranking": 646.7999999988824,
+            "pages": 196.40000000037253,
+            "detailOracleProjection": 31147.599999999627,
+            "warm": 35.5
+          },
+          "splitMs": {
+            "load": 206.5,
+            "ranking": 604.7000000011176,
+            "pages": 153.19999999925494,
+            "detailOracleProjection": 30954.699999999255,
+            "warm": 82
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3138,
+            "index/s3": 3138,
+            "index/s5": 3139,
+            "index/s7": 3139,
+            "index/s9": 3139,
+            "index/s11": 3146,
+            "index/s13": 3147,
+            "index/s15": 3147,
+            "index/s17": 3147,
+            "index/s19": 3147,
+            "index/s21": 3146,
+            "index/s23": 3147,
+            "index/s25": 3147,
+            "index/s27": 3147,
+            "index/s29": 3147,
+            "index/s31": 3146,
+            "index/s33": 3147,
+            "index/s35": 3147,
+            "index/s37": 3147,
+            "index/s39": 3147,
+            "index/s41": 3146,
+            "index/s43": 3147,
+            "index/s45": 3147,
+            "index/s47": 3147,
+            "index/s49": 3147,
+            "index/s0": 3138,
+            "index/s2": 3138,
+            "index/s4": 3138,
+            "index/s6": 3139,
+            "index/s8": 3139,
+            "index/s10": 3147,
+            "core/s30": 3132,
+            "index/s12": 3147,
+            "core/s32": 3133,
+            "index/s14": 3147,
+            "core/s34": 3133,
+            "index/s16": 3147,
+            "core/s36": 3133,
+            "index/s18": 3147,
+            "core/s38": 3133,
+            "index/s20": 3148,
+            "core/s40": 3133,
+            "index/s22": 3147,
+            "core/s42": 3133,
+            "index/s24": 3147,
+            "core/s44": 3133,
+            "index/s26": 3146,
+            "core/s46": 3133,
+            "index/s28": 3147,
+            "core/s48": 3133,
+            "contributions": 654902,
+            "dictionary": 2067,
+            "ranking": 516554,
+            "projection": 11698
+          },
+          "pageHeap": {
+            "n": 4,
+            "median": 1240771,
+            "p95": 1493287,
+            "max": 1493287
+          },
+          "elapsed": {
+            "load": {
+              "first": 195.90000000037253,
+              "last": 206.5,
+              "n": 4,
+              "median": 195.9,
+              "p95": 206.5,
+              "max": 206.5
+            },
+            "ranking": {
+              "first": 646.7999999988824,
+              "last": 604.7000000011176,
+              "n": 4,
+              "median": 634.9,
+              "p95": 672.7,
+              "max": 672.7
+            },
+            "pages": {
+              "first": 196.40000000037253,
+              "last": 153.19999999925494,
+              "n": 4,
+              "median": 159.2,
+              "p95": 196.4,
+              "max": 196.4
+            },
+            "detailOracleProjection": {
+              "first": 31147.599999999627,
+              "last": 30954.699999999255,
+              "n": 4,
+              "median": 30954.7,
+              "p95": 32695.7,
+              "max": 32695.7
+            },
+            "warm": {
+              "first": 35.5,
+              "last": 82,
+              "n": 4,
+              "median": 50.9,
+              "p95": 82,
+              "max": 82
+            }
+          }
+        }
+      ],
+      "utility": [
+        {
+          "series": 1,
+          "evicted": 0,
+          "baseline": 1643,
+          "delta": 3099,
+          "settled": 4742,
+          "headroom": 8383866,
+          "peak": 4742,
+          "scratchPeak": 40333,
+          "request": 140,
+          "reply": 26721,
+          "coldMs": {
+            "load": 9,
+            "pages": 35.09999999962747
+          },
+          "splitMs": {
+            "load": 9.5,
+            "pages": 32.19999999925494
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s00": 1643,
+            "utility": 870,
+            "projection": 2229
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1163803,
+            "p95": 1204295,
+            "max": 1204295
+          },
+          "elapsed": {
+            "load": {
+              "first": 9,
+              "last": 9.5,
+              "n": 2,
+              "median": 9,
+              "p95": 9.5,
+              "max": 9.5
+            },
+            "pages": {
+              "first": 35.09999999962747,
+              "last": 32.19999999925494,
+              "n": 2,
+              "median": 32.2,
+              "p95": 35.1,
+              "max": 35.1
+            }
+          }
+        },
+        {
+          "series": 3,
+          "evicted": 0,
+          "baseline": 4929,
+          "delta": 3584,
+          "settled": 8513,
+          "headroom": 8380095,
+          "peak": 8513,
+          "scratchPeak": 40333,
+          "request": 140,
+          "reply": 26867,
+          "coldMs": {
+            "load": 11.5,
+            "pages": 37.69999999925494
+          },
+          "splitMs": {
+            "load": 13.400000000372529,
+            "pages": 44.40000000037253
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s02": 1643,
+            "core/s01": 1643,
+            "core/s00": 1643,
+            "utility": 1193,
+            "projection": 2391
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1254483,
+            "p95": 1294611,
+            "max": 1294611
+          },
+          "elapsed": {
+            "load": {
+              "first": 11.5,
+              "last": 13.400000000372529,
+              "n": 2,
+              "median": 11.5,
+              "p95": 13.4,
+              "max": 13.4
+            },
+            "pages": {
+              "first": 37.69999999925494,
+              "last": 44.40000000037253,
+              "n": 2,
+              "median": 37.7,
+              "p95": 44.4,
+              "max": 44.4
+            }
+          }
+        },
+        {
+          "series": 5,
+          "evicted": 0,
+          "baseline": 8216,
+          "delta": 4035,
+          "settled": 12251,
+          "headroom": 8376357,
+          "peak": 12251,
+          "scratchPeak": 40334,
+          "request": 140,
+          "reply": 36890,
+          "coldMs": {
+            "load": 17.90000000037253,
+            "pages": 62.69999999925494
+          },
+          "splitMs": {
+            "load": 23.09999999962747,
+            "pages": 72.80000000074506
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s04": 1644,
+            "core/s03": 1643,
+            "core/s02": 1643,
+            "core/s01": 1643,
+            "core/s00": 1643,
+            "utility": 1488,
+            "projection": 2547
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1333503,
+            "p95": 1395699,
+            "max": 1395699
+          },
+          "elapsed": {
+            "load": {
+              "first": 17.90000000037253,
+              "last": 23.09999999962747,
+              "n": 2,
+              "median": 17.9,
+              "p95": 23.1,
+              "max": 23.1
+            },
+            "pages": {
+              "first": 62.69999999925494,
+              "last": 72.80000000074506,
+              "n": 2,
+              "median": 62.7,
+              "p95": 72.8,
+              "max": 72.8
+            }
+          }
+        },
+        {
+          "series": 10,
+          "evicted": 0,
+          "baseline": 16436,
+          "delta": 5862,
+          "settled": 22298,
+          "headroom": 8366310,
+          "peak": 22298,
+          "scratchPeak": 42413,
+          "request": 205,
+          "reply": 41003,
+          "coldMs": {
+            "load": 34.90000000037253,
+            "pages": 174.5
+          },
+          "splitMs": {
+            "load": 35.09999999962747,
+            "pages": 166.30000000074506
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s09": 1644,
+            "core/s08": 1644,
+            "core/s07": 1644,
+            "core/s06": 1644,
+            "core/s05": 1644,
+            "core/s04": 1644,
+            "core/s03": 1643,
+            "core/s02": 1643,
+            "core/s01": 1643,
+            "core/s00": 1643,
+            "utility": 2921,
+            "projection": 2941
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1435631,
+            "p95": 1475323,
+            "max": 1475323
+          },
+          "elapsed": {
+            "load": {
+              "first": 34.90000000037253,
+              "last": 35.09999999962747,
+              "n": 2,
+              "median": 34.9,
+              "p95": 35.1,
+              "max": 35.1
+            },
+            "pages": {
+              "first": 174.5,
+              "last": 166.30000000074506,
+              "n": 2,
+              "median": 166.3,
+              "p95": 174.5,
+              "max": 174.5
+            }
+          }
+        },
+        {
+          "series": 11,
+          "evicted": 1,
+          "baseline": 18093,
+          "delta": 6709,
+          "settled": 24802,
+          "headroom": 8363806,
+          "peak": 24802,
+          "scratchPeak": 42411,
+          "request": 205,
+          "reply": 41003,
+          "coldMs": {
+            "load": 38.59999999962747,
+            "pages": 194.09999999962747
+          },
+          "splitMs": {
+            "load": 35.69999999925494,
+            "pages": 182.7000000011176
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s09": 1644,
+            "core/s08": 1644,
+            "core/s07": 1644,
+            "core/s06": 1644,
+            "core/s05": 1644,
+            "core/s04": 1644,
+            "core/s03": 1643,
+            "core/s02": 1643,
+            "core/s01": 1643,
+            "index/s10": 1657,
+            "core/s00": 1643,
+            "utility": 3690,
+            "projection": 3019
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1522691,
+            "p95": 1563307,
+            "max": 1563307
+          },
+          "elapsed": {
+            "load": {
+              "first": 38.59999999962747,
+              "last": 35.69999999925494,
+              "n": 2,
+              "median": 35.7,
+              "p95": 38.6,
+              "max": 38.6
+            },
+            "pages": {
+              "first": 194.09999999962747,
+              "last": 182.7000000011176,
+              "n": 2,
+              "median": 182.7,
+              "p95": 194.1,
+              "max": 194.1
+            }
+          }
+        },
+        {
+          "series": 25,
+          "evicted": 15,
+          "baseline": 41300,
+          "delta": 11347,
+          "settled": 52647,
+          "headroom": 8335961,
+          "peak": 55406,
+          "scratchPeak": 42753,
+          "request": 205,
+          "reply": 41334,
+          "coldMs": {
+            "load": 92.69999999925494,
+            "pages": 713.0999999996275
+          },
+          "splitMs": {
+            "load": 89.09999999962747,
+            "pages": 644.9000000003725
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s24": 1658,
+            "index/s23": 1658,
+            "index/s22": 1657,
+            "index/s21": 1657,
+            "index/s20": 1657,
+            "index/s19": 1658,
+            "core/s09": 1644,
+            "index/s18": 1658,
+            "core/s08": 1644,
+            "index/s17": 1658,
+            "core/s07": 1644,
+            "index/s16": 1658,
+            "core/s06": 1644,
+            "index/s15": 1658,
+            "core/s05": 1644,
+            "index/s14": 1658,
+            "core/s04": 1644,
+            "index/s13": 1658,
+            "core/s03": 1643,
+            "index/s12": 1657,
+            "core/s02": 1643,
+            "index/s11": 1657,
+            "core/s01": 1643,
+            "index/s10": 1657,
+            "core/s00": 1643,
+            "utility": 7227,
+            "projection": 4120
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1606091,
+            "p95": 1650595,
+            "max": 1650595
+          },
+          "elapsed": {
+            "load": {
+              "first": 92.69999999925494,
+              "last": 89.09999999962747,
+              "n": 2,
+              "median": 89.1,
+              "p95": 92.7,
+              "max": 92.7
+            },
+            "pages": {
+              "first": 713.0999999996275,
+              "last": 644.9000000003725,
+              "n": 2,
+              "median": 644.9,
+              "p95": 713.1,
+              "max": 713.1
+            }
+          }
+        },
+        {
+          "series": 50,
+          "evicted": 40,
+          "baseline": 82745,
+          "delta": 20462,
+          "settled": 103207,
+          "headroom": 8285401,
+          "peak": 110160,
+          "scratchPeak": 42886,
+          "request": 205,
+          "reply": 41463,
+          "coldMs": {
+            "load": 192.80000000074506,
+            "pages": 2576.4000000003725
+          },
+          "splitMs": {
+            "load": 201.30000000074506,
+            "pages": 2486.699999999255
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s49": 1658,
+            "index/s48": 1658,
+            "index/s47": 1658,
+            "index/s46": 1658,
+            "index/s45": 1658,
+            "index/s44": 1658,
+            "index/s43": 1658,
+            "index/s42": 1658,
+            "index/s41": 1657,
+            "index/s40": 1657,
+            "index/s39": 1658,
+            "index/s38": 1658,
+            "index/s37": 1658,
+            "index/s36": 1658,
+            "index/s35": 1658,
+            "index/s34": 1658,
+            "index/s33": 1657,
+            "index/s32": 1658,
+            "index/s31": 1657,
+            "index/s30": 1657,
+            "index/s29": 1658,
+            "index/s28": 1658,
+            "index/s27": 1658,
+            "index/s26": 1658,
+            "index/s25": 1658,
+            "index/s24": 1658,
+            "index/s23": 1658,
+            "index/s22": 1657,
+            "index/s21": 1657,
+            "index/s20": 1657,
+            "index/s19": 1658,
+            "core/s09": 1644,
+            "index/s18": 1658,
+            "core/s08": 1644,
+            "index/s17": 1658,
+            "core/s07": 1644,
+            "index/s16": 1658,
+            "core/s06": 1644,
+            "index/s15": 1658,
+            "core/s05": 1644,
+            "index/s14": 1658,
+            "core/s04": 1644,
+            "index/s13": 1658,
+            "core/s03": 1643,
+            "index/s12": 1657,
+            "core/s02": 1643,
+            "index/s11": 1657,
+            "core/s01": 1643,
+            "index/s10": 1657,
+            "core/s00": 1643,
+            "utility": 14376,
+            "projection": 6086
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1700271,
+            "p95": 1753839,
+            "max": 1753839
+          },
+          "elapsed": {
+            "load": {
+              "first": 192.80000000074506,
+              "last": 201.30000000074506,
+              "n": 2,
+              "median": 192.8,
+              "p95": 201.3,
+              "max": 201.3
+            },
+            "pages": {
+              "first": 2576.4000000003725,
+              "last": 2486.699999999255,
+              "n": 2,
+              "median": 2486.7,
+              "p95": 2576.4,
+              "max": 2576.4
+            }
+          }
+        }
+      ],
+      "match": [
+        {
+          "series": 1,
+          "evicted": 0,
+          "baseline": 3498,
+          "delta": 7828,
+          "settled": 11326,
+          "headroom": 8377282,
+          "peak": 11465,
+          "scratchPeak": 96325,
+          "request": 200,
+          "reply": 29556,
+          "coldMs": {
+            "load": 7,
+            "pages": 74.5
+          },
+          "splitMs": {
+            "load": 6.5,
+            "pages": 1113
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s0": 3498,
+            "projection": 7828
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1103367,
+            "p95": 1214615,
+            "max": 1214615
+          },
+          "elapsed": {
+            "load": {
+              "first": 7,
+              "last": 6.5,
+              "n": 2,
+              "median": 6.5,
+              "p95": 7,
+              "max": 7
+            },
+            "pages": {
+              "first": 74.5,
+              "last": 1113,
+              "n": 2,
+              "median": 74.5,
+              "p95": 1113,
+              "max": 1113
+            }
+          }
+        },
+        {
+          "series": 3,
+          "evicted": 0,
+          "baseline": 10478,
+          "delta": 8229,
+          "settled": 18707,
+          "headroom": 8369901,
+          "peak": 27711,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 31412,
+          "coldMs": {
+            "load": 13.800000000745058,
+            "pages": 113.59999999962747
+          },
+          "splitMs": {
+            "load": 40,
+            "pages": 1924
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3483,
+            "core/s0": 3498,
+            "core/s2": 3497,
+            "projection": 8229
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1230627,
+            "p95": 1857983,
+            "max": 1857983
+          },
+          "elapsed": {
+            "load": {
+              "first": 13.800000000745058,
+              "last": 40,
+              "n": 2,
+              "median": 13.8,
+              "p95": 40,
+              "max": 40
+            },
+            "pages": {
+              "first": 113.59999999962747,
+              "last": 1924,
+              "n": 2,
+              "median": 113.6,
+              "p95": 1924,
+              "max": 1924
+            }
+          }
+        },
+        {
+          "series": 5,
+          "evicted": 0,
+          "baseline": 17460,
+          "delta": 8425,
+          "settled": 25885,
+          "headroom": 8362723,
+          "peak": 27843,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 33187,
+          "coldMs": {
+            "load": 19.299999998882413,
+            "pages": 136.30000000074506
+          },
+          "splitMs": {
+            "load": 55.30000000074506,
+            "pages": 2358
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3483,
+            "core/s3": 3485,
+            "core/s0": 3498,
+            "core/s2": 3497,
+            "core/s4": 3497,
+            "projection": 8425
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1288215,
+            "p95": 1877515,
+            "max": 1877515
+          },
+          "elapsed": {
+            "load": {
+              "first": 19.299999998882413,
+              "last": 55.30000000074506,
+              "n": 2,
+              "median": 19.3,
+              "p95": 55.3,
+              "max": 55.3
+            },
+            "pages": {
+              "first": 136.30000000074506,
+              "last": 2358,
+              "n": 2,
+              "median": 136.3,
+              "p95": 2358,
+              "max": 2358
+            }
+          }
+        },
+        {
+          "series": 10,
+          "evicted": 0,
+          "baseline": 34906,
+          "delta": 8883,
+          "settled": 43789,
+          "headroom": 8344819,
+          "peak": 43840,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 37653,
+          "coldMs": {
+            "load": 41.59999999962747,
+            "pages": 190.59999999962747
+          },
+          "splitMs": {
+            "load": 63.69999999925494,
+            "pages": 2924.4000000003725
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3483,
+            "core/s3": 3485,
+            "core/s5": 3484,
+            "core/s7": 3484,
+            "core/s9": 3484,
+            "core/s0": 3498,
+            "core/s2": 3497,
+            "core/s4": 3497,
+            "core/s6": 3497,
+            "core/s8": 3497,
+            "projection": 8883
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1899343,
+            "p95": 1987387,
+            "max": 1987387
+          },
+          "elapsed": {
+            "load": {
+              "first": 41.59999999962747,
+              "last": 63.69999999925494,
+              "n": 2,
+              "median": 41.6,
+              "p95": 63.7,
+              "max": 63.7
+            },
+            "pages": {
+              "first": 190.59999999962747,
+              "last": 2924.4000000003725,
+              "n": 2,
+              "median": 190.6,
+              "p95": 2924.4,
+              "max": 2924.4
+            }
+          }
+        },
+        {
+          "series": 11,
+          "evicted": 1,
+          "baseline": 38421,
+          "delta": 8956,
+          "settled": 47377,
+          "headroom": 8341231,
+          "peak": 47441,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 38550,
+          "coldMs": {
+            "load": 43.40000000037253,
+            "pages": 189.2999999988824
+          },
+          "splitMs": {
+            "load": 71.5,
+            "pages": 2925.9000000003725
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s3": 3485,
+            "core/s5": 3484,
+            "core/s7": 3484,
+            "core/s9": 3484,
+            "core/s0": 3498,
+            "core/s2": 3497,
+            "core/s4": 3497,
+            "core/s6": 3497,
+            "core/s8": 3497,
+            "index/s1": 3496,
+            "core/s10": 3502,
+            "projection": 8956
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1711767,
+            "p95": 1808167,
+            "max": 1808167
+          },
+          "elapsed": {
+            "load": {
+              "first": 43.40000000037253,
+              "last": 71.5,
+              "n": 2,
+              "median": 43.4,
+              "p95": 71.5,
+              "max": 71.5
+            },
+            "pages": {
+              "first": 189.2999999988824,
+              "last": 2925.9000000003725,
+              "n": 2,
+              "median": 189.3,
+              "p95": 2925.9,
+              "max": 2925.9
+            }
+          }
+        },
+        {
+          "series": 25,
+          "evicted": 15,
+          "baseline": 87569,
+          "delta": 10261,
+          "settled": 97830,
+          "headroom": 8290778,
+          "peak": 97858,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 50991,
+          "coldMs": {
+            "load": 126.09999999962747,
+            "pages": 345.59999999962747
+          },
+          "splitMs": {
+            "load": 167.7999999988824,
+            "pages": 5183.10000000149
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3496,
+            "index/s3": 3498,
+            "index/s5": 3497,
+            "index/s7": 3497,
+            "index/s9": 3497,
+            "index/s11": 3504,
+            "core/s6": 3497,
+            "index/s13": 3505,
+            "core/s8": 3497,
+            "index/s15": 3505,
+            "core/s10": 3502,
+            "index/s17": 3505,
+            "core/s12": 3503,
+            "index/s19": 3505,
+            "core/s14": 3504,
+            "index/s21": 3504,
+            "core/s16": 3503,
+            "index/s23": 3505,
+            "core/s18": 3503,
+            "index/s0": 3511,
+            "core/s20": 3504,
+            "index/s2": 3510,
+            "core/s22": 3503,
+            "index/s4": 3510,
+            "core/s24": 3504,
+            "projection": 10261
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1590983,
+            "p95": 1694131,
+            "max": 1694131
+          },
+          "elapsed": {
+            "load": {
+              "first": 126.09999999962747,
+              "last": 167.7999999988824,
+              "n": 2,
+              "median": 126.1,
+              "p95": 167.8,
+              "max": 167.8
+            },
+            "pages": {
+              "first": 345.59999999962747,
+              "last": 5183.10000000149,
+              "n": 2,
+              "median": 345.6,
+              "p95": 5183.1,
+              "max": 5183.1
+            }
+          }
+        },
+        {
+          "series": 50,
+          "evicted": 40,
+          "baseline": 175341,
+          "delta": 12530,
+          "settled": 187871,
+          "headroom": 8200737,
+          "peak": 187878,
+          "scratchPeak": 193275,
+          "request": 200,
+          "reply": 73196,
+          "coldMs": {
+            "load": 275.59999999962747,
+            "pages": 566.7000000011176
+          },
+          "splitMs": {
+            "load": 283.19999999925494,
+            "pages": 9038.200000001118
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3496,
+            "index/s3": 3498,
+            "index/s5": 3497,
+            "index/s7": 3497,
+            "index/s9": 3497,
+            "index/s11": 3504,
+            "index/s13": 3505,
+            "index/s15": 3505,
+            "index/s17": 3505,
+            "index/s19": 3505,
+            "index/s21": 3504,
+            "index/s23": 3505,
+            "index/s25": 3505,
+            "index/s27": 3505,
+            "index/s29": 3505,
+            "index/s31": 3505,
+            "index/s33": 3505,
+            "index/s35": 3506,
+            "index/s37": 3506,
+            "index/s39": 3506,
+            "index/s41": 3504,
+            "index/s43": 3506,
+            "index/s45": 3505,
+            "index/s47": 3505,
+            "index/s49": 3505,
+            "index/s0": 3511,
+            "index/s2": 3510,
+            "index/s4": 3510,
+            "index/s6": 3510,
+            "index/s8": 3510,
+            "index/s10": 3516,
+            "core/s30": 3503,
+            "index/s12": 3517,
+            "core/s32": 3503,
+            "index/s14": 3518,
+            "core/s34": 3503,
+            "index/s16": 3517,
+            "core/s36": 3503,
+            "index/s18": 3517,
+            "core/s38": 3503,
+            "index/s20": 3518,
+            "core/s40": 3503,
+            "index/s22": 3517,
+            "core/s42": 3504,
+            "index/s24": 3518,
+            "core/s44": 3504,
+            "index/s26": 3515,
+            "core/s46": 3504,
+            "index/s28": 3517,
+            "core/s48": 3504,
+            "projection": 12530
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1588055,
+            "p95": 1715527,
+            "max": 1715527
+          },
+          "elapsed": {
+            "load": {
+              "first": 275.59999999962747,
+              "last": 283.19999999925494,
+              "n": 2,
+              "median": 275.6,
+              "p95": 283.2,
+              "max": 283.2
+            },
+            "pages": {
+              "first": 566.7000000011176,
+              "last": 9038.200000001118,
+              "n": 2,
+              "median": 566.7,
+              "p95": 9038.2,
+              "max": 9038.2
+            }
+          }
+        }
+      ],
+      "advanced": [
+        {
+          "series": 1,
+          "evicted": 0,
+          "baseline": 3552,
+          "delta": 3026,
+          "settled": 6578,
+          "headroom": 8382030,
+          "peak": 8333,
+          "scratchPeak": 97025,
+          "request": 186,
+          "reply": 41747,
+          "coldMs": {
+            "load": 16.59999999962747,
+            "pages": 66.79999999888241
+          },
+          "splitMs": {
+            "load": 20.200000001117587,
+            "pages": 666.2999999988824
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s0": 3552,
+            "projection": 3026
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1103243,
+            "p95": 1217203,
+            "max": 1217203
+          },
+          "elapsed": {
+            "load": {
+              "first": 16.59999999962747,
+              "last": 20.200000001117587,
+              "n": 2,
+              "median": 16.6,
+              "p95": 20.2,
+              "max": 20.2
+            },
+            "pages": {
+              "first": 66.79999999888241,
+              "last": 666.2999999988824,
+              "n": 2,
+              "median": 66.8,
+              "p95": 666.3,
+              "max": 666.3
+            }
+          }
+        },
+        {
+          "series": 3,
+          "evicted": 0,
+          "baseline": 10668,
+          "delta": 3386,
+          "settled": 14054,
+          "headroom": 8374554,
+          "peak": 16796,
+          "scratchPeak": 97033,
+          "request": 249,
+          "reply": 43451,
+          "coldMs": {
+            "load": 35.80000000074506,
+            "pages": 138.69999999925494
+          },
+          "splitMs": {
+            "load": 40.80000000074506,
+            "pages": 1600.5
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3556,
+            "core/s0": 3552,
+            "core/s2": 3560,
+            "projection": 3386
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1200879,
+            "p95": 1291099,
+            "max": 1291099
+          },
+          "elapsed": {
+            "load": {
+              "first": 35.80000000074506,
+              "last": 40.80000000074506,
+              "n": 2,
+              "median": 35.8,
+              "p95": 40.8,
+              "max": 40.8
+            },
+            "pages": {
+              "first": 138.69999999925494,
+              "last": 1600.5,
+              "n": 2,
+              "median": 138.7,
+              "p95": 1600.5,
+              "max": 1600.5
+            }
+          }
+        },
+        {
+          "series": 5,
+          "evicted": 0,
+          "baseline": 17781,
+          "delta": 3585,
+          "settled": 21366,
+          "headroom": 8367242,
+          "peak": 24343,
+          "scratchPeak": 97033,
+          "request": 249,
+          "reply": 45085,
+          "coldMs": {
+            "load": 54.19999999925494,
+            "pages": 181.2000000011176
+          },
+          "splitMs": {
+            "load": 57.20000000111759,
+            "pages": 2395.5999999996275
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3556,
+            "core/s3": 3557,
+            "core/s0": 3552,
+            "core/s2": 3560,
+            "core/s4": 3556,
+            "projection": 3585
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1258111,
+            "p95": 1352175,
+            "max": 1352175
+          },
+          "elapsed": {
+            "load": {
+              "first": 54.19999999925494,
+              "last": 57.20000000111759,
+              "n": 2,
+              "median": 54.2,
+              "p95": 57.2,
+              "max": 57.2
+            },
+            "pages": {
+              "first": 181.2000000011176,
+              "last": 2395.5999999996275,
+              "n": 2,
+              "median": 181.2,
+              "p95": 2395.6,
+              "max": 2395.6
+            }
+          }
+        },
+        {
+          "series": 10,
+          "evicted": 0,
+          "baseline": 35565,
+          "delta": 4090,
+          "settled": 39655,
+          "headroom": 8348953,
+          "peak": 42638,
+          "scratchPeak": 97033,
+          "request": 251,
+          "reply": 49185,
+          "coldMs": {
+            "load": 85.29999999888241,
+            "pages": 433.90000000037253
+          },
+          "splitMs": {
+            "load": 97.09999999962747,
+            "pages": 5763.199999999255
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s1": 3556,
+            "core/s3": 3557,
+            "core/s5": 3557,
+            "core/s7": 3556,
+            "core/s9": 3558,
+            "core/s0": 3552,
+            "core/s2": 3560,
+            "core/s4": 3556,
+            "core/s6": 3556,
+            "core/s8": 3557,
+            "projection": 4090
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 1313267,
+            "p95": 1976915,
+            "max": 1976915
+          },
+          "elapsed": {
+            "load": {
+              "first": 85.29999999888241,
+              "last": 97.09999999962747,
+              "n": 2,
+              "median": 85.3,
+              "p95": 97.1,
+              "max": 97.1
+            },
+            "pages": {
+              "first": 433.90000000037253,
+              "last": 5763.199999999255,
+              "n": 2,
+              "median": 433.9,
+              "p95": 5763.2,
+              "max": 5763.2
+            }
+          }
+        },
+        {
+          "series": 11,
+          "evicted": 1,
+          "baseline": 39135,
+          "delta": 4183,
+          "settled": 43318,
+          "headroom": 8345290,
+          "peak": 46300,
+          "scratchPeak": 97049,
+          "request": 251,
+          "reply": 50006,
+          "coldMs": {
+            "load": 106.20000000111759,
+            "pages": 510.09999999962747
+          },
+          "splitMs": {
+            "load": 113.69999999925494,
+            "pages": 6111.300000000745
+          },
+          "workerHeap": null,
+          "owners": {
+            "core/s3": 3557,
+            "core/s5": 3557,
+            "core/s7": 3556,
+            "core/s9": 3558,
+            "core/s0": 3552,
+            "core/s2": 3560,
+            "core/s4": 3556,
+            "core/s6": 3556,
+            "core/s8": 3557,
+            "index/s1": 3569,
+            "core/s10": 3557,
+            "projection": 4183
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 2088651,
+            "p95": 2682767,
+            "max": 2682767
+          },
+          "elapsed": {
+            "load": {
+              "first": 106.20000000111759,
+              "last": 113.69999999925494,
+              "n": 2,
+              "median": 106.2,
+              "p95": 113.7,
+              "max": 113.7
+            },
+            "pages": {
+              "first": 510.09999999962747,
+              "last": 6111.300000000745,
+              "n": 2,
+              "median": 510.1,
+              "p95": 6111.3,
+              "max": 6111.3
+            }
+          }
+        },
+        {
+          "series": 25,
+          "evicted": 15,
+          "baseline": 89151,
+          "delta": 5565,
+          "settled": 94716,
+          "headroom": 8293892,
+          "peak": 97703,
+          "scratchPeak": 97053,
+          "request": 251,
+          "reply": 61418,
+          "coldMs": {
+            "load": 263.7999999988824,
+            "pages": 1743.800000000745
+          },
+          "splitMs": {
+            "load": 260.90000000037253,
+            "pages": 19253.699999999255
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3569,
+            "index/s3": 3570,
+            "index/s5": 3570,
+            "index/s7": 3569,
+            "index/s9": 3571,
+            "index/s11": 3572,
+            "core/s6": 3556,
+            "index/s13": 3573,
+            "core/s8": 3557,
+            "index/s15": 3572,
+            "core/s10": 3557,
+            "index/s17": 3573,
+            "core/s12": 3558,
+            "index/s19": 3575,
+            "core/s14": 3558,
+            "index/s21": 3573,
+            "core/s16": 3558,
+            "index/s23": 3574,
+            "core/s18": 3560,
+            "index/s0": 3565,
+            "core/s20": 3559,
+            "index/s2": 3573,
+            "core/s22": 3561,
+            "index/s4": 3569,
+            "core/s24": 3559,
+            "projection": 5565
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 760419,
+            "p95": 1866639,
+            "max": 1866639
+          },
+          "elapsed": {
+            "load": {
+              "first": 263.7999999988824,
+              "last": 260.90000000037253,
+              "n": 2,
+              "median": 260.9,
+              "p95": 263.8,
+              "max": 263.8
+            },
+            "pages": {
+              "first": 1743.800000000745,
+              "last": 19253.699999999255,
+              "n": 2,
+              "median": 1743.8,
+              "p95": 19253.7,
+              "max": 19253.7
+            }
+          }
+        },
+        {
+          "series": 50,
+          "evicted": 40,
+          "baseline": 178496,
+          "delta": 8063,
+          "settled": 186559,
+          "headroom": 8202049,
+          "peak": 189581,
+          "scratchPeak": 97054,
+          "request": 251,
+          "reply": 81780,
+          "coldMs": {
+            "load": 634.5999999996275,
+            "pages": 6006.5999999996275
+          },
+          "splitMs": {
+            "load": 487.09999999962747,
+            "pages": 71045.60000000149
+          },
+          "workerHeap": null,
+          "owners": {
+            "index/s1": 3569,
+            "index/s3": 3570,
+            "index/s5": 3570,
+            "index/s7": 3569,
+            "index/s9": 3571,
+            "index/s11": 3572,
+            "index/s13": 3573,
+            "index/s15": 3572,
+            "index/s17": 3573,
+            "index/s19": 3575,
+            "index/s21": 3573,
+            "index/s23": 3574,
+            "index/s25": 3574,
+            "index/s27": 3574,
+            "index/s29": 3575,
+            "index/s31": 3573,
+            "index/s33": 3573,
+            "index/s35": 3574,
+            "index/s37": 3573,
+            "index/s39": 3575,
+            "index/s41": 3573,
+            "index/s43": 3575,
+            "index/s45": 3574,
+            "index/s47": 3574,
+            "index/s49": 3576,
+            "index/s0": 3565,
+            "index/s2": 3573,
+            "index/s4": 3569,
+            "index/s6": 3569,
+            "index/s8": 3570,
+            "index/s10": 3571,
+            "core/s30": 3557,
+            "index/s12": 3572,
+            "core/s32": 3560,
+            "index/s14": 3572,
+            "core/s34": 3560,
+            "index/s16": 3572,
+            "core/s36": 3560,
+            "index/s18": 3574,
+            "core/s38": 3560,
+            "index/s20": 3573,
+            "core/s40": 3560,
+            "index/s22": 3575,
+            "core/s42": 3560,
+            "index/s24": 3573,
+            "core/s44": 3560,
+            "index/s26": 3573,
+            "core/s46": 3559,
+            "index/s28": 3574,
+            "core/s48": 3561,
+            "projection": 8063
+          },
+          "pageHeap": {
+            "n": 2,
+            "median": 908611,
+            "p95": 1539455,
+            "max": 1539455
+          },
+          "elapsed": {
+            "load": {
+              "first": 634.5999999996275,
+              "last": 487.09999999962747,
+              "n": 2,
+              "median": 487.1,
+              "p95": 634.6,
+              "max": 634.6
+            },
+            "pages": {
+              "first": 6006.5999999996275,
+              "last": 71045.60000000149,
+              "n": 2,
+              "median": 6006.6,
+              "p95": 71045.6,
+              "max": 71045.6
+            }
+          }
+        }
+      ]
+    },
+    "historical": [
+      {
+        "series": 1,
+        "warm": false,
+        "oracleObservations": 1432,
+        "successFailureUnknown": [
+          [
+            107,
+            563,
+            762
+          ],
+          [
+            127,
+            375,
+            930
+          ],
+          [
+            122,
+            122,
+            1188
+          ],
+          [
+            147,
+            563,
+            722
+          ],
+          [
+            218,
+            375,
+            839
+          ],
+          [
+            321,
+            122,
+            989
+          ]
+        ],
+        "checkedPages": 26,
+        "locations": 329,
+        "original": 312,
+        "normalized": "Sequence 1 of 127 · Round 1",
+        "windowsAndReset": [
+          [
+            "Sequence 1 of 26 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 35 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 25 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 127 · Round 1",
+            3
+          ]
+        ],
+        "projection": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      {
+        "series": 1,
+        "warm": true,
+        "oracleObservations": 1432,
+        "successFailureUnknown": [
+          [
+            107,
+            563,
+            762
+          ],
+          [
+            127,
+            375,
+            930
+          ],
+          [
+            122,
+            122,
+            1188
+          ],
+          [
+            147,
+            563,
+            722
+          ],
+          [
+            218,
+            375,
+            839
+          ],
+          [
+            321,
+            122,
+            989
+          ]
+        ],
+        "checkedPages": 26,
+        "locations": 329,
+        "original": 312,
+        "normalized": "Sequence 1 of 127 · Round 1",
+        "windowsAndReset": [
+          [
+            "Sequence 1 of 26 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 35 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 25 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 127 · Round 1",
+            3
+          ]
+        ],
+        "projection": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      {
+        "series": 3,
+        "warm": false,
+        "oracleObservations": 8902,
+        "successFailureUnknown": [
+          [
+            762,
+            3261,
+            4879
+          ],
+          [
+            1051,
+            2047,
+            5804
+          ],
+          [
+            1022,
+            647,
+            7233
+          ],
+          [
+            927,
+            3261,
+            4714
+          ],
+          [
+            1459,
+            2047,
+            5396
+          ],
+          [
+            2101,
+            647,
+            6154
+          ]
+        ],
+        "checkedPages": 22,
+        "locations": 384,
+        "original": 302,
+        "normalized": "Sequence 1 of 134 · Round 1",
+        "windowsAndReset": [
+          [
+            "Sequence 1 of 37 · Round 1",
+            2
+          ],
+          [
+            "Sequence 1 of 40 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 30 · Round 2",
+            4
+          ],
+          [
+            "Sequence 1 of 134 · Round 1",
+            2
+          ]
+        ],
+        "projection": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      {
+        "series": 5,
+        "warm": false,
+        "oracleObservations": 12277,
+        "successFailureUnknown": [
+          [
+            1036,
+            4553,
+            6688
+          ],
+          [
+            1447,
+            2863,
+            7967
+          ],
+          [
+            1339,
+            898,
+            10040
+          ],
+          [
+            1264,
+            4553,
+            6460
+          ],
+          [
+            1997,
+            2863,
+            7417
+          ],
+          [
+            2872,
+            898,
+            8507
+          ]
+        ],
+        "checkedPages": 32,
+        "locations": 394,
+        "original": 308,
+        "normalized": "Sequence 1 of 128 · Round 1",
+        "windowsAndReset": [
+          [
+            "Sequence 1 of 27 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 39 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 44 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 128 · Round 1",
+            2
+          ]
+        ],
+        "projection": [
+          "raw",
+          "Raw XY"
+        ]
+      }
+    ],
+    "journeys": {
+      "1440": {
+        "count": 3,
+        "cursor": "0",
+        "target": 15,
+        "original": 197,
+        "graphs": 91,
+        "windows": [
+          {
+            "successes": 24,
+            "eligible": 215
+          },
+          {
+            "successes": 24,
+            "eligible": 175
+          },
+          {
+            "successes": 18,
+            "eligible": 113
+          }
+        ],
+        "changed": true,
+        "visits": 4,
+        "returned": 5,
+        "events": 5
+      },
+      "360": {
+        "count": 1,
+        "cursor": "0",
+        "target": 74,
+        "original": 312,
+        "graphs": 127,
+        "windows": [
+          {
+            "successes": 26,
+            "eligible": 162
+          },
+          {
+            "successes": 35,
+            "eligible": 132
+          },
+          {
+            "successes": 25,
+            "eligible": 77
+          }
+        ],
+        "changed": false,
+        "visits": 1,
+        "returned": 1,
+        "events": 1
+      }
+    },
+    "chromium": {
+      "density": {
+        "projectionByConsumer": {
+          "Routes": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Formation": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Standard": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Death": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Utility": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          }
+        },
+        "distinctWallCases": 72
+      },
+      "recovery": {
+        "cycles": 21,
+        "peakListeners": 6,
+        "references": 3154,
+        "commands": {
+          "eviction": 269,
+          "warm": 226,
+          "denied": 241,
+          "multi": 109,
+          "manyWarm": 59
+        }
+      }
+    },
+    "firefox": {
+      "density": {
+        "projectionByConsumer": {
+          "Routes": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Formation": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Standard": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Death": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Utility": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          }
+        },
+        "distinctWallCases": 72
+      },
+      "recovery": {
+        "cycles": 21,
+        "peakListeners": 6,
+        "references": 3154,
+        "commands": {
+          "eviction": 344,
+          "warm": 235,
+          "denied": 274,
+          "multi": 87,
+          "manyWarm": 58
+        }
+      }
+    },
+    "webkit": {
+      "density": {
+        "projectionByConsumer": {
+          "Routes": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Formation": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Standard": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Death": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          },
+          "Utility": {
+            "Raw XY": 62,
+            "Approximate": 145,
+            "Estimated": 2,
+            "Approximate · historical": 1
+          }
+        },
+        "distinctWallCases": 72
+      },
+      "recovery": {
+        "cycles": 21,
+        "peakListeners": 6,
+        "references": 3154,
+        "commands": {
+          "eviction": 283,
+          "warm": 165,
+          "denied": 169,
+          "multi": 68,
+          "manyWarm": 58
+        }
+      }
+    }
+  },
+  "historicalApplications": [
+    {
+      "n": 1,
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 749703,
+        "peakScratch": 3630630,
+        "wire": 189203,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638905,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 17639
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 2,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          9.400000000372529
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 8089,
+      "cancellations": 0,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 14
+    },
+    {
+      "n": 1,
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "warm": true,
+      "cycles": 20,
+      "maxima": {
+        "peak": 749703,
+        "peakScratch": 3630630,
+        "wire": 189204,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638905,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 17639
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "peak": 2,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          6.400000000372529
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 3256,
+      "cancellations": 0,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 23,
+      "growth": {
+        "Documents": {
+          "first": 2,
+          "last": 2,
+          "n": 20,
+          "median": 2,
+          "p95": 2,
+          "max": 2
+        },
+        "JSEventListeners": {
+          "first": 534,
+          "last": 534,
+          "n": 20,
+          "median": 534,
+          "p95": 534,
+          "max": 534
+        },
+        "Nodes": {
+          "first": 1515,
+          "last": 1515,
+          "n": 20,
+          "median": 1515,
+          "p95": 1515,
+          "max": 1515
+        },
+        "JSHeapUsedSize": {
+          "first": 17920652,
+          "last": 19447412,
+          "n": 20,
+          "median": 19029972,
+          "p95": 19438448,
+          "max": 19447412
+        }
+      }
+    },
+    {
+      "n": 1,
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 772158,
+        "peakScratch": 3630630,
+        "wire": 280680,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7616450,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 112623
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 2,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          7.800000000745058
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 7306,
+      "cancellations": 0,
+      "module": "Spatial"
+    },
+    {
+      "n": 1,
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "warm": true,
+      "cycles": 20,
+      "maxima": {
+        "peak": 772158,
+        "peakScratch": 3630630,
+        "wire": 280682,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7616450,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 112623
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 725,
+        "peak": 2,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          6.699999999254942
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 2988,
+      "cancellations": 0,
+      "module": "Spatial",
+      "growth": {
+        "Documents": {
+          "first": 1,
+          "last": 1,
+          "n": 20,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "Frames": {
+          "first": 1,
+          "last": 1,
+          "n": 20,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "JSEventListeners": {
+          "first": 431,
+          "last": 431,
+          "n": 20,
+          "median": 431,
+          "p95": 431,
+          "max": 431
+        },
+        "Nodes": {
+          "first": 2093,
+          "last": 2093,
+          "n": 20,
+          "median": 2093,
+          "p95": 2093,
+          "max": 2093
+        },
+        "JSHeapUsedSize": {
+          "first": 19413756,
+          "last": 22164060,
+          "n": 20,
+          "median": 21476948,
+          "p95": 22086712,
+          "max": 22164060
+        }
+      }
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 784412,
+        "peakScratch": 3630630,
+        "wire": 189203,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 3
+      },
+      "remaining": 7604196,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "utility": 34698,
+        "projection": 112615
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          7.599999999627471
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 7575,
+      "cancellations": 1,
+      "module": "Utility",
+      "retained": {
+        "before": 637099,
+        "opened": 748460,
+        "interaction": 748460,
+        "filtered": 723175,
+        "closed": 784412
+      },
+      "deltaOpen": 111361,
+      "trace": {
+        "original": 312,
+        "graphCount": "Sequence 1 of 127 · Round 1",
+        "graphs": [
+          [
+            "Sequence 1 of 26 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 35 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 25 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 127 · Round 1",
+            3
+          ]
+        ],
+        "located": 329,
+        "spatial": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      "cards": [
+        329,
+        165,
+        33
+      ],
+      "rounds": 86,
+      "castChecks": 1432,
+      "edges": 923,
+      "methodChecks": {
+        "checked": 6,
+        "checkedPages": 26,
+        "differences": 0,
+        "maxWire": 69718,
+        "mismatch": [],
+        "ms": 138.90000000037253
+      },
+      "differences": 0
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": true,
+      "cycles": 20,
+      "maxima": {
+        "peak": 784412,
+        "peakScratch": 3630630,
+        "wire": 189203,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7604196,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "utility": 34698,
+        "projection": 112615
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 2,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          6
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 3041,
+      "cancellations": 0,
+      "module": "Utility",
+      "retained": {
+        "before": 637099,
+        "opened": 748460,
+        "interaction": 748460,
+        "filtered": 723175,
+        "closed": 784412
+      },
+      "deltaOpen": 111361,
+      "trace": {
+        "original": 312,
+        "graphCount": "Sequence 1 of 127 · Round 1",
+        "graphs": [
+          [
+            "Sequence 1 of 26 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 35 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 25 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 127 · Round 1",
+            3
+          ]
+        ],
+        "located": 329,
+        "spatial": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      "cards": [
+        329,
+        165,
+        33
+      ],
+      "rounds": 86,
+      "castChecks": 1432,
+      "edges": 923,
+      "methodChecks": {
+        "checked": 6,
+        "checkedPages": 26,
+        "differences": 0,
+        "maxWire": 69718,
+        "mismatch": [],
+        "ms": 140.2999999988824
+      },
+      "differences": 0,
+      "growth": {
+        "Documents": {
+          "first": 1,
+          "last": 1,
+          "n": 20,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "JSEventListeners": {
+          "first": 390,
+          "last": 399,
+          "n": 20,
+          "median": 399,
+          "p95": 399,
+          "max": 399
+        },
+        "Nodes": {
+          "first": 1734,
+          "last": 1825,
+          "n": 20,
+          "median": 1825,
+          "p95": 1825,
+          "max": 1825
+        },
+        "JSHeapUsedSize": {
+          "first": 15097676,
+          "last": 18816412,
+          "n": 20,
+          "median": 18500108,
+          "p95": 18799820,
+          "max": 18816412
+        },
+        "retained": {
+          "first": 784412,
+          "last": 784412,
+          "n": 20,
+          "median": 784412,
+          "p95": 784412,
+          "max": 784412
+        },
+        "dom": {
+          "first": 1002,
+          "last": 1066,
+          "n": 20,
+          "median": 1066,
+          "p95": 1066,
+          "max": 1066
+        },
+        "dialogs": {
+          "first": 0,
+          "last": 0,
+          "n": 20,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 20,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "canvas": {
+          "first": 0,
+          "last": 0,
+          "n": 20,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 749703,
+        "peakScratch": 3630630,
+        "wire": 209813,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638905,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 112604
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "peak": 3,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          7.900000000372529
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 7344,
+      "cancellations": 0,
+      "module": "Match"
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": true,
+      "cycles": 1,
+      "maxima": {
+        "peak": 772158,
+        "peakScratch": 3630630,
+        "wire": 236350,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7616450,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 135059
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          4.099999999627471
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 2952,
+      "cancellations": 0,
+      "module": "Match"
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 749714,
+        "peakScratch": 3630630,
+        "wire": 288088,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638894,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 13698
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          6.299999998882413
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 7123,
+      "cancellations": 0,
+      "module": "Advanced"
+    },
+    {
+      "n": 1,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": true,
+      "cycles": 1,
+      "maxima": {
+        "peak": 749714,
+        "peakScratch": 3630630,
+        "wire": 288088,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638894,
+      "owners": {
+        "deaths": 13213,
+        "core": 425089,
+        "contributions": 146616,
+        "dictionary": 421,
+        "ranking": 51760,
+        "projection": 16512
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          6.099999999627471
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 2911,
+      "cancellations": 0,
+      "module": "Advanced"
+    },
+    {
+      "n": 3,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 4023231,
+        "peakScratch": 9294588,
+        "wire": 251064,
+        "tracks": 3739317,
+        "encrypted": 14380292,
+        "attempts": 8,
+        "received": 11909882,
+        "pending": 3
+      },
+      "remaining": 4365377,
+      "owners": {
+        "deaths": 78812,
+        "core": 2647000,
+        "contributions": 881722,
+        "dictionary": 2308,
+        "ranking": 261938,
+        "utility": 25176,
+        "projection": 126275
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 3023,
+        "peak": 3,
+        "settled": 0,
+        "decode": 3,
+        "feedback": [
+          8.699999999254942
+        ]
+      },
+      "transfers": 3,
+      "rankMs": 39331,
+      "cancellations": 2,
+      "module": "Utility",
+      "retained": {
+        "before": 4023220,
+        "opened": 3983291,
+        "interaction": 3983291,
+        "filtered": 3949937,
+        "closed": 4023231
+      },
+      "deltaOpen": -39929,
+      "trace": {
+        "original": 302,
+        "graphCount": "Sequence 1 of 134 · Round 1",
+        "graphs": [
+          [
+            "Sequence 1 of 37 · Round 1",
+            2
+          ],
+          [
+            "Sequence 1 of 40 · Round 2",
+            2
+          ],
+          [
+            "Sequence 1 of 30 · Round 2",
+            4
+          ],
+          [
+            "Sequence 1 of 134 · Round 1",
+            2
+          ]
+        ],
+        "located": 384,
+        "spatial": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      "cards": [
+        384,
+        160,
+        33
+      ],
+      "rounds": 526,
+      "castChecks": 8902,
+      "edges": 6643,
+      "methodChecks": {
+        "checked": 6,
+        "checkedPages": 22,
+        "differences": 0,
+        "maxWire": 65582,
+        "mismatch": [],
+        "ms": 111
+      },
+      "differences": 0
+    },
+    {
+      "n": 5,
+      "engine": "edge",
+      "version": "159.0.4402.78",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 5527207,
+        "peakScratch": 9294588,
+        "wire": 172696,
+        "tracks": 5115631,
+        "encrypted": 10617415,
+        "attempts": 10,
+        "received": 14025455,
+        "pending": 4
+      },
+      "remaining": 2861401,
+      "owners": {
+        "deaths": 110070,
+        "core": 3640072,
+        "contributions": 1229071,
+        "dictionary": 3111,
+        "ranking": 375712,
+        "utility": 42352,
+        "projection": 126819
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 4163,
+        "peak": 4,
+        "settled": 0,
+        "decode": 5,
+        "feedback": [
+          7.699999999254942
+        ]
+      },
+      "transfers": 5,
+      "rankMs": 44116,
+      "cancellations": 1,
+      "module": "Utility",
+      "retained": {
+        "before": 5527196,
+        "opened": 5485937,
+        "interaction": 5485937,
+        "filtered": 5450788,
+        "closed": 5527207
+      },
+      "deltaOpen": -41259,
+      "trace": {
+        "original": 308,
+        "graphCount": "Sequence 1 of 128 · Round 1",
+        "graphs": [
+          [
+            "Sequence 1 of 27 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 39 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 44 · Round 4",
+            2
+          ],
+          [
+            "Sequence 1 of 128 · Round 1",
+            2
+          ]
+        ],
+        "located": 394,
+        "spatial": [
+          "raw",
+          "Raw XY"
+        ]
+      },
+      "cards": [
+        394,
+        145,
+        16
+      ],
+      "rounds": 730,
+      "castChecks": 12277,
+      "edges": 9089,
+      "methodChecks": {
+        "checked": 6,
+        "checkedPages": 32,
+        "differences": 0,
+        "maxWire": 67960,
+        "mismatch": [],
+        "ms": 219.09999999962747
+      },
+      "differences": 0
+    },
+    {
+      "n": 1,
+      "engine": "firefox",
+      "version": "162.0",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 750194,
+        "peakScratch": 3629229,
+        "wire": 189203,
+        "tracks": 461078,
+        "encrypted": 8967281,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638414,
+      "owners": {
+        "deaths": 12922,
+        "core": 423688,
+        "contributions": 145430,
+        "dictionary": 397,
+        "ranking": 51378
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          8
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 9713,
+      "cancellations": 3,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 14
+    },
+    {
+      "n": 1,
+      "engine": "firefox",
+      "version": "162.0",
+      "warm": true,
+      "cycles": 1,
+      "maxima": {
+        "peak": 750194,
+        "peakScratch": 3629229,
+        "wire": 189204,
+        "tracks": 461078,
+        "encrypted": 8967281,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7638414,
+      "owners": {
+        "deaths": 12922,
+        "core": 423688,
+        "contributions": 145430,
+        "dictionary": 397,
+        "ranking": 51378,
+        "projection": 17845
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "peak": 3,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          12
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 4538,
+      "cancellations": 1,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 4
+    },
+    {
+      "n": 1,
+      "engine": "webkit",
+      "version": "27.2",
+      "warm": false,
+      "cycles": 1,
+      "maxima": {
+        "peak": 756063,
+        "peakScratch": 3632730,
+        "wire": 189204,
+        "tracks": 468915,
+        "encrypted": 9013320,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7632545,
+      "owners": {
+        "deaths": 13217,
+        "core": 427189,
+        "contributions": 146848,
+        "dictionary": 413,
+        "ranking": 51787,
+        "projection": 17998
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 1,
+        "feedback": [
+          4
+        ]
+      },
+      "transfers": 1,
+      "rankMs": 7600,
+      "cancellations": 3,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 14
+    },
+    {
+      "n": 1,
+      "engine": "webkit",
+      "version": "27.2",
+      "warm": true,
+      "cycles": 1,
+      "maxima": {
+        "peak": 756063,
+        "peakScratch": 3632730,
+        "wire": 189203,
+        "tracks": 468915,
+        "encrypted": 9013320,
+        "attempts": 6,
+        "received": 6989710,
+        "pending": 2
+      },
+      "remaining": 7632545,
+      "owners": {
+        "deaths": 13217,
+        "core": 427189,
+        "contributions": 146848,
+        "dictionary": 413,
+        "ranking": 51787,
+        "projection": 17998
+      },
+      "stats": {
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "peak": 3,
+        "settled": 0,
+        "decode": 0,
+        "feedback": [
+          8
+        ]
+      },
+      "transfers": 0,
+      "rankMs": 6166,
+      "cancellations": 2,
+      "module": "Findings",
+      "comparison": {
+        "rounds": 43,
+        "population": 1087,
+        "ranked": 71,
+        "positive": 1,
+        "total": 1,
+        "events": 1,
+        "pass": true
+      },
+      "details": 4
+    }
+  ],
+  "supplement": {
+    "match-ot": [
+      {
+        "series": 1,
+        "mode": "cold",
+        "peak": 15365,
+        "scratch": 134620,
+        "wire": 30869,
+        "evictions": 0
+      },
+      {
+        "series": 1,
+        "mode": "split",
+        "peak": 15365,
+        "scratch": 134620,
+        "wire": 30869,
+        "evictions": 0
+      },
+      {
+        "series": 3,
+        "mode": "cold",
+        "peak": 24629,
+        "scratch": 134620,
+        "wire": 32997,
+        "evictions": 0
+      },
+      {
+        "series": 3,
+        "mode": "split",
+        "peak": 38538,
+        "scratch": 204162,
+        "wire": 32997,
+        "evictions": 0
+      },
+      {
+        "series": 5,
+        "mode": "cold",
+        "peak": 33732,
+        "scratch": 134620,
+        "wire": 34787,
+        "evictions": 0
+      },
+      {
+        "series": 5,
+        "mode": "split",
+        "peak": 38670,
+        "scratch": 204162,
+        "wire": 34787,
+        "evictions": 0
+      },
+      {
+        "series": 11,
+        "mode": "cold",
+        "peak": 61007,
+        "scratch": 135325,
+        "wire": 40142,
+        "evictions": 1
+      },
+      {
+        "series": 11,
+        "mode": "split",
+        "peak": 61002,
+        "scratch": 204162,
+        "wire": 40142,
+        "evictions": 1
+      }
+    ],
+    "operator-ot": [
+      {
+        "series": 1,
+        "mode": "cold",
+        "peak": 10572,
+        "scratch": 140359,
+        "wire": 57669,
+        "evictions": 0
+      },
+      {
+        "series": 1,
+        "mode": "split",
+        "peak": 10572,
+        "scratch": 140359,
+        "wire": 57669,
+        "evictions": 0
+      },
+      {
+        "series": 3,
+        "mode": "cold",
+        "peak": 19800,
+        "scratch": 140359,
+        "wire": 57819,
+        "evictions": 0
+      },
+      {
+        "series": 3,
+        "mode": "split",
+        "peak": 19801,
+        "scratch": 140359,
+        "wire": 57819,
+        "evictions": 0
+      },
+      {
+        "series": 5,
+        "mode": "cold",
+        "peak": 29027,
+        "scratch": 140359,
+        "wire": 57969,
+        "evictions": 0
+      },
+      {
+        "series": 5,
+        "mode": "split",
+        "peak": 29027,
+        "scratch": 140359,
+        "wire": 57969,
+        "evictions": 0
+      },
+      {
+        "series": 11,
+        "mode": "cold",
+        "peak": 56726,
+        "scratch": 140387,
+        "wire": 58420,
+        "evictions": 1
+      },
+      {
+        "series": 11,
+        "mode": "split",
+        "peak": 56726,
+        "scratch": 140387,
+        "wire": 58420,
+        "evictions": 1
+      }
+    ],
+    "retries": {
+      "before": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 117,
+          "last": 118,
+          "n": 21,
+          "median": 118,
+          "p95": 118,
+          "max": 118
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "failed": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 118,
+          "last": 118,
+          "n": 21,
+          "median": 118,
+          "p95": 118,
+          "max": 118
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "closed": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 112,
+          "last": 112,
+          "n": 21,
+          "median": 112,
+          "p95": 112,
+          "max": 112
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "resumed": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 118,
+          "last": 118,
+          "n": 21,
+          "median": 118,
+          "p95": 118,
+          "max": 118
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "refreshes": {
+      "before": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 1068,
+          "last": 570,
+          "n": 21,
+          "median": 570,
+          "p95": 570,
+          "max": 1068
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "closed": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 78,
+          "last": 78,
+          "n": 21,
+          "median": 78,
+          "p95": 78,
+          "max": 78
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "rendered": {
+        "heap": {
+          "first": 35100000,
+          "last": 35100000,
+          "n": 21,
+          "median": 35100000,
+          "p95": 35100000,
+          "max": 35100000
+        },
+        "nodes": {
+          "first": 570,
+          "last": 570,
+          "n": 21,
+          "median": 570,
+          "p95": 570,
+          "max": 570
+        },
+        "canvases": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "workers": {
+          "first": 1,
+          "last": 1,
+          "n": 21,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "dialogs": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "progress": {
+          "first": 0,
+          "last": 0,
+          "n": 21,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "status": {
+    "G14": "PASS local SP-14 scope under existing owner exceptions. No unconditional acceptance or release clearance.",
+    "CAP-09": "PASS supported local workloads and analytical comparisons. No uncached production capacity claim.",
+    "Unit Test": "PASS. 50 targeted Vitest checks in five files. Full 298 in 44 files including targeted tests. TypeScript and separate strict check of the modified browser cases exit 0. Ruff clean on final.py only.",
+    "Integration Test": "PASS. 33 isolated Python spatial, replay and authentication tests with three warnings. Additional 14 advanced interruption, recovery, resource and briefing tests. Local migration 020. No hosted run.",
+    "E2E Test": "PASS current supported local scope after affected retests. 42 Edge cases across seven isolated suites including 28 initial, 12 GRID and two recovered. Matrix below. Unscoped default suite NOT_RUN per verification.md. No credit for retired, persistent-code, live media or hosted scenarios.",
+    "Real-data Validation": "PASS for dated local intercepted historical inputs and permitted aggregates only. Preserve all registration, scarcity, generalization, prediction and source coverage limits.",
+    "Model Validation": "NOT_APPLICABLE. No prediction or training change. Existing model vetoes remain.",
+    "Coach Evaluation": "NOT_RUN. No recruitment, study or benefit claim.",
+    "Native Safari": "BLOCKED on Windows. Genuine repeat required.",
+    "Real phone and lower power": "NOT_RUN. No physical device evidence.",
+    "G1": "BLOCKED",
+    "Production": "BLOCKED",
+    "release": "BLOCKED"
+  },
+  "build": {
+    "exit": 0,
+    "tsc": 0,
+    "cleanAllowlist": 0,
+    "inputs": 225,
+    "artifacts": {
+      "index.html": "eec9d34e118622ea331e0fd54705b5f07aa11c5d12248faace9fa947ac916b77",
+      "assets/Briefing-B1BZa9n5.js": "f4dfb2df0419f9ec98e1882c2be94bea3d182043728dac9e0b0c8412241ddbe2",
+      "assets/Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+      "assets/Chart-SxuLL_38.js": "b18fdfea2377cd8f551b9d18f17011237e88558218945811ec79af037bd4cf0e",
+      "assets/Credits-CLxMY_v1.js": "906c3fb508e1ca7496ab842aefd58dd3fedf6336a7e92d5c0f5902eceafe593a",
+      "assets/device-worker-CDZDKJmP.js": "14bad2155ad0aae877f9b5c2c439f6ba6ce9467e996230ef1b2393423fc79c81",
+      "assets/Findings-TMWpYXXl.js": "6dd85e9e0e6d39ebd086747a81a556733288c119043f46a9423a404b39fd0eab",
+      "assets/index-BvDnHrUV.css": "b8b39c969dced665dc4b2f3708c5ca4e86ac7dc97c972e0f4433469dc3d80777",
+      "assets/index-BVo21UUY.js": "4c0fbcf27f6d7371d34f724dbbe83bb4148cd5083b476662096f36d8a86ac06d",
+      "assets/LocalHistory-C0UkfkfI.js": "0d9e67357d897f242a20350431da1ec817da6c74ff76c38e2d3f997b48968ae3",
+      "assets/Management-C1td04fP.js": "d4b7d836a6dd810b4d4e0dddb4666f1605e9de268fb922839a19f51b5456ca03",
+      "assets/Participant-D33vQj8j.css": "b0bc943c0135518dd3fc5207830cdc9918ad02b7cd8f0c3f1b74c380f414bce9",
+      "assets/Participant-qksOLbAq.js": "fa0f74e5e95b3d7f6817a798caf98479956d9b4d924f55668d2c85e90cfab452",
+      "assets/project-worker-1D_F6Lfy.js": "02273b68a6ea244412675071ffe82afc17c5e9b8d2b15198b1937eeec53d68d2",
+      "assets/Rehearsal-DDbMfQQ-.js": "a7fec34357b84373b78b8012b87a5c0577e7c139cc9d214504908285fbb86134",
+      "assets/settings-CiONjqRr.js": "11ba2a4606f98ca1fadf620d042bdfafeb579b6923ced20e51b79122e98169f1",
+      "assets/Storage-bpXV_doU.js": "2d7c5c328bf2e0c5f16917497959460c51aeabd9f5cbc155654240b9b13b9932",
+      "assets/Telemetry-COeVIbMG.js": "41d3ab1af56d1964bac6d2ab91d86f93ee915b887c8b56ef6caea1234132578a",
+      "assets/timing-worker-D7uSrn_S.js": "83b412e77a1cd65330edb0d1ac1c043dba0473d116cde207c3cbf9605c4c7adf",
+      "assets/Views-BnU7CP2o.css": "99fb4ca5e8b08dd184087b0553ea7d4a52cc7b598822475af130da63bf84052e",
+      "assets/Views-CadzPDD_.js": "399c86169fd5aea1c1396cfba811794567333ff401f256116190eb66ff67f889",
+      "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+      "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+      "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+      "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+      "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+      "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+      "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+    },
+    "maps": 0,
+    "scan": "Matching clean Vite and local production bytes. No configured credential patterns, source maps or retired Operator headings. Existing chunk above 500 kB warning remains. No deployment.",
+    "preserved": "Private prebuild.json, focus-build.json and final build.json distinguish production byte sets. Component and analytical results reused only where unaffected."
+  },
+  "scope": {
+    "visual": "Installed Edge plus Playwright Chromium, Firefox and WebKit. Eight CSS sizes from 1920x1080 through 360x800. Draft, Links and Header run at all eight in every required engine. Wide and narrow captures and control bounds for the changed surfaces. First-paint denial, saved and system preference, light and dark, keyboard, touch, pointer, orientation, reduced motion, 200% CSS zoom, paired stable entry crops, accessible snapshots, control contrast and independent selected state. Phone simulation and headless WebKit do not qualify as native tests. Dashboard values are capture counts, including zero for assertion-only traces.",
+    "sources": "Dates, membership, maps, evidence identities and action vectors retained privately. History uses independent per-observation comparisons of frozen source events. The Edge 1/3/5 scale selections and the 1/3 Final journey selections differ. Do not pool. Oracle observation totals include repeated reads. Each successFailureUnknown triple covers one method and window in order 1.0 at 3/5/10 seconds then diagnostic 2.0 at 3/5/10 seconds. No reinterpretation of unknown as zero.",
+    "capacity": "CAP-09 actual Worker ranking, detail and map projections plus Match, advanced and Utility workloads. Chromium controlled deterministic 1/3/5/10/11/25/50. 28 final, 14 each component and 16 extra OT runs. Original, reverse, seeded shuffled and split delivery, 1/3/5 batches, replayed membership and replacement. Independently checked 240*n+1 ranked items and pooled 8*n support plus 12*n contrary records. Same identities, ordering, pages, unknown, exclusions, classifications, edges, method windows and invariance. Separate warm, partially cached, reconstructed, constrained, interrupted and two-code paths. No estimated future allocations. No live provider or uncached service benchmark.",
+    "measurement": "Bytes. Baseline before feature, settled exclusive owners including shared allocations once, signed delta, peak, scratch and headroom. Limits 8388608 total, 7340032 pressure and 524288 wire. Peak and request sizes use worst observed group. Page heap where exposed. Worker heap, private object attribution, native geometry, GPU and total allocator unavailable. Controlled timing in ms covers complete test batches including independent oracle, not server slices. No new hosted job, quota or uncached p95 allowance. Private logs retain paths, order and captures.",
+    "performance": "First feedback and coherent cached seeks measured separately from whole cold entry including login and selection. 120 frame samples, 21 actions per desktop browser. In-page requestAnimationFrame, unfiltered nearest-rank p95, median FPS. Utility separates initial and 20 warm cycles, 120 presses and 360 rapid intervals per engine. Profile, Match and Operator use 20 cold pages and 20 complete cycles with warm controls. No physical presentation claim. Initial and failed observations retained. WebKit Match and rapid remount limitations remain.",
+    "growth": "20 warm cycles per controlled module. Chromium historical Findings and Spatial, Edge Utility. Monitor DOM, listeners, heap, release, current requests and document count. Findings and Spatial document, node and listener counts stable. Utility settles after initial cache warm-up. Retained product owners bounded and scratch released. Heap rises over these finite samples, so no unlimited stability claim. Retain G13 controlled objects and code-growth distinction. 21 dedicated recovery cycles per engine and 21 actual Chromium failed repair and warm refresh cycles. No remaining recovery owners, dialog or progress leaks. One retained reservation on the restart fixture with no duplicate accounting.",
+    "environmentAccounting": "Captured timings include per-command wall seconds in private runs.jsonl. Some independent checks overlapped. No CPU, energy, hosted billing or production throughput extrapolation. No provider requests or production jobs."
+  },
+  "attempts": [
+    "Private runs.jsonl retains exit codes and timestamps. First loopback port adapter denied setup. Repaired the isolated origin only. First lineage harness read a stale synchronous slice. Awaited the actual codec. One stalled WebKit eviction and initial Firefox Moments timeout passed on affected repeats. Aligned Play pause with the first advancing frame.",
+    "Initial access assertion and WebKit touch focus return reproduced. Repaired trigger focus and cleared prior type-ahead. Repeated three engine checks. Draft shortcut ran before the new history arrived. Waited for the new five rows. Corrected Links recording fixture to cover both verified and unverified. Prior Chromium and Firefox processes held old modules. Final corrected runs cover every width.",
+    "Integrated multi-series jump switched source and back. Account each allowed transfer separately and prohibit additional Utility acquisition. System preference test initially inherited a forced theme. Select system mode explicitly. All six expanded journeys agree, including the exact returned cursor and two ability resets.",
+    "WebKit Profile 21 ms under load and in isolation. Reuse immutable tile content. Full and rapid p95 both 19 ms. Operator full 30 then 19 ms. Rapid 32 ms. Match 31 then 25 ms against 20 ms. Keep failed Match and rapid timing under the SP-11 owner exception. No threshold changes. WebKit Replay first response p95 108 ms on the initial run despite functional success. Final timed replay on the assembled build passed at 49 ms. Preserve both runs. The independent checker enforces all three Replay thresholds.",
+    "First Edge batch 28 passed and two failed. Exercise the second coaching note only after focused creation. Replace obsolete same-family heading assertion with selection of Agent Composition and the original sentence in its scoped evidence links. Briefing passed. Findings passed this step and reached an obsolete shared heading assertion on Operator. Require the actual Operator card as in the current Operator journey. Findings-only repeat passed including economy reconciliation and exact evidence return. A name collision in the briefing test caught by targeted strict TypeScript was fixed before its retest."
+  ],
+  "commands": {
+    "management": "Approved D-drive Python -B -m scripts.validate and scripts.echocore_pins.checked_predecessor. Ordered inventory 78 packages, 278 edges, 72 completed. Private final.py aggregate verification with assertions enabled.",
+    "backend": "Disposable isolated environment only. pytest -q tests/test_spatial_support.py tests/test_replay.py tests/test_production_auth.py, then separate advanced, resource_budget and briefing. Browser processes sequential with pytest.",
+    "frontend": "tsc.cmd --noEmit, vitest.cmd run reference/model/spatial/replay/scouting, npm.cmd test, npm.cmd run build, playwright.cmd test --list (104 in 33), isolated npm.cmd run e2e -- selected current specs -c coach.config.ts. Retain verification.md exclusions. Private isolated integration and worker launchers, cached browser binaries, offline network guard.",
+    "e2e": {
+      "i-preparation33-foundations33-findings33-acceptance33-briefing33-settings33-1798593733006": {
+        "status": 1,
+        "elapsed": 318.87,
+        "counts": [
+          "2 failed",
+          "28 passed"
+        ]
+      },
+      "i-grid33-1798594051872": {
+        "status": 0,
+        "elapsed": 157.92,
+        "counts": [
+          "12 passed"
+        ]
+      },
+      "itest-briefing33-findings33-1798594267417": {
+        "status": 1,
+        "elapsed": 86.34,
+        "counts": [
+          "1 failed",
+          "1 passed"
+        ]
+      },
+      "itest-findings33-1798594373090": {
+        "status": 0,
+        "elapsed": 42.79,
+        "counts": [
+          "1 passed"
+        ]
+      }
+    },
+    "browser": "From frontend use checks under docs/echocore/spark, private D-drive TEMP. worker.py dashboard, corrective, grid, retry and cap-ui with temporary session setup. Direct Node access, acquire, isolated, lineage, cap-recovery, cap, consumers, renderer, radar, profile, match, operator, advanced, utility and utility-interface. Exact case arguments, retained vectors and per-attempt durations in private runs.jsonl and hashed files."
+  },
+  "evidence": {
+    "directory": "D:/Temp/Spark-SP14-1641",
+    "inventory": "evidence.json",
+    "sha256": "60370659268023e8ea8615b039e9ff1ba706267daeb19a9e8b65830f2e8bf6e1",
+    "counts": {
+      ".png": 1185,
+      ".json": 307,
+      ".log": 148,
+      ".txt": 106,
+      ".aria": 721,
+      ".done": 9,
+      ".jsonl": 1
+    },
+    "retention": "Private only. No settings, browser profiles, caches, evidence images or source inputs from private storage in recovery. Apply inherited retention and withdrawal at use and restore."
+  },
+  "stop": "2026-12-29T17:34:29-08:00",
+  "next": "STOP at HANDOFF-SP-14-G14-001. No next development stage or release authorization. External holds require independent evidence, current rights and separate owner authorization."
+}

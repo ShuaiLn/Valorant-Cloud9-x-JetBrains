@@ -9,6 +9,7 @@ import {
 // Keep at most the last viewed frame in this selection. Never persist a clock or autoplay on return.
 import type { Camera } from "../replay/identity";
 export type Position = {
+  speed?: number;
   key: string;
   index: number;
   camera: Camera;

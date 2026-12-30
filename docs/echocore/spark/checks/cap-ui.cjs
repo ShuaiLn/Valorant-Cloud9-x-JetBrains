@@ -24,6 +24,10 @@ const baseURL = "https://127.0.0.1:5173",
   dir = process.env.TEMP;
 const checking=process.argv[6]==="oracle";
 let source=fs.readFileSync("src/device-worker.ts","utf8");
+if(process.argv[5]==="utility")source=require("./utility-device.cjs").instrument(source);
+if(["advanced","operator"].includes(process.argv[5]))source=require("./operator-device.cjs").instrument(source);
+if(process.argv[5]==="match")source=require("./match-device.cjs").instrument(source);
+if(process.argv[5]==="profile")source=require("./profile-device.cjs").instrument(source);
 if(checking)source=source.replace("async function findings(value: any)", "let expected; async function findings(value: any)")
  .replace("if (hit) return hit;", `if(hit){
    const page=await hit;
@@ -49,7 +53,7 @@ const js = req("esbuild").buildSync({
 const send=self.postMessage.bind(self);
 self.postMessage=(value)=>{
  const {owners,...m}=meter.snapshot();
- if(${!["spatial","findings"].includes(process.argv[5])}&&owners.projection&&owners.ranking){
+ if(${!["spatial","findings","radar","profile","match","operator","advanced","utility"].includes(process.argv[5])}&&owners.projection&&owners.ranking){
    const simulated=new Uint8Array(2048*1024);
    simulated.fill(1);
    meter.set("future",simulated.byteLength);
@@ -75,6 +79,7 @@ function probe() {
     peak: 0,
     settled: 0,
     errors: [],
+    cancellations: [],
     decode: 0,
     frames: [],
     feedback: [],
@@ -108,10 +113,10 @@ function probe() {
     constructor(...args) {
       super(...args);
       metrics.created++;
-      const jobs = new Set();
+      const jobs = new Map();
       const post = this.postMessage.bind(this);
       this.postMessage = (v, ...rest) => {
-        if (v.id != null) jobs.add(v.id);
+        if (v.id != null) jobs.set(v.id, v.cmd);
         metrics.requests++;
         metrics.peak = Math.max(metrics.peak, jobs.size);
         metrics.maxWire = Math.max(
@@ -121,6 +126,10 @@ function probe() {
         return post(v, ...rest);
       };
       this.addEventListener("message", ({ data: v }) => {
+        if(v.error==="cancelled") metrics.cancellations.push({
+          command:jobs.get(v.id),decoded:metrics.decode,request:metrics.requests,
+          inAnalysis:!!document.querySelector(".ec-intel")
+        });
         if (v.error)
           metrics.errors.push(
             [
@@ -253,6 +262,10 @@ async function run(engine, n, repeat) {
       if(process.argv[5]==="findings")await page.addInitScript(require("./findings.cjs").monitor);
       if(process.argv[5]==="spatial") await page.addInitScript(require("./spatial.cjs").monitor);
       page.on("console", (msg) => {
+        if(msg.text().startsWith("SP12 "))(r.oracle??=[]).push(JSON.parse(msg.text().slice(5)));
+        if(msg.text().startsWith("SP10 "))(r.oracle??=[]).push(JSON.parse(msg.text().slice(5)));
+        if(msg.text().startsWith("SP09 "))(r.oracle??=[]).push(JSON.parse(msg.text().slice(5)));
+        if(msg.text().startsWith("SP08 "))(r.oracle??=[]).push(JSON.parse(msg.text().slice(5)));
         if(msg.text().startsWith("SP06 "))(r.oracle??=[]).push(JSON.parse(msg.text().slice(5)));
         if (msg.text().startsWith("CAP01 "))
           samples.push(JSON.parse(msg.text().slice(6)));
@@ -280,7 +293,15 @@ async function run(engine, n, repeat) {
         r.ms = Date.now() - started;
         assert(await stats.paired());
         assert(samples.length > 0);
-        if(process.argv[5]==="findings"){
+        if(process.argv[5]==="utility")await require("./utility-device.cjs")(page,r,repeat,samples);
+        else if(["operator","advanced"].includes(process.argv[5])){await require("./operator-device.cjs")(page,r,repeat,samples);}
+        else if(process.argv[5]==="match"){
+          await require("./match-device.cjs")(page,r,repeat,samples);
+        }else if(process.argv[5]==="profile"){
+          await require("./profile-device.cjs")(page,r,repeat,samples);
+        }else if(process.argv[5]==="radar"){
+          await require("./radar-device.cjs")(page,r,repeat,samples);
+        }else if(process.argv[5]==="findings"){
           await require("./findings.cjs")(page,r,repeat,samples);
           r.step="oracle";
           if(checking)assert(r.oracle?.some(o=>o.population)&&r.oracle.some(o=>o.detail)&&r.oracle.every(o=>o.pass));
@@ -360,7 +381,7 @@ run(
     e.name,
     e.stack
       .split("\n")
-      .filter((l) => l.includes("cap-ui.cjs:")||l.includes("spatial.cjs:")||l.includes("findings.cjs:"))
+      .filter((l) => l.includes("cap-ui.cjs:")||l.includes("utility-device.cjs:")||l.includes("operator-device.cjs:")||l.includes("match-device.cjs:")||l.includes("profile-device.cjs:")||l.includes("radar-device.cjs:")||l.includes("spatial.cjs:")||l.includes("findings.cjs:"))
       .map((l) => l.split(".cjs:").at(-1)),
   );
   process.exitCode = 1;

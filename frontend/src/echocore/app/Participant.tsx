@@ -1,3 +1,4 @@
+import { Attribution } from "../spatial/Atlas";
 import { flushSync } from "react-dom";
 import { GridProgress, GridRecovery } from "./GridProgress";
 import {
@@ -497,6 +498,10 @@ export default function Participant({
                 ) : (
                   settingsLinks
                 )}
+                <details>
+                  <summary>Map attribution</summary>
+                  <Attribution />
+                </details>
                 {logout}
               </div>
             </Dialog>

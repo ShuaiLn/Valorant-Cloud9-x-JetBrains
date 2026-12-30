@@ -18,6 +18,8 @@ type Point = {
 type Stamp = { id: string; index: number; time: string };
 type Boundary = Stamp & { players: Record<string, Point>; winner?: string };
 export type Movement = Stamp & {
+  // Optional verified instance, never a catalog weapon identifier.
+  instance?: string;
   player: string;
   action: string;
   item: string | null;

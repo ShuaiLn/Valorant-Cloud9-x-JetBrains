@@ -1,4 +1,5 @@
 import { wilson } from "./buy";
+import { norm } from "./device-scope";
 import { compare, contrastKey, supported } from "./matching";
 import { combos, type TeamRound as R } from "./observed";
 type Bool = boolean | null;
@@ -414,8 +415,33 @@ export function player(rows: R[], id: string) {
     opExample: sample && link(sample.r, sample.p.opIndex ?? 0),
   };
 }
-export function composition(rows: R[]) {
-  const maps = group(rows, (r) => r.sid + "/" + r.mapId);
+// Unit identities include the ordered roles even for a mirror match.
+function lineupIdentity(r: R) {
+  return JSON.stringify([
+    norm(r.map),
+    r.patch,
+    r.team,
+    r.opponent,
+    norm(r.side),
+    r.people.map((p) => p.id).sort(),
+    r.people.map((p) => p.agent).sort(),
+    [...r.against].sort(),
+  ]);
+}
+export function completePair(r: R) {
+  const known = (s: string) => Boolean(s?.trim()) && !/^unknown$/i.test(s);
+  return (
+    [r.team, r.opponent, r.map, r.patch, r.side].every(known) &&
+    r.team !== r.opponent &&
+    r.people.length === 5 &&
+    new Set(r.people.map((p) => p.id)).size === 5 &&
+    r.people.every((p) => known(p.id) && known(p.agent)) &&
+    r.against.length === 5 &&
+    r.against.every(known)
+  );
+}
+export function composition(rows: R[], side?: string) {
+  const maps = group(rows, (r) => JSON.stringify([r.sid, r.mapId, r.team]));
   const valid = maps.filter(
     (g) =>
       g[0].patch &&
@@ -430,25 +456,53 @@ export function composition(rows: R[]) {
           new Set(v.against).size === 5,
       ),
   );
-  const comps = group(valid, (g) =>
-    JSON.stringify([g[0].map, g[0].patch, g[0].lineup, g[0].against]),
+  const units = group(
+    rows.filter((r) => !side || r.side === side),
+    (r) => JSON.stringify([r.sid, r.mapId, r.team, r.round]),
   );
+  const distinct = units.map((g) => {
+    const r = g[0];
+    const conflict = g.some((v) => lineupIdentity(v) !== lineupIdentity(r));
+    const outcomes = new Set(g.map((v) => v.won).filter((v) => v != null));
+    return {
+      row: { ...r, won: outcomes.size === 1 ? [...outcomes][0] : null },
+      partial: conflict || !completePair(r),
+    };
+  });
+  const comps = group(
+    distinct.filter((v) => !v.partial).map((v) => v.row),
+    lineupIdentity,
+  ).sort((a, b) => lineupIdentity(a[0]).localeCompare(lineupIdentity(b[0])));
   return {
+    partial: group(
+      distinct.filter((v) => v.partial).map((v) => v.row),
+      lineupIdentity,
+    ).map((g) => ({
+      agents: g[0].people.map((p) => p.agent).sort(),
+      vs: [...g[0].against].sort(),
+      side: g[0].side,
+      rounds: g.length,
+      example: link(g[0]),
+    })),
     excluded: maps.length - valid.length,
     eligible: valid.length,
     groups: comps.map((g) => {
-      const r = g[0][0],
+      const r = g[0],
         agents = r.people.map((p) => p.agent).sort(),
-        mirror = JSON.stringify(agents) === JSON.stringify(r.against);
+        mirror =
+          JSON.stringify(agents) === JSON.stringify([...r.against].sort());
       return {
         agents,
-        vs: r.against,
+        vs: [...r.against].sort(),
+        side: r.side,
+        team: r.team,
+        opponent: r.opponent,
         mirror,
         map: r.map,
         patch: r.patch,
         players: r.people.map((p) => p.name + " · " + p.agent),
-        n: g.length,
-        wins: rate(g.flat().map((v) => v.won)),
+        n: new Set(g.map((v) => JSON.stringify([v.sid, v.mapId]))).size,
+        wins: rate(g.map((v) => v.won)),
         example: link(r),
         other: valid
           .filter(

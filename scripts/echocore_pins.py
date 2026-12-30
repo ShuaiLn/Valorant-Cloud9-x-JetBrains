@@ -113,15 +113,115 @@ def checked_predecessor():
     require(sha(latest_sp) == SP003_PIN, "SP-00 remediation record drift")
 
 
+    integrated_delivery = latest_sp.with_name("changes-sp14.json")
+    require(sha(integrated_delivery) == "3b81d8d0de878604cc34dedecfb6608546227d7168507968426018d5723ec64a", "SP-14 transition drift")
+    integrated_changes = json.loads(integrated_delivery.read_bytes())
+    for name, change in integrated_changes.items():
+        require(sha(name) == change["current"], "SP-14 input drift " + name)
+
+    def before_integrated(path):
+        name = Path(path).as_posix()
+        return integrated_changes[name]["prior"] if name in integrated_changes else sha(path)
+
+    interface_delivery = latest_sp.with_name("changes-sp13.json")
+    require(sha(interface_delivery) == "9abd9524f365a2beb0da08200a3e263a3a8e7c12c748eb292d36cbb6de4e96d4", "SP-13 transition drift")
+    interface_changes = json.loads(interface_delivery.read_bytes())
+    for name, change in interface_changes.items():
+        require(before_integrated(name) == change["current"], "SP-13 input drift " + name)
+
+    def before_interface(path):
+        name = Path(path).as_posix()
+        return interface_changes[name]["prior"] if name in interface_changes else before_integrated(path)
+
+    utility_delivery = latest_sp.with_name("changes-sp12.json")
+    require(sha(utility_delivery) == "9019be5fe07ae77f3299129d49930f094a1b951fc1de2ade9d17b662d32450c6", "SP-12 transition drift")
+    utility_changes = json.loads(utility_delivery.read_bytes())
+    for name, change in utility_changes.items():
+        require(before_interface(name) == change["current"], "SP-12 input drift " + name)
+
+    def before_utility(path):
+        name = Path(path).as_posix()
+        return utility_changes[name]["prior"] if name in utility_changes else before_interface(path)
+
+    tend_delivery = latest_sp.with_name("changes-sp11-tend.json")
+    require(sha(tend_delivery) == "db12924af92cc28aefa5dc645e87aca65b75b8d31d62818e5cccade7a800dccc", "SP-11 AT-TEND transition drift")
+    tend_changes = json.loads(tend_delivery.read_bytes())
+    for name, change in tend_changes.items():
+        require(before_utility(name) == change["current"], "SP-11 AT-TEND input drift " + name)
+
+    def before_tend(path):
+        name = Path(path).as_posix()
+        return tend_changes[name]["prior"] if name in tend_changes else before_utility(path)
+
+    advanced_delivery = latest_sp.with_name("changes-sp11.json")
+    require(sha(advanced_delivery) == "e9688f31d75d130bbcb915b795238b15d075909ac29da1154da8a5c7afe477c5", "SP-11 transition drift")
+    advanced_changes = json.loads(advanced_delivery.read_bytes())
+    for name, change in advanced_changes.items():
+        require(before_tend(name) == change["current"], "SP-11 input drift " + name)
+
+    def before_advanced(path):
+        name = Path(path).as_posix()
+        return advanced_changes[name]["prior"] if name in advanced_changes else before_tend(path)
+
+    operator_delivery = latest_sp.with_name("changes-sp10.json")
+    require(sha(operator_delivery) == "7d8d8ea3ae3d5950c33b77de34b38d64131679812e35e19d57499ba6552c3e47", "SP-10 transition drift")
+    operator_changes = json.loads(operator_delivery.read_bytes())
+    for name, change in operator_changes.items():
+        require(before_advanced(name) == change["current"], "SP-10 input drift " + name)
+
+    def before_operator(path):
+        name = Path(path).as_posix()
+        return operator_changes[name]["prior"] if name in operator_changes else before_advanced(path)
+
+    match_delivery = latest_sp.with_name("changes-sp09.json")
+    require(sha(match_delivery) == "b75cae5cc94dfee4736de303baa3a41e78d8c6a522b07b7083bbbe59170a68e4", "SP-09 transition drift")
+    match_changes = json.loads(match_delivery.read_bytes())
+    for name, change in match_changes.items():
+        require(before_operator(name) == change["current"], "SP-09 input drift " + name)
+
+    def before_match(path):
+        name = Path(path).as_posix()
+        return match_changes[name]["prior"] if name in match_changes else before_operator(path)
+
+    strip_delivery = latest_sp.with_name("changes-sp08.json")
+    require(sha(strip_delivery) == "17a83b504aece627e902851861cf88104fceb0cb63932642df059d189625fc90", "SP-08 transition drift")
+    strip_changes = json.loads(strip_delivery.read_bytes())
+    for name, change in strip_changes.items():
+        require(before_match(name) == change["current"], "SP-08 input drift " + name)
+
+    def before_strip(path):
+        name = Path(path).as_posix()
+        return strip_changes[name]["prior"] if name in strip_changes else before_match(path)
+
+    radar_delivery = latest_sp.with_name("changes-sp07.json")
+    require(sha(radar_delivery) == "13107da8fa8006d939243b08e9575c2ef3b3f2d2d02bdebb8861c122e699fcf3", "SP-07 transition drift")
+    radar_changes = json.loads(radar_delivery.read_bytes())
+    for name, change in radar_changes.items():
+        require(before_strip(name) == change["current"], "SP-07 input drift " + name)
+
+    def before_radar(path):
+        name = Path(path).as_posix()
+        return radar_changes[name]["prior"] if name in radar_changes else before_strip(path)
+
+    ui_delivery = latest_sp.with_name("changes-ui-001.json")
+    require(sha(ui_delivery) == "6e0148bf0149f3f2fd0ba80533ee0417de517d14c1d76ebc0a77b18f785b0887", "Corrective UI transition drift")
+    ui_changes = json.loads(ui_delivery.read_bytes())
+    for name, change in ui_changes.items():
+        require(before_radar(name) == change["current"], "Corrective UI input drift " + name)
+
+    def before_ui(path):
+        name = Path(path).as_posix()
+        return ui_changes[name]["prior"] if name in ui_changes else before_radar(path)
+
     tactical_delivery = latest_sp.with_name("changes-sp06.json")
     require(sha(tactical_delivery) == "5d403d8aa1eb528cd833d06d8fa1528367ddddcd408b3f2d5e0d93ab047f8e8c", "SP-06 transition drift")
     tactical_changes = json.loads(tactical_delivery.read_bytes())
     for name, change in tactical_changes.items():
-        require(sha(name) == change["current"], "SP-06 input drift " + name)
+        require(before_ui(name) == change["current"], "SP-06 input drift " + name)
 
     def before_sp06(path):
         name = Path(path).as_posix()
-        return tactical_changes[name]["prior"] if name in tactical_changes else sha(path)
+        return tactical_changes[name]["prior"] if name in tactical_changes else before_ui(path)
 
     spatial_delivery = latest_sp.with_name("changes-sp05.json")
     require(sha(spatial_delivery) == "2c51a1e3493e5e08c3a8c6c79098a0285b11262d2b049e92aa1cdaeaf6ce55b8", "SP-05 transition drift")

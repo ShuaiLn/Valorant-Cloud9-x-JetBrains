@@ -1,4 +1,6 @@
 // Project-only worker. Receives existing, reauthorized local replay pages.
+import { anchorCasts } from "../intelligence/followup";
+import { weaponRecord } from "../intelligence/weapons";
 import { observe } from "../../observed";
 import { pack, unpack, cost } from "./capacity";
 import { boundedReply, boundedRequest } from "../services/envelope";
@@ -70,8 +72,10 @@ self.onmessage = async ({ data }) => {
         complete = false;
       for (const r of observed) {
         if (!Object.hasOwn(game.members, r.team)) continue;
+        anchorCasts(r, events, game.participants);
         const row = {
           ...r,
+          weapon: weaponRecord(r, events, game.participants),
           contribution: annotate(r, events, deaths, tracks, game.participants),
         };
         if (!row.contribution) complete = false;
@@ -106,7 +110,7 @@ self.onmessage = async ({ data }) => {
         bindOutcomes(inputs.filter((r) => full.has(r.sid)));
         bound = true;
       }
-      const result = await engine.read(
+      const result = await engine.dispatch(
         data.request,
         data.binding,
         data.final && complete,

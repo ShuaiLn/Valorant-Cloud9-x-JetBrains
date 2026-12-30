@@ -212,7 +212,11 @@ export function Choice<T extends string>({
         aria-label={label + " · " + options[value]}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => {
+        onClick={(event) => {
+          // WebKit can leave focus on the previous field after a tap.
+          // Give the dialog its actual invoker for Escape and selection.
+          event.currentTarget.focus({ preventScroll: true });
+          search.current = { at: 0, text: "" };
           move(value);
           show(true);
         }}

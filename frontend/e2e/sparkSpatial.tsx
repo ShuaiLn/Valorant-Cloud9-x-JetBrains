@@ -4,6 +4,9 @@ import { useState } from "react";
 import { game, info } from "./sparkProjection";
 import { reviewMask } from "../src/echocore/spatial/containment";
 import { spatialState, type State } from "../src/echocore/spatial/analysis";
+import { DensityLayer } from "../src/echocore/intelligence/CastDensity";
+import { projected } from "./utilityGraph";
+import "../src/echocore/intelligence/utility.css";
 import { Field } from "../src/echocore/spatial/Field";
 import { Movement } from "../src/echocore/spatial/Movement";
 import { surface } from "../src/echocore/spatial/plane";
@@ -152,6 +155,11 @@ function show(
       error: status === "failed" ? "Artwork failed" : undefined,
     },
   };
+  const utility = mode === "Utility" ? projected(1) : undefined;
+  if (utility)
+    utility.rounds[0].casts.forEach(
+      (c, i) => (c.event!.xy = status === "empty" ? undefined : coords[i]),
+    );
   function Entry() {
     const [state, save] = useState<State>({
       ...spatialState,
@@ -177,7 +185,18 @@ function show(
     return (
       <div className="ec">
         <div className="ec-replay">
-          {movement ? (
+          {utility ? (
+            <DensityLayer
+              a={utility}
+              map={map}
+              mask={mask as Parameters<typeof DensityLayer>[0]["mask"]}
+              reference={
+                reference as unknown as Parameters<
+                  typeof DensityLayer
+                >[0]["reference"]
+              }
+            />
+          ) : movement ? (
             <Movement
               {...(props as unknown as Parameters<typeof Movement>[0])}
             />
@@ -226,7 +245,7 @@ Object.assign(window, {
     );
     return audit();
   },
-  inventory: (catalog: Catalog, keys: string[][]) => {
+  inventory: (catalog: Catalog, keys: string[][], utility = false) => {
     const counts = [];
     for (const [name, patch, level] of keys) {
       const map = deviceMap({ name, patch, quality: { patchVerified: true } });
@@ -240,7 +259,9 @@ Object.assign(window, {
           [0.48, 0.57],
         ] as Point[]
       ).map((p) => plane.source(p));
-      for (const mode of ["Routes", "Formation", "Standard", "Death"]) {
+      for (const mode of utility
+        ? ["Utility"]
+        : ["Routes", "Formation", "Standard", "Death"]) {
         show(
           mode,
           coords,

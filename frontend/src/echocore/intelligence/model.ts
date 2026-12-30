@@ -1,12 +1,24 @@
+import { baseline } from "./followup";
 import { retrieval } from "../simulation/history";
+import { norm } from "../../device-scope";
 import { unionRounds, type Input, type rank } from "../findings/merge";
 import type { Mark } from "../findings/observations";
 import type { Link } from "../replay/identity";
-import { player, style, rate, composition, finding } from "../../scouting";
+import {
+  player,
+  style,
+  rate,
+  composition,
+  finding,
+  completePair,
+} from "../../scouting";
 
 type Ranked = ReturnType<typeof rank>;
 type Item = Ranked[number];
 export type Query = {
+  operator?: boolean;
+  utility?: boolean;
+  ability?: string;
   team?: string;
   sid?: string;
   mapId?: string;
@@ -335,11 +347,42 @@ function reviewObservation(x: Item, lookup: Map<string, Input>) {
     );
   return null;
 }
-export function factors(rows: Input[], id?: string) {
+// Keep the existing scouting denominators. Event totals describe those same opportunities.
+export type Factor = ReturnType<typeof rate> & {
+  label: string;
+  events?: number;
+  firstKills?: number;
+  firstDeaths?: number;
+};
+export function factors(rows: Input[], id?: string): Factor[] {
   if (id) {
     const lives = rows.filter((r) => r.people.some((p) => p.id === id));
     if (!lives.length) return [];
+    let kills = 0,
+      assists = 0,
+      casts = 0,
+      firstKills = 0,
+      firstDeaths = 0;
+    for (const r of lives) {
+      const p = r.people.find((p) => p.id === id)!;
+      if (r.clean) {
+        kills += p.kills;
+        assists += p.assists;
+        casts += r.casts.filter((c) => c.player === id).length;
+      }
+      if (p.opening && p.openingWon === true) firstKills++;
+      if (p.opening && p.openingWon === false) firstDeaths++;
+    }
+    const extra = [
+      { events: kills },
+      { firstKills, firstDeaths },
+      {},
+      { events: assists },
+      { events: casts },
+      {},
+    ];
     return player(lives, id).axes.map((v, i) => ({
+      ...extra[i],
       label: ["Kill", "Opening", "Survival", "Assist", "Cast", "Clutch"][i],
       ...v,
     }));
@@ -357,6 +400,130 @@ function total(a: (number | null)[]) {
     ? a.reduce<number>((n, x) => n + x!, 0)
     : null;
 }
+// Filtering a ranked union to any set of rounds needs at most the first
+// five distinct candidates per round. Store each summary once, in rank order.
+function linkIndex(
+  match: Input[],
+  id: string | undefined,
+  items: Ranked,
+  final: boolean,
+) {
+  const byRound = new Map(match.map((r) => [r.round, [] as number[]]));
+  const links: { id: string; sentence: string; score: number }[] = [];
+  const seen = new Set<string>();
+  const first = match[0];
+  if (final)
+    for (const x of items) {
+      if (
+        x.team !== first.team ||
+        (id !== undefined && x.subject !== id) ||
+        x.result.display == null ||
+        seen.has(x.id)
+      )
+        continue;
+      const supported = new Set<number>();
+      for (const e of x.examples)
+        if (game(e) === game(first) && (byRound.get(e.round)?.length ?? 5) < 5)
+          supported.add(e.round);
+      if (!supported.size) continue;
+      seen.add(x.id);
+      const index =
+        links.push({
+          id: x.id,
+          sentence: x.sentence,
+          score: x.result.display,
+        }) - 1;
+      for (const round of supported) byRound.get(round)!.push(index);
+    }
+  return { links, byRound };
+}
+
+export function playerProfile(
+  match: Input[],
+  id: string,
+  items: Ranked,
+  final: boolean,
+) {
+  const { links, byRound } = linkIndex(match, id, items, final);
+  const rounds = match.map((r) => {
+    const life = r.people.find((p) => p.id === id);
+    const counts = life?.performance?.map((indices) => indices.length) ?? [
+      life?.kills,
+      life?.deaths,
+      life?.assists,
+    ];
+    const known = r.clean && !life?.incompleteKda;
+    return {
+      round: r.round,
+      participating: !!life,
+      links: life ? byRound.get(r.round)! : [],
+      complete:
+        known && counts.every((n) => Number.isSafeInteger(n) && n! >= 0),
+      counts: counts.map((n) =>
+        Number.isSafeInteger(n) && n! >= 0 && (known || n) ? n! : null,
+      ),
+    };
+  });
+  return { rounds, links };
+}
+
+// Filter the entire pre-ranked reference-v2 population. Require an actual
+// selected cast in the example, not just a shared round or team name.
+export function utilityLinks(
+  items: Ranked,
+  rows: Input[],
+  accepts: (c: Input["casts"][number]) => boolean,
+  final: boolean,
+) {
+  if (!final || !rows.length) return [];
+  const support = new Map(
+    rows.map((r) => {
+      const indices = new Set(r.casts.filter(accepts).map((c) => c.index));
+      return [
+        r.round,
+        new Set(
+          marks(r)
+            .filter((m) => indices.has(m.index))
+            .map((m) => m.eventId),
+        ),
+      ];
+    }),
+  );
+  const seen = new Set<string>(),
+    found: Ranked = [];
+  for (const x of items) {
+    if (
+      x.team !== rows[0].team ||
+      x.result.display == null ||
+      seen.has(x.id) ||
+      !(
+        x.relation.direct.includes("utility") ||
+        x.relation.contextual.includes("utility")
+      )
+    )
+      continue;
+    if (
+      !x.examples.some(
+        (e) =>
+          sameGame(e) &&
+          [e.eventId, ...e.related, ...(e.aliases ?? [])].some((id) =>
+            support.get(e.round)?.has(id),
+          ),
+      )
+    )
+      continue;
+    const pattern = key([x.family, x.subject, x.predicate, x.phase]);
+    if (seen.has(pattern)) continue;
+    seen.add(pattern);
+    seen.add(x.id);
+    found.push(x);
+    if (found.length === 5) break;
+  }
+  return found;
+  function sameGame(e: Link) {
+    return e.sid === rows[0].sid && e.mapId === rows[0].mapId;
+  }
+}
 export function analyze(
   rows: Input[],
   items: Ranked,
@@ -364,6 +531,24 @@ export function analyze(
   final: boolean,
 ) {
   if (!rows.length) throw Error("expired");
+  if (q.operator) {
+    const seen = new Map<string, Input>();
+    for (const row of rows) {
+      const k = unit(row, false),
+        old = seen.get(k);
+      if (
+        old &&
+        (key(old.weapon) !== key(row.weapon) ||
+          old.patch !== row.patch ||
+          old.side !== row.side ||
+          old.lineup !== row.lineup ||
+          old.won !== row.won)
+      )
+        throw Error("stale");
+      seen.set(k, row);
+    }
+  }
+  rows = unionRounds(rows);
   const teams = [...new Map(rows.map((r) => [r.team, r.name]))];
   const pool = rows.filter(
     (r) =>
@@ -394,7 +579,11 @@ export function analyze(
   const match = pool
     .filter((r) => game(r) === game(current))
     .sort((a, b) => a.round - b.round);
-  const roster = current.people.map(({ name, id, agent }) => ({
+  const roster = [
+    ...new Map(
+      match.flatMap((r) => r.people.map((p) => [p.id, p] as const)),
+    ).values(),
+  ].map(({ name, id, agent }) => ({
     name,
     id,
     agent,
@@ -409,13 +598,18 @@ export function analyze(
   const prior = comparable.filter(
     (r) =>
       r.sid !== current.sid &&
+      !!r.date &&
       r.date < current.date &&
+      !!current.map &&
+      !!current.lineup &&
       r.lineup === current.lineup &&
       (!q.side || q.side === r.side) &&
       (!id ||
         r.people.some(
           (p) =>
-            p.id === id && p.agent === roster.find((v) => v.id === id)?.agent,
+            p.id === id &&
+            !!p.agent &&
+            p.agent === roster.find((v) => v.id === id)?.agent,
         )),
   );
   const trend = [
@@ -436,15 +630,28 @@ export function analyze(
       };
     });
   const overview = style(selected);
-  const casts = selected.flatMap((r) =>
+  const available = selected.flatMap((r) =>
     r.casts.filter((c) => !id || c.player === id),
   );
+  const abilities = [
+    ...new Set(
+      available
+        .map((c) => c.ability)
+        .filter((a) => a && !/^(unknown|unverified)$/i.test(a)),
+    ),
+  ].sort();
+  const accepts = (c: Input["casts"][number]) =>
+    (!id || id === c.player) &&
+    (!q.ability || (abilities.includes(q.ability) && q.ability === c.ability));
+  const casts = available.filter(accepts);
   const windows = [0, 1, 2].map((i) => rate(casts.map((c) => c.windows[i])));
-  const findSimilar = retrieval(rows);
+  const findSimilar = q.operator ? undefined : retrieval(rows);
   const rounds = selected.map((r) => {
-    const list = marks(r);
+    const book = q.operator ? r.weapon : undefined;
+    const compatibleWeapon = book?.patch === r.patch;
+    const list = q.operator ? [] : marks(r);
     const events = list.map((m) => moment(r, m));
-    const people = r.people.filter((p) => !id || p.id === id);
+    const people = q.operator ? [] : r.people.filter((p) => !id || p.id === id);
     const balances = r.contribution?.balances ?? [];
     const amount = (i: number) =>
       id
@@ -460,7 +667,7 @@ export function analyze(
         : null;
     const change =
       priorValue != null && amount(1) != null ? amount(1)! - priorValue : null;
-    const facts = r.contribution?.facts ?? [];
+    const facts = q.operator ? [] : (r.contribution?.facts ?? []);
     const life = id ? r.people.find((p) => p.id === id) : undefined;
     const signals = life
       ? [
@@ -481,37 +688,155 @@ export function analyze(
           r.clean ? r.casts.length > 0 : null,
           r.people.some((p) => p.held) ? r.won : null,
         ];
-    const event = (index: number) => events.find((m) => m.index === index);
+    const indexMap = new Map(events.map((e) => [e.index, e]));
+    const event = (index: number) => indexMap.get(index);
+    const graphEvents = new Map<number, import("./sequences").EventNode>();
+    const relations: {
+      indices: number[];
+      ordinal: number;
+      segment?: number;
+      phase: string;
+      context: string;
+      rule: "motif" | "response";
+      anchor?: string;
+    }[] = [];
+    if (q.utility) {
+      const castMap = new Map(r.casts.map((c) => [c.index, c]));
+      const byId = new Map(events.map((e) => [e.eventId, e.index]));
+      const include = (
+        index: number,
+        role: import("./sequences").EventNode["role"],
+      ) => {
+        const m = event(index);
+        if (m)
+          graphEvents.set(index, {
+            ...m,
+            role,
+            agent: r.people.find((p) => p.id === m.player)?.agent,
+          });
+      };
+      for (const c of r.casts)
+        if (accepts(c))
+          for (const [index] of c.proof?.[3] ?? []) include(index, "Kill");
+      for (const [ordinal, f] of facts.entries()) {
+        const motif = f.family === "sequence";
+        if (
+          !motif &&
+          !(f.family === "response" && f.contextual.includes("utility"))
+        )
+          continue;
+        const indices = [f.index, ...f.related.map((k) => byId.get(k) ?? -1)];
+        const response = motif
+          ? undefined
+          : r.responses.find(
+              (x) => x.index === f.index && x.next === indices[1],
+            );
+        indices.forEach((j, k) =>
+          include(
+            j,
+            motif ||
+              castMap.has(j) ||
+              (!k && response?.trigger === "Opposing cast")
+              ? "Cast"
+              : k && response?.label === "Spike"
+                ? "Objective"
+                : "Kill",
+          ),
+        );
+        const root = castMap.get(indices[0]) ?? castMap.get(indices[1]);
+        relations.push({
+          indices,
+          ordinal,
+          rule: motif ? "motif" : "response",
+          phase: root?.phase ?? f.phase,
+          segment: root?.segment,
+          context: motif ? "coordinated" : f.predicate,
+        });
+      }
+      // A producer-emitted longer motif proves only the exact contiguous subruns
+      // it contains. Never extend a motif merely because two endpoints coincide.
+      const containers = new Map<string, string>();
+      for (const v of [...relations]
+        .filter((v) => v.rule === "motif")
+        .sort(
+          (a, b) =>
+            b.indices.length - a.indices.length || a.indices[0] - b.indices[0],
+        )) {
+        for (let j = 0; j < v.indices.length; j++)
+          for (let k = j + 2; k <= v.indices.length; k++) {
+            const sub = key(v.indices.slice(j, k));
+            if (!containers.has(sub)) containers.set(sub, key(v.indices));
+          }
+      }
+      for (const v of relations)
+        if (v.rule === "motif") v.anchor = containers.get(key(v.indices));
+    }
     return {
       round: r.round,
       side: r.side,
       won: r.won,
       clean: r.clean,
       signals,
+      events: [...graphEvents.values()],
+      relations,
+      records: book?.records.map((v, i) => ({
+        ...v,
+        id: r.people[i].id,
+        ...(!compatibleWeapon && {
+          held: null,
+          op: null,
+          other: null,
+          damage: null,
+          first: null,
+          retained: undefined,
+        }),
+      })),
+      weaponEvents: !book
+        ? []
+        : compatibleWeapon
+          ? book.events
+          : book.events
+              .filter((e) => ["Kill", "Death", "Assist"].includes(e.kind))
+              .map((e) => ({ ...e, weapon: undefined })),
+      earliest: book?.anchor,
       teamKills: r.clean ? r.people.reduce((n, p) => n + p.kills, 0) : null,
       members: r.people.map((p) => ({ id: p.id, name: p.name })),
       history: r.contribution?.history,
       balances,
-      similar: findSimilar(r),
+      similar: findSimilar?.(r) ?? [],
       anchor: events[0] as Moment | undefined,
       money: amount(0),
       value: amount(1),
       change,
-      casts: r.casts
-        .filter((c) => !id || c.player === id)
-        .map((c) => ({
-          phase: c.phase,
-          ability: c.ability,
-          ms: c.ms,
-          windows: c.windows,
-          event: event(c.index),
-          name: r.people.find((p) => p.id === c.player)?.name,
-        })),
-      actions: r.actions.map((a) => ({ ...a, event: event(a.index) })),
-      facts: facts
+      casts: (q.operator ? [] : r.casts).filter(accepts).map((c) => ({
+        phase: c.phase,
+        ability: c.ability,
+        ms: c.ms,
+        windows: c.windows,
+        segment: q.utility ? c.segment : undefined,
+        links: q.utility ? c.proof?.[3] : undefined,
+        continuation: undefined as number | undefined,
+        event: event(c.index),
+        name: r.people.find((p) => p.id === c.player)?.name,
+      })),
+      actions: (q.operator ? [] : r.actions).map((a) => ({
+        ...a,
+        event: event(a.index),
+      })),
+      facts: (q.utility ? [] : facts)
         .filter((f) => !id || f.subject === id || f.subject === r.team)
         .map((f) => ({
           family: f.family,
+          keyEvent:
+            f.family === "opening"
+              ? f.predicate === "false"
+                ? "death"
+                : "kill"
+              : f.family === "retake" || f.family === "spike"
+                ? f.predicate === "Defused" || f.family === "retake"
+                  ? "defuse"
+                  : "plant"
+                : undefined,
           subject: f.subject,
           phrase: f.phrase,
           phase: f.phase,
@@ -532,24 +857,34 @@ export function analyze(
       })),
     };
   });
+  const compatible = (r: Input) =>
+    key(r.people.map((p) => p.id).sort()) ===
+    key(roster.map((p) => p.id).sort());
   const groups = composition(
-    comparable
-      .filter((r) => game(r) === game(current) || r.date < current.date)
-      .filter(
-        (r) =>
-          key(r.people.map((p) => p.id).sort()) ===
-          key(roster.map((p) => p.id).sort()),
-      ),
+    pool.filter(
+      (r) =>
+        game(r) === game(current) ||
+        (!!current.map &&
+          !!current.patch &&
+          norm(r.map) === norm(current.map) &&
+          r.patch === current.patch &&
+          !!r.date &&
+          r.date < current.date &&
+          compatible(r)),
+    ),
+    q.side,
   );
   const page = q.page ?? 0;
   if (!Number.isSafeInteger(page) || page < 0) throw Error("invalid");
-  const patterns = items.filter(
-    (x) =>
-      x.team === current.team &&
-      (!q.family || q.family === x.family) &&
-      (!id || x.subject === id || x.subject === current.team) &&
-      x.examples.some((e) => selected.some((r) => same(e, r))),
-  );
+  const patterns = q.utility
+    ? utilityLinks(items, selected, accepts, final)
+    : items.filter(
+        (x) =>
+          x.team === current.team &&
+          (!q.family || q.family === x.family) &&
+          (!id || x.subject === id || x.subject === current.team) &&
+          x.examples.some((e) => selected.some((r) => same(e, r))),
+      );
   const lineups = comparable.filter(
     (r) =>
       r.people.length === 5 &&
@@ -568,11 +903,33 @@ export function analyze(
       sid: r.sid,
       mapId: r.mapId,
     }));
+  // References index the existing global ranking. No additional candidate cache.
+  const scoped =
+    !id && !q.utility
+      ? linkIndex(selected, undefined, items, final)
+      : undefined;
   const result = {
+    scoped: scoped && {
+      links: scoped.links,
+      rounds: selected.map((r) => ({
+        round: r.round,
+        links: scoped.byRound.get(r.round)!,
+        paired: completePair(r),
+      })),
+    },
+    outcomes: match.map(({ round, side, won }) => ({ round, side, won })),
+    profile:
+      id && !q.utility ? playerProfile(match, id, items, final) : undefined,
     alternatives,
     maps,
     teams,
     roster,
+    opponent: q.operator
+      ? current.weapon?.opponent ||
+        rows.find(
+          (r) => game(r) === game(current) && r.team === current.opponent,
+        )?.name
+      : undefined,
     context: context(current),
     sid: current.sid,
     mapId: current.mapId,
@@ -583,12 +940,32 @@ export function analyze(
     priorSeries: new Set(prior.map((r) => r.sid)).size,
     overview,
     windows,
+    followup: {
+      method: baseline,
+      total: casts.length,
+      pre: casts.filter((c) => c.phase === "Pre-plant").length,
+      post: casts.filter((c) => c.phase === "Post-plant").length,
+      partial:
+        !final ||
+        selected.some((r) =>
+          r.casts.some(
+            (c) => accepts(c) && !marks(r).some((m) => m.index === c.index),
+          ),
+        ),
+    },
+    abilities,
     groups,
     comparison: finding(selected, prior, (r) => r.won),
     sides: [...new Set(match.map((r) => r.side))],
-    patterns: patterns
-      .slice(page * 8, page * 8 + 8)
-      .map((x) => summary(x, final)),
+    patterns: patterns.slice(page * 8, page * 8 + 8).map((x) => {
+      const row = summary(x, final);
+      if (q.utility)
+        row.sentence = row.sentence.replace(
+          / (?:across \d+ series|in multiple rounds of one series|in round \d+)\.$/,
+          ".",
+        );
+      return row;
+    }),
     total: patterns.length,
   };
 
@@ -612,6 +989,11 @@ export function pages({ rounds, ...head }: Analysis) {
   if (size > 500000) throw Error("storage");
   function append(row: Round) {
     const n =
+      Number(!!row.earliest) +
+      row.events.length +
+      row.relations.reduce((n, v) => n + v.indices.length, 0) +
+      row.casts.reduce((n, c) => n + (c.links?.length ?? 0), 0) +
+      row.weaponEvents.length +
       Number(!!row.anchor) +
       row.similar.length +
       row.lives.length +
@@ -620,8 +1002,39 @@ export function pages({ rounds, ...head }: Analysis) {
       row.facts.reduce((v, f) => v + 1 + f.related.length, 0);
     const used = bytes(row) + 1;
     if (n > 100 || used > 500000) {
+      // A synthetic dense fan-out may itself cross the event limit. Keep
+      // each continuation fenced by the original cast and exact offset.
+      if (row.casts.length === 1 && (row.casts[0].links?.length ?? 0) > 80) {
+        const cast = row.casts[0],
+          links = cast.links!;
+        append({ ...row, casts: [{ ...cast, links: links.slice(0, 80) }] });
+        for (let offset = 80; offset < links.length; offset += 80) {
+          append({
+            ...row,
+            anchor: undefined,
+            earliest: undefined,
+            events: [],
+            facts: [],
+            actions: [],
+            relations: [],
+            weaponEvents: [],
+            lives: [],
+            casts: [
+              {
+                ...cast,
+                links: links.slice(offset, offset + 80),
+                continuation: offset,
+              },
+            ],
+          });
+        }
+        return;
+      }
       if (
-        row.facts.length +
+        row.events.length +
+          row.relations.length +
+          row.weaponEvents.length +
+          row.facts.length +
           row.lives.length +
           row.casts.length +
           row.actions.length <=
@@ -630,14 +1043,27 @@ export function pages({ rounds, ...head }: Analysis) {
         throw Error("storage");
       const parts = {
         ...row,
+        events: [],
+        relations: [],
         facts: [],
+        weaponEvents: [],
+        earliest: undefined,
         lives: [],
         casts: [],
         actions: [],
         anchor: undefined,
       };
+      if (row.earliest) append({ ...parts, earliest: row.earliest });
       if (row.anchor) append({ ...parts, anchor: row.anchor });
-      for (const k of ["facts", "lives", "casts", "actions"] as const) {
+      for (const k of [
+        "events",
+        "relations",
+        "facts",
+        "lives",
+        "casts",
+        "actions",
+        "weaponEvents",
+      ] as const) {
         const step = Math.max(1, Math.min(12, Math.ceil(row[k].length / 2)));
         for (let i = 0; i < row[k].length; i += step)
           append({ ...parts, [k]: row[k].slice(i, i + step) });
@@ -672,13 +1098,39 @@ export function unpack(parts: Batch[]): Analysis {
   for (const part of parts)
     for (const r of part.rounds) {
       const last = rounds.at(-1);
-      if (last?.round !== r.round) rounds.push({ ...r });
-      else {
+      if (last?.round !== r.round) {
+        if (r.casts.some((c) => c.continuation !== undefined))
+          throw Error("invalid");
+        rounds.push({ ...r, casts: r.casts.slice() });
+      } else {
+        last.earliest ??= r.earliest;
+        last.weaponEvents = last.weaponEvents.concat(r.weaponEvents);
         last.anchor ??= r.anchor;
         last.actions = last.actions.concat(r.actions);
         last.lives = last.lives.concat(r.lives);
+        last.events = last.events.concat(r.events);
+        last.relations = last.relations.concat(r.relations);
         last.facts = last.facts.concat(r.facts);
-        last.casts = last.casts.concat(r.casts);
+        for (const c of r.casts) {
+          if (c.continuation === undefined) {
+            last.casts.push(c);
+            continue;
+          }
+          const prior = last.casts.at(-1);
+          if (
+            !prior?.links ||
+            !c.links?.length ||
+            prior.links.length !== c.continuation ||
+            !prior.event?.eventId ||
+            prior.event.eventId !== c.event?.eventId ||
+            prior.event.index !== c.event.index
+          )
+            throw Error("invalid");
+          last.casts[last.casts.length - 1] = {
+            ...prior,
+            links: prior.links.concat(c.links),
+          };
+        }
       }
     }
   return { ...head, rounds };

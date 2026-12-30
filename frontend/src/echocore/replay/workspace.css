@@ -57,6 +57,7 @@
 .ec-line,
 .ec-round,
 .ec-map-tools,
+.ec-controls,
 .ec-kills,
 .ec-list,
 .ec-person,
@@ -70,10 +71,19 @@
 .ec-map-tools {
   justify-content: space-between;
 }
-.ec-round {
+.ec-round,
+.ec-controls {
   gap: 0;
 }
-.ec .ec-replay .ec-round select {
+.ec .ec-replay .ec-controls .ec-play {
+  background: var(--ec-red);
+  color: var(--ec-on-red);
+  border-radius: 50%;
+  margin-right: 8px;
+  width: 42px;
+  height: 42px;
+}
+.ec .ec-replay :is(.ec-round, .ec-controls) select {
   width: auto;
 }
 .ec-pin {
@@ -268,15 +278,56 @@
   margin: 0 24px;
   position: relative;
 }
+.ec-axis {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.ec-segment {
+  position: absolute;
+  height: 4px;
+  transition: height var(--ec-press);
+  border-right: 1px solid var(--ec-page);
+}
+.ec-segment.active {
+  height: 9px;
+}
+.ec-phase {
+  position: absolute;
+  bottom: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+  background: var(--ec-page);
+}
+.ec-axis i {
+  position: absolute;
+  background: var(--ec-red);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.ec .ec-axis input[type="range"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.ec-axis:has(:focus-visible) {
+  outline: 2px solid var(--ec-focus);
+}
 .ec-marks {
-  margin-top: 18px;
-  border-top: 1px solid var(--ec-rule);
-  height: 72px;
+  height: 66px;
   position: relative;
 }
 .ec .ec-marks button {
   position: absolute;
-  top: 9px;
+  top: 0;
   width: 44px;
   min-height: 44px;
   transform: translateX(-50%);
@@ -287,7 +338,7 @@
   content: "";
   bottom: 100%;
   left: 50%;
-  height: 9px;
+  height: 28px;
   width: 1px;
   background: var(--ec-secondary);
   pointer-events: none;
@@ -424,6 +475,13 @@
   border: 0;
   padding: 0;
 }
+.ec .ec-replay .ec-controls .ec-play svg {
+  color: var(--ec-on-red);
+  fill: currentColor;
+}
+.ec .ec-replay .ec-controls .ec-play:hover svg {
+  color: var(--ec-ink);
+}
 .ec .ec-replay .ec-timeline {
   border-block: 1px solid var(--ec-rule);
 }
@@ -444,6 +502,13 @@
 }
 .ec .ec-replay .ec-plane svg[viewBox="0 0 600 600"] {
   color: var(--ec-secondary);
+}
+.ec .ec-replay .ec-phase {
+  max-width: 160px;
+}
+.ec .ec-replay .ec-axis {
+  isolation: isolate;
+  z-index: 2;
 }
 @media (max-height: 800px) and (min-width: 1000px) {
   .ec-replay {
@@ -530,6 +595,9 @@
 .ec .ec-replay .ec-rail button:hover {
   outline: 2px solid var(--ec-selected);
 }
+.ec .ec-replay .ec-axis:has(input:focus-visible) {
+  outline-offset: -5px;
+}
 .ec .ec-replay .ec-lanes .ec-line {
   margin-block: 6px;
 }
@@ -573,6 +641,7 @@
   line-height: 1.25;
   min-height: 40px;
 }
+.ec .ec-replay .ec-controls,
 .ec .ec-replay .ec-kills,
 .ec .ec-replay .ec-list {
   display: flex;
@@ -613,6 +682,9 @@
     border: 1px solid var(--ec-rule);
     padding: 12px;
     border-radius: var(--ec-radius);
+  }
+  .ec .ec-replay .ec-controls {
+    justify-content: center;
   }
   .ec .ec-replay .ec-line {
     flex-wrap: wrap;
@@ -674,11 +746,12 @@
 .ec .ec-replay .ec-map-tools button {
   min-width: 40px;
 }
+.ec .ec-replay .ec-controls,
 .ec .ec-replay .ec-round {
   padding: 3px;
   align-items: center;
 }
-.ec .ec-replay .ec-round .ec-choice {
+.ec .ec-replay :is(.ec-round, .ec-controls) .ec-choice {
   box-shadow: none;
   border: 0;
   background: transparent;
@@ -730,14 +803,21 @@
   max-width: 100%;
 }
 
-.ec .ec-replay .ec-timeline header.ec-line {
-  justify-content: flex-start;
-  gap: 12px;
+.ec .ec-replay .ec-round .ec-choice > span[aria-hidden] {
+  display: none;
 }
-.ec .ec-replay .ec-timeline output {
-  margin-inline-start: auto;
-  font-size: var(--ec-label);
-  white-space: nowrap;
+.ec .ec-replay .ec-round .ec-choice {
+  justify-content: center;
+}
+.ec .ec-recorded {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ec .ec-replay .ec-timeline header.ec-line {
+  flex-wrap: wrap;
 }
 .ec .ec-replay .ec-timeline button.ec-youtube {
   color: var(--ec-selected);

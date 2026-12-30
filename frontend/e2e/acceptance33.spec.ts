@@ -104,8 +104,8 @@ test("five-series evidence, repeated inspection and coherent map return", async 
     async () => (await navigator.storage.estimate()).usage,
   );
   await expect(
-    replay.getByRole("button", { name: /^(Play|Pause|Playback speed)$/ }),
-  ).toHaveCount(0);
+    replay.getByRole("button", { name: /^(Play|Pause|Playback speed.*)$/ }),
+  ).toHaveCount(2);
   const timing = await replay.evaluate(async (el) => {
     const gaps: number[] = [];
     const ticks = new Set<string | null>();

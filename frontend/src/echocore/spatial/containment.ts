@@ -161,6 +161,12 @@ export async function reviewMask(
     return true;
   }
   const mask = Object.freeze({
+    region: (p: Point) => {
+      const [x, y] = grid(p);
+      return clear(p, p)
+        ? labels[index(Math.floor(x), Math.floor(y))]
+        : undefined;
+    },
     pin: locked,
     w,
     step,
@@ -180,11 +186,13 @@ function diffuse(
   camera: CameraPlane,
   sources: readonly Sample[],
   reach: number,
+  strength?: (s: Sample) => number,
 ) {
   const atlas = camera.plane.atlas!;
   const rx = side * atlas.xMultiplier * reach,
     ry = -side * atlas.yMultiplier * reach;
   const mass = new Float64Array(side * side);
+  const bands = strength ? new Float32Array(side * side) : undefined;
   let peak = 0;
   for (const sample of sources) {
     const [u, v] = camera.plane.normalized(sample.xy)!;
@@ -210,6 +218,8 @@ function diffuse(
     });
     if (sum)
       visit((i, w) => {
+        if (bands && strength)
+          bands[i] = Math.max(bands[i], w * strength(sample));
         mass[i] += (sample.weight * w) / sum;
         peak = Math.max(peak, mass[i]);
       });
@@ -222,11 +232,22 @@ function diffuse(
       if (!uv) return 0;
       const x = Math.floor(uv[0] * side),
         y = Math.floor(uv[1] * side);
-      return x < side && y < side ? mass[y * side + x] : 0;
+      return x < side && y < side ? (bands ?? mass)[y * side + x] : 0;
     },
   };
 }
 
+export const castPalette = [
+  [255, 165, 165, 0.22],
+  [255, 99, 99, 0.38],
+  [239, 34, 48, 0.54],
+  [182, 5, 35, 0.7],
+];
+export function castBand(v: number) {
+  return v <= 0
+    ? [0, 0, 0, 0]
+    : castPalette[v <= 0.25 ? 0 : v <= 0.5 ? 1 : v <= 0.75 ? 2 : 3];
+}
 export function density(
   kind: DensityKind,
   input: readonly Sample[],
@@ -321,9 +342,32 @@ export function density(
         cells.set(key, c);
       }
     }
+  // Native counts do not depend on the camera. Split support at a verified
+  // divider, while preserving the analytical cell maximum for the legend.
+  const regions = new Map<string, Sample[]>(),
+    totals = new Map<string, number>();
+  const region = (s: Sample) => s.cell + "/" + (field?.region(s.xy) ?? "");
+  let maximum = 0;
+  if (kind === "Utility")
+    for (const s of eligible) {
+      const count = (totals.get(s.cell) ?? 0) + 1;
+      totals.set(s.cell, count);
+      maximum = Math.max(maximum, count);
+      const key = region(s),
+        list = regions.get(key) ?? [];
+      list.push(s);
+      regions.set(key, list);
+    }
+  const strength = (s: Sample) =>
+    (regions.get(region(s))?.length ?? 0) / maximum;
   const unmasked =
     ordinary && eligible.length
-      ? diffuse(camera, eligible, radius * cellWidth)
+      ? diffuse(
+          camera,
+          eligible,
+          radius * cellWidth,
+          kind === "Utility" ? strength : undefined,
+        )
       : undefined;
   // Sample at final device pixel centers. Test each contributing segment
   // again after projection. No interpolation, shadow or post-mask blur.
@@ -377,10 +421,26 @@ export function density(
             const c = cells.get(j * field.w + i);
             if (!c || !c.sources.every((s) => field.clear(s.xy, xy))) continue;
             mass = c.mass;
+            if (kind === "Utility") {
+              mass = 0;
+              for (const s of c.sources) {
+                const [a, b] = field.grid(s.xy);
+                const d = (i + 0.5 - a) ** 2 + (j + 0.5 - b) ** 2;
+                mass = Math.max(
+                  mass,
+                  strength(s) * Math.exp((-4.5 * d) / radius ** 2),
+                );
+              }
+            }
           } else if (unmasked) mass = unmasked.at(xy);
           if (!mass) continue;
           const t = intensity(mass),
             k = (y * size + x) * 4;
+          if (kind === "Utility") {
+            const [r, g, b, alpha] = castBand(mass);
+            image.data.set([r, g, b, Math.round(alpha * 255)], k);
+            continue;
+          }
           image.data[k] = 255;
           image.data[k + 1] = Math.round(48 + 180 * t);
           image.data[k + 2] = 42;
@@ -393,6 +453,17 @@ export function density(
       const p = camera.at(s.xy)!;
       if (p[0] < 0 || p[1] < 0 || p[0] >= size || p[1] >= size) continue;
       ctx.globalAlpha = 0.45 + 0.55 * intensity(s.weight);
+      if (kind === "Utility") {
+        const [r, g, b, alpha] = castBand(strength(s));
+        ctx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
+        ctx.globalAlpha = alpha;
+        if (!field) {
+          ctx.beginPath();
+          ctx.arc(...p, 3, 0, Math.PI * 2);
+          ctx.fill();
+          continue;
+        }
+      }
       ctx.fillRect(Math.floor(p[0]), Math.floor(p[1]), 1, 1);
     }
     ctx.restore();
@@ -430,6 +501,9 @@ export function density(
     unmasked,
     paint,
     pick,
+    maximum,
+    support: (sample: Sample) =>
+      live() ? regions.get(region(sample)) : undefined,
     withheld: input.length - eligible.length,
     label: ordinary
       ? "Density · walls unverified"

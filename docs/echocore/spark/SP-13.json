@@ -1,0 +1,2046 @@
+{
+  "handoff": "HANDOFF-SP-13-G13-001",
+  "start": "2026-12-29T15:48:49-08:00",
+  "branch": "celeste-eureka",
+  "base": "d1eb8e8 plus verified G12 local work. HANDOFF-SP-12-G12-001. All 949 files and G12.zip matched before edits.",
+  "authority": "Owner local implementation and acceptance validation of SP-13 only. EchoCore 2.0 Spark Revision 3.5.1 including AM, wall-mask and UI-001 amendments. Inherit G8A/G8B, G9 and G12 without reopening earlier acceptances.",
+  "localProgression": {
+    "SP-00": "PASS — Owner Accepted with Exceptions",
+    "SP-11": "PASS — Owner Accepted with Exceptions",
+    "REQ-VISION-48-641": "Existing local development exception extended by owner through SP-13 only.",
+    "holds": "Preserve SP-00.md, SP-11.json and HANDOFF-SP-11-AT-TEND-002 including all prior technical findings, review obligations, unresolved historical registration, WebKit, similarity and independent access evidence. G1 and Production BLOCKED."
+  },
+  "inputs": {
+    "plan": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+    "docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "rollback": "93d204c5004c8835527eca845ae8624b63d4ad1c6d4da7a6791785dc17cb8f7b",
+    "build": {
+      "index.html": "b880981522a83fb8613b9561820a9660989b9313ad8924c2520182b65de34987",
+      "assets/Briefing-Dk4i4a8b.js": "7261e9cc0a96fd927d1b027160d85097cd9be0fa76b067adf48b3293ff6bf38e",
+      "assets/Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+      "assets/Chart-mkjlb3tT.js": "a0e5a572607608c8a4d4742599890570a5403546ba5af9165fbdd9e6bb227643",
+      "assets/Credits-jhPq35Q6.js": "e27a96f4f78a2564737b3ddf5f99e3433359f1f410bf6848f6e0c4eb314552e2",
+      "assets/device-worker-CDZDKJmP.js": "14bad2155ad0aae877f9b5c2c439f6ba6ce9467e996230ef1b2393423fc79c81",
+      "assets/Findings-BFAgbqRl.js": "c7eaf724f8bc60920671a33dad9187220702874407b29c667218d7b24c133374",
+      "assets/index-BvDnHrUV.css": "b8b39c969dced665dc4b2f3708c5ca4e86ac7dc97c972e0f4433469dc3d80777",
+      "assets/index-eNBedVTI.js": "4164f09c9b65d34a305be23cd05f79e8da9a8e9b6e6dcc7516bdaaa5920c9db4",
+      "assets/LocalHistory-w_sTltmi.js": "ca576fd62fd383bd14fbbd7d7c6e9d1650772968f65aa36091b8b3af14ff2a20",
+      "assets/Management-tm2uaTlo.js": "f8326112fdc18fec168a2d5ff8b52859abd534a563a422f4d9c4c181c95682c8",
+      "assets/Participant-BZx3bUum.js": "89f1fed7ee7f360116f88e884d17425af3487ed33b787d7134bec2ca8bbb947b",
+      "assets/Participant-D33vQj8j.css": "b0bc943c0135518dd3fc5207830cdc9918ad02b7cd8f0c3f1b74c380f414bce9",
+      "assets/project-worker-1D_F6Lfy.js": "02273b68a6ea244412675071ffe82afc17c5e9b8d2b15198b1937eeec53d68d2",
+      "assets/Rehearsal-DMzNBojt.js": "5f9929440f30133e7a40f147fbc8bd509a185f9e57e5d96e2522176aef2fdeed",
+      "assets/settings-BTNuZTtV.js": "08f40940790af9f4a58a3195231576ad99ae8e5cd7d3b955863074deef7613bd",
+      "assets/Storage-Cf2Z2iTD.js": "847c2af6cbface0cbc0c8b0b790ffc716b5d4797261f8c0a077af4fba341e0d0",
+      "assets/Telemetry-DOfqk6WI.js": "90d44627df3955a5c9973e1f81c01608b1e3ee3c91446732cabca21bd2791c08",
+      "assets/timing-worker-D7uSrn_S.js": "83b412e77a1cd65330edb0d1ac1c043dba0473d116cde207c3cbf9605c4c7adf",
+      "assets/Views-BnU7CP2o.css": "99fb4ca5e8b08dd184087b0553ea7d4a52cc7b598822475af130da63bf84052e",
+      "assets/Views-Cpn86tyw.js": "9b4b404facb13a31e03400e742064c38c79d5ee5bc5f16c409d8a36f9ae9c884",
+      "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+      "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+      "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+      "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+      "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+      "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+      "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+    },
+    "graph": {
+      "packages": 78,
+      "edges": 278,
+      "completed": 72,
+      "phases": [
+        5,
+        6,
+        6,
+        5,
+        12,
+        9,
+        6,
+        16,
+        7,
+        6
+      ]
+    },
+    "transition": "changes-sp13.json. The recovery manifest additionally covers the pin reader, transition itself and final ledger."
+  },
+  "environment": {
+    "os": "10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "backend": "Approved D-drive CPython 3.12.8, isolated loopback PostgreSQL schema 020 and offline HTTPS. API v1, rights, backend, configuration, grants, transfer policy and data readers unchanged.",
+    "surface": "React, both existing Workers, Chrome-family, Firefox and WebKit on Windows. Edge for frozen data capacity. Synthetic scope controls and real rendering on local contract host. No native phone, power mode, separate GPU, native geometry or total allocator telemetry.",
+    "node": "22.12.0",
+    "build": "Vite 7.3.8. Local only. Additive utility query flag, transient paged references and optional cast continuation offset. Shared API v1 and database 020 unchanged. No new dependency, storage reader, grant, provider, migration or configuration."
+  },
+  "trace": [
+    {
+      "requirement": "REQ-VISION-48-1013",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1014",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1015",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1016",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1017",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1018",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1019",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1020",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1021",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1022",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1023",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1024",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1025",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1026",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1027",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1028",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1029",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1030",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1031",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1032",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1033",
+      "test": "AT-BARS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1034",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1035",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1036",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1037",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1038",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1039",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1040",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1041",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1042",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1043",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1044",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1045",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1046",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1047",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1048",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1049",
+      "test": "AT-TREE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1050",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1051",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1052",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1053",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1054",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1055",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1056",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1057",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1058",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1059",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1060",
+      "test": "AT-MERGE",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1061",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1062",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1063",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1064",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1065",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1066",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1067",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1068",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1069",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1070",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1071",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1072",
+      "test": "AT-GRID",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1073",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1074",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1075",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1076",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1077",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1078",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1079",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1080",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1081",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1082",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1083",
+      "test": "AT-TIP",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1084",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1085",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1086",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1087",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1088",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1089",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1090",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1091",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1092",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1093",
+      "test": "AT-ABSENT",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1094",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1095",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1096",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1097",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1098",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1099",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1100",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1101",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1102",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1103",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1104",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1105",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1106",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1107",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1108",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1109",
+      "test": "AT-UTILITY",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1160",
+      "test": "AT-AUTO-LAYERS",
+      "result": "PASS at local G13 scope"
+    },
+    {
+      "requirement": "REQ-VISION-47-619",
+      "test": "AT-WALL",
+      "result": "PASS at local G13 scope"
+    }
+  ],
+  "decision": "Keep complete-window utility.followup 1.0, using signed source scope and the G12 proof tuples. Never admit the 2.0 diagnostic to the UI. Keep actual event edges, page identity and original method counters separate from display normalization. Preserve coordinated motif and response producers. Only a containing producer run can attest its contiguous subruns. Sequence display does not establish causation.",
+  "acceptance": {
+    "AT-BARS": "Utility.tsx, model.ts, sequences.ts and utility-interface.cjs. Fixed full-row targets, fractions 40/209, 44/160 and 34/78. Keyboard and pointer activation 3→5→10→10. No scroll or implicit Replay. Separate 0/8, no eligibility and absent evidence. Methods in Limitations. Controlled 86-round projection has 172 successful casts per window with two edges each. One player and ability gives one success and two edges.",
+    "AT-TREE": "One slider, measured ranks, branch virtualization, exact source delays and ordered keyboard navigation. Drag, rail, step and ends through 86, one and zero. Window fan-out 0.82 and 2.21 seconds. Long traversal through 60 kills in browser, 156 across pages in unit test. Moments journey verifies exact Replay, return focus and selected event, then recording view and Back.",
+    "AT-MERGE": "sequences.test.ts and utilityGraph.ts. Six memberships → one graph, four events, three adjacent intervals 0.45, 0.37 and 1.39 seconds. Exact repeats, containment, branching, differing anchors, locator ambiguity, conflicts, unordered ties, distinct smokes, boundaries and chain limits. Reordered and repeated normalization preserve references. The complete projection is byte-equivalent before and after. G12 method checks repeat with independent ordered-event comparison.",
+    "AT-GRID / AT-WALL / AT-AUTO-LAYERS / AT-CAMERA-REMOVAL": "CastDensity.tsx, Scene.tsx, containment.ts, sparkSpatial.tsx and consumers.cjs. Native centers −750, −250, −250, 250, 250, 750. Separate camera and pick state. 210 pinned map/patch cases in each engine on controlled art and positions, 6 barriers × 2 modes per engine. Loading, failed art, empty, automatic restoration, tilt, zoom, keyboard pan, Fit and Chromium fullscreen. Compare primary Replay state and history across real Edge actions. Raw XY on frozen offline historical runs. No new historical certification, wall claim, floor inference or predicted landing.",
+    "AT-TIP": "Supported caster observations only. Numerical region separation, direct marks, native peak, alpha .22/.38/.54/.70. Controlled 12 = 8+3+1 = 6+3+2+1, ties, keyboard, hover, touch pin and outside dismissal, viewport and map bounds and invalidation. No coordinates or unsupported identity.",
+    "AT-ABSENT": "Removed both banners, cast rows, alternate history affordances, raw grid and bulk controls. DOM, ARIA and focus checks after actions, sampling changes, empty state, re-entry and warm restore. Original observations, counters, all evidence relations and explicit Replay remain available.",
+    "AT-UTILITY": "Worker filters full ranked reference-v2 examples by actual selected cast identity and scope. Complete 582-item fixture selects late record 581, excludes unrelated and repeated patterns, player mismatch and partial ranking. Rendered five, two and empty. Shared FindingLink, independent Timeline, Counter-Strategy and Similar Round Retrieval retained, one contextual recording route.",
+    "prior": "G12 AT-CARDS regression across 27 layouts with 384/227/33 fixture and all ten states per engine. AT-WINDOW and AT-MIGRATE M01–M13 in full Vitest, including ambiguity, overlap, strict clock thresholds, expiry, cancellation, pressure and stale views. Inherit unchanged security, export, recovery and UI-001 contracts. No new model or export operation."
+  },
+  "capacity": {
+    "checkpoint": "CAP-08",
+    "units": "Bytes and milliseconds. Exclusive Worker owners, serialized envelopes and scratch, JS heap and renderer observations are separate. Frozen current-game projection paired against G12 source with identical driver on controlled histories. Counts are not extrapolated to hosted capacity.",
+    "limits": {
+      "hard": 8388608,
+      "target": 7340032,
+      "envelope": 524288,
+      "events": 100
+    },
+    "controlled": [
+      {
+        "n": 1,
+        "mode": "cold",
+        "baseline": 4924,
+        "post": 4742,
+        "delta": -182,
+        "owners": {
+          "core/s00": 1643,
+          "utility": 870,
+          "projection": 2229
+        },
+        "headroom": 8383866,
+        "peak": 4742,
+        "temporary": 40333,
+        "evictions": 0,
+        "request": 140,
+        "response": 26721,
+        "ms": {
+          "load": 5.6000000005587935,
+          "pages": 22.200000000186265
+        },
+        "workerHeap": null,
+        "pageHeap": 1163635,
+        "pages": 1
+      },
+      {
+        "n": 1,
+        "mode": "split",
+        "baseline": 4924,
+        "post": 4742,
+        "delta": -182,
+        "owners": {
+          "core/s00": 1643,
+          "utility": 870,
+          "projection": 2229
+        },
+        "headroom": 8383866,
+        "peak": 4742,
+        "temporary": 40333,
+        "evictions": 0,
+        "request": 140,
+        "response": 26721,
+        "ms": {
+          "load": 6.2000000001862645,
+          "pages": 27.299999999813735
+        },
+        "workerHeap": null,
+        "pageHeap": 1203831,
+        "pages": 1
+      },
+      {
+        "n": 3,
+        "mode": "cold",
+        "baseline": 8695,
+        "post": 8513,
+        "delta": -182,
+        "owners": {
+          "core/s00": 1643,
+          "core/s01": 1643,
+          "core/s02": 1643,
+          "utility": 1193,
+          "projection": 2391
+        },
+        "headroom": 8380095,
+        "peak": 8513,
+        "temporary": 40333,
+        "evictions": 0,
+        "request": 140,
+        "response": 26867,
+        "ms": {
+          "load": 11.099999999627471,
+          "pages": 31.299999999813735
+        },
+        "workerHeap": null,
+        "pageHeap": 1253975,
+        "pages": 1
+      },
+      {
+        "n": 3,
+        "mode": "split",
+        "baseline": 8696,
+        "post": 8513,
+        "delta": -183,
+        "owners": {
+          "core/s02": 1643,
+          "core/s01": 1643,
+          "core/s00": 1643,
+          "utility": 1193,
+          "projection": 2391
+        },
+        "headroom": 8380095,
+        "peak": 8513,
+        "temporary": 40333,
+        "evictions": 0,
+        "request": 140,
+        "response": 26867,
+        "ms": {
+          "load": 8.399999999441206,
+          "pages": 32.5
+        },
+        "workerHeap": null,
+        "pageHeap": 1294103,
+        "pages": 1
+      },
+      {
+        "n": 5,
+        "mode": "cold",
+        "baseline": 12435,
+        "post": 12250,
+        "delta": -185,
+        "owners": {
+          "core/s00": 1643,
+          "core/s01": 1643,
+          "core/s02": 1643,
+          "core/s03": 1643,
+          "core/s04": 1644,
+          "utility": 1488,
+          "projection": 2546
+        },
+        "headroom": 8376358,
+        "peak": 12250,
+        "temporary": 40334,
+        "evictions": 0,
+        "request": 140,
+        "response": 36890,
+        "ms": {
+          "load": 11.100000000558794,
+          "pages": 55.59999999962747
+        },
+        "workerHeap": null,
+        "pageHeap": 1333007,
+        "pages": 1
+      },
+      {
+        "n": 5,
+        "mode": "split",
+        "baseline": 12435,
+        "post": 12251,
+        "delta": -184,
+        "owners": {
+          "core/s04": 1644,
+          "core/s03": 1643,
+          "core/s02": 1643,
+          "core/s01": 1643,
+          "core/s00": 1643,
+          "utility": 1488,
+          "projection": 2547
+        },
+        "headroom": 8376357,
+        "peak": 12251,
+        "temporary": 40334,
+        "evictions": 0,
+        "request": 140,
+        "response": 36890,
+        "ms": {
+          "load": 19.09999999962747,
+          "pages": 50.90000000037253
+        },
+        "workerHeap": null,
+        "pageHeap": 1395203,
+        "pages": 1
+      },
+      {
+        "n": 10,
+        "mode": "cold",
+        "baseline": 22480,
+        "post": 22297,
+        "delta": -183,
+        "owners": {
+          "core/s00": 1643,
+          "core/s01": 1643,
+          "core/s02": 1643,
+          "core/s03": 1643,
+          "core/s04": 1644,
+          "core/s05": 1644,
+          "core/s06": 1644,
+          "core/s07": 1644,
+          "core/s08": 1644,
+          "core/s09": 1644,
+          "utility": 2921,
+          "projection": 2940
+        },
+        "headroom": 8366311,
+        "peak": 22297,
+        "temporary": 42413,
+        "evictions": 0,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 27,
+          "pages": 129.5
+        },
+        "workerHeap": null,
+        "pageHeap": 1435111,
+        "pages": 1
+      },
+      {
+        "n": 10,
+        "mode": "split",
+        "baseline": 22480,
+        "post": 22298,
+        "delta": -182,
+        "owners": {
+          "core/s09": 1644,
+          "core/s08": 1644,
+          "core/s07": 1644,
+          "core/s06": 1644,
+          "core/s05": 1644,
+          "core/s04": 1644,
+          "core/s03": 1643,
+          "core/s02": 1643,
+          "core/s01": 1643,
+          "core/s00": 1643,
+          "utility": 2921,
+          "projection": 2941
+        },
+        "headroom": 8366310,
+        "peak": 22298,
+        "temporary": 42413,
+        "evictions": 0,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 32.799999999813735,
+          "pages": 120.40000000037253
+        },
+        "workerHeap": null,
+        "pageHeap": 1474803,
+        "pages": 1
+      },
+      {
+        "n": 11,
+        "mode": "cold",
+        "baseline": 24985,
+        "post": 24802,
+        "delta": -183,
+        "owners": {
+          "core/s01": 1643,
+          "core/s02": 1643,
+          "core/s03": 1643,
+          "core/s04": 1644,
+          "core/s05": 1644,
+          "core/s06": 1644,
+          "core/s07": 1644,
+          "core/s08": 1644,
+          "core/s09": 1644,
+          "index/s00": 1657,
+          "core/s10": 1643,
+          "utility": 3690,
+          "projection": 3019
+        },
+        "headroom": 8363806,
+        "peak": 24802,
+        "temporary": 42411,
+        "evictions": 1,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 30.5,
+          "pages": 162.30000000074506
+        },
+        "workerHeap": null,
+        "pageHeap": 1522147,
+        "pages": 1
+      },
+      {
+        "n": 11,
+        "mode": "split",
+        "baseline": 24985,
+        "post": 24802,
+        "delta": -183,
+        "owners": {
+          "core/s09": 1644,
+          "core/s08": 1644,
+          "core/s07": 1644,
+          "core/s06": 1644,
+          "core/s05": 1644,
+          "core/s04": 1644,
+          "core/s03": 1643,
+          "core/s02": 1643,
+          "core/s01": 1643,
+          "index/s10": 1657,
+          "core/s00": 1643,
+          "utility": 3690,
+          "projection": 3019
+        },
+        "headroom": 8363806,
+        "peak": 24802,
+        "temporary": 42411,
+        "evictions": 1,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 37.10000000055879,
+          "pages": 133
+        },
+        "workerHeap": null,
+        "pageHeap": 1562739,
+        "pages": 1
+      },
+      {
+        "n": 25,
+        "mode": "cold",
+        "baseline": 52827,
+        "post": 52647,
+        "delta": -180,
+        "owners": {
+          "index/s00": 1657,
+          "index/s01": 1657,
+          "index/s02": 1657,
+          "index/s03": 1657,
+          "index/s04": 1658,
+          "index/s05": 1658,
+          "core/s15": 1644,
+          "index/s06": 1658,
+          "core/s16": 1644,
+          "index/s07": 1658,
+          "core/s17": 1644,
+          "index/s08": 1658,
+          "core/s18": 1644,
+          "index/s09": 1658,
+          "core/s19": 1644,
+          "index/s10": 1657,
+          "core/s20": 1643,
+          "index/s11": 1657,
+          "core/s21": 1643,
+          "index/s12": 1657,
+          "core/s22": 1643,
+          "index/s13": 1658,
+          "core/s23": 1644,
+          "index/s14": 1658,
+          "core/s24": 1644,
+          "utility": 7227,
+          "projection": 4120
+        },
+        "headroom": 8335961,
+        "peak": 55406,
+        "temporary": 42753,
+        "evictions": 15,
+        "request": 205,
+        "response": 41334,
+        "ms": {
+          "load": 84.59999999962747,
+          "pages": 561.9000000003725
+        },
+        "workerHeap": null,
+        "pageHeap": 1605515,
+        "pages": 1
+      },
+      {
+        "n": 25,
+        "mode": "split",
+        "baseline": 52828,
+        "post": 52647,
+        "delta": -181,
+        "owners": {
+          "index/s24": 1658,
+          "index/s23": 1658,
+          "index/s22": 1657,
+          "index/s21": 1657,
+          "index/s20": 1657,
+          "index/s19": 1658,
+          "core/s09": 1644,
+          "index/s18": 1658,
+          "core/s08": 1644,
+          "index/s17": 1658,
+          "core/s07": 1644,
+          "index/s16": 1658,
+          "core/s06": 1644,
+          "index/s15": 1658,
+          "core/s05": 1644,
+          "index/s14": 1658,
+          "core/s04": 1644,
+          "index/s13": 1658,
+          "core/s03": 1643,
+          "index/s12": 1657,
+          "core/s02": 1643,
+          "index/s11": 1657,
+          "core/s01": 1643,
+          "index/s10": 1657,
+          "core/s00": 1643,
+          "utility": 7227,
+          "projection": 4120
+        },
+        "headroom": 8335961,
+        "peak": 55406,
+        "temporary": 42753,
+        "evictions": 15,
+        "request": 205,
+        "response": 41334,
+        "ms": {
+          "load": 76.6000000005588,
+          "pages": 561.2999999998137
+        },
+        "workerHeap": null,
+        "pageHeap": 1649995,
+        "pages": 1
+      },
+      {
+        "n": 50,
+        "mode": "cold",
+        "baseline": 103384,
+        "post": 103206,
+        "delta": -178,
+        "owners": {
+          "index/s00": 1657,
+          "index/s01": 1657,
+          "index/s02": 1657,
+          "index/s03": 1657,
+          "index/s04": 1658,
+          "index/s05": 1658,
+          "index/s06": 1658,
+          "index/s07": 1658,
+          "index/s08": 1658,
+          "index/s09": 1658,
+          "index/s10": 1657,
+          "index/s11": 1657,
+          "index/s12": 1657,
+          "index/s13": 1658,
+          "index/s14": 1658,
+          "index/s15": 1658,
+          "index/s16": 1658,
+          "index/s17": 1658,
+          "index/s18": 1658,
+          "index/s19": 1658,
+          "index/s20": 1657,
+          "index/s21": 1657,
+          "index/s22": 1657,
+          "index/s23": 1658,
+          "index/s24": 1658,
+          "index/s25": 1658,
+          "index/s26": 1658,
+          "index/s27": 1658,
+          "index/s28": 1658,
+          "index/s29": 1658,
+          "index/s30": 1657,
+          "core/s40": 1643,
+          "index/s31": 1657,
+          "core/s41": 1643,
+          "index/s32": 1658,
+          "core/s42": 1644,
+          "index/s33": 1657,
+          "core/s43": 1644,
+          "index/s34": 1658,
+          "core/s44": 1644,
+          "index/s35": 1658,
+          "core/s45": 1644,
+          "index/s36": 1658,
+          "core/s46": 1644,
+          "index/s37": 1658,
+          "core/s47": 1644,
+          "index/s38": 1658,
+          "core/s48": 1644,
+          "index/s39": 1658,
+          "core/s49": 1644,
+          "utility": 14376,
+          "projection": 6085
+        },
+        "headroom": 8285402,
+        "peak": 110160,
+        "temporary": 42886,
+        "evictions": 40,
+        "request": 205,
+        "response": 41463,
+        "ms": {
+          "load": 117.8999999994412,
+          "pages": 1881.5
+        },
+        "workerHeap": null,
+        "pageHeap": 1699671,
+        "pages": 1
+      },
+      {
+        "n": 50,
+        "mode": "split",
+        "baseline": 103385,
+        "post": 103207,
+        "delta": -178,
+        "owners": {
+          "index/s49": 1658,
+          "index/s48": 1658,
+          "index/s47": 1658,
+          "index/s46": 1658,
+          "index/s45": 1658,
+          "index/s44": 1658,
+          "index/s43": 1658,
+          "index/s42": 1658,
+          "index/s41": 1657,
+          "index/s40": 1657,
+          "index/s39": 1658,
+          "index/s38": 1658,
+          "index/s37": 1658,
+          "index/s36": 1658,
+          "index/s35": 1658,
+          "index/s34": 1658,
+          "index/s33": 1657,
+          "index/s32": 1658,
+          "index/s31": 1657,
+          "index/s30": 1657,
+          "index/s29": 1658,
+          "index/s28": 1658,
+          "index/s27": 1658,
+          "index/s26": 1658,
+          "index/s25": 1658,
+          "index/s24": 1658,
+          "index/s23": 1658,
+          "index/s22": 1657,
+          "index/s21": 1657,
+          "index/s20": 1657,
+          "index/s19": 1658,
+          "core/s09": 1644,
+          "index/s18": 1658,
+          "core/s08": 1644,
+          "index/s17": 1658,
+          "core/s07": 1644,
+          "index/s16": 1658,
+          "core/s06": 1644,
+          "index/s15": 1658,
+          "core/s05": 1644,
+          "index/s14": 1658,
+          "core/s04": 1644,
+          "index/s13": 1658,
+          "core/s03": 1643,
+          "index/s12": 1657,
+          "core/s02": 1643,
+          "index/s11": 1657,
+          "core/s01": 1643,
+          "index/s10": 1657,
+          "core/s00": 1643,
+          "utility": 14376,
+          "projection": 6086
+        },
+        "headroom": 8285401,
+        "peak": 110160,
+        "temporary": 42886,
+        "evictions": 40,
+        "request": 205,
+        "response": 41463,
+        "ms": {
+          "load": 162.6000000005588,
+          "pages": 1919.0999999996275
+        },
+        "workerHeap": null,
+        "pageHeap": 1753215,
+        "pages": 1
+      }
+    ],
+    "historical": [
+      {
+        "n": 1,
+        "warm": false,
+        "file": "ui-edge-1-1798589477084.json",
+        "version": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 784412,
+          "peakScratch": 3630630,
+          "wire": 189203,
+          "tracks": 471068,
+          "encrypted": 9032165,
+          "attempts": 6,
+          "received": 6989710,
+          "pending": 2
+        },
+        "remaining": 7604196,
+        "owners": {
+          "deaths": 13213,
+          "core": 425089,
+          "contributions": 146616,
+          "dictionary": 421,
+          "ranking": 51760,
+          "utility": 34698,
+          "projection": 112615
+        },
+        "retained": {
+          "before": 784401,
+          "opened": 748460,
+          "interaction": 748460,
+          "filtered": 723175,
+          "closed": 784412
+        },
+        "deltaOpen": -35941,
+        "deltaInteraction": 0,
+        "trace": {
+          "original": 312,
+          "graphCount": "Sequence 1 of 127 · Round 1",
+          "graphs": [
+            [
+              "Sequence 1 of 26 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 35 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 25 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 127 · Round 1",
+              3
+            ]
+          ],
+          "located": 329,
+          "spatial": [
+            "raw",
+            "Raw XY"
+          ]
+        },
+        "cards": [
+          329,
+          165,
+          33
+        ],
+        "rounds": 86,
+        "castChecks": 1432,
+        "edges": 923,
+        "methodChecks": {
+          "checked": 6,
+          "checkedPages": 26,
+          "differences": 0,
+          "maxWire": 69718,
+          "mismatch": [],
+          "ms": 124.8999999994412
+        },
+        "stats": {
+          "created": 1,
+          "retired": 0,
+          "maxWire": 723,
+          "peak": 2,
+          "settled": 0,
+          "errors": [],
+          "decode": 1,
+          "feedback": [
+            8
+          ]
+        },
+        "transfers": 1,
+        "rankMs": 7274,
+        "cancellations": 0,
+        "differences": 0
+      },
+      {
+        "n": 1,
+        "warm": true,
+        "file": "ui-edge-1-1798589477084.json",
+        "version": "159.0.4402.78",
+        "cycles": 20,
+        "maxima": {
+          "peak": 784412,
+          "peakScratch": 3630630,
+          "wire": 189203,
+          "tracks": 471068,
+          "encrypted": 9032165,
+          "attempts": 6,
+          "received": 6989710,
+          "pending": 2
+        },
+        "remaining": 7604196,
+        "owners": {
+          "deaths": 13213,
+          "core": 425089,
+          "contributions": 146616,
+          "dictionary": 421,
+          "ranking": 51760,
+          "utility": 34698,
+          "projection": 112615
+        },
+        "retained": {
+          "before": 784412,
+          "opened": 748460,
+          "interaction": 748460,
+          "filtered": 723175,
+          "closed": 784412
+        },
+        "deltaOpen": -35952,
+        "deltaInteraction": 0,
+        "trace": {
+          "original": 312,
+          "graphCount": "Sequence 1 of 127 · Round 1",
+          "graphs": [
+            [
+              "Sequence 1 of 26 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 35 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 25 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 127 · Round 1",
+              3
+            ]
+          ],
+          "located": 329,
+          "spatial": [
+            "raw",
+            "Raw XY"
+          ]
+        },
+        "cards": [
+          329,
+          165,
+          33
+        ],
+        "rounds": 86,
+        "castChecks": 1432,
+        "edges": 923,
+        "methodChecks": {
+          "checked": 6,
+          "checkedPages": 26,
+          "differences": 0,
+          "maxWire": 69718,
+          "mismatch": [],
+          "ms": 144.5
+        },
+        "stats": {
+          "created": 1,
+          "retired": 0,
+          "maxWire": 723,
+          "peak": 2,
+          "settled": 0,
+          "errors": [],
+          "decode": 0,
+          "feedback": [
+            4.7000000001862645
+          ]
+        },
+        "transfers": 0,
+        "rankMs": 2964,
+        "cancellations": 0,
+        "differences": 0
+      },
+      {
+        "n": 3,
+        "warm": false,
+        "file": "ui-edge-3-1798589519092.json",
+        "version": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 4023231,
+          "peakScratch": 9294588,
+          "wire": 251064,
+          "tracks": 3739317,
+          "encrypted": 14380292,
+          "attempts": 8,
+          "received": 11909882,
+          "pending": 3
+        },
+        "remaining": 4365377,
+        "owners": {
+          "deaths": 78812,
+          "core": 2647000,
+          "contributions": 881722,
+          "dictionary": 2308,
+          "ranking": 261938,
+          "utility": 25176,
+          "projection": 126275
+        },
+        "retained": {
+          "before": 4023220,
+          "opened": 3983291,
+          "interaction": 3983291,
+          "filtered": 3949937,
+          "closed": 4023231
+        },
+        "deltaOpen": -39929,
+        "deltaInteraction": 0,
+        "trace": {
+          "original": 302,
+          "graphCount": "Sequence 1 of 134 · Round 1",
+          "graphs": [
+            [
+              "Sequence 1 of 37 · Round 1",
+              2
+            ],
+            [
+              "Sequence 1 of 40 · Round 2",
+              2
+            ],
+            [
+              "Sequence 1 of 30 · Round 2",
+              4
+            ],
+            [
+              "Sequence 1 of 134 · Round 1",
+              2
+            ]
+          ],
+          "located": 384,
+          "spatial": [
+            "raw",
+            "Raw XY"
+          ]
+        },
+        "cards": [
+          384,
+          160,
+          33
+        ],
+        "rounds": 526,
+        "castChecks": 8902,
+        "edges": 6643,
+        "methodChecks": {
+          "checked": 6,
+          "checkedPages": 22,
+          "differences": 0,
+          "maxWire": 65582,
+          "mismatch": [],
+          "ms": 113.70000000018626
+        },
+        "stats": {
+          "created": 1,
+          "retired": 0,
+          "maxWire": 3023,
+          "peak": 3,
+          "settled": 0,
+          "errors": [
+            "cancelled"
+          ],
+          "decode": 3,
+          "feedback": [
+            3.8999999994412065
+          ]
+        },
+        "transfers": 3,
+        "rankMs": 29696,
+        "cancellations": 1,
+        "differences": 0
+      },
+      {
+        "n": 5,
+        "warm": false,
+        "file": "ui-edge-5-1798589556505.json",
+        "version": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 5527207,
+          "peakScratch": 9294588,
+          "wire": 172696,
+          "tracks": 5115631,
+          "encrypted": 10617415,
+          "attempts": 10,
+          "received": 14025455,
+          "pending": 4
+        },
+        "remaining": 2861401,
+        "owners": {
+          "deaths": 110070,
+          "core": 3640072,
+          "contributions": 1229071,
+          "dictionary": 3111,
+          "ranking": 375712,
+          "utility": 42352,
+          "projection": 126819
+        },
+        "retained": {
+          "before": 5527196,
+          "opened": 5485937,
+          "interaction": 5485937,
+          "filtered": 5450788,
+          "closed": 5527207
+        },
+        "deltaOpen": -41259,
+        "deltaInteraction": 0,
+        "trace": {
+          "original": 308,
+          "graphCount": "Sequence 1 of 128 · Round 1",
+          "graphs": [
+            [
+              "Sequence 1 of 27 · Round 4",
+              2
+            ],
+            [
+              "Sequence 1 of 39 · Round 4",
+              2
+            ],
+            [
+              "Sequence 1 of 44 · Round 4",
+              2
+            ],
+            [
+              "Sequence 1 of 128 · Round 1",
+              2
+            ]
+          ],
+          "located": 394,
+          "spatial": [
+            "raw",
+            "Raw XY"
+          ]
+        },
+        "cards": [
+          394,
+          145,
+          16
+        ],
+        "rounds": 730,
+        "castChecks": 12277,
+        "edges": 9089,
+        "methodChecks": {
+          "checked": 6,
+          "checkedPages": 32,
+          "differences": 0,
+          "maxWire": 67960,
+          "mismatch": [],
+          "ms": 168.3999999994412
+        },
+        "stats": {
+          "created": 1,
+          "retired": 0,
+          "maxWire": 4163,
+          "peak": 4,
+          "settled": 0,
+          "errors": [
+            "cancelled"
+          ],
+          "decode": 5,
+          "feedback": [
+            5.599999999627471
+          ]
+        },
+        "transfers": 5,
+        "rankMs": 38734,
+        "cancellations": 1,
+        "differences": 0
+      }
+    ],
+    "recovery": [
+      {
+        "mode": "interrupt",
+        "snapshot": "2d1f92dc2c581fc7af60a57fff34915d0c349eb4378960bbb93b14a8575baf8b",
+        "attempts": 1,
+        "held": 4096,
+        "meter": {
+          "owners": {
+            "utility": 817,
+            "utility/pending": 1526
+          },
+          "total": 2343,
+          "peak": 2343,
+          "scratch": 0,
+          "peakScratch": 42227,
+          "headroom": 8386265,
+          "status": "within"
+        }
+      },
+      {
+        "mode": "restart",
+        "snapshot": "2d1f92dc2c581fc7af60a57fff34915d0c349eb4378960bbb93b14a8575baf8b",
+        "attempts": 1,
+        "held": 4096,
+        "meter": {
+          "owners": {},
+          "total": 0,
+          "peak": 3669,
+          "scratch": 0,
+          "peakScratch": 42227,
+          "headroom": 8388608,
+          "status": "within"
+        }
+      }
+    ],
+    "fixture": "a43634eeb5cf0a5421093ae2120ad29d663201fa5af248bc071d893d584e2dea",
+    "baseline": "cap-chromium-1798588632376.json",
+    "current": "cap-chromium-1798589689093.json"
+  },
+  "visual": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "render": {
+        "cold": 17.9,
+        "cycles": 20,
+        "frames": 360,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "responseCount": 120,
+        "responseP95": 17.7,
+        "settledP95": 16.7,
+        "gc": [
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6298848
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6405904
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6437332
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6465284
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6499920
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 193,
+            "Nodes": 199,
+            "JSHeapUsedSize": 6534708
+          }
+        ]
+      },
+      "distribution": "Total Casts · 12 · Cell\nPre-Plant 8 · Post-Plant 3 · Unknown 1\nMost Used Ability · Sky Smoke\nSky Smoke ×6 · Flashpoint ×3 · Fault Line ×2 · Aftershock ×1\nMost Active Player · conir\nconir ×8 · mizzy ×4",
+      "journey": "Moments-chromium-1440-1798589603765.json",
+      "spatial": "chromium-1440-light-1798589076322.json",
+      "triples": 210,
+      "barriers": 12
+    },
+    "firefox": {
+      "version": "162.0",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "render": {
+        "cold": 15,
+        "cycles": 20,
+        "frames": 360,
+        "median": 6.06,
+        "p95": 6.06,
+        "max": 12.12,
+        "responseCount": 120,
+        "responseP95": 7,
+        "settledP95": 6.06,
+        "gc": []
+      },
+      "distribution": "Total Casts · 12 · Cell\nPre-Plant 8 · Post-Plant 3 · Unknown 1\nMost Used Ability · Sky Smoke\nSky Smoke ×6 · Flashpoint ×3 · Fault Line ×2 · Aftershock ×1\nMost Active Player · conir\nconir ×8 · mizzy ×4",
+      "journey": "Moments-firefox-1440-1798589604429.json",
+      "spatial": "firefox-1440-light-1798589082849.json",
+      "triples": 210,
+      "barriers": 12
+    },
+    "webkit": {
+      "version": "27.2",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          1440,
+          900
+        ]
+      ],
+      "render": {
+        "cold": 17,
+        "cycles": 20,
+        "frames": 360,
+        "median": 15.0,
+        "p95": 16,
+        "max": 31,
+        "responseCount": 120,
+        "responseP95": 17,
+        "settledP95": 16,
+        "gc": []
+      },
+      "distribution": "Total Casts · 12 · Cell\nPre-Plant 8 · Post-Plant 3 · Unknown 1\nMost Used Ability · Sky Smoke\nSky Smoke ×6 · Flashpoint ×3 · Fault Line ×2 · Aftershock ×1\nMost Active Player · conir\nconir ×8 · mizzy ×4",
+      "journey": "Moments-webkit-1440-1798589648408.json",
+      "spatial": "webkit-1440-light-1798589094467.json",
+      "triples": 210,
+      "barriers": 12
+    }
+  },
+  "growth": {
+    "edge": {
+      "Documents": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "JSEventListeners": [
+        390,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399,
+        399
+      ],
+      "Nodes": [
+        1735,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825,
+        1825
+      ],
+      "JSHeapUsedSize": [
+        15698304,
+        16975920,
+        17365048,
+        17540712,
+        17639992,
+        17867612,
+        17940208,
+        18022936,
+        18077236,
+        18510560,
+        18534236,
+        18573696,
+        18635992,
+        18670068,
+        18727872,
+        18744880,
+        18755052,
+        18788564,
+        18796812,
+        18813380
+      ],
+      "dom": [
+        1002,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066,
+        1066
+      ],
+      "dialogs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "workers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "canvas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "synthetic": [
+      {
+        "object Object": {
+          "count": 4444,
+          "bytes": 164000
+        },
+        "object Array": {
+          "count": 4405,
+          "bytes": 70480
+        },
+        "closure": {
+          "count": 6901,
+          "bytes": 199868
+        },
+        "code": {
+          "count": 29741,
+          "bytes": 2432560
+        }
+      },
+      {
+        "object Object": {
+          "count": 4444,
+          "bytes": 164000
+        },
+        "object Array": {
+          "count": 4405,
+          "bytes": 70480
+        },
+        "closure": {
+          "count": 6901,
+          "bytes": 199868
+        },
+        "code": {
+          "count": 30316,
+          "bytes": 2648892
+        }
+      },
+      {
+        "object Object": {
+          "count": 4444,
+          "bytes": 164000
+        },
+        "object Array": {
+          "count": 4405,
+          "bytes": 70480
+        },
+        "closure": {
+          "count": 6901,
+          "bytes": 199868
+        },
+        "code": {
+          "count": 30491,
+          "bytes": 2707144
+        }
+      }
+    ],
+    "assessment": "One Worker and no open dialogs on warm closes. Nodes and listeners stabilized after cycle two. Edge GC heap rose from 15698304 to 18813380 bytes. Separate controlled 40-cycle Chromium probe retained 4444 plain objects, 4405 arrays and 6901 closures at each sample. Code size grew by 274584 bytes. Historical heap attribution remains unavailable. No private heap snapshots."
+  },
+  "performanceScope": "Windows standard host, headless engines, emulated touch, dark and light, orientation, reduced motion, 200% CSS zoom. First cycle separate, 20 warm cycles per engine, 120 bar responses and 360 rapid frame intervals plus 160 settled intervals. Continuous rAF, nearest-rank p95. Raw vectors retained including long frames. Control host and actual application evidence separated. No hardware presentation, native Safari, low-power, independent GPU, total allocator, OS power state or private heap attribution claim.",
+  "attempts": [
+    "Initial shared Scene type narrowing and fixture compatibility errors fixed. Old dist timed out on new controls. Rebuilt and reran. Warm sequence restoration initially reset to first after toggling. Restored by stable identity and repeated 20 cycles.",
+    "Rail edge hit and role ambiguity corrected in tests. Explicit waits check committed selection. A visual inspection found global fixed tooltip positioning outside the board. Corrected local positioning and asserted containment. Corrected fixture assertion encoding for the middle dot.",
+    "Rapid WebKit earlier p95 reached 45 ms, then 30–32 ms after lazy expansion. Deferred press experiment gave inconsistent intermediate timing and was reverted. CSS isolation tests identified combined repaint cost. Kept rounded nodes and lighter shadows. Final full visible UI measurements above pass. Suppressed-content diagnostics receive no acceptance credit.",
+    "Retain existing build warnings about ignored Lucide directives and chart chunk size. Earlier failed checks do not count toward acceptance. No unexplained numerical discrepancy."
+  ],
+  "reproduce": [
+    "Use approved D-drive SDK, matching G12 restore, existing offline dependencies and private browser cache. Run npm.cmd run build, Vitest src and Playwright inventory in frontend. Compare scripts.package.sources allowlist build. Run python -B -m scripts.validate and check graph separately.",
+    "Run checks/utility.cjs ENGINE and checks/utility-interface.cjs ENGINE from frontend, append --heap only for the synthetic Chromium host. Use checks/consumers.cjs ENGINE 1440 light utility with the SHA-256 checked SP-05 catalog and keys. No remote calls.",
+    "Run cap.cjs chromium utility with G12-restore/frontend and current image separately. On the verified isolated profile run pytest for spatial support, replay and production auth, then cap-ui edge N 20 utility for N=1,3,5 and dashboard engines Moments 1440. Use unchanged local grants only."
+  ],
+  "management": "Review of AGENTS.md, MASTER_PLAN.md, PROGRESS.md, DECISIONS.md, KNOWN_ISSUES.md and BENCHMARKS.md. No historical edits. Decision, findings, owner exceptions and benchmark recorded here. Registry, roles, migrations and architecture remain unchanged. Only the EchoCore implementation ledger advances.",
+  "rollback": "Preserve protected G12 archive and sidecars. Use committed boundaries, original readers, role policies, registry and matching schema and ledger. Keep settings, reservations, encrypted sources and captures separate. Recheck rights and earliest expiry before restored use. Verify isolation, eligible results and appearance.",
+  "release": "G1 and Production BLOCKED. Independent judge access, owner release review, native Safari and device evidence remain outstanding. No publication, deployment, private transfer or change to Production.",
+  "evidence": {
+    "private": "D:/Temp/Spark-SP13-1548/evidence.json",
+    "sha256": "813e1962adf091cd9beb3e708e263e619df5e8398a537ad924481946cc7b7478",
+    "policy": "Offline frozen evaluation only. Keep captures, private data, verification inputs and logs off Git and outside source recovery."
+  },
+  "status": {
+    "G13": "PASS local SP-13 scope",
+    "Unit Test": "PASS. 298 tests in 44 files.",
+    "Integration Test": "PASS. 33 isolated Python tests. Strict TypeScript and 225 allowlisted build inputs, 28 matching artifacts without source maps or configured credential patterns.",
+    "E2E Test": "PASS local scope. Three application Moments journeys, 27 controlled layout and engine combinations, warm and cold Edge. 104 Playwright tests inventoried, no full application suite claim.",
+    "Real-data Validation": "PASS frozen offline scope. One, three and five historical series with independent cast classifications and link set checks. Controlled map positions and masks carry no historical qualification.",
+    "Model Validation": "NOT_APPLICABLE. Deterministic observations only.",
+    "Coach Evaluation": "NOT_RUN. No study or benefit claim.",
+    "release": "BLOCKED"
+  },
+  "next": "STOP at HANDOFF-SP-13-G13-001. Further work requires separate owner authorization and any applicable exception extension.",
+  "stop": "2026-12-29T16:17:40-08:00"
+}

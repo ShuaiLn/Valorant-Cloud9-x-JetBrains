@@ -568,6 +568,9 @@ export function collect(
   const anchors = new Set(facts.flatMap((f) => [f.eventId, ...f.related]));
   for (const c of [...r.casts, ...r.actions])
     anchors.add(events[c.index]?.eventId);
+  for (const cast of r.casts)
+    for (const [index] of cast.proof?.[3] ?? [])
+      anchors.add(events[index].eventId);
   const marks: Mark[] = [];
   for (const [index, e] of events.entries()) {
     if (
@@ -592,7 +595,7 @@ export function collect(
       target,
       actorName: participants.find((p) => p.id === actor)?.name,
       targetName: participants.find((p) => p.id === target)?.name,
-      item: typeof item === "string" ? item : undefined,
+      item: typeof item === "string" ? item : e.action?.ability,
       xy:
         Array.isArray(point) &&
         point.length >= 2 &&

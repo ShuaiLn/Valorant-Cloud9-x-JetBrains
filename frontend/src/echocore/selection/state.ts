@@ -180,6 +180,10 @@ export function useSelection(
         tab: number;
         spike: boolean;
         query: import("../intelligence/model").Query;
+        utility?: import("../intelligence/Utility").UtilityView;
+        operator?: import("../intelligence/Operator").OperatorView;
+        outcomes?: import("../intelligence/RoundStrip").RoundSelection;
+        performance?: import("../intelligence/RoundStrip").RoundSelection;
       }
     | undefined
   >(undefined);

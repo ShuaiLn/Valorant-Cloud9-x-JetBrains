@@ -55,8 +55,12 @@ test("session draft and authorized practice copies", async ({
   await expect(note).toBeFocused();
   await note.fill("Spacing drill");
   await add.click();
-  await paper.locator("textarea").last().fill("Identify the fallback caller.");
-  await paper.getByLabel("Move up", { exact: true }).last().press("Enter");
+  const notes = paper.locator(".ec-draft-item");
+  await expect(notes).toHaveCount(2);
+  const secondNote = notes.nth(1).getByRole("textbox");
+  await expect(secondNote).toBeFocused();
+  await secondNote.fill("Identify the fallback caller.");
+  await notes.nth(1).getByRole("button", { name: "Move up" }).press("Enter");
   await expect(paper.locator(".ec-draft-item").first()).toBeFocused();
   await expect(note).toHaveValue("Identify the fallback caller.");
   for (const [width, height] of [

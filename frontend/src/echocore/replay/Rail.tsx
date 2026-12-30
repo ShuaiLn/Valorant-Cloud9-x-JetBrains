@@ -1,11 +1,21 @@
 import { atTime } from "../spatial/Interval";
 import { Picker } from "../design-system/Picker";
 import { useState, useLayoutEffect, useRef, useMemo } from "react";
-import { label, category, clusters, type Tick, type scale } from "./index";
+import {
+  label,
+  category,
+  clusters,
+  nearest,
+  type Tick,
+  type scale,
+} from "./index";
 import { Face, type People, type Portraits } from "./Inspection";
 import { Dialog } from "../design-system/controls";
 import type { Position } from "../state/replay";
 type Props = {
+  wanted: number;
+  seek: (n: number) => void;
+  pause: () => void;
   axis: ReturnType<typeof scale>;
   index: number;
   select: (t: Tick) => void;
@@ -32,6 +42,118 @@ export function relativeLabel(start: Tick, t: Tick) {
   if (elapsed < 0n) return "—";
   const seconds = elapsed / 1000000000n;
   return String(seconds / 60n) + ":" + String(seconds % 60n).padStart(2, "0");
+}
+function Axis({
+  axis,
+  index,
+  wanted,
+  seek,
+  compact = false,
+}: Pick<Props, "wanted" | "axis" | "index" | "seek" | "people"> & {
+  compact?: boolean;
+}) {
+  const { ticks, ordered, phases } = axis;
+  const ref = useRef<HTMLDivElement>(null);
+  const [hover, at] = useState<number>();
+  const current = ticks[index];
+  const pointer = (x: number) => {
+    const box = ref.current!.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (x - box.left) / box.width));
+  };
+  return (
+    <div className="ec-axis" ref={ref}>
+      {phases.map((p, i) => {
+        const end = phases[i + 1]?.start ?? 1;
+        const active =
+          hover != null &&
+          hover >= p.start &&
+          (hover < end || i === phases.length - 1);
+        const played = Math.min(
+          1,
+          Math.max(0, (current.fraction - p.start) / (end - p.start || 1)),
+        );
+        return (
+          <div
+            className={"ec-segment" + (active ? " active" : "")}
+            key={p.start}
+            style={{
+              left: percent(p.start),
+              width: percent(end - p.start),
+              background:
+                "linear-gradient(to right,var(--ec-red) " +
+                percent(played) +
+                ",var(--ec-remaining) " +
+                percent(played) +
+                ")",
+            }}
+          >
+            {active && (
+              <span
+                className="ec-phase"
+                style={p.start > 0.75 ? { right: 0 } : undefined}
+              >
+                {p.name}
+              </span>
+            )}
+          </div>
+        );
+      })}
+      <i style={{ left: percent(current.fraction) }} />
+      <input
+        type="range"
+        min={0}
+        max={ticks.length - 1}
+        value={index}
+        disabled={!ordered}
+        aria-label={compact ? "Compact replay" : "Seek event"}
+        aria-valuetext={
+          current.time + " · " + (index + 1) + " · " + label(current)
+        }
+        onFocus={() => at(current.fraction)}
+        onBlur={() => at(undefined)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            at(undefined);
+            return;
+          }
+          if (e.metaKey || e.altKey || e.ctrlKey) return;
+          const delta =
+            e.key === "ArrowRight" || e.key === "ArrowUp"
+              ? 1
+              : e.key === "ArrowDown" || e.key === "ArrowLeft"
+                ? -1
+                : 0;
+          if (delta && wanted !== index) {
+            e.preventDefault();
+            seek(wanted + delta);
+          }
+        }}
+        onChange={(ev) => {
+          const i = Number(ev.target.value);
+          seek(i);
+          at(ticks[i].fraction);
+        }}
+        onPointerDown={(e) => {
+          if (!ordered) return;
+          e.preventDefault();
+          e.currentTarget.focus({ preventScroll: true });
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const x = pointer(e.clientX);
+          at(x);
+          seek(nearest(ticks, x));
+        }}
+        onPointerMove={(e) => {
+          const x = pointer(e.clientX);
+          at(x);
+          if (e.currentTarget.hasPointerCapture(e.pointerId))
+            seek(nearest(ticks, x));
+        }}
+        onPointerLeave={() => at(undefined)}
+        onPointerCancel={() => at(undefined)}
+        onLostPointerCapture={() => at(undefined)}
+      />
+    </div>
+  );
 }
 export function Rail(props: Props) {
   const {
@@ -99,6 +221,7 @@ export function Rail(props: Props) {
   return (
     <>
       <div className="ec-rail" ref={ref}>
+        <Axis {...props} />
         {ordered ? (
           <div className="ec-marks">
             {groups.map(({ winner: t, items: list }) => {
@@ -120,6 +243,7 @@ export function Rail(props: Props) {
                   title={describe(t, people)}
                   aria-pressed={selected === t.index}
                   onClick={() => {
+                    props.pause();
                     remember(t.index);
                     if (list.length > 1) {
                       open(list);

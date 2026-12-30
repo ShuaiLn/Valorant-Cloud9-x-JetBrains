@@ -67,16 +67,33 @@ function monitor({ crash, restore }) {
     /Device access ended|The private selection was cleared|Authorization expired|Review access/.test(
       document.body?.textContent ?? "",
     );
-  const prime = restore && !sessionStorage.getItem("grid-test-ready");
+  const prime = (restore && !sessionStorage.getItem("grid-test-ready")) ||
+    sessionStorage.getItem("grid-cycle") === "ready";
   const trace = (window.trace = {
+    workers: 0,
+    retired: 0,
     opens: 0,
     findings: 0,
     failures: 0,
     commands: [],
     stages: [],
     frames: [],
+    input: [],
     dialogs: 0,
   });
+  for (const type of ["pointerdown", "pointerup", "click", "focusin"]) {
+    document.addEventListener(type, (event) => {
+      const el = event.target.closest("dialog button");
+      if (!el) return;
+      trace.input.push({
+        type,
+        ms: performance.now(),
+        retry: el.textContent.trim() === "Retry",
+        disabled: el.disabled,
+        open: trace.opens,
+      });
+    }, true);
+  }
   new MutationObserver(() => {
     if (legacy()) trace.legacy = true;
     const bar = document.querySelector(".ec-grid-progress");
@@ -101,6 +118,12 @@ function monitor({ crash, restore }) {
   window.Worker = class extends Worker {
     constructor(...args) {
       super(...args);
+      trace.workers++;
+      const terminate = this.terminate.bind(this);
+      this.terminate = () => {
+        trace.retired++;
+        terminate();
+      };
       window.testReader = this;
       const send = this.postMessage.bind(this);
       this.postMessage = (m, ...options) => {
@@ -184,7 +207,7 @@ async function run(engine, build, mode = "loss") {
       const watchdog = setTimeout(() => {
         console.log(engine, width, "timeout", r.stage);
         void ctx.close();
-      }, 160000);
+      }, mode === "cycles" ? 900000 : 160000);
       report.samples.push(r);
       await page.addInitScript(monitor, {
         crash: true,
@@ -254,6 +277,8 @@ async function run(engine, build, mode = "loss") {
               .getByRole("dialog")
               .getByRole("button", { name: "Retry", exact: true });
             await retry.click({ timeout: 30000 });
+            r.stage = "retry-start";
+            await expect.poll(() => page.evaluate(() => window.trace.opens)).toBe(2);
           },
         });
         r.startMs = Date.now() - start;
@@ -392,11 +417,39 @@ async function run(engine, build, mode = "loss") {
           .getByRole("button", { name: "Resume GRID recovery" })
           .press("Enter");
         r.stage = "resume";
-        await page.evaluate(() => (window.failRepair = true));
-        await clicks(reload);
-        await expect(recovery.getByRole("alert")).toBeVisible();
-        await expect(reload).toBeEnabled();
-        assert.equal(await page.evaluate(() => window.trace.failures), 1);
+        const memory = async () => {
+          await page.evaluate(() => new Promise(resolve =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          return page.evaluate(() => ({
+            heap: performance.memory?.usedJSHeapSize ?? null,
+            nodes: document.getElementsByTagName("*").length,
+            canvases: document.querySelectorAll("canvas").length,
+            workers: window.trace.workers - window.trace.retired,
+            dialogs: document.querySelectorAll("dialog[open]").length,
+            progress: document.querySelectorAll(".ec-grid-progress").length,
+          }));
+        };
+        r.retries = [];
+        for (let i = 1; i <= (mode === "cycles" ? 21 : 1); i++) {
+          const before = await memory();
+          await page.evaluate(() => (window.failRepair = true));
+          await clicks(reload);
+          await expect(recovery.getByRole("alert")).toBeVisible();
+          await expect(reload).toBeEnabled();
+          assert.equal(await page.evaluate(() => window.trace.failures), i);
+          await expect(bar).toHaveCount(0);
+          assert.equal(stats.events, original);
+          const failed = await memory();
+          assert.equal(failed.dialogs, 1);
+          if (mode !== "cycles") break;
+          await page.keyboard.press("Escape");
+          await expect(recovery).toHaveCount(0);
+          const closed = await memory();
+          assert.equal(closed.dialogs + closed.progress, 0);
+          await page.getByRole("button", { name: "Resume GRID recovery" }).press("Enter");
+          await expect(reload).toBeFocused();
+          r.retries.push({before, failed, closed, resumed:await memory()});
+        }
         await reload.press("Enter");
         await expect(recovery).toHaveCount(0);
         await expect(replay).toHaveAttribute("data-index", index);
@@ -405,6 +458,35 @@ async function run(engine, build, mode = "loss") {
         await page.evaluate(() => window.oldFailure());
         await expect(recovery).toHaveCount(0);
         assert(await stats.paired());
+        if (mode === "cycles") {
+          // Restore the same encrypted unit. A refresh must not consume a new transfer.
+          r.refreshes = [];
+          await page.evaluate(() => sessionStorage.setItem("grid-cycle", "ready"));
+          const bytes = stats.compressedBytes;
+          const transfers = stats.events;
+          for (let i = 0; i < 21; i++) {
+            const before = await memory();
+            await page.reload();
+            await expect(page).toHaveURL(/#selection$/);
+            await expect(page.locator(".ec-target.opponent")).toBeVisible();
+            await expect(bar).toHaveCount(0);
+            await expect(replay).toHaveCount(0);
+            const closed = await memory();
+            const entered = await deviceJourney(ctx, page, baseURL, 1, false, {warm:true, reenter:true});
+            await expect(page.locator(".ec-finding-link").first()).toBeVisible();
+            assert(await entered.paired());
+            assert.equal(stats.events, transfers);
+            assert.equal(stats.compressedBytes, bytes);
+            assert.equal(stats.exceptions + stats.violations, 0);
+            assert.equal(await page.evaluate(() => !!window.trace.legacy), false);
+            const rendered = await memory();
+            assert.equal(rendered.dialogs + rendered.progress, 0);
+            r.refreshes.push({before,closed,rendered,events:stats.events-transfers});
+            fs.writeFileSync(file + ".json", JSON.stringify(report));
+          }
+          r.stage = "ok";
+          continue;
+        }
         if (mode === "eviction") {
           r.stage = "eviction";
           await page.evaluate(loss, "eviction");

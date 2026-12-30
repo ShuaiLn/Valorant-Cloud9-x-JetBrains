@@ -3,12 +3,14 @@ import {
   blank,
   fresh,
   explicitDraft,
+  nextHistory,
   preferredGame,
   toggle,
   shortcut,
   unavailable,
   query,
   type Row,
+  type Sample,
 } from "./model";
 
 const maps = ["a", "b"].map((id) => ({ id, name: "Lotus" }));
@@ -81,4 +83,26 @@ test("the last deliberately checked game wins without reordering the series", ()
     team: "vct:x",
     sid: "1",
   });
+});
+
+test("only an independently valid committed side advances to a missing configured side", () => {
+  const a: Sample = shortcut(fresh(), history, 3)!;
+  const d = { ...blank(), own: "a", opponent: "b", cohorts: { a, b: fresh() } };
+  const inventory = { a: history, b: history };
+  expect(nextHistory(d, "a", inventory)).toBe("b");
+  expect(nextHistory(d, "b", inventory)).toBeUndefined();
+  expect(nextHistory({ ...d, own: "" }, "b", inventory)).toBeUndefined();
+  expect(nextHistory(d, "a", { a: history })).toBeUndefined();
+  expect(nextHistory({ ...d, direct: true }, "a", inventory)).toBeUndefined();
+  expect(
+    nextHistory(
+      { ...d, cohorts: { a: { ...a, from: "2026-02-30" } } },
+      "a",
+      inventory,
+    ),
+  ).toBeUndefined();
+  d.cohorts.b = toggle(fresh(), "0", "a");
+  expect(nextHistory(d, "a", inventory)).toBeUndefined();
+  d.cohorts.a = fresh();
+  expect(nextHistory(d, "b", inventory)).toBe("a");
 });

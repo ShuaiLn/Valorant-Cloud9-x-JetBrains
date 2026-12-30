@@ -6,7 +6,8 @@ import {
   type ReactNode,
 } from "react";
 import { bound, home, zoom } from "./projection";
-import { Attribution, Fullscreen, type usePlane } from "./Atlas";
+import { Radial, type Detail } from "./Radial";
+import { Fullscreen, type usePlane } from "./Atlas";
 import { lightDevice, Relief } from "./Relief";
 import {
   binding,
@@ -34,13 +35,15 @@ export function Scene({
   panel,
   title,
   describe,
+  hotspot,
   children,
 }: Common & {
   plane: Surface;
   input: Input;
   panel: string;
   title: string;
-  describe: (id: string) => ReactNode;
+  describe?: (id: string) => Detail;
+  hotspot?: (id: string, anchor: Point) => ReactNode;
   children?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null),
@@ -48,7 +51,8 @@ export function Scene({
   const [weak, drop] = useState(lightDevice),
     lose = useCallback(() => drop(true), []);
   const [selected, select] = useState<{ input: Input; id: string }>();
-  const resume = useRef(state.inspect);
+  const pinned = useRef(false);
+  const resume = useRef(hotspot ? undefined : state.inspect);
   const [generation, restore] = useState(0);
   const [width, resize] = useState(320);
   const drag = useRef<
@@ -119,6 +123,7 @@ export function Scene({
     };
   }, [input, size, view, raised, key, generation]);
   useLayoutEffect(() => {
+    pinned.current = false;
     const saved = resume.current;
     if (!layer.pending && saved?.panel === panel) {
       resume.current = undefined;
@@ -135,25 +140,73 @@ export function Scene({
       set({ inspect: undefined });
   }, [input, key, layer.pending]);
   useLayoutEffect(() => {
+    if (hotspot) return;
     if (chosen && state.inspect?.id !== chosen.id)
       set({ inspect: { key, id: chosen.id, panel } });
     else if (!selected && !resume.current && state.inspect?.panel === panel)
       set({ inspect: undefined });
   }, [selected]);
+  const closing = useRef<Animation[]>([]);
+  function dismiss(focus = false) {
+    pinned.current = false;
+    if (focus) canvas.current?.focus({ preventScroll: true });
+    const overlay = root.current?.querySelector<HTMLElement>(".sp-value");
+    if (
+      !overlay ||
+      document.documentElement.dataset.reduce === "true" ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      select(undefined);
+      return;
+    }
+    if (closing.current.length) return;
+    const exit = Array.from(
+      overlay.querySelectorAll(".sp-branch, line"),
+      (node) =>
+        node.animate(
+          node.tagName === "line"
+            ? [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }]
+            : [
+                { opacity: 1 },
+                {
+                  opacity: 0,
+                  transform:
+                    "translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.5)",
+                },
+              ],
+          { duration: 120, fill: "forwards", easing: "ease-in" },
+        ),
+    );
+    closing.current = exit;
+    exit[0].onfinish = () => {
+      if (closing.current === exit) select(undefined);
+    };
+  }
+  useLayoutEffect(
+    () => () => {
+      closing.current.forEach((a) => a.cancel());
+      closing.current = [];
+    },
+    [selected],
+  );
+  useLayoutEffect(() => {
+    if (selected && !chosen) select(undefined);
+  }, [selected, chosen]);
   useLayoutEffect(() => {
     if (!selected) return;
     const outside = (e: PointerEvent) => {
       if (
         !(e.target as Element).closest(".sp-plot,.sp-value,.sp-glass") ||
         !root.current?.contains(e.target as Node)
-      )
+      ) {
+        pinned.current = false;
         select(undefined);
+      }
     };
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        select(undefined);
-        canvas.current?.focus();
+        dismiss(true);
       }
     };
     document.addEventListener("pointerdown", outside);
@@ -163,8 +216,17 @@ export function Scene({
       document.removeEventListener("keydown", escape, true);
     };
   }, [selected]);
+  function resolve(e: React.PointerEvent<HTMLCanvasElement>) {
+    const b = e.currentTarget.getBoundingClientRect(),
+      ratio = size / b.width;
+    return hit.current?.pick(
+      [(e.clientX - b.left) * ratio, (e.clientY - b.top) * ratio],
+      12 * ratio,
+    )?.[0]?.id;
+  }
   function pick(id?: string) {
-    select(id && (!chosen || chosen.id !== id) ? { input, id } : undefined);
+    if (id && (!chosen || chosen.id !== id)) select({ input, id });
+    else if (chosen) dismiss();
   }
   return (
     <div
@@ -229,7 +291,23 @@ export function Scene({
             " supported samples. Arrow keys inspect, Shift and arrows pan. Plus and minus zoom."
           }
           style={{ opacity: heat ? state.opacity / 100 : 1 }}
+          onFocus={() => {
+            if (hotspot && !chosen) {
+              const first = marks.find(visible);
+              if (first) pick(first.id);
+            }
+          }}
+          onBlur={() => {
+            if (hotspot && !pinned.current) select(undefined);
+          }}
+          onPointerLeave={() => {
+            if (hotspot && !pinned.current && !drag.current) select(undefined);
+          }}
           onPointerDown={(e) => {
+            // A synthesized compatibility click must not activate a branch
+            // animating across the tapped position.
+            if (e.pointerType === "touch") e.preventDefault();
+            e.currentTarget.focus({ preventScroll: true });
             const p: Point = [e.clientX, e.clientY];
             drag.current = { start: p, last: p, moved: false };
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -237,7 +315,14 @@ export function Scene({
           onPointerCancel={() => (drag.current = undefined)}
           onPointerMove={(e) => {
             const d = drag.current;
-            if (!d) return;
+            if (!d) {
+              if (hotspot && !pinned.current && e.pointerType === "mouse") {
+                const id = resolve(e);
+                if (id !== (chosen && chosen.id))
+                  select(id ? { input, id } : undefined);
+              }
+              return;
+            }
             if (Math.hypot(e.clientX - d.start[0], e.clientY - d.start[1]) > 3)
               d.moved = true;
             if (d.moved) {
@@ -252,13 +337,12 @@ export function Scene({
             const d = drag.current;
             drag.current = undefined;
             if (!d || d.moved) return;
-            const b = e.currentTarget.getBoundingClientRect(),
-              ratio = size / b.width;
-            const matches = hit.current?.pick(
-              [(e.clientX - b.left) * ratio, (e.clientY - b.top) * ratio],
-              12 * ratio,
-            );
-            pick(matches?.[0]?.id);
+            const id = resolve(e);
+            if (hotspot) {
+              pinned.current =
+                !!id && (!pinned.current || (chosen && chosen.id) !== id);
+              select(id && pinned.current ? { input, id } : undefined);
+            } else pick(id);
           }}
           onKeyDown={(e) => {
             const delta = (
@@ -293,7 +377,10 @@ export function Scene({
                       ? list.length - 1
                       : 0
                     : (i + step + list.length) % list.length;
-            pick(list[j].id);
+            if (hotspot) {
+              pinned.current = false;
+              select({ input, id: list[j].id });
+            } else pick(list[j].id);
           }}
         />
         {point && (
@@ -304,27 +391,24 @@ export function Scene({
             }}
           />
         )}
+        {chosen &&
+          point &&
+          hotspot?.(chosen.id, [point[0] / size, point[1] / size])}
+        {chosen && point && describe && (
+          <Radial
+            key={chosen.id}
+            anchor={[point[0] / size, point[1] / size]}
+            detail={describe(chosen.id)}
+            close={() => dismiss(true)}
+          />
+        )}
       </div>
-      {chosen && (
-        <section className="sp-value" aria-live="polite">
-          {describe(chosen.id)}
-          <button
-            onClick={() => {
-              select(undefined);
-              canvas.current?.focus();
-            }}
-          >
-            Close
-          </button>
-        </section>
-      )}
       {outside > 0 && <small>{outside} offscreen · Fit to see all</small>}
       {children}
       {plane.metadata.donor && (
         <small>Historical reference · {String(plane.metadata.donor)}</small>
       )}
       <small>{layer.pending ? "Loading map…" : plane.metadata.reason}</small>
-      {art && <Attribution />}
     </div>
   );
 }

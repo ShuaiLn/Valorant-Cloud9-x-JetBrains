@@ -7,7 +7,7 @@ const fs = require("fs"),
   const code = await req("esbuild").build({
     stdin: {
       contents:
-        'export {observe} from "./src/observed";export {collect} from "./src/echocore/findings/observations";export {sample} from "./e2e/intelligenceSample";export {merge,rank} from "./src/echocore/findings/merge";export {inspect,analyze,pages,unpack} from "./src/echocore/intelligence/model"',
+        'export {Capacity,pack,unpack as expand,cost} from "./src/echocore/findings/capacity";export {observe} from "./src/observed";export {collect} from "./src/echocore/findings/observations";export {sample} from "./e2e/intelligenceSample";export {merge,rank} from "./src/echocore/findings/merge";export {inspect,analyze,pages,unpack} from "./src/echocore/intelligence/model"',
       resolveDir: process.cwd(),
     },
     bundle: true,
@@ -112,10 +112,10 @@ const fs = require("fs"),
   // Exercise only the production retention function with synthetic dependencies. No acquisition or capacity measurement.
   const s = fs.readFileSync("src/device-worker.ts", "utf8"),
     fn = s.slice(
-      s.indexOf("function retainEvidence("),
+      s.indexOf("async function retainEvidence("),
       s.indexOf("let universe:"),
     );
-  assert(fn.startsWith("function retainEvidence("));
+  assert(fn.startsWith("async function retainEvidence("));
   const js = req("esbuild").transformSync(fn, { loader: "ts" }).code;
   const run = new Function(
     "scouting",
@@ -123,9 +123,11 @@ const fs = require("fs"),
     "universe",
     "evidenceIndex",
     "invalidateFindings",
-    "bytes",
-    "indexBytes",
-    "indexLimit",
+    "ensure",
+    "meter",
+    "expand",
+    "pack",
+    "cost",
     js + ";return retainEvidence",
   );
   const { observe, collect } = lib.exports;
@@ -181,17 +183,22 @@ const fs = require("fs"),
     negative = testrow(1969),
     conflict = testrow(2026, true);
   const actual = new Map();
-  run(
-    new Map([["A", [positive]]]),
+  const { Capacity, pack, expand, cost } = lib.exports;
+  const meter = new Capacity();
+  await run(
+    new Map([["A", await pack([positive], meter)]]),
     new Map([["A", { index: { version: "synthetic" } }]]),
     [positive],
     actual,
     () => {},
-    new TextEncoder(),
-    () => 0,
-    8 * 1024 * 1024,
+    () => {},
+    meter,
+    (block) => expand(block, meter),
+    pack,
+    cost,
   )("A");
-  const evicted = JSON.parse(new TextDecoder().decode(actual.get("A").raw));
+  const evicted = await expand(actual.get("A").raw, meter);
+  assert.deepEqual(evicted, JSON.parse(JSON.stringify([positive])));
   const round = (rs) => analyze(rs, [], {}, true).rounds[0];
   assert.equal(round([positive]).actions[0].event.eventId, "raw2");
   assert.deepEqual(round(evicted).actions, round([positive]).actions);

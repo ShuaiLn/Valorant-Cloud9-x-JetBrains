@@ -1,3 +1,11 @@
+import {
+  advanced,
+  type Request as OperatorRequest,
+} from "../intelligence/advanced";
+import {
+  associations,
+  type AssociationQuery,
+} from "../intelligence/associations";
 import { analyze, inspect, pages } from "../intelligence/model";
 import { prefixLength } from "../services/envelope";
 import {
@@ -17,6 +25,8 @@ import {
 import { Capacity, pack, unpack, cost } from "./capacity";
 const bytes = new TextEncoder();
 export type Request = {
+  advanced?: OperatorRequest;
+  utility?: AssociationQuery;
   observations?: boolean;
   snapshot?: string;
   analysis?: import("../intelligence/model").Query;
@@ -36,6 +46,7 @@ type Compact = Omit<
   pool?: number;
 };
 export function runtime(meter = new Capacity()) {
+  const links = associations(meter);
   let projection:
     | { scope: string; final: boolean; key: string; parts: Uint8Array[] }
     | undefined;
@@ -55,6 +66,7 @@ export function runtime(meter = new Capacity()) {
     meter.set("projection", 0);
   }
   function invalidateFindings() {
+    links.clear();
     discardProjection();
     contributions = undefined;
     ranking = undefined;
@@ -354,7 +366,7 @@ export function runtime(meter = new Capacity()) {
     envelope?: (data: unknown) => unknown,
   ) {
     ensure();
-    if (value.id) return;
+    if (value.id || value.advanced || value.utility) return;
     if (value.analysis) {
       if (projection?.scope !== key) return;
       if (value.observations) {
@@ -387,5 +399,80 @@ export function runtime(meter = new Capacity()) {
     )
       return read(value, key, ranking.final, [], ensure, indexBytes, envelope);
   }
-  return { read, cached, invalidateFindings, meter, discardProjection };
+  async function dispatch(...args: Parameters<typeof read>) {
+    const [
+      value,
+      key,
+      complete,
+      rows,
+      ensure,
+      indexBytes,
+      envelope = (result: unknown) => ({ result }),
+    ] = args;
+    if (value.utility) {
+      if (value.id || value.advanced || value.analysis || value.revision)
+        throw Error("invalid");
+      meter.set("evidence", indexBytes());
+      return links.read(
+        rows,
+        key,
+        complete,
+        value.utility,
+        value.offset ?? 0,
+        value.snapshot,
+        ensure,
+        envelope,
+      );
+    }
+    if (!value.advanced) return read(...args);
+    ensure();
+    meter.set("evidence", indexBytes());
+    const final = complete && rows.every((r) => !!r.contribution);
+    const offset = value.offset ?? 0;
+    if (value.advanced) {
+      if (
+        !Number.isSafeInteger(offset) ||
+        offset < 0 ||
+        value.analysis ||
+        value.id ||
+        value.revision
+      )
+        throw Error("invalid");
+      const snapshot = await digest([
+        "operator-v1",
+        key,
+        final,
+        value.advanced,
+      ]);
+      ensure();
+      if (offset && snapshot !== value.snapshot) throw Error("cancelled");
+      const { refs, ...head } = await advanced(rows, value.advanced, final);
+      ensure();
+      if (offset && offset >= refs.length) throw Error("invalid");
+      const page = {
+        snapshot,
+        offset,
+        head: offset ? undefined : head,
+        refs: refs.slice(offset, offset + 100),
+        next: offset + 100 < refs.length ? offset + 100 : null,
+      };
+      const size = bytes.encode(JSON.stringify(envelope(page))).byteLength;
+      meter.temporary(size);
+      try {
+        if (size > 524288) throw Error("storage");
+        return page;
+      } finally {
+        meter.temporary(-size);
+      }
+    }
+    throw Error("invalid");
+  }
+  return {
+    dispatch,
+    read,
+    cached,
+    invalidateFindings,
+    meter,
+    discardProjection,
+  };
 }

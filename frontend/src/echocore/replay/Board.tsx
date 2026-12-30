@@ -25,22 +25,67 @@ import {
 
 import { type Person, type Camera, initialCamera } from "./identity";
 export { type Person, type Camera, initialCamera } from "./identity";
+// Share the existing validated public portrait across concurrent consumers
+// and short navigation transitions. Never retain an analysis or player key.
+type IconResource = {
+  pending: Promise<string>;
+  src?: string;
+  users: number;
+  timer?: number;
+};
+const portraits = new Map<string, IconResource>();
+function acquireIcon(url: string) {
+  let resource = portraits.get(url);
+  if (!resource) {
+    const created: IconResource = {
+      users: 0,
+      pending: portrait(url)
+        .then((blob) => {
+          if (portraits.get(url) !== created) throw Error("cancelled");
+          return (created.src = URL.createObjectURL(blob));
+        })
+        .catch((error) => {
+          if (portraits.get(url) === created) portraits.delete(url);
+          throw error;
+        }),
+    };
+    portraits.set(url, created);
+    resource = created;
+  }
+  clearTimeout(resource.timer);
+  resource.users++;
+  return resource;
+}
 export function AgentIcon({ name, url }: { name: string; url?: string }) {
-  const [image, set] = useState<{ url: string; src: string }>();
-  useEffect(() => {
+  const [image, set] = useState<{ url: string; src: string } | undefined>(
+    () => {
+      const src = url && portraits.get(url)?.src;
+      return url && src ? { url, src } : undefined;
+    },
+  );
+  useLayoutEffect(() => {
     if (!url) return;
-    let active = true,
-      src = "";
-    void portrait(url)
-      .then((blob) => {
-        if (!active) return;
-        src = URL.createObjectURL(blob);
-        set({ url, src });
+    const resource = acquireIcon(url);
+    let active = true;
+    void resource.pending
+      .then((src) => {
+        if (active)
+          set((current) =>
+            current?.url === url && current.src === src
+              ? current
+              : { url, src },
+          );
       })
       .catch(() => {});
     return () => {
       active = false;
-      if (src) URL.revokeObjectURL(src);
+      if (!--resource.users && portraits.get(url) === resource) {
+        resource.timer = window.setTimeout(() => {
+          if (resource.users || portraits.get(url) !== resource) return;
+          portraits.delete(url);
+          if (resource.src) URL.revokeObjectURL(resource.src);
+        }, 1000);
+      }
     };
   }, [url]);
   return image && image.url === url ? (
@@ -157,10 +202,9 @@ export function ReplayBoard({
       })),
     [participants, history, seconds, layer, legacy],
   );
-  const evidence = [
-    ...players,
-    ...paths.flatMap((p) => p.samples),
-  ].map((p) => p.xy);
+  const evidence = [...players, ...paths.flatMap((p) => p.samples)].map(
+    (p) => p.xy,
+  );
   const scene = surface(
     map?.name ?? "",
     info,

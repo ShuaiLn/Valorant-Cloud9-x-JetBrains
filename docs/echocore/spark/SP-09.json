@@ -1,0 +1,777 @@
+{
+  "id": "HANDOFF-SP-09-G10C-001",
+  "status": "SP-09 COMPLETED locally · CAP-04 PASS · G10C PASS · G1 and Production BLOCKED",
+  "start": "2026-12-28T16:42:14-08:00",
+  "stop": "2026-12-28T17:27:15-08:00",
+  "authority": "Spark 3.5.1 with owner amendments through UI-001. Local REQ-VISION-48-641 exception extended through SP-09 only. No release or SP-10 authorization.",
+  "planSHA256": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+  "baseline": "celeste-eureka from HANDOFF-SP-08-G10B-001. G10B ZIP matched the manifest. All 915 entries matched working tree and isolated restore, including owner changes. Shared strip, outcome, marks, roster and canonical map dependencies verified. See changes-sp09.json and G10C.json.",
+  "environment": "Windows 10.0.26300, i7-13700H, Python 3.12.8, existing Vite, local schema 020 and intercepted offline evaluation. Additive fields in existing Worker projection. No new analytical store, schema, server API, grant, hosted configuration, billing or dependency changes.",
+  "trace": {
+    "REQ-VISION-48-867": "AT-OUTCOME PASS · Shared RoundStrip, Overview first with team outcome. Removed the history table.",
+    "REQ-VISION-48-868": "AT-OUTCOME PASS · Exclusive Overview restored when empty and after game change. Noncontiguous 8,1,4 render in ascending order.",
+    "REQ-VISION-48-869": "AT-OUTCOME PASS · Four fields only. Cumulative known scores retain gaps and missing winners.",
+    "REQ-VISION-48-870": "AT-OUTCOME PASS · Map totals and recorded side strata. OT counted once. Unknown outcome and unknown side stay separate.",
+    "REQ-VISION-48-871": "AT-OUTCOME PASS · Round history omits event numbers, IDs and timestamps. Shared evidence remains available.",
+    "REQ-VISION-48-872": "AT-OUTCOME PASS · Dated team results in chronological order. Compare device membership to the frozen directory. Summary evidence remains separate from meetings.",
+    "REQ-VISION-48-873": "AT-OUTCOME PASS · Green W, red L and neutral unknown. Independent checkmark, border and keyboard outline.",
+    "REQ-VISION-48-874": "AT-OUTCOME PASS · Horizontal local scrolling and keyboard End reach round 28.",
+    "REQ-VISION-48-875": "AT-BRANCH PASS · Removed Key events table. Centered chronological spine with alternating branches for distinct observations.",
+    "REQ-VISION-48-876": "AT-BRANCH PASS · Opening, first death, plant and defuse icons. Multiple events per round and simultaneous markers.",
+    "REQ-VISION-48-877": "AT-BRANCH PASS · Intrinsic grid tracks size to each measured card. Narrow container uses one side. DOM order follows chronology.",
+    "REQ-VISION-48-878": "AT-BRANCH PASS · Exact event visit through existing resolver. Unordered observations have separate evidence. Restored selection, focus and scroll after Back.",
+    "REQ-VISION-48-879": "AT-BRANCH PASS · Deduplicate by scoped event identity. No routine samples, coordinate fields, UTC, gaps or deltas.",
+    "REQ-VISION-48-880": "AT-BRANCH PASS · Up to five scored and directly supported sentences through existing focus, eligibility and ranking.",
+    "REQ-VISION-48-881": "AT-BRANCH PASS · Preserved cumulative wins, Counter-Strategy and Similar Round Retrieval. No generation.",
+    "REQ-VISION-48-882": "AT-BRANCH PASS · Order by session, exact integer tick and source order before assigning sides.",
+    "REQ-VISION-48-883": "AT-BRANCH PASS · Round membership restricts event and ranking candidates before the five-row limit.",
+    "REQ-VISION-48-884": "AT-BRANCH PASS · Linked Findings heading with no count.",
+    "REQ-VISION-48-885": "AT-BRANCH PASS · No pagination in Match Overview.",
+    "REQ-VISION-48-886": "AT-BRANCH PASS · Shared reference-v2 merger and score. Resolve supporting match and round through the existing paged detail.",
+    "REQ-VISION-48-887": "AT-BRANCH PASS · Only available rows open shared detail. Empty and sparse selections retain their actual count.",
+    "REQ-VISION-48-888": "AT-LINEUP PASS · Removed Recorded composition and the repeated per-round display.",
+    "REQ-VISION-48-889": "AT-LINEUP PASS · Team and eligible lineup-round membership before limiting. Scoped index shared with Overview.",
+    "REQ-VISION-48-890": "AT-LINEUP PASS · Both horizontal groups use official AgentIcon lookup and accessible name fallback. Complete pairs show five per role.",
+    "REQ-VISION-48-891": "AT-LINEUP PASS · Name-only hover, keyboard focus and touch tooltip. Fixed-height slot outside overflow.",
+    "REQ-VISION-48-892": "AT-LINEUP PASS · Distinct games and rounds. Known 10 W, 2 L across two maps give 83.3%. Unknown outcomes excluded.",
+    "REQ-VISION-48-893": "AT-LINEUP PASS · Comparable map, patch, roster, observed side, ordered roles and sorted Agent multisets. Permutations merge and mirrors remain.",
+    "REQ-VISION-48-894": "AT-LINEUP PASS · Shared source facts, links, earlier compositions and common picks retained.",
+    "REQ-VISION-48-895": "AT-LINEUP PASS · Removed composition count and pagination for linked findings.",
+    "REQ-VISION-48-896": "AT-LINEUP PASS · Right-aligned Score XX/100 and common inspection with scoped evidence.",
+    "REQ-VISION-48-897": "AT-LINEUP PASS · Incomplete lineups shown as partial observations without complete-pair rates."
+  },
+  "shared": "641–653, 1110–1120, 1161–1162, C-I, C-Q and UI-001 retained. Existing identity, encrypted storage, access, expiry, stale reader, revocation, export and recovery gates inherited only within unchanged scopes. Preserve SP-07 shared Radar and SP-08 strip. No change to Utility sequences, bars, geometry, model methods, calibration or export policy. No new stage-wide counts claimed. SP-14 retains integrated verification.",
+  "acceptance": {
+    "Unit Test": "PASS · npm.cmd test -- --maxWorkers=2. 249 tests in 40 files. Includes conflict exclusion, round gaps, permutations, distinct maps, role reversal, mirrors, incomplete identity, partial outcomes, 1/3/5 deliveries, active round evidence, unsupported ranks and exact ticks.",
+    "Integration Test": "PASS · Offline application with real device Worker. Match Overview and Agent Composition against independent membership references. Compare dated directory winners by team, outcome tiles, unique event indices, grouped rates and counts, five linked rows and scoped detail. Preserved Counter-Strategy, Similar Round Retrieval, cumulative chart and sibling tabs.",
+    "E2E Test": "PASS locally · AT-OUTCOME, AT-BRANCH, AT-LINEUP and VR-17. Direct browser Back from default Replay workspace and Overview, explicit Return, exact event resolution and focus, 755 px strip restoration and map reset. No unauthorized source requests. Separate three-engine UI controls and mixed-source application.",
+    "Real-data Validation": "PASS · authorized local 1/3/5-series membership. Sample map 13–6, Attack 9/12, Defense 4/7. 30 distinct branches on that map visited and returned. Three-series R4 had zero eligible events. Verified empty state then replayed a supported round. Five-series recent form covers 5 and 12 selected map instances. Controlled OT, ties, missing tick and 1/2 + 9/10 remain separate.",
+    "Model Validation": "NOT_APPLICABLE · deterministic presentation only",
+    "Coach Evaluation": "NOT_APPLICABLE · no study or benefit claim",
+    "Build": "PASS · npm.cmd --prefix frontend run build, exit 0. TypeScript, Vite, 27 outputs, no source maps, 213 allowlisted files. Existing warnings, source and compiled leak checks clean."
+  },
+  "visual": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "timings": {
+        "cold": 71.9,
+        "warm": 30.2,
+        "fps": 59.88,
+        "interval": 16.7
+      },
+      "intervals": 223,
+      "bounds": 10,
+      "captures": 6,
+      "mixedSourceReads": [
+        1,
+        1
+      ]
+    },
+    "firefox": {
+      "version": "162.0",
+      "timings": {
+        "cold": 51,
+        "warm": 9,
+        "fps": 165.02,
+        "interval": 12.12
+      },
+      "intervals": 510,
+      "bounds": 10,
+      "captures": 6,
+      "mixedSourceReads": [
+        1,
+        1
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "timings": {
+        "cold": 29,
+        "warm": 27,
+        "fps": 66.67,
+        "interval": 20
+      },
+      "intervals": 604,
+      "bounds": 10,
+      "captures": 6,
+      "mixedSourceReads": [
+        1,
+        1
+      ]
+    }
+  },
+  "inspection": "Windows desktop, Playwright and installed Edge. Mixed application at 1440 and 360 in each engine. Controlled real components at all eight widths, rotation, CSS 200%, touch emulation, reduced motion, light and dark. Visually inspected timeline alignment, W/L and selection contrast, narrow reflow, fallback portraits and tooltip clearance, Replay and mixed-source navigation. Official catalog paths use existing pinned AgentIcon reader. Offline app shows initials. Controlled image decoder used nine synthetic PNG slots and one failure. No live portrait or native Safari verification.",
+  "timing": "20 independent cold pages, 60 warm strip changes, 20 tab cycles. Local click to second frame p95 ms, median FPS and p95 frame interval ms. WebKit settled cycle includes image readiness, focus, dismissal and chart readiness. Cold samples reused only after checking engine, host, fixture and bundle digests. Chromium and Firefox rapid sequences passed. Cached seek and unavailable-native limits inherited from the unchanged Replay renderer. No uncached download timing claim.",
+  "CAP04": {
+    "verdict": "PASS at local scope for SP-07–09. No retained duplicate product, new method or resource increase.",
+    "inherited": {
+      "SP-07": {
+        "report": "b83a5e78ea4af86e51a18316006366f2dde151af01977a50c462ece4da4952a9",
+        "inventory": "8de7273d4f56c9d46dc1e5dccff8fe01fd89afe55c568a01248408db42e96ad2",
+        "pairs": 22,
+        "peakControlled": 173145,
+        "peakEdge": 5194175,
+        "peakScratch": 8603062,
+        "request": 4163,
+        "response": 251064
+      },
+      "SP-08": {
+        "report": "f5db2be7c58d386b1f12a6686a33cdc59a3fdc3afeb78405931f75465a8f54ee",
+        "inventory": "67dc15db5f8c7f103c5abef352a289242a6e2d5e531157392e014e6c73280e75",
+        "pairs": 22,
+        "peakControlled": 181548,
+        "peakEdge": 5224280,
+        "peakScratch": 8637628,
+        "request": 4163,
+        "response": 251065
+      }
+    },
+    "columns": "fixture, series, mode, before, after, signed delta, retained peak, scratch peak, remaining hard headroom, peak prepared projection, request bytes, response bytes, evictions, projection sequence ms",
+    "paired": [
+      [
+        "regulation",
+        1,
+        "cold",
+        10934,
+        11172,
+        238,
+        11317,
+        96325,
+        8377436,
+        7674,
+        200,
+        29306,
+        0,
+        70.6
+      ],
+      [
+        "regulation",
+        1,
+        "split",
+        10934,
+        11172,
+        238,
+        11317,
+        96325,
+        8377436,
+        7674,
+        200,
+        29306,
+        0,
+        937.7
+      ],
+      [
+        "regulation",
+        3,
+        "cold",
+        18343,
+        18549,
+        206,
+        18620,
+        96325,
+        8370059,
+        8071,
+        200,
+        31162,
+        0,
+        103.2
+      ],
+      [
+        "regulation",
+        3,
+        "split",
+        18335,
+        18550,
+        215,
+        27711,
+        193275,
+        8370058,
+        8072,
+        200,
+        31162,
+        0,
+        1596.5
+      ],
+      [
+        "regulation",
+        5,
+        "cold",
+        25562,
+        25729,
+        167,
+        25786,
+        96325,
+        8362879,
+        8269,
+        200,
+        32937,
+        0,
+        132.5
+      ],
+      [
+        "regulation",
+        5,
+        "split",
+        25556,
+        25729,
+        173,
+        27843,
+        193275,
+        8362879,
+        8269,
+        200,
+        32937,
+        0,
+        1955
+      ],
+      [
+        "regulation",
+        10,
+        "cold",
+        43440,
+        43634,
+        194,
+        43688,
+        96325,
+        8344974,
+        8728,
+        200,
+        37403,
+        0,
+        170.9
+      ],
+      [
+        "regulation",
+        10,
+        "split",
+        43434,
+        43632,
+        198,
+        43686,
+        193275,
+        8344976,
+        8726,
+        200,
+        37403,
+        0,
+        2618.2
+      ],
+      [
+        "regulation",
+        11,
+        "cold",
+        47052,
+        47224,
+        172,
+        47289,
+        96828,
+        8341384,
+        8803,
+        200,
+        38300,
+        1,
+        168.8
+      ],
+      [
+        "regulation",
+        11,
+        "split",
+        47043,
+        47219,
+        176,
+        47285,
+        193275,
+        8341389,
+        8798,
+        200,
+        38300,
+        1,
+        2820.9
+      ],
+      [
+        "regulation",
+        25,
+        "cold",
+        97496,
+        97670,
+        174,
+        97707,
+        96830,
+        8290938,
+        10103,
+        200,
+        50741,
+        15,
+        271.7
+      ],
+      [
+        "regulation",
+        25,
+        "split",
+        97495,
+        97673,
+        178,
+        97706,
+        193275,
+        8290935,
+        10104,
+        200,
+        50740,
+        15,
+        4578.5
+      ],
+      [
+        "regulation",
+        50,
+        "cold",
+        187500,
+        187706,
+        206,
+        187727,
+        96830,
+        8200902,
+        12365,
+        200,
+        72946,
+        40,
+        502.9
+      ],
+      [
+        "regulation",
+        50,
+        "split",
+        187509,
+        187717,
+        208,
+        187725,
+        193275,
+        8200891,
+        12376,
+        200,
+        72946,
+        40,
+        8072.6
+      ],
+      [
+        "overtime",
+        1,
+        "cold",
+        14552,
+        14893,
+        341,
+        15162,
+        134620,
+        8373715,
+        10432,
+        200,
+        30619,
+        0,
+        90.2
+      ],
+      [
+        "overtime",
+        1,
+        "split",
+        14552,
+        14893,
+        341,
+        15162,
+        134620,
+        8373715,
+        10432,
+        200,
+        30619,
+        0,
+        1283.6
+      ],
+      [
+        "overtime",
+        3,
+        "cold",
+        23898,
+        24239,
+        341,
+        24425,
+        134620,
+        8364369,
+        10874,
+        200,
+        32747,
+        0,
+        133.9
+      ],
+      [
+        "overtime",
+        3,
+        "split",
+        23894,
+        24242,
+        348,
+        38538,
+        204162,
+        8364366,
+        10877,
+        200,
+        32747,
+        0,
+        2288.8
+      ],
+      [
+        "overtime",
+        5,
+        "cold",
+        33039,
+        33344,
+        305,
+        33529,
+        134620,
+        8355264,
+        11074,
+        200,
+        34537,
+        0,
+        165.2
+      ],
+      [
+        "overtime",
+        5,
+        "split",
+        33032,
+        33345,
+        313,
+        38670,
+        204162,
+        8355263,
+        11075,
+        200,
+        34537,
+        0,
+        2510
+      ],
+      [
+        "overtime",
+        11,
+        "cold",
+        60317,
+        60617,
+        300,
+        60803,
+        135325,
+        8327991,
+        11612,
+        200,
+        39892,
+        1,
+        208.3
+      ],
+      [
+        "overtime",
+        11,
+        "split",
+        60306,
+        60612,
+        306,
+        60798,
+        204162,
+        8327996,
+        11607,
+        200,
+        39892,
+        1,
+        3544.4
+      ]
+    ],
+    "offlineEdge": [
+      {
+        "n": 1,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 641136,
+        "returned": 704493,
+        "change": 63357,
+        "visits": 30,
+        "rounds": 19,
+        "recent": [
+          2
+        ],
+        "pairs": 2,
+        "findings": [
+          5,
+          5
+        ],
+        "memory": {
+          "Documents": [
+            2
+          ],
+          "JSEventListeners": [
+            573
+          ],
+          "Nodes": [
+            2142
+          ],
+          "JSHeapUsedSize": [
+            18438400
+          ]
+        },
+        "total": 704493,
+        "peak": 704493,
+        "peakScratch": 3305367,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "wire": 209813,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "settled": 0,
+        "decode": 1,
+        "errors": []
+      },
+      {
+        "n": 1,
+        "version": "159.0.4402.78",
+        "warm": true,
+        "cycles": 20,
+        "previous": 641136,
+        "returned": 704493,
+        "change": 63357,
+        "visits": 0,
+        "rounds": 19,
+        "recent": [
+          2
+        ],
+        "pairs": 2,
+        "findings": [
+          5,
+          5
+        ],
+        "memory": {
+          "Documents": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "JSEventListeners": [
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573,
+            573
+          ],
+          "Nodes": [
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136,
+            2136
+          ],
+          "JSHeapUsedSize": [
+            17221668,
+            17895528,
+            18105836,
+            18499444,
+            18702940,
+            18788040,
+            18959016,
+            19035984,
+            19231548,
+            19267104,
+            19353492,
+            19443972,
+            19515072,
+            19565804,
+            19594280,
+            19612388,
+            19640972,
+            19677392,
+            19692336,
+            19711352
+          ]
+        },
+        "total": 726639,
+        "peak": 726639,
+        "peakScratch": 3305367,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "wire": 236351,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "settled": 0,
+        "decode": 0,
+        "errors": []
+      },
+      {
+        "n": 3,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 3723296,
+        "returned": 3800351,
+        "change": 77055,
+        "visits": 0,
+        "rounds": 23,
+        "recent": [
+          12
+        ],
+        "pairs": 2,
+        "findings": [
+          5,
+          5
+        ],
+        "memory": {
+          "Documents": [
+            2
+          ],
+          "JSEventListeners": [
+            575
+          ],
+          "Nodes": [
+            2271
+          ],
+          "JSHeapUsedSize": [
+            18096024
+          ]
+        },
+        "total": 3800351,
+        "peak": 3800351,
+        "peakScratch": 8637628,
+        "tracks": 3739317,
+        "encrypted": 14380292,
+        "attempts": 8,
+        "received": 11909882,
+        "wire": 251064,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 3023,
+        "settled": 0,
+        "decode": 3,
+        "errors": [
+          "cancelled"
+        ]
+      },
+      {
+        "n": 5,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 5146006,
+        "returned": 5225938,
+        "change": 79932,
+        "visits": 0,
+        "rounds": 20,
+        "recent": [
+          5,
+          12
+        ],
+        "pairs": 2,
+        "findings": [
+          5,
+          5
+        ],
+        "memory": {
+          "Documents": [
+            2
+          ],
+          "JSEventListeners": [
+            570
+          ],
+          "Nodes": [
+            2207
+          ],
+          "JSHeapUsedSize": [
+            18081436
+          ]
+        },
+        "total": 5225938,
+        "peak": 5225938,
+        "peakScratch": 8637628,
+        "tracks": 5115631,
+        "encrypted": 10617415,
+        "attempts": 10,
+        "received": 14025455,
+        "wire": 172696,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 4163,
+        "settled": 0,
+        "decode": 5,
+        "errors": [
+          "cancelled"
+        ]
+      }
+    ],
+    "method": "From frontend run checks/cap.cjs chromium match and match-ot on G10B-restore/frontend and current sources. Frozen identical fixture digests, 20 regulation and 28 OT rounds. Core 1/3/5/11 plus 10/25/50 regulation. Cold and partial split delivery, evictions, cancellation, expiry, retry, fresh Worker and 20 repeated warm reads including A/B/A. Before/after peak, scratch, byte ownership, heap, timing, device traces and per-step histories retained privately. Inherit SP-07 overlapping radar, SP-08 profile, CAP-01 recovery and G9 ranking controls without reopening prior gates.",
+    "Q": "Independent series, side and win counts at every scale. Match.test.ts and device oracle separately compare ordered links, roles, exclusions, missing outcomes and 10/12 pooled wins. Reference-v2 identity, scoring and prior factor calculations unchanged. No fitting, paid work, operator or Utility changes.",
+    "limits": "8,388,608 B hard, 7,340,032 B working target. 524,288 B messages and 100 events. One encrypted series up to 96 MiB, ten resident histories and 32 MiB positions. No change to 18 attempts, 32 MiB transfer or per-file deadlines. Scratch separate. Absolute native allocation, GPU memory, geometry-only heap, device power and live network use unavailable.",
+    "lifecycle": "20 warm Edge tab, round, inspection, Replay and return cycles. One Worker, no pending jobs or dialogs on return. Stable analytical bytes, listener and node counts. JS heap varies with cache and compilation. Controls add no owner, recovery buffer or billable hold. Warm restoration decoded zero series. Prior recovery and reader counters apply only to unchanged paths. Controlled 11-series eviction retained. No held-out, live or hosted workloads."
+  },
+  "attempts": [
+    "Corrected the initial JSX delimiter and optional mark typing. The first grouping change accidentally narrowed Common Agents by side. Restored the original full pick denominator and scoped only the pair rates. Fixed unsupported fixture pool and independent OT expectation. Radar mask enumeration reached the unchanged five-second test timeout under load. Passed with limited test concurrency.",
+    "Offline application launcher first lacked isolated configuration and then used an unprivileged directory check. Used the established backend loaders and dedicated isolated profile. No new privileges or shared changes.",
+    "Initial Back from the combined Replay page returned to Selection because the fragment already matched. Verified the canonical Overview path and then corrected the original same-fragment branch. Deep returns exposed document anchoring and scroll clamping. Restored scoped offsets while layout grows, disconnecting on input or completion. Retested every branch from the original route.",
+    "Initial crop exposed global tooltip positioning and blank tooltip borders. Isolated the measured name slot, fixed tap ownership and rechecked. Three-series unranked observations were cancelled when the ranked view took ownership. Confirmed command with counters, all expected outcomes and links, three decodes and no pending work. Five-series cancellation matches SP-08.",
+    "WebKit six-origin navigation exposed three test-monitor exceptions from non-array round fields. Restricted the observer to analytical arrays and compact chronology. TypeScript passed again. Final WebKit Moments verified Findings, Evidence, Coach Briefing, Match Overview, Utility and Operator exact navigation with no page errors.",
+    "First Chromium cold sample under simultaneous load exceeded target. Isolated delivery passed. WebKit initially intercepted local blob URLs. Allowed local decode only. Rapid WebKit remounts before image/chart settlement measured 26–28 ms p95, including with interception removed. Chart-only delay did not fix this and was reverted. Full measured cycles waiting for rendered controls and chart, exercising focus and Escape, met 20 ms. Keep the rapid-switch result as a separate limitation."
+  ],
+  "evidence": {
+    "directory": "D:/Temp/Spark-SP09-1642",
+    "sha256": "25412d5fd03c297456d72a2710a01c17f2c45a89ed70708d5513f4b1962ee211",
+    "inventory": "evidence.json",
+    "recovery": "G10C.zip, SHA-256, G10C.json, verified isolated restore. Use protected G10B for rollback with matching readers, scope and rights checks. Private data excluded."
+  },
+  "management": "Reviewed six historical management files without change. Historical 72/78, 278 edges and ten phases. Isolated PostgreSQL stopped. Source-only overlay, no commit or publication.",
+  "remaining": "G1, Production, native Safari, physical phone, lower-power, judge access, hosted and owner review remain open. Preserve ISSUE-008, VERIFY-037, backup and scheduler holds. No SP-10 work.",
+  "next": "STOP. After separate authorization and 641 clearance or extension verify G10C, player identity, custody, kill and economy inputs before SP-10."
+}

@@ -28,6 +28,8 @@ export async function deviceJourney(
     failRaw?: boolean;
     retryDirectory?: boolean;
     warm?: boolean;
+    // Reload stress uses the same page, interception and cumulative counters.
+    reenter?: boolean;
     exact?: string[];
     own?: string[];
   },
@@ -96,8 +98,8 @@ export async function deviceJourney(
     compressedBytes = 0,
     violations = 0,
     exceptions = 0;
-  page.on("pageerror", () => exceptions++);
-  await context.route("**/*", async (route) => {
+  if (!preparation?.reenter) page.on("pageerror", () => exceptions++);
+  if (!preparation?.reenter) await context.route("**/*", async (route) => {
     const req = route.request(),
       url = new URL(req.url());
     if (url.origin === baseURL) {
@@ -192,7 +194,7 @@ export async function deviceJourney(
     }
     return route.abort();
   });
-  await page.goto("/");
+  if (!preparation?.reenter) await page.goto("/");
   if (!preparation?.warm) {
     await page.getByLabel("Access code").fill(process.env.EVIDENCE_SESSION!);
     await page.getByLabel("Access code").press("Enter");

@@ -1,0 +1,2184 @@
+{
+  "id": "HANDOFF-SP-11-G11B-001",
+  "status": "SP-11 implemented locally, acceptance BLOCKED. G11B BLOCKED. No completion credit. G1 and Production BLOCKED.",
+  "start": "2026-12-28T21:47:53-08:00",
+  "stop": "2026-12-28T22:33:31-08:00",
+  "authority": "EchoCore 2.0 Spark Revision 3.5.1 with existing owner amendments. Owner authorized local SP-11 under REQ-VISION-48-641 only through this stage. No hosted operations or release.",
+  "planSHA256": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+  "sourceSHA256": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+  "referenceSHA256": {
+    "word/media/image16.png": "c66b02387d29fb8b43b131c64cd155870fd5db6b8173a402d207318773ed0e5e"
+  },
+  "baseline": "HANDOFF-SP-10-G11A-001 on celeste-eureka at d1eb8e836987dfe1b345ca8a22d9df17e36e644f plus existing working changes. 930 manifest, source and isolated restore pairs verified against G11A. No earlier stage reopened.",
+  "environment": "Local Windows 10.0.26300 · 13th Gen Intel(R) Core(TM) i7-13700H · standard desktop browser runs, power state unavailable. Approved Python 3.12.8, existing frontend dependencies, disposable PostgreSQL schema 020 stopped. No server, grant, schema, storage, provider, Worker limit or dependency change.",
+  "implementation": [
+    "Five default-closed modules use the existing granted selection, device and project Findings dispatch, reference-v2 merge and ordering, SP-10 weapon evidence, original replay visits, personal draft and shared ECharts renderer. Ephemeral advanced references paged at 100. No independent persistent product. No API v1, schema, grant, hosting, dependency, credential, analytical budget or storage-policy change.",
+    "Counts use fully eligible map means and pooled rates with separate H/N and known endings. Strict history requires earlier completion and exact identity, patch, map, side, lineup and Agent. Selected Matches remains partitioned. Agent statistics are descriptive across current and earlier selected same-map and patch memberships. MR12 segmentation requires observed R12/R13 switch. No inferred zones, purchases or transfers.",
+    "Operator-round-v1 and operator-player-v1 are experimental and separate from general retrieval. The local design predeclares an opening horizon of at most 30 seconds from freeze end, shortened to the earlier supported endpoint. Only pre-horizon features score. Missing timing is not redistributed. Exact score, coverage, chronology, game, round and player order, two per series, five per tier. Only earlier comparable profiles can enter a separately tested cross-team calculation. The production dispatch has no path to qualify those profiles or accept a qualification flag.",
+    "Player, side, target and scope key reads. Section retry is local and cross-team permission lives only in the active query. Conditional counter requires a final corroborated defensive holding pattern, three occurrences and two series under the shared recurrence rule. No general teammate or raw-position inference."
+  ],
+  "trace": {
+    "REQ-VISION-48-949": "AT-TEND | PASS local | Attack and Defense bars with known opportunities, explicit exclusions and no inferred preference.",
+    "REQ-VISION-48-950": "AT-TEND | PASS local | Verified MR12 switch, overlapping post-pistol flag, early and late halves, OT and unknown format suppression.",
+    "REQ-VISION-48-951": "AT-TEND | PASS local | Five distinct opener measures and known denominators. Descriptive only.",
+    "REQ-VISION-48-952": "AT-TEND | PASS local | Agent portraits and supported bars across earlier selected series with the same player, team, map and patch.",
+    "REQ-VISION-48-953": "AT-TEND | BLOCKED historical position accuracy | Reviewed zone gate, matched observations, distinct rounds and exact Replay references implemented. Controlled logic and historical suppression PASS. No independently registered map and patch pair or historical zone truth.",
+    "REQ-VISION-48-954": "AT-TEND | PASS local | SP-10 freeze-end player equipment, verified custody and qualified nonholder comparison only.",
+    "REQ-VISION-48-955": "AT-TEND | PASS local | Two-series credit trend with open gaps, marked possession and keyboard round selection.",
+    "REQ-VISION-48-956": "AT-TEND | PASS local | Direct transactions remain distinct from held, used, purchased and unknown source.",
+    "REQ-VISION-48-957": "AT-TEND | PASS local | Observed runs break at missing, unknown and absent custody.",
+    "REQ-VISION-48-958": "AT-TEND | PASS local | Only opposing OP First Blood counts.",
+    "REQ-VISION-48-959": "AT-TEND | PASS local | Confirmed first opposing deaths in holder rounds.",
+    "REQ-VISION-48-960": "AT-TEND | PASS local | Qualified holder contests only. Other wins and unknown openers disclosed.",
+    "REQ-VISION-48-961": "AT-TEND | PASS local | Team wins among known endings after OP openers.",
+    "REQ-VISION-48-962": "AT-TEND | PASS local | Team wins among known endings after holder opening deaths.",
+    "REQ-VISION-48-963": "AT-TEND | PASS local | First observed possession is separate from acquisition.",
+    "REQ-VISION-48-964": "AT-TEND | PASS local | Same freeze tick and full five required for the team sum.",
+    "REQ-VISION-48-965": "AT-TEND | PASS local | Disjoint H and N with separately known endings.",
+    "REQ-VISION-48-966": "AT-TEND | PASS local | Only verified SP-10 retained instances. No retention inferred from loadout.",
+    "REQ-VISION-48-967": "AT-TEND | PASS local | Only matched SP-10 drop and pickup transfers qualify for recovery.",
+    "REQ-VISION-48-968": "AT-INSIGHT | PASS local | Scoped Operator Tactical Insights with unrelated observations excluded.",
+    "REQ-VISION-48-969": "AT-INSIGHT | PASS local | Player-bound custody, attributed events, opening loss, outcome and OP transactions. No unverified teammate relation.",
+    "REQ-VISION-48-970": "AT-INSIGHT | PASS local | Evidence sample, series, rounds and coverage with direct replay.",
+    "REQ-VISION-48-971": "AT-INSIGHT | PASS local | Reference-v2 ranking after scoping and merging. Six show three, four or five show all.",
+    "REQ-VISION-48-972": "AT-INSIGHT | PASS local | Conditional defensive counter includes pattern, evidence, risk, response, rounds and briefing action.",
+    "REQ-VISION-48-973": "AT-INSIGHT | PASS local | Controlled T8 eight of twelve and exact R3, R4, R6, R7, R8, R9, R11, R12. No observed angle claim.",
+    "REQ-VISION-48-974": "AT-INSIGHT | PASS local | Inspection dialog and exact source Replay action.",
+    "REQ-VISION-48-975": "AT-INSIGHT | PASS local | Suppressed without qualifying player evidence.",
+    "REQ-VISION-48-976": "AT-INSIGHT | PASS local | One response per canonical supported defensive pattern.",
+    "REQ-VISION-48-977": "AT-INSIGHT | PASS local | Recurrence and finality required. No one-series recommendation.",
+    "REQ-VISION-48-978": "AT-INSIGHT | PASS local | Scoped and revision-checked briefing insertion with exact evidence, earliest expiry and duplicate suppression.",
+    "REQ-VISION-48-979": "AT-HISTORY | PASS local | Comparison independent of foreground, card and timeline.",
+    "REQ-VISION-48-980": "AT-HISTORY | PASS local | Pooled rates and per-eligible-map count means with signed current minus prior changes.",
+    "REQ-VISION-48-981": "AT-HISTORY | PASS local | Exact player, team, side, map, raw patch, lineup and Agent for strict comparisons.",
+    "REQ-VISION-48-982": "AT-HISTORY | PASS local | Current game and participating rounds only.",
+    "REQ-VISION-48-983": "AT-HISTORY | PASS local | Explicit granted frozen selection partitioned by compatible game identities.",
+    "REQ-VISION-48-984": "AT-HISTORY | PASS local | Earlier completed distinct series only. Future, active and unresolved order excluded.",
+    "REQ-VISION-48-985": "AT-HISTORY | PASS local | Field support, source rounds, exclusions and small-sample warnings below three series.",
+    "REQ-VISION-48-986": "AT-SIMILAR | PASS local | First confirmed holder by default. Explicit nonholder requires a deliberate move.",
+    "REQ-VISION-48-987": "AT-SIMILAR | PASS experimental only | Experimental versioned holder and round features with 70-point minimum, stage, pre-round margin, loadout, Agent and 30-second cutoff.",
+    "REQ-VISION-48-988": "AT-SIMILAR | PASS local | Original candidate identity, outcome, kills, score and coverage. Candidate Replay verified on controlled input.",
+    "REQ-VISION-48-989": "AT-SIMILAR | PASS fail-closed | Separate other-team request denied without independent validation. No additional grant or background widening.",
+    "REQ-VISION-48-990": "AT-SIMILAR | PASS local | Visible unsupported query and no ordinary retrieval fallback.",
+    "REQ-VISION-48-991": "AT-SIMILAR | BLOCKED independent study | Controlled sensitivity and independent ordering checked. Blinded grouped relevance judgments and independent player qualification unavailable for both tiers.",
+    "REQ-VISION-48-992": "AT-SIMILAR | PASS local controls | Opt-in clears on changed query and return. Ranks stay separate.",
+    "REQ-VISION-48-993": "AT-PROGRESS | PASS local | Centered six tabs, responsive panels, gold possession, red selection and compact disclosures.",
+    "REQ-VISION-48-994": "AT-PROGRESS | PASS local | Section-specific pending state with measured return heights. Initial size is approximate until evidence arrives.",
+    "REQ-VISION-48-995": "AT-PROGRESS | PASS local | Sticky score and avatar hit testing across application journeys.",
+    "REQ-VISION-48-996": "AT-PROGRESS | PASS local | Shared measured navigation inset and keyboard focus checks.",
+    "REQ-VISION-48-997": "AT-PROGRESS | PASS local | All five sections initially closed. No advanced request before expansion.",
+    "REQ-VISION-48-998": "AT-PROGRESS | PASS local | Independent Economy failure and scoped retry. No stale completion after player change.",
+    "REQ-VISION-48-999": "AT-PROGRESS | PASS local | Revalidated return with exact selection, comparison, disclosure, focus and scroll. External consent never restored."
+  },
+  "gates": {
+    "AT-TEND": "BLOCKED for REQ-VISION-48-953 historical position accuracy. Local numerical, interaction and suppression checks retained. PASS local numerical and UI cases. T5 3/9, 4/13, 1/5, 600/1950 and 1/3 versus 6/9. T6 3/5, 2/3, 1/2. T7 disjoint outcomes, gaps and same-tick sums. Positive registered positions BLOCKED under SP-04. No registered role or teammate utility relation is assumed.",
+    "AT-INSIGHT": "PASS local. 445 unrelated facts excluded. An isolated observation stays descriptive. Six qualifying insights, initial three, View More, exact T8 support and one draft entry on double activation. Live positive counter evidence not claimed.",
+    "AT-HISTORY": "PASS local controlled comparisons. T9 differences -13 pp, -2, +1, +8 pp and -300. Membership, held-out future, alias, patch, map, unknown field and pooled rates tested. Authorized history is sparse. No independently qualified widened tiers.",
+    "AT-SIMILAR": "BLOCKED for qualification. Local deterministic controls and reference checks PASS. R8 query resolves B/N R4 held4, not A/M R8. Experimental 92.5, 100, 95, 85 with 85 coverage and low-support abstention. Controlled cross-team sensitivity only. No independent blinded grouped relevance study on either tier. Keep RISK-07 active.",
+    "AT-PROGRESS": "PASS local interactive tests including throttled expansion, Economy-only retry, pending player replacement, closed cleanup, original guard on Replay, exact return and reset. No claim of pixel-identical first expansion height for an unknown result population.",
+    "VR-16": "PASS local S16 collision correction. All five avatars independently focused and hit-tested under measured score and local navigation. Initial screenshot disclosed scrolled text behind score. Final opaque measured score row verified on 1440, 1280 and 360 in three engines. Prior radar consumer and player eligibility unchanged.",
+    "CAP-06": "PASS local retained capacity, controlled ordering, release and reconstruction. See independent performance failures and acquisition limits. No claim of real 10 or 25 series, hosted capacity, or external relevance.",
+    "Performance": "FAIL standard-device 20 ms p95. WebKit rapid remounts and Match complete cycle remain above target. Operator complete cycle passed on final measurement. Do not clear through averaging.",
+    "G11B": "BLOCKED. Preserve the 20 ms performance failure and missing independent similarity evaluation. No advancement to SP-12.",
+    "G1": "BLOCKED under REQ-VISION-48-641. The local exception expires at SP-11.",
+    "Production": "BLOCKED. No release or owner approval."
+  },
+  "validation": {
+    "Unit Test": "PASS 282 tests in 42 files including 11 focused numerical and membership cases.",
+    "Integration Test": "PASS scoped Worker, real Edge comparisons, shared draft, cancellation, retry, expiry, restoration and 219 allowlisted sources producing 27 byte-identical outputs. No source maps or compiled leak pattern matches.",
+    "E2E Test": "FAIL performance. Local functional and visual cases passed on Chromium, Firefox, WebKit and applicable Edge paths.",
+    "Real-data Validation": "PASS scoped 1, 3 and 5 series authorized offline comparisons only. Positive independent candidate relevance and registered zone validation BLOCKED.",
+    "Model Validation": "BLOCKED independent blinded judgments on player and round tiers. No external model calls.",
+    "Coach Evaluation": "NOT_RUN no authorized study or benefit claim."
+  },
+  "browser": {
+    "chromium": {
+      "operator": {
+        "version": "160.0.8195.19",
+        "fixture": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+        "bundle": "124aa14d682c26af2ef425b37f2c85658cb19ff1cd480025d8a2805b6f24e228",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 28.899999991059303,
+          "warm": 30.900000005960464,
+          "fps": 59.880239520962,
+          "interval": 16.799999999999272
+        },
+        "frames": 534,
+        "rapidP95": null,
+        "rapidIntervals": 0,
+        "captures": 16,
+        "bounds": 20
+      },
+      "match": {
+        "version": "160.0.8195.19",
+        "fixture": "58af06a327de361fb7bb0cc740f005b0d694694971eb0d73634f3c0293306c0f",
+        "bundle": "e172025404063fd1e5540900786e5201dd517b32347846b5499cec5f2c7d0e2f",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 64.90000000596046,
+          "warm": 30.100000008940697,
+          "fps": 59.88023952095874,
+          "interval": 16.700000000000728
+        },
+        "frames": 343,
+        "rapidP95": null,
+        "rapidIntervals": 0,
+        "captures": 6,
+        "bounds": 10
+      },
+      "advanced": {
+        "version": "160.0.8195.19",
+        "bounds": 20,
+        "cycles": 20,
+        "candidate": "B/N R4 held4",
+        "calls": 122,
+        "start": {
+          "closed": {
+            "dom": 249,
+            "heap": 24038407,
+            "requests": 22
+          },
+          "open": {
+            "dom": 682,
+            "heap": 21467352,
+            "requests": 27
+          }
+        },
+        "last": {
+          "closed": {
+            "dom": 249,
+            "heap": 28574389,
+            "requests": 117
+          },
+          "open": {
+            "dom": 682,
+            "heap": 31716138,
+            "requests": 122
+          }
+        }
+      }
+    },
+    "firefox": {
+      "operator": {
+        "version": "162.0",
+        "fixture": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+        "bundle": "124aa14d682c26af2ef425b37f2c85658cb19ff1cd480025d8a2805b6f24e228",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 12,
+          "warm": 10,
+          "fps": 165.0165016501789,
+          "interval": 6.06000000000131
+        },
+        "frames": 946,
+        "rapidP95": null,
+        "rapidIntervals": 0,
+        "captures": 16,
+        "bounds": 20
+      },
+      "match": {
+        "version": "162.0",
+        "fixture": "58af06a327de361fb7bb0cc740f005b0d694694971eb0d73634f3c0293306c0f",
+        "bundle": "e172025404063fd1e5540900786e5201dd517b32347846b5499cec5f2c7d0e2f",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 39,
+          "warm": 10,
+          "fps": 165.0165016501541,
+          "interval": 6.0600000000004
+        },
+        "frames": 641,
+        "rapidP95": null,
+        "rapidIntervals": 0,
+        "captures": 6,
+        "bounds": 10
+      },
+      "advanced": {
+        "version": "162.0",
+        "bounds": 20,
+        "cycles": 20,
+        "candidate": "B/N R4 held4",
+        "calls": 122,
+        "start": {
+          "closed": {
+            "dom": 249,
+            "requests": 22
+          },
+          "open": {
+            "dom": 682,
+            "requests": 27
+          }
+        },
+        "last": {
+          "closed": {
+            "dom": 249,
+            "requests": 117
+          },
+          "open": {
+            "dom": 682,
+            "requests": 122
+          }
+        }
+      }
+    },
+    "webkit": {
+      "operator": {
+        "version": "27.2",
+        "fixture": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+        "bundle": "1f108d3b8405287c3cbc46e9dea8b562fbc8e1d8f133acf6dcf77457211f5e6d",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 25,
+          "warm": 26,
+          "fps": 71.42857142857143,
+          "interval": 18
+        },
+        "frames": 819,
+        "rapidP95": 32,
+        "rapidIntervals": 79,
+        "captures": 16,
+        "bounds": 20
+      },
+      "match": {
+        "version": "27.2",
+        "fixture": "58af06a327de361fb7bb0cc740f005b0d694694971eb0d73634f3c0293306c0f",
+        "bundle": "e172025404063fd1e5540900786e5201dd517b32347846b5499cec5f2c7d0e2f",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 30,
+          "warm": 27,
+          "fps": 66.66666666666667,
+          "interval": 23
+        },
+        "frames": 481,
+        "rapidP95": 31,
+        "rapidIntervals": 39,
+        "captures": 6,
+        "bounds": 10
+      },
+      "advanced": {
+        "version": "27.2",
+        "bounds": 20,
+        "cycles": 20,
+        "candidate": "B/N R4 held4",
+        "calls": 122,
+        "start": {
+          "closed": {
+            "dom": 249,
+            "requests": 22
+          },
+          "open": {
+            "dom": 682,
+            "requests": 27
+          }
+        },
+        "last": {
+          "closed": {
+            "dom": 249,
+            "requests": 117
+          },
+          "open": {
+            "dom": 682,
+            "requests": 122
+          }
+        }
+      }
+    }
+  },
+  "journeys": [
+    {
+      "engine": "chromium",
+      "name": "Mixed",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 7276
+    },
+    {
+      "engine": "chromium",
+      "name": "Mixed",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 7539
+    },
+    {
+      "engine": "firefox",
+      "name": "Mixed",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10134
+    },
+    {
+      "engine": "firefox",
+      "name": "Mixed",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 8798
+    },
+    {
+      "engine": "webkit",
+      "name": "Mixed",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 9374
+    },
+    {
+      "engine": "webkit",
+      "name": "Mixed",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 9427
+    },
+    {
+      "engine": "chromium",
+      "name": "Moments",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 43774
+    },
+    {
+      "engine": "firefox",
+      "name": "Moments",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 63334
+    },
+    {
+      "engine": "webkit",
+      "name": "Moments",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 52394
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 9469
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10418
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 8481
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 12193
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 12526
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10581
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10633
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 12413
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10659
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 8591
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 7196
+    },
+    {
+      "engine": "chromium",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 7144
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 11105
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 9654
+    },
+    {
+      "engine": "firefox",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 9359
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 1280,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 10631
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 1440,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 11268
+    },
+    {
+      "engine": "webkit",
+      "name": "Operator",
+      "width": 360,
+      "status": "PASS",
+      "errors": 0,
+      "elapsed": 11076
+    }
+  ],
+  "performance": {
+    "before": {
+      "operator": {
+        "version": "27.2",
+        "fixture": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+        "bundle": "4ed289c992be52f9be21707f9bfb7859a878cecb245255e69f910e498e31f614",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 28,
+          "warm": 27,
+          "fps": 71.42857142857143,
+          "interval": 23
+        },
+        "frames": 972,
+        "rapidP95": 32,
+        "rapidIntervals": 79,
+        "captures": 16,
+        "bounds": 20
+      },
+      "match": {
+        "version": "27.2",
+        "fixture": "58af06a327de361fb7bb0cc740f005b0d694694971eb0d73634f3c0293306c0f",
+        "bundle": "3ba7b99eb0f8c3c05b0b0fd3883bb5ec1f777c5778a3cbbdbc024d25d11ce9ef",
+        "cycles": 20,
+        "cold": 20,
+        "warm": 60,
+        "measurements": {
+          "cold": 37,
+          "warm": 27,
+          "fps": 66.66666666666667,
+          "interval": 28
+        },
+        "frames": 613,
+        "rapidP95": 45,
+        "rapidIntervals": 39,
+        "captures": 6,
+        "bounds": 10
+      }
+    },
+    "previous": "SP-10 WebKit rapid 29/32 ms and complete 17/20 ms Operator/Match.",
+    "protocol": "Chromium, Firefox and WebKit. 20 new-page and 60 warm interactive samples, 20 complete cycles and separate WebKit rapid loop. Advanced host 20 light/dark layouts per engine, orientation, zoom, 44px actions, touch, keyboard, reduced motion and 20 complete open/close cycles plus dedicated 40-cycle Chromium GC probe. Controlled portraits and offline initial fallbacks. Reviewed S16 and actual application captures.",
+    "additional": "Windows WebKit emulation on same browser build and standard host. Original operator.cjs 20 unmount/remount pairs, two rAF waits per draw, match.cjs --remount 40 alternating views, 39 intervals. Separate 20 complete cycles with original interaction waits. Quantile ceil(0.95*n)-1 on all intervals. Preserve 1 ms, 2 ms, startup, long and GC frames. rAF callbacks are a proxy, not physical presentation. No smoothing or resampling.",
+    "diagnosis": "Eliminated redundant general retrieval on Operator, synchronous rail geometry reads during commit and immediate duplicate chart resize. Shared only validated public portrait object URLs with bounded post-unmount disposal. Transient probe with precomputed data and initials still exceeded 20 ms. Idle and simple paint controls reached 17/16 ms. Remount cost remains above budget. Component attribution alone does not establish a browser defect.",
+    "attempts": "Initial missing browser cache path corrected with existing authorized cache. perf1 failed native details timing and content-visibility geometry, both reverted. perf2 WebKit Operator rapid/complete 32/23, Match 42/22. perf3 46/25 and 39/24. Full frame vectors and final equivalent workloads retained. No claim that optimization reliably resolves jitter."
+  },
+  "capacity": {
+    "base": "49fe54837e6c842f57caac7b0c25431524b9fba7de9af43ecb794cb614ba3456",
+    "post": "741530924d0fc761233c128687619c1d1c985deedd1ea5201497538b24dfab3d",
+    "fixture": "15d793b78b2dadefe801b85af6b68e069ac4db783ee852235711a6e94e1ca886",
+    "browser": "160.0.8195.19",
+    "columns": [
+      "n",
+      "mode",
+      "baseline",
+      "after",
+      "change",
+      "headroom",
+      "peak",
+      "temporary",
+      "request",
+      "response",
+      "pageHeap",
+      "workerHeap",
+      "owners",
+      "loadMs",
+      "rebuildMs",
+      "cycles",
+      "pages",
+      "evictions",
+      "anchors",
+      "expected",
+      "digest"
+    ],
+    "paired": [
+      [
+        1,
+        "cold",
+        6452,
+        6525,
+        73,
+        8382083,
+        8276,
+        97025,
+        186,
+        41101,
+        1103251,
+        null,
+        {
+          "core/s0": 3552,
+          "projection": 2973
+        },
+        17.3,
+        14.1,
+        2,
+        5,
+        0,
+        56,
+        [],
+        "58633d53921d61921781949bd07bfd3f3b5bae3cf36e7c1fb758c914950fcfe2"
+      ],
+      [
+        1,
+        "split",
+        6452,
+        6525,
+        73,
+        8382083,
+        8276,
+        97025,
+        186,
+        41101,
+        1217347,
+        null,
+        {
+          "core/s0": 3552,
+          "projection": 2973
+        },
+        14.5,
+        13.1,
+        22,
+        5,
+        0,
+        56,
+        [],
+        "58633d53921d61921781949bd07bfd3f3b5bae3cf36e7c1fb758c914950fcfe2"
+      ],
+      [
+        3,
+        "cold",
+        13812,
+        13994,
+        182,
+        8374614,
+        16729,
+        97033,
+        249,
+        42805,
+        1205915,
+        null,
+        {
+          "core/s0": 3552,
+          "core/s1": 3556,
+          "core/s2": 3560,
+          "projection": 3326
+        },
+        29.7,
+        38.5,
+        2,
+        6,
+        0,
+        172,
+        [
+          [
+            "s2",
+            1,
+            100,
+            100
+          ],
+          [
+            "s2",
+            3,
+            100,
+            100
+          ],
+          [
+            "s1",
+            1,
+            100,
+            100
+          ],
+          [
+            "s1",
+            3,
+            100,
+            100
+          ]
+        ],
+        "16ee0134430f051412182a95ecddfa39975c38bf377fa8be4879c282a6288af3"
+      ],
+      [
+        3,
+        "split",
+        13815,
+        13997,
+        182,
+        8374611,
+        16733,
+        97033,
+        249,
+        42805,
+        1295199,
+        null,
+        {
+          "core/s1": 3556,
+          "core/s0": 3552,
+          "core/s2": 3560,
+          "projection": 3329
+        },
+        26.5,
+        26.2,
+        22,
+        6,
+        0,
+        172,
+        [
+          [
+            "s2",
+            1,
+            100,
+            100
+          ],
+          [
+            "s2",
+            3,
+            100,
+            100
+          ],
+          [
+            "s1",
+            1,
+            100,
+            100
+          ],
+          [
+            "s1",
+            3,
+            100,
+            100
+          ]
+        ],
+        "16ee0134430f051412182a95ecddfa39975c38bf377fa8be4879c282a6288af3"
+      ],
+      [
+        5,
+        "cold",
+        21015,
+        21306,
+        291,
+        8367302,
+        24279,
+        97033,
+        249,
+        44439,
+        1258859,
+        null,
+        {
+          "core/s0": 3552,
+          "core/s1": 3556,
+          "core/s2": 3560,
+          "core/s3": 3557,
+          "core/s4": 3556,
+          "projection": 3525
+        },
+        33.9,
+        41.5,
+        2,
+        6,
+        0,
+        285,
+        [
+          [
+            "s4",
+            1,
+            100,
+            100
+          ],
+          [
+            "s4",
+            3,
+            100,
+            100
+          ],
+          [
+            "s3",
+            1,
+            100,
+            100
+          ],
+          [
+            "s3",
+            3,
+            100,
+            100
+          ],
+          [
+            "s2",
+            1,
+            100,
+            100
+          ]
+        ],
+        "1475624abf756433c6d6677398430c302d8b11fb46e79ee9e8e38954ac4d463a"
+      ],
+      [
+        5,
+        "split",
+        21019,
+        21309,
+        290,
+        8367299,
+        24284,
+        97033,
+        249,
+        44439,
+        1353059,
+        null,
+        {
+          "core/s1": 3556,
+          "core/s3": 3557,
+          "core/s0": 3552,
+          "core/s2": 3560,
+          "core/s4": 3556,
+          "projection": 3528
+        },
+        50.5,
+        55,
+        22,
+        6,
+        0,
+        285,
+        [
+          [
+            "s4",
+            1,
+            100,
+            100
+          ],
+          [
+            "s4",
+            3,
+            100,
+            100
+          ],
+          [
+            "s3",
+            1,
+            100,
+            100
+          ],
+          [
+            "s3",
+            3,
+            100,
+            100
+          ],
+          [
+            "s2",
+            1,
+            100,
+            100
+          ]
+        ],
+        "1475624abf756433c6d6677398430c302d8b11fb46e79ee9e8e38954ac4d463a"
+      ],
+      [
+        10,
+        "cold",
+        39026,
+        39594,
+        568,
+        8349014,
+        42567,
+        97033,
+        251,
+        48539,
+        1977815,
+        null,
+        {
+          "core/s0": 3552,
+          "core/s1": 3556,
+          "core/s2": 3560,
+          "core/s3": 3557,
+          "core/s4": 3556,
+          "core/s5": 3557,
+          "core/s6": 3556,
+          "core/s7": 3556,
+          "core/s8": 3557,
+          "core/s9": 3558,
+          "projection": 4029
+        },
+        54.9,
+        95.8,
+        2,
+        9,
+        0,
+        565,
+        [
+          [
+            "s9",
+            1,
+            100,
+            100
+          ],
+          [
+            "s9",
+            3,
+            100,
+            100
+          ],
+          [
+            "s8",
+            1,
+            100,
+            100
+          ],
+          [
+            "s8",
+            3,
+            100,
+            100
+          ],
+          [
+            "s7",
+            1,
+            100,
+            100
+          ]
+        ],
+        "7c6563a2ccdfbda0c73f6582cd96e976eb00e28ac7c2e448d5cbc87651c17c4f"
+      ],
+      [
+        10,
+        "split",
+        39032,
+        39599,
+        567,
+        8349009,
+        42572,
+        97033,
+        251,
+        48539,
+        1310463,
+        null,
+        {
+          "core/s1": 3556,
+          "core/s3": 3557,
+          "core/s5": 3557,
+          "core/s7": 3556,
+          "core/s9": 3558,
+          "core/s0": 3552,
+          "core/s2": 3560,
+          "core/s4": 3556,
+          "core/s6": 3556,
+          "core/s8": 3557,
+          "projection": 4034
+        },
+        59.4,
+        115.4,
+        22,
+        9,
+        0,
+        565,
+        [
+          [
+            "s9",
+            1,
+            100,
+            100
+          ],
+          [
+            "s9",
+            3,
+            100,
+            100
+          ],
+          [
+            "s8",
+            1,
+            100,
+            100
+          ],
+          [
+            "s8",
+            3,
+            100,
+            100
+          ],
+          [
+            "s7",
+            1,
+            100,
+            100
+          ]
+        ],
+        "7c6563a2ccdfbda0c73f6582cd96e976eb00e28ac7c2e448d5cbc87651c17c4f"
+      ],
+      [
+        11,
+        "cold",
+        42639,
+        43262,
+        623,
+        8345346,
+        46235,
+        97049,
+        251,
+        49360,
+        2605659,
+        null,
+        {
+          "core/s1": 3556,
+          "core/s2": 3560,
+          "core/s3": 3557,
+          "core/s4": 3556,
+          "core/s5": 3557,
+          "core/s6": 3556,
+          "core/s7": 3556,
+          "core/s8": 3557,
+          "core/s9": 3558,
+          "index/s0": 3565,
+          "core/s10": 3557,
+          "projection": 4127
+        },
+        50.9,
+        122.4,
+        2,
+        10,
+        1,
+        621,
+        [
+          [
+            "s10",
+            1,
+            100,
+            100
+          ],
+          [
+            "s10",
+            3,
+            100,
+            100
+          ],
+          [
+            "s9",
+            1,
+            100,
+            100
+          ],
+          [
+            "s9",
+            3,
+            100,
+            100
+          ],
+          [
+            "s8",
+            1,
+            100,
+            100
+          ]
+        ],
+        "bc0175958eeb19a807083048b964463e597153457952359a19eb04edf513dc77"
+      ],
+      [
+        11,
+        "split",
+        42640,
+        43263,
+        623,
+        8345345,
+        46236,
+        97049,
+        251,
+        49360,
+        2085627,
+        null,
+        {
+          "core/s3": 3557,
+          "core/s5": 3557,
+          "core/s7": 3556,
+          "core/s9": 3558,
+          "core/s0": 3552,
+          "core/s2": 3560,
+          "core/s4": 3556,
+          "core/s6": 3556,
+          "core/s8": 3557,
+          "index/s1": 3569,
+          "core/s10": 3557,
+          "projection": 4128
+        },
+        71.5,
+        151.6,
+        22,
+        10,
+        1,
+        621,
+        [
+          [
+            "s10",
+            1,
+            100,
+            100
+          ],
+          [
+            "s10",
+            3,
+            100,
+            100
+          ],
+          [
+            "s9",
+            1,
+            100,
+            100
+          ],
+          [
+            "s9",
+            3,
+            100,
+            100
+          ],
+          [
+            "s8",
+            1,
+            100,
+            100
+          ]
+        ],
+        "bc0175958eeb19a807083048b964463e597153457952359a19eb04edf513dc77"
+      ],
+      [
+        25,
+        "cold",
+        93267,
+        94654,
+        1387,
+        8293954,
+        97636,
+        97053,
+        251,
+        60772,
+        1863335,
+        null,
+        {
+          "index/s0": 3565,
+          "index/s1": 3569,
+          "index/s2": 3573,
+          "index/s3": 3570,
+          "index/s4": 3569,
+          "index/s5": 3570,
+          "core/s15": 3558,
+          "index/s6": 3569,
+          "core/s16": 3558,
+          "index/s7": 3569,
+          "core/s17": 3559,
+          "index/s8": 3570,
+          "core/s18": 3560,
+          "index/s9": 3571,
+          "core/s19": 3561,
+          "index/s10": 3571,
+          "core/s20": 3559,
+          "index/s11": 3572,
+          "core/s21": 3559,
+          "index/s12": 3572,
+          "core/s22": 3561,
+          "index/s13": 3573,
+          "core/s23": 3560,
+          "index/s14": 3572,
+          "core/s24": 3559,
+          "projection": 5505
+        },
+        143.2,
+        471.3,
+        2,
+        17,
+        15,
+        1405,
+        [
+          [
+            "s24",
+            1,
+            100,
+            100
+          ],
+          [
+            "s24",
+            3,
+            100,
+            100
+          ],
+          [
+            "s23",
+            1,
+            100,
+            100
+          ],
+          [
+            "s23",
+            3,
+            100,
+            100
+          ],
+          [
+            "s22",
+            1,
+            100,
+            100
+          ]
+        ],
+        "b13e14bbd744b5234f71c7fa51f2121c8ad512f9d41e8d9a1c25b95d77377d16"
+      ],
+      [
+        25,
+        "split",
+        93272,
+        94659,
+        1387,
+        8293949,
+        97635,
+        97053,
+        251,
+        60770,
+        1978179,
+        null,
+        {
+          "index/s1": 3569,
+          "index/s3": 3570,
+          "index/s5": 3570,
+          "index/s7": 3569,
+          "index/s9": 3571,
+          "index/s11": 3572,
+          "core/s6": 3556,
+          "index/s13": 3573,
+          "core/s8": 3557,
+          "index/s15": 3572,
+          "core/s10": 3557,
+          "index/s17": 3573,
+          "core/s12": 3558,
+          "index/s19": 3575,
+          "core/s14": 3558,
+          "index/s21": 3573,
+          "core/s16": 3558,
+          "index/s23": 3574,
+          "core/s18": 3560,
+          "index/s0": 3565,
+          "core/s20": 3559,
+          "index/s2": 3573,
+          "core/s22": 3561,
+          "index/s4": 3569,
+          "core/s24": 3559,
+          "projection": 5508
+        },
+        130.6,
+        570.3,
+        22,
+        17,
+        15,
+        1405,
+        [
+          [
+            "s24",
+            1,
+            100,
+            100
+          ],
+          [
+            "s24",
+            3,
+            100,
+            100
+          ],
+          [
+            "s23",
+            1,
+            100,
+            100
+          ],
+          [
+            "s23",
+            3,
+            100,
+            100
+          ],
+          [
+            "s22",
+            1,
+            100,
+            100
+          ]
+        ],
+        "b13e14bbd744b5234f71c7fa51f2121c8ad512f9d41e8d9a1c25b95d77377d16"
+      ],
+      [
+        50,
+        "cold",
+        183769,
+        186522,
+        2753,
+        8202086,
+        189512,
+        97054,
+        251,
+        81134,
+        732991,
+        null,
+        {
+          "index/s0": 3565,
+          "index/s1": 3569,
+          "index/s2": 3573,
+          "index/s3": 3570,
+          "index/s4": 3569,
+          "index/s5": 3570,
+          "index/s6": 3569,
+          "index/s7": 3569,
+          "index/s8": 3570,
+          "index/s9": 3571,
+          "index/s10": 3571,
+          "index/s11": 3572,
+          "index/s12": 3572,
+          "index/s13": 3573,
+          "index/s14": 3572,
+          "index/s15": 3572,
+          "index/s16": 3572,
+          "index/s17": 3573,
+          "index/s18": 3574,
+          "index/s19": 3575,
+          "index/s20": 3573,
+          "index/s21": 3573,
+          "index/s22": 3575,
+          "index/s23": 3574,
+          "index/s24": 3573,
+          "index/s25": 3574,
+          "index/s26": 3573,
+          "index/s27": 3574,
+          "index/s28": 3574,
+          "index/s29": 3575,
+          "index/s30": 3571,
+          "core/s40": 3560,
+          "index/s31": 3573,
+          "core/s41": 3559,
+          "index/s32": 3574,
+          "core/s42": 3560,
+          "index/s33": 3573,
+          "core/s43": 3561,
+          "index/s34": 3574,
+          "core/s44": 3560,
+          "index/s35": 3574,
+          "core/s45": 3560,
+          "index/s36": 3574,
+          "core/s46": 3559,
+          "index/s37": 3573,
+          "core/s47": 3560,
+          "index/s38": 3574,
+          "core/s48": 3561,
+          "index/s39": 3575,
+          "core/s49": 3562,
+          "projection": 8026
+        },
+        358.4,
+        1995.2,
+        2,
+        31,
+        40,
+        2805,
+        [
+          [
+            "s49",
+            1,
+            100,
+            100
+          ],
+          [
+            "s49",
+            3,
+            100,
+            100
+          ],
+          [
+            "s48",
+            1,
+            100,
+            100
+          ],
+          [
+            "s48",
+            3,
+            100,
+            100
+          ],
+          [
+            "s47",
+            1,
+            100,
+            100
+          ]
+        ],
+        "33165b7fac5250897dfdc36744a28704dbdafa118d86056d24da7efc2d94b824"
+      ],
+      [
+        50,
+        "split",
+        183752,
+        186504,
+        2752,
+        8202104,
+        189486,
+        97054,
+        251,
+        81134,
+        873743,
+        null,
+        {
+          "index/s1": 3569,
+          "index/s3": 3570,
+          "index/s5": 3570,
+          "index/s7": 3569,
+          "index/s9": 3571,
+          "index/s11": 3572,
+          "index/s13": 3573,
+          "index/s15": 3572,
+          "index/s17": 3573,
+          "index/s19": 3575,
+          "index/s21": 3573,
+          "index/s23": 3574,
+          "index/s25": 3574,
+          "index/s27": 3574,
+          "index/s29": 3575,
+          "index/s31": 3573,
+          "index/s33": 3573,
+          "index/s35": 3574,
+          "index/s37": 3573,
+          "index/s39": 3575,
+          "index/s41": 3573,
+          "index/s43": 3575,
+          "index/s45": 3574,
+          "index/s47": 3574,
+          "index/s49": 3576,
+          "index/s0": 3565,
+          "index/s2": 3573,
+          "index/s4": 3569,
+          "index/s6": 3569,
+          "index/s8": 3570,
+          "index/s10": 3571,
+          "core/s30": 3557,
+          "index/s12": 3572,
+          "core/s32": 3560,
+          "index/s14": 3572,
+          "core/s34": 3560,
+          "index/s16": 3572,
+          "core/s36": 3560,
+          "index/s18": 3574,
+          "core/s38": 3560,
+          "index/s20": 3573,
+          "core/s40": 3560,
+          "index/s22": 3575,
+          "core/s42": 3560,
+          "index/s24": 3573,
+          "core/s44": 3560,
+          "index/s26": 3573,
+          "core/s46": 3559,
+          "index/s28": 3574,
+          "core/s48": 3561,
+          "projection": 8008
+        },
+        351.4,
+        1869.9,
+        22,
+        31,
+        40,
+        2805,
+        [
+          [
+            "s49",
+            1,
+            100,
+            100
+          ],
+          [
+            "s49",
+            3,
+            100,
+            100
+          ],
+          [
+            "s48",
+            1,
+            100,
+            100
+          ],
+          [
+            "s48",
+            3,
+            100,
+            100
+          ],
+          [
+            "s47",
+            1,
+            100,
+            100
+          ]
+        ],
+        "33165b7fac5250897dfdc36744a28704dbdafa118d86056d24da7efc2d94b824"
+      ]
+    ],
+    "maximum": {
+      "peak": 189512,
+      "temporary": 97054,
+      "request": 251,
+      "response": 81134
+    },
+    "edge": [
+      {
+        "n": 1,
+        "warm": false,
+        "cycles": 1,
+        "elapsedMs": 5854,
+        "engine": "159.0.4402.78",
+        "source": {
+          "total": 430,
+          "complete": 420,
+          "positive": 36,
+          "opKills": 22,
+          "opDamage": 2926
+        },
+        "advanced": [
+          {
+            "advanced": "tendencies",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "economy",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          },
+          {
+            "advanced": "similar",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "insights",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          }
+        ],
+        "returnCheck": {
+          "focus": true,
+          "idx": 22,
+          "at": 3675,
+          "actual": 3675
+        },
+        "previousPeak": 735161,
+        "deltaPeak": 1264,
+        "headroomAtPeak": 7652183,
+        "previousTotal": 735161,
+        "after": 634030,
+        "delta": -101131,
+        "owners": {
+          "deaths": 13213,
+          "core": 403905,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 13473
+        },
+        "peak": 736425,
+        "peakScratch": 3524215,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "received": 6989710,
+        "attempts": 6,
+        "wire": 288088,
+        "peakPending": 3,
+        "memory": [
+          {
+            "Documents": 2,
+            "JSEventListeners": 549,
+            "Nodes": 1734,
+            "JSHeapUsedSize": 17140124
+          },
+          {
+            "Documents": 2,
+            "JSEventListeners": 549,
+            "Nodes": 1734,
+            "JSHeapUsedSize": 17140124
+          }
+        ],
+        "created": 1,
+        "retired": 0,
+        "settled": 0,
+        "maxWire": 723,
+        "decode": 1,
+        "requests": 76
+      },
+      {
+        "n": 1,
+        "warm": true,
+        "cycles": 20,
+        "elapsedMs": 3005,
+        "engine": "159.0.4402.78",
+        "source": {
+          "total": 0,
+          "complete": 0,
+          "positive": 0,
+          "opKills": 0,
+          "opDamage": 0
+        },
+        "advanced": [
+          {
+            "advanced": "tendencies",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "economy",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          },
+          {
+            "advanced": "similar",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 0
+          },
+          {
+            "advanced": "insights",
+            "ok": true,
+            "h": 6,
+            "rounds": 19,
+            "refs": 19
+          }
+        ],
+        "returnCheck": {
+          "focus": true,
+          "idx": 22,
+          "at": 3675,
+          "actual": 3675
+        },
+        "previousPeak": 735161,
+        "deltaPeak": 1264,
+        "headroomAtPeak": 7652183,
+        "previousTotal": 735161,
+        "after": 636817,
+        "delta": -98344,
+        "owners": {
+          "deaths": 13213,
+          "core": 403905,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 16260
+        },
+        "peak": 736425,
+        "peakScratch": 3524215,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "received": 6989710,
+        "attempts": 6,
+        "wire": 288089,
+        "peakPending": 3,
+        "memory": [
+          {
+            "Documents": 1,
+            "JSEventListeners": 549,
+            "Nodes": 1728,
+            "JSHeapUsedSize": 17035120
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 551,
+            "Nodes": 1740,
+            "JSHeapUsedSize": 18632984
+          }
+        ],
+        "created": 1,
+        "retired": 0,
+        "settled": 0,
+        "maxWire": 724,
+        "decode": 0,
+        "requests": 699
+      },
+      {
+        "n": 3,
+        "warm": false,
+        "cycles": 1,
+        "elapsedMs": 29456,
+        "engine": "159.0.4402.78",
+        "source": {
+          "total": 2630,
+          "complete": 2330,
+          "positive": 103,
+          "opKills": 35,
+          "opDamage": 4958
+        },
+        "advanced": [
+          {
+            "advanced": "tendencies",
+            "ok": true,
+            "h": 0,
+            "rounds": 23,
+            "refs": 0
+          },
+          {
+            "advanced": "economy",
+            "ok": true,
+            "h": 0,
+            "rounds": 23,
+            "refs": 0
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 0,
+            "rounds": 23,
+            "refs": 23
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 0,
+            "rounds": 23,
+            "refs": 49
+          },
+          {
+            "advanced": "similar",
+            "ok": true,
+            "h": 0,
+            "rounds": 23,
+            "refs": 0
+          }
+        ],
+        "returnCheck": null,
+        "previousPeak": 3976023,
+        "deltaPeak": 7064,
+        "headroomAtPeak": 4405521,
+        "previousTotal": 3976023,
+        "after": 3859619,
+        "delta": -116404,
+        "owners": {
+          "deaths": 78812,
+          "core": 2554666,
+          "contributions": 927966,
+          "dictionary": 2308,
+          "ranking": 281504,
+          "projection": 14363
+        },
+        "peak": 3983087,
+        "peakScratch": 9139515,
+        "tracks": 3739317,
+        "encrypted": 14380292,
+        "received": 11909882,
+        "attempts": 8,
+        "wire": 322025,
+        "peakPending": 3,
+        "memory": [
+          {
+            "Documents": 2,
+            "JSEventListeners": 551,
+            "Nodes": 1749,
+            "JSHeapUsedSize": 17511184
+          },
+          {
+            "Documents": 2,
+            "JSEventListeners": 551,
+            "Nodes": 1749,
+            "JSHeapUsedSize": 17511184
+          }
+        ],
+        "created": 1,
+        "retired": 0,
+        "settled": 0,
+        "maxWire": 3023,
+        "decode": 3,
+        "requests": 100
+      },
+      {
+        "n": 5,
+        "warm": false,
+        "cycles": 1,
+        "elapsedMs": 37394,
+        "engine": "159.0.4402.78",
+        "source": {
+          "total": 3650,
+          "complete": 3230,
+          "positive": 158,
+          "opKills": 55,
+          "opDamage": 7771
+        },
+        "advanced": [
+          {
+            "advanced": "tendencies",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 0
+          },
+          {
+            "advanced": "economy",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 0
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 20
+          },
+          {
+            "advanced": "comparison",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 20
+          },
+          {
+            "advanced": "similar",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 0
+          },
+          {
+            "advanced": "insights",
+            "ok": true,
+            "h": 4,
+            "rounds": 20,
+            "refs": 12
+          }
+        ],
+        "returnCheck": {
+          "focus": true,
+          "idx": 0,
+          "at": 3712,
+          "actual": 3712
+        },
+        "previousPeak": 5465050,
+        "deltaPeak": 9870,
+        "headroomAtPeak": 2913688,
+        "previousTotal": 5465050,
+        "after": 5346808,
+        "delta": -118242,
+        "owners": {
+          "deaths": 110070,
+          "core": 3517816,
+          "contributions": 1298217,
+          "dictionary": 3111,
+          "ranking": 404789,
+          "projection": 12805
+        },
+        "peak": 5474920,
+        "peakScratch": 9139515,
+        "tracks": 5115631,
+        "encrypted": 10617415,
+        "received": 14025455,
+        "attempts": 10,
+        "wire": 328261,
+        "peakPending": 4,
+        "memory": [
+          {
+            "Documents": 2,
+            "JSEventListeners": 557,
+            "Nodes": 1769,
+            "JSHeapUsedSize": 17895288
+          },
+          {
+            "Documents": 2,
+            "JSEventListeners": 557,
+            "Nodes": 1769,
+            "JSHeapUsedSize": 17895288
+          }
+        ],
+        "created": 1,
+        "retired": 0,
+        "settled": 0,
+        "maxWire": 4163,
+        "decode": 5,
+        "requests": 111
+      }
+    ],
+    "profiles": [
+      {
+        "Documents": 1,
+        "JSEventListeners": 332,
+        "Nodes": 1464,
+        "JSHeapUsedSize": 11806956,
+        "dom": 249,
+        "heap": 16994040,
+        "requests": 0,
+        "classes": {
+          "code": {
+            "count": 67021,
+            "bytes": 5501368
+          },
+          "object Object": {
+            "count": 5667,
+            "bytes": 182008
+          },
+          "object Array": {
+            "count": 3181,
+            "bytes": 50896
+          },
+          "closure": {
+            "count": 9649,
+            "bytes": 289316
+          },
+          "native DOMRectReadOnly": {
+            "count": 200,
+            "bytes": 11200
+          },
+          "native LayoutShiftAttribution": {
+            "count": 100,
+            "bytes": 4000
+          },
+          "native LayoutShift": {
+            "count": 38,
+            "bytes": 5776
+          }
+        }
+      },
+      {
+        "Documents": 1,
+        "JSEventListeners": 332,
+        "Nodes": 1464,
+        "JSHeapUsedSize": 12248052,
+        "dom": 249,
+        "heap": 17435170,
+        "requests": 0,
+        "classes": {
+          "code": {
+            "count": 68291,
+            "bytes": 5903924
+          },
+          "object Object": {
+            "count": 5695,
+            "bytes": 182672
+          },
+          "closure": {
+            "count": 9649,
+            "bytes": 289316
+          },
+          "object Array": {
+            "count": 3189,
+            "bytes": 51024
+          },
+          "native DOMRectReadOnly": {
+            "count": 370,
+            "bytes": 20720
+          },
+          "native LayoutShiftAttribution": {
+            "count": 185,
+            "bytes": 7400
+          },
+          "native LayoutShift": {
+            "count": 85,
+            "bytes": 12920
+          }
+        }
+      },
+      {
+        "Documents": 1,
+        "JSEventListeners": 332,
+        "Nodes": 1464,
+        "JSHeapUsedSize": 12458324,
+        "dom": 249,
+        "heap": 17645436,
+        "requests": 0,
+        "classes": {
+          "code": {
+            "count": 68787,
+            "bytes": 6103880
+          },
+          "object Object": {
+            "count": 5695,
+            "bytes": 182672
+          },
+          "closure": {
+            "count": 9649,
+            "bytes": 289316
+          },
+          "object Array": {
+            "count": 3189,
+            "bytes": 51024
+          },
+          "native DOMRectReadOnly": {
+            "count": 550,
+            "bytes": 30800
+          },
+          "native LayoutShiftAttribution": {
+            "count": 275,
+            "bytes": 11000
+          },
+          "native LayoutShift": {
+            "count": 135,
+            "bytes": 20520
+          }
+        }
+      }
+    ],
+    "scope": "Real frozen local history sizes 1, 3, 5 only. Eligible catalog sizes 1, 2, 3, 5. No live source requests or widening. Controlled actual Workers at 1/3/5/10/11/25/50 with paired G11A and SP-11 harness, 20 rounds per series, cold and split delivery, fresh Worker per workload, settled reconstruction, switched projection, cancellation, denial and retry. Baseline and feature harnesses differ only in advanced dispatch availability. No forecasts. Signed total changes include shared weapon metadata.",
+    "accounting": "Bytes except counts, identities and ms. All advanced modules reconstruct from the existing source and free candidates, zero additional retained Worker bytes between reads. Owner sum checked, working target 7340032, hard 8388608, envelopes <=524288, events <=100. Scratch separate from retention. Worker scratch meter covers encoded buffers, not all VM allocation. V8 heap and GC-class supplement recorded independently. Subsequent Chromium GC probe moved harness traces off page. Closed nodes and listeners remained 1464 and 332. Between cycles 20 and 40, plain object and closure counts held at 5695 and 9649, JS heap grew 210272 bytes, of which the code class grew 199956 bytes. Browser layout-shift records and geometry metadata grew across deliberate accordion changes. No flat heap claim. No independent GPU, native renderer allocator, power or geometry breakdown. Reuse existing recovery, expiry and acquisition evidence for unchanged paths only. No new persistent readers, progress jobs, reservations, exports or subscriptions."
+  },
+  "attempts": [
+    "T5 initial fixture duplicated side totals in OT, corrected the fixture. Unscoped browser Watch Replay initially selected the core button, scoped the test to retrieval and verified source identifiers.",
+    "Initial Edge return held focus but offset changed from 3675 to 4894. Reused the measured panel heights and Replay observer. Exact subsequent assertions on target passed. First visual comparison grid exposed mixed rows, corrected the two-column layout and chart marker suppression.",
+    "The initial CAP driver included the before/after feature toggle in its fixture hash. Kept independent harness pins and verified identical controlled workload digest. Final paired run includes shorter common cutoff and exact post-revive opening death anchor."
+  ],
+  "evidence": {
+    "directory": "D:/Temp/Spark-SP11-2148",
+    "inventory": "evidence.json",
+    "sha256": "b4f7325f21f4cd8311575bb0a92e919e054418e10606d2c97dd5f1936ecaaa3b",
+    "launcherSHA256": "7897614870b9fab0a096f5e2fe9c34e76a1d99ee308d1ed97b5fc64e27107be7",
+    "recovery": "SP-11 blocked checkpoint G11B.zip, G11B.sha256, G11B.json and isolated G11B-restore. No promotion. Preserve G11A for rollback with matching readers, schema, grants and worktree."
+  },
+  "reproduce": [
+    "Run npm.cmd --prefix frontend run build and from frontend run node node_modules/vitest/vitest.mjs run src --maxWorkers=2.",
+    "Use the pinned backend Python 3.12.8 with -B, dedicated private D drive TEMP and existing grid-browsers Playwright cache. From frontend run node ../docs/echocore/spark/checks/advanced.cjs with chromium, firefox and webkit individually. Add --heap for the separate Chromium GC run. Run operator.cjs and match.cjs --remount with the engine argument before the flag.",
+    "Run cap.cjs chromium advanced with protected G11A-restore/frontend then without the restore argument. Compare matching digests, oracle orders and retained owners.",
+    "On the isolated offline SP-09 device.py launcher only run cap-ui edge N 20 advanced at 1/3/5, dashboard engines Operator,Mixed 1440,360 and Operator 1280 plus Moments 1440. Check clearance with Operator 1440,360,1280. Stop the isolated cluster. Run python -B -m scripts.validate."
+  ],
+  "graph": {
+    "packages": 78,
+    "edges": 278,
+    "completed": 72,
+    "phases": [
+      5,
+      6,
+      6,
+      5,
+      12,
+      9,
+      6,
+      16,
+      7,
+      6
+    ]
+  },
+  "management": "Six original management files reviewed without edits. Spark records take precedence for this local scope. Historical 72/78 unchanged. Source transition changes-sp11.json chained ahead of SP-10. EchoCore delivery ledger updated last.",
+  "remaining": "Preserve RISK-06 unknown evidence, RISK-07 external study hold, ISSUE-008, VERIFY-037, independent judge access, native Safari, real phone, lower power, hosting, backup, scheduler, owner review, prediction and release holds. Native and hosted runs NOT_RUN. No commit, push, merge, deployment or Production change.",
+  "next": "STOP at SP-11. Reopen only affected SP-11 gates with independent blinded grouped relevance evidence, registered positioning inputs if available and a materially different WebKit remediation. Require comparable performance reruns and owner clearance for further work. SP-12 dependency not ready.",
+  "positionRemediation": {
+    "id": "HANDOFF-SP-11-AT-TEND-002",
+    "baseline": "HANDOFF-SP-11-G11B-001",
+    "start": "2026-12-28T22:44:48-08:00",
+    "stop": "2026-12-28T23:02:31-08:00",
+    "scope": "Owner-authorized local historical position registration and dependent AT-TEND analysis only. Branch celeste-eureka. All 938 predecessor files matched G11B. Earlier evidence, timestamps, results and acceptance holds remain scoped to that build.",
+    "predecessorSHA256": "caba518a38e849578513b47876b3902014eeada57afc8b0e7941a80047a27fd7",
+    "previousTrace": "AT-TEND | BLOCKED positive evidence, suppression PASS | No independently registered repeated Operator zones were available. No positioning claim or standalone layer. Positive zone path unverified.",
+    "previousGate": "PASS local numerical and UI cases. T5 3/9, 4/13, 1/5, 600/1950 and 1/3 versus 6/9. T6 3/5, 2/3, 1/2. T7 disjoint outcomes, gaps and same-tick sums. Positive registered positions BLOCKED under SP-04. No registered role or teammate utility relation is assumed.",
+    "change": "The reviewed historical registry is empty. The previous panel omitted position analysis entirely. Reuse the SP-04 reference, registration, residual and projection checks. Require reviewed single-floor interiors bound to geometry and art, excluding ambiguous edges and overlaps. No new registration, artwork, zone, inferred floor, remote request, durable product or dependency.",
+    "analysis": "Use the existing SP-10 event and inventory pass. Only exact contemporaneous living holder and XY observations on clean clocks with observed patch and valid event identity can supply an anchor. Keep freeze end, live play and post-plant separate. Recheck patch, registration and scope. Count one round per zone and phase. Require three distinct rounds across at least two series, including the active match, with earlier completed selections matching player, team, map, patch, side, lineup and Agent. Publish only on a final scope with original Replay references. Withhold unverified positions. Never infer possession from use or a zone from a raw cell.",
+    "historical": {
+      "build": "13.11.00.6022148",
+      "duplicateCatalogPairs": {
+        "pearl": 1
+      },
+      "freezeFive": {
+        "attacker": 10,
+        "custody": 48,
+        "defender": 38,
+        "freeze": 305,
+        "full": 305,
+        "games": 14,
+        "maxScaledInverse": 1.9916065056416837e-16,
+        "outside": 0,
+        "points": 3050,
+        "z": 0
+      },
+      "maps": 13,
+      "projectionChecks": 16538,
+      "registrationVetoes": 210,
+      "roundTrips": {
+        "maxScaledInverse": 2.0707738397697844e-16,
+        "outside": 0,
+        "points": 13488
+      },
+      "screen": {
+        "acrossChange": 4,
+        "changed": 43,
+        "conflictAcrossChange": 1,
+        "conflicts": 23,
+        "maxCatalogForward": 2.482534153247273e-16,
+        "maxCatalogInverse": 2.978182896510983e-16,
+        "pairs": 210,
+        "plants": 3368,
+        "referenceOnlyMaps": 3,
+        "samePatch": 0,
+        "screenEligible": 145,
+        "screened": 171,
+        "spawns": 10120
+      },
+      "supplementalPartitions": 63,
+      "support": {
+        "completeRounds": 2619,
+        "games": 124,
+        "positions": 2200080,
+        "z": 0
+      }
+    },
+    "method": "Read only the authorized GRID Starter revision and SP-04 catalog. Recomputed 48 archived screens from 50 frozen support partitions and 123 additional screens from 63 cached partitions. Checked manifest membership, layout transitions, map UUID and URL, signed transforms and canonical geometry digests. Compared Python projection against TypeScript project and atlasInverse for 10,120 round-start centroids, 3,368 plants and 3,050 player samples. Raw freeze-end sample uses the first five frozen support series in cursor order, full same-event inventory, roster, session, round, clock and sides. This sample is a coordinate audit only. No historical zone counts inferred.",
+    "interpretation": "Zero same-patch screens for this catalog. 145 screen-compatible pairs, 43 crossing changes and 23 orientation conflicts with one overlap. Of 210 pairs, 39 changed pairs have no screen. All 13 digests match. Pearl has 26 callouts at 25 distinct coordinates and fails strict geometry. All 210 pairs fail verified registration even when offered a confirmed patch. Catalog round trips below 0.000001 measure arithmetic only. Player XY has no certified floor or units. No surveyed historical control pairs, independent holdouts, approved interiors or independent Operator zone labels. Alignment residual, zone accuracy and positive historical Replay remain unknown.",
+    "attempts": "Archived geometry_screen assumes artwork exists only for eligible patches. Corrode, Pearl and Sunset now also have independent reference art. The scoped audit checks both patch lists and art pins separately. The initial geometry parity probe exposed the Pearl duplicate. Assert the duplicate veto independently of the raw digest. Preserved that veto. Fixed nonchronological reference order found by the controlled test and resolved the TypeScript optional ledger diagnostic before the passing reruns.",
+    "checks": {
+      "historicalAlignment": "BLOCKED",
+      "historicalTendencyAccuracy": "BLOCKED",
+      "historicalSuppression": "PASS",
+      "unit": "PASS 88 tests across eight Vitest files including AT-TEND T5-T7 and the SP-04 controlled fixture. Controlled timing, recurrence, identity exclusions, stale proof, unknown position, deduplication and Replay stamps are logic evidence only.",
+      "integration": "PASS seven targeted pytest cases including the historical Replay window and unpaired landmark rejection. Isolated local PostgreSQL stopped.",
+      "rendered": "PASS controlled unregistered state at 1440 and 360 px. Keyboard expansion, no zone layer or links, no overflow or extra module request. Inspected Chromium phone-width and WebKit desktop-width captures. No claim of verified historical positioning.",
+      "engines": {
+        "chromium": "160.0.8195.19",
+        "webkit": "27.2",
+        "firefox": "162.0"
+      },
+      "build": "PASS tsc --noEmit and local Vite build. 27 files, no source maps or secret pattern matches. Existing build warnings retained. No capacity or other SP-11 gate reevaluation.",
+      "positiveHistoricalReplay": "BLOCKED",
+      "modelValidation": "NOT_APPLICABLE",
+      "coachEvaluation": "NOT_RUN"
+    },
+    "reproduce": [
+      "D:/envs/env/Scripts/python.exe -B -m docs.echocore.spark.checks.tend_positions D:/Temp/Spark-SP04-2113/catalog.json",
+      "With the disposable offline profile run pytest tests/test_echocore_spatial.py tests/test_spatial_support.py tests/test_phase5_supplement.py::test_unpaired_spawn_and_plant_diagnostics_never_grant_overlay",
+      "From frontend run Vitest on echocore/spatial, intelligence/{advanced,Operator,model}, device-scope and heatmap test files. Run node ../docs/echocore/spark/checks/advanced.cjs chromium positions and repeat with firefox and webkit. Use private D-drive TEMP."
+    ],
+    "recovery": "D:/Temp/Spark-SP11-AT-TEND-2244/G11B-TEND-002.zip with matching .json and .sha256 sidecars and isolated G11B-TEND-002-restore. Source transitions in changes-sp11-tend.json. Private run evidence stays separate.",
+    "management": "Six management files reviewed without changes. EchoCore progress updated last. No changes to baseline assignments, other gates, master plan, DOCX, storage, Worker limits, API, deployment or Production. G11B, G1 and Production stay BLOCKED. No advancement.",
+    "next": "STOP. Resume only with newly authorized independent data for the exact revision, observed patch and map. Verify units, floor, approved art and zone boundaries, at least three noncollinear paired landmarks and independent holdouts, signed orientation, extents and forward and scaled inverse errors at most 0.000001. Independently compare adequate repeated holder samples and exact Replay events before reconsidering 953. No SP-12."
+  }
+}

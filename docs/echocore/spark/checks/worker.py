@@ -14,7 +14,7 @@ from benchmarks import integration as local
 
 def main():
     script = Path(__file__).with_suffix(".cjs")
-    if len(sys.argv) > 1 and sys.argv[1] in {"dashboard", "grid", "cap", "cap-ui", "retry"}:
+    if len(sys.argv) > 1 and sys.argv[1] in {"dashboard", "grid", "cap", "cap-ui", "retry", "corrective"}:
         script = script.with_name(sys.argv.pop(1) + ".cjs")
     output = Path(os.environ["TEMP"]).resolve(strict=True)
     if (

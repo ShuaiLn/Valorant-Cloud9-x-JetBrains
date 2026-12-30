@@ -1,3 +1,4 @@
+import { FormResults } from "../intelligence/Match";
 import { EvidenceLink } from "./EvidenceLink";
 import { Choice } from "../design-system/controls";
 import { resultRow } from "../selection/model";
@@ -125,6 +126,20 @@ export function Dashboard({
                   {dates[0]}
                   {dates.at(-1) !== dates[0] && " – " + dates.at(-1)}
                 </time>
+              )}
+              {!detail && (
+                <FormResults
+                  rows={team.evidence.map((m) => ({
+                    date: m.date,
+                    label: m.names.join(" vs "),
+                    won:
+                      m.result === "Win"
+                        ? true
+                        : m.result === "Loss"
+                          ? false
+                          : null,
+                  }))}
+                />
               )}
               <dl>
                 {keys.slice(0, 3).map((k) =>

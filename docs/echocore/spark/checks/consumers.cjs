@@ -150,6 +150,94 @@ const record = { engine, width, theme, errors: [], steps: [], walls: [] };
       console.log("cycles", record.cycles.length);
       return;
     }
+    if (extra === "utility") {
+      const marks = p.locator(".sp-plot>canvas");
+      const inventory = await p.evaluate(
+        ([c, k]) => window.inventory(c, k, true),
+        [read("catalog"), read("keys")],
+      );
+      assert.equal(inventory.length, 210);
+      record.inventory = inventory.map(([name, patch, , , a]) => [
+        name,
+        patch,
+        a.projection,
+        a.marks,
+      ]);
+      for (const state of ["failed", "pending", "empty", "ready"]) {
+        const audit = await p.evaluate(
+          (state) => scene("Utility", -1, state),
+          state,
+        );
+        assert.equal(audit.marks, state === "empty" ? 0 : 2);
+        assert.equal(await p.getByText("Camera & Layers").count(), 0);
+        record.steps.push(audit);
+      }
+      for (const i of [0, 1, 2, 3, 4, 5])
+        for (const masked of [true, false]) {
+          await p.evaluate((b) => scene("Utility", b), masked ? i : -i - 1);
+          const tilt = p.locator(".sp-glass [aria-pressed]");
+          if ((await tilt.getAttribute("aria-pressed")) === "true")
+            await tilt.click();
+          const sample = await marks.evaluate((el, i) => {
+            const ctx = el.getContext("2d");
+            const at = (x, y) =>
+              Array.from(
+                ctx.getImageData(60 + 20 * y, 260 - 20 * x, 1, 1).data,
+              );
+            const a = i === 3 ? [4, 4] : i === 5 ? [0, 5] : [4, 5];
+            const b = [
+              [6, 5],
+              [5, 5],
+              [6, 5],
+              [5, 5],
+              [5, 6],
+              [-1, 5],
+            ][i];
+            return { source: at(...a), beyond: at(...b) };
+          }, i);
+          record.walls.push({ i, masked, ...sample });
+          assert(
+            sample.source[0] > sample.source[1] &&
+              sample.source[3] > 0 &&
+              (masked ? sample.beyond[3] === 0 : sample.beyond[3] > 0),
+            JSON.stringify(record.walls.at(-1)),
+          );
+          if (i === 0) {
+            const check = async () => {
+              await marks.press("Home");
+              await p.getByRole("tooltip").waitFor();
+              assert.match(
+                await p.getByRole("tooltip").innerText(),
+                /Total Casts · 2/,
+              );
+              await marks.press("Escape");
+            };
+            await check();
+            await marks.press("+");
+            await marks.press("Shift+ArrowRight");
+            await check();
+            if (await tilt.isEnabled()) {
+              await tilt.click();
+              await check();
+            }
+            await p.getByText("Fit", { exact: true }).click();
+            await check();
+            if (engine === "chromium") {
+              await p.getByText("Fullscreen", { exact: true }).click();
+              await p.getByText("Exit fullscreen").waitFor();
+              await check();
+              await p.getByText("Exit fullscreen").click();
+            }
+            await p.screenshot({
+              path: output + (masked ? "-walls.png" : "-normal.png"),
+            });
+          }
+        }
+      assert.equal(record.errors.length, 0);
+      record.ok = true;
+      console.log(engine, width, inventory.length, record.walls.length);
+      return;
+    }
     if (extra === "inventory") {
       const list = await p.evaluate(
         ([c, k]) => window.inventory(c, k),
@@ -226,6 +314,7 @@ const record = { engine, width, theme, errors: [], steps: [], walls: [] };
       await map.press("ArrowRight");
       await p.locator(".sp-value").waitFor();
       await p.keyboard.press("Escape");
+      await p.locator(".sp-value").waitFor({ state: "detached" });
       assert.equal(await p.locator(".sp-value").count(), 0);
     };
     assert.equal((await step("Routes")).marks, 0);
@@ -268,6 +357,21 @@ const record = { engine, width, theme, errors: [], steps: [], walls: [] };
     await end.press("End");
     await p.locator(".sp-team button").last().click();
     assert.equal(await cursor.getAttribute("aria-valuenow"), "65");
+    // Both teams occupy the same three positions at 65 seconds.
+    const anchor = p.locator(".sp-plot > i");
+    const identity = p.locator(".sp-value .sp-branch").first();
+    await map.press("Home");
+    const firstAnchor = await anchor.boundingBox();
+    const firstPlayer = await identity.innerText();
+    await cap("overlap-a");
+    for (let i = 0; i < 3; i++) await map.press("ArrowRight");
+    assert.notEqual(await identity.innerText(), firstPlayer);
+    assert.deepEqual(await anchor.boundingBox(), firstAnchor);
+    assert.equal(await p.locator(".sp-value").count(), 1);
+    assert.equal(await p.locator(".sp-value line").count(), 4);
+    await cap("overlap-b");
+    await p.keyboard.press("Escape");
+    await p.locator(".sp-value").waitFor({ state: "detached" });
     await focus();
     await p.locator(".sp-team button").first().click();
     await p.locator(".sp-team button").last().click();
@@ -373,6 +477,7 @@ const record = { engine, width, theme, errors: [], steps: [], walls: [] };
             await hit();
             await p.locator(".sp-value").waitFor();
             await hit();
+            await p.locator(".sp-value").waitFor({ state: "detached" });
             assert.equal(await p.locator(".sp-value").count(), 0);
             await b("Zoom in").click();
             await focus();

@@ -1,0 +1,1178 @@
+{
+  "id": "HANDOFF-SP-10-G11A-001",
+  "status": "SP-10 COMPLETED locally · CAP-05 PASS · G11A PASS at local scope · G1 and Production BLOCKED",
+  "start": "2026-12-28T18:23:02-08:00",
+  "stop": "2026-12-28T20:56:35-08:00",
+  "authority": "EchoCore 2.0 Spark Revision 3.5.1 with existing amendments. Owner authorized local work and extended the REQ-VISION-48-641 exception through SP-10 only. Preserve existing discrepancy decision and all release holds.",
+  "planSHA256": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+  "sourceSHA256": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+  "referenceSHA256": {
+    "word/media/image15.png": "d34fdc0a3e496d2846587e901b89c1d653565644b2b48b120a854e9fad6e4452",
+    "word/media/image21.png": "5e3f2294adfaf279770a60ef9c62ecb8bc68c36087c3cd1638d02333ae3f743a"
+  },
+  "baseline": "HANDOFF-SP-09-G10C-001 on celeste-eureka at d1eb8e836987dfe1b345ca8a22d9df17e36e644f including existing working files. Verified G10C archive, private manifest, 921 working and restore pairs, historical roster, team, game, ordered events, ledger and exact custody inputs. G10C retained for rollback.",
+  "environment": "Local Windows 10.0.26300 · 13th Gen Intel(R) Core(TM) i7-13700H · standard desktop browser runs, power state unavailable. Approved Python 3.12.8, existing frontend dependencies, disposable PostgreSQL schema 020 stopped. No server, grant, schema, storage, provider, Worker limit or dependency change.",
+  "implementation": "Additive device observations and scoped paged reads. See frontend/src/echocore/intelligence/weapons.ts, model.ts and Operator.tsx, device-worker.ts, findings/project-worker.ts, selection and navigation. Historical economy inputs remain independent. C-J removes the legacy disclosure. C-P and RISK-06 require direct evidence. No new scoring, advanced analysis, inferred custody or general purchasing panel. See changes-sp10.json for source pins.",
+  "trace": {
+    "REQ-VISION-48-898": "AT-PROFILE PASS · Horizontal record under centered tabs, with a chooser, identity, scope buttons, metrics, strip, one detail and separate comparison control. Advanced contents remain SP-11.",
+    "REQ-VISION-48-899": "AT-PROFILE PASS · Standalone Operator map and legacy notebook are absent. Replay stays reachable.",
+    "REQ-VISION-48-900": "AT-PROFILE PASS · Five portrait controls, four known with coverage, and disabled empty roster. Initials replace unavailable images.",
+    "REQ-VISION-48-901": "AT-PROFILE PASS · Explicit valid choice precedes the distinct game-round count, roster order and stable ID. Tested 2/4/4/0/unknown.",
+    "REQ-VISION-48-902": "AT-PROFILE PASS · Historical player, team, Agent, opponent, map, score and date. Unknown score labeled pending.",
+    "REQ-VISION-48-903": "AT-PROFILE PASS · Five focusable metrics in contract order with scope, definition and known rounds.",
+    "REQ-VISION-48-904": "AT-PROFILE PASS · Full Map first with independent side and included count.",
+    "REQ-VISION-48-905": "AT-PROFILE PASS · Only affirmative holders enter restricted totals. Full Map is reversible.",
+    "REQ-VISION-48-906": "AT-PROFILE PASS · Shared team and match selection within authorized history, historical map label, side, portrait and independent Analysis Scope.",
+    "REQ-VISION-48-907": "AT-PROFILE PASS · Explicit player and compatible side survive Spike and Replay. Existing match selection owns failed requests.",
+    "REQ-VISION-48-908": "AT-PROFILE PASS · Record, event detail and paired snapshots share the authenticated observation input. Economy remains independent.",
+    "REQ-VISION-48-909": "AT-PROFILE PASS · Zero holder and missing coverage retain the timeline and full KDA. Restricted empty state links back.",
+    "REQ-VISION-48-910": "AT-PROFILE PASS · A single observation produces facts only.",
+    "REQ-VISION-48-911": "AT-PROFILE PASS · Reserved loading geometry and independent portrait and Findings retries. No map or ranking dependency for the core.",
+    "REQ-VISION-48-912": "AT-PROFILE PASS · Position layers remain with Replay only.",
+    "REQ-VISION-48-913": "AT-PROFILE PASS · Red frame and pressed state track the chosen player.",
+    "REQ-VISION-48-914": "AT-PROFILE PASS · Only direct inventory support earns gold, including unselected players.",
+    "REQ-VISION-48-915": "AT-PROFILE PASS · All credited eliminations, including ability kills, and all recorded deaths and official assists.",
+    "REQ-VISION-48-916": "AT-PROFILE PASS · Restricted KDA includes every weapon in qualified custody rounds.",
+    "REQ-VISION-48-917": "AT-PROFILE PASS · Excluded tiles dim locally. Same selection, no Worker query for card toggles.",
+    "REQ-VISION-48-918": "AT-PROFILE PASS · No Operator observations table.",
+    "REQ-VISION-48-919": "AT-PROFILE PASS · No custody and attributed use table.",
+    "REQ-VISION-48-920": "AT-PROFILE PASS · Single expandable event detail without a duplicated ledger or empty linked column.",
+    "REQ-VISION-48-921": "AT-PROFILE PASS · No general purchase disclosure. Retain direct receipts and Economy Analysis.",
+    "REQ-VISION-48-922": "AT-TILES PASS · Slim chronological horizontal tiles with result, actual all-weapon kill count, custody and selected frame. Tested seven kills.",
+    "REQ-VISION-48-923": "AT-TILES PASS · 0K holders retain gold. Unknown and absent custody differ. Every tile remains operable.",
+    "REQ-VISION-48-924": "AT-TILES PASS · Chronological regulation groups with score, inferred from recorded opening sides only. Separate OT with actual side on each tile.",
+    "REQ-VISION-48-925": "AT-TILES PASS · One detail changes in place. Repeated activation preserves the selected round.",
+    "REQ-VISION-48-926": "AT-TILES PASS · Round, side, outcome, custody and three-state OP opener.",
+    "REQ-VISION-48-927": "AT-TILES PASS · Local performance, loadout and end survival use independent fields.",
+    "REQ-VISION-48-928": "AT-TILES PASS · Scoped expandable events preserve relative time and anchor identity.",
+    "REQ-VISION-48-929": "AT-TILES PASS · Clicked event, earliest supported OP evidence, then earliest valid round event. Guarded Replay visit.",
+    "REQ-VISION-48-930": "AT-TILES PASS · Segment scores from known results with partial cue and spacing at switches.",
+    "REQ-VISION-48-931": "AT-TILES PASS · Tile selection leaves cumulative figures invariant.",
+    "REQ-VISION-48-932": "AT-TILES PASS · Valid explicit choice beats first holding. R8 initially, dim R1 retained.",
+    "REQ-VISION-48-933": "AT-TILES PASS · First exact holding is labeled observed.",
+    "REQ-VISION-48-934": "AT-TILES PASS · Each distinct attributed damage event has an evidence action.",
+    "REQ-VISION-48-935": "AT-TILES PASS · Kill target, relative time and independently resolved weapon.",
+    "REQ-VISION-48-936": "AT-TILES PASS · Death event with actual killer, weapon and supported timing only.",
+    "REQ-VISION-48-937": "AT-TILES PASS · Restored scope, player, round, disclosure, focused action, document and rail offsets on Back and Return.",
+    "REQ-VISION-48-938": "AT-WEAPON PASS · R9 gold 3K with one OP kill, two Ghost kills, one death and missing damage.",
+    "REQ-VISION-48-939": "AT-WEAPON PASS · Separate purchase, inventory, loss, pickup, use and verified retention. No recovery from a name match.",
+    "REQ-VISION-48-940": "AT-WEAPON PASS · Sum distinct positive magnitudes only. No shot count. Missing magnitude unknown.",
+    "REQ-VISION-48-941": "AT-WEAPON PASS · Complete zeros, unknown dashes and observed minimums on focus.",
+    "REQ-VISION-48-942": "AT-WEAPON PASS · One custody flag per player-round across repeated holdings and switches.",
+    "REQ-VISION-48-943": "AT-WEAPON PASS · OP01 to OP16 tested as controlled supplements including current and earlier R8. No recovery claim for unnamed historical fixtures.",
+    "REQ-VISION-48-944": "AT-WEAPON PASS · Distinct provider IDs and correct roles for credited kills, deaths and official assists.",
+    "REQ-VISION-48-945": "AT-WEAPON PASS · Only a resolved Operator elimination counts as an OP kill.",
+    "REQ-VISION-48-946": "AT-WEAPON PASS · First opposing elimination across both teams, tie and missing opener unknown.",
+    "REQ-VISION-48-947": "AT-WEAPON PASS · Attributed positive damage, never event frequency.",
+    "REQ-VISION-48-948": "AT-WEAPON PASS · One affirmative custody round per game, player and round."
+  },
+  "gates": {
+    "AT-PROFILE": "PASS locally · Five players with 2,4,4,0,unknown custody, explicit zero, four players, missing evidence, delayed art, failed Findings and independent retries. Full KDA stays available.",
+    "AT-TILES": "PASS locally · R8 only, explicit dim R1, 0K, OT R28, repeated click, seven kills, invariant card totals, exact event and round anchors, disclosure, focus and both scroll offsets.",
+    "AT-WEAPON": "PASS locally · OP01–OP16. All 16 × two orders × fresh or restored projections × both scopes in each of three engines. Extra earlier-map assertion on OP16. Independent tuple tests and real Worker checks.",
+    "VR-15": "PASS locally · S15 reviewed against image15. Removed legacy disclosure and notebook. Separate Economy remains accessible.",
+    "VR-21": "PASS locally · S21 reviewed against image21. English KDA hierarchy, roster and chronological 0K through OT controls. Retain existing SP-08 checks for unchanged consumers.",
+    "CAP-05": "PASS locally · 22 paired workloads and Edge history below. No unexplained analytical discrepancy, budget change, duplicate retained projection or outstanding request.",
+    "G11A": "PASS locally · Core remains usable during optional failures. No weapon leakage or tile-driven history recalculation observed. Rapid remount observation recorded separately. No external or release clearance."
+  },
+  "validation": {
+    "Unit Test": "PASS · 271 tests in 41 files including 22 new. Original, reverse, randomized, 1/3/5 batches, interrupted redelivery, duplicate IDs, conflicts, unknown versions, ability kills, multiple lives, team exclusions, disputed roles, switches and 240-event pagination.",
+    "Integration Test": "PASS locally · App to actual device Worker with intercepted authorized history. Independent source check before projection. Five player cards and both scopes checked against input membership. Real policy and authentication on disposable loopback. Six-tab mixed-source fallback and historical replay tested.",
+    "E2E Test": "PASS locally · 15 journeys below. Operator and Mixed at 1440 and 360, Moments at 1440 across three engines. Separate Edge Back and Return loops and map reset. No external calls required.",
+    "Real-data Validation": "PASS within offline historical scope · Compare provider event identities, times, participant roles, first exact holding, kills, deaths, assists, first opposing elimination and known damage against decoded rows before projection. See checks/operator-device.cjs. Counts span both teams and all decoded maps in each workload. Workloads overlap. Observed totals do not impute missing fields. First selected map had 95 of 95 player-rounds with known kill count.",
+    "Model Validation": "NOT_APPLICABLE · deterministic source records only.",
+    "Coach Evaluation": "NOT_APPLICABLE · no study, user impact or benefit claim.",
+    "Build": "PASS · TypeScript and Vite. Isolated build with 216 allowlisted sources reproduced all 27 output files byte for byte. No source maps or compiled secret pattern matches. Existing chunk size warnings. Added omitted Match dependency and both new runtime files to packaging and deployment allowlists."
+  },
+  "journeys": [
+    [
+      "Operator",
+      "chromium",
+      1440,
+      "PASS"
+    ],
+    [
+      "Operator",
+      "chromium",
+      360,
+      "PASS"
+    ],
+    [
+      "Operator",
+      "firefox",
+      1440,
+      "PASS"
+    ],
+    [
+      "Operator",
+      "firefox",
+      360,
+      "PASS"
+    ],
+    [
+      "Operator",
+      "webkit",
+      1440,
+      "PASS"
+    ],
+    [
+      "Operator",
+      "webkit",
+      360,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "chromium",
+      1440,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "chromium",
+      360,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "firefox",
+      1440,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "firefox",
+      360,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "webkit",
+      1440,
+      "PASS"
+    ],
+    [
+      "Mixed",
+      "webkit",
+      360,
+      "PASS"
+    ],
+    [
+      "Moments",
+      "chromium",
+      1440,
+      "PASS"
+    ],
+    [
+      "Moments",
+      "firefox",
+      1440,
+      "PASS"
+    ],
+    [
+      "Moments",
+      "webkit",
+      1440,
+      "PASS"
+    ]
+  ],
+  "fixtures": [
+    {
+      "case": "OP01",
+      "status": "PASS",
+      "input": "R9 held O, O kill, P twice, died, damage feed missing",
+      "verified": "1 / 3 / 1 / 2 / 1 / ?",
+      "display": "3K gold. Never three OP kills."
+    },
+    {
+      "case": "OP02",
+      "status": "PASS",
+      "input": "Held O, no use",
+      "verified": "1 / 0 / 0 / 0 / 0 / 0",
+      "display": "0K gold. Never erase badge."
+    },
+    {
+      "case": "OP03",
+      "status": "PASS",
+      "input": "O purchase only, inventory missing",
+      "verified": "? / 0 / 0 / 0 / 0 / 0",
+      "display": "Receipt only. No gold."
+    },
+    {
+      "case": "OP04",
+      "status": "PASS",
+      "input": "Explicit O inventory, no acquisition record",
+      "verified": "1 / 0 / 0 / 0 / 0 / 0",
+      "display": "Gold, acquisition unknown. No buy."
+    },
+    {
+      "case": "OP05",
+      "status": "PASS",
+      "input": "Teammate drops tracked O, player picks up into inventory, deals 80",
+      "verified": "1 / 0 / 0 / 0 / 0 / 80",
+      "display": "Recovered, no personal purchase inferred."
+    },
+    {
+      "case": "OP06",
+      "status": "PASS",
+      "input": "Held O, attributed damage 40 and 35",
+      "verified": "1 / 0 / 0 / 0 / 0 / 75",
+      "display": "Damage only. No shots inferred."
+    },
+    {
+      "case": "OP07",
+      "status": "PASS",
+      "input": "Held O, kill with unknown weapon",
+      "verified": "1 / 1 / ? / ? / 0 / 0",
+      "display": "1K gold. No attributed kill count guessed."
+    },
+    {
+      "case": "OP08",
+      "status": "PASS",
+      "input": "Inventory absent, O kill and 150 damage",
+      "verified": "? / 1 / 1 / 0 / 0 / 150",
+      "display": "Use known. No custody badge."
+    },
+    {
+      "case": "OP09",
+      "status": "PASS",
+      "input": "O then telemetry gap, kills, deaths and damage incomplete",
+      "verified": "1 / ? / ? / ? / ? / ?",
+      "display": "Gold and dashes. No zero fill."
+    },
+    {
+      "case": "OP10",
+      "status": "PASS",
+      "input": "O seen three times, same O kill and 120 damage delivered twice with same IDs",
+      "verified": "1 / 1 / 1 / 0 / 0 / 120",
+      "display": "One of each, no replay duplication."
+    },
+    {
+      "case": "OP11",
+      "status": "PASS",
+      "input": "O→P→R→O, P kill, R kill, O kill",
+      "verified": "1 / 3 / 1 / 2 / 0 / 0",
+      "display": "Show switches. No all-OP result."
+    },
+    {
+      "case": "OP12",
+      "status": "PASS",
+      "input": "Complete non-OP inventory, P kill, died",
+      "verified": "0 / 1 / 0 / 1 / 1 / 0",
+      "display": "Dimmed in OP mode, excluded from its totals."
+    },
+    {
+      "case": "OP13",
+      "status": "PASS",
+      "input": "Same O tracked across end and next start, no intervening transfer, no use",
+      "verified": "2 / 0 / 0 / 0 / 0 / 0",
+      "display": "Retained once. No second buy."
+    },
+    {
+      "case": "OP14",
+      "status": "PASS",
+      "input": "O at consecutive starts, intervening evidence missing",
+      "verified": "2 / 0 / 0 / 0 / 0 / 0",
+      "display": "Two rounds. Retention unknown."
+    },
+    {
+      "case": "OP15",
+      "status": "PASS",
+      "input": "O held, tied opposing opener and O kill, damage amount missing",
+      "verified": "1 / 1 / 1 / 0 / 0 / ?",
+      "display": "First Blood unknown. Never break causal tie by ID."
+    },
+    {
+      "case": "OP16",
+      "status": "PASS",
+      "input": "Current game R8 no O, earlier game R8 held O and O kill",
+      "verified": "0 / 0 / 0 / 0 / 0 / 0 current, 1 / 1 / 1 / 0 / 0 / 0 earlier",
+      "display": "No bleed into current."
+    }
+  ],
+  "fixtureScope": "Controlled source examples and supplements. Order is OP rounds / kills / OP kills / other weapon kills / deaths / OP damage. Unknown remains outside both confirmed subsets. Restrict to affirmative holder rounds, including all weapons there. No qualifying rounds gives an empty restricted card. Explicit tracked instance and retention evidence only. No claim of recovering unnamed historical fixtures.",
+  "browser": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "timings": {
+        "cold": 30.9,
+        "warm": 31.4,
+        "fps": 59.88,
+        "interval": 16.8
+      },
+      "intervals": 521,
+      "transientInterval": 16.8,
+      "transientSamples": 79,
+      "bounds": 20,
+      "captures": 16,
+      "fixtureSHA256": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+      "bundleSHA256": "4ed289c992be52f9be21707f9bfb7859a878cecb245255e69f910e498e31f614",
+      "transientVerdict": "PASS",
+      "domNodes": 253
+    },
+    "firefox": {
+      "version": "162.0",
+      "timings": {
+        "cold": 9,
+        "warm": 10,
+        "fps": 165.02,
+        "interval": 6.06
+      },
+      "intervals": 829,
+      "transientInterval": 6.06,
+      "transientSamples": 97,
+      "bounds": 20,
+      "captures": 16,
+      "fixtureSHA256": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+      "bundleSHA256": "4ed289c992be52f9be21707f9bfb7859a878cecb245255e69f910e498e31f614",
+      "transientVerdict": "PASS",
+      "domNodes": 253
+    },
+    "webkit": {
+      "version": "27.2",
+      "timings": {
+        "cold": 30,
+        "warm": 28,
+        "fps": 71.43,
+        "interval": 17
+      },
+      "intervals": 896,
+      "transientInterval": 29,
+      "transientSamples": 79,
+      "bounds": 20,
+      "captures": 16,
+      "fixtureSHA256": "c185caada975117a30d9855aa71f058e584df063c73e7200f961644d3f6e4151",
+      "bundleSHA256": "4ed289c992be52f9be21707f9bfb7859a878cecb245255e69f910e498e31f614",
+      "transientVerdict": "FAIL",
+      "domNodes": 254
+    }
+  },
+  "protocol": "Per engine 20 new-page and 60 warm selection samples, 20 complete interactive cycles and a separate rapid remount loop. Milliseconds p95 cold / warm against 100, median FPS against 58 and p95 frame interval against 20 ms. Both themes, keyboard, touch, reduced motion, rotation, enlargement, 20 layout checks per engine, 44 px controls, 48 controlled captures. Synthetic portrait stand-ins or initials only. Accessibility snapshots and exact returns in application journeys.",
+  "inheritedWebKit": {
+    "complete": {
+      "cold": 31,
+      "warm": 27,
+      "fps": 66.66666666666667,
+      "interval": 20
+    },
+    "cycles": 20,
+    "transientP95ms": 32,
+    "transientIntervals": 39,
+    "status": "Complete cycles PASS. Rapid remount FAIL against 20 ms. Operator rapid result also misses. No inference about native Safari."
+  },
+  "capacity": {
+    "workload": "Controlled Chromium in-memory real Worker. G10C versus G11A matched fixture, browser and membership hashes. Regulation 20 rounds, OT 28. Cold one cycle and partial split with first plus 20 settled cycles. Prepare, reread, switch A/B/A where applicable, close, cancellation, expiry denial and Retry. Fresh Worker for each run. Up to ten resident series, 40 evictions at 50. Stable closed bytes and no scratch after each cycle. Timings on shared host are observational.",
+    "pins": {
+      "cap": {
+        "fixture": "32c0b24f90cf7f160d18e8af030ff34888f660cda765a23fadc197c4721cf0a3",
+        "before": "1b5377603d1b371f74869ede16530a175c518aaa0d976165f9d52004125b6662",
+        "after": "dfcc88ce575279bd67a38a728b5f2042070d44f43045f88f3ff0ff9e4dc3f585",
+        "version": "160.0.8195.19"
+      },
+      "ot": {
+        "fixture": "7ab87ef0341861ad211ad0b87d65d780afbf3f86160be2cadf0b8ddbf1903253",
+        "before": "5d214a941bc2f0c94479e40d218d64d716c2994e30709f667f4da4375faa36e4",
+        "after": "9b72cdcdb7e0f8e64e1b30981f940b7f04bbfd07d3efb5acda33ff106bdb1abb",
+        "version": "160.0.8195.19"
+      }
+    },
+    "tupleComparisons": 21624,
+    "columns": [
+      "type",
+      "series",
+      "delivery",
+      "priorClosed",
+      "closed",
+      "delta",
+      "retainedPeak",
+      "scratchPeak",
+      "closedHeadroom",
+      "preparedProjectionPeak",
+      "maxRequest",
+      "maxResponse",
+      "evictions",
+      "allReadsMs",
+      "loadMs",
+      "pageReads",
+      "pageHeap",
+      "workerHeap"
+    ],
+    "paired": [
+      [
+        "regulation",
+        1,
+        "cold",
+        6927,
+        6244,
+        -683,
+        7730,
+        96419,
+        8382364,
+        2927,
+        186,
+        41303,
+        0,
+        21.6,
+        7.8,
+        6,
+        1101851,
+        null
+      ],
+      [
+        "regulation",
+        1,
+        "split",
+        6927,
+        6244,
+        -683,
+        7730,
+        96419,
+        8382364,
+        2927,
+        186,
+        41303,
+        0,
+        224.1,
+        7,
+        106,
+        1202107,
+        null
+      ],
+      [
+        "regulation",
+        3,
+        "cold",
+        12155,
+        13034,
+        879,
+        14520,
+        96419,
+        8375574,
+        3084,
+        186,
+        41453,
+        0,
+        37.9,
+        14.2,
+        7,
+        1788551,
+        null
+      ],
+      [
+        "regulation",
+        3,
+        "split",
+        12156,
+        13035,
+        879,
+        14521,
+        96419,
+        8375573,
+        3085,
+        186,
+        41453,
+        0,
+        510.2,
+        19.9,
+        127,
+        1856023,
+        null
+      ],
+      [
+        "regulation",
+        5,
+        "cold",
+        17380,
+        19821,
+        2441,
+        21308,
+        96419,
+        8368787,
+        3237,
+        186,
+        41603,
+        0,
+        44.7,
+        18.4,
+        7,
+        1592527,
+        null
+      ],
+      [
+        "regulation",
+        5,
+        "split",
+        17382,
+        19822,
+        2440,
+        21308,
+        96419,
+        8368786,
+        3238,
+        186,
+        41603,
+        0,
+        657.5,
+        29.9,
+        127,
+        1664411,
+        null
+      ],
+      [
+        "regulation",
+        10,
+        "cold",
+        30443,
+        36788,
+        6345,
+        38277,
+        96420,
+        8351820,
+        3617,
+        186,
+        41978,
+        0,
+        63.3,
+        34.6,
+        7,
+        1424551,
+        null
+      ],
+      [
+        "regulation",
+        10,
+        "split",
+        30444,
+        36789,
+        6345,
+        38278,
+        96420,
+        8351819,
+        3618,
+        186,
+        41978,
+        0,
+        994,
+        36.8,
+        127,
+        1500551,
+        null
+      ],
+      [
+        "regulation",
+        11,
+        "cold",
+        33072,
+        40198,
+        7126,
+        41687,
+        96439,
+        8348410,
+        3696,
+        186,
+        42054,
+        1,
+        64.4,
+        34.8,
+        7,
+        1993971,
+        null
+      ],
+      [
+        "regulation",
+        11,
+        "split",
+        33071,
+        40198,
+        7127,
+        41687,
+        96439,
+        8348410,
+        3696,
+        186,
+        42054,
+        1,
+        1151.9,
+        48,
+        127,
+        1392911,
+        null
+      ],
+      [
+        "regulation",
+        25,
+        "cold",
+        69875,
+        87943,
+        18068,
+        89431,
+        96441,
+        8300665,
+        4790,
+        186,
+        43118,
+        15,
+        123,
+        101.3,
+        7,
+        1996079,
+        null
+      ],
+      [
+        "regulation",
+        25,
+        "split",
+        69877,
+        87947,
+        18070,
+        89434,
+        96441,
+        8300661,
+        4792,
+        186,
+        43118,
+        15,
+        2082.8,
+        97.9,
+        127,
+        2086931,
+        null
+      ],
+      [
+        "regulation",
+        50,
+        "cold",
+        135629,
+        173230,
+        37601,
+        174719,
+        96441,
+        8215378,
+        6753,
+        186,
+        45018,
+        40,
+        233.4,
+        167.3,
+        7,
+        1890335,
+        null
+      ],
+      [
+        "regulation",
+        50,
+        "split",
+        135623,
+        173227,
+        37604,
+        174714,
+        96441,
+        8215381,
+        6750,
+        186,
+        45018,
+        40,
+        3609.1,
+        176.6,
+        127,
+        2005359,
+        null
+      ],
+      [
+        "overtime",
+        1,
+        "cold",
+        9170,
+        7693,
+        -1477,
+        10422,
+        139646,
+        8380915,
+        3244,
+        186,
+        56695,
+        0,
+        29.4,
+        10.4,
+        7,
+        1101851,
+        null
+      ],
+      [
+        "overtime",
+        1,
+        "split",
+        9170,
+        7693,
+        -1477,
+        10422,
+        139646,
+        8380915,
+        3244,
+        186,
+        56695,
+        0,
+        380.9,
+        9.2,
+        127,
+        1202095,
+        null
+      ],
+      [
+        "overtime",
+        3,
+        "cold",
+        15782,
+        16748,
+        966,
+        19477,
+        139646,
+        8371860,
+        3401,
+        186,
+        56845,
+        0,
+        51.5,
+        22.1,
+        8,
+        1788539,
+        null
+      ],
+      [
+        "overtime",
+        3,
+        "split",
+        15783,
+        16749,
+        966,
+        19478,
+        139646,
+        8371859,
+        3402,
+        186,
+        56845,
+        0,
+        912.6,
+        28.7,
+        148,
+        1856039,
+        null
+      ],
+      [
+        "overtime",
+        5,
+        "cold",
+        22392,
+        25801,
+        3409,
+        28529,
+        139646,
+        8362807,
+        3556,
+        186,
+        56995,
+        0,
+        101.4,
+        48.8,
+        8,
+        1609139,
+        null
+      ],
+      [
+        "overtime",
+        5,
+        "split",
+        22393,
+        25802,
+        3409,
+        28530,
+        139646,
+        8362806,
+        3557,
+        186,
+        56995,
+        0,
+        1406.9,
+        62.1,
+        148,
+        1681023,
+        null
+      ],
+      [
+        "overtime",
+        11,
+        "cold",
+        42232,
+        52972,
+        10740,
+        55702,
+        139675,
+        8335636,
+        4013,
+        186,
+        57446,
+        1,
+        124.4,
+        74,
+        8,
+        1440911,
+        null
+      ],
+      [
+        "overtime",
+        11,
+        "split",
+        42232,
+        52972,
+        10740,
+        55701,
+        139675,
+        8335636,
+        4013,
+        186,
+        57446,
+        1,
+        1761.2,
+        78.2,
+        148,
+        1517511,
+        null
+      ]
+    ],
+    "edge": [
+      {
+        "n": 1,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 704493,
+        "returned": 632677,
+        "change": -71816,
+        "holders": [
+          0,
+          2,
+          6,
+          3,
+          0
+        ],
+        "sourceChecks": {
+          "total": 430,
+          "complete": 420,
+          "positive": 36,
+          "uses": 45,
+          "opDamage": 2926,
+          "opKills": 22
+        },
+        "memory": {
+          "Documents": [
+            2,
+            2
+          ],
+          "JSEventListeners": [
+            541,
+            541
+          ],
+          "Nodes": [
+            1699,
+            1699
+          ],
+          "JSHeapUsedSize": [
+            16714656,
+            16714656
+          ]
+        },
+        "coreDelta": 30380,
+        "retainedByOwner": {
+          "deaths": 13213,
+          "core": 402641,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 13384
+        },
+        "total": 735161,
+        "peak": 735161,
+        "peakScratch": 3519489,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "wire": 288088,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 723,
+        "settled": 0,
+        "decode": 1,
+        "errors": [],
+        "headroomAtPeak": 7653447,
+        "elapsedMs": 4725,
+        "peakPending": 3,
+        "requests": 85,
+        "cancelledCommands": [],
+        "foregroundKnownKDA": 95,
+        "peakCanvasBytes": 0
+      },
+      {
+        "n": 1,
+        "version": "159.0.4402.78",
+        "warm": true,
+        "cycles": 20,
+        "previous": 704493,
+        "returned": 632677,
+        "change": -71816,
+        "holders": [
+          0,
+          2,
+          6,
+          3,
+          0
+        ],
+        "sourceChecks": "No re-decode. Restored classification checked against the same saved round inputs.",
+        "memory": {
+          "Documents": [
+            1,
+            1
+          ],
+          "JSEventListeners": [
+            541,
+            543
+          ],
+          "Nodes": [
+            1690,
+            1705
+          ],
+          "JSHeapUsedSize": [
+            15423824,
+            18473808
+          ]
+        },
+        "coreDelta": 30380,
+        "retainedByOwner": {
+          "deaths": 13213,
+          "core": 402641,
+          "contributions": 150179,
+          "dictionary": 421,
+          "ranking": 52839,
+          "projection": 16169
+        },
+        "total": 735161,
+        "peak": 735161,
+        "peakScratch": 3519489,
+        "tracks": 471068,
+        "encrypted": 9032165,
+        "attempts": 6,
+        "received": 6989710,
+        "wire": 288089,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 724,
+        "settled": 0,
+        "decode": 0,
+        "errors": [],
+        "headroomAtPeak": 7653447,
+        "elapsedMs": 2354,
+        "peakPending": 3,
+        "requests": 686,
+        "cancelledCommands": [],
+        "foregroundKnownKDA": 95,
+        "peakCanvasBytes": 0
+      },
+      {
+        "n": 3,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 3800351,
+        "returned": 3852478,
+        "change": 52127,
+        "holders": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sourceChecks": {
+          "total": 2630,
+          "complete": 2330,
+          "positive": 103,
+          "uses": 78,
+          "opDamage": 4958,
+          "opKills": 35
+        },
+        "memory": {
+          "Documents": [
+            2,
+            2
+          ],
+          "JSEventListeners": [
+            545,
+            545
+          ],
+          "Nodes": [
+            1724,
+            1724
+          ],
+          "JSHeapUsedSize": [
+            16994600,
+            16994600
+          ]
+        },
+        "coreDelta": 175304,
+        "retainedByOwner": {
+          "deaths": 78812,
+          "core": 2547602,
+          "contributions": 927966,
+          "dictionary": 2308,
+          "ranking": 281504,
+          "projection": 14286
+        },
+        "total": 3976023,
+        "peak": 3976023,
+        "peakScratch": 9128937,
+        "tracks": 3739317,
+        "encrypted": 14380292,
+        "attempts": 8,
+        "received": 11909882,
+        "wire": 322025,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 3023,
+        "settled": 0,
+        "decode": 3,
+        "errors": [
+          "cancelled"
+        ],
+        "headroomAtPeak": 4412585,
+        "elapsedMs": 21448,
+        "peakPending": 3,
+        "requests": 73,
+        "cancelledCommands": [
+          "findings"
+        ],
+        "foregroundKnownKDA": 95,
+        "peakCanvasBytes": 0
+      },
+      {
+        "n": 5,
+        "version": "159.0.4402.78",
+        "warm": false,
+        "cycles": 1,
+        "previous": 5225938,
+        "returned": 5336881,
+        "change": 110943,
+        "holders": [
+          1,
+          4,
+          1,
+          0,
+          0
+        ],
+        "sourceChecks": {
+          "total": 3650,
+          "complete": 3230,
+          "positive": 158,
+          "uses": 121,
+          "opDamage": 7771,
+          "opKills": 55
+        },
+        "memory": {
+          "Documents": [
+            2,
+            2
+          ],
+          "JSEventListeners": [
+            549,
+            549
+          ],
+          "Nodes": [
+            1734,
+            1734
+          ],
+          "JSHeapUsedSize": [
+            17215136,
+            17215136
+          ]
+        },
+        "coreDelta": 238744,
+        "retainedByOwner": {
+          "deaths": 110070,
+          "core": 3507946,
+          "contributions": 1298217,
+          "dictionary": 3111,
+          "ranking": 404789,
+          "projection": 12748
+        },
+        "total": 5465050,
+        "peak": 5465050,
+        "peakScratch": 9128937,
+        "tracks": 5115631,
+        "encrypted": 10617415,
+        "attempts": 10,
+        "received": 14025455,
+        "wire": 328261,
+        "created": 1,
+        "retired": 0,
+        "maxWire": 4163,
+        "settled": 0,
+        "decode": 5,
+        "errors": [
+          "cancelled"
+        ],
+        "headroomAtPeak": 2923558,
+        "elapsedMs": 25386,
+        "peakPending": 3,
+        "requests": 104,
+        "cancelledCommands": [
+          "observations"
+        ],
+        "foregroundKnownKDA": 80,
+        "peakCanvasBytes": 0
+      }
+    ],
+    "accounting": "Bytes except counts and times. Closed deltas include different active products across SP-09 and SP-10. Edge retainedByOwner is last sampled state, separate from Replay return and peak. Core delta reflects new historical records. Five-series core delta 238744 plus final projection 12748 within provisional 393216. Exclusive owners include shared costs once. Limits 7340032 working, 8388608 hard, 524288 per message, 100 events per page, 33554432 compressed positions, 100663296 encrypted bytes. Temporary scratch separate. See private per-stage snapshots.",
+    "history": "Offline authorized intercepted cold 1/3/5 and warm 1. One active Worker after each return, zero pending and zero dialogs. Warm 20 returns at 632677 bytes with one document, 541–543 listeners and 1690–1705 nodes after collection. No repeat decode. Single superseded Findings and observations cancellations on 3 and 5 respectively, completed without stale output. Transfer counters include intercepted inputs. No live acquisition, new provider holds, future-product estimate or extrapolation to 11 real series.",
+    "lifecycle": "Retain earlier SP-01 recovery and SP-07 through SP-09 unchanged ranking, aggregation, cache, restart, expiry, reader, retry and budget evidence only within original scope. No new persistence or independent recovery path. Raw samples in private manifest. Worker heap where unavailable is null. Canvas observations are estimates. Native GPU, separate geometry allocations and physical power state unavailable."
+  },
+  "attempts": [
+    "Initial check driver syntax and browser cache path corrected. Used scoped unranked reads for partial delivery after unrelated ranking veto. Preserved duplicate and retry checks. No ranking rule changed.",
+    "Initial historical KDA was suppressed by spatial sampling gaps. Distinguished ordered event feed from uninterrupted inventory evidence and rechecked source totals. Kept unknown coverage and direct attribution separate.",
+    "Deep return shifted by 346 px. Corrected focus restoration to track the active breakdown. Fixed narrow and enlarged layout clipping, rechecked focus, 44 px targets, scroll and 20 cycles.",
+    "WebKit Match early rapid and complete p95 measured 30 and 21 ms. Chart trial 31 and 21 reverted. Corrected narrow alignment in flex layout. Refused mismatched cold bundle reuse. Complete retest 20 ms, rapid 32 ms. Prior 26–28 ms observation remains open. Operator complete 17 ms, rapid 29 ms. Retest separately after changes to remount or render costs.",
+    "Allowlist rehearsal required the existing Match import. Added it with the two new runtime sources and reproduced the complete build."
+  ],
+  "reproduce": [
+    "From frontend run node node_modules/vitest/vitest.mjs run src --maxWorkers=2. From root run npm.cmd --prefix frontend run build.",
+    "From frontend with private TEMP and existing browser cache run node ../docs/echocore/spark/checks/operator.cjs for chromium, firefox and webkit separately. Run match.cjs webkit --remount.",
+    "From frontend run cap.cjs with node, chromium and operator or operator-ot, each first with the verified G10C-restore/frontend argument and then without it.",
+    "Use the matching private SP-09 device.py launcher on isolated authorized inputs. cap-ui edge N 20 operator for N=1,3,5. dashboard engines Operator,Mixed 1440,360 then dashboard engines Moments 1440. Stop isolated cluster.",
+    "Run D:/envs/env/Scripts/python.exe -B -m scripts.validate and verify source and archive manifests."
+  ],
+  "evidence": {
+    "directory": "D:/Temp/Spark-SP10-1823",
+    "inventory": "evidence.json",
+    "sha256": "5ada491c636da87cc0bb89fa30eb8f809d6420736266ebe2e21dfde246be9cf3",
+    "launcherSHA256": "7897614870b9fab0a096f5e2fe9c34e76a1d99ee308d1ed97b5fc64e27107be7",
+    "recovery": "G11A.zip, G11A.sha256, G11A.json and private isolated restore. Source only. Restore G10C with matching scope, grants, readers and management records for rollback. Preserve all predecessors."
+  },
+  "graph": {
+    "packages": 78,
+    "edges": 278,
+    "completed": 72,
+    "phases": [
+      5,
+      6,
+      6,
+      5,
+      12,
+      9,
+      6,
+      16,
+      7,
+      6
+    ]
+  },
+  "management": "Six legacy management files reviewed without change. Historical 72/78 unchanged. Source transitions in changes-sp10.json with validator chain. EchoCore progress ledger last. No commit, push, deployment or promotion.",
+  "remaining": "G1 and Production BLOCKED. Preserve ISSUE-008, VERIFY-037, judge access, backup, scheduler, owner review, rights, prediction and release restrictions. Genuine Safari, physical phone, lower power, hosted and live acquisition NOT_RUN. WebKit transient limitation unresolved.",
+  "next": "STOP. G11A provides the local dependency only. With separate SP-11 authorization and applicable clearance or renewed 641 exception, verify G11A, historical matches, custody, Findings, signed counters, economy and original retrieval. No SP-11 work started."
+}

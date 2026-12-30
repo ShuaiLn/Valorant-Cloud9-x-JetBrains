@@ -481,10 +481,102 @@ export type Registration = Basis & {
   name: string;
   evidence: string;
   sha256: string;
+  // Optional reviewed single-floor zone interiors on this registration's
+  // normalized atlas. Never construct these from names, cells or densities.
+  survey?: {
+    atlas: Atlas;
+    geometry: string;
+    art: string;
+    evidence: string;
+    zones: { name: string; interiors: Bounds[] }[];
+  };
 };
 // The historical screen has no certified floor or independent landmark pairs.
 // Only add entries with reviewed units, single-plane coverage and art rights.
 const registrations: readonly Registration[] = [];
+// Only the reviewed source registry can supply a survey to the Worker.
+// A reference image or an approximate projection grants no zone membership.
+export function positionSurvey(map: SpatialMap, registry = registrations) {
+  if (!map.quality?.patchVerified || !map.patch || !registry.length) return;
+  const matches = registry.filter(
+    (b) => norm(b.name) === norm(map.name) && b.patch === map.patch,
+  );
+  const record = matches.length === 1 ? matches[0] : undefined;
+  const review = record?.survey;
+  if (
+    !review ||
+    !record ||
+    !review.evidence.trim() ||
+    review.art !== record.sha256 ||
+    !review.geometry ||
+    geometry(review.atlas) !== review.geometry ||
+    !/^\d+\.\d{2}(?:\.\d+){1,2}$/.test(record.version)
+  )
+    return;
+  const ref = referenceFor(
+    map,
+    { version: record.version, maps: [review.atlas], roles: {} },
+    registry,
+  );
+  const pin = catalogPins.maps.find((p) => p.name === norm(map.name));
+  if (
+    ref.basis !== record ||
+    (pin && (pin.uuid !== record.uuid || pin.mapUrl !== review.atlas.mapUrl)) ||
+    (ref.artDigest && ref.artDigest !== review.art)
+  )
+    return;
+  const zones = review.zones;
+  if (
+    !zones.length ||
+    new Set(zones.map((z) => norm(z.name))).size !== zones.length ||
+    zones.some(
+      (z) =>
+        !z.name.trim() ||
+        !z.interiors.length ||
+        z.interiors.some(
+          ([lo, hi]) =>
+            !pair(lo) ||
+            !pair(hi) ||
+            lo.some((v, i) => v < 0 || hi[i] > 1 || hi[i] <= v),
+        ),
+    )
+  )
+    return;
+  const identity = JSON.stringify([
+    record.revision,
+    record.uuid,
+    record.version,
+    record.patch,
+    record.floor,
+    record.sha256,
+    record.evidence,
+    review.evidence,
+  ]);
+  return {
+    identity,
+    floor: record.floor,
+    zones: zones.map((z) => z.name),
+    locate(xy: Point) {
+      if (!pair(xy)) return;
+      const uv = project(review.atlas, ...xy);
+      if (!uv) return;
+      // Abstain on overlaps and edges within the permitted registration error.
+      const near = zones.filter((z) =>
+        z.interiors.some(([lo, hi]) =>
+          uv.every((v, i) => v >= lo[i] - 1e-6 && v <= hi[i] + 1e-6),
+        ),
+      );
+      if (near.length !== 1) return;
+      const z = near[0];
+      if (
+        z.interiors.some(([lo, hi]) =>
+          uv.every((v, i) => v > lo[i] + 1e-6 && v < hi[i] - 1e-6),
+        )
+      )
+        return z.name;
+    },
+  };
+}
 export type MapReference = ReturnType<typeof referenceFor>;
 // Display permissions carry no calibration basis, controls or floor.
 function displayCandidate(

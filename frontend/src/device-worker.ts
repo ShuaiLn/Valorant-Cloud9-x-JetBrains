@@ -5,6 +5,8 @@ import {
   boundedReply,
   prefixLength,
 } from "./echocore/services/envelope";
+import { anchorCasts } from "./echocore/intelligence/followup";
+import { weaponRecord } from "./echocore/intelligence/weapons";
 import { annotate } from "./echocore/findings/observations";
 import type { Input } from "./echocore/findings/merge";
 import { runtime } from "./echocore/findings/runtime";
@@ -460,7 +462,7 @@ const histories = new Map<string, Uint8Array>();
 const scouting = new Map<string, Uint8Array>();
 const evidenceIndex = new Map<string, { version: string; raw: Uint8Array }>();
 const {
-  read: readFindings,
+  dispatch: readFindings,
   cached: cachedFindings,
   invalidateFindings,
   meter,
@@ -862,14 +864,23 @@ async function openSeries(
             : [];
           for (const n of m.rounds) {
             ensure();
-            const rows = ordered(await loadRound(m.mapId, n));
+            const native = await loadRound(m.mapId, n);
+            const rows = ordered(native);
             const tracks = buildTrack(m, n, rows);
             const same = cached.filter(
               (x) => x.mapId === m.mapId && x.round === n,
             );
-            for (const r of same.length ? same : observe(sid, m, n, rows))
+            for (const r of same.length ? same : observe(sid, m, n, rows)) {
+              anchorCasts(r, rows, m.participants);
               inputs.push({
                 ...r,
+                weapon: weaponRecord(
+                  r,
+                  rows,
+                  m.participants,
+                  ledgers.find((l) => l.round === n),
+                  native.frames,
+                ),
                 contribution: annotate(
                   r,
                   rows,
@@ -879,6 +890,7 @@ async function openSeries(
                   ledgers.find((l) => l.round === n),
                 ),
               });
+            }
           }
         }
         await keepSeries(sid, inputs);
@@ -989,6 +1001,7 @@ async function openSeries(
   let points = 0;
   const cases: Opportunity[] = [];
   const observations: TeamRound[] = [];
+  const originals = new WeakMap<TeamRound, TeamRound["casts"]>();
   const ledgers = new Map<string, Ledger[]>();
   post({ stage: "device.decode" });
   await decode(
@@ -1024,9 +1037,18 @@ async function openSeries(
         map.patch,
         r.roundId,
       );
-      for (const row of observed)
+      for (const row of observed) {
+        originals.set(row, row.casts);
+        anchorCasts(row, rows, map.participants);
         observations.push(
           Object.assign(row, {
+            weapon: weaponRecord(
+              row,
+              rows,
+              map.participants,
+              r.economy,
+              r.frames,
+            ),
             contribution: annotate(
               row,
               rows,
@@ -1037,6 +1059,7 @@ async function openSeries(
             ),
           }),
         );
+      }
       if (r.economy) {
         const rows = ledgers.get(r.mapId) ?? [];
         rows.push(r.economy);
@@ -1098,7 +1121,10 @@ async function openSeries(
   const derived = await changeSize(
     bytes.encode(
       JSON.stringify(
-        observations.map(({ contribution, ...row }: Input) => row),
+        observations.map((input: Input) => {
+          const { contribution, weapon, ...row } = input;
+          return { ...row, casts: originals.get(input) ?? row.casts };
+        }),
       ),
     ),
     true,
@@ -1115,6 +1141,7 @@ async function openSeries(
   if (usage + candidateSize + positions.length + 16 <= cap)
     await stage("tracks-5", positions);
   await rememberTracks(index, positions);
+  for (const row of observations) originals.delete(row);
   await keepSeries(sid, observations);
   ensure();
   let swap: string | undefined;
@@ -1775,9 +1802,13 @@ async function run(cmd: string, value: any) {
               a.mapId === mapId &&
               a.team === r.team,
           ) &&
-          r.contribution?.marks?.some(
+          (r.contribution?.marks?.some(
             (f) => f.index === index && f.eventId === eventId,
-          ),
+          ) ||
+            (r.weapon?.patch === r.patch &&
+              [r.weapon?.anchor, ...(r.weapon?.events ?? [])].some(
+                (f) => f && f.index === index && f.eventId === eventId,
+              ))),
       )
     )
       return { sid, mapId, round, index, eventId };
@@ -1812,9 +1843,13 @@ async function run(cmd: string, value: any) {
               a.mapId === mapId &&
               a.team === r.team,
           ) &&
-          r.contribution?.marks?.some(
+          (r.contribution?.marks?.some(
             (f) => f.index === index && f.eventId === eventId,
-          ),
+          ) ||
+            (r.weapon?.patch === r.patch &&
+              [r.weapon?.anchor, ...(r.weapon?.events ?? [])].some(
+                (f) => f && f.index === index && f.eventId === eventId,
+              ))),
       );
     if (
       !anchored &&

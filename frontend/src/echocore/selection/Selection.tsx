@@ -1,3 +1,4 @@
+import type { Browsing } from "./Directory";
 import { flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
 import { Plus, SlidersHorizontal } from "lucide-react";
@@ -43,6 +44,7 @@ import {
   keys,
   localRows,
   explicitDraft,
+  nextHistory,
   preferredGame,
   query,
   restored,
@@ -72,10 +74,11 @@ export function SelectionWorkspace({
 }) {
   const { device: w, catalog, scope } = x;
   const [d, set] = useState(blank);
-  const snapshot = useRef<{ draft: Draft; team: string } | undefined>(
-    undefined,
-  );
+  const snapshot = useRef<
+    { draft: Draft; team: string; views: Record<string, Browsing> } | undefined
+  >(undefined);
   const [panel, show] = useState<Panel>();
+  const [views, setViews] = useState<Record<string, Browsing>>({});
   const [target, point] = useState("");
   const [history, store] = useState<Record<string, Row[]>>({});
   const [problem, fail] = useState("");
@@ -125,13 +128,14 @@ export function SelectionWorkspace({
   const cancel = () => {
     if (snapshot.current) {
       set(snapshot.current.draft);
+      setViews(snapshot.current.views);
       point(snapshot.current.team);
       fail("");
     }
     close();
   };
   const open = (id: string, p: Panel) => {
-    snapshot.current = id ? { draft: d, team: active } : undefined;
+    snapshot.current = id ? { draft: d, team: active, views } : undefined;
     point(id);
     show(id ? p : "opponent");
   };
@@ -164,6 +168,7 @@ export function SelectionWorkspace({
     if (ids.some(device)) {
       close();
       set(blank());
+      setViews({});
       store({});
       roster([]);
       propose(undefined);
@@ -244,6 +249,29 @@ export function SelectionWorkspace({
   }, [active, panel, history, s.series[0]]);
   const loaded = ids.every((id) => !!history[id]);
   const checked = explicitDraft(d, history);
+  const viewKey = d.direct ? "direct" : active;
+  const recentCommit = useRef<{ team: string; sample: Sample } | undefined>(
+    undefined,
+  );
+  function advance() {
+    if (!loaded || problem || (ids.some(device) && !w.authorized())) return;
+    const other = nextHistory(d, active, history);
+    if (!other) return;
+    if (panel === "matches")
+      snapshot.current = { draft: d, team: other, views };
+    point(other);
+  }
+  // Consume exactly the shortcut commit. History loads, restoration and manual
+  // navigation never schedule a later switch.
+  useLayoutEffect(() => {
+    const commit = recentCommit.current;
+    recentCommit.current = undefined;
+    if (commit?.team === active && commit.sample === s) advance();
+  });
+  function done() {
+    if (panel === "matches") advance();
+    close();
+  }
   const access = {
     device: device(active),
     authorized: w.authorized(),
@@ -626,6 +654,18 @@ export function SelectionWorkspace({
   const matches = (
     <Matches
       key={active + String(d.direct)}
+      browsing={views[viewKey] ?? {}}
+      edit={(patch) =>
+        setViews((old) => ({
+          ...old,
+          [viewKey]: { ...old[viewKey], ...patch },
+        }))
+      }
+      apply={(sample) => {
+        recentCommit.current = { team: active, sample };
+        change(sample);
+      }}
+      done={ids.length === 2 && !d.direct ? advance : undefined}
       s={s}
       d={d}
       rows={rows}
@@ -837,6 +877,10 @@ export function SelectionWorkspace({
                         .map((k) => [k, k === id ? fresh() : d.cohorts[k]]),
                     ),
                   });
+                  setViews((old) => ({
+                    [panel === "own" ? d.opponent : d.own]:
+                      old[panel === "own" ? d.opponent : d.own] ?? {},
+                  }));
                   point(id);
                 }
                 close();
@@ -872,7 +916,7 @@ export function SelectionWorkspace({
               {alert}
               <div className="ec-editor-actions">
                 <button onClick={cancel}>Cancel</button>
-                <button className="primary" onClick={close}>
+                <button className="primary" onClick={done}>
                   Done
                 </button>
                 {!selectionPath && action}

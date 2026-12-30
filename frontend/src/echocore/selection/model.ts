@@ -372,3 +372,35 @@ export function explicitDraft(d: Draft, history: Record<string, Row[]>) {
   });
 }
 export { sourceId };
+
+// Use the same membership and query checks as the complete draft, one side at a time.
+export function nextHistory(
+  d: Draft,
+  active: string,
+  history: Record<string, Row[]>,
+) {
+  const other =
+    active === d.own ? d.opponent : active === d.opponent ? d.own : "";
+  if (d.direct || !other || !active || !history[other] || !history[active])
+    return;
+  function valid(id: string) {
+    const one = { ...d, own: "", opponent: id };
+    if (!explicitDraft(one, history)) return false;
+    const { from, through, series } = one.cohorts[id];
+    if (
+      (from || through) &&
+      history[id].some(
+        (row) =>
+          series.includes(row.id) &&
+          ((from && row.date < from) || (through && row.date > through)),
+      )
+    )
+      return false;
+    try {
+      return !!query(one, device(id));
+    } catch {
+      return false;
+    }
+  }
+  return valid(active) && !valid(other) ? other : undefined;
+}

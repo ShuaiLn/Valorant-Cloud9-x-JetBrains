@@ -6,8 +6,7 @@
 }
 .sp-heading,
 .sp-row,
-.sp-person,
-.sp-value {
+.sp-person {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -72,20 +71,117 @@
   justify-content: center;
 }
 .sp-legend,
-.sp-value,
 .sp-shortcuts,
 .sp-grid,
 .sp-team {
   display: grid;
   gap: 6px;
 }
-.sp-value {
-  border-inline-start: 3px solid var(--ec-selected);
-  padding-inline: 12px;
-  grid-template-columns: 1fr auto;
+
+.sp-plot .sp-value {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: inline-size;
 }
-.sp-value span {
-  grid-row: 2;
+.ec .ec-replay .sp-plot .sp-value > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sp-value line {
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 1px 1px #101b2a);
+}
+.sp-plot > i {
+  background: #101b2a66;
+  z-index: 2;
+}
+.sp-branch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(156px, 40%);
+  max-height: 30%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ec-secondary);
+  background: var(--ec-raised);
+  border: 1px solid var(--ec-rule);
+  border-radius: 14px;
+  padding: 9px 12px;
+  box-shadow:
+    0 3px 14px #050e203d,
+    0 1px 3px #050e2033;
+}
+.sp-branch strong {
+  display: block;
+  color: var(--ec-ink);
+  font-size: inherit;
+}
+.sp-actions {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  max-width: 48%;
+}
+.ec .ec-replay .sp-actions button {
+  min-height: 34px;
+  min-width: 30px;
+  padding: 4px 6px;
+  font-size: inherit;
+  line-height: 1.15;
+  white-space: normal;
+}
+.ec .ec-replay .sp-actions button:first-child {
+  color: var(--ec-selected);
+  font-weight: 650;
+}
+.sp-actions button:focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:390px) {
+  .sp-branch {
+    font-size: 12px;
+    padding: 6px 7px;
+    border-radius: 11px;
+  }
+  .sp-actions {
+    padding: 2px;
+  }
+}
+.sp-value[data-compact] .sp-branch {
+  max-width: 39%;
+  max-height: 24%;
+  padding: 3px;
+  font-size: 12px;
+}
+@keyframes sp-expand {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.5);
+  }
+}
+@keyframes sp-ray {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce="true"]) .sp-branch {
+    animation: sp-expand 180ms ease-out;
+  }
+  html:not([data-reduce="true"]) .sp-value line {
+    animation: sp-ray 180ms ease-out;
+  }
 }
 .sp-ramp {
   height: 7px;
@@ -117,44 +213,120 @@
 .sp-interval {
   padding-block: 12px;
 }
+
 .sp-track {
   position: relative;
-  height: 9px;
-  background: var(--ec-rule);
-  margin: 32px 36px;
-  color: var(--ec-selected);
+  height: 8px;
+  border-radius: 8px;
+  margin: 25px min(12%, 36px) 43px;
+  background: color-mix(in srgb, var(--ec-secondary) 45%, var(--ec-page));
 }
-.sp-track svg,
-.sp-track span {
+.sp-track[data-formation="true"] {
+  margin-top: 50px;
+}
+.sp-fill,
+.sp-gap {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset-block: 0;
+  pointer-events: none;
 }
-.sp-track span {
-  background: color-mix(in srgb, currentColor 30%, transparent);
+.sp-fill {
+  background: var(--ec-red);
+  border-radius: inherit;
+}
+.sp-gap {
+  background: linear-gradient(
+      135deg,
+      transparent 0 36%,
+      var(--ec-page) 36% 54%,
+      transparent 54% 100%
+    )
+    0 0/8px 8px;
+  opacity: 0.72;
+  border-inline: 1px solid var(--ec-page);
+}
+.sp-tick {
+  position: absolute;
+  top: 22px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--ec-secondary);
+  white-space: nowrap;
+}
+.sp-tick::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: 4px;
+  left: 50%;
+  border-left: 1px solid;
 }
 .ec .ec-replay .sp-track button[role="slider"] {
   position: absolute;
   top: 50%;
-  min-height: 32px;
-  width: 32px;
+  border: 0;
   padding: 0;
-  border: 1px solid currentColor;
-  background: var(--ec-raised);
-  color: var(--ec-ink);
-  touch-action: none;
+  min-width: 0;
+  min-height: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
   transform: translate(-50%, -50%);
-  cursor: ew-resize;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
 }
-.ec .ec-replay .sp-track button:first-of-type {
-  transform: translate(-95%, -95%);
+.sp-track button::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: var(--ec-raised);
+  border: 3px solid var(--ec-red);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px #0003;
 }
-.ec .ec-replay .sp-track button:nth-of-type(2) {
-  transform: translate(-5%, -5%);
+.ec .ec-replay .sp-track button:nth-of-type(3) {
+  top: -24px;
 }
-.sp-track button:focus-visible {
+.sp-track button:nth-of-type(3)::before {
+  border-color: var(--ec-ink);
+  transform: rotate(45deg);
+  border-radius: 4px;
+  width: 10px;
+  height: 10px;
+}
+.sp-track button:nth-of-type(3)::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  height: 13px;
+  border-left: 2px solid var(--ec-ink);
+  pointer-events: none;
+}
+.sp-track button:hover::before,
+.sp-track button:focus-visible::before {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--ec-red) 22%, transparent);
+}
+.ec .ec-replay .sp-track button:active {
+  cursor: grabbing;
+}
+.sp-track button:active::before {
+  background: var(--ec-red);
+}
+.ec .ec-replay .sp-track button:focus-visible {
   z-index: 2;
-  outline: 3px solid var(--ec-focus);
+  outline-offset: -2px;
+  outline: 2px solid var(--ec-focus);
+}
+.ec .ec-replay .sp-track button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sp-track button:disabled::before {
+  border-color: var(--ec-secondary);
 }
 .sp-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
@@ -236,10 +408,6 @@
   max-width: 62ch;
   margin-inline: auto;
   width: 100%;
-}
-.ec .sp-interval .sp-track svg {
-  left: 0;
-  top: 0;
 }
 .ec .sp-glass button {
   min-width: 36px;

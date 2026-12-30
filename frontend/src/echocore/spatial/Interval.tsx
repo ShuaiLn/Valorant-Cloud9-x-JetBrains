@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Tick } from "../replay";
 import type { State } from "./analysis";
 
@@ -72,131 +72,245 @@ export function useInterval(
     );
     commit(range);
   }, [mode, range?.join(), saved?.join()]);
+  const rail = (
+    <RangeSlider
+      key={mode}
+      {...{ values, range, mode, reason, message }}
+      commit={(v) => {
+        announce("");
+        commit(v);
+      }}
+    />
+  );
+  return { range, rail };
+}
+
+function precise(ns: number) {
+  const ms = Math.floor((ns % 1e9) / 1e6);
+  return (
+    label(ns) + (ms ? "." + String(ms).padStart(3, "0").replace(/0+$/, "") : "")
+  );
+}
+function RangeSlider({
+  values,
+  range,
+  mode,
+  reason,
+  message,
+  commit,
+}: {
+  values: number[];
+  range?: Range;
+  mode: string;
+  reason: string;
+  message: string;
+  commit: (r: Range) => void;
+}) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [width, measure] = useState(0);
+  const drag = useRef<{
+    id: number;
+    start: number;
+    offset: number;
+    thumb?: number;
+    latest?: Range;
+  }>(undefined);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      measure(entry.contentRect.width),
+    );
+    observer.observe(rail.current!);
+    return () => observer.disconnect();
+  }, []);
   const lo = values[0],
     hi = values.at(-1)!;
+  const [a, b, c] = range ?? [0, 0, 0];
   const pos = (v: number) => (hi === lo ? 50 : (100 * (v - lo)) / (hi - lo));
-  const rail = (
+  const steps =
+    hi === lo
+      ? 0
+      : Math.max(
+          1,
+          Math.min(8, Math.floor(width / 92), Math.floor((hi - lo) / 1e9) || 1),
+        );
+  const times = range
+    ? Array.from({ length: steps + 1 }, (_, i) =>
+        steps ? Math.round(lo + ((hi - lo) * i) / steps) : lo,
+      )
+    : [];
+  const formation = mode === "Formation";
+  function move(i: number, t: number) {
+    if (!range) return;
+    const v = snap(values, t);
+    const n =
+      i === 0
+        ? Math.min(b, v)
+        : i === 1
+          ? Math.max(a, v)
+          : Math.min(b, Math.max(a, v));
+    const pending = drag.current;
+    if (n === (pending?.latest ?? range)[i]) return;
+    const next: Range =
+      i === 0
+        ? [n, b, Math.max(n, c)]
+        : i === 1
+          ? [a, n, Math.min(n, c)]
+          : [a, b, n];
+    if (pending) pending.latest = next;
+    commit(next);
+  }
+  return (
     <section className="sp-interval" aria-label="Round interval">
       <div className="ec-line">
         {range && (
           <>
             <strong>
-              {label(range[0])} – {label(range[1])}
+              {precise(a)} – {precise(b)}
             </strong>
-            {mode === "Formation" && (
-              <output>Formation · {label(range[2])}</output>
-            )}
+            {formation && <output>Formation · {precise(c)}</output>}
           </>
         )}
       </div>
-      <div className="sp-track">
+      <div className="sp-track" ref={rail} data-formation={formation}>
         {range && (
           <>
             <span
-              style={{
-                left: pos(range[0]) + "%",
-                width: pos(range[1]) - pos(range[0]) + "%",
-              }}
+              className="sp-fill"
+              style={{ left: pos(a) + "%", width: pos(b) - pos(a) + "%" }}
             />
-            <svg
-              viewBox="0 0 100 1"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d={values.map((v) => "M" + pos(v) + " 0v1").join("")}
-                stroke="currentColor"
-                strokeWidth=".32"
-              />
-            </svg>
+            {values.slice(1).map((v, i) => {
+              const left = pos(values[i]),
+                gap = pos(v) - left;
+              return (
+                gap * width >= 600 && (
+                  <span
+                    key={v}
+                    className="sp-gap"
+                    style={{ left: left + "%", width: gap + "%" }}
+                  />
+                )
+              );
+            })}
+            {times.map((v, i) => (
+              <span className="sp-tick" key={i} style={{ left: pos(v) + "%" }}>
+                {i === 0 || i === steps || hi - lo < steps * 1e9
+                  ? precise(v)
+                  : label(v)}
+              </span>
+            ))}
           </>
         )}
-        {[
-          "Start",
-          "End",
-          ...(mode === "Formation" ? ["Formation time"] : []),
-        ].map((name, i) => {
-          const [a, b, c] = range ?? [0, 0, 0],
-            v = range?.[i] ?? 0;
-          const legal = values.filter(
-            (t) => (i === 0 || t >= a) && (i === 1 || t <= b),
-          );
-          function move(t: number) {
-            if (!range) return;
-            const n = snap(legal, t);
-            announce("");
-            commit(
-              i === 0
-                ? [n, b, Math.max(n, c)]
-                : i === 1
-                  ? [a, n, Math.min(n, c)]
-                  : [a, b, n],
+        {["Start", "End", ...(formation ? ["Formation time"] : [])].map(
+          (name, i) => {
+            const v = range?.[i] ?? 0;
+            const legal = values.filter(
+              (t) => (i === 0 || t >= a) && (i === 1 || t <= b),
             );
-          }
-          return (
-            <button
-              type="button"
-              key={i}
-              disabled={!range}
-              role="slider"
-              aria-label={name}
-              aria-valuemin={(legal[0] ?? 0) / 1e9}
-              aria-valuemax={(legal.at(-1) ?? 0) / 1e9}
-              aria-valuenow={v / 1e9}
-              aria-valuetext={range ? label(v) : reason}
-              style={{
-                left: (range ? pos(v) : i === 0 ? 0 : i === 1 ? 100 : 50) + "%",
-              }}
-              onPointerDown={(e) => {
-                const b =
-                  e.currentTarget.parentElement!.getBoundingClientRect();
-                e.currentTarget.dataset.offset = String(
-                  e.clientX - b.left - (pos(v) * b.width) / 100,
-                );
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }}
-              onPointerMove={(e) => {
-                if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                const box =
-                  e.currentTarget.parentElement!.getBoundingClientRect();
-                move(
-                  lo +
-                    ((hi - lo) *
-                      (e.clientX -
-                        box.left -
-                        Number(e.currentTarget.dataset.offset))) /
-                      box.width,
-                );
-              }}
-              onKeyDown={(e) => {
-                const j = legal.indexOf(v);
-                const k = (
-                  {
-                    Home: 0,
-                    End: legal.length - 1,
-                    ArrowLeft: j - 1,
-                    ArrowDown: j - 1,
-                    ArrowRight: j + 1,
-                    ArrowUp: j + 1,
-                  } as Record<string, number>
-                )[e.key];
-                if (k == null) return;
-                e.preventDefault();
-                e.stopPropagation();
-                move(legal[Math.max(0, Math.min(k, legal.length - 1))]);
-              }}
-            >
-              {["[", "]", "◆"][i]}
-            </button>
-          );
-        })}
+            return (
+              <button
+                type="button"
+                key={name}
+                disabled={!range}
+                role="slider"
+                aria-label={name}
+                aria-valuemin={(legal[0] ?? 0) / 1e9}
+                aria-valuemax={(legal.at(-1) ?? 0) / 1e9}
+                aria-valuenow={v / 1e9}
+                aria-valuetext={range ? precise(v) : reason}
+                style={{ left: (range ? pos(v) : [0, 100, 50][i]) + "%" }}
+                onPointerDown={(e) => {
+                  if (drag.current || e.button !== 0) return;
+                  const box = rail.current!.getBoundingClientRect();
+                  const x = e.clientX - box.left;
+                  // When hit areas overlap, use the nearer center, then drag direction at equality.
+                  const centers = [a, b, c].map(
+                    (time) => (pos(time) * box.width) / 100,
+                  );
+                  const thumb =
+                    i === 2
+                      ? 2
+                      : a === b
+                        ? undefined
+                        : x < (centers[0] + centers[1]) / 2
+                          ? 0
+                          : 1;
+                  drag.current = {
+                    id: e.pointerId,
+                    start: e.clientX,
+                    offset: x - centers[thumb ?? i],
+                    thumb,
+                  };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  rail
+                    .current!.querySelectorAll("button")
+                    [thumb ?? i].focus({ preventScroll: true });
+                }}
+                onPointerUp={(e) => {
+                  const d = drag.current;
+                  if (!d || d.id !== e.pointerId) return;
+                  // Flush the last snapped value in this discrete event even if the
+                  // browser delivered all preceding moves in a single frame.
+                  if (d.latest && d.latest.join() !== range?.join())
+                    commit(d.latest);
+                  drag.current = undefined;
+                }}
+                onLostPointerCapture={() => {
+                  drag.current = undefined;
+                }}
+                onPointerMove={(e) => {
+                  const d = drag.current;
+                  if (
+                    !d ||
+                    d.id !== e.pointerId ||
+                    !e.currentTarget.hasPointerCapture(d.id)
+                  )
+                    return;
+                  if (d.thumb === undefined) {
+                    if (Math.abs(e.clientX - d.start) < 1) return;
+                    d.thumb = e.clientX < d.start ? 0 : 1;
+                    rail
+                      .current!.querySelectorAll("button")
+                      [d.thumb].focus({ preventScroll: true });
+                  }
+                  const box = rail.current!.getBoundingClientRect();
+                  const x = e.clientX - box.left - d.offset;
+                  // A fractional CSS pixel of endpoint rounding must not skip the final tick.
+                  move(
+                    d.thumb,
+                    x <= 1
+                      ? lo
+                      : x >= box.width - 1
+                        ? hi
+                        : lo + ((hi - lo) * x) / box.width,
+                  );
+                }}
+                onKeyDown={(e) => {
+                  const j = legal.indexOf(v);
+                  const k = (
+                    {
+                      Home: 0,
+                      End: legal.length - 1,
+                      ArrowLeft: j - 1,
+                      ArrowDown: j - 1,
+                      ArrowRight: j + 1,
+                      ArrowUp: j + 1,
+                    } as Record<string, number>
+                  )[e.key];
+                  if (k == null) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  move(i, legal[Math.max(0, Math.min(k, legal.length - 1))]);
+                }}
+              />
+            );
+          },
+        )}
       </div>
       <small role="status">
         {range
-          ? message || "Shaded gaps have no selectable observation."
+          ? message || "Striped gaps have no selectable observation."
           : reason}
       </small>
     </section>
   );
-  return { range, rail };
 }

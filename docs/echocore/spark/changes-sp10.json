@@ -1,0 +1,102 @@
+{
+  ".vercelignore": {
+    "prior": "a2fecc8dd3733331cb329249933176bf06417481becdb949458dd70da872b9e4",
+    "current": "a9fcefc801b85a74993ff7e8cd557851c2a9e4d543b1955fcf1bdecfd530f16f"
+  },
+  "frontend/src/device-worker.ts": {
+    "prior": "8f5ea82e8007c347857ab00a9ca39be21cbca5e2b3d3cfd2394b7cf91acd24a6",
+    "current": "bcdee95979953a8658e5595331c12aa9461ca7d93055eef041eec25a5ba4c424"
+  },
+  "frontend/src/echocore/findings/merge.ts": {
+    "prior": "16a8eb629a2c7f5688d7b6a2b1e8964b014f61b0bbeab9b9e24a7483963ff72f",
+    "current": "c367419338d5728ff7493c573c6b83862d5ea74468583e3f10a3250e66a32dd0"
+  },
+  "frontend/src/echocore/findings/project-worker.ts": {
+    "prior": "1b109583c1043a2958e08ba08919ac327a61c6e524da0623b49427ca93a9570c",
+    "current": "83e35aa34c6f919d0a68ed6975e62628a91b24e92cf138ca8a89a6a8f7ecab9e"
+  },
+  "frontend/src/echocore/intelligence/Intelligence.tsx": {
+    "prior": "f44fec080cc48c60c99689f08a1ee15c93ed15cef0b3bdee60b637b638a6b788",
+    "current": "c952c8a57cb4b7a2c8c44507601bd6baf2175b58b0a3474c6cb13f2865c25da3"
+  },
+  "frontend/src/echocore/intelligence/Ledger.tsx": {
+    "prior": "f563f72aff47e30197cb0739a88ab85708cefed1dcfb90a0119b7071faf9d69f",
+    "current": "866943a09ee7f699ae912ea9f6996ad5bc74d019eb17bf5142bdfd514f3b5e31"
+  },
+  "frontend/src/echocore/intelligence/intelligence.css": {
+    "prior": "cb7730acb1791269077aa8f570a217d24414f662360967e33d5d94c97357ccb3",
+    "current": "add9f846efd1979b2bc40e0a1c7cc39f49fbb1e6ec9092031cd7c6bda7ee6678"
+  },
+  "frontend/src/echocore/intelligence/model.ts": {
+    "prior": "0a9fb93a852982d59efb203201c8fa809af6112b356a5d4a171d5f3e2f245c1e",
+    "current": "a1e55171cc92669dbdc4df18e93c4a251a654c3848998665f628ea1f15c6e631"
+  },
+  "frontend/src/echocore/navigation/Evidence.tsx": {
+    "prior": "32fc1760ffa4de61c0e8c78e20d887d76d7780a6b179d6fae862974ed33db494",
+    "current": "d6baa7506c46136c2746af60f41a5c7cc0b45bc4339295f49aa62de083bdddfb"
+  },
+  "frontend/src/echocore/selection/state.ts": {
+    "prior": "0ca6c8e9e4a31942ed14a1203b9573ad414b57922a8fd6c9183cc045aeb46c4e",
+    "current": "b890c6ea8bf5aa36962a98c786ff95f7d2a94c9ca52c77ab3a362befc5b26ca5"
+  },
+  "frontend/src/economy.ts": {
+    "prior": "75840d15ce0c8c78bd536252eebddf447ca1eea73811341b06ab6b1bb6a7549b",
+    "current": "006b5841f185d44686d08731139f6ac26642b1a681019934199298c6baca02e9"
+  },
+  "scripts/package.py": {
+    "prior": "e5961395b7aa9020fc139f20888bdc75f19b1960c7386eb6318693120132bc9e",
+    "current": "276fd69c8288a537947c286223ea46ec64a5db45f351f5d84834f87b96790174"
+  },
+  "docs/echocore/spark/checks/cap-ui.cjs": {
+    "prior": "217994aa28ef6fa9fdda808df3480dfc27f30aec67cf89a03ac9da9f2867a3bb",
+    "current": "7299ce335b718260780c5d931c19354938d552e4adf2467e173b510cc76cf4e6"
+  },
+  "docs/echocore/spark/checks/cap.cjs": {
+    "prior": "17cdc7da37e3045e1cd417572d216365d565a3a591e797978cc0c67b45f09970",
+    "current": "631dab5d5c5b604705eb45fe28965eb2ec0237b7b863ad871bc86197e8876cd9"
+  },
+  "frontend/e2e/sparkRoutes.ts": {
+    "prior": "92ac75a7bdeaee3080bab727fbfaf55d4d0b62b40bb5934ef1429ef40dcafa31",
+    "current": "68e283f65ca1c6ea852c6419f0d6614a9fb99c9e5c2bdef2cb3613518933bab5"
+  },
+  "docs/echocore/spark/checks/dashboard.cjs": {
+    "prior": "629ae4075e665d5d033c72c8c83b3de823ad927eda174127cce7dc8ad839afd0",
+    "current": "ae19f7a27142f5b1c2341a6f72612bfd95e7f49e0815d967ba1f8d7a0c7d3f06"
+  },
+  "docs/echocore/spark/checks/match.cjs": {
+    "prior": "6952a861885015ffd4cd044ae1635953498dd3a0fad0218e6646a357d99dbd74",
+    "current": "f77844be4049fd7e50f57bf579d311ac8fab087e9b0138914a6710f097f73281"
+  },
+  "frontend/src/echocore/intelligence/weapons.ts": {
+    "prior": null,
+    "current": "e5923f55d86492c74db43abec7b4c16db227b3a4ba85174d1607e213b0c7f0a5"
+  },
+  "frontend/src/echocore/intelligence/Operator.tsx": {
+    "prior": null,
+    "current": "637fe60123e64291d2c137e605c99c6a4ec7d00e9168c9940e3a0344dec0aaab"
+  },
+  "frontend/src/echocore/intelligence/Operator.test.ts": {
+    "prior": null,
+    "current": "9b78974be985d60867b1763d645f0a40e798f9b358876c87704247ade6296370"
+  },
+  "docs/echocore/spark/checks/operator-device.cjs": {
+    "prior": null,
+    "current": "533afab71cc9de6d6392c0a2ede9bc85af0ed21799cf9d19adf3e40f41c31068"
+  },
+  "docs/echocore/spark/checks/operator.cjs": {
+    "prior": null,
+    "current": "0edac5f8b2ad139ae86c2f03b6c79afaea6ee14aca7743e11760ceada2671851"
+  },
+  "docs/echocore/spark/checks/operator-worker.ts": {
+    "prior": null,
+    "current": "eff49e333a442fc8d3d0108ff59c7fcb3f7a735501aa5c239c97a7d0631b8bea"
+  },
+  "frontend/e2e/operatorSample.ts": {
+    "prior": null,
+    "current": "4484063c33087f0cb76b7b151e52b90d12f889d5e193536ed0e2d14db92b2e9b"
+  },
+  "docs/echocore/spark/SP-10.json": {
+    "prior": null,
+    "current": "7b12f5d31fd69e8835ba6d0ae477cba6cd26d51887b4a24a22551485807fbe3f"
+  }
+}

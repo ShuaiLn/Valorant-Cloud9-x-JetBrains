@@ -1,0 +1,1102 @@
+{
+  "handoff": "HANDOFF-SP-12-G12-001",
+  "start": "2026-12-28T23:30:52-08:00",
+  "branch": "celeste-eureka",
+  "base": "d1eb8e8 plus all 940 local inputs verified against HANDOFF-SP-11-AT-TEND-002 archive SHA-256 759f93d346d2b00a794d161a7c8e2c4b6f37ce740984fb6d439399e7d114fa4c",
+  "authority": "Owner instruction 28 December 2026, Spark 3.5.1 with amendments through UI-001, local SP-12 only, REQ-VISION-48-1000 through 1012 and CAP-07",
+  "localProgression": {
+    "SP-00": "PASS — Owner Accepted with Exceptions",
+    "SP-11": "PASS — Owner Accepted with Exceptions",
+    "G11B": "Owner authorizes local entry to SP-12",
+    "REQ-VISION-48-641": "Local development exception extended through SP-12 only",
+    "holds": "G1 and Production BLOCKED. Incorporate SP-00.md, SP-11.json and HANDOFF-SP-11-AT-TEND-002 in full. Preserve all unavailable evidence, failures and external obligations including registration, similarity qualification, WebKit frame times and independent access. No independent verification by waiver."
+  },
+  "inputs": {
+    "plan": "e715f910c4b128dff693b09794efc677a57426d42573f0c558a26f0966a517ce",
+    "docx": "6c6bc78f8a85f78303389a13a405f7bf2dae1584884cd7b1210af8f54ac2edac",
+    "build": {
+      "index.html": "03352e84eac171d531fc78d29c1ffdcc4ecd422f1e26c28e64ec7a6cfbde1e9c",
+      "assets/Briefing-DRRtOGxU.css": "22dfb7d84945ccb988dd73fd1b16156299ee2799220dd706018d6dacfbf217e9",
+      "assets/Briefing-tC95LRBc.js": "9faf07bb90b76b5ddd2307a8e4f3385a83bd1c0fdea2ae98b548fc7748d7ef3a",
+      "assets/Chart-D6T-ts53.js": "3d30036682250c2a23c85145b12d2ac6e91f6a4b749a164a13ec15afb6c6ff00",
+      "assets/Credits-DOww-AGt.js": "0bfc6b2a783f4a0458295fd85d980daed54dbfbc235880d89cab92b538c201f0",
+      "assets/device-worker-DWX9LmSq.js": "02f134f76d11d080049d38c18b251b976ecda98b454460d7d239587930631d28",
+      "assets/Findings-BKeLiqfR.js": "a4938b781bd9bb3e1f1f07d94e549f3233e900133daf1d154decefcc4f1988bd",
+      "assets/index-BvDnHrUV.css": "b8b39c969dced665dc4b2f3708c5ca4e86ac7dc97c972e0f4433469dc3d80777",
+      "assets/index-C8HnM29S.js": "901738b173e9357f30b0b0acbbb1cc745989d408b3d0972f4a9c53f741108bbe",
+      "assets/LocalHistory-es7RI-LB.js": "4d836f3f24d5db1a07159d936d17fa3a7a9c1f5104867680c541627af3aaa4f1",
+      "assets/Management-Dw9STUoK.js": "639d62fc17a982a01604536f6dba9f1cdd97758ddf081570eaeedec97a893e7f",
+      "assets/Participant-iZ4vLHaI.css": "d8184101773e6f998929404ca6476babc3a1beb2492ec154f50ad48cfdc85ea8",
+      "assets/Participant-KEw82pN0.js": "b22986c301c47c72049aaf83ec2c933f8fb98f67848387cfb95e287d4f70c1ad",
+      "assets/project-worker-BZ3MBe-0.js": "ec4465ff81f9d2650db715c828fdbb71337351da9fa9e4b32633ef4bd7dd9629",
+      "assets/Rehearsal-Cczrbc8p.js": "b62cf793616a90468ab9a695b680589c487406cb28b39123cc7cc377180976a3",
+      "assets/settings-DoJi9u5p.js": "6565cb203c00edebd7a48399c4b9757f9b5fd090def582b1b17e537deac3613c",
+      "assets/Storage-Dixcy2qE.js": "640499e78a65b811a9d488f597fdd9efde449db4edb19d50a6786779b7194259",
+      "assets/Telemetry-DiNkMt9I.js": "ea8cc8fd4c42f9c7db4056d71a5f83eb907c373f7994f1f1c1088fc6eab78ff4",
+      "assets/timing-worker-D7uSrn_S.js": "83b412e77a1cd65330edb0d1ac1c043dba0473d116cde207c3cbf9605c4c7adf",
+      "assets/Views-DHMZR7dc.js": "5217514930d6d70407840d66ec30ae1384c74a4154fb6fdfa6b734d262ae6e16",
+      "brand/echocore-128.png": "606820ca2f40d0bc7a85a519e1108b975da479999f3f06fd0528e5a83b5cfb42",
+      "brand/echocore-16.png": "c4160c0f7d57b6a827997c3a0b6f3dedd04c7e99bf58ee0963a9460d49f65aca",
+      "brand/echocore-192.png": "2025183d2b9a358bf706dcaa48ca8325e646916a0e0032eb1d6e87ae0612ec15",
+      "brand/echocore-32.png": "0188afd245c802a133da7df17126901bf7f83ff5232428983a1d71521ebf0eda",
+      "brand/echocore-48.png": "299b8b82ab1eef31a8202fd5a0603b5d19df2a5ae522ea049607c10ddabe12ef",
+      "brand/echocore-64.png": "3680aef4c3bbc2521065f82eae5e3ab961113846a63214498f6c1a789de7c9dd",
+      "brand/echocore-96.png": "404931930cf768df1bc354c668f01ac8c9f93aa50306f12de6a22cade82e3141"
+    },
+    "graph": {
+      "packages": 78,
+      "edges": 278,
+      "completed": 72,
+      "phases": [
+        5,
+        6,
+        6,
+        5,
+        12,
+        9,
+        6,
+        16,
+        7,
+        6
+      ]
+    },
+    "transition": "changes-sp12.json plus ledger, transition and scripts/echocore_pins.py in recovery inventory"
+  },
+  "environment": {
+    "os": "10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "backend": "Approved D-drive CPython 3.12.8, isolated loopback PostgreSQL schema 020 and offline HTTPS. API v1, rights, backend, configuration, grants, transfer policy and data readers unchanged.",
+    "surface": "React, both existing Workers, Chrome-family, Firefox and WebKit on Windows. Edge for frozen data capacity. Synthetic scope controls and real rendering on local contract host. No native phone, power mode, separate GPU, native geometry or total allocator telemetry."
+  },
+  "trace": [
+    {
+      "requirement": "REQ-VISION-48-1000",
+      "test": "AT-CARDS",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1001",
+      "test": "AT-CARDS",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1002",
+      "test": "AT-CARDS",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1003",
+      "test": "AT-CARDS",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1004",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1005",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1006",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1007",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1008",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1009",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1010",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1011",
+      "test": "AT-WINDOW",
+      "result": "PASS local SP-12 scope"
+    },
+    {
+      "requirement": "REQ-VISION-48-1012",
+      "test": "AT-MIGRATE",
+      "result": "PASS local SP-12 scope"
+    }
+  ],
+  "decision": "Only utility.followup · 1.0 drives the displayed summary. Retain exact cast evidence and original Replay ordinals. Prepare the separate diagnostic 2.0 reader with no UI switch, relabeling or historical merge. C-F retained. D1 remains open. Rebuild from authorized original rounds on cold and warm ingestion, preserve scouting-1, prior registry and all existing derivation identities. Keep only one committed link product and a metered unpublished prefix. Missing links prevent linked publication. Unlocated casts and unknown abilities remain in unfiltered totals.",
+  "acceptance": {
+    "AT-CARDS": "PASS. Equal horizontal cards, General retained, inline totals removed. Fixture 384/227/33 with 124 unclassified, keyboard and touch filters, phase removal, ordered and unresolved ties. Choice plus actual Ledger under all three engines. Deterministic scoped team, match, map, side, player and ability inputs. Compare historical totals independently of these fixtures.",
+    "AT-WINDOW": {
+      "verdict": "PASS",
+      "order": "3, 5, 10 seconds",
+      "1.0": [
+        "3/9 33.3%",
+        "5/8 62.5%",
+        "7/8 87.5%"
+      ],
+      "2.0": [
+        "4/10 40.0%",
+        "6/9 66.7%",
+        "8/9 88.9%"
+      ],
+      "checks": "Only F changes among A–K. Strict positive integer delays and ±1 ns, natural closure, loss, ambiguous events, shared kills, ties, conflict after verified link, different memberships, 10/12 pooling, zero and absent rates, half-even rounding, reversed order and shuffled batches of 1/3/5 including duplicates. Scope identity, digest and all-page positive roots checked."
+    },
+    "AT-MIGRATE": {
+      "verdict": "PASS for SP-12, repeat on complete interface and cache at CAP-08 and CAP-09",
+      "probes": {
+        "M01": "compatible repeat after live check",
+        "M02": "proposal displaced by independent cold baseline",
+        "M03": "registry-only refused",
+        "M04": "absent method refused",
+        "M05": "changed content binding",
+        "M06": "separate map and membership",
+        "M07": "clock precision and horizon mutation",
+        "M08": "continuity mutation",
+        "M09": "absent links denied, cold rebuild",
+        "M10": "cross-scope cursor, namespace and revocation denial",
+        "M11": "expired input and altered authenticated ciphertext rejected",
+        "M12": "unpublished prefix, resume, interrupted Worker replaced, same digest and single hold",
+        "M13": "synthetic full retention pressure refused atomically, prior commit readable, retry matched cold"
+      }
+    },
+    "CAP-07": "PASS local scope. Every measured workload below target. Q traces ordered roots, eligibility, classifications, links and method through 50 series. Controlled cases repeat on original and reverse input, historical samples checked against independent scans. No normalization change. Encrypted round-trip and interrupted replacement use a disposable synthetic vault. No new direct provider acquisition."
+  },
+  "capacity": {
+    "units": "Bytes and milliseconds. Exclusive owners at settled boundary. Encoded scratch separate from retained buffers and VM heap. No raw private input in this report.",
+    "historical": [
+      {
+        "n": 1,
+        "warm": false,
+        "evidence": "ui-edge-1-1798530181683.json",
+        "sha256": "08d7ef1fe86c125395bbf4c8f39582371aa0e53a29d262955a60ca6ca41f8f8f",
+        "browser": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 784271,
+          "peakScratch": 3630630,
+          "wire": 189203,
+          "tracks": 471068,
+          "encrypted": 9032165,
+          "attempts": 6,
+          "received": 6989710,
+          "pending": 2
+        },
+        "remaining": 7604337,
+        "owners": {
+          "deaths": 13213,
+          "core": 425089,
+          "contributions": 146616,
+          "dictionary": 421,
+          "ranking": 51760,
+          "utility": 34698,
+          "projection": 112474
+        },
+        "control": [
+          329,
+          165,
+          33
+        ],
+        "observedTeamRounds": 86,
+        "orderedCastChecks": 1432,
+        "windowLinks": 923,
+        "pages": {
+          "checked": 6,
+          "checkedPages": 26,
+          "differences": 0,
+          "maxWire": 69718,
+          "ms": 125.5
+        },
+        "request": 723,
+        "decoded": 1,
+        "feedbackMs": [
+          9.200000002980232
+        ],
+        "cancellations": 0,
+        "elapsedToRankMs": 6652,
+        "transfers": 1,
+        "differences": 0
+      },
+      {
+        "n": 1,
+        "warm": true,
+        "evidence": "ui-edge-1-1798530181683.json",
+        "sha256": "08d7ef1fe86c125395bbf4c8f39582371aa0e53a29d262955a60ca6ca41f8f8f",
+        "browser": "159.0.4402.78",
+        "cycles": 20,
+        "maxima": {
+          "peak": 784271,
+          "peakScratch": 3630630,
+          "wire": 189203,
+          "tracks": 471068,
+          "encrypted": 9032165,
+          "attempts": 6,
+          "received": 6989710,
+          "pending": 2
+        },
+        "remaining": 7604337,
+        "owners": {
+          "deaths": 13213,
+          "core": 425089,
+          "contributions": 146616,
+          "dictionary": 421,
+          "ranking": 51760,
+          "utility": 34698,
+          "projection": 112474
+        },
+        "control": [
+          329,
+          165,
+          33
+        ],
+        "observedTeamRounds": 86,
+        "orderedCastChecks": 1432,
+        "windowLinks": 923,
+        "pages": {
+          "checked": 6,
+          "checkedPages": 26,
+          "differences": 0,
+          "maxWire": 69718,
+          "ms": 132.30000001192093
+        },
+        "request": 723,
+        "decoded": 0,
+        "feedbackMs": [
+          3.5999999940395355
+        ],
+        "cancellations": 0,
+        "elapsedToRankMs": 2954,
+        "transfers": 0,
+        "differences": 0
+      },
+      {
+        "n": 3,
+        "warm": false,
+        "evidence": "ui-edge-3-1798531350279.json",
+        "sha256": "c47016a6f9eade17cf58fa9009f3b49173ad0a5ab63555f6bdd332ed325e1e2c",
+        "browser": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 4023008,
+          "peakScratch": 9294588,
+          "wire": 251064,
+          "tracks": 3739317,
+          "encrypted": 14380292,
+          "attempts": 8,
+          "received": 11909882,
+          "pending": 2
+        },
+        "remaining": 4365600,
+        "owners": {
+          "deaths": 78812,
+          "core": 2647000,
+          "contributions": 881722,
+          "dictionary": 2308,
+          "ranking": 261938,
+          "utility": 25176,
+          "projection": 126052
+        },
+        "control": [
+          384,
+          160,
+          33
+        ],
+        "observedTeamRounds": 526,
+        "orderedCastChecks": 8902,
+        "windowLinks": 6643,
+        "pages": {
+          "checked": 6,
+          "checkedPages": 22,
+          "differences": 0,
+          "maxWire": 65582,
+          "mismatch": [],
+          "ms": 71.5
+        },
+        "request": 3023,
+        "decoded": 3,
+        "feedbackMs": [
+          3.7999999970197678
+        ],
+        "cancellations": 0,
+        "elapsedToRankMs": 23645,
+        "transfers": 3,
+        "differences": 0
+      },
+      {
+        "n": 5,
+        "warm": false,
+        "evidence": "ui-edge-5-1798531379985.json",
+        "sha256": "ab5db35e3fe0897dbcbb4e46b9d106af6c4e0bc7cb10d439093cb9bf21b917cf",
+        "browser": "159.0.4402.78",
+        "cycles": 1,
+        "maxima": {
+          "peak": 5527047,
+          "peakScratch": 9294588,
+          "wire": 172696,
+          "tracks": 5115631,
+          "encrypted": 10617415,
+          "attempts": 10,
+          "received": 14025455,
+          "pending": 3
+        },
+        "remaining": 2861561,
+        "owners": {
+          "deaths": 110070,
+          "core": 3640072,
+          "contributions": 1229071,
+          "dictionary": 3111,
+          "ranking": 375712,
+          "utility": 42352,
+          "projection": 126659
+        },
+        "control": [
+          394,
+          145,
+          16
+        ],
+        "observedTeamRounds": 730,
+        "orderedCastChecks": 12277,
+        "windowLinks": 9089,
+        "pages": {
+          "checked": 6,
+          "checkedPages": 32,
+          "differences": 0,
+          "maxWire": 67960,
+          "mismatch": [],
+          "ms": 171.29999999701977
+        },
+        "request": 4163,
+        "decoded": 5,
+        "feedbackMs": [
+          6
+        ],
+        "cancellations": 1,
+        "elapsedToRankMs": 38183,
+        "transfers": 5,
+        "differences": 0
+      }
+    ],
+    "controlled": [
+      {
+        "n": 1,
+        "order": "forward",
+        "baseline": 1487,
+        "total": 2513,
+        "delta": 1026,
+        "peak": 3358,
+        "scratch": 40333,
+        "headroom": 8386095,
+        "evicted": 0,
+        "request": 127,
+        "response": 7675,
+        "ms": {
+          "load": 6.100000008940697,
+          "pages": 16.899999991059303
+        },
+        "heap": null,
+        "pageHeap": 1163191,
+        "utility": 870
+      },
+      {
+        "n": 1,
+        "order": "reverse",
+        "baseline": 1487,
+        "total": 2513,
+        "delta": 1026,
+        "peak": 3358,
+        "scratch": 40333,
+        "headroom": 8386095,
+        "evicted": 0,
+        "request": 127,
+        "response": 7675,
+        "ms": {
+          "load": 8.799999997019768,
+          "pages": 18.100000008940697
+        },
+        "heap": null,
+        "pageHeap": 1203219,
+        "utility": 870
+      },
+      {
+        "n": 3,
+        "order": "forward",
+        "baseline": 4462,
+        "total": 6122,
+        "delta": 1660,
+        "peak": 7269,
+        "scratch": 40333,
+        "headroom": 8382486,
+        "evicted": 0,
+        "request": 127,
+        "response": 22283,
+        "ms": {
+          "load": 9.200000002980232,
+          "pages": 18.799999997019768
+        },
+        "heap": null,
+        "pageHeap": 1253067,
+        "utility": 1193
+      },
+      {
+        "n": 3,
+        "order": "reverse",
+        "baseline": 4462,
+        "total": 6122,
+        "delta": 1660,
+        "peak": 7269,
+        "scratch": 40333,
+        "headroom": 8382486,
+        "evicted": 0,
+        "request": 127,
+        "response": 22283,
+        "ms": {
+          "load": 7.399999991059303,
+          "pages": 25.900000005960464
+        },
+        "heap": null,
+        "pageHeap": 1292875,
+        "utility": 1193
+      },
+      {
+        "n": 5,
+        "order": "forward",
+        "baseline": 7437,
+        "total": 9704,
+        "delta": 2267,
+        "peak": 11129,
+        "scratch": 40334,
+        "headroom": 8378904,
+        "evicted": 0,
+        "request": 127,
+        "response": 36890,
+        "ms": {
+          "load": 16.69999998807907,
+          "pages": 44.1000000089407
+        },
+        "heap": null,
+        "pageHeap": 1331471,
+        "utility": 1488
+      },
+      {
+        "n": 5,
+        "order": "reverse",
+        "baseline": 7437,
+        "total": 9704,
+        "delta": 2267,
+        "peak": 11129,
+        "scratch": 40334,
+        "headroom": 8378904,
+        "evicted": 0,
+        "request": 127,
+        "response": 36890,
+        "ms": {
+          "load": 9.900000005960464,
+          "pages": 30.69999998807907
+        },
+        "heap": null,
+        "pageHeap": 1393359,
+        "utility": 1488
+      },
+      {
+        "n": 10,
+        "order": "forward",
+        "baseline": 14880,
+        "total": 19357,
+        "delta": 4477,
+        "peak": 22146,
+        "scratch": 42413,
+        "headroom": 8369251,
+        "evicted": 0,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 23.799999997019768,
+          "pages": 96.29999999701977
+        },
+        "heap": null,
+        "pageHeap": 1433135,
+        "utility": 2921
+      },
+      {
+        "n": 10,
+        "order": "reverse",
+        "baseline": 14880,
+        "total": 19357,
+        "delta": 4477,
+        "peak": 22146,
+        "scratch": 42413,
+        "headroom": 8369251,
+        "evicted": 0,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 18.200000002980232,
+          "pages": 91.29999999701977
+        },
+        "heap": null,
+        "pageHeap": 1472659,
+        "utility": 2921
+      },
+      {
+        "n": 11,
+        "order": "forward",
+        "baseline": 16381,
+        "total": 21783,
+        "delta": 5402,
+        "peak": 24720,
+        "scratch": 42411,
+        "headroom": 8366825,
+        "evicted": 1,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 26,
+          "pages": 106.09999999403954
+        },
+        "heap": null,
+        "pageHeap": 1519647,
+        "utility": 3690
+      },
+      {
+        "n": 11,
+        "order": "reverse",
+        "baseline": 16381,
+        "total": 21783,
+        "delta": 5402,
+        "peak": 24720,
+        "scratch": 42411,
+        "headroom": 8366825,
+        "evicted": 1,
+        "request": 205,
+        "response": 41003,
+        "ms": {
+          "load": 23.19999998807907,
+          "pages": 101.5
+        },
+        "heap": null,
+        "pageHeap": 1559883,
+        "utility": 3690
+      },
+      {
+        "n": 25,
+        "order": "forward",
+        "baseline": 37409,
+        "total": 48527,
+        "delta": 11118,
+        "peak": 55406,
+        "scratch": 42753,
+        "headroom": 8340081,
+        "evicted": 15,
+        "request": 205,
+        "response": 41334,
+        "ms": {
+          "load": 60.599999994039536,
+          "pages": 503.80000001192093
+        },
+        "heap": null,
+        "pageHeap": 1602475,
+        "utility": 7227
+      },
+      {
+        "n": 25,
+        "order": "reverse",
+        "baseline": 37409,
+        "total": 48527,
+        "delta": 11118,
+        "peak": 55406,
+        "scratch": 42753,
+        "headroom": 8340081,
+        "evicted": 15,
+        "request": 205,
+        "response": 41334,
+        "ms": {
+          "load": 70,
+          "pages": 451.40000000596046
+        },
+        "heap": null,
+        "pageHeap": 1646763,
+        "utility": 7227
+      },
+      {
+        "n": 50,
+        "order": "forward",
+        "baseline": 74964,
+        "total": 97121,
+        "delta": 22157,
+        "peak": 110160,
+        "scratch": 42886,
+        "headroom": 8291487,
+        "evicted": 40,
+        "request": 205,
+        "response": 41463,
+        "ms": {
+          "load": 114,
+          "pages": 1585.300000011921
+        },
+        "heap": null,
+        "pageHeap": 1695495,
+        "utility": 14376
+      },
+      {
+        "n": 50,
+        "order": "reverse",
+        "baseline": 74964,
+        "total": 97121,
+        "delta": 22157,
+        "peak": 110160,
+        "scratch": 42886,
+        "headroom": 8291487,
+        "evicted": 40,
+        "request": 205,
+        "response": 41463,
+        "ms": {
+          "load": 121.79999999701977,
+          "pages": 1608.7999999970198
+        },
+        "heap": null,
+        "pageHeap": 1748107,
+        "utility": 14376
+      }
+    ],
+    "recovery": [
+      {
+        "mode": "interrupt",
+        "snapshot": "2d1f92dc2c581fc7af60a57fff34915d0c349eb4378960bbb93b14a8575baf8b",
+        "attempts": 1,
+        "held": 4096,
+        "meter": {
+          "owners": {
+            "utility": 817,
+            "utility/pending": 1526
+          },
+          "total": 2343,
+          "peak": 2343,
+          "scratch": 0,
+          "peakScratch": 42227,
+          "headroom": 8386265,
+          "status": "within"
+        }
+      },
+      {
+        "mode": "restart",
+        "snapshot": "2d1f92dc2c581fc7af60a57fff34915d0c349eb4378960bbb93b14a8575baf8b",
+        "attempts": 1,
+        "held": 4096,
+        "meter": {
+          "owners": {},
+          "total": 0,
+          "peak": 3669,
+          "scratch": 0,
+          "peakScratch": 42227,
+          "headroom": 8388608,
+          "status": "within"
+        }
+      }
+    ],
+    "baseline": "Protected G11B-TEND-002 source plus the same fixture driver, preceding method only. Per-scale synthetic comparisons are paired. Historical five-series prior SP-11 peak 5,474,920 from a different workload, not a paired delta. Core contains the compact coverage masks. Utility owns packed event pages. Transfer counters are distinct from retention.",
+    "limits": {
+      "hard": 8388608,
+      "target": 7340032,
+      "envelope": 524288,
+      "events": 100
+    }
+  },
+  "visual": {
+    "chromium": {
+      "version": "160.0.8195.19",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          800,
+          360
+        ]
+      ],
+      "states": [
+        [
+          384,
+          227,
+          33
+        ],
+        [
+          240,
+          142,
+          20
+        ],
+        [
+          144,
+          85,
+          13
+        ],
+        [
+          192,
+          35,
+          33
+        ],
+        [
+          192,
+          114,
+          16
+        ],
+        [
+          32,
+          32,
+          0
+        ],
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          48,
+          48,
+          0
+        ],
+        [
+          384,
+          0,
+          0
+        ],
+        [
+          11,
+          11,
+          0
+        ]
+      ],
+      "performance": {
+        "count": 40,
+        "medianFrame": 16.7,
+        "p95Frame": 16.7,
+        "p95Update": 18.1,
+        "maxUpdate": 19.9,
+        "heap": [
+          {
+            "Documents": 1,
+            "JSEventListeners": 575,
+            "Nodes": 6281,
+            "JSHeapUsedSize": 9569328,
+            "object Object": {
+              "count": 12654,
+              "bytes": 381376
+            },
+            "object Array": {
+              "count": 2984,
+              "bytes": 47744
+            },
+            "closure": {
+              "count": 9611,
+              "bytes": 288208
+            },
+            "code": {
+              "count": 47883,
+              "bytes": 3056592
+            }
+          },
+          {
+            "Documents": 1,
+            "JSEventListeners": 575,
+            "Nodes": 6281,
+            "JSHeapUsedSize": 9622716,
+            "object Object": {
+              "count": 12654,
+              "bytes": 381376
+            },
+            "object Array": {
+              "count": 2984,
+              "bytes": 47744
+            },
+            "closure": {
+              "count": 9611,
+              "bytes": 288208
+            },
+            "code": {
+              "count": 48127,
+              "bytes": 3105536
+            }
+          }
+        ]
+      },
+      "replay": "Moments-chromium-1440-1798531815864.json"
+    },
+    "firefox": {
+      "version": "162.0",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          800,
+          360
+        ]
+      ],
+      "states": [
+        [
+          384,
+          227,
+          33
+        ],
+        [
+          240,
+          142,
+          20
+        ],
+        [
+          144,
+          85,
+          13
+        ],
+        [
+          192,
+          35,
+          33
+        ],
+        [
+          192,
+          114,
+          16
+        ],
+        [
+          32,
+          32,
+          0
+        ],
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          48,
+          48,
+          0
+        ],
+        [
+          384,
+          0,
+          0
+        ],
+        [
+          11,
+          11,
+          0
+        ]
+      ],
+      "performance": {
+        "count": 20,
+        "medianFrame": 6.06,
+        "p95Frame": 6.06,
+        "p95Update": 14,
+        "maxUpdate": 24,
+        "heap": []
+      },
+      "replay": "Moments-firefox-1440-1798531816361.json"
+    },
+    "webkit": {
+      "version": "27.2",
+      "viewports": [
+        [
+          1920,
+          1080
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1280,
+          720
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          800,
+          360
+        ]
+      ],
+      "states": [
+        [
+          384,
+          227,
+          33
+        ],
+        [
+          240,
+          142,
+          20
+        ],
+        [
+          144,
+          85,
+          13
+        ],
+        [
+          192,
+          35,
+          33
+        ],
+        [
+          192,
+          114,
+          16
+        ],
+        [
+          32,
+          32,
+          0
+        ],
+        [
+          64,
+          64,
+          0
+        ],
+        [
+          48,
+          48,
+          0
+        ],
+        [
+          384,
+          0,
+          0
+        ],
+        [
+          11,
+          11,
+          0
+        ]
+      ],
+      "performance": {
+        "count": 20,
+        "medianFrame": 15.5,
+        "p95Frame": 16,
+        "p95Update": 49,
+        "maxUpdate": 96,
+        "heap": []
+      },
+      "replay": "Moments-webkit-1440-1798531863371.json"
+    }
+  },
+  "growth": "Edge warm close on one frozen series over 20 cycles retained 1 Worker, 397 listeners, 1824 nodes and no dialogs. GC heap grew from 17323024 to 19109368 bytes. Separate controlled saturation probe compares aggregate classes without capturing private heaps. Counts of plain objects, arrays, closures, nodes and listeners stable at cycles 20 and 40. Code size accounts for most later growth in that probe. No claim of flat heap or of identical attribution on historical data.",
+  "performanceScope": "Browser contract timings measure first rendered scoped counts on consecutive Flash, Smoke and All changes. Settled frame intervals are separate from change latency and full history mounting. Verify every displayed ability while changing, then wait for all 384 history rows. Controlled throughput is not a live uncached service estimate. No change to acquisition, seeking, scheduler or billing.",
+  "attempts": [
+    "First pytest lacked isolated PostgreSQL. Retest on the approved disposable profile passed 32 and exposed the missing paired packaging list. Added the two modules to both lists. Targeted allowlist retest passed.",
+    "First precision probe changed a non-displayed marker without changing the key. Bound the original coverage and marks before reuse. Fixed widened test types. Corrected injected driver syntax and selected the installed Playwright cache.",
+    "Historical three-series first and diagnostic runs found nine differences caused by the oracle overlooking casts after victory, plus twelve proposal differences on independently verified kills before a later clock conflict. Corrected the reference and the diagnostic reader respectively. Three and five series passed. No baseline early positives.",
+    "WebKit initial contract p95 130 ms for count replacement. First 32-row batching probe 50 ms. Final first 32 plus 64-row batches, immediate scope reset and full history completion. Subsequent ownership token avoids retaining a prior projection. No SP-13 removal performed."
+  ],
+  "reproduce": [
+    "Use the approved SDK, isolated offline SP-09 launcher and private D-drive TEMP. Use the established grid-browsers cache. Run targeted pytest for replay, spatial_support and production_auth sequentially before Edge.",
+    "In frontend run npm.cmd test, npm.cmd run build, node ../docs/echocore/spark/checks/utility.cjs ENGINE and append --cycles --heap separately. Run cap.cjs chromium utility with the absolute G11B-TEND-002-restore/frontend then with no restore argument.",
+    "Run checks.worker on the verified isolated disposable profile with cap-ui edge N 20 utility at 1 and one cold observation each at 3 and 5. Run dashboard engines Moments 1440. Compare local build with scripts.package.sources allowlist and run python -B -m scripts.validate."
+  ],
+  "release": "G1 and Production BLOCKED. No native Safari, phone or lower-power evidence, independent judge access, historical registration, qualification or owner release review inferred. No waiver extension beyond SP-12. No push, merge, deploy, commit or Production operation.",
+  "management": "Review of AGENTS.md, MASTER_PLAN.md, PROGRESS.md, DECISIONS.md, KNOWN_ISSUES.md and BENCHMARKS.md. No historical edits. Decision, findings, owner exceptions and benchmark recorded here. Registry, roles, migrations and architecture remain unchanged. Only the EchoCore implementation ledger advances.",
+  "rollback": "Preserve G11B-TEND-002 and G11B with sidecars. Stop at committed boundaries, restore matching source, schema, roles and readers together. Keep encrypted vault, reservations, captures and private configuration outside archives. Recheck authority and earliest expiry before serving any result.",
+  "next": "STOP. G12 is the local SP-13 prerequisite. No SP-13 or extension of REQ-VISION-48-641 authorized here.",
+  "evidence": {
+    "private": "D:/Temp/Spark-SP12-2330/evidence.json",
+    "sha256": "76244c34c2b555a70834b20d9b31a571e22bc62442f8d1685a578bcaa178a4bd",
+    "policy": "Owner-authorized offline frozen evaluation inputs only, per-slice and restore checks, earliest of revocation, grant expiry, cache expiry or cutoff. No external requests, new model or acquisition entitlement. Raw events and captures excluded from recovery. Existing source, access and export safeguards retained."
+  },
+  "status": {
+    "G12": "PASS local SP-12 scope",
+    "Unit Test": "PASS. Full frontend run 289/289, followed by 20/20 targeted checks including two additional tests for the historical discrepancy and reordered delivery. Counts overlap.",
+    "Integration Test": "PASS. 32/33 Python on isolated profile plus successful allowlist retest for the only remaining failure. Strict TypeScript and local production build. 221 approved package inputs, 27 identical outputs, no source maps or configured secret pattern matches. Existing Lucide directive and chart size warnings.",
+    "E2E Test": "PASS at SP-12 scope. 27 viewport and engine combinations plus 200% CSS zoom, keyboard and emulated touch. Cold and warm Edge. Actual local Moments including Utility to Replay and return in all three engines before and after history scheduling. 104 Playwright tests inventoried. Targeted offline suites only, no full repository E2E claim.",
+    "Real-data Validation": "PASS at frozen evidence scope. Authorized one, three and five series, independent baseline and event-set comparison from ordered raw rounds, 2.0 checks on first scoped game per population against eligible links. No extrapolation to unsupported live access or event availability.",
+    "Model Validation": "NOT_APPLICABLE. Deterministic observed outcomes only.",
+    "Coach Evaluation": "NOT_RUN. No study or benefit claim.",
+    "release": "BLOCKED"
+  },
+  "measurementNotes": "Cold/warm Edge startup feedback measured separately. No new acquisition budget. No genuine device frame claim. Synthetic 384-row scope cycles timed independently from network and ingestion. Final scheduling uses an opaque owner token rather than keeping old analysis objects. Capture scope is the cards and contract filters. Current high-water values exclude the intentional synthetic pressure injection. The interrupted encrypted probe reserved one synthetic attempt of 4096 bytes and retained the same hold and summary digest across Worker replacement. Key-preserving historical data remain outside recovery.",
+  "stop": "2026-12-29T00:12:25-08:00"
+}
